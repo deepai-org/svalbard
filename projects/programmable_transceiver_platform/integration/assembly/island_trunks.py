@@ -290,9 +290,9 @@ def build(g, mode='trunks'):
         for n, L in loads.items():
             c0 = sbox.center(); c1 = (L['tgt']['Metal5'] + L['tgt']['Metal4']).bbox().center()
             Lm = 1.2*fu(abs(c0.x-c1.x)+abs(c0.y-c1.y)); I = L['mA']*scale
-            width[n] = min(W_MAX, max(3.0, J_TARGET*I, RS['Metal5']*Lm*I/(0.6*S['allow'])))
+            width[n] = min(W_MAX, max(3.0, I/J_TARGET, RS['Metal5']*Lm*I/(0.6*S['allow'])))
         for s in sws[1:]:            # a further switch of the island: path sized for its share
-            if s in src_land: width[s] = min(W_MAX, max(3.0, J_TARGET*S['design']/len(sws)))
+            if s in src_land: width[s] = min(W_MAX, max(3.0, S['design']/len(sws)/J_TARGET))
         ecache = {}
         def eroded(ln, W):
             k = (ln, round(W, 1))

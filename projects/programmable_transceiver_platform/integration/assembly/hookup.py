@@ -284,7 +284,7 @@ def run(chip, rundir, out=None):
         m = P['blocks'][inst]['master']; rep = gp.get(f'{inst}.{net}')
         if rep and rep.get('pin'): pin = rep['pin']
         shapes = MJ.get(m, {}).get('pins', {}).get(pin, [])
-        v, d = verdict(mA, shapes, rep, dl.get((inst, net)))
+        v, d = verdict(mA, shapes, rep, dl.get((inst, net))); d0 = d
         if v == 'FAIL' and rep is not None and ('error' in rep or not rep.get('em_ok', True)) and not d.startswith('pin '):
             hn = [h['net'] for h in P.get('hooks', []) if h['inst'] == inst and h['net'].split('__')[0] == net]
             if not hn: d = 'no plate and no router hook; ' + d
@@ -299,6 +299,7 @@ def run(chip, rundir, out=None):
             _, _, dr = check_conn(mA, rep); R_ = dr/mA
             if R_ > rm: v, d = 'FAIL', f'connection {R_:.3f} ohm > per-pin limit {rm} ohm; ' + d
             else: d += f'; {R_:.3f} ohm <= {rm} ohm per-pin limit'
+        if v == 'FAIL' and d0.startswith('no landing') and not d.startswith('no landing'): d = d0 + '; then ' + d      # plate failed first, then the router hook
         if v == 'FAIL' and d.startswith('no landing') and shapes:
             info = MJ[m]; e = edge_gap(shapes, info)
             eb = edge_blocked(info, shapes) if e <= 30.0 else None

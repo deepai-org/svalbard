@@ -527,3 +527,16 @@ ngspice 47 (`scratch/pad-ngspice47`). Containers run with `--network none`; raw 
    PMOS-gate bypass at 3.63 V, ESD / CDM of inputs arriving from the digital domain, mismatch / Monte Carlo,
    negative controls for the off / mode / ramp / chirp / tap checks, pad-level run of the input-skew stress.
 8. **Review:** the published netlist has not had an independent review.
+
+### `pt_wiredtx8` density (DCF.1a; coordinator 2026-11-28)
+
+The ser8d N/P row gaps (block y 5-44, 58-98, 113-139) hold the devices' gate poly lines (14 % poly, no COMP), so the deck's
+dummy-COMP rules leave no legal spot (DCF.5 1.5 um to poly, DCF.4 3.5 um to COMP). `dummy_comp.py` (run by
+`pt_wiredtx8_layout.py` after the GDS export) adds 1326 floating 2 um dummy COMP squares where they are legal, and NDMY (111/5)
+over the gate-line bands: 6 tiles of 100 x 134.5 um on a fixed block grid (x 0-700, y 5.0-139.5), gaps exactly 20.000 um,
+80700 um2 NDMY in total; DE.2 / DE.3 (<= 14000 um2 per tile) / DE.4 asserted in the script.
+
+**Rule edge:** the 20.000 um gaps meet DE.4 (NDMY space >= 20) exactly, and a 20 um-wide uncovered strip is also exactly what
+DCF.1a's 10 um shrink-grow removes. Geometry is generator output on the manufacturing grid, translated only by grid-aligned
+placement. Proof on the filled chip (fpw-16, PDK fill with the seam pass): density.rb 0 and dummy_exclude.rb 0, and the same
+with the block shifted by one 0.005 um grid step in x and in y. Lane caps (28 nets) unchanged; risk WTX-11.

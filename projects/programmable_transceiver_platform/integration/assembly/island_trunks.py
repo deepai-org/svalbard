@@ -27,6 +27,10 @@ R_VIA_CELL = 0.5                              # ohm per 2 x 2 um of Via4 array (
 J_TARGET = 1.0                                # mA per um of drawn width (coordinator sizing rule)
 G = 4.0; TURN = 40.0; VIA_COST = 24.0; LCOST = {'Metal5': 1.0, 'Metal4': 1.6}
 W_MAX = 120.0
+# trunks on by default (kl_place TRUNKS=1): pt_rf rf_tx / rf_rx (RAIL_rf_tx 91.6 mA routed as a 0.5 um router net shorted into the
+# core ring band and VDD on plan-rf11-13, 2026-11-28); pt_wired rails are carried by bars for now
+TRUNK_DEFAULT = {'rf': ['RAIL_rf_tx', 'RAIL_rf_rx'], 'wired': []}
+PATH_FACTOR = 2.5          # a trunk path longer than 2.5 x its Manhattan span + 200 um is rejected (the load stays a router leaf)
 LAYERS = ('Metal5', 'Metal4')
 # Switch on-resistance (ohm) for current sharing: isw_wired 0.124 for two (PDS-20), isw_rf 13.1 mV / 43.6 mA, isw_debug from
 # isw_wired || isw_debug = 0.151 (power-delivery 2), isw_conv 11.2 mV / 18.7 mA (e7 conv split).
@@ -37,7 +41,7 @@ R_SW = {'isw_wired': 0.248, 'isw_rf': 0.30, 'isw_debug': 0.386, 'isw_conv': 0.60
 # scratch/integration/m1-pdn/out/<chip>/e7_static_base.txt); debug (not in e7) gets the G5 15 mV.
 ISLANDS = {
  'rf': {
-  'RAIL_rf_tx':  dict(sw=['isw_rf_tx', 'isw_rf_tx_b'], loads={'lo_txbuf': 59.3, 'rfdriver': 24.3, 'txmix_i': 2.0, 'txmix_q': 2.0, 'txsum': 2.0}, design=91.6, allow=67.9),
+  'RAIL_rf_tx':  dict(sw=['isw_rf_tx', 'isw_rf_tx_b'], loads={'lo_txbuf': 71.2, 'rfdriver': 29.1, 'txmix_i': 2.0, 'txmix_q': 2.0, 'txsum': 2.0}, design=91.6, allow=67.9),   # lo_txbuf / rfdriver VDD: pin_currents.json 4d8a8c09
   'RAIL_lod':    dict(sw=['isw_lod'], loads={'lo_mmd': 34.8, 'lo_ext': 13.7, 'lo_mmd_qdum': 10.0, 'lo_obs': 8.0, 'lo_obs_q': 8.0, 'qvco': 4.0}, design=79.0, allow=36.0),
   'RAIL_rf_rx':  dict(sw=['isw_rf_rx'], loads={'lna': 21.4, 'bbfilter_i': 5.3, 'bbfilter_q': 5.3, 'rxmix_i': 3.1, 'rxmix_q': 3.1}, design=43.6, allow=75.5),
   'RAIL_debug':  dict(sw=['isw_debug'], loads={'vco_replica': 11.8, 'clk_obs': 5.1, 'rx_aux_clk': 5.1}, design=40.0, allow=15.0),
@@ -66,6 +70,9 @@ def build(g, mode='trunks'):
     db = g['db']; um = g['um']; fu = g['fu']; C = g['C']; ly = g['ly']; man = g['man']; MJ = g['MJ']; LI = g['LI']
     CHIP = g['CHIP']; PADS = g['PADS']; nets = g['nets']; bars = g['bars']; avoid = g['avoid']; pdn = g['pdn']; top = g['top']
     spec = ISLANDS.get(CHIP, {})
+    if mode == 'trunks':      # only the islands whose rail the router cannot carry (TRUNK_DEFAULT; TRUNK_NETS=a,b overrides)
+        on_ = [x for x in (g['os'].environ.get('TRUNK_NETS') or ','.join(TRUNK_DEFAULT.get(CHIP, []))).split(',') if x]
+        spec = {k: v for k, v in spec.items() if k in on_}
     rep = man.setdefault('island_trunks' if mode == 'trunks' else 'grid_plates', {})
     if mode == 'trunks' and not spec: return
     core = db.Box(*[um(v) for v in C.CORE])
@@ -260,7 +267,7 @@ def build(g, mode='trunks'):
         allowed = {ln: (db.Region(core) - (base_obs[ln] + taken[ln].sized(um(3)))).merged() for ln in LAYERS}
         src_land = {s: L for s in sws for L in [landing(s, net)] if L}
         loads = {n: dict(L, mA=mA) for n, mA in S['loads'].items() if placed(n) for L in [landing(n, net)] if L}
-        scale = S['design']/max(1e-9, sum(S['loads'].values()))
+        scale = max(1.0, S['design']/max(1e-9, sum(S['loads'].values())))      # never below the loads' own figures
         A_land = {}
         for ln in LAYERS:
             la = db.Region()
@@ -304,6 +311,10 @@ def build(g, mode='trunks'):
                     free = {ln: raster((eroded(ln, W) + near[ln]).merged()) for ln in LAYERS}
                     P = route(free, srcm, tgt)
                     if P is not None: break
+                if P is not None:      # path-length rule (coordinator): no meandering trunks
+                    c0 = sbox.center(); c1 = (L['tgt']['Metal5'] + L['tgt']['Metal4'] + L['same']['Metal5']).bbox().center()
+                    span = fu(abs(c0.x-c1.x)+abs(c0.y-c1.y))
+                    if G*len(P) > PATH_FACTOR*span + 200: unrouted.append(f'{n} (path {G*len(P):.0f} um > {PATH_FACTOR} x {span:.0f} + 200)'); continue
                 if P is None: unrouted.append(n); continue
                 width[n] = W
                 rr = path_rects(P, W)

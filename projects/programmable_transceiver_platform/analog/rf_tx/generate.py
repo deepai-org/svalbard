@@ -17,12 +17,18 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 
 
+import os
+RFD_DIODE_TAILS = os.environ.get('RFD_DIODE_TAILS', '0') == '1'
+
+
 def _rows_rfdriver(c):
     names = [d.name for d in c.devices]
     rf = ['A1_P', 'A1_N', 'R1_p', 'R1_n', 'A2_P', 'A2_N', 'R2_p', 'R2_n', 'A3_P', 'A3_N', 'R3_p', 'R3_n',
           'RATBP_p', 'RATBP_n',
           'SF_p', 'SF_n', 'O_P', 'O_N', 'CAS_P', 'CAS_N']
     tails = ['T1', 'T2', 'T3', 'TS_p', 'TS_n', 'TO0', 'TO1', 'TO2', 'TO3', 'BCAP']
+    if RFD_DIODE_TAILS:      # RFT-07: the bias reference sits in the tail row, on the tails' own VSS lane (mirror sees no IR offset)
+        tails = ['T1', 'T2', 'T3', 'TS_p', 'TS_n', 'TO0', 'TO1', 'DIODE', 'BSW', 'BPD', 'TO2', 'TO3', 'BCAP']
     load = ['HDR'] + [f'RO_{l}{i}' for l in 'pn' for i in range(circuits.DRV['ro_par'])] + ['CLP_p', 'CLP_n',
                                                                                           'RATBC_p', 'RATBC_n',
                                                                                           'DUM_P', 'DUM_N', 'CDC_P', 'CDC_N']
@@ -65,7 +71,13 @@ LAYOUT = {
                   trunk_order=['i_p', 'i_n', 'q_p', 'q_n', '*', 'out_p', 'out_n']),
     'rfdriver': dict(wide={'VDD': 2.0, 'VSS': 2.0, 'pad_p': 2.0, 'pad_n': 2.0, 'hdrv': 2.0, 'to': 2.0, 'cp': 2.0, 'cn': 2.0,
                            't1': 0.8, 't2': 0.8, 'p3_p': 0.8, 'p3_n': 0.8, 'sfd': 1.0},
-                     rows=_rows_rfdriver, inline_trunks=True, gap=0.8),   # D2: gap 1.2 -> 0.8 (T bypass area)   # area pass 2026-11-12: 135.2k -> ~93k um2
+                     rows=_rows_rfdriver, inline_trunks=True, gap=0.8,
+                     # power rework 2026-11-28 (coordinator option 2, 74 mA VSS / 29 mA VDD at 32 C 20.9 mA/um): 3 Metal5 straps
+                     # per supply, 3 um Metal4 lanes, full-width bottom bars (VDD Metal5 edge-flush, VSS Metal4 above it) and
+                     # south edge pins where the floorplan's RAIL_rf_tx trunk and VSS plate land (LEF frame, unflipped)
+                     lane_width={'VDD': 3.0, 'VSS': 3.0},
+                     supply=dict(gap=1.0, nets={'VDD': dict(straps=[0.12, 0.47, 0.82], w=6.0, bar=('metal5', 8.0), pin=('metal5', 197.8, 257.8)),
+                                                'VSS': dict(straps=[0.155, 0.505, 0.855], w=6.0, bar=('metal4', 8.0), pin=('metal4', 167.8, 192.8))})),   # D2: gap 1.2 -> 0.8 (T bypass area)   # area pass 2026-11-12: 135.2k -> ~93k um2
 }
 
 
@@ -115,6 +127,7 @@ def generate(block, scratch, publish):
                   area_um2=rep['area_um2'],
                   area_ceiling_um2=circuits_area_ceiling(block),
                   rows=rep['rows'], trunked_nets=rep['trunked_nets'], circuit=c.summary(),
+                  supply_straps_um=rep.get('supply_straps_um'), supply_bars_um=rep.get('supply_bars_um'), supply_pins_um=rep.get('supply_pins_um'),
                   hashes={f'{block}.spice': sha(HERE / f'{block}.spice'), 'circuits.py': sha(HERE / 'circuits.py'),
                           'layoutlib.py': sha(HERE / 'layoutlib.py'), 'generate.py': sha(HERE / 'generate.py'),
                           f'{block}.gds': sha(pub / f'{block}.gds'), f'{block}.ext.spice': sha(pub / f'{block}.ext.spice')},

@@ -103,11 +103,16 @@ def frame(t, kind):
         t.box('metal5', -XE, sy * PITCH - 14, XE, sy * PITCH + 14)     # <= 30 um: no slotting (MSLOT5.1)
     for sx in (-1, 1):
         t.box('metal5', sx * XR - 10, -PITCH - 14, sx * XR + 10, PITCH + 14)
-    # gate lead: Metal4 from the gate pad to x = -8; drain lead Metal4 from x = +8 to the drain pad
-    t.vias(4, 5, -XP - 20, -2, -XP + 20, 2)
-    t.box('metal4', -XP, -2, -8, 2)
-    t.vias(4, 5, XP - 20, -2, XP + 20, 2)
-    t.box('metal4', 8, -2, XP, 2)
+    # gate lead: Metal4 from the gate pad to x = -8; drain lead Metal4 from x = +8 to the drain pad. The Metal4 / Via4
+    # landing sits on the pad's inner rim, between the GLASS opening (pad centre +- 25) and the Metal5 plate edge (+- 30),
+    # 1 um outside the opening: nothing but the pad metal under an opening (CUP.1a, precheck cup_audit 2026-11-28: the
+    # old 40 x 4 um landing and the lead reached 23 um into the opening, 180 um2 Metal4 + 250 Via4 per signal pad)
+    xi = XP - GLASS / 2 - 1.0         # 74: landing inner edge (towards the device), 1 um off the opening
+    xo = XP - PAD / 2 + 0.5           # 70.5: 0.5 um inside the Metal5 plate edge
+    t.vias(4, 5, -xi, -8, -xo, 8)
+    t.box('metal4', -xi, -2, -8, 2)
+    t.vias(4, 5, xo, -8, xi, 8)
+    t.box('metal4', 8, -2, xi, 2)
     # source lead: Metal3 from the source bus (y = -6) down to the bottom ground strip
     t.box('metal3', -2, -PITCH + 20, 2, -6)
     t.vias(3, 5, -6, -PITCH, 6, -PITCH + 20)

@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # analog/antenna_diodes.py
 import antenna_diodes as ad  # noqa: E402
 
-DIGITAL_IMAGE = 'svalbard/librelane-gf180-canary:2026.08'
+DIGITAL_IMAGE = os.environ.get('CONV_DIGITAL_IMAGE', 'svalbard/librelane-gf180-canary:2026.08')      # the canary image is gone from the machine: CONV_DIGITAL_IMAGE=svalbard/librelane-gf180-guarded:2026.11
 ANALOG_IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
 PDK = '/pdk/gf180mcuD'
 APDK = '/foss/pdks/gf180mcuD'
@@ -60,7 +60,7 @@ def docker(image, work, command, *, timeout=3600, mounts=(), entry='/bin/sh'):
             '--user', UIDGID, '-e', 'HOME=/tmp', '-e', 'OMP_NUM_THREADS=1', '-v', f'{work}:/work', '-w', '/work']
     for src, dst in mounts:
         args += ['-v', f'{src}:{dst}:ro']
-    args += ['--entrypoint', entry, image, '-c', command]
+    args += ['--entrypoint', entry, image, '-c', 'export PATH=/foss/tools/bin:$PATH; ' + command]      # guarded image: magic / netgen in /foss/tools/bin
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
 
 

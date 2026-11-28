@@ -1,5 +1,5 @@
-"""Schematic (Magic-style X devices) -> CDL for the KLayout GF180 LVS deck; antenna diodes dropped (no DIODE marker,
-so the deck does not extract them; reported separately)."""
+"""Schematic (Magic-style X devices) -> CDL for the KLayout GF180 LVS deck (m expanded, L on the 0.01 um drawn grid).
+Diode lines (antenna diodes, diode_nd2ps_03v3) pass unchanged and are compared."""
 import sys, re
 out = []
 for l in open(sys.argv[1]).read().replace('\n+', ' ').splitlines():
@@ -13,8 +13,6 @@ for l in open(sys.argv[1]).read().replace('\n+', ' ').splitlines():
                 out.append(f"M{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['w']} L={L_(p['l'])}")
             else:
                 out.append(f"R{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['r_width']} L={L_(p['r_length'])}")
-    elif t and t[0].upper().startswith('DANT'):
-        continue
     else:
         out.append(l)
 open(sys.argv[2], 'w').write('\n'.join(out) + '\n')

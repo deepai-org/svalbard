@@ -1,0 +1,133 @@
+{
+ "block": "usb_gndsw",
+ "subckt": "pt_usb_gndsw",
+ "source_hashes": {
+  "usb_gndsw.spice": "sha256:0074d16722e3da23319be542579c651acd9332c1abb06967df41d0439d7b8a88",
+  "generated/usb_gndsw.ext.spice": "sha256:68420db40932b39d631b121b3a86b5e0df3bf2de2ed05a0bc1adc60d939f6a02",
+  "generated/usb_gndsw.gds": "sha256:cf41bc094f787b59438b8d84c7212af7f3124de5ae1beba6172779e83561abad",
+  "netlists.py": "sha256:eba3b21461a0c010eafed065ddb21f5e41d431519c7944bf450f650f7b17eb92",
+  "wrx_flow.py": "sha256:3865bcc1b8db4961475af39fe57c4134bc0818aae8d56881a514a8714d571071",
+  "sims.py": "sha256:f79a1960738b82e94fd1e959bb0bf409120cec27cb5309af1e4312d078f0c635",
+  "run_family.py": "sha256:2d0742c77cdef46392503ceda0fe6540f8bbfd79c2aa2417768597d08d380a67",
+  "evidence.py": "sha256:ffd3a8e5dc147b91057153e1fa21b6af9d9c0ebe6a0097c01ded81d732145263",
+  "run_wired_rx.sh": "sha256:e198a45b7682b442875f690a7a51c4c593b33662c9eb22d03d259a84db872948"
+ },
+ "images": {
+  "analog": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+  "analog_ref": "hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3",
+  "digital": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+  "digital_tag": "svalbard/librelane-gf180-canary:2026.08",
+  "digital_note": "rebuilt canary (not byte-identical to locked 9253a51f...)"
+ },
+ "pdk": "ciel gf180mcu f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (analog image); canary /pdk/gf180mcuD tech fingerprint 9e0a3f80",
+ "tests": {
+  "safe": {
+   "state": "pass",
+   "cases": [
+    {
+     "case": "off_leak_3v63",
+     "ileak": 1.546791e-09,
+     "pass": true
+    }
+   ],
+   "notes": "Extracted netlist. off_*: rail 3.63 V, all controls low, clocks running, analog inputs 3.3 V, 0/27/85 C. stuck_on: all controls high at 3.63 V (no latch/short, current bounded). unpowered: rail via 1 Mohm, controls 0 (register isolation clamp), clocks running, pad-reachable inputs (detect TX_P/N) 3.63 V, internal analog nodes 0 V. unpowered_internal_driven is non-gating: internal RX/CTLE nodes forced to 3.63 V (only possible if the pad bypass were on with this island off) back-drive the rail through PMOS TG wells. Pad-level stress and brownout ramps are analog/pads scope."
+  },
+  "clean": {
+   "state": "pass",
+   "drc": {
+    "tool": "magic 8.3.623 drc(full)",
+    "errors": 0,
+    "klayout_gf180_on_exported_gds": {
+     "violations": 0,
+     "by_rule": {},
+     "rc": "0",
+     "lyrdb_files": 1
+    },
+    "gds_export": {
+     "magic": "8.3.678",
+     "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+     "marker_shapes": {
+      "HRES 62/0": 0,
+      "RES_MK 110/5": 0
+     },
+     "hres_ok": true
+    }
+   },
+   "lvs": {
+    "tool": "netgen 1.5.316 gf180mcuD_setup.tcl",
+    "unique_match": true,
+    "final": "Circuits match uniquely.",
+    "devices": 56
+   },
+   "extracted_nominal": {
+    "on": {
+     "v0": -1.25584e-05,
+     "v1": 0.0304354,
+     "ron_ohm": 1.7105594606741574,
+     "route_allowance_ohm": 0.30000000000000004,
+     "pass": true
+    },
+    "off": {
+     "ileak": 1.546791e-09,
+     "pass": true
+    }
+   },
+   "corner_failures": [],
+   "non_gating_failures": [],
+   "area": {
+    "size_um": [
+     52.4,
+     32.8
+    ],
+    "area_um2": 1718.7,
+    "ceiling_um2": 5000
+   }
+  },
+  "observable": {
+   "state": "open",
+   "atb_taps": [
+    "TERM_VCM through pt_termination (ATB tap there)"
+   ],
+   "status_bits": [],
+   "clock_obs": [],
+   "notes": "Taps/status are exposed at block ports; atb_tap cells, register-map entries and clk_obs hookup are added at integration (not yet available)."
+  },
+  "fallback": {
+   "state": "pass",
+   "routes": [
+    {
+     "route": "wire_board_termination",
+     "state": "pass",
+     "notes": "TERM_GND_EN low (divider mode) opens the switch; see termination"
+    }
+   ],
+   "bypass_loading_fF": null
+  }
+ },
+ "performance_vs_target": [
+  {
+   "case": "on",
+   "metric": "ron_ohm",
+   "target": "pad_usb TERM_VCM pin -> VSS grid < 3 ohm at 17.8 mA, incl. 0.3 ohm route allowance",
+   "extracted_nominal": 1.7105594606741574,
+   "schematic_nominal": 1.7103502702247193,
+   "corner_min": 1.580596508988764,
+   "corner_max": 1.8889256275280901,
+   "corners_reported": 12
+  },
+  {
+   "case": "off",
+   "metric": "ileak",
+   "target": "off leakage < 1 uA at 3.63 V",
+   "extracted_nominal": 1.546791e-09,
+   "schematic_nominal": 1.547352e-09,
+   "corner_min": 2.522773e-10,
+   "corner_max": 3.807101e-08,
+   "corners_reported": 12
+  }
+ ],
+ "corner_set": "tt/ss/ff x 22/32 C x 3.15/3.35 V (spec/tapeout-plan.md operating envelope), extracted netlist",
+ "excluded_coverage": [
+  "Passive cell: no supply pin; the safe cases are its off-state leakage at 3.63 V (case off)"
+ ]
+}

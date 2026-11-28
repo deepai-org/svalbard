@@ -349,6 +349,7 @@ module pt_analog_top_stub(
  wire CHAR_RO33_CK;
  wire CHAR_RO50_CK;
  wire CHAR_CMLDIV_CK;
+ wire TERM_GND_EN;
  wire CTLE_P;
  wire CTLE_N;
  wire ATBN_ctle_bias;
@@ -780,11 +781,13 @@ module pt_analog_top_stub(
  wire p_termination__hs_trim3 = c_term_hs_trim[3];
  assign TERM_ENABLE = 1'b0;
  assign DIFF_ENABLE = 1'b0;
+ assign TERM_GND_EN = 1'b0;
  assign HS_TERM_ENABLE = 1'b0;
  assign HS_TERM_TRIM[0] = 1'b0;
  assign HS_TERM_TRIM[1] = 1'b0;
  assign HS_TERM_TRIM[2] = 1'b0;
  assign HS_TERM_TRIM[3] = 1'b0;
+ wire p_usb_gndsw__TERM_GND_EN = TERM_GND_EN;
  wire p_rxlevel__rxlevel_en = c_rxlevel_en;
  wire p_rxlevel__rxlevel_half = c_rxlevel_half;
  assign DIV_ENABLE = 1'b0;

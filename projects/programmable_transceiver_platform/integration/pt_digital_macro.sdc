@@ -697,6 +697,11 @@ if {$PT_CHIP_NAME ne "rf" && [llength $wtx_rst_pins] < 4} {
     if {![info exists ::env(PT_SDC_LENIENT)]} { error "wtx reset synchronizer pins not found" }
 }
 if {[llength $wtx_rst_pins]} { set_false_path -to $wtx_rst_pins }
+# RFT-07 rfdriver start-up guard: its counter is cleared asynchronously by the SCLK-domain enable; a late release only
+# lengthens the >= 256 rf_tx_clk hold, so the RN recovery is not timed.
+set rg_pins {}
+foreach c [pt_cells *rfdrv_guard.cnt*] { foreach pin [get_pins -quiet -of_objects $c -filter "direction == input"] { if {[get_property $pin lib_pin_name] eq "RN"} { lappend rg_pins $pin } } }
+if {[llength $rg_pins]} { set_false_path -to $rg_pins }
 # W7-GEAR: the gear release synchronizer wgear.grs is cleared asynchronously by run (SCLK-domain decode AND rst_n); the
 # assertion through its RN -> Q arc is asynchronous by design (WSTB is stopped then); its release is timed in wstb.
 set grs_rn {}

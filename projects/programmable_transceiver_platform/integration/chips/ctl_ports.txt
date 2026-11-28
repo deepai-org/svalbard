@@ -83,7 +83,7 @@ c_txmix_sel_dac | 1 | 0 | direct | consolidation.bbfilter.tx_dac_direct |
 c_txmix_sat | 1 | 0 | direct | consolidation.txmix.sat_mode |
 c_txsum_en | 1 | 0 | (state == active) & island_on[1] | txsum.state.state | today en_eff[19]
 c_rfdriver_en | 1 | 0 | (state == active) & island_on[1] | rfdriver.state.state | today en_eff[7]
-c_rfdriver_mute | 1 | 1 | (rfdriver.mute.mute (fault-forced to 1) OR the transport mute) & island_on[1] | rfdriver.mute.mute | one mute gate, in the macro (MW-21)
+c_rfdriver_mute | 1 | 1 | (rfdriver.mute.mute (fault-forced to 1) OR the transport mute) & island_on[1] | rfdriver.mute.mute | one mute gate, in the macro (MW-21) RFT-07 (macro batch): also forced 1 for 256 rf_tx_clk cycles after c_rfdriver_en rises (start-up guard)
 c_rfdriver_bypass | 1 | 0 | direct | debug.rf_tx_bypass.rfdriver |
 c_rfdriver_g | 4 | 12 | direct | rfdriver.gain.code | field default 192 -> 12
 c_rfdriver_se | 1 | 0 | direct | rfdriver.gain.single_ended |

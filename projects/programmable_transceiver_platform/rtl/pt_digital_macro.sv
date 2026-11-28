@@ -507,6 +507,14 @@ module pt_digital_macro(
  pt_vreg_seq vreg_seq(.rst_n(rst_n), .ref_clk(ref_clk), .pll_on(ion[2]),
   .tx_bypass(f_pllvreg_config__tx_bypass), .rx_bypass(f_pllvreg_config__rx_bypass), .tx_ok(vreg_tx_ok), .rx_ok(vreg_rx_ok));
  pt_bgap_interlock bgap(.rst_n(rst_n), .sclk(spi_sclk), .bgap_ena(f_core_refchain__bgap_ena & reset_seen), .ok(bg_ok));
+ // RFT-07 (macro batch 2026-11-28): rfdriver start-up guard. The driver needs >= 2 us after its enable before TX data
+ // (start-up 1.31 us to 90 % at ss / 3.50 V). c_rfdriver_mute stays high for 256 rf_tx_clk cycles after c_rfdriver_en rises
+ // (3.2 us at the fastest DAC clock, 80 MHz halfband; 6.4 us at 40 MHz), restarts whenever the enable drops, and stays high
+ // while rf_tx_clk is stopped (no TX data exists then). rf_tx_clk, not REF_CLK: in the external-LO modes REF_IN carries the
+ // LO and its receiver is off. Enforced in hardware for every register setting (no programmable shortcut).
+ wire rfdrv_mute_dec, rfdrv_hold;
+ pt_startup_guard #(.LOG2N(8)) rfdrv_guard(.clk(rf_tx_clk_c), .rst_n(rst_n), .en(c_rfdriver_en), .hold(rfdrv_hold));
+ assign c_rfdriver_mute = rfdrv_mute_dec | rfdrv_hold;
  // CM-1 host-clock bypass outputs (HS_REF, HS_H2D): spare pins per chip, gated with the pll island like the clockmux rail.
  // pt_wired: c_clockmux_cs[1:0] (the converter-clock select is pt_rf only); pt_rf: c_cdr_fup / c_cdr_fdn (the frequency
  // loop is pt_wired only, the cdr's FUP / FDN are tied low on pt_rf). PT_CHIP 3 (benches only) keeps the original pins.
@@ -593,7 +601,7 @@ module pt_digital_macro(
   .c_txmix_sat(c_txmix_sat),
   .c_txsum_en(c_txsum_en),
   .c_rfdriver_en(c_rfdriver_en),
-  .c_rfdriver_mute(c_rfdriver_mute),
+  .c_rfdriver_mute(rfdrv_mute_dec),
   .c_rfdriver_bypass(c_rfdriver_bypass),
   .c_rfdriver_g(c_rfdriver_g),
   .c_rfdriver_se(c_rfdriver_se),
@@ -849,3 +857,13 @@ module pt_digital_macro(
  assign ct_det_clk = det_clk_q & island_on[0];   // pt_detect is on the wired_rx island
 endmodule
 `default_nettype wire
+
+// RFT-07 start-up guard: hold = 1 from the rise of en until 2^LOG2N clk cycles later; cleared asynchronously (and
+// restarted) whenever en or rst_n is low, so a stopped clock keeps hold = 1 while en = 1.
+module pt_startup_guard #(parameter integer LOG2N = 8)(input wire clk, rst_n, en, output wire hold);
+ reg[LOG2N:0] cnt;
+ wire arst_n = rst_n & en;
+ always @(posedge clk or negedge arst_n)
+  if (!arst_n) cnt <= {(LOG2N+1){1'b0}}; else if (!cnt[LOG2N]) cnt <= cnt + 1'b1;
+ assign hold = en & ~cnt[LOG2N];
+endmodule

@@ -1,0 +1,13 @@
+* NGSPICE file created from dev2.ext - technology: gf180mcuD
+
+.subckt dev2
+X0 a_246_256.t1 a_182_100# a_102_256.t0 w_n60_n60# nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X1 a_406_256.t0 a_342_100# a_246_256.t0 w_n60_n60# nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+R0 a_246_256.t0 a_246_256.t1 0.3281
+C0 a_182_100# a_342_100# 0.06237f
+C1 a_102_256.t0 w_n60_n60# 1.04691f
+C2 a_246_256.t0 w_n60_n60# 1.04691f
+C3 a_246_256.t1 w_n60_n60# 1.04691f
+C4 a_406_256.t0 w_n60_n60# 1.04691f
+.ends
+

@@ -497,7 +497,21 @@ PLATE_MIN_MA = 0.5       # every supply pin above 0.5 mA at 85 C on a plate or a
 def _plates(g, h):
     db = h['db']; um = h['um']; fu = h['fu']; man = h['man']; pdn = h['pdn']; LI = h['LI']; avoid = h['avoid']
     rep = h['rep']; cur_net = h['cur_net']; landing = h['landing']; raster = h['raster']; route = h['route']; path_rects = h['path_rects']
-    placed = h['placed']; core = h['core']; G_ = G; metal = g['metal']; live = g['live']; via_cells = h['via_cells']
+    placed = h['placed']; core = h['core']; G_ = G; metal = g['metal']; live = g['live']
+    # source = what pdn_live's flood calls pad-fed (the dead-metal removal and place lint use the same flood; kl_place's
+    # older 'live' let plates land on pieces the flood then dropped: v-rf isw_lo / obs_pre4_wire / lo_pfdcp / lo_obs_q, 2026-11-28)
+    try:
+        import pdn_live as PL
+        ly_ = g['ly']; pdn_ = g['pdn']; V_ = g['VIA']['Via4']
+        m4f = db.Region(pdn_.begin_shapes_rec(LI['Metal4'])).merged(); m5f = db.Region(pdn_.begin_shapes_rec(LI['Metal5'])).merged()
+        v4f = PL.via4_region(ly_, pdn_, V_, ly_.cell('via_'+str(V_)))
+        live = dict(live)
+        for net_ in ('VDD', 'VSS'):
+            if net_ in g['stubs']:
+                k4_, k5_ = PL.live(m4f, m5f, v4f, g['stubs'][net_]); live[net_] = {'Metal4': k4_, 'Metal5': k5_}
+    except ImportError:
+        pass
+    via_cells = h['via_cells']
     done = set(); widened = [False]
     def one(n, net, mA):
         if placed(n) is None or net not in live: return

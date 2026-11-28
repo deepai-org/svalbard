@@ -319,9 +319,9 @@ for (net, ln), reg in straps.items():
     reg = (reg & reach[net]) - avoid[ln] - (ring['VSS' if net == 'VDD' else 'VDD'] if net == 'VSS' else db.Region())
     keep = db.Region([p for p in reg.merged().each() if p.area() >= um(10.5)*um(20)])
     straps[(net, ln)] = keep
-for net_, ln_, r_ in C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP') != '1' else []:      # common.GRID_STITCH (for the packer floorplan)
+for net_, ln_, r_ in (C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP', '1') != '1' else C.GRID_STITCH_PLAN.get(CHIP, [])):      # common.GRID_STITCH (packer floorplan) / GRID_STITCH_PLAN (plan)
     if GRID_SWAP: ln_ = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}[ln_]      # stitch bars follow the horizontal layer
-    st_ = (db.Region(db.Box(*[um(v) for v in r_])) - avoid[ln_]).merged()
+    st_ = (db.Region(db.Box(*[um(v) for v in r_])) - avoid[ln_] - db.Region([q for o_, l2_ in straps if o_ != net_ and l2_ == ln_ for q in straps[(o_, l2_)].sized(um(2.5)).each()])).merged()      # never onto another net's strap (fpw-20)
     man.setdefault('grid_stitch', []).append(dict(net=net_, layer=ln_, rect=list(r_), kept_um2=round(st_.area()/1e6)))
     straps[(net_, ln_)] = (straps[(net_, ln_)] + db.Region([q for q in st_.each() if q.area() >= um(4)*um(20)])).merged()
 # digital macro supply (PDS-25 finding 1): the grid never reached the macro's PDN. Digital's macros carry horizontal Metal5
@@ -812,6 +812,28 @@ for bd in bars:
             if ln == 'Metal4' and not bd.get('merged'): nv += via_fill(barcell, VIA['Via4'], land - _v4keep, inset=0.3)
     man['island_bars'].append(dict(net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
                                    bbox=[fu(v) for v in (bd['region'].bbox().left, bd['region'].bbox().bottom, bd['region'].bbox().right, bd['region'].bbox().top)]))
+# drawn straps (common.DRAWN_STRAPS, fp-wired 2026-11-28): a short wide Metal5 strap joins two pins of one net, with a Via4
+# array onto a Metal4 end; drawn into the bar cell (so it is in the pdn obstruction), and the first end leaves the routed net
+# (pt_wired WRX-24: usb_gndsw.TERM_VCM to pad_usb.TERM_VCM <= 0.2 ohm)
+man['drawn_straps'] = []
+STRAP_DROP = set()
+for st_ in C.DRAWN_STRAPS.get(CHIP, []):
+    (ia_, pa_), (ib_, pb_) = st_['a'], st_['b']
+    A_ = pin_shapes_die(ia_, pa_); B_ = pin_shapes_die(ib_, pb_)
+    if not A_ or not B_ or barcell is None: man['drawn_straps'].append(dict(st_, error='pin missing')); continue
+    ra_ = db.Region([b for l, b in A_]).bbox(); rb_ = db.Region([b for l, b in B_]).bbox()
+    y0_, y1_ = max(ra_.bottom, rb_.bottom), min(ra_.top, rb_.top)
+    if y1_ - y0_ < um(2.0): man['drawn_straps'].append(dict(st_, error='pins do not overlap in y')); continue
+    sb_ = db.Box(min(ra_.left, rb_.left), y0_, max(ra_.right, rb_.right), y1_)
+    barcell.shapes(LI['Metal5']).insert(sb_)
+    nv_ = 0
+    for l_, b_ in B_ + A_:
+        if l_ == 'Metal4':
+            land_ = db.Region(b_) & db.Region(sb_); barcell.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(barcell, VIA['Via4'], land_, inset=0.3)
+    w_ = fu(sb_.height()); L_ = fu(sb_.width()); R_ = 0.04*L_/max(w_, 1e-3)
+    STRAP_DROP.add((ia_, pa_))
+    man['drawn_straps'].append(dict(net=st_['net'], box=[fu(sb_.left), fu(sb_.bottom), fu(sb_.right), fu(sb_.top)], via4=nv_, r_ohm_m5=round(R_, 4)))
+print('drawn straps', man['drawn_straps'])
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))
 # grid LEF: hook pieces are pins, everything else of the grid is an obstruction
 Lp = ['MACRO pt_pdn', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', '  FOREIGN pt_pdn 0 0 ;', f'  SIZE {C.DIE[2]:.3f} BY {C.DIE[3]:.3f} ;', '  SYMMETRY X Y ;']
@@ -912,6 +934,7 @@ for net, users in nets.items():
         # metal: its pins on this net leave the routed net too (fpw-3: the router bridged wiredtx VDD to the bar across the
         # bar's 0.5 um wide-metal halo, 8 RAIL_wired_tx / pdn shorts). LVS by name still checks the join.
         if bd['net'] == net and bd.get('merged') and bd.get('tie_merge'): ends = [e for e in ends if e[0] != bd['tie_merge'][0]]
+    ends = [e for e in ends if tuple(e) not in STRAP_DROP]       # drawn strap ends (DRAWN_STRAPS) are joined by drawn metal
     ends = sorted(set(ends))
     if len(ends) >= 2: NETS[net] = dict(ends=ends, cls=cls(net))
     elif users: man['single_pin_nets'].append(net)

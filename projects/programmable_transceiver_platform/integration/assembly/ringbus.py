@@ -10,7 +10,7 @@ supply cells (gf180mcu_fd_io__dvdd / __dvss), carry the IO cells' driver current
     Manhattan distance between neighbours). Sources: supply cells of that bus, ideal (0 V) at their bond pad; the core
     grid stubs (DVDD = VDD, DVSS = VSS here) are ignored, which is pessimistic. Loads: pin_currents.json avg_ma of
     debug_pads and host (VDD on DVDD, VSS on DVSS), spread evenly over the instance's bond sites (bond_map.txt).
-  * results: per segment current vs capacity; per load cell the drop vs 10 mV (MANDATE per connection); per source the
+  * results: per segment current vs capacity; per load cell the drop vs 50 mV (ring-bus limit, see DROP_MV); per source the
     current into the bus vs its Via cuts inside the bus bands (5.6 mA per cut, cuts of the supply cell between band layers).
 The M1 / M2 parts of the buses are not counted (pessimistic). The IO library's own internal metal is not checked."""
 import sys, os, json, math, re
@@ -20,7 +20,11 @@ INT = os.path.join(REPO, 'projects/programmable_transceiver_platform/integration
 K = 10.0
 J = {'Metal3': 2.09*K, 'Metal4': 2.09*K, 'Metal5': 4.5*K}
 RS = {'Metal3': 0.090, 'Metal4': 0.090, 'Metal5': 0.060}       # ohm/sq (tech LEF, as hook_em.py)
-V_CUT = 0.56*K; DROP_MV = 10.0
+V_CUT = 0.56*K
+# Ring-bus IR limit 50 mV (coordinator 2026-11-28): the pad-ring DVDD / DVSS buses feed the IO cells (bi_24t drivers /
+# receivers), whose supply tolerance is a wide 3.3 V I/O window; the 10 mV per-connection rule is the core-grid budget share
+# (spec/power-delivery.md) and does not apply to the ring. 50 mV is well inside the IO cells' tolerance.
+DROP_MV = 50.0
 IO_GDS = '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_io/gds/gf180mcu_fd_io.gds'
 LAY = {'Metal3': 42, 'Metal4': 46, 'Metal5': 81}; VIAS = {'Via3': 40, 'Via4': 41}
 SRC = {'DVDD': 'gf180mcu_fd_io__dvdd', 'DVSS': 'gf180mcu_fd_io__dvss'}
@@ -150,7 +154,9 @@ def selftest():
     bands = [('Metal5', 10.0)]; order = [f'c{i}' for i in range(8)]; seg = [100.0]*8; src = {'c0'}
     cases = [('known-good: 5 mA at the next cell', {'c1': 5.0}, 100, True),
              ('over capacity: 900 mA (cap 450)', {'c4': 900.0}, 1000, False),
-             ('IR: 200 mA four cells away', {'c4': 200.0}, 1000, False),
+             ('IR: 200 mA four cells away (240 mV > 50)', {'c4': 200.0}, 1000, False),
+             ('IR just over the limit: 45 mA four cells away (54 mV)', {'c4': 45.0}, 1000, False),
+             ('IR just under the limit: 40 mA four cells away (48 mV)', {'c4': 40.0}, 1000, True),
              ('too few source cuts: 60 mA through 5 cuts', {'c1': 60.0}, 5, False),
              ('no source on the bus', {'c1': 1.0}, 100, False)]
     nf = 0

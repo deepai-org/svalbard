@@ -25,7 +25,7 @@ To fix a pin, change the floorplan or the plate generator, rerun place, then rer
 
     ASM_DATA=/home/ubuntu/svalbard ASM_RUN=$R ./tool.sh rf bash -c "python3 /asm/ringbus.py --selftest && python3 /asm/ringbus.py rf /run --out /run/ringbus_report.md [--gate]"
 
-This checks the IO cells' DVDD and DVSS bus per net. The cross-section is the Metal3-5 bands labelled DVDD / DVSS in `gf180mcu_fd_io__bi_24t` (PDK GDS). The supply cells (`__dvdd` / `__dvss`) are ideal sources at their bond pads. The loads are debug_pads and host avg_ma from pin_currents.json, spread over their bond sites. It reports segment current against capacity, the drop at each load against 10 mV, and source current against the supply cell's Via3/4 cuts. It is pessimistic: the core-grid stubs and Metal1/2 are ignored.
+This checks the IO cells' DVDD and DVSS bus per net. The cross-section is the Metal3-5 bands labelled DVDD / DVSS in `gf180mcu_fd_io__bi_24t` (PDK GDS). The supply cells (`__dvdd` / `__dvss`) are ideal sources at their bond pads. The loads are debug_pads and host avg_ma from pin_currents.json, spread over their bond sites. It reports segment current against capacity, the drop at each load against 50 mV (a coordinator ruling: the ring feeds the IO cells, whose 3.3 V I/O supply tolerance is wide, so the core grid's 10 mV per-connection rule does not apply), and source current against the supply cell's Via3/4 cuts. It is pessimistic: the core-grid stubs and Metal1/2 are ignored.
 
 ## Per-pin limits
 

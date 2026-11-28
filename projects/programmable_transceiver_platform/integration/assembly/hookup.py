@@ -93,6 +93,75 @@ def edge_blocked(info, shapes):
     return '; '.join(out) if out else None
 
 
+DEFW = {'Metal1': .23, 'Metal2': .28, 'Metal3': .28, 'Metal4': .28, 'Metal5': .44}
+RSH = {'Metal1': .09, 'Metal2': .09, 'Metal3': .09, 'Metal4': .09, 'Metal5': .06}     # ohm/sq (tech LEF, as hook_em.py)
+
+
+def via_cuts(name):
+    """cut count of a tech via from its name: 2X2 -> 4, 4X4 -> 16, 2CUT -> 2, else 1"""
+    import re
+    m = re.search(r'_(\d)X(\d)', name)
+    if m: return int(m.group(1))*int(m.group(2))
+    return 2 if '2CUT' in name else 1
+
+
+def parse_def(deff, want):
+    """routed DEF -> {net: dict(segs [(layer, len um, width um)], vias [(via layer, x, y, cuts)])} for the nets in want"""
+    import re
+    ndr = {}; nets = {}; cur = None; rule = None; sect = None
+    for l in open(deff):
+        s_ = l.strip()
+        if s_.startswith('NONDEFAULTRULES'): sect = 'ndr'; continue
+        if s_.startswith('END NONDEFAULTRULES'): sect = None; continue
+        if sect == 'ndr':
+            m = re.match(r'- (\S+)', s_)
+            if m: rule = m.group(1); ndr[rule] = {}
+            m = re.match(r'\+ LAYER (Metal\d) WIDTH (\d+)', s_)
+            if m: ndr[rule][m.group(1)] = int(m.group(2))/1000
+            continue
+        if s_.startswith('NETS '): sect = 'nets'; continue
+        if s_.startswith('END NETS'): sect = None; continue
+        if sect != 'nets': continue
+        m = re.match(r'- (\S+)', s_)
+        if m: cur = m.group(1) if m.group(1) in want else None; (nets.__setitem__(cur, dict(rule=None, segs=[], vias=[])) if cur else None)
+        if cur is None: continue
+        m = re.search(r'NONDEFAULTRULE (\S+)', s_)
+        if m: nets[cur]['rule'] = m.group(1)
+        t = re.search(r'(?:ROUTED|NEW)\s+(Metal\d)\s+(TAPER\s+)?(.*)', s_)
+        if not t: continue
+        ln, taper, rest = t.group(1), bool(t.group(2)), t.group(3)
+        pts = re.findall(r'\(\s*(\S+)\s+(\S+)(?:\s+\S+)?\s*\)', rest); P = []; px = py = None
+        for x, y in pts:
+            x = px if x == '*' else int(x); y = py if y == '*' else int(y); P.append((x, y)); px, py = x, y
+        r_ = nets[cur]['rule']; w = DEFW[ln] if (taper or not r_) else ndr.get(r_, {}).get(ln, DEFW[ln])
+        for a, b in zip(P, P[1:]): nets[cur]['segs'].append((ln, (abs(a[0]-b[0])+abs(a[1]-b[1]))/1000, w))
+        v = re.search(r'\)\s+(Via(\d)\S*)', rest)
+        if v and P: nets[cur]['vias'].append(('Via'+v.group(2), P[-1][0]/1000, P[-1][1]/1000, via_cuts(v.group(1))))
+    return nets
+
+
+def check_hook(mA, nets_):
+    """router hook path(s) of one pin, current split evenly. Per hook: every segment within J x width, every via transition
+    (vias of one layer within 1 um in parallel) within 5.6 mA per cut, series R x current <= DROP_MV. -> (ok, reasons, mV)"""
+    if not nets_: return False, ['no routed hook'], None
+    I = mA/len(nets_); bad = []; worst = 0.0
+    for net in nets_:
+        if not net['segs'] and not net['vias']: bad.append('hook not routed'); continue
+        groups = []
+        for vl, x, y, c in net['vias']:
+            for g_ in groups:
+                if g_[0] == vl and abs(g_[1]-x) <= 1 and abs(g_[2]-y) <= 1: g_[3] += c; break
+            else: groups.append([vl, x, y, c])
+        for ln, L_, w in net['segs']:
+            if L_ > 0 and I > w*J.get(ln, J['Metal4']): bad.append(f'{ln} {w} um carries {w*J.get(ln, J["Metal4"]):.1f} < {I:.2f} mA')
+        for vl, x, y, c in groups:
+            if I > c*V_CUT: bad.append(f'{vl} {c} cut(s) carry {c*V_CUT:.1f} < {I:.2f} mA')
+        R = sum(RSH[ln]*L_/max(w, 1e-3) for ln, L_, w in net['segs']) + sum(R_CUT/g_[3] for g_ in groups)
+        worst = max(worst, I*R)
+    if worst > DROP_MV: bad.append(f'hook IR {worst:.1f} mV > {DROP_MV} mV')
+    return not bad, sorted(set(bad)), round(worst, 2)
+
+
 def check_conn(mA, rep):
     """rep: one grid_plates record. Returns (ok, [reasons], drop_mV recomputed)."""
     bad = []
@@ -144,13 +213,24 @@ def run(chip, rundir, out=None):
         if r['kind'] != 'supply' or r['net'] not in ('VDD', 'VSS') or r['inst'] in ('digital', 'host') or r['inst'] in pads or r['inst'].startswith('pad_'): continue
         k = (r['inst'], r['net'])
         if r['avg_ma'] > pins.get(k, (0,))[0]: pins[k] = (r['avg_ma'], r['pin'], r['master'])
-    res = []
+    res = []; path_ = {}
+    dd = os.path.join(rundir, 'route', 'routed.def')
+    HOOKS = parse_def(dd, {h['net'] for h in P.get('hooks', [])}) if os.path.exists(dd) else None
     for (inst, net), (mA, pin, master) in sorted(pins.items(), key=lambda kv: -kv[1][0]):
         if inst not in P['blocks']: res.append((inst, pin, net, mA, 'NOT IN RUN', 'instance not among the placed blocks (pad ring / not in this floorplan): not checked')); continue
         m = P['blocks'][inst]['master']; rep = gp.get(f'{inst}.{net}')
         if rep and rep.get('pin'): pin = rep['pin']
         shapes = MJ.get(m, {}).get('pins', {}).get(pin, [])
         v, d = verdict(mA, shapes, rep, dl.get((inst, net)))
+        if v == 'FAIL' and rep is not None and ('error' in rep or not rep.get('em_ok', True)) and not d.startswith('pin '):
+            hn = [h['net'] for h in P.get('hooks', []) if h['inst'] == inst and h['net'].split('__')[0] == net]
+            if not hn: d = 'no plate and no router hook; ' + d
+            elif HOOKS is None: v, d = 'FAIL', f'router hook (HOOKMC) {len(hn)} net(s), NOT ROUTED: unverified; ' + d
+            else:
+                ok_, why_, mv_ = check_hook(mA, [HOOKS[x] for x in hn if x in HOOKS])
+                path_[(inst, net)] = 'router NDR'
+                v, d = ('ROUTED', f'router hook {len(hn)} net(s) ({", ".join(sorted({HOOKS[x]["rule"] or "default" for x in hn if x in HOOKS}))}), {mv_} mV') if ok_ else ('FAIL', 'router hook: ' + '; '.join(why_))
+        if v == 'FIXED': path_[(inst, net)] = 'plate'
         rm = R_MAX.get((chip, inst, net))
         if rm is not None and v in ('FIXED', 'OK') and rep and 'error' not in rep:
             _, _, dr = check_conn(mA, rep); R_ = dr/mA
@@ -163,13 +243,13 @@ def run(chip, rundir, out=None):
             elif eb: v, d = 'BLOCK EDIT', f'landing corridor blocked by the block\'s own metal: {eb}; clear it or move the pin; ' + d
             else: d += ' (pin on the edge, corridor clear of block metal' + ('' if _GDS else ', GDS NOT CHECKED: no klayout') + '): top-level landing work'
         res.append((inst, pin, net, mA, v, d))
-    cnt = {k: sum(1 for x in res if x[4] == k) for k in ('FIXED', 'OK', 'BLOCK EDIT', 'FAIL', 'NOT IN RUN')}
+    cnt = {k: sum(1 for x in res if x[4] == k) for k in ('FIXED', 'ROUTED', 'OK', 'BLOCK EDIT', 'FAIL', 'NOT IN RUN')}
     lines = [f'# Supply hookup, pt_{chip}', '',
              f'Run: `{rundir}` (place level, not routed). Currents: chips/{chip}/pin_currents.json avg_ma. Limits: Metal1-4 {J["Metal4"]:.1f}, '
              f'Metal5 {J["Metal5"]:.0f} mA/um, {V_CUT:.1f} mA/cut, {DROP_MV:.0f} mV per connection. Generated by integration/assembly/hookup.py.', '',
-             f'Pins: {len(res)}. FIXED {cnt["FIXED"]}, OK {cnt["OK"]}, BLOCK EDIT {cnt["BLOCK EDIT"]}, FAIL {cnt["FAIL"]}, NOT IN RUN {cnt["NOT IN RUN"]}.', '',
+             f'Routed DEF: {"route/routed.def" if HOOKS is not None else "none (place only: router hooks unverified)"}. ' f'Pins: {len(res)}. FIXED (plate) {cnt["FIXED"]}, ROUTED (multi-cut NDR hook) {cnt["ROUTED"]}, OK {cnt["OK"]}, BLOCK EDIT {cnt["BLOCK EDIT"]}, FAIL {cnt["FAIL"]}, NOT IN RUN {cnt["NOT IN RUN"]}.', '',
              '| Verdict | Pin | mA | Addendum 1 | Detail |', '|---|---|---|---|---|']
-    order = {'BLOCK EDIT': 0, 'FAIL': 1, 'NOT IN RUN': 2, 'FIXED': 3, 'OK': 4}
+    order = {'BLOCK EDIT': 0, 'FAIL': 1, 'NOT IN RUN': 2, 'FIXED': 3, 'ROUTED': 4, 'OK': 5}
     for inst, pin, net, mA, v, d in sorted(res, key=lambda x: (order[x[4]], -x[3])):
         lines.append(f'| {v} | {inst}.{pin} ({net}) | {mA:.2f} | {"yes" if inst in ADDENDUM1.get(chip, ()) and net == "VSS" else ""} | {d} |')
     txt = '\n'.join(lines) + '\n'
@@ -195,6 +275,17 @@ def selftest():
         ('M1-only pin, no landing', 3.0, [('Metal1', [0, 0, 1.0, 30.0])], dict(mA=3.0, error='no path'), None, ('BLOCK EDIT',)),
     ]
     nf = 0
+    # router hook (third path) cases: each must FAIL except the control
+    hk = lambda segs, vias: dict(rule='HOOKMC', segs=segs, vias=vias)
+    for name, mA, net_, want in (
+            ('hook control: 3 mA, 20 um Metal4 1.2 um, one 2x2 Via4', 3.0, hk([('Metal4', 20.0, 1.2)], [('Via4', 0, 0, 4)]), True),
+            ('hook single cut at 8 mA', 8.0, hk([('Metal4', 5.0, 1.2)], [('Via4', 0, 0, 1)]), False),
+            ('hook 0.28 um wire at 8 mA', 8.0, hk([('Metal4', 5.0, 0.28)], [('Via4', 0, 0, 4)]), False),
+            ('hook IR: 3 mA over 300 um of 1.2 um Metal4', 3.0, hk([('Metal4', 300.0, 1.2)], [('Via4', 0, 0, 4)]), False),
+            ('hook not routed', 3.0, hk([], []), False)):
+        ok_, why_, mv_ = check_hook(mA, [net_])
+        st = 'pass' if ok_ == want else 'BROKEN'; nf += st != 'pass'
+        print(f'{st:6s} {name}: {"OK" if ok_ else "FAIL"} ({"; ".join(why_)}; {mv_} mV)')
     for name, mA, sh, rep, dv, want in cases:
         v, d = verdict(mA, sh, rep, dv)
         st = 'pass' if v in want else 'BROKEN'; nf += st != 'pass'

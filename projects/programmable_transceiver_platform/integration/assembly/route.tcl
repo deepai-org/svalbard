@@ -37,6 +37,7 @@ proc assign_classes {} {
       set net [get_nets -quiet $cur]
       if {$net == ""} { continue }
       if {$use_ndr && $cls == "supply"} { assign_ndr -ndr WIDE -net $cur; incr nwide }
+      if {$use_ndr && $cls == "hook" && [info exists ::MC($cur)]} { assign_ndr -ndr HOOKMC -net $cur; [[ord::get_db_block] findNet $cur] setAutoTaper 0; incr nwide; continue }
       if {$use_ndr && $cls == "hook"} {
         assign_ndr -ndr HOOK -net $cur; incr nwide
         # no taper to the 0.28 um default width at pin access: the hook keeps HOOK_W up to the pin (2213 tapered segments,
@@ -50,10 +51,16 @@ proc assign_classes {} {
   puts "NDR WIDE/HOOK $nwide nets, SPC2 $nspc nets"
 }
 # net classes
+if {[file exists /run/hookmc.txt]} { set fp_ [open /run/hookmc.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != ""} { set ::MC($n_) 1 } }; close $fp_ }
 set fp [open /run/nets.json r]; set txt [read $fp]; close $fp
 create_ndr -name WIDE -width {Metal2 1.0 Metal3 1.0 Metal4 1.0 Metal5 1.0} -spacing {Metal2 0.6 Metal3 0.6 Metal4 0.6 Metal5 0.9}   ;# 3 um could not enter the switch VISL pins
 set hw [expr {[info exists ::env(HOOK_W)] ? $::env(HOOK_W) : 1.2}]
 create_ndr -name HOOK -width "Metal2 $hw Metal3 $hw Metal4 $hw Metal5 $hw" -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6}
+# multi-cut supply hooks (hookup.py third path): 1.2 um wire on every layer, 2 x 2 cut vias (4.5 / 4 ohm, 22 mA per transition at MANDATE 2)
+set mcw [expr {[info exists ::env(HOOKMC_W)] ? $::env(HOOKMC_W) : 1.2}]
+set mcv {}
+foreach l {Via1_2X2_0_60_10_60 Via2_2X2_0_60_10_60 Via3_2X2_0_60_10_60 Via4_2X2_10_60_10_60} { foreach o {H_H H_V V_H V_V} { lappend mcv ${l}_$o } }
+create_ndr -name HOOKMC -width "Metal2 $mcw Metal3 $mcw Metal4 $mcw Metal5 $mcw" -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
 create_ndr -name LOSH -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.9} -spacing {Metal2 1.2 Metal3 1.2 Metal4 1.2 Metal5 1.2}
 create_ndr -name SPC2 -spacing {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
 set PA {-via_in_pin_bottom_layer Metal2 -via_in_pin_top_layer Metal5}

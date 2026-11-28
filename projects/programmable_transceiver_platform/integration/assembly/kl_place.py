@@ -914,8 +914,13 @@ for net, users in nets.items():
     ends = sorted(set(ends))
     if len(ends) >= 2: NETS[net] = dict(ends=ends, cls=cls(net))
     elif users: man['single_pin_nets'].append(net)
+# hooks of supply pins above PLATE_MIN_MA without an EM-clean plate (coordinator 2026-11-28, third path): router hook with the
+# multi-cut non-default rule HOOKMC (route.tcl: wider wire, 2 x 2 cut vias); checked per pin by hookup.py on the routed DEF
+_HMA = TRK.heavy(CHIP, PADS); _MC = []
 for h in man['hooks']:
+    if _HMA.get((h['inst'], h['net'].split('__')[0]), 0.0) >= TRK.PLATE_MIN_MA: _MC.append(h['net']); h['mc'] = True
     NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
+open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')      # route.tcl: these hook nets get the HOOKMC rule
 
 # ------------------------------------------------------------------------------------------- top-level antenna diodes
 # common.ANT_DIODE nets: a 2 x 2 um n+ / p-substrate diode (COMP 22/0 + Nplus 32/0, 3 x 3 contacts, Metal1, Via1, Metal2 pin) next to

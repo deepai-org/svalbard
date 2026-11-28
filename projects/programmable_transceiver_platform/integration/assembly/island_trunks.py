@@ -29,7 +29,7 @@ G = 4.0; TURN = 40.0; VIA_COST = 24.0; LCOST = {'Metal5': 1.0, 'Metal4': 1.6}
 W_MAX = 120.0
 # trunks on by default (kl_place TRUNKS=1): pt_rf rf_tx / rf_rx (RAIL_rf_tx 91.6 mA routed as a 0.5 um router net shorted into the
 # core ring band and VDD on plan-rf11-13, 2026-11-28); pt_wired rails are carried by bars for now
-TRUNK_DEFAULT = {'rf': ['RAIL_rf_tx', 'RAIL_rf_rx'], 'wired': []}
+TRUNK_DEFAULT = {'rf': ['RAIL_rf_tx'], 'wired': []}      # interim (pt_rf owner 2026-11-28): rf_rx stays router-only until the block pin change
 PATH_FACTOR = 2.5          # a trunk path longer than 2.5 x its Manhattan span + 200 um is rejected (the load stays a router leaf)
 LAYERS = ('Metal5', 'Metal4')
 # Switch on-resistance (ohm) for current sharing: isw_wired 0.124 for two (PDS-20), isw_rf 13.1 mV / 43.6 mA, isw_debug from

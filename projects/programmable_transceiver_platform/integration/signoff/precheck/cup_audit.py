@@ -8,7 +8,8 @@
 # i.e. Metal2-5 each one solid plate covering the opening, Via2-4 cuts of the reference cut size on the reference pitch
 # (no closer than its cut spacing) between two such plates; anything else (FEOL, markers, Metal1, Via1, partial or patterned metal, dummy fill) counts.
 # Also: reference shapes missing (reported, not counted), and the GUARD_RING_MK (167/5) extent.
-import pya, json
+import pya, json, time
+T0 = time.time(); LIM = int(globals().get('limit', '0'))
 LAYERS = {'COMP': (22, 0), 'Poly2': (30, 0), 'Nwell': (21, 0), 'DNwell': (12, 0), 'LVPwell': (204, 0), 'Nplus': (32, 0),
           'Pplus': (31, 0), 'Dualgate': (55, 0), 'SAB': (49, 0), 'ESD': (24, 0), 'Resistor': (62, 0), 'RES_MK': (110, 5),
           'CAP_MK': (117, 5), 'MIM_L_MK': (117, 10), 'FuseTop': (75, 0), 'Contact': (33, 0), 'Metal1': (34, 0), 'Via1': (35, 0),
@@ -74,10 +75,20 @@ def cells_of(li, reg, pb):
         if not (s & reg).is_empty(): c[it.cell().name] = c.get(it.cell().name, 0) + 1
         it.next()
     return dict(sorted(c.items(), key=lambda kv: -kv[1])[:6])
-pads = pya.Region(top.begin_shapes_rec(ly.find_layer(37, 0))); pads.merge()
+# bond openings: Pad shapes outside the seal ring (its Pad-layer frame around the die is not a bond opening)
+pads = pya.Region(); seal = pya.Region(); pit = top.begin_shapes_rec(ly.find_layer(37, 0))
+while not pit.at_end():
+    names = [ly.cell(e.cell_inst().cell_index).name for e in pit.path()] + [ly.cell(pit.cell_index()).name]
+    q = pit.shape().polygon
+    if q is not None: (seal if any(n.startswith('sealring') for n in names) else pads).insert(q.transformed(pit.trans()))
+    pit.next()
+pads.merge(); seal.merge()
 insts = [(i, i.bbox()) for i in top.each_inst()]
 rows = []
+print(f'read+setup {time.time()-T0:.0f}s, {pads.count()} openings', flush=True)
 for p in pads.each():
+    if LIM and len(rows) >= LIM: break
+    tp = time.time()
     pr = pya.Region(p); pb = pr.bbox(); cen = pb.center()
     own = [(b.area(), i) for i, b in insts if b.contains(pb.p1) and b.contains(pb.p2)]
     own = min(own, key=lambda x: x[0])[1] if own else None
@@ -86,6 +97,12 @@ for p in pads.each():
         ob = own.dbbox()
         oname = next((m['name'] for m in mani if abs(m['bbox'][0] - ob.left) < 0.05 and abs(m['bbox'][1] - ob.bottom) < 0.05), None)
         oname = oname or next((m['name'] for m in mani if m.get('master') == own.cell.name and abs(m['bbox'][0] - ob.left) < 2 and abs(m['bbox'][1] - ob.bottom) < 2), None)
+    pit = top.begin_shapes_rec_overlapping(ly.find_layer(37, 0), pb); pcells = set()
+    while not pit.at_end():
+        pcells.add(ly.cell(pit.cell_index()).name if pit.cell_index() != top.cell_index() else top.name)
+        # the cell that holds the opening shape, and its parent chain up to the top
+        pcells.add('/'.join(ly.cell(e.cell_inst().cell_index).name for e in pit.path()))
+        pit.next()
     act = {k: under(li, pb, pr) for k, li in idx.items()}
     act = {k: r for k, r in act.items() if r.area() * dbu * dbu > EPS}
     same = abs(pb.width() - rob.width()) <= 10 and abs(pb.height() - rob.height()) <= 10 and abs(pr.area() - ROP.area()) <= 0.05 * ROP.area()
@@ -108,11 +125,12 @@ for p in pads.each():
         b = r.bbox(); mv = min(b.right - pb.left, pb.right - b.left, b.top - pb.bottom, pb.top - b.bottom) * dbu
         bad[k] = dict(area_um2=round(a, 2), polygons=r.count(), bbox=um(b), clear_move_um=round(mv, 2), cells=cells_of(idx[k], r, pb))
     rows.append(dict(opening=um(pb), size_um=[round(pb.width() * dbu, 2), round(pb.height() * dbu, 2)], inst=oname,
-                     cell=own.cell.name if own else None, reference_geometry=same,
+                     cell=own.cell.name if own else None, pad_cells=sorted(pcells), reference_geometry=same,
                      layers_under={k: round(r.area() * dbu * dbu, 1) for k, r in act.items()},
                      non_stack=bad, reference_missing=missing))
+    print(f'opening {len(rows)} {own.cell.name if own else None} {time.time()-tp:.1f}s', flush=True)
 gi = ly.find_layer(167, 5); g = pya.Region(top.begin_shapes_rec(gi)) if gi is not None else pya.Region(); g.merge()
-res = dict(gds=inp, reference=dict(cell='Bondpad_5LM', opening_um=um(rob), layers={k: round(r.area() * dbu * dbu, 1) for k, r in REF.items()}),
+res = dict(gds=inp, seal_ring_pad_frames_excluded=seal.count(), reference=dict(cell='Bondpad_5LM', opening_um=um(rob), layers={k: round(r.area() * dbu * dbu, 1) for k, r in REF.items()}),
            openings=len(rows), openings_with_non_stack=sum(1 for r in rows if r['non_stack']), pads=rows,
            guard_ring_mk=dict(polygons=g.count(), area_um2=round(g.area() * dbu * dbu), bbox=um(g.bbox())))
 json.dump(res, open(out, 'w'), indent=1)

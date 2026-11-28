@@ -25,7 +25,7 @@ precheck/run_precheck.sh <abs filled gds> pt_chip_top <new workdir> 4 && python3
 | `env.sh`, `kl.sh` | tool image and PDK deck locations; KLayout 0.30.9 batch wrapper (mounts the run directory as `/run`) |
 | `fill/` | `run_fill.sh` (shuttle PDK `fill_all.rb`, unmodified, plus a COMP seam pass in `fill_wrap.rb`), `keepout.py` + `keepouts.json` (marker boxes by master), `fill_in_blocks.py` |
 | `drc/` | `run_drc.sh` (one deck selection), `run_all.sh` (density, antenna, main), `locate.py`, `count_lyrdb.py` |
-| `lvs/` | `gen_netlist.py` (reference from the chip conn, black boxes), `top_lvs.py` (metal extraction, compare by topology and by name), `fixture.py` + `run_controls.sh` (routed-fixture proof with three broken variants) |
+| `lvs/` | `gen_netlist.py` (reference from the chip conn, black boxes), `top_lvs.py` (metal extraction, compare by topology and by name), `fixture.py` + `run_controls.sh` (routed-fixture proof with three broken variants), `top_lvs_bb.py` + `run_top_lvs_bb.sh` (black-box-pin-accurate LVS with power pins, below) |
 | `precheck/` | `run_precheck.sh` (live shuttle precheck), `summarise.py`, block-level matrix scripts (`block_drc.py`, `block_lvs.py`, `deck_negctl.py`, `gds_cell_xor.py`, `lib_compare.py`, `model_compare.py`, `magic_drc.tcl`) |
 
 ## Fill and keep-outs
@@ -107,3 +107,22 @@ current layout is running. `pt_wired`: fill + density only (every global rule pa
 5. Whether wafer.space accepts PMNDMY / IND_MK keep-outs is unanswered.
 6. `PDK_LIVE` in `env.sh` points at the deck copy of the gap check (identical files); the complete 792ef67 tree is
    `scratch/integration/signoff-run/pc/pdk`. Nothing under `scratch/` survives a cleanup; the rebuild is above.
+
+## Black-box-pin-accurate top LVS (`lvs/run_top_lvs_bb.sh`)
+
+```
+SIGNOFF_CHIP=rf|wired lvs/run_top_lvs_bb.sh <assembly run dir> <out dir> [controls]     # BRIDGE=l/d:x1,y1,x2,y2 with controls
+```
+Exit 0 only if the layout passes (and with `controls`, both negative controls are detected); `<out>/summary.json` holds
+`pass`, the GDS sha256, `findings_by_kind` and the control verdicts, `<out>/pos/lvs_bb.json` every finding with its location.
+The reference is the run's own `lvs/pt_chip_top.ref.spice` (same tree as the GDS), else `gen_netlist.py`.
+
+Every direct child of the top cell (blocks, pad macros, provider pad-ring cells) is a black box whose pins are its labelled
+nets touched from above, power pins included; Metal1-5 / Via1-4 / MIM top are extracted through every cell. Expectations:
+manifest instances by the reference pin names; provider ring rails DVDD/VDD -> VDD, DVSS/VSS -> VSS; masters with no
+supply pins in the reference (`pt_digital_macro`) have their VDD/VSS labels expected on chip VDD/VSS (untouched = missing).
+Findings: short (with a locator: the shapes and pin contacts where the two nets meet), open (every piece), internal (top
+wire on unlabelled block metal, with the contact), joined (two pins joined inside a block; inductor / tank DC joins
+accepted), missing, supply pad count. One accepted internal landing by name, VSS only: pad_wire_tx DNV0/1.SUB and
+DPV0/1.SUB (substrate taps without VSS text, risk PAD-15); its negative controls are asserts in the script.
+Negative controls: `controls` swaps txsum VDD/VSS in the reference and draws a `BRIDGE` box; both must fail.

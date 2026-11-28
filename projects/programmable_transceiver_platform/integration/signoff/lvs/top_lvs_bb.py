@@ -35,6 +35,13 @@ RAILCELLS = ['gf180mcu_fd_io__*', '5LM_METAL_RAIL*']
 RAILMAP = dict(x.split('=') for x in G.get('railmap', 'DVDD=VDD,DVSS=VSS,VDD=VDD,VSS=VSS').split(','))
 DC_JOINED = {'pt_lna_deg': [('A', 'B')], 'pt_lna_ind': [('A', 'B')], 'pt_lc_qvco5': [('IN', 'IP'), ('QN', 'QP')]}
 UM = 1e-3
+# internal landings accepted by name, on one net only: pad_txpad p+ substrate taps without the VSS text (global substrate,
+# no DNWELL in the cell; risk PAD-15, post-tapeout label fix). Anything else, or the same pin on another net, stays a finding.
+INTERNAL_OK = {('VSS', 'pad_wire_tx', frozenset({'DNV0.SUB', 'DNV1.SUB'})), ('VSS', 'pad_wire_tx', frozenset({'DPV0.SUB', 'DPV1.SUB'}))}
+def internal_ok(net, inst, lab): return (net, inst, frozenset(lab)) in INTERNAL_OK
+assert internal_ok('VSS', 'pad_wire_tx', ['DNV0.SUB', 'DNV1.SUB'])                    # negative controls of the exemption
+assert not internal_ok('VDD', 'pad_wire_tx', ['DNV0.SUB', 'DNV1.SUB'])
+assert not internal_ok('VSS', 'pad_wire_tx', ['DNV0.SUB']) and not internal_ok('VSS', 'por', [])
 SUPPLY = ('VDD', 'VSS')
 IMPLICIT_SUPPLY_MASTERS = set(filter(None, G.get('implicit_supply', 'pt_digital_macro').split(',')))
 
@@ -228,6 +235,7 @@ for net in nets:
     internal = []
     for pr, nm, lab, e in ps:
         if e or not instname[pr.subcircuit().id()][1]: continue
+        if len(exp) == 1 and internal_ok(next(iter(exp)), nm, lab): res.setdefault('internal_accepted', []).append(f'{nm}.{"|".join(lab)}'); continue
         sh = l2n.shapes_of_pin(pr, db.ICplxTrans())
         loc = [(LID[k], ub(v.bbox())) for k, v in sh.items() if k in LID and not v.is_empty()][:3]
         internal.append(dict(pin=f'{nm}.{("|".join(lab)) or "unlabelled"}', contact_um=loc))

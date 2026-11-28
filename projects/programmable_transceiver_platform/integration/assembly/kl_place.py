@@ -235,7 +235,17 @@ for bd in ([] if getattr(C, 'ISLAND_BARS_OFF', False) else C.ISLAND_BARS.get(CHI
         # only the block ties (not the listed cells' VISL plates: growing those reached the isw VDD plate, fpw-9 RAIL_wired_tx
         # joined VDD), and never within 2.5 um of other-net Metal5
         br_ = (tie_.sized(um(3.0), 0) & reg.sized(um(3.0), 0)) - other.sized(um(2.5)) - (blkmetal['Metal5'] - tie_.sized(um(3.0), 0)).sized(um(2.5))
-        reg = (reg + br_.snapped(10, 10)).merged()      # manufacturing grid (fpw-10: DRT-0416 off-grid BAR0 shape)
+        # as 4 um tabs every 20 um (fpw-16 preroute: a full-height bridge merged the bar with wiredtx's 29.65 um east column into
+        # Metal5 wider than 30 um, MSLOT5.1, and its ends left 0.2 um notches, MT.2a); tab edges on the bar's own y edges
+        bb_ = br_.bbox(); tabs_ = db.Region()
+        y_ = bb_.bottom + um(2.0)
+        while y_ + um(4.0) <= bb_.top - um(2.0):
+            tabs_.insert(db.Box(bb_.left, y_, bb_.right, y_ + um(4.0))); y_ += um(20.0)
+        # between the tabs the bar keeps 2.5 um off the block's Metal5 and the tie strip is not drawn (fpw-17 preroute: a 0.2 um
+        # tie-to-bar gap between tabs = MT.2a x 29)
+        tb_ = (br_ & tabs_).snapped(10, 10)
+        blk5_ = blkmetal['Metal5'] & db.Region(bb_.enlarged(um(5.0), um(5.0)))
+        reg = ((reg - tie_ - (blk5_.sized(um(2.5)) - tb_.sized(um(0.6), 0))) + tb_).merged()
     for i_, p_ in bd['vias']:       # the bar keeps 3 um off the listed cells' other pins (PG / EN joined RAIL_wired_cap, 2026-11-24)
         for pn_ in MJ.get(man['blocks'][i_]['master'], {}).get('pins', {}):
             if pn_ != p_ and pn_ not in ('VDD', 'VSS'):

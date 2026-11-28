@@ -31,8 +31,12 @@ PORT_DIODE = 12.0      # um^2 antenna diode on every gate-only control port (ASM
 PORT_DIODE_SKIP = {'lo_p', 'lo_n'}   # txmix LO pins: driven ~0.1 mm from pt_lo_txbuf (LO-ASM-4); keep the GHz node light
 ANALOG_PREFIX = ('lo', 'in', 'out', 'pad', 'bb', 'dac', 'rf', 'atb', 'ib', 'sum', 'i_', 'q_')   # analog signal ports: no diode
 
-DIGITAL_IMAGE = 'svalbard/librelane-gf180-canary:2026.08'
-PDK = '/pdk/gf180mcuD'
+import os
+# RFTX_IMAGE: the pinned canary image is not on every machine; the project KLayout image carries Magic 8.3.678 / netgen
+# with the same PDK (open_pdks f6eeac7) under /foss/pdks (coordinator 2026-11-28: accepted, version recorded in the report)
+DIGITAL_IMAGE = os.environ.get('RFTX_IMAGE', 'svalbard/librelane-gf180-canary:2026.08')
+PDK = '/foss/pdks/gf180mcuD' if 'RFTX_IMAGE' in os.environ else '/pdk/gf180mcuD'
+_SH = 'export PATH=$PATH:/foss/tools/bin PDK_ROOT=/foss/pdks; ' if 'RFTX_IMAGE' in os.environ else ''
 GRID = 0.005
 
 
@@ -44,7 +48,7 @@ def docker_magic(work, script, timeout=1800):
     work = Path(work).resolve()
     cmd = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '3', '--memory', '6g',
            '--entrypoint', '/bin/sh', '-v', f'{work}:/work', '-w', '/work', DIGITAL_IMAGE,
-           '-c', f'magic -dnull -noconsole -rcfile {PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}']
+           '-c', _SH + f'magic -dnull -noconsole -rcfile {PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}']
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     (Path(work) / (script + '.log')).write_text(r.stdout + r.stderr)
     r.check_returncode()
@@ -55,7 +59,7 @@ def docker_netgen(work, layout_spice, layout_cell, source_spice, source_cell, re
     work = Path(work).resolve()
     cmd = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '3', '--memory', '6g',
            '--entrypoint', '/bin/sh', '-v', f'{work}:/work', '-w', '/work', DIGITAL_IMAGE,
-           '-c', f'netgen -batch lvs "{layout_spice} {layout_cell}" "{source_spice} {source_cell}" '
+           '-c', _SH + f'netgen -batch lvs "{layout_spice} {layout_cell}" "{source_spice} {source_cell}" '
                  f'{PDK}/libs.tech/netgen/gf180mcuD_setup.tcl {report}']
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     (Path(work) / (report + '.log')).write_text(r.stdout + r.stderr)
@@ -237,8 +241,14 @@ def pin_list(d):
 
 
 def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=None,
-          lane_width=None, gap=1.2, lane_order=None, trunk_order=None, inline_trunks=False):
-    """Generate layout for ``circuit`` in ``work`` (must be empty). Returns report dict."""
+          lane_width=None, gap=1.2, lane_order=None, trunk_order=None, inline_trunks=False, supply=None, multi_escape=None):
+    """Generate layout for ``circuit`` in ``work`` (must be empty). Returns report dict.
+
+    supply (inline mode only; rfdriver power rework 2026-11-28): {'nets': {net: dict(straps=[x fractions], w=strap width,
+    bar=(layer, width), pin=(layer, x0, x1))}, 'gap': um}. Each supply net gets vertical Metal5 straps at the given fractions
+    of the row width (instead of one trunk), a Via4 onto every row lane it crosses, and a full-width bar along the bottom
+    edge: the first listed net's bar is the bottom-most (Metal5, edge-flush), the next sits above it (Metal4); a net on a
+    Metal4 bar gets an edge pin of Metal4 down through the band below it. Ports of supply nets are labelled on their pins."""
     work = Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
     if list(work.glob('*.mag')):
@@ -335,7 +345,8 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
         for name in row:
             for _, net, _ in pin_list(byname[name]):
                 row_of.setdefault(net, set()).add(ri)
-    trunked = [n for n in nets if n in ports or len(row_of[n]) > 1]
+    SUP = (supply or {}).get('nets', {})
+    trunked = [n for n in nets if (n in ports or len(row_of[n]) > 1) and n not in SUP]
     # trunk bank on the left (ports first, in port order)
     tx, x = {}, 0.0
     torder = list(trunk_order or [])
@@ -366,12 +377,43 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
             xpos[name] = ox
             cx = ox + L['right'] + gap
         xposs.append((xpos, cx))
+    MULTI = multi_escape or {}          # {net: every k-th S/D column}: extra Metal3 risers from the device strap to the lane
+
+    def risers(ri):
+        """[(x, net, device, term)] extra S/D risers in row ri (RFT-07: a 96-finger tail's source current no longer runs
+        along one Metal2 strap to a single escape); skipped where another net's escape is within 1.2 um"""
+        xpos = xposs[ri][0]; out = []
+        esc = [(xpos[n] + local[n]['esc'][t], nn) for n in rows[ri] for t, nn, _ in pin_list(byname[n])]
+        for n in rows[ri]:
+            for t, nn, _ in pin_list(byname[n]):
+                if nn not in MULTI or t not in ('S', 'D'):
+                    continue
+                cols = local[n]['pins'][t]['cols']
+                for i, c_ in enumerate(cols):
+                    if i % MULTI[nn]:
+                        continue
+                    x = xpos[n] + c_[0]; wr = min(rw(nn), 0.6)
+                    ok = all(abs(x - ex) >= (wr + rw(en)) / 2 + 0.5 for ex, en in esc if en != nn)
+                    ok = ok and all(abs(x - ox_) >= 0.6 + 0.5 for ox_, on_, _, _ in out if on_ != nn)
+                    if ok:
+                        out.append((x, nn, n, t))
+        return out
+    RIS = {}
+
     def esc_xs(ri, net):
         xpos = xposs[ri][0]
-        return [xpos[n] + local[n]['esc'][t] for n in rows[ri] for t, nn, _ in pin_list(byname[n]) if nn == net]
+        if ri not in RIS: RIS[ri] = risers(ri)
+        return [xpos[n] + local[n]['esc'][t] for n in rows[ri] for t, nn, _ in pin_list(byname[n]) if nn == net] + \
+               [x for x, nn, _, _ in RIS[ri] if nn == net]
+    strap_x = {}
+    if SUP:
+        assert inline_trunks, 'supply straps need inline_trunks'
+        x_lo = bank_right; x_hi = max(cx for _, cx in xposs)
+        for net, o in SUP.items():
+            strap_x[net] = [snap(x_lo + f * (x_hi - x_lo)) for f in o['straps']]
     if inline_trunks:
         tx = {}
-        placed_tr = []   # (x, w, rmin, rmax)
+        placed_tr = [(x, SUP[n]['w'], 0, len(rows) - 1) for n, xs in strap_x.items() for x in xs]   # (x, w, rmin, rmax)
         def span(net):
             rs = sorted(row_of[net]); return (0 if net in ports else rs[0]), rs[-1]
         for net in sorted(trunked, key=lambda n: (-(span(n)[1] - span(n)[0]), n)):
@@ -406,7 +448,7 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
         if inline_trunks:
             iv = {}
             for net in row_nets:
-                xs = esc_xs(ri, net) + ([tx[net]] if net in tx else [])
+                xs = esc_xs(ri, net) + ([tx[net]] if net in tx else []) + strap_x.get(net, [])
                 iv[net] = (min(xs), max(xs))
             tracks = []   # [nets, right_end, width]
             for net in sorted(row_nets, key=lambda n: (iv[n][0], n)):
@@ -431,6 +473,22 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
         cursor_y = ly - 0.4
 
     width = max(r['right'] for r in rowinfo) + 1.0
+    bars = {}
+    if SUP:
+        g = supply.get('gap', 1.0)
+        if supply.get('stack', False):
+            # stacked mode: every bar starts at the bottom edge (different layers); the Metal4 bar is the tallest so a
+            # Metal5 strap of its net can land on it above the Metal5 bars of the other nets
+            hb = max(o['bar'][1] for o in SUP.values()); yb = cursor_y - g - hb
+            for net, o in SUP.items():
+                bars[net] = (o['bar'][0], yb, yb + o['bar'][1])
+            cursor_y = yb
+        else:
+            yb = cursor_y - g
+            for net in reversed(list(SUP)):           # last listed net sits highest
+                layer, bw = SUP[net]['bar']
+                bars[net] = (layer, yb - bw, yb); yb -= bw + g
+            cursor_y = yb + g
     height_bottom = cursor_y
     # --- paint ----------------------------------------------------------
     cmds = ['crashbackups stop', f'load {circuit.name}_hier', 'units microns']
@@ -488,14 +546,27 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
                 P.via(ex, y, 2, 3, w=w, h=pin.get('w', 0.4) if term in ('S', 'D') else (min(w, 1.0) if term in ('A', 'B') and 'x0' in pin else 0.4))
                 P.vwire('metal3', ex, y, ly, w)
                 P.via(ex, ly, 3, 4, w=w, h=lw[net])
+        # extra S/D risers (multi_escape): via2 on the device strap, Metal3 down to the lane, via3 onto it
+        if ri not in RIS: RIS[ri] = risers(ri)
+        for x_, net, n_, t_ in RIS[ri]:
+            P.net = net
+            pin = local[n_]['pins'][t_]; y_ = R['oy'] + pin['y']; ly_ = lanes[(ri, net)]; w_ = min(rw(net), 0.6)
+            P.via(x_, y_, 2, 3, w=w_, h=pin['w'])
+            P.vwire('metal3', x_, y_, ly_, w_)
+            P.via(x_, ly_, 3, 4, w=w_, h=lw[net])
         # lanes for this row
         for (rj, net), ly in lanes.items():
             P.net = net
             if rj != ri:
                 continue
             xs = [R['xpos'][n] + local[n]['esc'][t] for n in R['names']
-                  for t, nn, _ in pin_list(byname[n]) if nn == net]
-            if net in tx:
+                  for t, nn, _ in pin_list(byname[n]) if nn == net] + [x for x, nn, _, _ in RIS.get(ri, []) if nn == net]
+            if net in strap_x:
+                sx = strap_x[net]
+                P.hwire('metal4', min(xs + sx), max(xs + sx), ly, lw[net])
+                for x_ in sx:
+                    P.via(x_, ly, 4, 5, w=SUP[net]['w'], h=lw[net])
+            elif net in tx:
                 P.hwire('metal4', min(xs + [tx[net]]), max(xs + [tx[net]]), ly, lw[net])
                 P.via(tx[net], ly, 4, 5, w=min(tw[net], 2.0) if tw[net] > 0.44 else 0.4, h=lw[net])
             elif max(xs) > min(xs):
@@ -510,6 +581,29 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
             y_hi = y_lo + 1.5
         P.net = net
         P.vwire('metal5', tx[net], y_lo, y_hi, tw[net])
+    x_l = min(R['xpos'][n] + local[n]['bbox'][0] for R in rowinfo for n in R['names'])
+    pin_rect = {}
+    for net, o in SUP.items():
+        P.net = net
+        layer, b0, b1 = bars[net]
+        P.rect(layer, x_l, b0, width - 1.0, b1)
+        ys = [y for (ri, n), y in lanes.items() if n == net]
+        m5top = max([bb[2] for nn, bb in bars.items() if nn != net and bb[0] == 'metal5'] + [b0])
+        for x_ in strap_x[net]:
+            # straps as plain rectangles (vwire adds w/2 end caps, which reached the other net's bar)
+            top_ = max(ys) + lw[net] / 2
+            if layer == 'metal5':
+                P.rect('metal5', x_ - o['w'] / 2, b0, x_ + o['w'] / 2, top_)
+            else:
+                lo_ = m5top + 1.0 if supply.get('stack', False) else b0
+                P.rect('metal5', x_ - o['w'] / 2, lo_, x_ + o['w'] / 2, top_)
+                P.via(x_, (lo_ + b1) / 2, 4, 5, w=o['w'], h=b1 - lo_)
+        pl, p0, p1 = o['pin']
+        if pl != layer:
+            raise ValueError('pin layer must be the bar layer')
+        if layer == 'metal4' and not supply.get('stack', False):
+            P.rect('metal4', x_l + p0, height_bottom, x_l + p1, b1)      # edge pin down through the bands below
+        pin_rect[net] = (x_l + p0, height_bottom, x_l + p1, height_bottom + 3.0)
     P.net = None
     # antenna diodes (KLayout ANT.16): gate-only partial nets with long M2-M5 get an N+/Psub diode
     # (with its own substrate tap) under their own M3-M5 wire; returned as 'antenna_diodes'.
@@ -539,11 +633,16 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
     P.cmds += dcmds
     cmds += P.cmds
     for i, port in enumerate(ports, 1):
+        if port in pin_rect:
+            a0, a1, a2, a3 = pin_rect[port]; xm = (a0 + a2) / 2
+            cmds += [f'box values {snap(xm - 0.2)} {snap(a1)} {snap(xm + 0.2)} {snap(a1 + 0.6)}',
+                     f"label {port} FreeSans 0.3 0 0 0 c {SUP[port]['pin'][0]}", f'port make {i}']
+            continue
         x = tx[port]
         cmds += [f'box values {snap(x - 0.2)} {snap(top_edge - 0.6)} {snap(x + 0.2)} {snap(top_edge)}',
                  f'label {port} FreeSans 0.3 0 0 0 c metal5', f'port make {i}']
     for net in nets:
-        if net in ports:
+        if net in ports or net in SUP:
             continue
         (ri, y), = [min(((r, yy) for (r, n), yy in lanes.items() if n == net), key=lambda t: t[0])]
         if net in tx:
@@ -574,5 +673,5 @@ def build(circuit, work, *, wide=None, row_width=160.0, rows=None, trunk_width=N
                   for R in rowinfo for n in R['names']}
     (work / 'placements.json').write_text(json.dumps(placements, indent=1))
     return dict(cell=flat, rows=rows, bbox_um=bbox, area_um2=round(area, 1), drc_count=drc,
-                trunk_x_um=tx, trunked_nets=len(tx), primitives={cells[k]: list(k) for k in keys},
+                trunk_x_um=tx, trunked_nets=len(tx), supply_straps_um=strap_x, supply_bars_um=bars, supply_pins_um=pin_rect, primitives={cells[k]: list(k) for k in keys},
                 antenna_diodes=diodes)

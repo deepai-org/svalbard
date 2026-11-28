@@ -53,6 +53,12 @@ expect('macro supply open', lambda r: edit(r, 'place.log', lambda t: t.replace('
 expect('lvs real short', lvs_short, {'lvs_name': 'fail'})
 expect('lvs stale', stale, {'lvs_name': 'fail'})
 expect('padsup fail', lambda r: edit(r, 'lvs/padsup.log', lambda t: t.replace('PAD SUPPLY OK', 'PAD SUPPLY FAIL')), {'padsup': 'fail'})
+# island-rail pad pin with its rail cut (log level; the GDS-level rail-cut evidence is in check_padsup.py's header):
+# the pin line turns to NOT REACHED while the summary still says OK, and signoff must fail on the line
+if 'ok (island rail' in open(r0 + '/lvs/padsup.log').read():
+    import re as _re
+    expect('padsup island cut', lambda r: edit(r, 'lvs/padsup.log', lambda t: _re.sub(r'ok \(island rail[^\n]*', 'ISLAND RAIL NOT REACHED / NOT FED (selftest cut)', t, count=1)), {'padsup': 'fail'})
+    expect('padsup neg missed', lambda r: edit(r, 'lvs/padsup.log', lambda t: t.replace('NEG DETECTED', 'NEG MISSED')), {'padsup': 'fail'})
 expect('check_conn fail', lambda r: edit(r, 'check_conn.json', lambda t: t.replace('"pass_": true', '"pass_": false')), {'check_conn': 'fail'})
 expect('shortcheck join', lambda r: edit(r, 'shortcheck.json', lambda t: t.replace('"vdd_vss_one_net": false', '"vdd_vss_one_net": true')), {'shortcheck': 'fail'})
 expect('grid VDD/VSS join', gc_join, {'grid_conn': 'fail'})

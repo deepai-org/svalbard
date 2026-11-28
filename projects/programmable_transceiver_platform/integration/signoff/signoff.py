@@ -157,7 +157,12 @@ def c_padsup():
     def rr(): os.makedirs(RUN + '/lvs', exist_ok=True); sh(TOOL('1', 'python3', '/asm/check_padsup.py'), p)
     src = need(p, rr if os.path.isfile(s) else None, 'padsup')
     t = open(p).read(); ok = 'PAD SUPPLY OK' in t
-    return dict(gates={'PAD SUPPLY OK': ok and 'PAD SUPPLY FAIL' not in t},
+    # per-line verdicts too (not only the summary line): an island-rail pin not fed, a tie off grid, a broken float
+    # exception or a missed negative control fails even if the summary line says OK
+    badl = [l for l in t.split('\n') if re.search(r'ISLAND RAIL NOT REACHED|NOT ON GRID|FLOAT EXCEPTION VIOLATED|NEG MISSED', l)]
+    isl = 'island rail' in t
+    return dict(gates={'PAD SUPPLY OK': ok and 'PAD SUPPLY FAIL' not in t, 'no failing pin line': not badl,
+                       'island negative control detected': (not isl) or 'NEG DETECTED' in t},
                 info={'pins ok': len(re.findall(r' ok$', t, re.M)), 'pins not ok': [l for l in t.split('\n') if re.match(r'^pad\S* \S+ \S+ (?!ok)', l)]},
                 src=src + ' lvs/padsup.log')
 

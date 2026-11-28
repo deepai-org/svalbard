@@ -30,6 +30,7 @@ W_MAX = 120.0
 # trunks on by default (kl_place TRUNKS=1): pt_rf rf_tx / rf_rx (RAIL_rf_tx 91.6 mA routed as a 0.5 um router net shorted into the
 # core ring band and VDD on plan-rf11-13, 2026-11-28); pt_wired rails are carried by bars for now
 TRUNK_DEFAULT = {'rf': ['RAIL_rf_tx'], 'wired': []}      # interim (pt_rf owner 2026-11-28): rf_rx stays router-only until the block pin change
+# TRUNK_SPINE=1: branches start from trunk metal already drawn (shared spine); default: each load from the bar (better on plan-rf17)
 PATH_FACTOR = 2.5          # a trunk path longer than 2.5 x its Manhattan span + 200 um is rejected (the load stays a router leaf)
 LAYERS = ('Metal5', 'Metal4')
 # Switch on-resistance (ohm) for current sharing: isw_wired 0.124 for two (PDS-20), isw_rf 13.1 mV / 43.6 mA, isw_debug from
@@ -268,6 +269,16 @@ def build(g, mode='trunks'):
         src_land = {s: L for s in sws for L in [landing(s, net)] if L}
         loads = {n: dict(L, mA=mA) for n, mA in S['loads'].items() if placed(n) for L in [landing(n, net)] if L}
         scale = max(1.0, S['design']/max(1e-9, sum(S['loads'].values())))      # never below the loads' own figures
+        # TRUNK_HALO (um, default 8 = the no-route-over halo): beside its OWN island's no-route-over loads the trunk may come
+        # this close (never over them); other blocks' metal and the load's own other-net metal keep their clearances
+        halo_ = float(g['os'].environ.get('TRUNK_HALO', '8'))
+        if halo_ < 8.0:
+            for n_, L_ in loads.items():
+                if man['blocks'].get(n_, {}).get('master') not in C.NO_OVER: continue
+                bb_ = L_['bbox']; ring_ = db.Region(bb_.enlarged(um(8), um(8))) - db.Region(bb_.enlarged(um(halo_), um(halo_)))
+                for ln in LAYERS:
+                    oth_ = cell_m(n_, ln) - L_['same'][ln]
+                    allowed[ln] = (allowed[ln] + (ring_ - other_obstacles(n_, bb_, ln) - oth_.sized(um(2.5)) - taken[ln].sized(um(3)))).merged()
         A_land = {}
         for ln in LAYERS:
             la = db.Region()
@@ -304,7 +315,8 @@ def build(g, mode='trunks'):
             for n in sorted(width, key=lambda k: -width[k]):
                 L = loads.get(n) or src_land.get(n)
                 tgt = {ln: raster(L['tgt'][ln] if n in loads else L['same'][ln]) for ln in LAYERS}
-                srcm = {ln: raster(src0[ln]) & ~tgt[ln] for ln in LAYERS}
+                # shared spine (2026-11-28): a branch may start from trunk metal already drawn (largest load first = the spine)
+                srcm = {ln: raster((src0[ln] + (tr[ln] if g['os'].environ.get('TRUNK_SPINE') == '1' else db.Region())).merged()) & ~tgt[ln] for ln in LAYERS}
                 P = None
                 for W in (width[n], max(3.0, width[n]/2), max(3.0, width[n]/4)):
                     near = {ln: ((L['carve'][ln] + L['tgt'][ln] + src_zone[ln]).sized(um(W/2+8)) & A_land[ln]) for ln in LAYERS}
@@ -321,7 +333,8 @@ def build(g, mode='trunks'):
                 for ln in LAYERS: tr[ln] += rr[ln] & A_land[ln]
                 pathlen[n] = dict(um=round(G*len(P)), m4_um=round(G*sum(1 for q in P if q[0] == 'Metal4')))
             for ln in LAYERS:
-                t_ = tr[ln].merged().sized(-um(0.6)).sized(um(0.6)).merged()      # no sliver under 1.2 um
+                cv_ = sum((L_['carve'][ln] for L_ in loads.values()), db.Region())
+                t_ = (tr[ln].merged().sized(-um(0.6)).sized(um(0.6)) + ((tr[ln] & cv_).sized(-um(0.22)).sized(um(0.22)) if g['os'].environ.get('TRUNK_NECK') == '1' else db.Region())).merged()      # no sliver under 1.2 um, except pin-wide necks (>= 0.44 um, Metal5 min) inside a landing corridor
                 tr[ln] = t_
             # keep what is joined to the source (through either layer)
             seed5 = src0['Metal5']; seed4 = src0['Metal4']; k5 = tr['Metal5'].interacting(seed5); k4 = tr['Metal4'].interacting(seed4)
@@ -372,7 +385,7 @@ def build(g, mode='trunks'):
 
 def solve(np, sp, spl, db, um, tr, vias, sws, src_land, own_bar, loads, scale, man):
     """two-layer resistive mesh of the trunk (2 um cells); switches as nodes behind R_SW; loads at design current"""
-    g = 2.0; GU = um(g)
+    g = 1.0; GU = um(g)      # 1 um cells: narrow landings (1-3 um pins) are seen
     cond = {'Metal5': (tr['Metal5'] + (own_bar['region'] if own_bar else db.Region())).merged(), 'Metal4': tr['Metal4'].dup()}
     for s, L in src_land.items():
         for ln in LAYERS: cond[ln] += L['same'][ln]

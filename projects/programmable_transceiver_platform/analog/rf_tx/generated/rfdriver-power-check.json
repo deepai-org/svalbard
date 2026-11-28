@@ -1518,5 +1518,53 @@
     "atb_cm_V": 3.2764
    }
   }
+ },
+ "k2nofeed": {
+  "netlist": "generated/cand/k2_nofeed.rc.spice",
+  "droop_mV": 0.0,
+  "results": {
+   "drv_a300": {
+    "input_mVpk_diff": 299.976,
+    "pad_fund_mVpk_diff": 287.795,
+    "pad_dBm_50ohm": -0.82,
+    "voltage_gain": 0.9594,
+    "supply_mA": 53.528,
+    "atb_bias_V": 0.9577,
+    "atb_pre_V": 2.6434,
+    "atb_cm_V": 3.2614
+   }
+  }
+ },
+ "k2conly": {
+  "netlist": "generated/cand/k2_conly.spice",
+  "droop_mV": 0.0,
+  "results": {
+   "drv_a300": {
+    "input_mVpk_diff": 299.976,
+    "pad_fund_mVpk_diff": 669.949,
+    "pad_dBm_50ohm": 6.52,
+    "voltage_gain": 2.2333,
+    "supply_mA": 60.5642,
+    "atb_bias_V": 0.9534,
+    "atb_pre_V": 2.6195,
+    "atb_cm_V": 3.2705
+   }
+  }
+ },
+ "k2feed": {
+  "netlist": "generated/cand/iter_k2.rc.spice",
+  "droop_mV": 0.0,
+  "results": {
+   "drv_a300": {
+    "input_mVpk_diff": 299.976,
+    "pad_fund_mVpk_diff": 0.159,
+    "pad_dBm_50ohm": -65.98,
+    "voltage_gain": 0.0005,
+    "supply_mA": 23.9845,
+    "atb_bias_V": 3.909,
+    "atb_pre_V": 0.6683,
+    "atb_cm_V": 3.2998
+   }
+  }
  }
 }

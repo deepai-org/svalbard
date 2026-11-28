@@ -55,6 +55,9 @@ def run(tag, over):
     if base.exists(): shutil.rmtree(base)
     L = dict(generate.LAYOUT['rfdriver']); over = dict(over)
     wa = over.pop('wide_all', None); ma = over.pop('multi_all', None)
+    import circuits
+    drv = over.pop('drv', None); keep_drv = dict(circuits.DRV)
+    if drv: circuits.DRV.update(drv)
     L.update(over)
     if wa or ma:
         import circuits
@@ -67,6 +70,7 @@ def run(tag, over):
         r = generate.generate('rfdriver', base / 'work', base / 'pub')
     finally:
         generate.LAYOUT['rfdriver'] = keep
+        circuits.DRV.clear(); circuits.DRV.update(keep_drv)
     x = base / 'x'; x.mkdir(); shutil.copy(base / 'pub/rfdriver.gds', x / 'in.gds')
     (x / 'rc.tcl').write_text(RC.format(res='extract do resistance\n', post=POST_RC)); (x / 'c.tcl').write_text(RC.format(res='', post=POST_C))
     magic(x, 'rc.tcl'); magic(x, 'c.tcl')

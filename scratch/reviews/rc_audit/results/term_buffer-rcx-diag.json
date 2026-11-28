@@ -1,0 +1,95 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/buffer_compensated_flat.gds",
+ "gds_sha256": "571fd0cd91a32ed5192205a2fe557213fd64d5b019a1383ac703a0211f8c2cba",
+ "top": "buffer_compensated_flat",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 5.163,
+  "ground_c_after_pf": 1.63,
+  "ground_c_ref_pf": 1.63,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 26,
+  "nets_with_r": 14,
+  "resistors": 26041,
+  "r_total_ohm": 215264.2,
+  "coupling_pf": 1.801
+ },
+ "coverage_routed": {
+  "nets": 23,
+  "with_r": 15,
+  "without_r": [
+   [
+    18.8,
+    "COMP"
+   ],
+   [
+    12.4,
+    "BUFFER_COMPLEMENT_BLEED_4"
+   ],
+   [
+    11.6,
+    "BUFFER_COMPLEMENT_BLEED_5"
+   ],
+   [
+    10.9,
+    "BUFFER_COMPLEMENT_BLEED_3"
+   ],
+   [
+    9.5,
+    "BUFFER_COMPLEMENT_BLEED_2"
+   ],
+   [
+    8.0,
+    "BUFFER_COMPLEMENT_BLEED_1"
+   ],
+   [
+    6.9,
+    "BUFFER_COMPLEMENT_BLEED_0"
+   ],
+   [
+    6.1,
+    "BUFFER_COMPLEMENT_BLEED_6"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 23,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "GAIN",
+    0.0
+   ],
+   [
+    "TAIL",
+    0.0
+   ],
+   [
+    "TAIL_RETURN",
+    0.0
+   ],
+   [
+    "ENABLE_B",
+    0.0
+   ],
+   [
+    "ENABLE",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

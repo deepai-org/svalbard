@@ -16,6 +16,7 @@ from rcext import fixcap, netstats, joined, base
 ap = argparse.ArgumentParser()
 ap.add_argument('gds'); ap.add_argument('top'); ap.add_argument('out')
 ap.add_argument('--ref'); ap.add_argument('--tol', default='0.001')
+ap.add_argument('--recipe', default='diag', choices=['diag', 'legacy'])
 a = ap.parse_args()
 out = Path(a.out).resolve()
 if out.exists(): shutil.rmtree(out)
@@ -39,12 +40,15 @@ ext2spice cthresh 0
 ext2spice subcircuit top on
 """
 (out / 'conly.tcl').write_text(common + 'extract no resistance\nextract all\n' + tail + 'ext2spice -o conly.spice\nquit -noprompt\n')
+# Recipe per Magic version (8.3.678 here): 'tolerance' is deprecated and ignored since 8.3.653; the selection is set by
+#   threshold (min network R, mOhm, default 10 ohm), mindelay (ps, default 1), minresist (min single R, mOhm, default 1 ohm).
+# 'diag' = no selection cutoff, no pruning, no simplification. 'legacy' = the audit's round-1 recipe (tolerance 0.001).
+SEL = ('extresist threshold 0\nextresist mindelay 0\nextresist minresist 0\n' if a.recipe == 'diag' else f'extresist tolerance {a.tol}\n')
 (out / 'rc.tcl').write_text(common + f"""extract do resistance
 extract all
 ext2sim labels on
 ext2sim
-extresist tolerance {a.tol}
-extresist ignore VSUBS
+{SEL}extresist ignore VSUBS
 extresist simplify off
 extresist all
 """ + tail + 'ext2spice rthresh 0\next2spice extresist on\next2spice -o full.rc.spice\nquit -noprompt\n')
@@ -73,7 +77,7 @@ for l in L:
         t = l.split(); rn |= {base(t[1]), base(t[2])}
 routed = [n for n, c in gcr.items() if c > 2e-15 and n not in ('VSUBS',)]
 miss = sorted(((round(gcr[n] * 1e15, 1), n) for n in routed if n not in rn), reverse=True)
-rec = dict(gds=str(a.gds), gds_sha256=hashlib.sha256(open(a.gds, 'rb').read()).hexdigest(), top=top, tol=a.tol,
+rec = dict(recipe=a.recipe, magic_selection=SEL.strip().split('\n'), gds=str(a.gds), gds_sha256=hashlib.sha256(open(a.gds, 'rb').read()).hexdigest(), top=top, tol=a.tol,
            image=ck.ANALOG_IMAGE + ' (Magic 8.3.678)', supplies_resisted='VDD' in rn or any(n.startswith('VDD') for n in rn),
            fixcap=info, stats=st, coverage_routed=dict(nets=len(routed), with_r=len(routed) - len(miss), without_r=miss[:20]),
            ground_c_check=dict(nets=len(errs), max_rel_err=round(errs[0][0], 4) if errs else None, worst=[(n, round(e, 4)) for e, n in errs[:5]]),

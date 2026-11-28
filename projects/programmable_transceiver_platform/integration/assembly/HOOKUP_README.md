@@ -20,3 +20,13 @@ Verdicts:
 Plate width: `_plates` sizes the plate for EM, then widens it for IR (up to 160 um) and re-routes when the path's wire drop is over 7 mV. If the widened plate loses its landing, it retries at the EM width.
 
 To fix a pin, change the floorplan or the plate generator, rerun place, then rerun this check. `--gate` exits 1 on any FAIL or BLOCK EDIT.
+
+## ringbus.py: provider pad-ring supply bus (debug_pads, host)
+
+    ASM_DATA=/home/ubuntu/svalbard ASM_RUN=$R ./tool.sh rf bash -c "python3 /asm/ringbus.py --selftest && python3 /asm/ringbus.py rf /run --out /run/ringbus_report.md [--gate]"
+
+This checks the IO cells' DVDD and DVSS bus per net. The cross-section is the Metal3-5 bands labelled DVDD / DVSS in `gf180mcu_fd_io__bi_24t` (PDK GDS). The supply cells (`__dvdd` / `__dvss`) are ideal sources at their bond pads. The loads are debug_pads and host avg_ma from pin_currents.json, spread over their bond sites. It reports segment current against capacity, the drop at each load against 10 mV, and source current against the supply cell's Via3/4 cuts. It is pessimistic: the core-grid stubs and Metal1/2 are ignored.
+
+## Per-pin limits
+
+`hookup.py R_MAX` holds per-pin resistance limits: pt_wired `usb_gndsw` VSS is limited to 0.1 ohm (WRX-24).

@@ -58,6 +58,7 @@ LP = dict(own='rule', opin='rule', all_sides=True)      # landing parameters; _p
 # Landing clearance to the block's other-net metal (coordinator 2026-11-28): the GF180 spacing rule + 0.1 um margin, wide-metal
 # spacing (length and width > 10 um) where the other metal is wide. Metal5 = MT.2a 0.46 / MT.2b 0.6, Metal4 = M4.2a 0.28 / M4.2b 0.3.
 SPACE = {'Metal5': (0.46, 0.60), 'Metal4': (0.28, 0.30), 'Metal3': (0.28, 0.30)}; SPACE_MARGIN = 0.1
+MINW = {'Metal5': 0.44, 'Metal4': 0.28, 'Metal3': 0.28}      # GF180 min width (MT.1 / M4.1)
 
 
 def landing_clear(other, ln, db, um, own=None):
@@ -636,8 +637,11 @@ def _plates(g, h):
             bm = db.Region()
             for k2, b2 in h['blk_boxes'].items():
                 if k2 != 'digital' and b2.enlarged(um(201), um(201)).overlaps(L['bbox']): bm += h['cell_m'](k2, ln) & winr      # the macro is excluded from plates anyway
-            forbid = (bm.merged() - L['same'][ln] - L['pinreg'][ln]).sized(um(0.7))
-            if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-um(0.3)).sized(um(0.3)).merged()
+            # clearance = GF180 spacing + 0.1 um (coordinator 2026-11-28, landing_clear); the opening removes only sub-minimum-width
+            # slivers (Metal5 0.44, Metal4 0.28 um), so a pin-wide landing on a 0.44 um pin survives
+            forbid = landing_clear((bm.merged() - L['same'][ln] - L['pinreg'][ln]).merged(), ln, db, um)
+            hw = um(MINW[ln]/2) - 5
+            if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-hw).sized(hw).merged()
         k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
         k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))
         for _ in range(10):
@@ -646,7 +650,7 @@ def _plates(g, h):
             if n5.area() == k5.area() and n4.area() == k4.area(): break
             k5, k4 = n5, n4
         pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
-        if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
+        if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.1 if _NARROW[0] else 0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
         vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3))
                 # MSLOT.1 (metal wider than 30 um must be slotted, shuttle precheck deck): the bars' / trunks' pattern, 3 x 3 um holes on a

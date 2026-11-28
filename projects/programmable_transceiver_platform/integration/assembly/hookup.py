@@ -27,6 +27,9 @@ DROP_MV = TRK.PLATE_DROP_MV
 RS = TRK.RS                         # ohm/sq, tech LEF maximum (Metal4 / Metal5)
 R_CUT = 4.5                         # ohm per via cut
 ROUTER_HOOK_MA = min(J['Metal4']*0.28, V_CUT)   # one tech-default hook: 0.28 um Metal4, single cut
+# per-pin connection resistance limits (ohm, pin to grid) on top of the 10 mV rule: pt_usb_gndsw VSS carries the 17.8 mA DC
+# USB HS shunt; its Ron budget (< 3 ohm pad TERM_VCM -> grid, cell 2.35 ohm worst) leaves 0.1 ohm for VSS (WRX-24, fix/rc-wired-blocks 57d7fcb3)
+R_MAX = {('wired', 'usb_gndsw', 'VSS'): 0.1}
 ADDENDUM1 = {'rf': {'lo_txbuf', 'lo_vreg', 'lo_mmd', 'rfdriver', 'pll_vreg2', 'rxmix_i', 'rxmix_q', 'adc_i', 'adc_q', 'lo_ext',
                     'vco_replica', 'bbfilter_i', 'bbfilter_q', 'lo_mmd_qdum', 'lna'},
              'wired': {'pll_vreg2', 'vco_replica', 'wrx_cap', 'usb_txdrv', 'ptrim', 'detect', 'slicer'}}
@@ -148,6 +151,11 @@ def run(chip, rundir, out=None):
         if rep and rep.get('pin'): pin = rep['pin']
         shapes = MJ.get(m, {}).get('pins', {}).get(pin, [])
         v, d = verdict(mA, shapes, rep, dl.get((inst, net)))
+        rm = R_MAX.get((chip, inst, net))
+        if rm is not None and v in ('FIXED', 'OK') and rep and 'error' not in rep:
+            _, _, dr = check_conn(mA, rep); R_ = dr/mA
+            if R_ > rm: v, d = 'FAIL', f'connection {R_:.3f} ohm > per-pin limit {rm} ohm; ' + d
+            else: d += f'; {R_:.3f} ohm <= {rm} ohm per-pin limit'
         if v == 'FAIL' and d.startswith('no landing') and shapes:
             info = MJ[m]; e = edge_gap(shapes, info)
             eb = edge_blocked(info, shapes) if e <= 30.0 else None

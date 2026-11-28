@@ -784,9 +784,12 @@ for r_ in PSITES:
         man['io_ties'].append(dict(site=r_['site'], cell=r_['cell'], net=net, pins=[p_ for p_, x_ in sh_]))
 barcell = ly.create_cell('pt_island_bar') if bars else None
 man['island_bars'] = []
+# BAR_VIA_KEEP (default on for pt_wired, fp-wired 2026-11-28): bar Via4 never within 0.36 um of an existing Via4 (blocks, grid):
+# fpw-14 drc_main V4.1 604 / V4.2a 713 where bar cuts overlapped pt_wiredtx8's own Via4 under its Metal5 ties
+_v4keep = db.Region(top.begin_shapes_rec(VIA['Via4'])).sized(um(0.36)) if bars and os.environ.get('BAR_VIA_KEEP', '1' if CHIP == 'wired' else '0') == '1' else db.Region()
 for bd in bars:
     barcell.shapes(LI['Metal5']).insert(bd['region']); barcell.shapes(LI['Metal4']).insert(bd['m4'])
-    nv = via_fill(barcell, VIA['Via4'], bd['m4'] & bd['region'], inset=0.5) if not bd['m4'].is_empty() else 0
+    nv = via_fill(barcell, VIA['Via4'], (bd['m4'] & bd['region']) - _v4keep, inset=0.5) if not bd['m4'].is_empty() else 0
     if bd.get('tie_vias') and bd['tie_vias'][0] in man['blocks']:
         st_ = C.STAGED.get(CHIP, {}).get(bd['tie_vias'][0], {}); rp_ = R+st_.get('report', '')
         if os.path.isfile(rp_):
@@ -794,11 +797,11 @@ for bd in bars:
             for tn_ in bd['tie_vias'][1]:
                 if tn_ in ties_:
                     t_ = ties_[tn_]; land_ = bd['m4'] & db.Region(db.Box(um(bx_+t_[0]), um(by_+t_[2]), um(bx_+t_[1]), um(by_+t_[3])))
-                    nv += via_fill(barcell, VIA['Via4'], land_, inset=0.4)
+                    nv += via_fill(barcell, VIA['Via4'], land_ - _v4keep, inset=0.4)
     for i_, p_ in bd['vias']:
         for ln, b in pin_shapes_die(i_, p_):
             land = db.Region(b) & bd['region']
-            if ln == 'Metal4' and not bd.get('merged'): nv += via_fill(barcell, VIA['Via4'], land, inset=0.3)
+            if ln == 'Metal4' and not bd.get('merged'): nv += via_fill(barcell, VIA['Via4'], land - _v4keep, inset=0.3)
     man['island_bars'].append(dict(net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
                                    bbox=[fu(v) for v in (bd['region'].bbox().left, bd['region'].bbox().bottom, bd['region'].bbox().right, bd['region'].bbox().top)]))
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))

@@ -812,12 +812,27 @@ for hn, (ln, cb, net) in hook_pins.items():
         r4_ = (db.Region(cb).sized(-um(1.0)) & metal[(net, 'Metal4')]).merged()
         r4_ = db.Region([p_ for p_ in r4_.each() if min(p_.bbox().width(), p_.bbox().height()) >= um(2.0)])
         if not r4_.is_empty(): dual4[hn] = r4_
+# hook pin shapes keep 0.6 um off the grid's own Via4 cuts: the router waives the pdn Via4 obstruction inside a pin it
+# connects to and dropped its access cut into the grid's array (plan-rf13 V4.1 x4 at 2962, 4714, a ring hook slot). The
+# carved-out slot metal stays an obstruction; a pin with no usable piece left (min side 1 um) keeps its full shape
+_v4o = (_v4f + (PL.via4_region(ly, barcell, VIA['Via4'], _v4c) if barcell else db.Region())).merged()
+_v4k = _v4o.sized(um(0.6)); pin_sh = {}; man['hook_pins_carved'] = 0
+def _carve(reg_):
+    r_ = (reg_ - _v4k).merged()
+    r_ = db.Region([q_ for q_ in r_.each() if min(q_.bbox().width(), q_.bbox().height()) >= um(1.0)])
+    return r_ if not r_.is_empty() else reg_
 for hn, (ln, cb, net) in hook_pins.items():
-    Lp += [f'  PIN {hn}', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    PORT', f'      LAYER {ln} ; RECT {fu(cb.left):.3f} {fu(cb.bottom):.3f} {fu(cb.right):.3f} {fu(cb.top):.3f} ;']
-    for p_ in dual4.get(hn, db.Region()).each():
-        for tz in p_.decompose_trapezoids(1):
-            b = tz.bbox(); Lp.append(f'      LAYER Metal4 ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
+    sh_ = {ln: _carve(db.Region(cb))}
+    if hn in dual4: sh_['Metal4'] = _carve(dual4[hn])
+    if any((sh_[l_] ^ (db.Region(cb) if l_ == ln else dual4[hn])).area() > 0 for l_ in sh_): man['hook_pins_carved'] += 1
+    pin_sh[hn] = sh_
+    Lp += [f'  PIN {hn}', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    PORT']
+    for l_, r_ in sh_.items():
+        for p_ in r_.each():
+            for tz in p_.decompose_trapezoids(1):
+                b = tz.bbox(); Lp.append(f'      LAYER {l_} ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
     Lp += ['    END', f'  END {hn}']
+_pins_on = lambda l_: db.Region([q_ for sh_ in pin_sh.values() if l_ in sh_ for q_ in sh_[l_].each()])
 # exposed bars (ISLAND_BARS expose=True): the bar's Metal5 is a pin of its rail net; the switch VISL pins under it leave the
 # routed net (the bar joins them by Via4), so the router never digs into the switch for VISL (RAIL_rf_tx-VDD, 2026-11-24)
 bar_pins = {}
@@ -832,7 +847,7 @@ for k_, bd in enumerate(bars):
     Lp += ['    END', f'  END {pn_}']
 Lp.append('  OBS')
 for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
-    reg = (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged() - db.Region([cb for hn, (l2, cb, net) in hook_pins.items() if l2 == ln])
+    reg = (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged() - _pins_on(ln)
     if ln == 'Metal5':
         for bd in bar_pins.values(): reg -= bd['region']
     # wide-metal spacing (M4.2b / MT.2b: space to metal wider than 10 um) is not in the router's tech LEF: wide grid / ring /
@@ -843,9 +858,7 @@ for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
         # their own strap stayed 0.28 um off it (plan-rf4: 22 x M4.2b with the vertical Metal4 straps, 2026-11-27)
         full_ = reg if os.environ.get('SLOT_HALO', '1') == '0' else (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged()
         wide_ = full_.sized(-um(5.0)).sized(um(5.0))
-        reg = (reg + wide_.sized(um(0.5))).merged() - db.Region([cb for hn, (l2, cb, net) in hook_pins.items() if l2 == ln])
-        if ln == 'Metal4':
-            for r4_ in dual4.values(): reg -= r4_
+        reg = (reg + wide_.sized(um(0.5))).merged() - _pins_on(ln)
         if ln == 'Metal5':
             # exposed bars are pins of their rail net: no wide-metal halo round them (the rail's own wires reached the bar across
             # it: fpw-14 2 x RAIL_wired_cap / pdn Metal5 shorts at BAR1); other nets still see the bar pin itself (deck checks MT.2b)
@@ -857,7 +870,6 @@ for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
 # the grid's own Via4 cuts (array outlines + plain cuts, grid and island bars) are a Via4 obstruction: the router keeps the
 # tech-LEF cut spacing from them. A HOOK_DUAL Metal4 pin lies inside a strap crossing, and router Via4 cuts dropped onto
 # the grid's array (pt_rf plan-rf8 / rf8b: V4.1 x4 + V4.2a x2 at 973.4, 2452.8, router cut 0.01 um over a grid cut)
-_v4o = (_v4f + (PL.via4_region(ly, barcell, VIA['Via4'], _v4c) if barcell else db.Region())).merged()
 Lp.append('    LAYER Via4 ;')
 for poly in _v4o.each():
     for tz in poly.decompose_trapezoids(1):

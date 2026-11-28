@@ -579,7 +579,27 @@ def _plates(g, h):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped'); return
         own_v = g['ly'].cell(placed(n)[0]); vown = h['cell_m'](n, 'Via4')
         vr = ((pl['Metal4'] & (pl['Metal5'] + live[net]['Metal5'])) + (pl['Metal5'] & live[net]['Metal4']) + (pl['Metal5'] & L['vialand'])) - vown.sized(um(1.0))
-        # MSLOT.1 (metal wider than 30 um must be slotted, shuttle precheck deck): the bars' / trunks' pattern, 3 x 3 um holes on a
+        # final guard (pl-wired 2026-11-28: VSS plates of pll_tx / vco_replica / aosc / core_bias touched their own VDD pins; RAIL_debug
+        # and VREG_TX shorted to VSS): nothing of the plate within 0.7 um of any block metal that is not this pin's own net metal
+        winr = db.Region(L['bbox'].enlarged(um(200), um(200)))
+        for ln in LAYERS:
+            bm = db.Region()
+            for k2, b2 in h['blk_boxes'].items():
+                if k2 != 'digital' and b2.enlarged(um(201), um(201)).overlaps(L['bbox']): bm += h['cell_m'](k2, ln) & winr      # the macro is excluded from plates anyway
+            forbid = (bm.merged() - L['same'][ln] - L['pinreg'][ln]).sized(um(0.7))
+            if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-um(0.3)).sized(um(0.3)).merged()
+        k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
+        k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))
+        for _ in range(10):
+            ov = (pl['Metal4'] & pl['Metal5']).sized(-um(0.5))
+            n5 = (k5 + pl['Metal5'].interacting(ov.interacting(k4))).merged(); n4 = (k4 + pl['Metal4'].interacting(ov.interacting(k5))).merged()
+            if n5.area() == k5.area() and n4.area() == k4.area(): break
+            k5, k4 = n5, n4
+        pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
+        if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
+            rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
+        vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3))
+                # MSLOT.1 (metal wider than 30 um must be slotted, shuttle precheck deck): the bars' / trunks' pattern, 3 x 3 um holes on a
         # 24 um pitch wherever the plate (with the same-net grid it merges into) is wider than 28 um; the hole loss (3/24 of the
         # width in a cross-section through a row) is counted in W_eff (audit 2026-11-28 item 9: lo_txbuf VSS 37.6 x 240 um)
         slots = {ln: db.Region() for ln in LAYERS}

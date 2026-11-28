@@ -195,7 +195,7 @@ def verdict(mA, shapes, rep, direct_v4=None):
         if mA <= TRK.PLATE_MIN_MA and mA <= ROUTER_HOOK_MA: return 'OK', 'router hook (below 0.5 mA)'
         if rep is None: return 'FAIL', 'no landing (no plate record, no direct landing)'
     ok, bad, drop = check_conn(mA, rep)
-    if ok: return 'FIXED', f"plate {rep['width_eff_um']} um, Via4 {rep.get('via4', 0)}, Via3 {rep.get('via3', 0)}, {drop} mV"
+    if ok: return 'FIXED', f"plate {rep.get('width_eff_um', rep.get('width_um'))} um, Via4 {rep.get('via4', 0)}, Via3 {rep.get('via3', 0)}, {drop} mV"
     if layers <= {'Metal1', 'Metal2'} and 'error' in rep:
         return 'BLOCK EDIT', f'pin only on {sorted(layers)}: no plate layer reaches it; bring the pin to Metal3-5 at the edge'
     if rep.get('neck_at_pin') and not rep.get('neck_ok'):

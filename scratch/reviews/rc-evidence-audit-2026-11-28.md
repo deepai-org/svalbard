@@ -140,6 +140,7 @@ Extraction notes:
 | pt_prescale (rf+wired) | 2.5 GHz /16, tt | pass, 1.99 mA | pass, 1.99 mA | divides | pass (tt only, as published) |
 | pt_lo_ext (rf) | run_timing tb_lo_ext (not the published joint3 bench) | fails in both views | LO swing at the switch gates 241 → 175 mVpp, duty 0.73 → 0.86, I/Q 89.8 → 93.3° | – | degraded; the published mixer-gain bench (joint3) not rerun: open |
 | pt_lo_mmd (rf) | tt 27 C 3.15 V, 3.03 GHz, N = 50 | 50.00 (pub16, signal R only) | **44.29**, IDD 23.0 → 18.0 mA | ratio within 0.02 of N | **FAIL** (LO-17) |
+| | ss 32 C 3.15 V, 2.76 GHz, N = 50 | 50.00 (pub16) | **46.98**, IDD 18.3 → 14.9 mA | same | **FAIL** |
 | term_buffer (wired) | extraction | Magic 8.3.623 pilot crashed | extracts on Magic 8.3.678 when `extract all` runs before `ext2sim` (the pilot called ext2sim on a bare .mag); coverage 12/23 routed nets: LOCAL_OUT (113 fF, carries the 16–21 mA return), TOP, BOTTOM are extracted but not written by extresist even at tolerance 0 | – | no bench yet: open |
 
 pll_vreg2 20.8 Ω: located, see the hand cross-check above (not an artefact).

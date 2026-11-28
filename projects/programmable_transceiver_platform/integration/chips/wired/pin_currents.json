@@ -521,6 +521,17 @@
    "em_limit": "dc_avg"
   },
   {
+   "inst": "usb_gndsw",
+   "pin": "VSS",
+   "net": "VSS",
+   "master": "pt_usb_gndsw",
+   "kind": "supply",
+   "avg_ma": 17.8,
+   "source": "WRX-24 block owner: USB HS ground switch, both USB legs (HS), average; VSS route <= 0.1 ohm (pt_termination VSS keeps only its own 1.0-1.56 mA)",
+   "route_limit_ohm": 0.1,
+   "em_limit": "dc_avg"
+  },
+  {
    "inst": "pad_vss_1",
    "pin": "PAD",
    "net": "VSS",
@@ -2544,28 +2555,6 @@
    "em_limit": "dc_avg"
   },
   {
-   "inst": "atb1_leaf6",
-   "pin": "VDD",
-   "net": "VDD",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
-   "inst": "atb1_leaf6",
-   "pin": "VSS",
-   "net": "VSS",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "same",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
    "inst": "atb1_leaf9",
    "pin": "VDD",
    "net": "VDD",
@@ -2720,50 +2709,6 @@
    "em_limit": "dc_avg"
   },
   {
-   "inst": "atb1_leaf25",
-   "pin": "VDD",
-   "net": "VDD",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
-   "inst": "atb1_leaf25",
-   "pin": "VSS",
-   "net": "VSS",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "same",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
-   "inst": "atb1_leaf41",
-   "pin": "VDD",
-   "net": "VDD",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
-   "inst": "atb1_leaf41",
-   "pin": "VSS",
-   "net": "VSS",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "same",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
    "inst": "atb1_leaf58",
    "pin": "VDD",
    "net": "VDD",
@@ -2908,28 +2853,6 @@
   },
   {
    "inst": "atb1_leaf34",
-   "pin": "VSS",
-   "net": "VSS",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "same",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
-   "inst": "atb1_leaf37",
-   "pin": "VDD",
-   "net": "VDD",
-   "master": "atb_leaf_s",
-   "kind": "supply",
-   "avg_ma": 0.01,
-   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
-   "peak_ma": 0.5,
-   "em_limit": "dc_avg"
-  },
-  {
-   "inst": "atb1_leaf37",
    "pin": "VSS",
    "net": "VSS",
    "master": "atb_leaf_s",
@@ -3751,6 +3674,94 @@
    "em_limit": "dc_avg"
   },
   {
+   "inst": "atb1_leaf6",
+   "pin": "VDD",
+   "net": "VDD",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf6",
+   "pin": "VSS",
+   "net": "VSS",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "same",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf25",
+   "pin": "VDD",
+   "net": "VDD",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf25",
+   "pin": "VSS",
+   "net": "VSS",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "same",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf37",
+   "pin": "VDD",
+   "net": "VDD",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf37",
+   "pin": "VSS",
+   "net": "VSS",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "same",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf41",
+   "pin": "VDD",
+   "net": "VDD",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "bound: static CMOS select logic, switched only at SPI rate; leakage nA (island_support README)",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
+   "inst": "atb1_leaf41",
+   "pin": "VSS",
+   "net": "VSS",
+   "master": "atb_leaf_s",
+   "kind": "supply",
+   "avg_ma": 0.01,
+   "source": "same",
+   "peak_ma": 0.5,
+   "em_limit": "dc_avg"
+  },
+  {
    "inst": "atb1_leaf59",
    "pin": "VDD",
    "net": "VDD",
@@ -3875,16 +3886,6 @@
    "source": "logic / bias tie to a supply: gate or junction leakage only"
   },
   {
-   "inst": "atb1_leaf6",
-   "pin": "NODE",
-   "net": "VDD",
-   "master": "atb_leaf_s",
-   "kind": "tie",
-   "avg_ma": 0.001,
-   "em_limit": "dc_avg",
-   "source": "logic / bias tie to a supply: gate or junction leakage only"
-  },
-  {
    "inst": "atb1_leaf9",
    "pin": "NODE",
    "net": "RAIL_pll",
@@ -3906,26 +3907,6 @@
   },
   {
    "inst": "atb1_leaf13",
-   "pin": "NODE",
-   "net": "VSS",
-   "master": "atb_leaf_s",
-   "kind": "tie",
-   "avg_ma": 0.001,
-   "em_limit": "dc_avg",
-   "source": "logic / bias tie to a supply: gate or junction leakage only"
-  },
-  {
-   "inst": "atb1_leaf25",
-   "pin": "NODE",
-   "net": "VSS",
-   "master": "atb_leaf_s",
-   "kind": "tie",
-   "avg_ma": 0.001,
-   "em_limit": "dc_avg",
-   "source": "logic / bias tie to a supply: gate or junction leakage only"
-  },
-  {
-   "inst": "atb1_leaf41",
    "pin": "NODE",
    "net": "VSS",
    "master": "atb_leaf_s",
@@ -4846,7 +4827,7 @@
   }
  ],
  "missing": [],
- "above_0p5ma_avg": 131,
- "above_0p5ma_avg_or_rms": 131,
- "above_0p5ma_any_incl_peak": 137
+ "above_0p5ma_avg": 132,
+ "above_0p5ma_avg_or_rms": 132,
+ "above_0p5ma_any_incl_peak": 138
 }

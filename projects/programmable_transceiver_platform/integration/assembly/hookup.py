@@ -213,6 +213,7 @@ def run(chip, rundir, out=None):
         if r['kind'] != 'supply' or r['net'] not in ('VDD', 'VSS') or r['inst'] in ('digital', 'host') or r['inst'] in pads or r['inst'].startswith('pad_'): continue
         k = (r['inst'], r['net'])
         if r['avg_ma'] > pins.get(k, (0,))[0]: pins[k] = (r['avg_ma'], r['pin'], r['master'])
+        if r.get('route_limit_ohm') is not None: R_MAX[(chip, r['inst'], r['net'])] = r['route_limit_ohm']      # the power owner's per-pin limit wins
     res = []; path_ = {}
     dd = os.path.join(rundir, 'route', 'routed.def')
     HOOKS = parse_def(dd, {h['net'] for h in P.get('hooks', [])}) if os.path.exists(dd) else None

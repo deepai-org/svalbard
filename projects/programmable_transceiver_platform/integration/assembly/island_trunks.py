@@ -61,6 +61,22 @@ SPACE = {'Metal5': (0.46, 0.60), 'Metal4': (0.28, 0.30), 'Metal3': (0.28, 0.30)}
 MINW = {'Metal5': 0.44, 'Metal4': 0.28, 'Metal3': 0.28}      # GF180 min width (MT.1 / M4.1)
 
 
+def slot_filter(slots, plr, nets, db, um):
+    """hook slots ({net: [[layer, Box, taken], ...]}) of one net that lie within landing_clear of another net's drawn
+    plate / bar / trunk on their own layer, or over / under one on the adjacent layer, are marked taken (a hook there must
+    cross that metal: HK47 / HK48, 2026-11-28). plr: {(net, layer): Region}. Returns the number taken out."""
+    n = 0
+    for net in nets:
+        for sl in slots.get(net, []):
+            if sl[2]: continue
+            b = db.Region(sl[1]); adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}.get(sl[0])
+            for (pn, pln), pr in plr.items():
+                if pn == net: continue
+                if (pln == sl[0] and not (pr & landing_clear(b, pln, db, um)).is_empty()) or (pln == adj and not (pr & b).is_empty()):
+                    sl[2] = True; n += 1; break
+    return n
+
+
 def landing_clear(other, ln, db, um, own=None):
     """region to keep a landing out of: other-net metal grown by the spacing rule + margin (wide rule on its wide parts);
     own = a number (um) for the old fixed clearance (LEGACY_LP)"""

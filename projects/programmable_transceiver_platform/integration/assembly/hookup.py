@@ -381,6 +381,20 @@ def selftest():
             print(f'{st:6s} {name}: {r}')
     except ImportError:
         print('SKIP   edge-corridor GDS tests (no klayout here; run through tool.sh)')
+    try:      # the slot filter itself (kl_place calls TRK.slot_filter): a small placement fixture, real klayout regions
+        import klayout.db as db
+        um = lambda v: int(round(v*1000))
+        plr = {('VSS', 'Metal4'): db.Region(db.Box(0, 0, um(42), um(10)))}           # rfdriver-like VSS Metal4 plate
+        slots = {'VDD': [['Metal5', db.Box(um(5), um(2), um(25), um(8)), False],      # VDD Metal5 slot right over it (HK47 trap)
+                         ['Metal4', db.Box(um(42.3), um(0), um(50), um(10)), False],  # VDD Metal4 slot 0.3 um off it
+                         ['Metal5', db.Box(um(100), um(0), um(120), um(10)), False]], # VDD slot far away
+                 'VSS': [['Metal5', db.Box(um(5), um(2), um(25), um(8)), False]]}     # same-net slot over its own plate
+        n_ = TRK.slot_filter(slots, plr, ('VDD', 'VSS'), db, um)
+        got = [sl[2] for sl in slots['VDD']] + [slots['VSS'][0][2]]
+        st = 'pass' if got == [True, True, False, False] and n_ == 2 else 'BROKEN'; nf += st != 'pass'
+        print(f'{st:6s} slot filter fixture: taken {got} (want [True, True, False, False]), {n_} removed')
+    except ImportError:
+        print('SKIP   slot filter fixture (no klayout here; run through tool.sh)')
     print('selftest', 'OK' if nf == 0 else f'FAILED {nf}'); return nf == 0
 
 

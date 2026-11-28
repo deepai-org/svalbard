@@ -50,14 +50,14 @@ def edge_gap(shapes, info):
 
 GDSL = {'Metal3': 42, 'Metal4': 46, 'Metal5': 81}
 REPO = '/repo' if os.path.isdir('/repo/projects') else os.path.abspath(os.path.join(HERE, '../../../..'))
-CLEAR = 0.7                          # um: the landing rule's clearance to the block's other-net metal (island_trunks LP own)
 _GDS = {}
 
 
 def edge_blocked(info, shapes):
     """Block's own metal in the landing corridor (read from the block GDS). For each pin shape: the corridor from the pin to
     the nearest cell edge, pin wide. Candidate landing layers: the pin's layer and the one above (Metal4/5 only; a plate is
-    Metal4/5 with Via4/Via3). A layer is blocked when block metal not joined to the pin lies within CLEAR of the corridor.
+    Metal4/5 with Via4/Via3). A layer is blocked when block metal not joined to the pin lies within the landing clearance
+    (island_trunks.landing_clear: GF180 spacing + 0.1 um, wide rule on wide metal) of the corridor.
     Returns None (a layer is clear, or no klayout / GDS), else a text naming the blocking metal (cell coordinates)."""
     try: import klayout.db as db
     except ImportError: return None
@@ -78,14 +78,14 @@ def edge_blocked(info, shapes):
         for L in cands:
             li = ly.find_layer(GDSL[L], 0)
             if li is None: return None
-            win = cb.enlarged(um(CLEAR+1), um(CLEAR+1))
+            win = cb.enlarged(um(12), um(12))      # wide-metal context for the wide rule
             m = db.Region(c.begin_shapes_rec_touching(li, win)).merged() & db.Region(win)
             own = m.interacting(pin) if L == ln else db.Region()
-            foreign = (m - own) & db.Region(cb).sized(um(CLEAR))
+            foreign = TRK.landing_clear(m - own, L, db, um) & db.Region(cb)      # same clearance as _plates' landing (rule + 0.1)
             if foreign.is_empty(): return None
             bl = [p.bbox() for p in foreign.each()][:3]
             why.append(f'{L} block metal ' + ' '.join(f'({b.left/1000:.2f},{b.bottom/1000:.2f})-({b.right/1000:.2f},{b.top/1000:.2f})' for b in bl)
-                       + f' within {CLEAR} um of the pin-wide corridor')
+                       + ' within the GF180 spacing rule + 0.1 um of the pin-wide corridor')
         out.append(f'{ln} pin edge {e}: ' + ', '.join(why))
     return '; '.join(out) if out else None
 
@@ -102,7 +102,7 @@ def check_conn(mA, rep):
     if nch and per*V_CUT < mA: bad.append(f'Via4 {per:.0f} cuts per layer change carry {per*V_CUT:.1f} < {mA} mA (needs {math.ceil(mA/V_CUT)})')
     if v3 and v3*V_CUT < mA: bad.append(f'Via3 {v3} cuts carry {v3*V_CUT:.1f} < {mA} mA (needs {math.ceil(mA/V_CUT)})')
     Wi = W/(1+(3/24)**2/(1-3/24)) if rep.get('slots') else W     # IR: holes take 3/24 of the width over 3/24 of the length
-    R = RS['Metal5']*L5/Wi + RS['Metal4']*L4/Wi + (R_CUT/per if nch else 0.0) + (R_CUT/v3 if v3 else 0.0)
+    R = RS['Metal5']*L5/Wi + RS['Metal4']*L4/Wi + (R_CUT/max(per, 0.5) if nch else 0.0) + (R_CUT/v3 if v3 else 0.0)
     drop = max(mA*R, rep.get('drop_mV', 0.0))
     if drop > DROP_MV: bad.append(f'IR {drop:.1f} mV > {DROP_MV} mV')
     if not rep.get('neck_ok', True) and not rep.get('neck_at_pin', False): bad.append('neck in the plate narrower than the current needs')
@@ -196,7 +196,7 @@ def selftest():
         for name, block, want in (('edge corridor crossed by block Metal5', True, True), ('edge corridor clear', False, False)):
             ly = db.Layout(); ly.dbu = 0.001; c = ly.create_cell('t'); l5 = ly.layer(81, 0)
             c.shapes(l5).insert(db.Box(8000, 15000, 12000, 20000))              # pin, top edge, Metal5
-            if block: c.shapes(l5).insert(db.Box(0, 19000, 7700, 19800))       # foreign Metal5 0.3 um from the corridor
+            if block: c.shapes(l5).insert(db.Box(0, 19000, 7600, 19800))       # foreign Metal5 0.4 um from the corridor (< 0.46 + 0.1)
             fn = tempfile.mktemp(suffix='.gds'); ly.write(fn)
             info = dict(gds=fn, cell='t', origin=[0, 0], w=20.0, h=20.0)
             r = edge_blocked(info, [('Metal5', [8.0, 15.0, 12.0, 20.0])]); os.unlink(fn); _GDS.clear()

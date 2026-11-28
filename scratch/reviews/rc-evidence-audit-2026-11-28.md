@@ -156,3 +156,111 @@ Sanity deck (40 ns, ss pess. 3.15 V, 3.125 Gb/s): signal-R netlist with the a16 
 Chain NF (lna rext view, extpr, tt, LO as delivered): known answer with the published mixers 6.27 dB (published 6.26).
 With the R+C rxmix_i / rxmix_q: running. The bench's flat-OTA lookup matches exact node names; for R+C netlists the
 driver (`chain_rc.py`) applies the same lookup on base names (atb_vcm.tN, XX6_tail.tN).
+
+## Extraction qualification (veteran audit 2, section A; 2026-11-28 night)
+
+### Recipe, per Magic version
+- **Magic 8.3.678** (analog image bd7a702b; every run in this audit).
+  - `extresist tolerance` is deprecated and ignored (since 8.3.653).
+  - Selection is set by `threshold` (minimum network R, default 10 Ω), `mindelay` (default 1 ps) and `minresist` (minimum
+    single R, default 1 Ω: pruned).
+  - Diagnostic recipe (`rcx.py`, default since 59bf8503): `extresist threshold 0`, `mindelay 0`, `minresist 0`,
+    `simplify off`, `ignore VSUBS` only, then `all`; ext2spice `rthresh 0 cthresh 0 extresist on`, then the fixcap C
+    repair from the C-only run of the same GDS.
+  - Round 1 used `tolerance 0.001`, which means the defaults applied.
+- **Magic 8.3.623** (canary image, not on this machine): not qualified. `extract do resistance` changed in 8.3.597.
+  The pad pilot's crash on 8.3.623 came from calling `ext2sim` with no `extract all` before it.
+
+### Suite results (`rc_audit/qual/`)
+Structures are generated with KLayout (`gen.py`, GF180 layer numbers) and extracted one cell at a time with the
+diagnostic recipe. `run_qual.py` writes `qual.json`; R is terminal to terminal between the A/B labels.
+
+| Structure | Extracted vs hand (R_sq·L/W, R_cut/N, leads) |
+|---|---|
+| Wires M1–M5, 100 µm × 0.5 / 2 µm | 1.000–1.001 |
+| V1 single cut / 2×2 / 4×4 | 1.013 / 1.034 / 1.083 (Magic merges an array into one cut area: up to 8 % high) |
+| Full stack M1→M5, 1 / 4 / 16 cuts per level | 1.003 / 1.012 / 1.038 |
+| Branched M2 rail, 3 taps | 1.000 (2.913 / 4.038 / 5.163 vs 2.911 / 4.036 / 5.162 Ω) |
+| R90 copy; 2-level hierarchy (mirrored) | 1.000 / 1.000 |
+
+**Finding: a net carrying k different port names is written k times** (one copy of the network per port root; every
+resistor in parallel k times, so R/k). The suite works around it by keeping the copy rooted at the source port.
+
+The same check on every audited block netlist finds:
+- 0 resistors joining two different net names;
+- 0 duplicated resistors;
+- no "ports electrically shorted" warning in any block log.
+
+So it does not affect the block results.
+
+**Devices: open.**
+- The PDK PCell alone (`gencell_makecell nfet_03v3 nf 1/2/4/8`, as `timing/layout_engine.py` calls it) extracts
+  per-finger devices with unstrapped gates and diffusions. The generators add the straps, so the bare PCell is not "our
+  device".
+- Finger topology was therefore checked on real strapped devices instead:
+  - pt_termination switch: 40 fingers, gate `dv_b`, 43 gate taps;
+  - pll_vreg2 pass device: 140 gate taps on VG.
+- On both, no gate tap connects to another gate tap through poly (0 chained), i.e. a star / strap topology.
+
+**Limit of Magic extresist: nets with no source/drain or port driver are not resisted, even with
+`extresist force`.**
+- Examples:
+  - lo_vreg pass gate `XCTL.G2`: 1.47 pF, gates plus a poly resistor;
+  - lo_txbuf: 12 gate stubs of ~15 fF;
+  - term_buffer: COMP and the bleed-resistor nodes.
+- Gate-net R on such nets must come from KLayout (below) or a hand estimate.
+
+### Consistency checks (`consist.py`; `qual/consistency.txt`)
+- **R shorted:** every extresist sub-node is merged into its net, and the device multiset (model, terminals, w/l/nf/m,
+  resistor and MIM sizes) is compared with the C-only netlist of the same GDS.
+  - All 12 audited netlists are identical (termination 142, lo_vreg 707, ctle 260, rxmix_i 986, detect 424, slicer 776,
+    pll_vreg2 228, lo_mmd 513, wiredtx8 5375, prescale 98, lo_ext 493, term_buffer 282 devices).
+  - 0 cross-net and 0 duplicated resistors.
+  - Critical-net coverage is listed per block.
+  - Negative control: one device W changed makes it FAIL.
+- **Benches do not bypass the network.** No `.global` appears in any audited deck. Supplies connect only at the subckt
+  port, which is the label that Magic makes the network root: the top pin for pll_vreg2 VOUT_CDR, the top-edge pin for
+  termination TERM_VCM.
+- **No double count with the compact model.** The PDK MOS models carry no metal R. Device-internal diffusion R in the
+  t-node taps is the extractor's: S/D 6.3 Ω/sq, contact 6.3 Ω/cut.
+
+### Independent cross-check (KLayout R-network extractor; `rc_audit/kx/knet.py`)
+- `klayout.pex.RNetExtractor` (KLayout 0.30.9), with the net geometry taken from KLayout LayoutToNetlist, not from Magic.
+  - Known answer: a 100 × 0.5 µm M1 wire gives 17.964 Ω (Magic 17.965).
+- pt_termination `TERM_VCM`, pin → each contact of the net:
+  - KLayout: 1730 taps, metal + vias only, min 45.5, median 61.8, max 74.8 Ω.
+  - Magic port → device tap (includes contact and diffusion): min 17.0, median 51.0, max 77.3 Ω.
+  - KLayout's taps include the divider-resistor contacts at the far end, which raises its median.
+  - Both extractors put the switch path at about 50–60 Ω, against 1.98 Ω C-only: WRX-24 is confirmed by a second
+    extractor.
+- **Stack check against the shuttle.** KPEX's own gf180mcuD tech (`klayout_pex_protobuf/gf180mcuD_tech.pb.json`) is a
+  6-level stack (Metal5 90 mΩ/sq, MetalTop 40). The shuttle is 5LM with Metal5 as the top metal, which the gf180mcuD
+  Magic tech gives as 40 mΩ/sq.
+  - KPEX's stock tech overstates Metal5 R by 2.25x for our chips. The cross-check therefore uses the Magic / 5LM values.
+  - The poly contact also differs: KPEX 5.9 vs Magic 8.0 Ω.
+  - The thick-top-metal option (tm9k vs tm11k) of the shuttle is not confirmed here. That is an open item for the
+    coordinator / PDK.
+
+### Re-derived verdicts on the qualified recipe
+Every block was re-extracted with the diagnostic recipe.
+
+| Block | Resistors legacy → diag | Key-net R, port to tap (legacy / diag) | Verdict |
+|---|---|---|---|
+| pt_termination | 1482 → 1482 | TERM_VCM 17.0 / 51.0 / 77.3 Ω, identical | FAIL stands (WRX-24) |
+| pt_pll_vreg2 | 2284 → 2284 | VOUT_CDR 1.84 / 26.1 / 31.5 Ω, identical | FAIL stands (TIM-38) |
+| pt_lo_vreg | 93 362 → 93 362 | VOUT identical | pass with little margin stands; pass gate XCTL.G2 has no R (Magic limit) |
+| pt_lo_mmd | 5287 → 5287 | VDD identical | FAIL stands (LO-17) |
+| pt_ctle, pt_rxmix_i, pt_rxmix_q | 2607 / 6978 / 6978, same count | – | round-1 numbers stand |
+| rfdriver i13 (rf_tx owner) | 18 473 legacy (owner's run) → 18 473 diag | – | owner's R+C verdict stands |
+| lo_txbuf (owner's stage GDS) | diag 900 R, 29/41 routed nets | – | 12 unresisted 15 fF gate stubs (Magic limit); owner to compare against their own R+C view |
+
+For these blocks every net with a source/drain or port driver was already over the 10 Ω / 1 ps defaults, so the
+diagnostic recipe writes the same networks; only the t-node numbering differs. term_buffer is the block where the
+defaults hid nets: LOCAL_OUT, TOP and BOTTOM.
+
+### Broken evidence benches found
+- **s13/padr** (`scratch/wired_tx/s13/padr/runs/S16_ssp_3.125_C`): XMUX is instantiated with 51 ports, but
+  `s12/layout/out2/wtx_mux8.ext.spice` (2026-11-14) declares 65. Stale; not used by the audit.
+- **s16 chain bench (chain13 XPAD)**: it instantiated the 19-port `tx_protected_pad`; the published pad_txpad a16 wrapper
+  has 24 ports. Fixed in b0cc00cc: XPAD is now built by port name, TERM_TRIM = code 8 (no default is stated), and
+  DVDD_P/N = the bench's VDD rail.

@@ -79,6 +79,8 @@ rec = dict(gds=str(a.gds), gds_sha256=hashlib.sha256(open(a.gds, 'rb').read()).h
            ground_c_check=dict(nets=len(errs), max_rel_err=round(errs[0][0], 4) if errs else None, worst=[(n, round(e, 4)) for e, n in errs[:5]]),
            ports_match_ref=sorted(pr) == sorted(pf))
 (out / 'rcx.json').write_text(json.dumps(rec, indent=1) + '\n')
-for d in ('c', 'r'): shutil.rmtree(out / d, ignore_errors=True)
+import os
+if not os.environ.get('RCX_KEEP'):
+    for d in ('c', 'r'): shutil.rmtree(out / d, ignore_errors=True)
 (out / 'in.gds').unlink()
 print(json.dumps(rec)[:1200])

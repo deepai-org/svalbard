@@ -130,3 +130,28 @@ Extraction notes:
 
 - Scripts: `scratch/reviews/rc_audit/{rcx.py, netr.py, wrx_rc.py, rfrx_rc.py, lovreg_rc.py}`.
 - Small results committed: `scratch/reviews/rc_audit/results/`. Netlists stay in the untracked `x/`.
+
+## Round 2 (coordinator list, 2026-11-28 evening; in progress, updated as runs finish)
+
+| Block (chip) | Metric | Reference | R+C (supplies resisted) | Limit | Verdict |
+|---|---|---|---|---|---|
+| pt_slicer (wired) | data, all 13 ring/rate/USB cases | 0 errors | 0 errors | 0 errors | pass |
+| | untrimmed offset (worst of 8 samplers) | −2.6 (−3.8) mV | −32.5 (−39.3) mV | ≤ 10 mV after trim | pass at trim n3 (worst −9.3 mV); 3 of 7 trim steps spent on a systematic R offset |
+| pt_prescale (rf+wired) | 2.5 GHz /16, tt | pass, 1.99 mA | pass, 1.99 mA | divides | pass (tt only, as published) |
+| pt_lo_ext (rf) | run_timing tb_lo_ext (not the published joint3 bench) | fails in both views | LO swing at the switch gates 241 → 175 mVpp, duty 0.73 → 0.86, I/Q 89.8 → 93.3° | – | degraded; the published mixer-gain bench (joint3) not rerun: open |
+| pt_lo_mmd (rf) | tt 27 C 3.15 V, 3.03 GHz, N = 50 | 50.00 (pub16, signal R only) | **44.29**, IDD 23.0 → 18.0 mA | ratio within 0.02 of N | **FAIL** (LO-16) |
+| term_buffer (wired) | extraction | Magic 8.3.623 pilot crashed | extracts on Magic 8.3.678 when `extract all` runs before `ext2sim` (the pilot called ext2sim on a bare .mag); coverage 12/23 routed nets: LOCAL_OUT (113 fF, carries the 16–21 mA return), TOP, BOTTOM are extracted but not written by extresist even at tolerance 0 | – | no bench yet: open |
+
+pll_vreg2 20.8 Ω: located, see the hand cross-check above (not an artefact).
+
+wiredtx8: the s16 chain bench no longer runs as is: the published pad_txpad a16 changed its port list (TERM_TRIM0..3,
+DVDD_P/N, DVSS_P/N), so `tx_protected_pad` fails to instantiate ("Too few parameters"). The audit runs use an adapter
+(`x/wiredtx8/pad/pad_a16rt_adapter.spice`: a16 R+C typ model, DVDD = VDD, trim code 8, ATB unused) for both views.
+Supply-resisted extraction of the published GDS (fc054a24, includes the 2026-11-28 density fill): 45 861 R
+(signal-only s16: 16 089), routed coverage 923/943, ground-C check 0.
+Sanity deck (40 ns, ss pess. 3.15 V, 3.125 Gb/s): signal-R netlist with the a16 pad: gate 1.94 Vpp, pad 0.596 Vpp, 51.8 mA
+(old pad: 0.537 Vpp). Supply-resisted: running (> 6 h).
+
+Chain NF (lna rext view, extpr, tt, LO as delivered): known answer with the published mixers 6.27 dB (published 6.26).
+With the R+C rxmix_i / rxmix_q: running. The bench's flat-OTA lookup matches exact node names; for R+C netlists the
+driver (`chain_rc.py`) applies the same lookup on base names (atb_vcm.tN, XX6_tail.tN).

@@ -70,6 +70,7 @@ def landing_clear(other, ln, db, um, own=None):
 LEGACY_LP = dict(own=2.5, opin=3.0, all_sides=False)   # before 2026-11-28: clk_obs / rx_aux_clk plated only with these
 PLATE_W_MAX = 160.0      # um, IR widening cap for plates (trunks keep W_MAX)
 DIRECT_MAX = 60.0         # um, longest straight drawn landing stub (narrow retry)
+TRUNK_M4 = {}             # rail net -> drawn trunk Metal4 (pt_pdn)
 _NARROW = [False]        # narrow-landing retry (touching raster cells + unopened corridor metal), after a failed normal try
 _NOIR = [False]          # hookup.py IR widening off (retry after a widened plate lost its landing; nothing drawn then)
 _RES = [None]            # reserved plate landing area (reserve -> _plates)
@@ -377,6 +378,7 @@ def build(g, mode='trunks'):
         else:
             rep[net] = dict(res or {}, error='Metal4-only trunk: no bar pin (not drawn)', unrouted=unrouted); continue
         pdn.shapes(LI['Metal4']).insert(t4); nv = via_cells(vias, pdn)
+        TRUNK_M4[net] = (TRUNK_M4.get(net, db.Region()) + t4).merged()      # kl_place: hook slots keep off other-net trunk Metal4
         avoid['Metal5'] = (avoid['Metal5'] + t5.sized(um(2.5))).merged()
         avoid['Metal4'] = (avoid['Metal4'] + (t4 + vl).sized(um(2.5))).merged()
         taken['Metal5'] += t5; taken['Metal4'] += t4 + vl
@@ -748,7 +750,8 @@ def _plates(g, h):
         W_eff = W*(1-3/24) if not (slots['Metal4'] + slots['Metal5']).is_empty() else W
         em_ok = (nch == 0 or nv >= mA/V_LIM*nch) and (nv3 == 0 or nv3 >= mA/V_LIM) and mA/W_eff <= J_LIM and (neck_ok or neck_pin)
         if em_ok: done.add((n, L['pin'], net))      # an EM-short plate keeps its router hook in parallel
-        rep[f'{n}.{net}'] = dict(mA=mA, pin=L['pin'], width_um=round(W, 1), len_m5_um=L5, len_m4_um=L4, via4=nv, via3=nv3, mA_per_um=round(mA/W, 2),
+        boxes_ = {ln: [[round(b_.left/1000, 3), round(b_.bottom/1000, 3), round(b_.right/1000, 3), round(b_.top/1000, 3)] for p_ in pl[ln].each() for b_ in (t_.bbox() for t_ in p_.decompose_trapezoids(1))] for ln in LAYERS}
+        rep[f'{n}.{net}'] = dict(mA=mA, net=net, boxes=boxes_, pin=L['pin'], width_um=round(W, 1), len_m5_um=L5, len_m4_um=L4, via4=nv, via3=nv3, mA_per_um=round(mA/W, 2),
                                  mA_per_cut=round(mA/max(1, nv), 3), drop_mV=round(drop, 2), layer_changes=nch, slots=(slots['Metal4'] + slots['Metal5']).count(), width_eff_um=round(W_eff, 1), neck_ok=neck_ok, neck_at_pin=neck_pin, em_ok=em_ok, hook_kept=not em_ok, ok=drop <= PLATE_DROP_MV and em_ok)
     for (n, net), mA in sorted(heavy(h['CHIP'], g['PADS']).items(), key=lambda kv: -kv[1]):
         one(n, net, mA)

@@ -140,6 +140,60 @@ def parse_def(deff, want):
     return nets
 
 
+def parse_def_all(deff):
+    """routed DEF -> [(net, layer, box um)] for every routed wire segment (width from the NDR or the default)"""
+    import re
+    ndr = {}; out = []; cur = None; rule = None; sect = None
+    for l in open(deff):
+        s_ = l.strip()
+        if s_.startswith('NONDEFAULTRULES'): sect = 'ndr'; continue
+        if s_.startswith('END NONDEFAULTRULES'): sect = None; continue
+        if sect == 'ndr':
+            m = re.match(r'- (\S+)', s_)
+            if m: rule = m.group(1); ndr[rule] = {}
+            m = re.match(r'\+ LAYER (Metal\d) WIDTH (\d+)', s_)
+            if m: ndr[rule][m.group(1)] = int(m.group(2))/1000
+            continue
+        if s_.startswith('NETS '): sect = 'nets'; continue
+        if s_.startswith('END NETS'): sect = None; continue
+        if sect != 'nets': continue
+        m = re.match(r'- (\S+)', s_)
+        if m: cur = m.group(1); rule = None
+        m = re.search(r'NONDEFAULTRULE (\S+)', s_)
+        if m: rule = m.group(1)
+        t = re.search(r'(?:ROUTED|NEW)\s+(Metal\d)\s+(TAPER\s+)?(.*)', s_)
+        if not t or cur is None: continue
+        ln, taper, rest = t.group(1), bool(t.group(2)), t.group(3)
+        pts = re.findall(r'\(\s*(\S+)\s+(\S+)(?:\s+\S+)?\s*\)', rest); P = []; px = py = None
+        for x, y in pts:
+            x = px if x == '*' else int(x); y = py if y == '*' else int(y); P.append((x, y)); px, py = x, y
+        w = DEFW[ln] if (taper or not rule) else ndr.get(rule, {}).get(ln, DEFW[ln]); h = w/2
+        for a, b in (zip(P, P[1:]) if len(P) > 1 else [(P[0], P[0])] if P else []):
+            out.append((cur, ln, (min(a[0], b[0])/1000-h, min(a[1], b[1])/1000-h, max(a[0], b[0])/1000+h, max(a[1], b[1])/1000+h)))
+        v = re.search(r'\)\s+(Via(\d)\S*)', rest)
+        if v and P:      # a via's landings on both metal layers (a hook dropping through a plate's layer)
+            k_ = int(v.group(2)); x_, y_ = P[-1][0]/1000, P[-1][1]/1000; e_ = 0.38 if via_cuts(v.group(1)) == 1 else 0.69
+            for l_ in (f'Metal{k_}', f'Metal{k_+1}'): out.append((cur, l_, (x_-e_, y_-e_, x_+e_, y_+e_)))
+    return out
+
+
+SPACE_RULE = {'Metal4': 0.28, 'Metal5': 0.46}
+
+
+def plate_crossings(plates, wires):
+    """plates: [(net, layer, box)] drawn plates; wires: [(routed net, layer, box)]. A wire of another grid net (its name's
+    part before '__', e.g. VDD__HK47 -> VDD) on the plate's layer that overlaps or comes within the spacing rule of the
+    plate is a crossing (a short or a DRC error the router left). -> [text]"""
+    bad = []
+    for pn, ln, b in plates:
+        s_ = SPACE_RULE.get(ln, 0.28)
+        for wn, wl, w in wires:
+            if wl != ln or wn.split('__')[0] == pn: continue
+            if w[0] < b[2]+s_ and w[2] > b[0]-s_ and w[1] < b[3]+s_ and w[3] > b[1]-s_:
+                bad.append(f'{wn} {ln} wire ({w[0]:.2f},{w[1]:.2f})-({w[2]:.2f},{w[3]:.2f}) at/inside spacing of the {pn} plate ({b[0]:.2f},{b[1]:.2f})-({b[2]:.2f},{b[3]:.2f})')
+    return bad
+
+
 def check_hook(mA, nets_):
     """router hook path(s) of one pin, current split evenly. Per hook: every segment within J x width, every via transition
     (vias of one layer within 1 um in parallel) within 5.6 mA per cut, series R x current <= DROP_MV. -> (ok, reasons, mV)"""
@@ -217,6 +271,14 @@ def run(chip, rundir, out=None):
     res = []; path_ = {}
     dd = os.path.join(rundir, 'route', 'routed.def')
     HOOKS = parse_def(dd, {h['net'] for h in P.get('hooks', [])}) if os.path.exists(dd) else None
+    CROSS = []
+    if HOOKS is not None:
+        plates_ = [(v['net'], ln, tuple(bx)) for v in gp.values() if 'boxes' in v for ln, lst in v['boxes'].items() for bx in lst]
+        CROSS = plate_crossings(plates_, parse_def_all(dd))
+        drt = os.path.join(rundir, 'route', 'drt.rpt')
+        if os.path.exists(drt):
+            t_ = open(drt).read().split('violation type: ')
+            CROSS += [f'DRT {x.splitlines()[0]}: ' + ' '.join(x.splitlines()[1:3]).strip() for x in t_[1:] if x.startswith('Short') and 'inst:pdn' in x]
     for (inst, net), (mA, pin, master) in sorted(pins.items(), key=lambda kv: -kv[1][0]):
         if inst not in P['blocks']: res.append((inst, pin, net, mA, 'NOT IN RUN', 'instance not among the placed blocks (pad ring / not in this floorplan): not checked')); continue
         m = P['blocks'][inst]['master']; rep = gp.get(f'{inst}.{net}')
@@ -253,6 +315,10 @@ def run(chip, rundir, out=None):
     order = {'BLOCK EDIT': 0, 'FAIL': 1, 'NOT IN RUN': 2, 'FIXED': 3, 'ROUTED': 4, 'OK': 5}
     for inst, pin, net, mA, v, d in sorted(res, key=lambda x: (order[x[4]], -x[3])):
         lines.append(f'| {v} | {inst}.{pin} ({net}) | {mA:.2f} | {"yes" if inst in ADDENDUM1.get(chip, ()) and net == "VSS" else ""} | {d} |')
+    if HOOKS is not None:
+        lines += ['', f'## Plate crossings (routed wiring of another net on / within spacing of a drawn plate; DRT shorts into pdn): {len(CROSS)}', '']
+        lines += [f'- {x}' for x in CROSS[:200]]
+    cnt['CROSS'] = len(CROSS)
     txt = '\n'.join(lines) + '\n'
     if out: open(out, 'w').write(txt)
     print(txt if not out else f'{out}: ' + ', '.join(f'{k} {v}' for k, v in cnt.items()))
@@ -287,6 +353,17 @@ def selftest():
         ok_, why_, mv_ = check_hook(mA, [net_])
         st = 'pass' if ok_ == want else 'BROKEN'; nf += st != 'pass'
         print(f'{st:6s} {name}: {"OK" if ok_ else "FAIL"} ({"; ".join(why_)}; {mv_} mV)')
+    # plate obstruction (coordinator 2026-11-28): a routed wire of another net crossing a plate must fail
+    pl_ = [('VSS', 'Metal4', (0.0, 0.0, 10.0, 10.0))]
+    for name, wires, want in (('VDD hook crossing a VSS plate', [('VDD__HK47', 'Metal4', (-5.0, 4.0, 15.0, 5.0))], False),
+                              ('VDD hook 0.2 um off a VSS plate (inside spacing)', [('VDD__HK47', 'Metal4', (10.2, 0.0, 11.0, 5.0))], False),
+                              ('VSS hook on its own plate', [('VSS__HK3', 'Metal4', (-5.0, 4.0, 15.0, 5.0))], True),
+                              ('VDD hook on another layer', [('VDD__HK47', 'Metal5', (-5.0, 4.0, 15.0, 5.0))], True),
+                              ('VDD hook 1 um off', [('VDD__HK47', 'Metal4', (11.0, 0.0, 12.0, 5.0))], True),
+                              ('VDD hook on Metal5 above the VSS Metal4 plate, no via', [('VDD__HK47', 'Metal5', (2.0, 2.0, 8.0, 3.0))], True),
+                              ('VDD hook on Metal5 dropping a Via4 through the VSS Metal4 plate', [('VDD__HK47', 'Metal5', (2.0, 2.0, 8.0, 3.0)), ('VDD__HK47', 'Metal4', (4.62, 4.62, 5.38, 5.38))], False)):
+        ok_ = not plate_crossings(pl_, wires); st = 'pass' if ok_ == want else 'BROKEN'; nf += st != 'pass'
+        print(f'{st:6s} {name}: {"OK" if ok_ else "FAIL"}')
     for name, mA, sh, rep, dv, want in cases:
         v, d = verdict(mA, sh, rep, dv)
         st = 'pass' if v in want else 'BROKEN'; nf += st != 'pass'
@@ -313,4 +390,4 @@ if __name__ == '__main__':
     if len(a) < 2: print(__doc__); sys.exit(2)
     out = a[a.index('--out')+1] if '--out' in a else None
     c = run(a[0], a[1], out)
-    sys.exit(1 if '--gate' in a and (c['FAIL'] or c['BLOCK EDIT']) else 0)
+    sys.exit(1 if '--gate' in a and (c['FAIL'] or c['BLOCK EDIT'] or c.get('CROSS')) else 0)

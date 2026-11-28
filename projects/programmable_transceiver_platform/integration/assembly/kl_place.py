@@ -682,6 +682,25 @@ for net_ in ('VDD', 'VSS'):
                 man['dead_piece_pins'].append([n_, p_, net_, ln_, fu(b_.left), fu(b_.bottom)]); break
 if man['dead_piece_pins']: print('BLOCK SUPPLY PINS ON DEAD GRID METAL', len(man['dead_piece_pins']), man['dead_piece_pins'][:6])
 hook_pins = {}; man['digital_ties_not_hooked'] = 0
+# plates are net-specific obstructions (coordinator 2026-11-28, HK47 / HK48 on t18-h2.5): a hook slot of one net may not lie
+# within spacing + 0.1 um of another net's drawn plate on its own layer, nor over / under such a plate on the adjacent layer
+# (the hook must drop a via through that layer). Such slots are taken out before the hooks pick theirs.
+_plr = {}
+for _k, _v in man.get('grid_plates', {}).items():
+    for _ln, _bl in _v.get('boxes', {}).items():
+        _plr.setdefault((_v['net'], _ln), db.Region()).insert([db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])) for b in _bl])
+for _bd in bars:      # island bars / trunks are drawn rail metal of their own net too (agent 2 review)
+    _plr.setdefault((_bd['net'], 'Metal5'), db.Region()).insert(_bd['region']); _plr.setdefault((_bd['net'], 'Metal4'), db.Region()).insert(_bd['m4'])
+for _tn, _t4 in TRK.TRUNK_M4.items(): _plr.setdefault((_tn, 'Metal4'), db.Region()).insert(_t4)
+man['hook_slots_off_plates'] = 0
+for _net in GRID_NETS:
+    for _sl in slots.get(_net, []):
+        if _sl[2]: continue
+        _b = db.Region(_sl[1]); _adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}.get(_sl[0])
+        for (_pn, _pln), _pr in _plr.items():
+            if _pn == _net: continue
+            if (_pln == _sl[0] and not (_pr & TRK.landing_clear(_b, _pln, db, um)).is_empty()) or (_pln == _adj and not (_pr & _b).is_empty()):
+                _sl[2] = True; man['hook_slots_off_plates'] += 1; break
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0
 for net in GRID_NETS:

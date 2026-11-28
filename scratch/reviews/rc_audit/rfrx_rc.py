@@ -3,7 +3,7 @@
   python3 rfrx_rc.py rxmix_i <rc.spice>  -> x/<block>/bench.json"""
 import sys, json, shutil
 from pathlib import Path
-R = Path('/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/rf_rx'); sys.path.insert(0, str(R))
+R = Path(__file__).resolve().parents[3] / Path('projects/programmable_transceiver_platform/analog/rf_rx'); sys.path.insert(0, str(R))
 import rfrx_flow as flow, tb
 blk, rc = sys.argv[1], Path(sys.argv[2]).resolve()
 X = Path(__file__).resolve().parent / 'x' / blk

@@ -63,6 +63,9 @@ LAYOUT_OPTS['ctle'] = dict(over_dev=True, trunks_over=True, row_width=204., matc
                            track_before={'sp': 'atb_ctle_pbias'},
                            trunk_match=(('RX_P', 'RX_N'), ('sp', 'atb_ctle_src'), ('CTLE_P', 'CTLE_N'), ('cp_rl', 'cn_rl')))
 
+# r4 (termination, WRX-24, 2026-11-28): the USB HS ground switch as one strapped 48-finger PCell (R+C Ron was 51.5 ohm)
+LAYOUT_OPTS['termination'] = dict(switch=dict(net=('TERM_VCM', 'dv_b', 'VSS'), nf=48, w=20., l=0.28))
+
 
 def layout_block_slicer():
     """pt_slicer r2: compact cells + macro assembly (slicer_compact.py), same report keys as layout_block."""

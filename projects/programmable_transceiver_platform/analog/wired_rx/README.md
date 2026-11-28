@@ -21,7 +21,7 @@ header, layout record or evidence carries one.
 
 | Block | Cell | Version | Outline µm | Area mm² | Devices | Island | Evidence |
 |---|---|---|---|---|---|---|---|
-| Pad termination control and bias | `pt_termination` | r3 | 141.1 × 341.9 | 0.048 | 142 | wired_rx | `termination-evidence.json` |
+| Pad termination control and bias | `pt_termination` | r4 | 118.0 × 314.9 | 0.037 | 150 | wired_rx | `termination-evidence.json` |
 | Pad divider/bypass control | `pt_rxlevel` | – | 77.7 × 169.5 | 0.013 | 70 | wired_rx | `rxlevel-evidence.json` |
 | Equaliser | `pt_ctle` | r3 | 224.6 × 594.3 | 0.133 | 260 | wired_rx | `ctle-evidence.json` |
 | Slicer input selector | `pt_rxselect` | – | 63.2 × 139.8 | 0.009 | 26 | wired_rx | `rxselect-evidence.json` |
@@ -80,7 +80,7 @@ the range over the 12 corners tt/ss/ff × 22/32 °C × 3.15/3.35 V in brackets, 
 evidence file. All block benches use ideal neighbours (150 fF loads, ideal clocks, ideal sources); see
 Open item 1 for what changes with the real ones.
 
-### `pt_termination` r3
+### `pt_termination` r4
 
 | Control | Function |
 |---|---|
@@ -88,7 +88,9 @@ Open item 1 for what changes with the real ones.
 | `hs_en` | HS pair bias on: `HS_TERM_VCM` and `HS_VBIAS` (CTLE input common mode behind the pad capacitor) |
 | `hs_term_en`, `hs_trim[3:0]` | `HS_TERM_ENABLE = hs_en & hs_term_en`; `HS_TERM_TRIM = hs_trim & HS_TERM_ENABLE` (register reset code 5) |
 
-Results: `TERM_VCM` 1.225 V (1.16–1.25); USB ground switch 1.98 Ω (1.80–2.24); `HS_TERM_VCM` 0.452 V and
+Results: `TERM_VCM` 1.225 V (1.16–1.25); USB ground switch 1.65 Ω C-only (1.50–1.86 over corners), 2.42 Ω full R+C
+(2.63 Ω ss 32 °C 3.15 V; WRX-24). The switch is one strapped 48-finger PCell; the `TERM_VCM` and `VSS` pins sit on its
+Metal5 buses at the top edge; `HS_TERM_VCM` 0.452 V and
 `HS_VBIAS` 0.997 V at nominal; supply 1.25 mA (1.00–1.56) in divider mode. The termination resistors are in
 the pads.
 

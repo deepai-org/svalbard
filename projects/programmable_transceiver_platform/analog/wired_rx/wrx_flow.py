@@ -226,8 +226,66 @@ OFFS4 = (1.2, 0., -1.2, 2.0)  # D, G, S, B escape x offsets from the device cent
 OFFS3 = (-1.2, 0., 1.2)       # resistor A (top), B (bottom), body
 
 
+def _switch_macro(mag, switch, left, bottom):
+    """Low-resistance drawing of one nf-finger NMOS switch PCell (r11, termination r4, WRX-24).
+
+    PCell-local geometry (finger pitch 0.8 um, gate contacts on the bottom only): every source/drain column gets a
+    0.40 um Metal1+Metal2 stripe with a via1 array over the full finger; drain stripes (odd columns) run up to a
+    Metal3/4/5 bus at y 12.4..16.4, source stripes (even columns) down to a bus at -16.4..-12.4 that also feeds a
+    5 um Metal4/5 strap on the right up to the top edge; the gate contacts are joined by a Metal1 bar, lifted at every
+    drain column to a Metal3 bar at y -10.6; the bottom guard bar is tied to the source stripes.  Returns the shapes
+    in parent coordinates, the macro outline and the grid connection points."""
+    r = _rects(mag)
+    dn, gn, sn = switch['net']
+    xs = sorted((a[0] + a[2]) / 2 for a in r[next(k for k in ('ndiffc', 'mvndiffc') if k in r)])
+    pcs = sorted(r['polycontact'])
+    gx0, gx1 = pcs[0][0], pcs[-1][2]
+    cx = left + 1.0 - (xs[0] - 1.0) + 0.2
+    cy = bottom + 16.4
+    out = []
+    P = lambda ly, x1, y1, x2, y2, net: out.append((ly, (cx + x1, cy + y1, cx + x2, cy + y2), net))
+    for k, x in enumerate(xs):
+        net = sn if k % 2 == 0 else dn
+        P('metal1', x - .2, -9.94, x + .2, 9.94, net)
+        P('metal2', x - .2, -9.94, x + .2, 9.94, net)
+        P('via1', x - .13, -9.80, x + .13, 9.80, net)
+        if net == dn:
+            P('metal2', x - .2, 9.0, x + .2, 16.4, net)
+            P('via2', x - .14, 12.6, x + .14, 16.2, net)
+            # gate lift at this column, below the drain stripe's end
+            P('metal1', x - .2, -10.79, x + .2, -10.41, gn)
+            P('metal2', x - .2, -10.79, x + .2, -10.41, gn)
+            P('via1', x - .13, -10.73, x + .13, -10.47, gn)
+            P('via2', x - .14, -10.74, x + .14, -10.46, gn)
+        else:
+            P('metal2', x - .2, -16.4, x + .2, -9.0, net)
+            P('via2', x - .14, -16.2, x + .14, -12.6, net)
+            P('metal1', x - .2, -11.47, x + .2, -11.09, net)     # guard-bar tie
+            P('via1', x - .13, -11.41, x + .13, -11.15, net)
+    P('metal1', gx0, -10.715, gx1, -10.485, gn)
+    xl, xr = xs[0] - .2, xs[-1] + .2
+    P('metal3', xl - 1.0, -10.9, xr, -10.3, gn)
+    sr = xr + 6.0
+    for ly in ('metal3', 'metal4', 'metal5'):
+        P(ly, xl, 12.4, xr, 16.4, dn)
+        P(ly, xl, -16.4, sr, -12.4, sn)
+    for ly in ('metal4', 'metal5'):
+        P(ly, xr + 1.0, -16.4, sr, 16.4, sn)
+    for ly, ins in (('via3', .2), ('via4', .25)):
+        P(ly, xl + ins, 12.4 + ins, xr - ins, 16.4 - ins, dn)
+        P(ly, xl + ins, -16.4 + ins, sr - ins, -12.4 - ins, sn)
+    P('via4', xr + 1.0 + .25, -12.4, sr - .25, 16.4 - .25, sn)
+    out.append(('label', (cx + xl, cy + 15.4, cx + xr, cy + 16.4), dn))
+    out.append(('label', (cx + xr + 1.0, cy + 15.4, cx + sr, cy + 16.4), sn))
+    return dict(draw=out, cx=cx, cy=cy, top=cy + 16.4, right=cx + sr, bbox=(cx + xl - 1.2, bottom, cx + sr, cy + 16.4),
+                conn={dn: ('metal4', cy + 14.4, cx + xl + .5), sn: ('metal4', cy - 14.4, cx + xl + .5),
+                      gn: ('metal3', cy - 10.6, cx + xl - .5)},
+                conn_w={dn: 2.0, sn: 2.0, gn: .6}, gate_pt=(cx + xs[1], cy - 10.6))
+
+
 def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trunks_over=False, row_width=None,
-                    matched=None, spaced=(), currents=None, iso_rail='VDD_WIRE_SW', ant_retry=0, trunk_match=(), track_before=None):
+                    matched=None, spaced=(), currents=None, iso_rail='VDD_WIRE_SW', ant_retry=0, trunk_match=(), track_before=None,
+                    switch=None):
     """Write <name>.mag/.gds, DRC counts and extraction products into `work`.
 
     r10 options (CTLE r4; all default off, other blocks unchanged):
@@ -244,9 +302,23 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
                            dummy extension), so a differential pair split over two rows sees equal trunk capacitance.
       ant_retry          : antenna-diode requests without a legal site get their own row track extended past the
                            right end of the rows and are planned again, up to ant_retry times; what is still
-                           unplaced is returned as 'antenna_unplaced' (callers must fail on it)."""
+                           unplaced is returned as 'antenna_unplaced' (callers must fail on it).
+
+    r11 option (termination r4, WRX-24, 2026-11-28):
+      switch             : dict(net=(drain, gate, source), nf, w, l): the parallel single-finger devices with exactly these
+                           nodes are drawn as ONE nf-finger PCell above the device rows (_switch_macro): Metal1+Metal2
+                           stripes with via1 arrays on every finger, drain/source Metal3-4-5 buses with via arrays, the
+                           drain and source ports labelled on those buses at the top edge (their trunks stop below)."""
     K = lambda d: (d.model, d.w, d.l) + ((d.nf, 'iso') if d.iso else ())
     EM_K = 1.3
+    sw_devs = []
+    if switch:
+        keep = [d for d in sub.devices if tuple(d.nodes[:3]) != tuple(switch['net'])]
+        sw_devs = [d for d in sub.devices if tuple(d.nodes[:3]) == tuple(switch['net'])]
+        assert len(sw_devs) == switch['nf'] and all(d.w == switch['w'] and d.l == switch['l'] for d in sw_devs), \
+            f'switch: {len(sw_devs)} devices match {switch["net"]}, expected {switch["nf"]}'
+        idx = [i for i, d in enumerate(sub.devices) if d in keep]
+        sub = Subckt(sub.name, sub.ports, keep, {idx.index(b) for b in sub.breaks if b in idx})
     work.mkdir(parents=True, exist_ok=True)
     for old in work.glob('*'):
         if old.is_file():
@@ -270,6 +342,11 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
                      f'set cell [magic::gencell_makecell gf180mcu::{model} w {w} l {l} nf 1 guard 1 topc 0 botc 1 '
                      'full_metal 1 gate_to_polycont 0.6 gate_extension 0.8 diff_gate_space 0.3]',
                      'load $cell', f'save {name}', 'load prim_workspace']
+    if switch:
+        cmds += ['units internal',
+                 f'set cell [magic::gencell_makecell gf180mcu::nfet_03v3 w {switch["w"]} l {switch["l"]} nf {switch["nf"]} guard 1 '
+                 'topc 0 botc 1 full_metal 1 gate_to_polycont 0.6 gate_extension 0.8 diff_gate_space 0.3]',
+                 'load $cell', f'save {sub.name}__sw', 'load prim_workspace']
     cmds += ['quit -noprompt']
     (work / 'primitives.tcl').write_text('\n'.join(cmds) + '\n')
     res = magic(work, 'primitives.tcl')
@@ -526,7 +603,34 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
         max_row_w = max(locals().get('max_row_w', 0.), row_w)
     height = ybase + 1.
     width = max_row_w
+    sw_ports = {}
+    if switch:
+        sw_x = x0 - wmax / 2 + 1.0
+        sw = _switch_macro(work / f'{sub.name}__sw.mag', switch, sw_x, ybase + 1.0)
+        cur[0] = None
+        sw_draw = sw['draw']
+        height, width = sw['top'], max(width, sw['right'] + 1.0)
+        keepouts.append(sw['bbox'])
     top = height
+    if switch:
+        cmds.append(f'getcell {sub.name}__sw child 0 0 parent {sw["cx"]:.3f} {sw["cy"]:.3f}')
+        cmds.append('identify XSW')
+        dn, gn, sn = switch['net']
+        for layer, box, net in sw_draw:
+            cur[0] = net
+            if layer == 'label':
+                sw_ports[net] = box
+                continue
+            rect(layer, *box)
+        # grid connections: drain and source on Metal4 to their trunks, gate on Metal3 to its trunk
+        for net, (ly, y_, lo_) in sw['conn'].items():
+            cur[0] = net
+            wire(ly, trunk_x[net], y_, lo_, y_, width=sw['conn_w'][net])
+            via(trunk_x[net], y_, 3 if ly == 'metal3' else 4, 5)
+            span[net][0] = min(span[net][0], y_)
+            span[net][1] = max(span[net][1], y_)
+        terminals.append((sw['gate_pt'][0], sw['gate_pt'][1], gn, 'g', switch['nf'] * switch['w'] * switch['l']))
+        cur[0] = None
     for a_, b_ in trunk_match:
         if a_ in span and b_ in span and a_ not in local and b_ not in local:
             lo_, hi_ = min(span[a_][0], span[b_][0]), max(span[a_][1], span[b_][1])
@@ -536,7 +640,7 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
         if net in local:
             continue
         lo, hi = span[net]
-        if net in sub.ports:
+        if net in sub.ports and net not in sw_ports:
             hi = top
         if lo == math.inf:
             lo = top - 2.
@@ -575,7 +679,8 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
     cmds.extend(dcmds)
     for idx, port in enumerate(sub.ports, 1):
         x = trunk_x[port]
-        cmds += [f'box values {x - .22:.3f} {top - 1.0:.3f} {x + .22:.3f} {top:.3f}',
+        bx = sw_ports.get(port, (x - .22, top - 1.0, x + .22, top))
+        cmds += ['box values ' + ' '.join(f'{v:.3f}' for v in bx),
                  f'label {port} FreeSans 0.3 0 0 0 c metal5', f'port make {idx}']
     for net in sorted(set(nets) - set(sub.ports) - local):
         x = trunk_x[net]

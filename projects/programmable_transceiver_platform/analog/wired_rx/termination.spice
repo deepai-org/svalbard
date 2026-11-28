@@ -8,6 +8,7 @@
 * both are grounded when hs_en=0.  HS_TERM_ENABLE = hs_en & hs_term_en; HS_TERM_TRIM[3:0] = hs_trim & HS_TERM_ENABLE
 * (4-bit, pad bank 1/2/4/8 units; register reset code 5).  r2's TERM_TRIM0..2 (case-colliding with term_trim0..2,
 * which ngspice treats as one net, and wired to nothing on pad_wirepad) are removed.
+* r4 (2026-11-28, WRX-24): ground switch 48 x 20 um as one strapped 48-finger PCell; TERM_VCM and VSS pins on its buses.
 .subckt pt_termination VDD_WIRE_SW VSS term_en term_mode0 term_mode1 hs_en hs_term_en hs_trim0 hs_trim1 hs_trim2 hs_trim3 TERM_ENABLE DIFF_ENABLE TERM_VCM HS_TERM_ENABLE HS_TERM_TRIM0 HS_TERM_TRIM1 HS_TERM_TRIM2 HS_TERM_TRIM3 HS_TERM_VCM HS_VBIAS
 XMN1 m0b term_mode0 VSS VSS nfet_03v3 w=1u l=0.28u
 XMP1 m0b term_mode0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=2u l=0.28u
@@ -39,7 +40,7 @@ XMP14 vtop dv_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=20u l=0.28u
 XR1 vtop TERM_VCM VSS ppolyf_u_1k r_width=2u r_length=3.5u
 XR2 TERM_VCM vbot VSS ppolyf_u_1k r_width=2u r_length=2u
 XMN14 vbot dv VSS VSS nfet_03v3 w=10u l=0.28u
-XMN15 TERM_VCM dv_b VSS VSS nfet_03v3 w=20u l=0.28u m=40
+XMN15 TERM_VCM dv_b VSS VSS nfet_03v3 w=20u l=0.28u m=48
 XMC1 VSS TERM_VCM VSS VSS nfet_03v3 w=20u l=5u m=4
 XR3 TERM_VCM TERM_VCM_vbl1_r0 VSS ppolyf_u_1k r_width=1u r_length=6.25u
 XR4 TERM_VCM_vbl1_r0 TERM_VCM_vbl1_r1 VSS ppolyf_u_1k r_width=1u r_length=6.25u

@@ -125,7 +125,8 @@ HS pair (pad_hspad, bond 20/21, on-die AC coupled): hs_en=1 turns on HS_TERM_VCM
 0.3-0.5 V) and HS_VBIAS (1.0 V divider, ~100 uA: the CTLE input common mode behind the pad MIM, load 2 x 40 k);
 both are grounded when hs_en=0.  HS_TERM_ENABLE = hs_en & hs_term_en; HS_TERM_TRIM[3:0] = hs_trim & HS_TERM_ENABLE
 (4-bit, pad bank 1/2/4/8 units; register reset code 5).  r2's TERM_TRIM0..2 (case-colliding with term_trim0..2,
-which ngspice treats as one net, and wired to nothing on pad_wirepad) are removed.""")
+which ngspice treats as one net, and wired to nothing on pad_wirepad) are removed.
+r4 (2026-11-28, WRX-24): ground switch 48 x 20 um as one strapped 48-finger PCell; TERM_VCM and VSS pins on its buses.""")
     c.vdd = 'VDD_WIRE_SW'
     V = 'VDD_WIRE_SW'
     c.inv('term_mode0', 'm0b'); c.inv('term_mode1', 'm1b')
@@ -140,7 +141,8 @@ which ngspice treats as one net, and wired to nothing on pad_wirepad) are remove
     c.r('TERM_VCM', 'vbot', 2, 2)                    # 1.0k
     c.n('vbot', 'dv', 'VSS', w=10)                   # bottom switch
     # Ground switch: on whenever divider is off (USB HS, diff, off)
-    c.n('TERM_VCM', 'dv_b', 'VSS', w=20, m=40)
+    # r4 (WRX-24): 48 x 20 um (was 40), drawn as one 48-finger PCell with strapped buses (run_family LAYOUT_OPTS)
+    c.n('TERM_VCM', 'dv_b', 'VSS', w=20, m=48)
     c.ncap('TERM_VCM', 20, 5, m=4)
     c.r('TERM_VCM', 'vbl1', 1, 25); c.r('vbl1', 'VSS', 1, 25)
     # ---- HS pair

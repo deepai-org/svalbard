@@ -3,7 +3,7 @@
   python3 wrx_rc.py <block> <rc.spice> [corner temp vdd]  -> x/<block>/bench.json"""
 import sys, json, shutil, os
 from pathlib import Path
-W = Path('/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/wired_rx'); sys.path.insert(0, str(W))
+W = Path(__file__).resolve().parents[3] / Path('projects/programmable_transceiver_platform/analog/wired_rx'); sys.path.insert(0, str(W))
 import wrx_flow as f, run_family as rf
 blk, rc = sys.argv[1], Path(sys.argv[2]).resolve()
 c, t, v = (sys.argv[3], int(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else ('typical', 27, 3.3)

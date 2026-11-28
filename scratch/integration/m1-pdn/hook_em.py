@@ -108,7 +108,7 @@ def report(ch, R_):
         if key in plates and not lst:
             p = plates[key]; v_ = p.get('em_ok', None); bad = I/p['width_um'] > 2.09*K32 or p.get('drop_mV', 0) > DROP_MV
             over += bad
-            rows.append(f"{inst} | {net} | {I:.1f} | plate {p['width_um']} um | {p['drop_mV']} mV | {I/p['width_um']/2.09:.2f} x (plate) | {'-' if v_ is not False else 'plate vias short'} | {'OVER' if bad else 'ok' if v_ else 'ok (run predates em_ok)'}"); continue
+            rows.append(f"{inst} | {net} | {I:.1f} | plate {p['width_um']} um | {p['drop_mV']} mV | {I/p['width_um']/(2.09*K32):.2f} x (plate) | {'-' if v_ is not False else 'plate vias short'} | {'OVER' if bad else 'ok' if v_ else 'ok (run predates em_ok)'}"); continue
         if not lst: rows.append(f'{inst} | {net} | {I:.1f} | no hook, no plate | - | - | - | CHECK'); continue
         ih = I/len(lst); ev = [hook_eval(nets.get(h, dict(segs=[], vias=[])), ih) for h in lst]
         rpar = 1/sum(1/max(e['R'], 1e-3) for e in ev)

@@ -19,6 +19,7 @@
 #   open      one reference net is split over several layout nets: every piece with its pins and bounding box.
 #   internal  a top wire lands on block metal that has no label (or a label that is not a pin of the block).
 #   joined    two pins of one block expected on different nets are one net inside the block (DC paths by design are listed).
+#   (a bound instance whose reference master has no VDD / VSS pin: its VDD / VSS labels are expected on chip VDD / VSS)
 #   missing   a pin of a bound instance that nothing touches although its reference net has other pins.
 # Exit 0 only if there are no findings. Verdict also in <out>/lvs_bb.json ("pass").
 import fnmatch, json, os, sys, time, collections
@@ -34,6 +35,8 @@ RAILCELLS = ['gf180mcu_fd_io__*', '5LM_METAL_RAIL*']
 RAILMAP = dict(x.split('=') for x in G.get('railmap', 'DVDD=VDD,DVSS=VSS,VDD=VDD,VSS=VSS').split(','))
 DC_JOINED = {'pt_lna_deg': [('A', 'B')], 'pt_lna_ind': [('A', 'B')], 'pt_lc_qvco5': [('IN', 'IP'), ('QN', 'QP')]}
 UM = 1e-3
+SUPPLY = ('VDD', 'VSS')
+IMPLICIT_SUPPLY_MASTERS = set(filter(None, G.get('implicit_supply', 'pt_digital_macro').split(',')))
 
 ly = db.Layout(); ly.read(P(G['gds'])); topc = ly.cell(top)
 for inst in list(topc.each_inst()):          # pad ring: one level (pad cells stay boxes); wiring wrappers: fully
@@ -103,7 +106,10 @@ for sc in ctop.each_subcircuit():
     c = sc.circuit_ref(); cn = c.name; tr = sc.trans
     i = at.get((cn, int(round(tr.disp.x/ly.dbu)), int(round(tr.disp.y/ly.dbu))))
     isring = any(fnmatch.fnmatch(cn, p) for p in RAILCELLS)
-    if i and i['name'] in refx: nm = i['name']; emap = refx[nm]
+    if i and i['name'] in refx:
+        nm = i['name']; emap = dict(refx[nm])
+        for sup in (SUPPLY if refx and refmaster[nm] in IMPLICIT_SUPPLY_MASTERS else ()):      # master without supply pins in the reference (e.g. the digital macro): its supply label is
+            emap.setdefault(sup, sup)   # expected on the chip net of the same name, so it is checked, not skipped
     elif isring: nm = f'{cn}@{round(tr.disp.x/ly.dbu*UM, 1)},{round(tr.disp.y/ly.dbu*UM, 1)}'; emap = RAILMAP; ring_cells[cn] += 1
     else: nm = f'{cn}@{round(tr.disp.x/ly.dbu*UM, 1)},{round(tr.disp.y/ly.dbu*UM, 1)}'; emap = None; unbound[cn] += 1
     instname[sc.id()] = (nm, emap is not None and not isring, isring)
@@ -219,14 +225,19 @@ for net in nets:
     for pr, nm, lab, e in ps:
         for x in e: exp[x].append(f'{nm}.{"/".join(l for l in lab)}')
     for x in exp: seen_ref[x].append(net)
-    internal = [f'{nm}.{("|".join(lab)) or "unlabelled"}' for pr, nm, lab, e in ps if not e and instname[pr.subcircuit().id()][1]]
+    internal = []
+    for pr, nm, lab, e in ps:
+        if e or not instname[pr.subcircuit().id()][1]: continue
+        sh = l2n.shapes_of_pin(pr, db.ICplxTrans())
+        loc = [(LID[k], ub(v.bbox())) for k, v in sh.items() if k in LID and not v.is_empty()][:3]
+        internal.append(dict(pin=f'{nm}.{("|".join(lab)) or "unlabelled"}', contact_um=loc))
     if len(exp) > 1:
         f = dict(kind='short', nets=sorted(exp), pins={k: (len(v), sorted(v)[:10]) for k, v in exp.items()}, where=ub(net_bbox(net)))
         if len(FIND) < 200:
             tl = time.time(); f['locate'] = locate_short(net, set(exp)); f['locate_s'] = round(time.time()-tl, 1)
         FIND.append(f)
     if internal and exp:
-        FIND.append(dict(kind='internal', net=sorted(exp), pins=internal[:12], where=ub(net_bbox(net))))
+        FIND.append(dict(kind='internal', net=sorted(exp), pins=internal[:12]))
 for rn, lst in seen_ref.items():
     if len(lst) > 1:
         pieces = []
@@ -246,6 +257,11 @@ for n, lst in refpins.items():
     miss = [(a, p) for a, p in lst if a in bound_names and (a, p) not in pin_on]
     if miss and (have or len(miss) > 1):
         FIND.append(dict(kind='missing', net=n, pins=[f'{a}.{p}' for a, p in miss][:20], connected=len(have)))
+for nm in sorted(bound_names):            # implicit supply pins must be touched too (an unpowered macro is a finding)
+    pins = ref[refmaster[nm]]['pins']
+    miss = [sup for sup in SUPPLY if sup not in pins and (nm, sup) not in pin_on]
+    if miss and refmaster[nm] in IMPLICIT_SUPPLY_MASTERS:
+        FIND.append(dict(kind='missing', net='/'.join(miss), pins=[f'{nm}.{x}' for x in miss], connected=0))
 # pad-ring supply cell counts against the reference
 cnt_ref = collections.Counter(n for name, nets_, m in ref[top]['x'] if m.startswith('prov_supply') for n in nets_)
 res['ring'] = dict(cells=dict(ring_cells), ref_supply_pads=dict(cnt_ref),

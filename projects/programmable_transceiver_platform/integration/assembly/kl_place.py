@@ -174,6 +174,16 @@ for ln in ('Metal4', 'Metal5'):
 digi = man['blocks'].get('digital', {}).get('bbox')
 blk4 = blkmetal['Metal4'] + (db.Region(db.Box(*[um(x) for x in digi]).enlarged(um(2), um(2))) if digi else db.Region())
 avoid = {'Metal4': (blk4 + noover + padreg.sized(um(3))).merged(), 'Metal5': (blkmetal['Metal5'] + noover + padreg.sized(um(3))).merged()}
+# pad openings (Pad 37/0) of every placed cell, stock, custom and test / characterisation pads: nothing but the pad's own
+# stack under an opening (CUP.1a, wedge bonding). Grid straps avoid them on Metal4 / Metal5 (so no Via4 either) and the
+# router gets an all-layer blockage (precheck CUP audit, plan-rf13: 18 pt_char_rffet* openings over pt_pdn Metal4 / Via4)
+_op = db.Region()
+for i in top.each_inst():
+    if i.cell.name in ('pt_pdn',): continue
+    _op += db.Region(i.cell.begin_shapes_rec(ly.layer(37, 0))).transformed(i.trans)
+PAD_OPEN = _op.merged().sized(um(1.0)).merged()
+man['pad_openings'] = PAD_OPEN.count()
+for ln in ('Metal4', 'Metal5'): avoid[ln] = (avoid[ln] + PAD_OPEN).merged()
 def pin_shapes_die0(n, p):
     m = man['blocks'][n]['master']; t = db.Trans.from_s(man['blocks'][n]['trans']); info = MJ.get(m, {}); o = info.get('origin', [0, 0])
     return [(ln, t*db.Box(um(r[0]+o[0]), um(r[1]+o[1]), um(r[2]+o[0]), um(r[3]+o[1]))) for ln, r in info.get('pins', {}).get(p, [])]
@@ -966,6 +976,7 @@ if AD_NETS:
     # custom pad families reach into the core (pt_rf west pads to x 975): no diode in their footprint (plan-rf7: 25 diodes
     # inside pad_bb_q / pad_rf_tx, Metal2 shorts of the diode routes with the pad cells)
     occ += db.Region([db.Box(*[um(v) for v in r_]) for v_ in PADS['pads'].values() for r_ in v_['footprint']]).sized(um(3))
+    occ += PAD_OPEN.sized(um(3))      # no diode under any pad opening (test pads in blocks included)
     # booked ledger items and floorplan reserves become Metal1-3 blockages in the DEF: no diode there (fpw-3 antd in a booking, Metal2 short)
     occ += db.Region([db.Box(*[um(v) for v in r_]) for n_, r_ in list(booked.items())+list(FP['reserves'].items())
                       if n_ != 'd2h_strip' and not n_.startswith(('chan_', 'corridor', 'pocket'))]).sized(um(2))
@@ -1058,6 +1069,9 @@ if _pr is not None and _prt is not None:
         for _t in _poly.decompose_trapezoids(1):
             _b = _t.bbox(); blk.append(('ring_fill', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))
 blk += [(f'route_block_{i_}', list(r_), ML) for i_, r_ in enumerate(C.ROUTE_BLOCKS.get(CHIP, []))]      # common.ROUTE_BLOCKS
+for _p in PAD_OPEN.each():      # pad openings: no router metal or via under them on any layer (CUP.1a)
+    for _t in _p.decompose_trapezoids(1):
+        _b = _t.bbox(); blk.append(('pad_open', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))
 blk += TRK.blockages()      # 0.6 um Metal5 ring round each island trunk (TRUNKS=1 only; empty otherwise)
 D.append(f'BLOCKAGES {sum(len(l) for n, r, l in blk)} ;')
 for n, r, lays in blk:

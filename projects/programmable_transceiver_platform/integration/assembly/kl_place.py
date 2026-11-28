@@ -818,9 +818,8 @@ for hn, (ln, cb, net) in hook_pins.items():
 _v4o = (_v4f + (PL.via4_region(ly, barcell, VIA['Via4'], _v4c) if barcell else db.Region())).merged()
 _v4k = _v4o.sized(um(0.6)); pin_sh = {}; man['hook_pins_carved'] = 0
 def _carve(reg_):
-    r_ = (reg_ - _v4k).merged()
-    r_ = db.Region([q_ for q_ in r_.each() if min(q_.bbox().width(), q_.bbox().height()) >= um(1.0)])
-    return r_ if not r_.is_empty() else reg_
+    r_ = (reg_ - _v4k).merged().sized(-um(0.5)).sized(um(0.5)) & reg_      # opening: no piece narrower than 1 um (plan-rf16
+    return r_ if not r_.is_empty() else reg_                               # HK339: 0.2 / 0.3 um slivers, no access point)
 for hn, (ln, cb, net) in hook_pins.items():
     sh_ = {ln: _carve(db.Region(cb))}
     if hn in dual4: sh_['Metal4'] = _carve(dual4[hn])

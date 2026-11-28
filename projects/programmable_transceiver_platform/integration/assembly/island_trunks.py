@@ -256,12 +256,12 @@ def build(g, mode='trunks'):
         n = 0; L_ = L_V4 if lay is None else lay
         for poly in region.merged().each():
             for tz in poly.decompose_trapezoids(1):
-                full = tz.bbox(); b = full.enlarged(-um(0.5), -um(0.5))
+                full = tz.bbox(); b = full.enlarged(-um(0.5), -um(0.5)); n0 = n
                 if b.width() >= 260 and b.height() >= 260:
                     ox = -(-b.left//620)*620; oy = -(-b.bottom//620)*620
                     for x in range(ox, b.right-260+1, 620):
                         for y in range(oy, b.top-260+1, 620): cell.shapes(L_).insert(db.Box(x, y, x+260, y+260)); n += 1
-                elif min(full.width(), full.height()) >= 600:      # thin strip (0.6-1.3 um): one centred row, 0.17 um enclosure min
+                if n == n0 and min(full.width(), full.height()) >= 600:      # no lattice cut fits (thin strip or unlucky phase): one centred row
                     horiz = full.width() >= full.height(); Lh = (full.width() if horiz else full.height()) - 1000
                     k = max(0, Lh//620 + 1) if Lh >= 260 else 0
                     s0 = (full.left if horiz else full.bottom) + 500; c0 = ((full.bottom+full.top)//2 if horiz else (full.left+full.right)//2) - 130
@@ -642,10 +642,14 @@ def _plates(g, h):
             forbid = landing_clear((bm.merged() - L['same'][ln] - L['pinreg'][ln]).merged(), ln, db, um)
             hw = um(MINW[ln]/2) - 5
             if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-hw).sized(hw).merged()
-        k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
-        k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))
+        # joined = through same-layer overlap, or through overlaps that will actually carry Via4 cuts (pdn_live counts cuts,
+        # not overlaps: v-rf dac_q / lo_pfdcp VSS plates on dead metal, 2026-11-28)
+        vr = (vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3))).merged()
+        cut_ok = vr.sized(-um(0.95)).sized(um(0.95))      # regions where via_cells really places cuts (0.5 um inset + 620 nm lattice: >= 1.9 um)
+        k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting(cut_ok & live[net]['Metal4'])
+        k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting(cut_ok & live[net]['Metal5'])
         for _ in range(10):
-            ov = (pl['Metal4'] & pl['Metal5']).sized(-um(0.5))
+            ov = cut_ok & pl['Metal4'] & pl['Metal5']
             n5 = (k5 + pl['Metal5'].interacting(ov.interacting(k4))).merged(); n4 = (k4 + pl['Metal4'].interacting(ov.interacting(k5))).merged()
             if n5.area() == k5.area() and n4.area() == k4.area(): break
             k5, k4 = n5, n4

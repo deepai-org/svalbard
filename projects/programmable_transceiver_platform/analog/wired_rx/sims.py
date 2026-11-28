@@ -53,6 +53,45 @@ def step_src(name, node, seq, vdd, t_edge=100e-12):
 
 
 # ------------------------------------------------------------------ termination
+# r4 (WRX-24): the USB HS ground switch is pt_usb_gndsw at pad_usb.  "vcm" is the pad_usb TERM_VCM pin; the switch
+# cell hangs on it through the route allowance (TERM_VCM 0.2 ohm, VSS 0.1 ohm); pt_termination's TERM_VCM pin reaches
+# it over the 2 mm chip route (20 ohm assumed, divider current only).  The 3 ohm limit is pad pin -> VSS grid.
+GNDSW_ROUTE = dict(term_vcm=0.2, vss=0.1, term_long=20.)
+
+
+def gndsw_lines(sw_netlist=None):
+    text = Path(sw_netlist or (Path(__file__).resolve().parent / 'usb_gndsw.spice')).read_text()
+    k = text.index('.subckt'); e = text.index('.ends')
+    sub = text[k:text.index('\n', e) + 1].replace('.subckt pt_usb_gndsw', '.subckt tb_gndsw', 1).replace('.ends pt_usb_gndsw', '.ends tb_gndsw')
+    return [sub, f"RTL vcm_t vcm {GNDSW_ROUTE['term_long']}", f"RRV vcm vsw {GNDSW_ROUTE['term_vcm']}",
+            f"RRS vss_sw 0 {GNDSW_ROUTE['vss']}", 'XGSW vsw gnd_en vss_sw tb_gndsw']
+
+
+def tb_usb_gndsw(sub, netfile, corner='typical', temp=27, vdd=3.3):
+    """pt_usb_gndsw: 'on' Ron from the pad_usb TERM_VCM pin (route allowance included) at 17.8 mA, gate at the rail;
+    'off' leakage with the pin at 3.63 V and the gate at 0."""
+    m = dict(TERM_VCM='vsw', TERM_GND_EN='g', VSS='vss_sw')
+    rt = [f"RRV pad vsw {GNDSW_ROUTE['term_vcm']}", f"RRS vss_sw 0 {GNDSW_ROUTE['vss']}"]
+    on = '\n'.join(rt + [f'VG g 0 PWL(0 0 50n 0 50.1n {vdd})', 'Iusb 0 pad PWL(0 0 200n 0 200.1n 17.8m)',
+                         'Rbl pad 0 1meg', inst(sub, m)])
+    ctl_on = '\n'.join(['tran 0.2n 300n', 'meas tran v0 find v(pad) at=190n', 'meas tran v1 find v(pad) at=290n'])
+
+    def a_on(log, data):
+        r = parse_meas(log)
+        r['ron_ohm'] = (r['v1'] - r['v0']) / 17.8e-3
+        r['route_allowance_ohm'] = GNDSW_ROUTE['term_vcm'] + GNDSW_ROUTE['vss']
+        r['pass'] = bool(r['ron_ohm'] < 3)
+        return r
+    off = '\n'.join(rt + ['VG g 0 0', 'VP pp 0 3.63', 'VI pp pad 0', inst(sub, m)])
+
+    def a_off(log, data):
+        r = parse_meas(log)
+        r['pass'] = bool(abs(r['ileak']) < 1e-6)
+        return r
+    return [('on', deck(sub, netfile, on, ctl_on, corner, temp, 'usb_gndsw on'), a_on),
+            ('off', deck(sub, netfile, off, 'op\nlet ileak = i(VI)\nprint ileak', corner, temp, 'usb_gndsw off'), a_off)]
+
+
 def tb_termination(sub, netfile, corner='typical', temp=27, vdd=3.3):
     V = vdd
     # mode sequence: off(en=0) -> 01 (vcm) -> 11 (gnd) -> 10 (diff) -> en=0
@@ -61,7 +100,7 @@ def tb_termination(sub, netfile, corner='typical', temp=27, vdd=3.3):
     m0 = [(0, 0), (t[1], 1), (t[3], 0)]
     m1 = [(0, 0), (t[2], 1)]
     m = dict(VDD_WIRE_SW='vdd', VSS='0', term_en='en', term_mode0='m0', term_mode1='m1',
-             TERM_ENABLE='te', DIFF_ENABLE='de', TERM_VCM='vcm',
+             TERM_ENABLE='te', DIFF_ENABLE='de', TERM_VCM='vcm_t', TERM_GND_EN='gnd_en',
              term_trim0='vdd', term_trim1='0', term_trim2='vdd', TERM_TRIM0='tr0', TERM_TRIM1='tr1', TERM_TRIM2='tr2',
              # r3 HS pair (pad_hspad): hs_en with the USB enable, hs_term_en from 100 ns, trim code 0101
              hs_en='en', hs_term_en='hte', hs_trim0='vdd', hs_trim1='0', hs_trim2='vdd', hs_trim3='0',
@@ -78,7 +117,8 @@ def tb_termination(sub, netfile, corner='typical', temp=27, vdd=3.3):
         # HS loads: pad bank gates (~0.3 pF each), 2 x 40 kohm RX bias resistors behind the MIM (DC 0), 1 pF CM on VCM
         *(['VHTE hte 0 PWL(0 0 100n 0 100.1n {V})'.format(V=V), 'CH1 hte_o 0 300f', 'CH2 hvcm 0 1p', 'CH3 hvb 0 0.4p']
           + [f'CHT{k} htr{k} 0 300f' for k in range(4)] if hs else []),
-        inst(sub, m)])
+        inst(sub, m),
+        *(gndsw_lines() if 'TERM_GND_EN' in sub.ports else ['RTV vcm_t vcm 0.01'])])
     ctl = '\n'.join([
         'tran 0.2n 900n', 'set wr_singlescale', 'wrdata tran.txt v(vcm) v(te) v(de) i(VDD)',
         'meas tran vcm_div find v(vcm) at=290n', 'meas tran vcm_gnd_17m8 find v(vcm) at=440n',
@@ -763,7 +803,7 @@ def ptrim_summary(res, f=810e6, spec_err_deg=5.7):
     return out
 
 
-BENCHES = dict(termination=[tb_termination], rxlevel=[tb_rxlevel], rxselect=[tb_rxselect], wmon_sel=[tb_wmon_sel],
+BENCHES = dict(termination=[tb_termination], usb_gndsw=[tb_usb_gndsw], rxlevel=[tb_rxlevel], rxselect=[tb_rxselect], wmon_sel=[tb_wmon_sel],
                ctle=[tb_ctle], slicer=[tb_slicer], detect=[tb_detect], cdr=[tb_cdr], ptrim=[tb_ptrim])
 
 
@@ -771,6 +811,7 @@ BENCHES = dict(termination=[tb_termination], rxlevel=[tb_rxlevel], rxselect=[tb_
 PORTS = dict(
     termination=dict(ctrl=['term_en', 'term_mode0', 'term_mode1', 'hs_en', 'hs_term_en', 'hs_trim0', 'hs_trim1', 'hs_trim2',
                            'hs_trim3'], clk=[], ain=[], bias=[],
+                     out_hi=['TERM_GND_EN'],   # r4: high when off = pt_usb_gndsw closed, TERM_VCM grounded (intended)
                      out=['TERM_ENABLE', 'DIFF_ENABLE', 'TERM_VCM', 'HS_TERM_ENABLE', 'HS_TERM_TRIM0', 'HS_TERM_TRIM1',
                           'HS_TERM_TRIM2', 'HS_TERM_TRIM3', 'HS_TERM_VCM', 'HS_VBIAS']),
     rxlevel=dict(ctrl=['rxlevel_en', 'rxlevel_half'], clk=[], ain=[], bias=[], out=['DIV_ENABLE', 'BYPASS_ENABLE']),
@@ -835,7 +876,7 @@ def tb_safe(sub, netfile, block, corner='typical', vdd=3.63):
         for p in P['bias']:
             m[p] = 'ib'
             lines.append('RIB rail_src ib 260k' if not rail_r else 'RIB ain ib 260k')
-        outs = P['out'] + P.get('atb', [])
+        outs = P['out'] + P.get('atb', []) + P.get('out_hi', [])
         for p in outs:
             m[p] = 'o_' + p.lower()
             lines.append(f'CO_{p} o_{p.lower()} 0 50f')

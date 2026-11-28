@@ -19,7 +19,7 @@ import sims
 import wrx_flow as f
 
 CEILING = dict(termination=200000, rxlevel=50000, rxselect=80000, ctle=200000, slicer=360000, detect=180000,
-               cdr=300000, wmon_sel=None, ptrim=60000)   # cdr: lead reallocated 300k for the speed pass
+               cdr=300000, wmon_sel=None, ptrim=60000, usb_gndsw=5000)   # cdr: lead reallocated 300k for the speed pass
 CORNERS = [(c, t, v) for c in ('typical', 'ss', 'ff') for t in (22, 32) for v in (3.15, 3.35)]
 NOMINAL = ('typical', 27, 3.3)
 # one StrongARM sampler per device row keeps its sensitive nets row-local
@@ -63,8 +63,9 @@ LAYOUT_OPTS['ctle'] = dict(over_dev=True, trunks_over=True, row_width=204., matc
                            track_before={'sp': 'atb_ctle_pbias'},
                            trunk_match=(('RX_P', 'RX_N'), ('sp', 'atb_ctle_src'), ('CTLE_P', 'CTLE_N'), ('cp_rl', 'cn_rl')))
 
-# r4 (termination, WRX-24, 2026-11-28): the USB HS ground switch as one strapped 48-finger PCell (R+C Ron was 51.5 ohm)
-LAYOUT_OPTS['termination'] = dict(switch=dict(net=('TERM_VCM', 'dv_b', 'VSS'), nf=48, w=20., l=0.28))
+# usb_gndsw r1 (WRX-24, 2026-11-28): the USB HS ground switch (split out of termination, placed at pad_usb) as one
+# strapped 56-finger PCell (wrx_flow.generate_switch_cell)
+SWITCH_CELLS = dict(usb_gndsw=dict(nf=56, w=20., l=0.28))
 
 
 def layout_block_slicer():
@@ -91,7 +92,10 @@ def layout_block(block):
         return layout_block_slicer()
     sub = f.parse_spice(f.HERE / f'{block}.spice')
     work = f.SCRATCH / 'layout' / block
-    lay = f.generate_layout(sub, work, columns=COLUMNS.get(block), **LAYOUT_OPTS.get(block, {}))
+    if block in SWITCH_CELLS:
+        lay = f.generate_switch_cell(sub, work, SWITCH_CELLS[block])
+    else:
+        lay = f.generate_layout(sub, work, columns=COLUMNS.get(block), **LAYOUT_OPTS.get(block, {}))
     if lay.get('antenna_unplaced'):      # AP4 review: an unplaced antenna diode used to pass silently
         raise RuntimeError(f'{block}: antenna diode(s) without a legal site: {lay["antenna_unplaced"]}')
     ref = f.lvs_reference(f.HERE / f'{block}.spice', sub.name, lay.get('antenna_diodes'), work / 'lvs_reference.spice')
@@ -117,7 +121,8 @@ def layout_block(block):
                lvs_unique_match=lv['unique_match'], lvs_final=lv['final_result'],
                size_um=lay['size_um'], area_um2=lay['area_um2'], area_ceiling_um2=CEILING.get(block),
                gds_export=gds_export, klayout_precheck=precheck,
-               grid=dict(columns=lay['columns'], rows=lay['rows'], pitch_um=lay['pitch_um']))
+               grid=dict(columns=lay['columns'], rows=lay['rows'], pitch_um=lay['pitch_um']),
+               **({'pins_um': lay['pins']} if lay.get('pins') else {}))
     (f.GENERATED / f'{block}-layout.json').write_text(json.dumps(rep, indent=1) + '\n')
     return rep
 
@@ -430,7 +435,7 @@ def main():
             jobs += [(b, 'ext', *c) for c in CORNERS]
     with ThreadPoolExecutor(a.jobs) as ex:
         futs = {j: ex.submit(sim_block, *j) for j in jobs}
-        safes = {b: ex.submit(safe_block, b) for b in a.blocks}
+        safes = {b: ex.submit(safe_block, b) for b in a.blocks if b in sims.PORTS}
         explores = {b: ex.submit(explore_block, b) for b in a.blocks if b in EXPLORE}
         loads = {b: ex.submit(loading_block, b) for b in a.blocks if b in LOADING}
         maxr = {(b, *c): ex.submit(maxrate_block, b, *c) for b in a.blocks if b in MAXRATE
@@ -451,6 +456,9 @@ def main():
         for b, fu in safes.items():
             results[b]['safe'] = fu.result()
             print('safe', b, {k: v.get('pass') for k, v in fu.result().items()}, flush=True)
+        for b in a.blocks:      # passive cells (usb_gndsw): the safe record is the off-state leakage case
+            if b not in sims.PORTS:
+                results[b]['safe'] = {'off_leak_3v63': results[b]['sims']['ext_typical_27C_3.3V']['off']}
     if 'cdr' in a.blocks:
         results['cdr']['rtl'] = json.loads(Path(a.rtl_json).read_text()) if a.rtl_json else rtl_check()
         if not a.no_closed:

@@ -21,7 +21,8 @@ header, layout record or evidence carries one.
 
 | Block | Cell | Version | Outline µm | Area mm² | Devices | Island | Evidence |
 |---|---|---|---|---|---|---|---|
-| Pad termination control and bias | `pt_termination` | r4 | 118.0 × 314.9 | 0.037 | 150 | wired_rx | `termination-evidence.json` |
+| Pad termination control and bias | `pt_termination` | r4 | 119.9 × 283.0 | 0.034 | 96 | wired_rx | `termination-evidence.json` |
+| USB HS ground switch (at pad_usb) | `pt_usb_gndsw` | r1 | 52.4 × 32.8 | 0.002 | 1 (56 fingers) | wired_rx | `usb_gndsw-evidence.json` |
 | Pad divider/bypass control | `pt_rxlevel` | – | 77.7 × 169.5 | 0.013 | 70 | wired_rx | `rxlevel-evidence.json` |
 | Equaliser | `pt_ctle` | r3 | 224.6 × 594.3 | 0.133 | 260 | wired_rx | `ctle-evidence.json` |
 | Slicer input selector | `pt_rxselect` | – | 63.2 × 139.8 | 0.009 | 26 | wired_rx | `rxselect-evidence.json` |
@@ -88,9 +89,11 @@ Open item 1 for what changes with the real ones.
 | `hs_en` | HS pair bias on: `HS_TERM_VCM` and `HS_VBIAS` (CTLE input common mode behind the pad capacitor) |
 | `hs_term_en`, `hs_trim[3:0]` | `HS_TERM_ENABLE = hs_en & hs_term_en`; `HS_TERM_TRIM = hs_trim & HS_TERM_ENABLE` (register reset code 5) |
 
-Results: `TERM_VCM` 1.225 V (1.16–1.25); USB ground switch 1.65 Ω C-only (1.50–1.86 over corners), 2.42 Ω full R+C
-(2.63 Ω ss 32 °C 3.15 V; WRX-24). The switch is one strapped 48-finger PCell; the `TERM_VCM` and `VSS` pins sit on its
-Metal5 buses at the top edge; `HS_TERM_VCM` 0.452 V and
+The USB HS ground switch is the separate cell `pt_usb_gndsw` at pad_usb (WRX-24): `TERM_GND_EN` (high unless the
+divider is on) closes it. Ron from the pad_usb `TERM_VCM` pin to the VSS grid is under 3 Ω, counting 0.2 Ω for the TERM_VCM route and 0.1 Ω for the VSS route.
+That is 1.71 Ω C-only tt (1.58–1.89 over corners); R+C bound 2.17 Ω tt, 2.35 Ω ss (see WRX-24 for the extraction caveat).
+
+Results: `TERM_VCM` 1.225 V (1.16–1.25); `HS_TERM_VCM` 0.452 V and
 `HS_VBIAS` 0.997 V at nominal; supply 1.25 mA (1.00–1.56) in divider mode. The termination resistors are in
 the pads.
 
@@ -381,7 +384,16 @@ pin (table above) and `VSS`.
 | `term_en`, `term_mode0..1` | in | `c_term_en`, `c_term_mode[0..1]` |
 | `hs_en`, `hs_term_en`, `hs_trim0..3` | in | `c_term_hs_en`, `c_term_hs_term_en`, `c_term_hs_trim[0..3]` |
 | `TERM_ENABLE`, `DIFF_ENABLE` | out | `TERM_ENABLE`, `DIFF_ENABLE` → `pad_usb` |
-| `TERM_VCM` | an | `TERM_VCM` → `pad_usb.TERM_VCM`, ATB |
+| `TERM_VCM` | an | `TERM_VCM` → `pad_usb.TERM_VCM`, ATB (divider only, 1.25 mA) |
+| `TERM_GND_EN` | out | → `usb_gndsw.TERM_GND_EN` |
+
+#### `usb_gndsw` (`pt_usb_gndsw`, placed at pad_usb)
+
+| Pin | Dir | Net |
+|---|---|---|
+| `TERM_VCM` | an | `TERM_VCM` (Metal5, top edge, ≤ 0.2 Ω to `pad_usb.TERM_VCM`) |
+| `VSS` | an | `VSS` (Metal5, bottom edge, ≤ 0.1 Ω to the grid) |
+| `TERM_GND_EN` | in | from `termination.TERM_GND_EN` (Metal3, left edge) |
 | `HS_TERM_ENABLE`, `HS_TERM_TRIM0..3` | out | `HS_TERM_ENABLE`, `HS_TERM_TRIM[0..3]` → `pad_hs_rx.TERM_ENABLE`, `TERM_TRIM0..3` |
 | `HS_TERM_VCM`, `HS_VBIAS` | an | `HS_TERM_VCM` → `pad_hs_rx.TERM_VCM`; `HS_VBIAS` → `pad_hs_rx.VBIAS`, ATB |
 

@@ -236,7 +236,7 @@ def _switch_macro(mag, switch, left, bottom):
     drain column to a Metal3 bar at y -10.6; the bottom guard bar is tied to the source stripes.  Returns the shapes
     in parent coordinates, the macro outline and the grid connection points."""
     r = _rects(mag)
-    dn, gn, sn = switch['net']
+    dn, gn, sn = switch['net']   # drain, gate, source nets
     xs = sorted((a[0] + a[2]) / 2 for a in r[next(k for k in ('ndiffc', 'mvndiffc') if k in r)])
     pcs = sorted(r['polycontact'])
     gx0, gx1 = pcs[0][0], pcs[-1][2]
@@ -283,9 +283,74 @@ def _switch_macro(mag, switch, left, bottom):
                 conn_w={dn: 2.0, sn: 2.0, gn: .6}, gate_pt=(cx + xs[1], cy - 10.6))
 
 
+def generate_switch_cell(sub, work, switch):
+    """One-device cell (pt_usb_gndsw r1): the parallel single-finger NMOS of `sub` drawn as ONE strapped nf-finger PCell
+    (_switch_macro).  Pins: drain on the top Metal5 bus (full width, top edge), source on the bottom Metal5 bus (full
+    width, bottom edge; the right strap also reaches the top edge), gate on Metal3 at the left edge.  Same report keys as
+    generate_layout."""
+    work.mkdir(parents=True, exist_ok=True)
+    for old in work.glob('*'):
+        if old.is_file():
+            old.unlink()
+    (d0,) = {tuple(d.nodes[:3]) for d in sub.devices}
+    assert len(sub.devices) == switch['nf'] and all(d.w == switch['w'] and d.l == switch['l'] for d in sub.devices)
+    sw = dict(switch, net=d0)
+    prim = f'{sub.name}__sw'
+    (work / 'primitives.tcl').write_text('\n'.join([
+        'crashbackups stop', 'load prim_workspace', 'units internal',
+        f'set cell [magic::gencell_makecell gf180mcu::nfet_03v3 w {sw["w"]} l {sw["l"]} nf {sw["nf"]} guard 1 '
+        'topc 0 botc 1 full_metal 1 gate_to_polycont 0.6 gate_extension 0.8 diff_gate_space 0.3]',
+        'load $cell', f'save {prim}', 'quit -noprompt']) + '\n')
+    magic(work, 'primitives.tcl')
+    m = _switch_macro(work / f'{prim}.mag', sw, 0., 0.)
+    dn, gn, sn = d0
+    cmds = ['crashbackups stop', f'load {sub.name}_h', 'units microns', 'snap internal',
+            f'getcell {prim} child 0 0 parent {m["cx"]:.3f} {m["cy"]:.3f}', 'identify XSW']
+    labels = {}
+    for layer, b, net in m['draw']:
+        if layer == 'label':
+            labels[net] = b
+            continue
+        cmds += ['box values ' + ' '.join(f'{v:.3f}' for v in b), f'paint {layer}']
+    ly, gy, gx = m['conn'][gn]
+    x_left = m['bbox'][0]
+    cmds += [f'box values {x_left:.3f} {gy - .3:.3f} {gx + .6:.3f} {gy + .3:.3f}', 'paint metal3']
+    src = next(b for ly_, b, n_ in m['draw'] if ly_ == 'metal5' and n_ == sn)          # bottom source bus
+    pins = {dn: (labels[dn], 'metal5'), sn: ((src[0], src[1], src[2], src[1] + 1.0), 'metal5'),
+            gn: ((x_left, gy - .3, x_left + 1.0, gy + .3), 'metal3')}
+    for idx, port in enumerate(sub.ports, 1):
+        b, layer = pins[port]
+        cmds += ['box values ' + ' '.join(f'{v:.3f}' for v in b), f'label {port} FreeSans 0.3 0 0 0 c {layer}',
+                 f'port make {idx}']
+    flat = sub.name
+    cmds += ['select top cell', f'flatten {flat}', f'load {flat}', 'save',
+             'select top cell', 'drc euclidean on', 'drc style drc(full)', 'drc check', 'drc catchup',
+             'set f [open drc-count.txt w]', 'puts $f [drc list count total]', 'close $f',
+             'set f [open drc-details.txt w]', 'puts $f [drc listall why]', 'close $f',
+             f'gds write {flat}.gds',
+             'select top cell', 'set f [open bbox.txt w]', 'puts $f [box values]', 'close $f', 'quit -noprompt']
+    (work / 'layout.tcl').write_text('\n'.join(cmds) + '\n')
+    res = magic(work, 'layout.tcl')
+    (work / 'extract.tcl').write_text('\n'.join([
+        'crashbackups stop', f'load {flat}', 'extract all',
+        'ext2spice lvs', f'ext2spice -o {flat}.lvs.spice',
+        'ext2spice lvs', 'ext2spice cthresh 0', f'ext2spice -o {flat}.ext.spice', 'quit -noprompt']) + '\n')
+    magic(work, 'extract.tcl')
+    drc_text = (work / 'drc-count.txt').read_text().strip() if (work / 'drc-count.txt').exists() else 'missing'
+    try:
+        drc = int(drc_text.split()[-1]) if drc_text else 0
+    except ValueError:
+        drc = None
+    bb = [float(v) for v in (work / 'bbox.txt').read_text().split()]
+    size = [round(bb[2] - bb[0], 2), round(bb[3] - bb[1], 2)]
+    return dict(drc_count=drc, drc_raw=drc_text, columns=1, rows=1, pitch_um=0.8, antenna_diodes=[], antenna_unplaced=[],
+                bbox_um=bb, size_um=size, area_um2=round(size[0] * size[1], 1),
+                pins={p_: [round(v, 3) for v in pins[p_][0]] + [pins[p_][1]] for p_ in sub.ports},
+                magic_log_tail=res.stdout[-1500:] + res.stderr[-1500:])
+
+
 def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trunks_over=False, row_width=None,
-                    matched=None, spaced=(), currents=None, iso_rail='VDD_WIRE_SW', ant_retry=0, trunk_match=(), track_before=None,
-                    switch=None):
+                    matched=None, spaced=(), currents=None, iso_rail='VDD_WIRE_SW', ant_retry=0, trunk_match=(), track_before=None):
     """Write <name>.mag/.gds, DRC counts and extraction products into `work`.
 
     r10 options (CTLE r4; all default off, other blocks unchanged):
@@ -302,23 +367,9 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
                            dummy extension), so a differential pair split over two rows sees equal trunk capacitance.
       ant_retry          : antenna-diode requests without a legal site get their own row track extended past the
                            right end of the rows and are planned again, up to ant_retry times; what is still
-                           unplaced is returned as 'antenna_unplaced' (callers must fail on it).
-
-    r11 option (termination r4, WRX-24, 2026-11-28):
-      switch             : dict(net=(drain, gate, source), nf, w, l): the parallel single-finger devices with exactly these
-                           nodes are drawn as ONE nf-finger PCell above the device rows (_switch_macro): Metal1+Metal2
-                           stripes with via1 arrays on every finger, drain/source Metal3-4-5 buses with via arrays, the
-                           drain and source ports labelled on those buses at the top edge (their trunks stop below)."""
+                           unplaced is returned as 'antenna_unplaced' (callers must fail on it)."""
     K = lambda d: (d.model, d.w, d.l) + ((d.nf, 'iso') if d.iso else ())
     EM_K = 1.3
-    sw_devs = []
-    if switch:
-        keep = [d for d in sub.devices if tuple(d.nodes[:3]) != tuple(switch['net'])]
-        sw_devs = [d for d in sub.devices if tuple(d.nodes[:3]) == tuple(switch['net'])]
-        assert len(sw_devs) == switch['nf'] and all(d.w == switch['w'] and d.l == switch['l'] for d in sw_devs), \
-            f'switch: {len(sw_devs)} devices match {switch["net"]}, expected {switch["nf"]}'
-        idx = [i for i, d in enumerate(sub.devices) if d in keep]
-        sub = Subckt(sub.name, sub.ports, keep, {idx.index(b) for b in sub.breaks if b in idx})
     work.mkdir(parents=True, exist_ok=True)
     for old in work.glob('*'):
         if old.is_file():
@@ -342,11 +393,6 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
                      f'set cell [magic::gencell_makecell gf180mcu::{model} w {w} l {l} nf 1 guard 1 topc 0 botc 1 '
                      'full_metal 1 gate_to_polycont 0.6 gate_extension 0.8 diff_gate_space 0.3]',
                      'load $cell', f'save {name}', 'load prim_workspace']
-    if switch:
-        cmds += ['units internal',
-                 f'set cell [magic::gencell_makecell gf180mcu::nfet_03v3 w {switch["w"]} l {switch["l"]} nf {switch["nf"]} guard 1 '
-                 'topc 0 botc 1 full_metal 1 gate_to_polycont 0.6 gate_extension 0.8 diff_gate_space 0.3]',
-                 'load $cell', f'save {sub.name}__sw', 'load prim_workspace']
     cmds += ['quit -noprompt']
     (work / 'primitives.tcl').write_text('\n'.join(cmds) + '\n')
     res = magic(work, 'primitives.tcl')
@@ -603,34 +649,7 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
         max_row_w = max(locals().get('max_row_w', 0.), row_w)
     height = ybase + 1.
     width = max_row_w
-    sw_ports = {}
-    if switch:
-        sw_x = x0 - wmax / 2 + 1.0
-        sw = _switch_macro(work / f'{sub.name}__sw.mag', switch, sw_x, ybase + 1.0)
-        cur[0] = None
-        sw_draw = sw['draw']
-        height, width = sw['top'], max(width, sw['right'] + 1.0)
-        keepouts.append(sw['bbox'])
     top = height
-    if switch:
-        cmds.append(f'getcell {sub.name}__sw child 0 0 parent {sw["cx"]:.3f} {sw["cy"]:.3f}')
-        cmds.append('identify XSW')
-        dn, gn, sn = switch['net']
-        for layer, box, net in sw_draw:
-            cur[0] = net
-            if layer == 'label':
-                sw_ports[net] = box
-                continue
-            rect(layer, *box)
-        # grid connections: drain and source on Metal4 to their trunks, gate on Metal3 to its trunk
-        for net, (ly, y_, lo_) in sw['conn'].items():
-            cur[0] = net
-            wire(ly, trunk_x[net], y_, lo_, y_, width=sw['conn_w'][net])
-            via(trunk_x[net], y_, 3 if ly == 'metal3' else 4, 5)
-            span[net][0] = min(span[net][0], y_)
-            span[net][1] = max(span[net][1], y_)
-        terminals.append((sw['gate_pt'][0], sw['gate_pt'][1], gn, 'g', switch['nf'] * switch['w'] * switch['l']))
-        cur[0] = None
     for a_, b_ in trunk_match:
         if a_ in span and b_ in span and a_ not in local and b_ not in local:
             lo_, hi_ = min(span[a_][0], span[b_][0]), max(span[a_][1], span[b_][1])
@@ -640,7 +659,7 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
         if net in local:
             continue
         lo, hi = span[net]
-        if net in sub.ports and net not in sw_ports:
+        if net in sub.ports:
             hi = top
         if lo == math.inf:
             lo = top - 2.
@@ -679,8 +698,7 @@ def generate_layout(sub, work, *, columns=None, quiet=None, over_dev=False, trun
     cmds.extend(dcmds)
     for idx, port in enumerate(sub.ports, 1):
         x = trunk_x[port]
-        bx = sw_ports.get(port, (x - .22, top - 1.0, x + .22, top))
-        cmds += ['box values ' + ' '.join(f'{v:.3f}' for v in bx),
+        cmds += [f'box values {x - .22:.3f} {top - 1.0:.3f} {x + .22:.3f} {top:.3f}',
                  f'label {port} FreeSans 0.3 0 0 0 c metal5', f'port make {idx}']
     for net in sorted(set(nets) - set(sub.ports) - local):
         x = trunk_x[net]

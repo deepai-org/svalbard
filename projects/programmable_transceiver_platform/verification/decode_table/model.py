@@ -37,7 +37,9 @@ def expect(F, D, O):
     # RF transmit
     for n in ('txmix_i', 'txmix_q', 'txsum', 'rfdriver'): E[f'c_{n}_en'] = int(f(n + '.state.state') == A)
     E['c_txmix_sel_dac'] = f('consolidation.bbfilter.tx_dac_direct'); E['c_txmix_sat'] = f('consolidation.txmix.sat_mode')
-    E['c_rfdriver_mute'] = f('rfdriver.mute.mute') | D['rf_mute']; E['c_rfdriver_bypass'] = f('debug.rf_tx_bypass.rfdriver'); E['c_rfdriver_g'] = f('rfdriver.gain.code'); E['c_rfdriver_se'] = f('rfdriver.gain.single_ended')
+    # RFT-07: the start-up guard also holds mute while the driver is enabled and rf_tx_clk has not run 256 cycles
+    # (the static decode vectors never clock rf_tx_clk, so an enabled driver reads muted)
+    E['c_rfdriver_mute'] = f('rfdriver.mute.mute') | D['rf_mute'] | E['c_rfdriver_en']; E['c_rfdriver_bypass'] = f('debug.rf_tx_bypass.rfdriver'); E['c_rfdriver_g'] = f('rfdriver.gain.code'); E['c_rfdriver_se'] = f('rfdriver.gain.single_ended')
     # LO
     m = f('rfpll.config.lo_mode'); E['c_lo_ext'] = int(m in (1, 3)); E['c_lo_int'] = int(m in (2, 3)); E['c_lo_cmlsel'] = int(m == 3)
     syn = int(f('rfpll.state.state') == A and m == 2)

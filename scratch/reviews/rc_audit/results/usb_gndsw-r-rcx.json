@@ -1,0 +1,49 @@
+{
+ "gds": "../../../projects/programmable_transceiver_platform/analog/wired_rx/generated/usb_gndsw.gds",
+ "gds_sha256": "cf41bc094f787b59438b8d84c7212af7f3124de5ae1beba6172779e83561abad",
+ "top": "pt_usb_gndsw",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": false,
+ "fixcap": {
+  "ground_c_before_pf": 0.281,
+  "ground_c_after_pf": 0.266,
+  "ground_c_ref_pf": 0.266,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 2,
+  "nets_with_r": 1,
+  "resistors": 1316,
+  "r_total_ohm": 23306.1,
+  "coupling_pf": 0.015
+ },
+ "coverage_routed": {
+  "nets": 2,
+  "with_r": 1,
+  "without_r": [
+   [
+    228.3,
+    "TERM_VCM"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 2,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "TERM_GND_EN",
+    0.0
+   ],
+   [
+    "TERM_VCM",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

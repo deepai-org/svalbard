@@ -115,7 +115,8 @@ Xiso_cdr_dn_3 WRX_DN[3] island_off[0] CDR_DN[3] RAIL_pll VSS iso_clamp_pex
 Xrx_wtx_ext WTX_EXT_N WTX_EXT_P rx_en_wtx_ext VSS NC_rx_wtx_ext_OUTP WTX_DX_DBG WTX_EXT_PRESENT NC_rx_wtx_ext_ATB_DET RAIL_debug VSS pt_diff_clk_rx
 Xiso_wtx_dx WTX_DX_DBG island_off[5] WTX_DX RAIL_wired_tx VSS iso_clamp_pex
 Xclk_obs VSS VSS OBS4_wire OBS4_wsmp VSS OBS4_ref OBS4_aux VSS OBS4_pll fc_src[0] RING_OSC_CK VCO_REPLICA_CK fc_src[4] host_word_clk OBS4_cdr CHAR_RO33_CK CHAR_RO50_CK CHAR_CMLDIV_CK c_clk_obs_s[0] c_clk_obs_s[1] c_clk_obs_s[2] c_clk_obs_s[3] c_clk_obs_n[0] c_clk_obs_n[1] c_clk_obs_n[2] c_clk_obs_en CLK_OBS_DBG RAIL_debug VSS pt_clk_obs16
-Xtermination RAIL_wired_rx VSS c_term_en c_term_mode[0] c_term_mode[1] c_term_hs_en c_term_hs_term_en c_term_hs_trim[0] c_term_hs_trim[1] c_term_hs_trim[2] c_term_hs_trim[3] TERM_ENABLE DIFF_ENABLE TERM_VCM HS_TERM_ENABLE HS_TERM_TRIM[0] HS_TERM_TRIM[1] HS_TERM_TRIM[2] HS_TERM_TRIM[3] HS_TERM_VCM HS_VBIAS pt_termination
+Xtermination RAIL_wired_rx VSS c_term_en c_term_mode[0] c_term_mode[1] c_term_hs_en c_term_hs_term_en c_term_hs_trim[0] c_term_hs_trim[1] c_term_hs_trim[2] c_term_hs_trim[3] TERM_ENABLE DIFF_ENABLE TERM_VCM TERM_GND_EN HS_TERM_ENABLE HS_TERM_TRIM[0] HS_TERM_TRIM[1] HS_TERM_TRIM[2] HS_TERM_TRIM[3] HS_TERM_VCM HS_VBIAS pt_termination
+Xusb_gndsw TERM_VCM TERM_GND_EN VSS pt_usb_gndsw
 Xrxlevel RAIL_wired_rx VSS c_rxlevel_en c_rxlevel_half DIV_ENABLE BYPASS_ENABLE pt_rxlevel
 Xctle RAIL_wired_rx VSS BIAS_ctle c_ctle_en c_ctle_bypass c_ctle_peak[0] c_ctle_peak[1] c_ctle_peak[2] c_ctle_lf_zero[0] c_ctle_lf_zero[1] c_ctle_lf_zero[2] HSRX_P HSRX_N CTLE_P CTLE_N ATBN_ctle_bias NC_ctle_atb_ctle_src pt_ctle
 Xrxselect RAIL_wired_rx VSS c_rxselect_en c_rxselect_direct CTLE_P CTLE_N URX_P URX_N SL_P SL_N pt_rxselect

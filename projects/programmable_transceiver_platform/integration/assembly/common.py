@@ -11,6 +11,10 @@ ROOT = '/repo' if A == '/asm' else os.path.dirname(os.path.dirname(os.path.dirna
 if A != '/asm' and os.environ.get('ASM_DATA'): ROOT = os.environ['ASM_DATA']      # worktree runs: code here, data (scratch, ignored GDS) from the main checkout
 P = ROOT+'/projects/programmable_transceiver_platform'
 sys.path.insert(0, os.path.join(os.path.dirname(A), 'chips') if A != '/asm' else P+'/integration/chips')
+# the chip conn / masters / bond map always come from THIS tree's integration/ (fp-wired 2026-11-28: with ASM_DATA, host-side
+# floorplan.py read the data checkout's chip.conn and missed usb_gndsw); in the tool image /repo's integration/ is this tree
+INTEG = os.path.dirname(A) if A != '/asm' else P+'/integration'
+TP = os.path.dirname(INTEG) if A != '/asm' else P      # this tree's project dir (spec/ ...); in the tool image /repo's spec is the data checkout's
 import check_top as ct
 import provider_io as PIO
 # KH_CONN=1 (off by default until both chips route clean): macro c_* ports, provider cells with their ties, the tied macro
@@ -177,6 +181,15 @@ GRID_STITCH = {'rf': [('VDD', 'Metal4', (2690.0, 1213.6, 3275.0, 1217.6)), ('VSS
 # VDD / VSS on no net, PAD SUPPLY FAIL; its Metal2 pins sit 90-110 um into a 72 um-deep flat cell)
 # entries: a pad instance (every grid pin of it) or an (instance, pin) pair. pad_tlp is not hooked (fpw-4: its hooks ran
 # 250 um through the provider ring, 19 DRT; coordinator ruling: floating, named exception in LVS / padsup)
+# plan-floorplan grid stitches (layer as for GRID_STITCH: given pre-swap, so 'Metal4' becomes the horizontal Metal5):
+# pt_wired pll_tx VSS (12.2 mA, IR 28 mV on a 520 um plate): a VSS Metal5 stitch in the 10 um gap under wiredtx from x 2160
+# (4 um short of the pll_tx pin, the plate lands on it) to the VSS Metal4 strap at x 2241-2263 (supply-hookup 2026-11-28)
+# pt_wired pll_tx VSS (12.2 mA; coordinator 2026-11-28): the 10 um gap under wiredtx carries a VDD Metal5 row from x ~2205, so
+# the VSS path is a Metal4 bridge under it (layer 'Metal5' here = Metal4 after the swap) from x 2160 to the VSS Metal4 strap at
+# x 2241-2263, plus a short VSS Metal5 landing pad (x 2160-2200, clear of the VDD row) that the pin's plate lands on; Via4
+# where they overlap. Both are cut 2.5 um off blocks' metal and off other-net straps.
+GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5)), ('VSS', 'Metal4', (2160.0, 2199.5, 2200.0, 2208.5))]}
+DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'))]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)
@@ -225,10 +238,10 @@ METALS = [('Metal1', (34, 0), (34, 10), None), ('Metal2', (36, 0), (36, 10), (35
 
 
 def load(chip):
-    inst, ports, _w, err = ct.parse(ct.read_conn(f'{P}/integration/chips/{chip}/chip.conn'))
+    inst, ports, _w, err = ct.parse(ct.read_conn(f'{INTEG}/chips/{chip}/chip.conn'))
     assert not err, err
     if KH_CONN: PIO.macro_ctl(inst)
-    masters = ct.load_masters(open(P+'/integration/chips/masters.txt').read())
+    masters = ct.load_masters(open(INTEG+'/chips/masters.txt').read())
     return inst, ports, masters
 
 
@@ -257,7 +270,7 @@ def gds_candidates(masters, m, chip=None):
 
 
 def bond(chip):
-    return [l.split()[:4] for l in open(f'{P}/integration/chips/{chip}/bond_map.txt') if l.strip() and not l.startswith('#')]
+    return [l.split()[:4] for l in open(f'{INTEG}/chips/{chip}/bond_map.txt') if l.strip() and not l.startswith('#')]
 
 
 def sites():

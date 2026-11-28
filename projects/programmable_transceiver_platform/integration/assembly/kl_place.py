@@ -310,7 +310,7 @@ for (net, ln), reg in straps.items():
     reg = (reg & reach[net]) - avoid[ln] - (ring['VSS' if net == 'VDD' else 'VDD'] if net == 'VSS' else db.Region())
     keep = db.Region([p for p in reg.merged().each() if p.area() >= um(10.5)*um(20)])
     straps[(net, ln)] = keep
-for net_, ln_, r_ in C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP') != '1' else []:      # common.GRID_STITCH (for the packer floorplan)
+for net_, ln_, r_ in C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP', '1') != '1' else []:      # common.GRID_STITCH (for the packer floorplan)
     if GRID_SWAP: ln_ = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}[ln_]      # stitch bars follow the horizontal layer
     st_ = (db.Region(db.Box(*[um(v) for v in r_])) - avoid[ln_]).merged()
     man.setdefault('grid_stitch', []).append(dict(net=net_, layer=ln_, rect=list(r_), kept_um2=round(st_.area()/1e6)))

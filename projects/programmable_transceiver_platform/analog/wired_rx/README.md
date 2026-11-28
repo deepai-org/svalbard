@@ -91,7 +91,7 @@ Open item 1 for what changes with the real ones.
 
 The USB HS ground switch is the separate cell `pt_usb_gndsw` at pad_usb (WRX-24): `TERM_GND_EN` (high unless the
 divider is on) closes it. Ron from the pad_usb `TERM_VCM` pin to the VSS grid is under 3 Ω, counting 0.2 Ω for the TERM_VCM route and 0.1 Ω for the VSS route.
-That is 1.71 Ω C-only tt (1.58–1.89 over corners); R+C bound 2.17 Ω tt, 2.35 Ω ss (see WRX-24 for the extraction caveat).
+That is 1.71 Ω C-only tt (1.58–1.89 over corners); full R+C 2.20 Ω tt, 2.38 Ω ss, 2.07 Ω ff (WRX-24).
 
 Results: `TERM_VCM` 1.225 V (1.16–1.25); `HS_TERM_VCM` 0.452 V and
 `HS_VBIAS` 0.997 V at nominal; supply 1.25 mA (1.00–1.56) in divider mode. The termination resistors are in

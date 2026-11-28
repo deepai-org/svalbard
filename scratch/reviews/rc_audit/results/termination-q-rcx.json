@@ -1,4 +1,10 @@
 {
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
  "gds": "../../../projects/programmable_transceiver_platform/analog/wired_rx/generated/termination.gds",
  "gds_sha256": "c19445d732228861833e28e58418ea1f59d1e7002444710e2035721693e49076",
  "top": "pt_termination",
@@ -100,7 +106,7 @@
     0.0
    ],
    [
-    "hs_trim1",
+    "DIFF_ENABLE",
     0.0
    ]
   ]

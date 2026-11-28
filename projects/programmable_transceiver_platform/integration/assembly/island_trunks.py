@@ -24,7 +24,7 @@ from scipy.sparse import csgraph
 
 RS = {'Metal5': 0.070, 'Metal4': 0.104}      # ohm/sq maximum (tech LEF; scratch/integration/m1-pdn/model.py)
 R_VIA_CELL = 0.5                              # ohm per 2 x 2 um of Via4 array (about 9 cuts)
-J_TARGET = 1.0                                # mA per um of drawn width (coordinator sizing rule)
+J_TARGET = 2.09*10.0                          # mA/um: the MANDATE 2 EM limit (32 C short life, = J_LIM); trunk widths come from the IR allowance
 G = 4.0; TURN = 40.0; VIA_COST = 24.0; LCOST = {'Metal5': 1.0, 'Metal4': 1.6}
 W_MAX = 120.0
 # trunks on by default (kl_place TRUNKS=1): pt_rf rf_tx / rf_rx (RAIL_rf_tx 91.6 mA routed as a 0.5 um router net shorted into the

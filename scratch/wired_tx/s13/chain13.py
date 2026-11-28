@@ -112,8 +112,7 @@ def deck(work, *, corner, temp, vdd, res, pess, ring, words, word_t0, tstop, rat
         (work / 'pad.spice').write_text(padt + '\n')
         L += ['.include pad.spice', f'VCAS CAS_SRC 0 {vdd}', 'RCAS CAS_SRC CASCODE 50', 'VTB PTMDS_BIAS 0 0', 'VTP TMDS_P 0 0', 'VTN TMDS_N 0 0',
               'VDE2 DETECT_ENABLE 0 0', f'VDP DETECT_PBIAS 0 {vdd}', f'VTE TERM_ENABLE 0 {vdd}', 'VTV TERM_VCM 0 1.65',
-              'XPAD PAD_P PAD_N VDD VSS CASCODE MAIN_P MAIN_N MAIN_BIAS POST_P POST_N POST_BIAS TMDS_P TMDS_N PTMDS_BIAS '
-              'DETECT_ENABLE DETECT_PBIAS TERM_ENABLE TERM_VCM ATBPAD tx_protected_pad', 'RATB ATBPAD 0 1meg']
+              _xpad(padt, vdd), 'RATB ATBPAD 0 1meg']
         pk = []
         I.pkg_chain(pk, 'P4', 0.0)
         for i, l in enumerate(pk):
@@ -221,3 +220,24 @@ def summ(o):
 
 if __name__ == '__main__':
     print(summ(run(**json.loads(sys.argv[1]))), flush=True)
+
+
+# XPAD by port NAME (2026-11-28, rc audit): the published pad_txpad a16 wrapper tx_protected_pad has 24 ports (TERM_TRIM0..3,
+# DVDD_P/N added); the old models (tx_rt / tx_rh) keep the 19-port list. Bench nodes per pad port; TERM_TRIM = code 8
+# (TRIM3 high: no default code is stated in the wired TX spec or pc72-txpad-a16.json); DVDD_P/N = the bench's VDD rail
+# (the pad-site primaries go to the provider-ring DVDD, which this bench does not model separately).
+XPAD_NODES = dict(PAD_P='PAD_P', PAD_N='PAD_N', VDD='VDD', VSS='VSS', CASCODE='CASCODE', MAIN_P='MAIN_P', MAIN_N='MAIN_N',
+                  MAIN_BIAS='MAIN_BIAS', POST_P='POST_P', POST_N='POST_N', POST_BIAS='POST_BIAS', TMDS_P='TMDS_P', TMDS_N='TMDS_N',
+                  TMDS_BIAS='PTMDS_BIAS', PTMDS_BIAS='PTMDS_BIAS', DETECT_ENABLE='DETECT_ENABLE', DETECT_PBIAS='DETECT_PBIAS',
+                  TERM_ENABLE='TERM_ENABLE', TERM_VCM='TERM_VCM', ATBPAD='ATBPAD', DVDD_P='VDD', DVDD_N='VDD', DVSS_P='VSS', DVSS_N='VSS',
+                  TERM_TRIM0='VSS', TERM_TRIM1='VSS', TERM_TRIM2='VSS', TERM_TRIM3='VDD')
+
+
+def _xpad(padt, vdd):
+    import re as _re
+    m = _re.search(r'^\.subckt\s+tx_protected_pad\s+(.*)$', padt, _re.M | _re.I)
+    ports = m.group(1).split() if m else []
+    miss = [q for q in ports if q not in XPAD_NODES]
+    if not ports or miss:
+        raise RuntimeError(f'chain13: tx_protected_pad ports not mapped: {miss or "no subckt"}')
+    return 'XPAD ' + ' '.join(XPAD_NODES[q] for q in ports) + ' tx_protected_pad'

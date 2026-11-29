@@ -319,3 +319,33 @@ moved behind one series R, 80 Ω (uniform drive) or 281 Ω (median per gate).
 
 **pt_lo_vreg passes LO-11 on the full R+C view including the extracted pass-gate R.** The gate R isolates the gate from
 the output slightly and gains about 1.3 dB at 78 MHz. No row filed.
+
+### term_buffer and the chain NF rerun (2026-11-29)
+**term_buffer (wired) loaded-DC bench.**
+- Setup:
+  - Bench: `pads/transmit_loaded_dc.py`, on the Oct-16 fixture `scratch/pad-tx-current-fixture.spice`.
+  - The published compact-array `buffer_compensated_flat` is swapped in as a C-only view and as an R+C view (diagnostic
+    recipe).
+  - Known answer: C-only reproduces the published 3.82 / 5.43 mV.
+
+| Case | C-only | R+C | Limit (spec/analog-architecture.json txpad termination_readiness) | Verdict |
+|---|---|---|---|---|
+| MAIN | 3.8 mV | 14.8 mV | 16.5 mV | pass, 1.7 mV margin |
+| MAIN+POST | 5.4 mV | **25.8 mV** | 16.5 mV | **FAIL** (WTX-12) |
+
+- Limit: the diagnostic recipe resists LOCAL_OUT / TOP / BOTTOM, but COMP and the bleed-resistor nodes remain
+  unresisted (Magic: no driver).
+
+**Chain NF** (`chain_rc.py`; LNA rext view, extpr, tt, LO as delivered):
+
+| Mixers | NF DSB | Gain 4 / 6 / 8.5 MHz |
+|---|---|---|
+| Published C-only | 6.27 dB | 31.1 / 30.5 / 29.7 dB |
+| R+C rxmix_i / rxmix_q | 6.27 dB | 28.7 / 27.2 / 25.1 dB |
+
+- NF is unchanged. The chain rows already miss ≤ 4.1 dB in the published evidence (RFR rows).
+- Gain falls 2.4 dB at 4 MHz and 4.6 dB at 8.5 MHz: the baseband roll-off moves in. That fits the 32 % lower mixer
+  bias current found in round 1.
+- No chain gain limit is stated in the rows, so there is no verdict on gain. It goes to the rf_rx chain owner as a
+  degraded figure.
+- IIP3 has not been rerun.

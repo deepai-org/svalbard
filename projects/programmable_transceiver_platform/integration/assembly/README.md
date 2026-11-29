@@ -56,6 +56,9 @@ named `asm-<chip>-<pid>`: stop a run only by that name (`docker kill asm-...`) o
 - Window cache: each window's result is stored under a hash of its content (every top-level instance's kept shapes in
   the window, relative to its corner, plus deck and margin) in `PREROUTE_CACHE` (default
   `scratch/integration/preroute-cache`); a rerun checks only the windows whose content changed.
+- Pad keep-out (`pad_keepout.py`, CUP.1a): under every Pad opening of every placed cell (stock IO, custom pads, test /
+  characterisation pads) no Metal1-5 / Via1-4 from any cell other than that pad's own; part of the PREROUTE verdict.
+  plan-rf18 (36 pt_pdn Metal4 pieces under openings) FAILS, plan-rf19 (fp-plan-code db6f5817 keep-out) PASSES, 15 s each.
 - `preroute.sh <chip> selftest` (fresh cache): a clean window passes; the same window with a drawn Via4 overlap, Via3
   overlap or Metal5 spacing fault fails; the `pad_txpad` window with a PAD-16 replica (a cut 0.13 um off a provider-ring
   Via4) fails; a block fed only by its direct landing turns up unfed when the landing is removed (`NEG_LAND`).

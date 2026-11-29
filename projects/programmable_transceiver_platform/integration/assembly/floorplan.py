@@ -41,10 +41,10 @@ LEDGER_MASTER = {x['item']: x['master'] for x in json.load(open(f"{C.ROOT}/scrat
 # routing channel round the digital macro (KH-2 reroute, off by default): MACRO_FIX="x,y" keeps the macro at that lower-left
 # corner and MACRO_CHAN um round it stay free of blocks (its ~970 edge pins, the c_* control nets among them)
 FIXED = dict(C.FIXED_PLACE.get(chip, {})); MARGIN = {}; ORIENT = {}
-# connectivity-driven floorplan plan (FLOORPLAN_PLAN.md, PLAN_FP=1, off by default): every hand-placed block of
+# connectivity-driven floorplan plan (FLOORPLAN_PLAN.md, PLAN_FP=1 default; PLAN_FP=0 = the old packer floorplan): every hand-placed block of
 # fp_plan/<chip>_place.json fixed at its lower-left with its DEF orientation and no packer margin (the plan's own gaps and
 # channels are the routing room); the plan's channels kept free of blocks and decap; the packer places only the rest
-PLAN = json.load(open(os.environ.get('PLAN_JSON', f'{A}/fp_plan/{chip}_place.json'))) if os.environ.get('PLAN_FP') == '1' else None
+PLAN = json.load(open(os.environ.get('PLAN_JSON', f'{A}/fp_plan/{chip}_place.json'))) if os.environ.get('PLAN_FP', '1') == '1' else None
 if PLAN:
     for n_, (x_, y_, o_) in list(PLAN['hand'].items())+list(PLAN.get('auto', {}).items()):     # small cells too: the plan is the model's
         if n_ == 'digital' or n_.startswith('decap'): continue        # macro via MACRO below; fixed decap via common.FIXED_DECAP

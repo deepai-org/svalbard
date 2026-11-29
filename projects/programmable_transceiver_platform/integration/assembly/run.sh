@@ -13,7 +13,7 @@ for S in $STAGES; do
   T0=$(date +%s); echo "== $CHIP $S"
   case $S in
     abstract)  "$A/tool.sh" "$CHIP" -c 2 python3 /asm/kl_abstract.py > "$RUN/abstract.log" 2>&1; tail -1 "$RUN/abstract.log" | cut -c1-400 ;;
-    floorplan) nice -n 10 python3 "$A/floorplan.py" "$CHIP" | grep -v '^pass2' | cut -c1-600 ;;
+    floorplan) echo "   floorplan: $([ "${PLAN_FP:-1}" = 1 ] && echo "plan fp_plan/${CHIP}_place.json" || echo "packer (PLAN_FP=0)")"; nice -n 10 python3 "$A/floorplan.py" "$CHIP" | grep -v '^pass2' | cut -c1-600 ;;
     place)     "$A/tool.sh" "$CHIP" -c 2 python3 /asm/kl_place.py > "$RUN/place.log" 2>&1; head -2 "$RUN/place.log" | cut -c1-600 ;;
     preroute)  bash "$A/preroute.sh" "$CHIP" ;;      # pre-route in-context DRC windows + supply check (minutes; preroute.sh)
     lint)      bash "$A/tool.sh" $CHIP python3 /asm/pdn_live.py && python3 "$A/place_lint.py" "$RUN" ;;      # pre-route placement lint (also the first step of route)

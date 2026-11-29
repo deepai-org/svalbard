@@ -59,6 +59,11 @@ ck.docker(ck.ANALOG_IMAGE, out, f'export PATH=/foss/tools/bin:$PATH; mkdir -p c 
           'cp /work/c/conly.spice /work/r/full.rc.spice /work/ 2>/dev/null; true', timeout=4 * 3600)
 for f in ('conly.spice', 'full.rc.spice'):
     assert (out / f).exists(), f'{f} missing, see {out}/*.log'
+# guard: differently named ports shorted on one net make extresist write that net once per port name (R/k, qualification
+# finding): refuse such an extraction instead of publishing a halved network
+shorted = [l.strip() for f in ('conly.log', 'rc.log') for l in (out / f).read_text(errors='replace').splitlines() if 'electrically shorted' in l]
+if shorted:
+    raise SystemExit('rcx: ports electrically shorted (extresist would multi-count R): ' + '; '.join(sorted(set(shorted)))[:2000])
 conly, full = (out / 'conly.spice').read_text(), (out / 'full.rc.spice').read_text()
 # extresist drops '#' of generated names (a_x_y# -> a_x_y.tN): base() strips both, so the per-net match holds
 fixed, info = fixcap(conly, full)

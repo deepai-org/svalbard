@@ -10,9 +10,9 @@
 #     NO_LABEL  a LEF pin with no label on it (the abstract would not see it)
 #   without a LEF (pins come from the labels themselves):
 #     SPLIT     same-name labels more than 25 um apart on DISCONNECTED metal (same-name sites joined by one metal net
-#               are listed as EXEMPT with the reason); and, for every block, different port names on one metal net
-#               (Magic extresist divides that net's R by the name count). Metal-only connectivity: a spiral inductor or a
-#               metal resistor joins its terminals, so A+B on an inductor is listed and needs the owner's look. Formerly: labels of one net more than 25 um apart (each becomes a chip pin site and a possible extraction port;
+#               are listed as EXEMPT with the reason). Different port names on one net are NOT judged here: metal-only
+#               connectivity joins them through spirals, MIM plates and resistor heads (all artefacts on the 13 blocks
+#               checked); a real short is Magic's 'electrically shorted' extraction warning. (each label is a chip pin site and a possible extraction port;
 #               one is stale unless the block really has several pin sites; listed for review)
 # Exit status 1 when any OFF_PIN / NO_LABEL exists (SPLIT is reported, not gating: multi-site pins are legal).
 import json, os, re, sys, collections
@@ -87,13 +87,6 @@ def check(key, gds, cell):
                 rep['exempt'].append(dict(net=name, why='same name, one metal net joins every site', labels=lab))
             else:
                 rep['split'].append(dict(net=name, why='same name on disconnected metal (or a label on no metal)', labels=lab))
-    # different port names on one metal net (Magic extresist writes the net's R once per name: R / k); all blocks
-    pn = set(lef_pins(lef)[0]) if lef else None
-    bynet = collections.defaultdict(set)
-    for name, ln, x, y, nid in sites:
-        if nid is not None and (pn is None or name in pn): bynet[nid].add(name)
-    for nid, ns in bynet.items():
-        if len(ns) > 1: rep['split'].append(dict(net='+'.join(sorted(ns)), why='different names on one metal net'))
     return rep
 
 

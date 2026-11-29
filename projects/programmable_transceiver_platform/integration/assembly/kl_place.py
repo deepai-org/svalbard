@@ -943,7 +943,7 @@ for n_, b_ in man['blocks'].items():
         for on_ in GRID_NETS:
             if on_ != net_: land_ -= metal.get((on_, 'Metal4'), db.Region()).sized(um(1))
         land_ -= MIM_BOT.sized(um(0.5))
-        got_[net_] = via_fill(dland, VIA['Via3'], land_, inset=0.3) if not land_.is_empty() else 0
+        got_[net_] = via_fill(dland, VIA['Via3'], land_, inset=0.2, single=True) if not land_.is_empty() else 0      # single: a centred row on the 0.9 um edge bars (plan-rf25m LVS: edge rails had no cut, 2 of 3 rows per cell floated)
         if got_[net_] < 4:
             # no same-net grid Metal4 over the cell (straps cut round a neighbour, plan-rf25 decap_tile_13 / _15 VDD): a Metal4
             # landing pad under the live same-net Metal5 row, Via3 down to the bar and Via4 up to the row, clear of all other Metal4
@@ -1075,7 +1075,7 @@ if LO_STRAPS:
         for p_, rs_ in DCELLS[b_['cell']][1].items():
             tgt_ = LO_STRAPS[_cfg['net'] if p_ == 'VDD' else 'VSS']
             land_ = db.Region([t_*db.Box(*[um(v) for v in r_]) for l_, r_ in rs_]) & tgt_
-            got_[p_] = via_fill(barcell, VIA['Via3'], land_, inset=0.3) if not land_.is_empty() else 0
+            got_[p_] = via_fill(barcell, VIA['Via3'], land_, inset=0.2, single=True) if not land_.is_empty() else 0
         man['decap_hookup'][n_] = got_
         if min(got_.values()) < 4: man['decap_unhooked'].append([n_, got_])
     else: man['decap_unhooked'].append([n_, 'island decap block not placed'])

@@ -112,9 +112,10 @@ def _usb_tb_kinds(circuit, tb_dev):
 
 
 def magic(work, script, *, allow_failure=False):
-    command = ['docker', 'run', '--rm', '--network', 'none', '--entrypoint', '/bin/sh',
+    command = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '-e', 'OMP_NUM_THREADS=1',
+               '--entrypoint', '/bin/sh',
                '--mount', f'type=bind,src={work},dst=/work', '-w', '/work', IMAGE,
-               '-c', f'magic -dnull -noconsole -rcfile {PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}']
+               '-c', f'export PATH=$PATH:/foss/tools/bin:/foss/tools/klayout; magic -dnull -noconsole -rcfile {PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}']
     result = subprocess.run(command, capture_output=True, text=True, timeout=int(os.environ.get('SVALBARD_MAGIC_TIMEOUT_S', '60')))
     (work / (script + '.log')).write_text(result.stdout + result.stderr)
     if not allow_failure:result.check_returncode()
@@ -280,13 +281,22 @@ def _usb_term_block(tb,circuit,tb_dev,keys,work,tracks,rect,via,commands,keepout
     for m in ('metal3','metal4','metal5'):rect(m,xa,v0,xb,v1)
     info['cuts']['vcm_rail']=varr(3,5,xa,v0,xb,v1,pitch=1.6)
     s1,s2=tb['strap'];b1,b2=tb['bar'];xt=tracks['TERM_VCM']
-    rect('metal4',s1,v0,s2,b2)
-    sm=(s1+s2)/2;rect('metal5',s1,v0,sm-1.,b2);rect('metal5',sm+1.,v0,s2,b2);rect('metal5',s1,v0,s2,v1)   # Metal5 in two stripes (wide-metal slot rule MSLOT5.1)
+    sm=(s1+s2)/2
+    # CLAIM-B3 / MSLOT.1: keep every Metal3/Metal4/Metal5 polygon <= 29 um wide (no cross-junction > 30 um, no mslot.rb via-loophole reliance).
+    # Vertical Metal4 strap stops below the top horizontal bar; Metal5 carries TERM_VCM across b1..b2 and lands via4 into all 3 horizontal stripes.
+    rect('metal4',s1,v0,sm-1.,b1-2.1);rect('metal4',sm+1.,v0,s2,b1-2.1);rect('metal4',s1,v0,s2,v1)
+    rect('metal5',s1,v0,sm-1.,b2);rect('metal5',sm+1.,v0,s2,b2);rect('metal5',s1,v0,s2,v1)   # Metal5 in two stripes (wide-metal slot rule MSLOT5.1)
     n=0;yy=v1+1.
-    while yy+2.<b1:n+=varr(4,5,s1,yy,sm-1.,yy+2.,pitch=2.)+varr(4,5,sm+1.,yy,s2,yy+2.,pitch=2.);yy+=24.
+    while yy+2.<b1-2.1:n+=varr(4,5,s1,yy,sm-1.,yy+2.,pitch=2.)+varr(4,5,sm+1.,yy,s2,yy+2.,pitch=2.);yy+=24.
+    bar_stripes=[(b1,round(b1+27.8,3)),(round(b1+29.9,3),round(b1+57.7,3)),(round(b1+59.8,3),b2)]
+    rect('metal3',xt-.6,b1,xt+1.2,b2);rect('metal4',xt-.6,b1,xt+1.2,b2)
+    bcuts=0
+    for ylo,yhi in bar_stripes:
+        rect('metal3',xt-.6,ylo,s2,yhi);rect('metal4',xt-.6,ylo,s2,yhi)
+        bcuts+=varr(3,4,xt+1.5,ylo+.3,s2-.3,yhi-.3,pitch=3.)
+        n+=varr(4,5,s1+.3,ylo+.5,sm-1.3,yhi-.5,pitch=3.)+varr(4,5,sm+1.3,ylo+.5,s2-.3,yhi-.5,pitch=3.)
     info['cuts']['strap_via4']=n
-    rect('metal3',xt-.6,b1,s2,b2);rect('metal4',xt-.6,b1,s2,b2)
-    info['cuts']['bar_via3']=varr(3,4,xt+1.,b1,s2,b2,pitch=3.)
+    info['cuts']['bar_via3']=bcuts
     n=0;yy=b1+.4
     while yy<=b2-.4+1e-9:via(xt,round(yy,3),3,5);yy+=.6;n+=1
     info['cuts']['trunk_via4']=n
@@ -343,7 +353,8 @@ def _usb_fs_block(tb,leg,xv,dev,keys,geom,rect,via,varr,commands,keepouts,taps,a
     if tuple(res.nodes[:2])!=(out,pad):raise ValueError('fs block: '+res.name)
     ks=(sup[0].model,sup[0].w_um,sup[0].l_um,24,'top');kp=(pm[0].model,pm[0].w_um,pm[0].l_um,24,'top');kr=(res.model,res.w_um,res.l_um)
     rr,rb=geom(kr);pr,pb=geom(kp);sr,sb=geom(ks)
-    xR=xv+fs['r_dx'];yR=yp
+    xR=max(xv+fs['r_dx'], round(xv+0.8-rb[0], 3))
+    yR=yp if yp+rb[1]>=tb['rail'][1]-0.5 else round(tb['rail'][1]+0.6-rb[1], 3)
     xP=xR+rb[2]+fs['g_r']-pb[0];xS=xP+pb[2]+fs['g_ps']-sb[0]
     xo=(xR+rb[2]+xP+pb[0])/2;xg=(xP+pb[2]+xS+sb[0])/2;xw=xS+sb[2]+1.
     for k,xc,yc,nm in ((kr,xR,yR,res.name),(kp,xP,yd,pm[0].name),(ks,xS,yd,sup[0].name)):
@@ -396,7 +407,7 @@ def _usb_fs_block(tb,leg,xv,dev,keys,geom,rect,via,varr,commands,keepouts,taps,a
     # --- WELL row + riser; OUT plate + riser; VDD plates (Metal3 + Metal4) over the pfet_06v0
     cur[0]=well;rect('metal3',xP+pb[0],wr0,xw+.3,wr1);via(xw,wm,2,3);risers.setdefault(well,[]).append((xw,wm))
     cur[0]=out;p0,p1,d1,d2,ptop=tops['pad']
-    rect('metal3',xR+ht[0]-.3,yh-.5,p1,d2+.3);via(xo,yd,2,3);risers.setdefault(out,[]).append((xo,yd))
+    rect('metal3',xR+ht[0]-.3,min(yh-.5,d1),p1,max(yh+.5,d2+.3));via(xo,yd,2,3);risers.setdefault(out,[]).append((xo,yd))
     cur[0]='VDD';s0,s1,d1,d2,stop=tops['sup']
     rect('metal3',s0,d1,s1,d2+.3);b0,b1=fs['bus'];rect('metal4',s0,max(d1,b0),s1,b1)
     info['cuts'][f'fs_{leg}_vdd_via3']=varr(3,4,s0+.3,max(d1,b0)+.3,s1-.3,min(d2,b1)-.3,pitch=.7)

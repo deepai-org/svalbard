@@ -79,7 +79,7 @@ def generate(work, pad_dir, core_dir):
                           (core_dir/'receiver-core.gds','discharge.gds')]:
         shutil.copyfile(source,work/target)
     shutil.copyfile(Path(__file__),work/'receive_pad_layout.py')
-    subprocess.run(['docker','run','--rm','--network','none','--entrypoint','python3',
+    subprocess.run(['docker','run','--rm','--cpus','2','-e','OMP_NUM_THREADS=1','--network','none','--entrypoint','python3',
         '--mount',f'type=bind,src={work},dst=/work',IMAGE,'/work/receive_pad_layout.py',
         '--inside','--output-dir','/work'],check=True)
     script='crashbackups stop\ngds read combined.gds\nload rx_pad_with_discharge\nselect top cell\nexpand\ndrc check\ndrc catchup\nputs "COMBINED_DRC [drc list count total]"\nputs [drc listall why]\nextract all\next2spice lvs\next2spice cthresh 0\next2spice\nsave\nquit -noprompt\n'

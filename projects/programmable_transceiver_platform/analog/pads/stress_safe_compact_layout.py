@@ -13,7 +13,7 @@ placement and the connecting wires change:
     strip left of the network, and every port (PAD_P/N, VCM, VSS) is drawn up to the
     cell's inner edge (boundary pins, PAD trunks 4 um wide).
 """
-import sys, json
+import sys, os, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from design import PROJECT
@@ -45,7 +45,7 @@ USB_FIX = dict(termination_geometry_um=(16., 1.3, 1), high_side_fast_off=True, h
 ESD_A = None
 for _a in [a for a in sys.argv[4:] if a.startswith('--esd-a')]:
     ESD_A = json.loads(_a.split('=', 1)[1]) if '=' in _a else {}
-    if set(ESD_A) - {'tb', 'site', 'term_poly', 'trim_poly', 'fs_pad_6v'}: raise ValueError('--esd-a: keys tb / site / term_poly / trim_poly / fs_pad_6v only')
+    if set(ESD_A) - {'tb', 'site', 'term_poly', 'trim_poly', 'fs_poly', 'fs_pad_6v'}: raise ValueError('--esd-a: keys tb / site / term_poly / trim_poly / fs_poly / fs_pad_6v only')
     sys.argv.remove(_a)
 family = sys.argv[1]; work = Path(sys.argv[2]); net = Path(sys.argv[3])
 # usbfix6v2 (PD28, opt-in): usbfix6v + 16 base 6 V termination switches, shorter base poly and a 4-bit
@@ -90,6 +90,8 @@ params = dict(cfg['generation_parameters'].get(family, {}))
 params.update(COMPACT[family]['base'])
 if len(sys.argv) > 5 and sys.argv[4] in ('usbfix6v2', 'usbfix6v2ls', 'usbfix6v2lsm'):
     params['fs_high_width_um'] = float(sys.argv[5])   # optional FS high-side unit width override (cfg 14)
+if ESD_A and ESD_A.get('fs_poly'):   # CLAIM-B3 / PL.10: FS series ppolyf_s resistor (w, l) um (keep L/W=1.75 for ~12 ohm)
+    params['fs_series_geometry_um'] = (float(ESD_A['fs_poly'][0]), float(ESD_A['fs_poly'][1]))
 if KEEP_TRACKS is not None:
     gp = {k: v for k, v in params.items() if k in ('fs_high_width_um', 'fs_series_geometry_um')}
     params['keep_tracks_of'] = sorted({n for d in KEEP_TRACKS(**gp).devices for n in d.nodes})
@@ -126,7 +128,10 @@ if family == 'wired_receive_usb':
     for s, n in [('pad_wired_receive_usb_flat.gds', 'wired-receive-usb.gds'), ('layout-report.json', 'wired-receive-usb-layout.json'),
                  ('physical.spice', 'wired-receive-usb-extracted-c.spice')]:
         shutil.copyfile(base/s, inputs/n)
-    attach_discharge(work/'discharge', inputs, PROJECT/'analog/pads/generated/receiver-core-discharge')
+    core_dir = PROJECT/'analog/pads/generated/receiver-core-discharge'
+    if not (core_dir/'receiver-core.gds').exists() and os.environ.get('SVALBARD_DATA'):
+        core_dir = Path(os.environ['SVALBARD_DATA'])/'projects/programmable_transceiver_platform/analog/pads/generated/receiver-core-discharge'
+    attach_discharge(work/'discharge', inputs, core_dir)
     staged = work/'primary-inputs'; staged.mkdir()
     for s, n in [('combined.gds', 'rx_pad_with_discharge.gds'), ('layout-report.json', 'layout-report.json'),
                  ('physical.spice', 'pad_wired_receive_usb.spice')]:

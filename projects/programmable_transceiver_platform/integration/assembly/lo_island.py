@@ -19,7 +19,7 @@ SVSS_W, SLO_W, S_PER = 21.0, 6.0, 140.0
 
 def region(g):
     C, man, um = g['C'], g['man'], g['um']
-    cfg = C.LO_ISLAND.get(g['CHIP'])
+    cfg = C.LO_ISLAND.get(g['CHIP']) if os.environ.get('LO_ISLAND', '1') != '0' else None      # LO_ISLAND=0: no island (v0 fallback)
     if not cfg or cfg['over'] not in man['blocks']: return None, None
     ob = man['blocks'][cfg['over']]['bbox']; bk = cfg['block']
     R = db.Region(db.Box(*[um(v) for v in ob])) + db.Region(db.Box(*[um(v) for v in bk]))

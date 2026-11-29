@@ -49,7 +49,8 @@ if PLAN:
     for n_, (x_, y_, o_) in list(PLAN['hand'].items())+list(PLAN.get('auto', {}).items()):     # small cells too: the plan is the model's
         if n_ == 'digital' or n_.startswith('decap'): continue        # macro via MACRO below; fixed decap via common.FIXED_DECAP
         FIXED[n_] = (x_, y_); ORIENT[n_] = o_; MARGIN[n_] = 0.0
-DECAP_PLAN = {k: v for k, v in (PLAN or {}).get('decap', {}).items() if not k.startswith('decap_fix')}   # decap tiles at planned spots (may sit in a channel: Metal1-2 only)
+DECAP_PLAN = {k: v for k, v in (PLAN or {}).get('decap', {}).items() if not k.startswith('decap_fix')}
+if os.environ.get('LO_ISLAND', '1') == '0': DECAP_PLAN.pop(C.LO_ISLAND.get(chip, {}).get('decap', ''), None)      # no VDD_LO island: no island decap block   # decap tiles at planned spots (may sit in a channel: Metal1-2 only)
 if os.environ.get('MACRO_FIX'):
     FIXED['digital'] = tuple(float(v) for v in os.environ['MACRO_FIX'].split(',')); MARGIN['digital'] = float(os.environ.get('MACRO_CHAN', SPREAD))
 def fixed_rects():

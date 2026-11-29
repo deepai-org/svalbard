@@ -130,7 +130,8 @@ ISLAND_BARS = {'wired': [dict(net='RAIL_wired_tx', rects=[(2658.0, 2265.0, 3400.
 # VDD_LO decap island (coordinator 2026-11-29, lo_island.py): lo_vreg's outline + the decap block north of it (rf_place.json
 # 'decap_vddlo', VDD pin on VDD_LO); MOS tiles + MIM, the grid gives way, VDD_LO rows Via4 onto lo_vreg VOUT. y0: row phase
 # (a VDD_LO row over VOUT at y 834-859)
-LO_ISLAND = {'rf': dict(net='VDD_LO', over='lo_vreg', pin='VOUT', decap='decap_vddlo', block=(2831.0, 862.0, 3286.0, 1249.0), y0=443.0)}
+LO_ISLAND = {'rf': dict(net='VDD_LO', over='lo_vreg', pin='VOUT', decap='decap_vddlo', block=(2831.0, 862.0, 3286.0, 1249.0), y0=443.0,
+                        expose=(2336.0, 760.0, 2460.0, 860.0))}      # routed VDD_LO pin: the island's north-west corner (towards lo_pfdcp / lo_vtdet / qvco)
 DECAP_NETS = {'decap_vddlo': {'VDD': 'VDD_LO', 'VSS': 'VSS'}}      # decap arrays not on VDD / VSS (lvs_decap.py)
 ROUTE_BLOCKS = {'rf': [(452.0, 3390.0, 471.0, 3680.0)]}
 # decap tiles the assembly places itself before the other blocks (power delivery 4.1d / PDS-16: the 14 tiles that did not

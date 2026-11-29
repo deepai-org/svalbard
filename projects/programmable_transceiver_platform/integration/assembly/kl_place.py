@@ -907,7 +907,7 @@ man['decap_hookup'] = {}; _dbad = []
 _pdn_m4 = db.Region(pdn.begin_shapes_rec(LI['Metal4'])).merged()
 for n_, b_ in man['blocks'].items():
     if b_['kind'] != 'decap_array': continue
-    if n_ == C.LO_ISLAND.get(CHIP, {}).get('decap'): continue      # hooked onto the VDD_LO island straps below
+    if '_LO' in globals() and n_ == C.LO_ISLAND.get(CHIP, {}).get('decap'): continue      # hooked onto the VDD_LO island straps below
     t_ = db.Trans.from_s(b_['trans']); got_ = {}
     for net_, rs_ in DCELLS[b_['cell']][1].items():
         bars_ = db.Region([t_*db.Box(*[um(v) for v in r_]) for l_, r_ in rs_])
@@ -1025,6 +1025,10 @@ for bd in bars:
         for ln, b in pin_shapes_die(i_, p_):
             land = db.Region(b) & bd['region']
             if ln == 'Metal4' and not bd.get('merged'): nv += via_fill(barcell, VIA['Via4'], land, inset=0.3)
+    if bd.get('lo_island') and C.LO_ISLAND[CHIP].get('expose'):
+        # the router reaches the island only at its exposed corner (plan-rf25: pin access on the whole 0.4 mm2 row set ended
+        # in 'bad numeric conversion: positive overflow'); the rest of the rows is an obstruction like the grid
+        bd['pin_region'] = (bd['region'] & db.Region(db.Box(*[um(v) for v in C.LO_ISLAND[CHIP]['expose']]))).merged()
     nsl_ = 0 if bd.get('lo_island') else _slots(barcell, bd['region'])      # island rows are 27 um wide (no slots)
     man['island_bars'].append(dict(slots=nsl_, net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
                                    bbox=[fu(v) for v in (bd['region'].bbox().left, bd['region'].bbox().bottom, bd['region'].bbox().right, bd['region'].bbox().top)]))
@@ -1084,7 +1088,7 @@ for k_, bd in enumerate(bars):
     if not bd.get('expose'): continue
     pn_ = f'BAR{k_}'; bar_pins[pn_] = bd
     Lp += [f'  PIN {pn_}', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    PORT']
-    for poly in bd['region'].merged().each():
+    for poly in bd.get('pin_region', bd['region']).merged().each():
         for tz in poly.decompose_trapezoids(1):
             b = tz.bbox(); Lp.append(f'      LAYER Metal5 ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
     Lp += ['    END', f'  END {pn_}']
@@ -1092,7 +1096,7 @@ Lp.append('  OBS')
 for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
     reg = (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged() - _pins_on(ln)
     if ln == 'Metal5':
-        for bd in bar_pins.values(): reg -= bd['region']
+        for bd in bar_pins.values(): reg -= bd.get('pin_region', bd['region'])
     # wide-metal spacing (M4.2b / MT.2b: space to metal wider than 10 um) is not in the router's tech LEF: wide grid / ring /
     # bar shapes are obstructions 0.5 um larger, so router wiring keeps the wide-metal spacing (165 of the 180 pt_rf precheck
     # DRC errors were router wiring at the straps, 2026-11-24)
@@ -1106,7 +1110,7 @@ for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
         if ln == 'Metal5':
             # exposed bars are pins of their rail net: no wide-metal halo round them (the rail's own wires reached the bar across
             # it: fpw-14 2 x RAIL_wired_cap / pdn Metal5 shorts at BAR1); other nets still see the bar pin itself (deck checks MT.2b)
-            for bd in bar_pins.values(): reg -= bd['region'].sized(um(0.6) if BAR_NOHALO else 0)
+            for bd in bar_pins.values(): reg -= bd.get('pin_region', bd['region']).sized(um(0.6) if BAR_NOHALO else 0)
     Lp.append(f'    LAYER {ln} ;')
     for poly in reg.merged().each():
         for tz in poly.decompose_trapezoids(1):

@@ -9,7 +9,10 @@
 #     OFF_PIN   a label of port P not inside any LEF PIN P rect on its layer (LEF frame = GDS bbox lower-left, + ORIGIN)
 #     NO_LABEL  a LEF pin with no label on it (the abstract would not see it)
 #   without a LEF (pins come from the labels themselves):
-#     SPLIT     labels of one net more than 25 um apart (each becomes a chip pin site and a possible extraction port;
+#     SPLIT     same-name labels more than 25 um apart on DISCONNECTED metal (same-name sites joined by one metal net
+#               are listed as EXEMPT with the reason); and, for every block, different port names on one metal net
+#               (Magic extresist divides that net's R by the name count). Metal-only connectivity: a spiral inductor or a
+#               metal resistor joins its terminals, so A+B on an inductor is listed and needs the owner's look. Formerly: labels of one net more than 25 um apart (each becomes a chip pin site and a possible extraction port;
 #               one is stale unless the block really has several pin sites; listed for review)
 # Exit status 1 when any OFF_PIN / NO_LABEL exists (SPLIT is reported, not gating: multi-site pins are legal).
 import json, os, re, sys, collections
@@ -61,20 +64,36 @@ def check(key, gds, cell):
             if on: seen[name] += 1
             else: rep['off_pin'].append(dict(net=name, layer=ln, at_um=[round(x, 3), round(y, 3)]))
         rep['no_label'] = sorted(p for p in pins if not seen[p])
-    else:
+    # metal connectivity (Metal1-5 + Via1-4, whole hierarchy): which electrical net each label sits on
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, c, []))
+    ml = {n: l2n.make_layer(ly.layer(*d), n) for n, d, _ in METALS}
+    vl = [l2n.make_layer(ly.layer(*v), f'v{i}') for i, v in enumerate([(35, 0), (38, 0), (40, 0), (41, 0)])]
+    for n in ml: l2n.connect(ml[n])
+    names = [n for n, _, _ in METALS]
+    for i, v in enumerate(vl): l2n.connect(v); l2n.connect(ml[names[i]], v); l2n.connect(v, ml[names[i + 1]])
+    l2n.extract_netlist()
+    def netid(ln, x, y):
+        n = l2n.probe_net(ml[ln], db.DPoint(x, y)); return n.cluster_id if n else None
+    sites = [(name, ln, x, y, netid(ln, x, y)) for name, ln, x, y in labs]
+    rep['exempt'] = []
+    if not lef:
         by = collections.defaultdict(list)
-        for name, ln, x, y in labs: by[name].append((ln, x, y))
+        for s in sites: by[s[0]].append(s)
         for name, L in by.items():
-            if len(L) < 2: continue
-            pieces = []
-            for ln, x, y in L:
-                d = dict((n, dd) for n, dd, _ in METALS)[ln]; dl = ly.find_layer(*d)
-                pt = db.Point(round(x / ly.dbu), round(y / ly.dbu))
-                poly = [p for p in db.Region(c.begin_shapes_rec_touching(dl, db.Box(pt, pt).enlarged(1, 1))).merged().each() if p.inside(pt)] if dl is not None else []
-                pieces.append((ln, x, y, poly[0].bbox() if poly else None))
-            far = [(a, q) for i, a in enumerate(pieces) for q in pieces[i + 1:]
-                   if max(abs(a[1] - q[1]), abs(a[2] - q[2])) > 25]
-            if far: rep['split'].append(dict(net=name, labels=[[l, round(x, 2), round(y, 2)] for l, x, y, _ in pieces]))
+            far = [(a, q) for i, a in enumerate(L) for q in L[i + 1:] if max(abs(a[2] - q[2]), abs(a[3] - q[3])) > 25]
+            if not far: continue
+            lab = [[l, round(x, 2), round(y, 2)] for _, l, x, y, _ in L]
+            if all(a[4] is not None and a[4] == q[4] for a, q in far):
+                rep['exempt'].append(dict(net=name, why='same name, one metal net joins every site', labels=lab))
+            else:
+                rep['split'].append(dict(net=name, why='same name on disconnected metal (or a label on no metal)', labels=lab))
+    # different port names on one metal net (Magic extresist writes the net's R once per name: R / k); all blocks
+    pn = set(lef_pins(lef)[0]) if lef else None
+    bynet = collections.defaultdict(set)
+    for name, ln, x, y, nid in sites:
+        if nid is not None and (pn is None or name in pn): bynet[nid].add(name)
+    for nid, ns in bynet.items():
+        if len(ns) > 1: rep['split'].append(dict(net='+'.join(sorted(ns)), why='different names on one metal net'))
     return rep
 
 
@@ -108,7 +127,10 @@ bad = {k: r for k, r in res.items() if r.get('off_pin') or r.get('no_label')}
 split = {k: r['split'] for k, r in res.items() if r.get('split')}
 summary = dict(blocks=len(res), with_lef=sum(1 for r in res.values() if r.get('lef')), gate_fail=sorted(bad), split_review=sorted(split))
 if out: open(out, 'w').write(json.dumps(dict(summary=summary, blocks=res), indent=1) + '\n')
+summary['exempt'] = sorted(k for k, r in res.items() if r.get('exempt'))
 print(json.dumps(summary))
+for k, r in sorted(res.items()):
+    for e in r.get('exempt', []): print('EXEMPT', k, e['net'], e['why'])
 for k, r in sorted(bad.items()): print('FAIL', k, json.dumps({'off_pin': r['off_pin'][:8], 'no_label': r['no_label'][:8]}))
 for k, s in sorted(split.items()): print('SPLIT', k, json.dumps(s)[:300])
 sys.exit(1 if bad else 0)

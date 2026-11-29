@@ -131,6 +131,23 @@ minimum passing supplies):**
 4. One setpoint serves all modes of the die (MANDATE 2). A block whose minimum passing supply at the die's corner is
    above the setpoint is a block miss, not a trim choice.
 
+### 6a. Slow-die digital clock rules (DIG-09; coordinator and user ruling 2026-11-29)
+
+The digital macro (gf180mcu_fd_sc_mcu7t5v0, macro batch `macro/reharden`) does not close every domain at the design
+clocks on a **slow die** (step 6 class "Slow"), even at the 3.50 V setpoint with the macro supply-ripple factor (E12,
+K 1.19). On a slow die, after the 3.50 V trim, the FPGA and software keep to these clocks (STA evidence:
+`scratch/digital-macro-batch/sta/`). Typical and fast dies run every domain at the full design clocks (the gate;
+tt / 27 °C / 3.30 V with the droop factor at full rate):
+
+| Domain | Rule on a slow die | Effect |
+|---|---|---|
+| Bring-up | SPI first; `host_word_clk` <= 125 MHz until the trim is set (DIG-08a) | boot path closes at ss 3.15 V with the droop |
+| REF_IN | <= 75 MHz | island sequencers, counters |
+| Host link | `debug.host_link.rate` = div2 (hcore 39 MHz) plus FPGA phase training (HL-06) | half host throughput |
+| Wired word clocks (wtx / wrx) | <= 60 MHz, i.e. line rate <= 2.4 Gb/s at quarter rate | 3.0-3.24 Gb/s modes need a typical or fast die |
+| `ct_wclk` prescaled clock | <= 115 MHz | |
+| RF converter clock | unchanged (40 MS/s, 80 MHz halfband DAC closes) | |
+
 ## 7. Host link (HL-*, HL-B*)
 
 1. Clock (baseline host follow on the TX ring, D-HF; `integration/chips/sim/tb_top_modes.sv` section 2):

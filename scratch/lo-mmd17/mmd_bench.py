@@ -36,7 +36,7 @@ def one(c):
         shutil.rmtree(wd)
     wd.mkdir(parents=True)
     (wd / 'mmd_rc.spice').write_text(src)
-    ncyc = 6
+    ncyc = int(__import__('os').environ.get('NCYC', '6'))
     T = (ncyc + 1) * n / f + 8e-9
     td = T - (ncyc - 1) * n / f - 1e-9
     extra = (f'.measure tran tfb when v(fb)={v / 2} td={td} rise=1\n'

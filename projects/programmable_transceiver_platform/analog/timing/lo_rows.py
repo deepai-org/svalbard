@@ -113,42 +113,6 @@ def _mmd_r6():
                         track_first=MMD_FAST))
 
 
-def mmd_rows_r7(devs):
-    """r7 rows (LO-17, CML cell C): r6 order; the CML cell-C groups take two rows above cell B's, next to their clock
-    followers (S1/S2 from cell B) and their converters (S3-S6, K3)."""
-    names, G = _mmd_groups(devs)
-    g = lambda *pre: [n for n in names if n.startswith(pre)]
-    c2 = dict(a1=g('C2_A1_'), ab2=g('C2_A2_', 'C2_B2_'), b1=g('C2_B1_'), c1=g('C2_C1_'), c2=g('C2_C2_'),
-              k=g('S3', 'S4', 'S5', 'S6', 'K3'))
-    used = {n for v in c2.values() for n in v}
-    cm = [n for n in G['cmos'] if n not in used]
-    b = [n for n in G['bias'] if n not in used]
-    k = len(cm) - 18
-    caps = [G['ccp'][1], G['ccp'][0], G['ccn'][0], G['ccn'][1]]
-    R = _chunk(cm[:k], 54)
-    R[-1] = R[-1] + b[12:18]
-    R += [cm[k:] + G['b_c1'] + G['b_a1'], G['b_a2'] + G['b_g1'] + G['k2'], G['a1'] + G['c1'] + G['b_b1'],
-          c2['a1'] + c2['b1'] + c2['c1'], c2['ab2'] + c2['c2'] + c2['k'] + b[6:12],
-          G['c0'] + G['b_c2'] + G['b_g2'] + b[:6] + g('K0'),
-          b[18:] + caps[:2] + G['pm'] + g('PS_') + caps[2:]]
-    return _check(R, names)
-
-
-def _mmd_r7():
-    """r7 = r6 supply / em options with the r7 rows (CML cell C, lo_mmd.spice r7)."""
-    kw = _mmd_r6()
-    import netlist
-    from pathlib import Path
-    _, devs = netlist.load(Path(__file__).resolve().parent / 'lo_mmd.spice', 'pt_lo_mmd')
-    n = len(mmd_rows_r7(devs))
-    kw.update(rows=mmd_rows_r7, over_cell=set(range(n - 1)))
-    # supply pins: one 26 um Metal5 bar per net at the west end of the top edge (52 mA per pin at ff/3.5 V x 1.2 for 85 C,
-    # top-level plates land at 2 mA/um), labelled on the bar; first strap pair moved east of the bars
-    kw['em'] = dict(kw['em'], m5_bars=[('VDD', 1.0, 27.0), ('VSS', 29.0, 55.0)], m5_keep=[(0.0, 57.5)], strap_x0=58.0,
-                    pin_at={'VDD': 14.0, 'VSS': 42.0}, bar_pitch=0.76)
-    return kw
-
-
 def _mmd_ap4():
     import netlist
     from pathlib import Path
@@ -343,7 +307,6 @@ PLANS = {
     ('lo_mmd', 'r4'): lambda: dict(rows=mmd_rows_r4, max_row_width=220),
     ('lo_mmd', 'ap4'): _mmd_ap4,
     ('lo_mmd', 'r6'): _mmd_r6,
-    ('lo_mmd', 'r7'): _mmd_r7,
 }
 
 

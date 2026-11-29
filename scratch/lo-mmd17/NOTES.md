@@ -70,3 +70,18 @@ count (a lost count = +-2 cycles): this is edge-time modulation (sum over period
 Published r4 same bench ss 3.50: 49.78-50.48 (max dev 0.48 cycle = 195 ps); r7b max dev 0.64 cycle = 262 ps at 2.44 GHz:
 r7 is ~1.3x more supply-sensitive in FB edge time. Spur impact -> closed-loop item (coordinator 2026-11-29).
 r7b ff 22 C 3.50 V 3.044 GHz: 50.0000 / 43.2 mA PASS
+NOTE: on fix/lo-mmd head lo_mmd.spice is r7 while generated/ still holds r6b (PUBLISHED r6): branch must not merge until r7c publishes or the netlist is reverted.
+r7c (26 um bars): tt 3.15 3.03 GHz 51.33 FAIL; ss 3.50 2.961 47.996 FAIL; ss 3.50 3.109 48.005 FAIL (r7b passed all three). Gate stopped; diagnosing.
+Probe r7c tt 3.15 (failing case, 15-60 ns): cell-A output F0 shows runt crossings (period min 1.64 VCO cycles, valid 4 or 6): cell A produces partial pulses -> swallow/G timing at cell A, not cell C/D.
+r7c + inv1->inv4 on all CML control-net drivers (modb x4): tt 3.15 N 52.00 FAIL -> control-net drive is not the cause.
+r6b even N (bench criterion |N3-N|<0.02): ratio 40 tt 39.966 / ss 3.50 39.978 -> "FAIL"; but N1 (single period) 39.90/39.93.
+CRITERION FINDING: the small non-integer errors (r6b ss3.50 N3 49.977 N1 49.931; even-N 39.97) are FB edge DRIFT
+(~0.03-0.07 cycle per period), not count errors (a lost/extra count is +-2 cycles). An ideal-sine-driven divider has an
+exactly integer period in steady state, so the drift is a settling transient (VCB / bias RC of tens of ns vs 6-period
+sims). True miscounts are the integer-like errors (44.3, 48.0, 51.3/52.0, 64.7, 66.8). r6b ss 3.50 V is therefore
+probably count-correct; to be confirmed with a longer settle.
+Re-judged by integer slip (coordinator 2026-11-29): pass if |N1-N| < 0.5 and |N3-N| < 0.5 (a slip moves a period by >= 1-2
+cycles); edge drift reported separately.  Published r4 R+C tt 3.15: 44.26/44.23 FAIL.  r6b: tt 3.15 49.999 PASS;
+ss 3.50 49.977/49.931 PASS (drift 0.07 cyc/period, 16-period confirmation run queued); ss 3.15 66.8 FAIL (trim rule);
+even ratio 40 tt 39.966/39.897, ss3.50 39.978/39.932 PASS.  r7b: all as before.  r7c: tt 51.33/52.00, ss3.50 48.00 FAIL.
+r7g (falling-edge G): tt 3.15 V 3.03 GHz ratio 42: N3 43.998 N1 43.995 = +2 cycle slip FAIL. Likely: G now samples M on the falling cell-B edge, so cell B's slow b-unit M latch must settle within the cell-B clock high time (2 VCO cycles): a new race. Per ruling: r7 stopped; v0 = r6b with N_reg even.

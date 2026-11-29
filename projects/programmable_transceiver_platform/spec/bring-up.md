@@ -16,9 +16,9 @@ observation pins, and they must work with every ambitious block dead.
   window ≥ 1 ms (B49, B53(2)), on every power-up, strap fitted or not.
 - SPI idle levels by board resistors: `CS_N` high, `SCLK` low, `MOSI` low; no SCLK edge while `CS_N` is high (B50).
 - No partner drives a custom signal pad above 1 V before the supply is valid: FPGA host pins tristated (B6 bus
-  switch on the 11 D2H lines and `MISO`), REF_IN oscillator, external LO, link partners, ATB force, BB/WTX_EXT
-  injection all gated on power-good (B26, B53, B7). If the supply may have been back-fed, discharge below 0.5 V
-  first (B53(3)).
+  switch on all FPGA-connected pins), `RF_TX` choke load switch OFF (B4/B17), REF_IN oscillator, external LO, link
+  partners, ATB force, BB/WTX_EXT injection all gated on power-good (B26, B53, B7). If the supply may have been
+  back-fed, discharge below 0.5 V first (B53(3)).
 - `POR_BYPASS` jumper not fitted (B51).
 
 ## 1. Power-up and reset
@@ -50,8 +50,10 @@ SPI mode 0, 32 clocks per transaction, ≤ 1 MHz at bring-up, ≤ 5 MHz after (B
 1. `core.aosc.enable` = 1 (0x5E, direct). `debug.dbg_obs.sel0` = 35 (aosc_div): DBG_OBS0 toggles. This is the
    first proof that the core rail, the macro and a clock work.
 2. `refinput.state` = active (0x80; pt_rf: `rfpll.config.lo_mode` not 1/3, ctl_ports `c_rx_ref_en`) with the board
-   REF_IN oscillator on (B23(3): 25 MHz class on pt_wired; pt_rf uses the LO reference, 50.0-51.74 MHz,
-   analog/timing/README.md "LO integration" LO.4.2). DBG_OBS0 sel 11 (ref_present) = 1.
+   REF_IN oscillator on (B23(3): 25 MHz class on pt_wired; pt_rf on-chip LO uses **`N_reg = 21` (`2N = 42`),
+   `f_ref = 57.14–59.13 MHz`** across 2400–2483.5 MHz to keep `RAIL_lod` FB-edge ripple aliases at ≥ 15.2 MHz and
+   spurs ≤ −71 dBc per LO-11 — avoid `N_reg = 23–24` / `50.0–54.0 MHz`, where `156.25 MHz` aliases inside the loop
+   band up to −4 dBc). DBG_OBS0 sel 11 (ref_present) = 1.
 3. Frequency counter a: source 5 (aosc), window 1 (1024), commit; read 0xF4 twice ≥ 2 windows apart. Count =
    f_aosc / f_ref × 1024 (aosc 42.7-54.3 MHz over corners, table in section 6). This proves `ref_clk` and the counter.
 
@@ -61,9 +63,11 @@ SPI mode 0, 32 clocks per transaction, ≤ 1 MHz at bring-up, ≤ 5 MHz after (B
 2. Wait ≥ 100 µs **and** clock ≥ 256 SCLK of SPI traffic (nine 32-clock ID reads) before relying on any bias: the
    macro's bandgap interlock counts SCLK, which runs only in transfers (B54, CB8-9). Until then `ref_sel_vbg` and
    every `dist_en` read back as written but are held 0. DBG_OBS sel 12 (bandgap_ok) shows it.
-3. `ref_sel_vbg` = 1, `ref_sel_coarse` = 1 (commit rule 28: fine needs coarse).
+3. `ref_sel_vbg` = 1, `ref_sel_coarse` = 1 (commit rule 28: fine needs coarse). **Never toggle `bgap_ena` `0 → 1`
+   while `conv` / `refbuf` are active** (`c_refbuf_en` is not gated by `pt_bgap_interlock`; `MOD-17`).
 4. Per-die trims (`analog/core_support/README.md` "Per-die trims"): ATB1 code 55 VBG → `bgap_trim` closest to
-   1.200 V; IDAC1 on ATB1 code 57 into an SMU at ~1 V → `idac2_source` = round(100 µA / I_meas).
+   1.200 V; IDAC1 on ATB1 code 57 into an SMU at ~1 V → `idac2_source` = round(100 µA / I_meas), **clamped to
+   `≤ 16`** (`idac2_source = 31` scales all analog biases 3.1×; `PP-07`).
 5. Walk ATB1 codes of this chip ([observation.md](observation.md) code table): 1, 2, 3, 5, 13, 57. Never select a
    code that has no leaf on this chip (bus floats; OBS-6). ATB0 force only on a powered chip, ≤ 1 mA source (B7),
    and only with the force preconditions (commit rules 29-35).
@@ -131,6 +135,24 @@ minimum passing supplies):**
 4. One setpoint serves all modes of the die (MANDATE 2). A block whose minimum passing supply at the die's corner is
    above the setpoint is a block miss, not a trim choice.
 
+### 6a. Slow-die digital clock rules (DIG-09; coordinator and user ruling 2026-11-29)
+
+The digital macro (`gf180mcu_fd_sc_mcu7t5v0`, macro batch `macro/reharden`) does not close every domain at the design
+clocks on a **slow die** (step 6 class "Slow"), even at the 3.50 V setpoint with the macro supply-ripple factor (E12,
+K 1.19). On a slow die, after the 3.50 V trim, the FPGA and software keep to these clocks (STA evidence:
+`scratch/digital-macro-batch/sta/`). Typical and fast dies run every domain at the full design clocks (the gate;
+tt / 27 °C / 3.30 V with the droop factor at full rate):
+
+| Domain | Rule on a slow die | Effect |
+|---|---|---|
+| Bring-up | SPI first; `host_word_clk` ≤ 125 MHz until the trim is set (DIG-08a) | boot path closes at ss 3.15 V with the droop |
+| Monitor (`fc4` on `aosc`) | **Do not arm `pt_monitor` on `aosc` before setting the 3.50 V trim** | `pt_wired` `fc4` closes at 43.8 MHz vs 43.3–43.6 MHz `aosc` at ss 3.15 V (< 0.5 MHz margin); 53.8 MHz after trim |
+| REF_IN | ≤ 75 MHz (≤ 60 MHz before trim) | island sequencers, counters |
+| Host link | `debug.host_link.rate` = div2 (`hcore` 39 MHz) plus FPGA phase training (HL-06) | half host throughput |
+| Wired word clocks (`wtx` / `wrx`) | ≤ 60 MHz, i.e. line rate ≤ 2.4 Gb/s at quarter rate | 3.0–3.24 Gb/s modes need a typical or fast die |
+| `ct_wclk` prescaled clock | ≤ 115 MHz | |
+| RF converter clock | unchanged (40 MS/s, 80 MHz halfband DAC closes) | |
+
 ## 7. Host link (HL-*, HL-B*)
 
 1. Clock (baseline host follow on the TX ring, D-HF; `integration/chips/sim/tb_top_modes.sv` section 2):
@@ -171,16 +193,33 @@ Each mode's register sequence is the block owner's; the generic rules are:
 - Shadow writes then one commit; `CONFIG_ERROR` 0x05 and `ERROR_INFO` 0x0C after every commit.
 - Break-before-make: a field never goes from one non-zero code to another in one commit (register-map rules).
 - Islands first (section 5), then `dist_en`, then block states warm → active.
-- pt_rf: on-chip LO = analog/timing/README.md "LO integration" LO.4.2 (band search on counter source 6, `lo_icp` = 3); external LO = B3/B19/B31
+- pt_rf: on-chip LO = analog/timing/README.md "LO integration" LO.4.2 using **`lo_n = 21` (`2N = 42`, `f_ref = 57.14–59.13 MHz`, LO-11 clean band)**, band search on counter source 6, `lo_icp` = 3, **holding `lo_preset = 1` for `≥ 10 ms`** after enabling `rfpll.state = 2` (`pt_lo_vreg` is hard-tied `BYP = 0` and takes 3.73–5.33 ms extracted to settle before `VDD_LO` decap; recheck wait once final `VDD_LO` decap is verified); external LO = B3/B19/B31
   after power-up (B26); RX = LNA → mixers → bbfilter → ADC, calibration in register-map "Per-board calibration
-  sequence" steps 2-7; TX = DAC → bbfilter tx → txmix → txsum → rfdriver with `rfdriver.mute` until the board
-  network (B17) is confirmed.
+  sequence" steps 2-7; TX = enable the `B17` test-board `RF_TX` choke load switch **only after `rf` island `s_pg_rf_tx = 1`** (`PP-01`), then DAC → bbfilter tx → txmix → txsum → rfdriver with `rfdriver.mute` until the board
+  network (B17) is confirmed (disable the `B17` load switch before turning `rf` island off).
 - pt_wired: rings (`ring_l`, `ring_c`), then termination (`termination.config`), CTLE, slicer, capture
   (`status.wired.rx_*`); TX through the pad interlock (`txpad.config.branch`, `status.wired.tx_state`); USB per
   `analog/wired_tx/README.md` section 4 with B11 amplitude calibration; fallback first (tapeout-plan), e.g. the
   WTX_EXT → WIRE_TX route (`debug.wtx_ext.enable`, verification/check_chip_fallback.py).
-- Fault monitor (`monitor.config.*`) armed only after the requirements it watches are running; clear with
-  `monitor.reset.clear_fault` 1 then 0.
+- Fault monitor (`monitor.config.*`) armed only after the requirements it watches are running (and on slow dies only
+  after setting the 3.50 V trim, section 6a); clear with `monitor.reset.clear_fault` 1 then 0.
+
+### 9a. Fault, brownout, and `aosc` recovery (`BRU-01`, `PWR-02`, `AON-02`)
+
+1. **Monitor fault recovery:** Read `FAULT_STATUS` (0x0B) and `status.monitor.cause` (0xF7) — note that a fault forces
+   transmit/injection blocks off/muted while keeping islands powered so SPI diagnostics remain live. Fix the root cause
+   (e.g. restore clock or trim), then toggle `monitor.reset.clear_fault` = 1, commit, `0`, commit, and confirm
+   `FAULT_STATUS` == 0.
+2. **Brownout / unexpected reset recovery:** The on-chip POR has no active discharge path on `vcap` (`PWR-02`) and
+   ignores dips staying above ~1.0–1.5 V, so the board supervisor B1 is mandatory. Whenever `RESET_STATUS` (0x0D) shows
+   unexpected `por_flag` (b0) or `rst_flag` (b1), or after any supply dip below the operating window:
+   - Disable external RF/wired/ATB drivers and the `B17` `RF_TX` choke load switch;
+   - Pulse `RESET_N` low for ≥ 1 ms with `CS_N` high and `SCLK` low (B49, B50);
+   - Re-run sections 1–6 in full — in particular, **re-clock ≥ 256 SCLK after `bgap_ena = 1` (B54)** before re-enabling
+     islands or bias trunks, and re-apply per-die trims and `DIG-09` slow-die limits.
+3. **`aosc` stopped / lock-state recovery (`AON-02`):** If counter source 5 (T5) or `CLK_OBS` source 12 reads `0 Hz`
+   with `core.aosc.enable = 1`, toggle `core.aosc.enable` `0 → 1` (two commits, ≥ 10 µs low) to discharge both
+   relaxation-oscillator capacitors and force restart.
 
 ## 10. Bench test plan (first silicon, per chip)
 
@@ -192,11 +231,11 @@ range widened only where the evidence has no corner data (marked ±30 %, a scree
 
 | # | Measure | Expected (basis) | Pass | On fail |
 |---|---|---|---|---|
-| T1 | Supply current, `RESET_N` low | ≈ 4.6 mA stopped (spec/budgets/power-budget.json `stopped` 4.62 mA; 15 mW) | 1-15 mA | > 15 mA: STOP, power off (short / latch-up / back-feed, B53); < 1 mA: open supply bond or no die |
+| T1 | Supply current, `RESET_N` low | 0.10–0.18 mA (tt/27 °C), 0.23–0.35 mA (ff/85 °C/3.63 V) with `core.aosc.enable = 0` (`BRU-01`: `core_bias` 91–132 µA + POR 2.7–4.3 µA + pads/macro leak; B17 choke switch OFF) | **0.05–1.5 mA** | > 3 mA: fault / back-feed / B17 choke leak (`PP-01`, B53); > 15 mA: STOP, power off (short / latch-up); < 20 µA: open supply bond or no die |
 | T2 | 0x00 / 0x08 / 0x09 / 0xFE | 0x5356 / 0x0003 / map hash / 1 rf, 2 wired | exact | no answer: B50 levels, B51 rescue; wrong id: STOP (wrong die) |
-| T3 | `RESET_STATUS` after power-up | b0 = 1, b2 = 0 | exact | b0 = 0: POR never fired; b0 stuck 1: POR stuck (B51) |
+| T3 | `RESET_STATUS` after power-up | b0 = 1, b2 = 0; after clearing 0x0003 + `RESET_N` pulse: b1 = 1, b0 = 0 | exact | b0 = 0: POR never fired; b0 stuck 1: POR stuck (B51) |
 | T4 | `ISLAND_STATUS`, all off | 0x0000 | exact | pgood with island off = back-drive: find the driven pad (B53) |
-| T5 | aosc on counter source 5 | 42.7-54.3 MHz extracted ss..ff, 3.15-3.50 V (section 6) | 40-60 MHz (design window) | REF_IN absent (DBG_OBS 11), counter, or aosc fault: use CLK_OBS 12 |
+| T5 | aosc on counter source 5 | 42.7-54.3 MHz extracted ss..ff, 3.15-3.50 V (section 6) | 40-60 MHz (design window) | 0 Hz: toggle `core.aosc.enable` `0 → 1` (`AON-02`, section 9a); else check REF_IN (DBG_OBS 11) or CLK_OBS 12 |
 | T6 | Current step: bias enable | bandgap 87-161 µA + biasgen (core_support README) | 0.05-0.5 mA | |
 | T7 | ATB1 55 VBG, untrimmed | 1.204-1.220 V (core_support evidence, tt/ss/ff) | 1.17-1.25 V | outside: bandgap / ATB path; ATB1 13 (VSS) and 5 (VDD) prove the bus |
 | T8 | VBG after `bgap_trim` | 1.200 V | 1.190-1.210 V (SMU ≥ 1 GΩ) | trim range exhausted: record, continue untrimmed |
@@ -214,7 +253,7 @@ range widened only where the evidence has no corner data (marked ±30 %, a scree
 | R1 | Current steps per block enable (rf island) | LNA 18.9-21.4 mA (19.0 limit), rxmix 3.01-3.09 each, bbfilter 5.22-5.32 each (power_budget.py MEASURED, extracted) | ±30 % of nominal; LNA ≤ 21.4 mA |
 | R2 | conv island: ADC, DAC, refbuf | ADC 5.73 / 5.72 mA, DAC 2.07 each, refbuf 0.55 mA (+1 mA delivered) | ±30 %; DBG_OBS 13 refbuf_ready = 1; ATB1 36 VREF_CONV recorded |
 | R3 | Converter loopback DAC → bbfilter rx_direct → ADC (MEMORY capture) | tone at the programmed frequency | SNDR recorded; the published ADC FFT is ENOB 4.9 (MOD-04): screening pass ≥ 4 ENOB |
-| R4 | On-chip LO band search, counter source 6 (LO_FB = f_VCO / 2N) | count = f_ref × 1024 / 1024 at lock for the band chosen (analog/timing/README.md "LO integration" LO.4.2) | a band locks for 2.400-2.4835 GHz; CLK_OBS 1 = f_LO / 8 / 2^N agrees |
+| R4 | On-chip LO band search, counter source 6 (LO_FB = f_VCO / 2N), `lo_n = 21` (`f_ref = 57.14–59.13 MHz`), `lo_preset = 1` held ≥ 10 ms | count = f_ref × 1024 / 1024 at lock for the band chosen (`LO-11` clean band, `pt_lo_vreg` settled) | a band locks for 2.400-2.4835 GHz; CLK_OBS 1 = f_LO / 8 / 2^N agrees |
 | R5 | RX tone at BB_I/Q taps, then ADC | gain per the rf_rx README chain rows | recorded; I/Q 90° ± 10° before trim |
 | R6 | RF_TX output (spectrum analyser, B17) | per rf_tx README matched powers minus placement loss (test-board-models 3) | recorded; mute drops it > 30 dB |
 | R7 | ATB1 15-21, 33, 38, 39 bias nodes | no published node values (OBS row gap) | record; flag a node at a rail (< 0.1 V or > VDD − 0.1 V) |

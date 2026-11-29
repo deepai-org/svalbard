@@ -30,6 +30,8 @@ Checks (each has a count; all must be 0 for PASS):
                carries that net, the 18 provider supply sites unchanged, sites = the provider inventory, P/N pairs on
                adjacent sites, one supply-site cell per VDD / VSS bond, host / debug rows identical on both chips
   iso          clamp ISO is not island_off[] of the island that drives it, or the clamp is not in the receiver's island
+  pgbypass     a macro input ORed into island_on (wired_on_ext) that is neither tied to VSS nor ANDed in the RTL with its group's
+               full power-good (review-c / vet2-f 2026-11-29: one switch's WIRED_ON released every wired clamp before pg_wired_cap)
   demand       instances of blocks that do not exist yet
   staged       instances bound to an owner's staged pin contract that the published netlist does not match yet
 Also runs the three mode-walk scripts' self-tests (scratch/reviews/mode-walk) when present.
@@ -241,12 +243,23 @@ def load_ctl(text):
 
 def check(conn, masters_txt, ctl_txt, regmap, rtl, fp6, chip, bond, others, contract):
     """others = instance names of the other chip (for the floorplan check); contract = spec/contract.json"""
-    R = collections.OrderedDict((k, []) for k in ('syntax unbound dangling undriven multidrive missing crossing alwayson supply iso pn order ctl cfg macro bond demand staged'.split()))
+    R = collections.OrderedDict((k, []) for k in ('syntax unbound dangling undriven multidrive missing crossing alwayson supply iso pgbypass pn order ctl cfg macro bond demand staged'.split()))
     islands = set(CHIPS[chip]['islands'])
     info = collections.OrderedDict()
     inst, ports, waive, err = parse(conn)
     R['syntax'] += err
     masters = load_masters(masters_txt)
+    # --- power-good bypass inputs of the macro (ORed into island_on, review-c / vet2-f 2026-11-29): tied to VSS, or the RTL
+    # ANDs them with the group's full power-good (4e63a44e: wired_on_ext & island_pgood[0])
+    PG_BYPASS = {'wired_on_ext': 'island_pgood[0]'}
+    rtl_txt = check.rtl_text if getattr(check, 'rtl_text', None) is not None else open(os.path.join(P, 'rtl', 'pt_digital_macro.sv')).read()
+    if 'digital' in inst:
+        for p_, pg_ in PG_BYPASS.items():
+            b_ = inst['digital']['pins'].get(p_)
+            if b_ is None or b_[1] == 'VSS': continue
+            uses = [l for l in rtl_txt.splitlines() if re.search(r'\b%s\b' % p_, l) and 'assign' in l and not l.strip().startswith('//')]
+            if not uses or not all(pg_ in l for l in uses):
+                R['pgbypass'].append(f'digital.{p_} = {b_[1]}: ORed into island_on without {pg_} in rtl/pt_digital_macro.sv; gate it or tie it to VSS')
     # --- pins vs published subckts
     for name, i in inst.items():
         m = masters.get(i['master'])
@@ -586,6 +599,11 @@ def selftest(chip):
         args = dict(conn=conn, mt=mt, ct=ct, reg=reg, rtl=rtl, fp=fp, bond=bond, others=others); args.update(kw)
         got, *_ = check(args['conn'], args['mt'], args['ct'], args['reg'], args['rtl'], args['fp'], chip, args['bond'], args['others'], contract)
         return [x for x in got[kind] if x not in base[kind]]
+    if chip == 'wired':      # pgbypass: the pre-4e63a44e RTL (bare OR) must be reported
+        r_ = open(os.path.join(P, 'rtl', 'pt_digital_macro.sv')).read(); check.rtl_text = r_.replace('wired_on_ext & island_pgood[0] & ON_WIRED', 'wired_on_ext & ON_WIRED')
+        got_, *_ = check(conn, mt, ct, reg, rtl, fp, chip, bond, others, contract); check.rtl_text = None
+        print('  selftest pgbypass   inject -> ' + ('detected: ' + got_['pgbypass'][0] if got_['pgbypass'] else 'NOT DETECTED'))
+        if not got_['pgbypass']: sys.exit('SELFTEST FAIL pgbypass')
     swapbond = lambda a, b: [(x[0], x[1], {a: b, b: a}.get(x[2], x[2]), x[3]) for x in bond]
     # one fault per check; the cases on shared instances run on both chips, the others on the chip that has the block
     both = [

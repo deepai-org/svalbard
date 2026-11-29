@@ -168,7 +168,7 @@ module pt_core #(parameter WIRE_IN_A=5,WIRE_IN_DEPTH=28,EGRESS_A=5,EGRESS_DEPTH=
  pt_clock_mux egress_clock_mux(.I0(wire_tx_clk),.I1(rf_tx_clk),.S(payload_iq),.Z(egress_clk));
  wire[39:0]egress_head;wire[EGRESS_A:0]egress_count;wire egress_full,egress_empty,egress_ov,egress_un,egress_ready;
  wire rf_unpack_ready;
- wire lc_pop,lc_qv;wire[39:0]lc_q;
+ wire lc_pop,lc_qv,rp_pop;wire[39:0]lc_q;
  wire wreq,wire_load;   // stream consumer request behind the wired output stage (declared before use)
  // Egress pop decode (timing TC9, egress_wtx: empty -> owner muxes -> pop -> take was the worst path):
  // the stopped-only owner selects, pat_sel and the wired start state are folded into per-owner gate
@@ -232,7 +232,7 @@ module pt_core #(parameter WIRE_IN_A=5,WIRE_IN_DEPTH=28,EGRESS_A=5,EGRESS_DEPTH=
  wire wire_out_empty=payload_iq||((linecode||hs_repeat)?!lc_qv:egress_empty);
  // The 8b/10b offload and the USB HS x4 repeater share the transform slot (exclusive, validator rule
  // hs_repeat_excludes_linecode): one registered FWFT head (xq / xqv) and one pop gate (eg_l).
- wire lc_pop1,lc_qv1,rp_pop,rp_qv;wire[39:0]lc_q1,rp_q;
+ wire lc_pop1,lc_qv1,rp_qv;wire[39:0]lc_q1,rp_q;
  // Timing (batch run 1, egress_wtx: request -> muxed take -> muxed pop was the worst path): each transform has its own
  // take from its own valid, and its own pop gate register (eg_l / eg_p), so the pop path has no select mux.
  pt_lc_tx lc_tx(.clk(wire_tx_clk),.rst_n(rst_n),.en(linecode&&ewt&&!payload_iq),.head(egress_head),.head_valid(egress_ne),

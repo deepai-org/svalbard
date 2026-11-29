@@ -47,3 +47,10 @@ Sweeps pub C-only ss 3.15 V: baseline no FB at 3.1/3.2 GHz; AC-coupled K0 no FB 
 
 Published r6b: generated/lo_mmd.gds sha256 533700a4..., XOR 0 against the extracted x/r6b.gds (sha 40b1e546...).
 Pins: all on the top edge y=478.55 (Metal5 labels): VDD 5.0, VSS 8.0, N0 10.2, N1 34.2, N4 63.0, N5 75.0, FB 118.2, N2 119.4, EN 282.6, N3 322.2, LP 357.0, LN 361.8.
+C bisection, pub C-only ss 3.1 GHz (fails): remove C of CMOS nets -> 50.0006 PASS; remove C of prescaler or other CML nets -> still no FB. The ss limit is the CMOS part (c2c / cells C-E at f/8 ~ 390 MHz), not the CML interface.
+CMOS bisection (pub C-only, ss 3.1 GHz): drop C of CMOS rows y<=69k (17 nets: ENB, program-bit inverters, MOD1B, c2c) -> pass;
+y 76-80k (45 nets) -> pass; y>=84k (60 nets) -> fail. Single-cause screens all fail at 3.1 GHz: c2c x2, MOD1B/P-bit
+inverters x4, ENB driver x8; ENB C removed (211 caps, 352 fF, 118 to VSS) -> pass at 3.1, fail 3.3.
+Reading: margin at ss is ~3-4 % and spread over the CMOS section (cells C-E run at f/8 ~ 375-390 MHz, the README's stated
+CMOS limit); no single net. Structural fix candidate: make cell C a CML 2/3 cell (b-variant units) so CMOS starts at f/16.
+Schematic (no parasitics) divides at ss up to >= 3.6 GHz.

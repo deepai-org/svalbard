@@ -210,8 +210,7 @@ module pt_analog_top_stub(
  output wire s_pg_wired_tx_b,
  output wire s_ref_present,
  input wire wire_rx_ptrim_en,
- input wire [39:0] wire_tx_data,
- output wire wired_on_ext
+ input wire [39:0] wire_tx_data
 );
  wire RESET_N;
  wire SPI_SCLK;
@@ -1244,7 +1243,6 @@ module pt_analog_top_stub(
  wire p_wtx_fallback_control__L_EXT_ENABLE = c_wiredtx_ext;
  wire p_wtx_fallback_control__ISO_wired = ISO_wired_tx;
  wire p_wtx_fallback_control__FORCE_LEAF = atb0_sw[21];
- assign wired_on_ext = 1'b0;
  assign WTX_FORCE_SELECTED = 1'b0;
  wire p_char_ro33__EN = c_char_en[0];
  assign CHAR_RO33_CK = 1'b0;

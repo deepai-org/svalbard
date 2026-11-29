@@ -457,10 +457,11 @@ def solve(np, sp, spl, db, um, tr, vias, sws, src_land, own_bar, loads, scale, m
 # other grid layer; drawn into pt_pdn. kl_place skips the router hook of every plated pin (place.json 'grid_plates').
 # Currents (mA): switch VDD = island design current (PDS-19 / PDS-20, two isw_wired share), load VDD/VSS = worst (README rail
 # plan, hook_em.py tables); every block supply pin above 2 mA.
-HEAVY = {
+HEAVY = {      # pt_rf ('lo_mmd', 'VSS') 34.8 mA taken out for v0 (plan-rf25e/g: the plate's corner landing blocked c_lo_mmd_n[0]'s pin access, DRT shorts into pdn; 70.6 mV drop): router hook, erratum
+
  'rf': {('isw_lod', 'VDD'): 74.1, ('isw_rf_rx', 'VDD'): 43.6, ('isw_debug', 'VDD'): 40.0, ('isw_pll', 'VDD'): 30.7, ('isw_rf_tx', 'VDD'): 45.8,
         ('isw_rf_tx_b', 'VDD'): 45.8, ('isw_lo', 'VDD'): 28.1, ('isw_conv', 'VDD'): 18.7,
-        ('lo_txbuf', 'VSS'): 59.3, ('lo_mmd', 'VSS'): 34.8, ('lo_vreg', 'VSS'): 27.5, ('rfdriver', 'VSS'): 24.3, ('lna', 'VSS'): 21.4,
+        ('lo_txbuf', 'VSS'): 59.3, ('lo_vreg', 'VSS'): 27.5, ('rfdriver', 'VSS'): 24.3, ('lna', 'VSS'): 21.4,
         ('pll_vreg2', 'VSS'): 20.9, ('lo_ext', 'VSS'): 13.7, ('vco_replica', 'VSS'): 11.8, ('lo_mmd_qdum', 'VSS'): 10.0, ('lo_obs', 'VSS'): 8.0,
         ('lo_obs_q', 'VSS'): 8.0, ('adc_i', 'VSS'): 6.3, ('adc_q', 'VSS'): 6.3, ('bbfilter_i', 'VSS'): 5.3, ('bbfilter_q', 'VSS'): 5.3,
         ('clk_obs', 'VSS'): 5.1, ('rx_aux_clk', 'VSS'): 5.1, ('rx_ref_in', 'VDD'): 4.6, ('rx_ref_in', 'VSS'): 4.6, ('rxmix_i', 'VSS'): 3.1,

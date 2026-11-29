@@ -37,7 +37,7 @@ def header(view, corner='tt', temp=27):
                       f'.lib {MODELS}/sm141064.ngspice {res}',
                       f'.lib {MODELS}/sm141064.ngspice diode_{res.split("_")[-1] if res.split("_")[-1] in ("ss", "ff") else "typical"}',
                       f'.temp {temp}',
-                      '.options method=gear reltol=1e-3 abstol=1e-12 vntol=1e-6', *inc, ''])
+                      '.options method=gear reltol=1e-3 abstol=1e-12 vntol=1e-6', '.options klu', *inc, ''])   # KLU (exact; rc audit 2026-11-29)
 
 
 

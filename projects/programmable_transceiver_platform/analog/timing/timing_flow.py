@@ -40,7 +40,8 @@ def header(corner='typical', temp=27):
             f'.lib {MODELS}/sm141064.ngspice diode_{corner if corner in ("ss", "ff") else "typical"}\n'   # antenna diodes
             f'.include {MODELS}/design.ngspice\n'
             f'.temp {temp}\n'
-            '.option method=gear reltol=1e-3\n')
+            '.option method=gear reltol=1e-3\n'
+            '.options klu\n')   # KLU sparse solver (exact; R+C decks run ~2x faster, rc audit 2026-11-29)
 
 
 def ngspice(work, name, deck, timeout=7200):

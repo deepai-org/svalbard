@@ -38,6 +38,7 @@ docker image inspect "$ANALOG_IMAGE" --format '{{.Id}} {{.Architecture}}' > "$OU
 RUN="$OUT/design/runs/$TAG"
 # snapshot of the step script for this output directory (a running flow does not follow later edits of the tree)
 [ -f "$OUT/repair_design_pt.tcl" ] || cp "$PROJ/verification/digital_hardening/repair_design_pt.tcl" "$OUT/repair_design_pt.tcl"
+[ -f "$OUT/repair_design_postgrt_pt.tcl" ] || cp "$PROJ/verification/digital_hardening/repair_design_postgrt_pt.tcl" "$OUT/repair_design_postgrt_pt.tcl"
 
 # The flow's repair_design step script is replaced by digital_hardening/repair_design_pt.tcl (gain buffering
 # before the final global placement, see its header and config.json meta.substituting_steps).
@@ -46,6 +47,7 @@ dk() { # dk <image> <cpus> <mem> <command>
     --user "$(id -u):$(id -g)" -e HOME=/out/home -e TMPDIR=/out/tmp -e OMP_NUM_THREADS=1 -e PT_CHIP="$CHIP" \
     -v "$PROJ:/src:ro" -v "$OUT:/out" \
     -v "$OUT/repair_design_pt.tcl:/usr/local/lib/python3.12/dist-packages/librelane/scripts/openroad/repair_design.tcl:ro" \
+    -v "$OUT/repair_design_postgrt_pt.tcl:/usr/local/lib/python3.12/dist-packages/librelane/scripts/openroad/repair_design_postgrt.tcl:ro" \
     --entrypoint /bin/bash "$1" -lc "$4"
 }
 
@@ -54,6 +56,7 @@ case "$stage" in
 pnr)
   rm -rf "$OUT/design"; mkdir -p "$OUT/design/rtl" "$OUT/home" "$OUT/tmp"
   cp "$PROJ/verification/digital_hardening/repair_design_pt.tcl" "$OUT/repair_design_pt.tcl"
+  cp "$PROJ/verification/digital_hardening/repair_design_postgrt_pt.tcl" "$OUT/repair_design_postgrt_pt.tcl"
   sha256sum "$OUT/repair_design_pt.tcl" > "$OUT/repair_design_pt.sha256"
   cp "$PROJ"/rtl/*.sv "$PROJ"/rtl/*.svh "$PROJ"/rtl/*.vh "$OUT/design/rtl/"
   cp "$PROJ/integration/pt_digital_macro.sdc" "$PROJ/verification/digital_hardening/config.json" "$PROJ/verification/digital_hardening/pin_order.cfg" "$PROJ/verification/digital_hardening/pin_order_wired.cfg" \

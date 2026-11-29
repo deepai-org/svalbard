@@ -25,7 +25,7 @@ c_bgap_trim | 16 | 255 | thermometer of the 5-bit count (count 8 -> 8 ones) | co
 c_bias_dist_en_rf | 1 | 0 | direct | core.refchain.dist_en_rf |
 c_bias_dist_en_conv | 1 | 0 | direct | core.refchain.dist_en_conv |
 c_bias_dist_en_pll | 1 | 0 | direct | core.refchain.dist_en_pll |
-c_bias_dist_en_wire | 1 | 0 | direct | core.refchain.dist_en_wire |
+c_bias_dist_en_wire | 1 | 0 | direct | core.refchain.dist_en_wire | | pt_rf (macro batch, v0 unbound): carries rfpll.config.lo_vreg_trim / lo_vreg_bypass (reset 7 / 0, 0 with the rf group off); v1 moves these to dedicated c_lo_vreg_* ports
 c_bias_dist_en_debug | 1 | 0 | direct | core.refchain.dist_en_debug |
 # ---- RF receive
 c_lna_en | 1 | 0 | (state == active) & island_on[1] | lna.state.state | today en_eff[17]
@@ -116,9 +116,9 @@ c_prescale_conv_en | 1 | 0 | divider code != stopped | clockmux.config.conv_pres
 c_prescale_conv_d | 4 | 0 | one-hot {/2, /4, /8, /16} | clockmux.config.conv_prescale |
 c_prescale_hf_en | 1 | 0 | divider code != stopped | clockmux.config.hf_prescale | (was: new field (host_follow prescaler on the CDR ring))
 c_prescale_hf_d | 4 | 0 | one-hot {/2, /4, /8, /16} | clockmux.config.hf_prescale |
-c_wordclk_en | 1 | 0 | c_wrx_cap_en | slicer.state.state | RX word divider wordclk_rx on the wired island (D-WORDCLK)
-c_wordclk_d10 | 1 | 0 | slicer.capture.rate_mode == half | slicer.capture.rate_mode | (was: new field (RX rate mode; the TX field bits_per_cycle is a different ring))
-c_wordclk_d20 | 1 | 0 | slicer.capture.rate_mode == full | slicer.capture.rate_mode |
+c_wordclk_en | 1 | 0 | c_wrx_cap_en | slicer.state.state | RX word divider wordclk_rx on the wired island (D-WORDCLK) | pt_rf (macro batch, v0 unbound): carries rfpll.config.lo_vreg_trim / lo_vreg_bypass (reset 7 / 0, 0 with the rf group off); v1 moves these to dedicated c_lo_vreg_* ports
+c_wordclk_d10 | 1 | 0 | slicer.capture.rate_mode == half | slicer.capture.rate_mode | (was: new field (RX rate mode; the TX field bits_per_cycle is a different ring)) | pt_rf (macro batch, v0 unbound): carries rfpll.config.lo_vreg_trim / lo_vreg_bypass (reset 7 / 0, 0 with the rf group off); v1 moves these to dedicated c_lo_vreg_* ports
+c_wordclk_d20 | 1 | 0 | slicer.capture.rate_mode == full | slicer.capture.rate_mode | | pt_rf (macro batch, v0 unbound): carries rfpll.config.lo_vreg_trim / lo_vreg_bypass (reset 7 / 0, 0 with the rf group off); v1 moves these to dedicated c_lo_vreg_* ports
 c_pllvreg_byp_tx | 1 | 1 | direct | pllvreg.config.tx_bypass |
 c_pllvreg_byp_cdr | 1 | 1 | direct | pllvreg.config.rx_bypass |
 c_pll_tx_en | 1 | 0 | ring_l.enable & island_on[2] & vreg_tx_ok | ring_l.config.enable | (was: new field ring_l.enable (WT26; not rfpll.state): D-PLLEN. MUST be 0 while the pll island is off: the ring phases reach the wired serializer without a clamp)

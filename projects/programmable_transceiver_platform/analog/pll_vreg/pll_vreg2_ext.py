@@ -7,6 +7,7 @@ part: sch (DC, PSRR 5 corners, start-up, bypass) | tt | ss | ff (ring at 78 MHz,
 out:  cdr (default: the open-loop follower, worst case) | tx (the follower inside the OTA loop)"""
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +31,13 @@ _run = pv.run
 
 def _run_v2(sub, n, text, outvec):
     # the shared gate sits one level down in the wrapper (x1.xd.VG)
-    return _run(sub, n, text.replace('x1.VG', 'x1.xd.VG'), outvec.replace('x1.VG', 'x1.xd.VG'))
+    text, outvec = text.replace('x1.VG', 'x1.xd.VG'), outvec.replace('x1.VG', 'x1.xd.VG')
+    if '.tran' in text:
+        # TIM-38 (2026-11-28): a full R+C cell has ~40k nodes; ngspice keeps every node vector of the transient in
+        # memory unless told otherwise (1.26 GB request failed), so save only the vectors the bench reads
+        text += '.save ' + ' '.join(re.findall(r'v\([^)]*\)', outvec)) + '\n'
+        text = text.replace('.option method=gear', '.option klu method=gear')   # KLU: ~20x faster on the R+C cell
+    return _run(sub, n, text, outvec)
 
 
 pv.run = _run_v2

@@ -235,6 +235,8 @@ class Circuit:
     devices: list
     rows: list = None            # list of lists of device names (layout order)
     wide_nets: dict = None       # net -> track/trunk width (um)
+    low_r: tuple = ()            # opt-in (pll_vreg2 r2, TIM-38): nets whose wide macro edge pins get a riser as wide as the
+                                 # pin with a via2 array onto the track, and a via3 array at the track x trunk junction
     notes: list = dataclasses.field(default_factory=list)
 
     def device(self, name):
@@ -342,9 +344,9 @@ def macro_geometry(macro):
             raise ValueError('Macro pin not on Metal2: ' + name)
         x = (a[0] + a[2]) / 2
         if a[1] < 1:
-            pins[name] = [dict(x=x, y=a[1] + 0.28, dir='down', pad='edge')]
+            pins[name] = [dict(x=x, y=a[1] + 0.28, dir='down', pad='edge', width=a[2] - a[0])]
         elif a[3] > h - 1:
-            pins[name] = [dict(x=x, y=a[3] - 0.28, dir='up', pad='edge')]
+            pins[name] = [dict(x=x, y=a[3] - 0.28, dir='up', pad='edge', width=a[2] - a[0])]
         else:
             raise ValueError('Macro pin not on north/south edge: ' + name)
     return dict(box=[0, 0, w, h], pins=pins)
@@ -528,6 +530,7 @@ class Layout:
         self.place()
         R = len(self.rows)
         wide = self.c.wide_nets or {}
+        low_set = set(getattr(self.c, 'low_r', ()) or ())
         acc = []
         for r, row in enumerate(self.rows):
             for u in row['units']:
@@ -653,12 +656,20 @@ class Layout:
                            key=lambda a: a['x'])
             import bisect
             dxs = [a['x'] for a in downs]
+            def hw(a_):       # riser half-reach: 0.5 um, or half the pin width + 0.5 for a low_r wide edge pin
+                return a_['p']['width'] / 2 + .5 if (a_['net'] in low_set and a_['p']['pad'] == 'edge'
+                                                     and a_['p'].get('width', .4) > .8) else .5
             for u in ups:
-                i = bisect.bisect_left(dxs, u['x'] - 1.0)
-                while i < len(downs) and downs[i]['x'] <= u['x'] + 1.0:
-                    if downs[i]['net'] != u['net']:
-                        below[part(downs[i]['net'], 'down', split)].add(part(u['net'], 'up', split))
-                    i += 1
+                if hw(u) > .5 or any(hw(d_) > .5 for d_ in downs):
+                    near = [d_ for d_ in downs if abs(d_['x'] - u['x']) <= hw(u) + hw(d_)]
+                else:
+                    i = bisect.bisect_left(dxs, u['x'] - 1.0)
+                    near = []
+                    while i < len(downs) and downs[i]['x'] <= u['x'] + 1.0:
+                        near.append(downs[i]); i += 1
+                for d_ in near:
+                    if d_['net'] != u['net']:
+                        below[part(d_['net'], 'down', split)].add(part(u['net'], 'up', split))
             for n in local:
                 below[(n, 'hi')].add((n, 'lo'))
             unplaced = set(spans)
@@ -769,6 +780,12 @@ class Layout:
                 self.via(x, y0, 1, 2)
                 self.wire('metal2', x, y0, x, ty)
                 landing(a, ty)
+            elif pad == 'edge' and a['net'] in low_set and p.get('width', .4) > .8:
+                pw = p['width']
+                tw = wide.get(a['net'], self.W)
+                self.rect('metal2', x - pw / 2, min(y0, ty - tw / 2), x + pw / 2, max(y0, ty + tw / 2))
+                self.rect('metal3', x - pw / 2, ty - tw / 2, x + pw / 2, ty + tw / 2)     # track may stop at the pin centre
+                self.rect('via2', x - pw / 2 + .1, ty - tw / 2 + .1, x + pw / 2 - .1, ty + tw / 2 - .1)
             elif pad == 'edge':
                 self.wire('metal2', x, y0, x, ty)
                 landing(a, ty)
@@ -814,7 +831,10 @@ class Layout:
                     left = min(left, tx[n] - w / 2)
                 self.rect('metal3', left, ty - w / 2, hi + 0.3, ty + w / 2)
                 if anchor.get(n) == k:
-                    if n in tx:
+                    if n in tx and n in low_set:
+                        self.rect('metal4', tx[n] - w / 2, ty - w / 2, tx[n] + w / 2, ty + w / 2)
+                        self.rect('via3', tx[n] - w / 2 + .1, ty - w / 2 + .1, tx[n] + w / 2 - .1, ty + w / 2 - .1)
+                    elif n in tx:
                         self.via(tx[n], ty, 3, 4)
                         if w >= 1.6:
                             for d_ in (-w / 2 + 0.3, w / 2 - 0.3):

@@ -58,8 +58,8 @@ Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
 Flattening unmatched subcell p_pfet_03v3_w8_l0p28 in circuit pt_lo_mmd (0)(37 instances)
 Flattening unmatched subcell p_nfet_03v3_w2_l0p28 in circuit pt_lo_mmd (0)(77 instances)
 Flattening unmatched subcell p_nfet_03v3_w32_l0p28 in circuit pt_lo_mmd (0)(14 instances)
-Flattening unmatched subcell p_pfet_03v3_w2_l0p28 in circuit pt_lo_mmd (0)(52 instances)
 Flattening unmatched subcell p_pfet_03v3_w4_l0p28 in circuit pt_lo_mmd (0)(66 instances)
+Flattening unmatched subcell p_pfet_03v3_w2_l0p28 in circuit pt_lo_mmd (0)(52 instances)
 Flattening unmatched subcell p_nfet_03v3_w10_l0p28 in circuit pt_lo_mmd (0)(46 instances)
 Flattening unmatched subcell p_nfet_03v3_w40_l0p28 in circuit pt_lo_mmd (0)(8 instances)
 Flattening unmatched subcell p_nfet_03v3_w1_l0p28 in circuit pt_lo_mmd (0)(58 instances)
@@ -82,8 +82,8 @@ Flattening unmatched subcell p_cap_mim_2f0_m4m5_noshield_w20_l20 in circuit pt_l
 Flattening unmatched subcell p_cap_mim_2f0_m4m5_noshield_w20_l20_c in circuit pt_lo_mmd (0)(2 instances)
 Flattening unmatched subcell p_ppolyf_u_1k_w5_l2 in circuit pt_lo_mmd (0)(4 instances)
 
-Class pt_lo_mmd (0):  Merged 17 parallel devices.
-Class pt_lo_mmd (1):  Merged 17 parallel devices.
+Class pt_lo_mmd (0):  Merged 13 parallel devices.
+Class pt_lo_mmd (1):  Merged 13 parallel devices.
 Subcircuit summary:
 Circuit 1: pt_lo_mmd                       |Circuit 2: pt_lo_mmd                       
 -------------------------------------------|-------------------------------------------
@@ -91,8 +91,8 @@ pfet_03v3 (157->150)                       |pfet_03v3 (157->150)
 nfet_03v3 (321->315)                       |nfet_03v3 (321->315)                       
 ppolyf_u_1k (33)                           |ppolyf_u_1k (33)                           
 cap_mim_2f0_m4m5_noshield (2)              |cap_mim_2f0_m4m5_noshield (2)              
-diode_nd2ps_03v3 (15->11)                  |diode_nd2ps_03v3 (15->11)                  
-Number of devices: 511                     |Number of devices: 511                     
+diode_nd2ps_03v3 (15)                      |diode_nd2ps_03v3 (15)                      
+Number of devices: 515                     |Number of devices: 515                     
 Number of nets: 244                        |Number of nets: 244                        
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
@@ -102,16 +102,16 @@ Circuit 1: pt_lo_mmd                       |Circuit 2: pt_lo_mmd
 -------------------------------------------|-------------------------------------------
 LP                                         |LP                                         
 LN                                         |LN                                         
+N5                                         |N5                                         
 EN                                         |EN                                         
 N0                                         |N0                                         
 N1                                         |N1                                         
-N4                                         |N4                                         
 N2                                         |N2                                         
-VSS                                        |VSS                                        
 N3                                         |N3                                         
+VSS                                        |VSS                                        
+N4                                         |N4                                         
 FB                                         |FB                                         
 VDD                                        |VDD                                        
-N5                                         |N5                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_lo_mmd and pt_lo_mmd are equivalent.

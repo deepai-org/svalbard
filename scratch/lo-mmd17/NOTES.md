@@ -1,0 +1,49 @@
+# LO-17 pt_lo_mmd R+C fix (branch fix/lo-mmd)
+
+Bench: mmd_bench.py (audit bench, KLU), qualified rcx.py (wt-rc-audit a78e99b8, diag recipe).
+Isolation: shortr.py merges R of chosen nets (sup = keep VDD/VSS R only, sig = keep signal R only).
+
+## Diagnosis, tt 27 C 3.15 V 3.03 GHz N=50 (published GDS, audit lo_mmd_q netlist)
+| view | N | IDD mA |
+|---|---|---|
+| no R | 50.00 | 24.4 |
+| signal R only | 50.00 | 22.8 |
+| supply R only | 48.00 | 18.8 |
+| full R+C (audit) | 44.29 | 18.0 |
+r5b (other agent) signal R only: 50.00 / 23.5 mA (pass) -> r5b's qualified-recipe failure is supply, not signal R.
+ss 32 C 3.15 V 2.987 GHz, published, signal R only: 49.38 FAIL (circuit/gate-R margin at ss).
+Supply R port->prescaler load: published 55 ohm VDD / 45 ohm VSS; r5b still 54 / 29-44 (1.1 mm strap run).
+Wide single-finger gates (nf=1, one-end poly contact): 20u gate -> ~310 ohm to centroid (hand: 7.3 ohm/sq * 10/0.28 = 261 + route).
+
+## r6 layout (lo_rows.py _mmd_r6): v7 compact rows + r5 supply options, strap pitch 20
+401.9 x 426.5 um, DRC 0, LVS unique, KLayout 0/0. x/r6 extraction.
+r6 qualified extraction: 17394 R, 222/225 routed nets resisted; supply port->prescaler load 34 ohm (25.6 of it is the
+ppolyf terminal element, same in every layout; PDK model already has a terminal R (ppolyf_u_1k_t): possible double count,
+not removed), tail VSS 12 ohm (was 45).
+Gate-R test (pub, signal R only, ss 2.987 GHz): R into wide gates / 16 -> N 48.01 (worse than 49.38): gate poly R is NOT
+the limiter; finger split dropped.
+Floorplan (af39a07a): local width <= 392 um (r90 between lo_vreg and qvco); length free. r6 CMOS chunk 60 -> 54.
+rmerge.py: shorts R < thr ohm (speed). Validate on pub (must reproduce 44.29).
+pub merged R<0.1 tt: N 44.26 / 18.0 mA (full 44.29): merge validated; also the must-fail of the published layout
+screens on pub signal-R, ss 2.987: prescaler 3.25 mA / 320 ohm -> 48.92 (worse); all CML x1.5 current, loads /1.5 -> no FB (worse). Not a plain speed limit.
+r6 full R+C (R<0.1 merged) tt 3.15 3.03 GHz: N 49.999, 23.1 mA PASS
+Bisection, pub, ss 2.987 GHz (R kept only on the named set): CMOS nets 50.013 pass; CML nets 49.40 FAIL; prescaler
+19 nets 48.02 FAIL; other 90 CML nets 50.009 pass; LP/LN only 50.009 pass; prescaler core 16 nets (no LP/LN/NB) 48.01 FAIL.
+C-only (pub_none) ss 50.009 pass (margin 0.009 of 0.02); schematic ss 50.000 pass.
+Probe pub_k_core ss: prescaler divides correctly (24 output cycles per 48-VCO FB period, diff swing 0.54 V): the miscount is in cell A/B (swallow missed: G timing race), driven by prescaler-net R delaying the cell-A clock path.
+r6b (CMOS 54/row, bias split, last CMOS 18): 382.3 x 479.3 um, DRC 0, LVS unique, KLayout 0/0 -> fits 392 local width.
+r6 (merged) ss 2.987: N 66.83 FAIL, 17.8 mA.
+r6 ss probe: prescaler divides (60 per 120 VCO), diff swing only 0.36-0.44 V (pub 0.54): logic downstream miscounts; pub C-only fails ss at 3.3 GHz (no FB): <10 % margin. Root: prescaler output swing/bandwidth at ss.
+r6b full R+C ss 32 C 3.50 V 2.961 GHz: N 49.977 (limit 0.02) FAIL by 0.003; 22.2 mA. With the ppolyf terminal stubs removed
+(pterm.py, 60 stubs, 1440 ohm total): 49.968 / 22.3 mA -> stubs not the cause (change -0.009).
+ppolyf: PDK subckt has rt1/rt2 = 85.45 ohm.um/w per terminal (5u: 17 ohm); Magic adds 17-26 ohm stubs (not 1/w-scaling,
+so part metal/contact path): partial double count, effect on N < 0.01.
+Unresisted '#' gate nets (Magic limit): prescaler clock nets BIP/BIN (30u CS/CH gates) carry no gate R; gadd.py adds
+7.3*(W/2)/L = 391 ohm per gate (not yet benched).
+Probe r6b ss 3.15: PQ diff pp 0.91 V, after K0 followers 0.52 V (gain 0.57), cell A out 0.48 V; FB stuck.
+=> interface fix: K0 follower attenuation. Screens on pub C-only ss 3.3 GHz: follower tail x2 -> N 53.3 (base: no FB);
+tail x3 or follower x2 -> no FB.
+Sweeps pub C-only ss 3.15 V: baseline no FB at 3.1/3.2 GHz; AC-coupled K0 no FB at 3.1/3.2; follower tail x2 51.00/52.16. Interface change alone does not restore margin.
+
+Published r6b: generated/lo_mmd.gds sha256 533700a4..., XOR 0 against the extracted x/r6b.gds (sha 40b1e546...).
+Pins: all on the top edge y=478.55 (Metal5 labels): VDD 5.0, VSS 8.0, N0 10.2, N1 34.2, N4 63.0, N5 75.0, FB 118.2, N2 119.4, EN 282.6, N3 322.2, LP 357.0, LN 361.8.

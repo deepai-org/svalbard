@@ -65,7 +65,7 @@ Outline = bounding box of the published GDS (`generated/<block>.gds`). Island na
 | `pt_aosc` (r3) | `EN CLK ATB_X VDD VSS` | Two-capacitor RC relaxation oscillator, no bias input | 199.6 x 64.5, 0.013 | core (always on) |
 | `pt_lo_ext` | `EXT_IP EXT_IN EXT_QP EXT_QN LOI_IP LOI_IN LOI_QP LOI_QN EXT INT CMLSEL LO_IP LO_IN LO_QP LO_QN ATB_VB VDD VSS` | LO driver onto the mixer gates: one CML driver per phase pair with two inputs (QVCO tank, AC-coupled pad) and a passive pad path | 345.1 x 387.2, 0.134 | lod |
 | `pt_lc_qvco5` | `EN CMLSEL VTUNE IBIAS BAND0..BAND3 PRE IP IN QP QN VDD VDDB VSS ATB_EN ATB_VTUNE ATB_ITAIL` | Quadrature LC VCO at the RF carrier, 4-bit band bank, two 300 um spirals | 898.0 x 652.9, 0.586 (includes the 25 um fill keep-out halo) | lo (`VDD_LO`) |
-| `pt_lo_mmd` | `LP LN EN N0..N5 FB VDD VSS` | Feedback divider, VCO/FB = 2 x N | 377.8 x 955.8, 0.361 | lod |
+| `pt_lo_mmd` | `LP LN EN N0..N5 FB VDD VSS` | Feedback divider, VCO/FB = 2 x N | 382.3 x 479.3, 0.183 (r6b; all pins on the top edge, LP/LN at x 357.0 / 361.8) | lod |
 | `pt_lo_mmd_qdum` | `LP LN EN QDP QDN VDD VSS` | Q-tank dummy of the divider input | 216.7 x 157.2, 0.034 | lod |
 | `pt_lo_pfdcp` | `REF FB EN PRE IBIAS VTUNE VDD VSS ICP0 ICP1` | PFD and charge pump, Icp = 25 uA x (1 + ICP0 + 2 x ICP1) | 257.0 x 482.9, 0.124 | lo |
 | `pt_lo_lf` | `CP VT VSS` | Passive loop filter | 402.8 x 482.0, 0.194 | lo |
@@ -210,7 +210,7 @@ these blocks has one. Bench results live in `scratch/lo-ap4/` until published.
 | --- | --- | --- | --- | --- | --- |
 | QVCO `pt_lc_qvco5` | `lcvco/qvco5.spice` (generated) | r9 `generated/lcvco/` (spiral 290 um, bank 9.0 um), DRC 0, KLayout 0, fill check 0 near spirals | top: spirals extract as shorts (documented), core unique | RC-extracted RF cell + real loads (`q7/`) | published r8 misses the pessimistic top; candidate r9 (spiral 290 um, bank MIM 9.0, spaced tank tracks; staged in `scratch/lo/r4_qvco2/asm9h`) passes all extracted range runs with the published divider and VTUNE limited by the runaway guard (`pt_lo_vtdet`, staged): nominal corners >= 5.6 %, pessimistic top +0.6 %, bottom +1.6 %, band overlap >= 3.1 % (`scratch/lo-ap4/NOTES.md` 2026-11-22); not reviewed; no phase-noise, mismatch or sf/fs run with real loads |
 | LO regulator `pt_lo_vreg` | `lo_vreg.spice` | `generated/lo_vreg.*` r2 407.6 x 1093.6 um, DRC 0, KLayout 0, pins on the edges (row LO-ASM-3) | read-back unique (707 devices) | `scratch/lo-ap4/vreg2/` | not qualified vs LO-11 (33 dB at 78.125 MHz); pessimistic tank needs VDD_LO >= 3.05 V |
-| Feedback divider `pt_lo_mmd` | `lo_mmd.spice` | yes (0.361 mm2, 0.9 mm tank trunks) | unique | v7 relayout staged (`mmd7/`, 0.140 mm2): divides to 3.8 GHz at ss | on the fully repaired netlist (fixcap16) v7 fails ss/32 above 2.45 GHz at 0.29 V per leg and at 2.9 GHz even at 0.87 V (earlier 3.8 GHz result was an extraction artefact); not publishable; published cell not rechecked |
+| Feedback divider `pt_lo_mmd` | `lo_mmd.spice` | r6b (`lo_rows.py` r6, 2026-11-29): 382.3 x 479.3 um, DRC 0, KLayout 0/0, supply-R fix (LO-17) | unique | `scratch/lo-mmd17/` full R+C, qualified recipe | tt 3.15 V passes (49.999 at 3.03 GHz); ss not yet met (3.15 V: 66.8, 3.50 V: 49.977 vs limit 0.02); prescaler/cell-A interface redesign open (LO-17) |
 | Q dummy `pt_lo_mmd_qdum` | `lo_mmd_qdum.spice` | yes | unique | in QVCO real-load bench | published pair gives 9 deg / 9 % I/Q error (staged pair 0.5 deg) |
 | PFD/CP `pt_lo_pfdcp` | `lo_pfdcp.spice` | yes | unique | behavioural loop only | presets VTUNE to VDD/2, not 2.1 V |
 | Loop filter `pt_lo_lf` | `lo_lf.spice` | yes | unique | `lock/lock_rc.json` | lock 60-65 us at the slow filter corner vs 50 us; C3 must move to the QVCO (INT23-3) |
@@ -280,7 +280,7 @@ Bindings: `integration/chips/{rf,wired}/chip.conn`; control decode: `integration
 | Instance | Master (netlist) | Published files | Outline um (GDS) | Island |
 |---|---|---|---|---|
 | `qvco` | `pt_lc_qvco5` (`lcvco/qvco5.spice`) | `generated/lcvco/pt_lc_qvco5.gds` | 898.0 x 661.3 (r8, ports on the west edge), fill keep-out halo included | lo, on `VDD_LO` |
-| `lo_mmd` | `pt_lo_mmd` (`lo_mmd.spice`) | `generated/lo_mmd.*` | 377.8 x 955.8 | lod |
+| `lo_mmd` | `pt_lo_mmd` (`lo_mmd.spice`) | `generated/lo_mmd.*` | 382.3 x 479.3 | lod |
 | `lo_mmd_qdum` | `pt_lo_mmd_qdum` | `generated/lo_mmd_qdum.*` | 216.7 x 157.2 | lod |
 | `lo_pfdcp` | `pt_lo_pfdcp` | `generated/lo_pfdcp.*` | 257.0 x 482.9 | lo, on `VDD_LO` |
 | `lo_lf` | `pt_lo_lf` | `generated/lo_lf.*` | 402.8 x 482.0 | lo (passive, VSS only) |

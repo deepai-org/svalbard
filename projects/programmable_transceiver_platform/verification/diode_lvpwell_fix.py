@@ -6,7 +6,7 @@ Same rule as the pads' publish step (integration/assembly/pad_cup.py diode_lvpwe
 diffusion plus its p+ taps within TAP_REACH, enclosed by LVPW_ENC, never over NWELL, joined into one well per diode
 group, drawn in the cell that holds the diode (bottom-up over the hierarchy, so each subcell is clean on its own).
 
-  diode_lvpwell_fix.py <in.gds> <out.gds>        prints the number of diodes covered per cell
+  diode_lvpwell_fix.py <in.gds> <out.gds> [top]  prints the number of diodes covered per cell
 Runs KLayout from the analog image (docker).  Check the result with diode_lvpwell_check.py, the KLayout DRC decks and
 read-back LVS before publishing."""
 import os, subprocess, sys, tempfile
@@ -16,7 +16,9 @@ IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305
 INNER = r'''
 import klayout.db as db, sys
 LVPW_ENC, TAP_REACH = 0.88, 3.0
-ly = db.Layout(); ly.read('/w/in.gds'); top = ly.top_cell()
+ly = db.Layout(); ly.read('/w/in.gds')
+TOP = open('/w/top').read().strip()
+top = ly.cell(TOP) if TOP else ly.top_cell()
 um = lambda v: int(round(v / ly.dbu))
 def reg(c, l, d):
     li = ly.find_layer(l, d)
@@ -40,11 +42,11 @@ ly.write('/w/out.gds')
 '''
 
 
-def run(src, dst):
+def run(src, dst, top=''):
     with tempfile.TemporaryDirectory() as td:
         os.chmod(td, 0o777)
         Path(td, 'fix.py').write_text(INNER)
-        Path(td, 'in.gds').write_bytes(Path(src).read_bytes())
+        Path(td, 'in.gds').write_bytes(Path(src).read_bytes()); Path(td, 'top').write_text(top)
         r = subprocess.run(['docker', 'run', '--rm', '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}', '-v', f'{td}:/w',
                             '--entrypoint', '/bin/bash', IMAGE, '-c',
                             'export LD_LIBRARY_PATH=/foss/tools/klayout PYTHONPATH=/foss/tools/klayout/pymod; python3 /w/fix.py'],
@@ -56,4 +58,4 @@ def run(src, dst):
 
 
 if __name__ == '__main__':
-    print(run(sys.argv[1], sys.argv[2]), end='')
+    print(run(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ''), end='')

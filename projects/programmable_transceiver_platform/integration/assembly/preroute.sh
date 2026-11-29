@@ -98,6 +98,15 @@ print(next(d['inst'] for d in p.get('direct_landings', []) if (d['inst'], d['net
     n=$(NEG_LAND=$NL supplies st_neg_land | tail -1)
     echo "negative supply landing removed ($NL): unfed $n $([ "$n" -gt 0 ] && echo 'fails (PASS)' || { echo 'NOT DETECTED (FAIL)'; FAIL=1; })"
   fi
+  # pad keep-out tier 1 (foreign metal): a placement with grid Metal4 under openings must fail, the fixed one must pass
+  # (fp-plan-code db6f5817); tier 2 (test pads' own non-stock metal, pt_char_rffet*) is reported in the chip verdict
+  for pk in "${PREROUTE_PK_BAD:-$DATA/scratch/integration/plan-rf18}:fail" "${PREROUTE_PK_GOOD:-$DATA/scratch/integration/plan-rf19}:pass"; do
+    d_=${pk%:*}; want=${pk##*:}; [ -f "$d_/placed.gds" ] || { echo "pad keep-out $want case: $d_ missing (skipped)"; continue; }
+    r_=$(docker run --rm --network none --cpus 1 --memory 16g --user "$(id -u):$(id -g)" -v "$d_":/r:ro -v "$A":/a:ro -v "$O":/o --entrypoint /bin/bash "$KL_IMAGE" -c \
+         "export PATH=\$PATH:/foss/tools/klayout LD_LIBRARY_PATH=/foss/tools/klayout; klayout -b -zz -r /a/pad_keepout.py -rd inp=/r/placed.gds -rd out=/o/st_pk_$want.json" | grep 'PAD KEEPOUT TIER1' | sed 's/ TIER1//')
+    ok_=0; { [ "$want" = fail ] && [ "$r_" = "PAD KEEPOUT FAIL" ]; } && ok_=1; { [ "$want" = pass ] && [ "$r_" = "PAD KEEPOUT PASS" ]; } && ok_=1
+    echo "pad keep-out on $(basename "$d_") must $want: $r_ $([ $ok_ = 1 ] && echo '(PASS)' || { echo '(FAIL)'; FAIL=1; })"
+  done
   [ $FAIL = 0 ] && echo "PREROUTE SELFTEST PASS" || { echo "PREROUTE SELFTEST FAIL"; exit 1; }
   exit 0
 fi
@@ -105,6 +114,8 @@ fi
 T0=$(date +%s)
 one chip "$@" || { echo "PREROUTE FAIL (tool)"; exit 1; }
 echo "context markers not accepted (rule, owners):"; NC=$(gate chip | tee "$O/gate.txt" | tail -1); sed '$d' "$O/gate.txt"
+echo "pad keep-out (CUP.1a):"; kl -r /a/pad_keepout.py -rd inp=/run/placed.gds -rd out=/o/pad_keepout.json > "$O/pad_keepout.log" 2>&1
+NK=$(python3 -c "import json; print(json.load(open('$O/pad_keepout.json'))['violations'])" 2>/dev/null || echo -1); sed -n '1,8p' "$O/pad_keepout.log"
 NS=0; case " $* " in *only=*|*neg=*) ;; *) [ "${SUPPLIES:-1}" = 0 ] && { echo "supplies: skipped (SUPPLIES=0)"; } || { echo "supplies:"; NS=$(supplies | tee "$O/supplies.txt" | tail -1); sed '$d' "$O/supplies.txt"; } ;; esac
-echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
-[ "$NC" = 0 ] && [ "$NS" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }
+echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
+[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }

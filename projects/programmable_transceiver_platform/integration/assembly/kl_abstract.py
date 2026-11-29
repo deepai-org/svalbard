@@ -228,6 +228,12 @@ def abstract(key, path, cellname, full_all, kind, want_pins):
             li = ly2.find_layer(*d); lay[ln] = l2n.make_layer(li, ln) if li is not None else l2n.make_layer(ln)
             if v:
                 vi = ly2.find_layer(*v); lay['V'+ln] = l2n.make_layer(vi, 'V'+ln) if vi is not None else l2n.make_layer('V'+ln)
+        # Via4 on a MIM top plate (FuseTop 75/0) joins Metal5 to the plate, not to Metal4: without this the trace ran from the
+        # Metal4 bottom plates (vss) through the cap's top-plate cuts into the top-plate net (por vcap), so vcap's Metal4 strap
+        # became a vss pin and the VSS hook shorted the POR timing node to ground (INT-38, 2026-11-29)
+        fti = ly2.find_layer(75, 0)
+        if fti is not None and 'VMetal5' in lay:
+            ft_ = l2n.make_layer(fti, 'fusetop'); lay['VMetal5'] = lay['VMetal5'] - ft_; l2n.register(lay['VMetal5'], 'VMetal5_nomim')
         prev = None
         for ln, d, l, v in C.METALS:
             l2n.connect(lay[ln])

@@ -7,6 +7,7 @@ set PT_TIMING_CORNER $::env(TC)
 set PT_LIB_CHARACTERIZED 1
 set HOST_RATE_DIV $::env(RATE)
 if {[info exists ::env(HWP)] && $::env(HWP) ne ""} { set HWORD_PERIOD $::env(HWP) }
+foreach v {REF_PERIOD WTX_PERIOD WSTB_PERIOD CTW_PERIOD RFTX_PERIOD RFRX_PERIOD} { if {[info exists ::env($v)] && $::env($v) ne ""} { set $v $::env($v) } }
 source /sdc/pt_digital_macro.sdc
 set_propagated_clock [all_clocks]
 catch {sta::set_recovery_removal_checks_enabled 1}

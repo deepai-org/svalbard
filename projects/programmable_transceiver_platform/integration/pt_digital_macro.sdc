@@ -61,7 +61,9 @@ if {[info exists WRX_PERIOD] && ![info exists WSTB_PERIOD]} { set WSTB_PERIOD [e
 # analog/timing/README.md), so the ss checks use 5.0 ns; 3.6 ns (278 MHz, the ff ring + margin) stays for ff and tt.
 set pt_fc_corner ss_window
 if {[info exists PT_TIMING_CORNER]} { set pt_fc_corner $PT_TIMING_CORNER } elseif {[info exists ::env(PT_TIMING_CORNER)]} { set pt_fc_corner $::env(PT_TIMING_CORNER) }
-if {![info exists FC_FAST_PERIOD] && [string match ss* $pt_fc_corner]} { set FC_FAST_PERIOD 5.0 }
+if {![info exists FC_FAST_PERIOD] && [string match ss* $pt_fc_corner]} { set FC_FAST_PERIOD 5.4 }   ;# ss ring 183.1 MHz at 3.50 V (bring-up table)
+# tt: the ring is at most ~220 MHz at tt up to 3.50 V (analog/timing README ring_osc 211 MHz tt, bring-up table 220.3 at 3.50 V)
+if {![info exists FC_FAST_PERIOD] && $pt_fc_corner eq "tt"} { set FC_FAST_PERIOD 4.4 }
 foreach {v d} {SCLK_PERIOD 200.0 REF_PERIOD 10.0 HWORD_PERIOD 6.4 WTX_PERIOD 12.3 WSTB_PERIOD 6.0
                RFTX_PERIOD 20.0 RFRX_PERIOD 20.0 CTW_PERIOD 6.4 CTDET_PERIOD 6.4 FC_PERIOD 6.4
                FC_FAST_PERIOD 3.6 DRING_PERIOD 5.0} {
@@ -517,6 +519,10 @@ foreach c {ref wtx wrx rftx rfrx hcore ctw} {
 # into the analog enables (a >= 50 us hold window), not an SCLK-cycle path.
 # PD8: WIRED_ON from the analog bring-up controller, an asynchronous level ORed into island_on[0].
 set_false_path -from [get_ports wired_on_ext]
+# Macro batch: the SDR forwarded-clock enable host.en_sdr (word_clk domain) samples host.en_d, the synchronized static
+# d2h_enable / mode level (changes only while the link is stopped); not a cycle path.
+set ensdr [pt_cells *host.en_sdr*]; set end_ [pt_cells *host.en_d*]
+if {[llength $ensdr] && [llength $end_]} { set_false_path -from $end_ -to $ensdr }
 
 # ---------------------------------------------------------------------------------------
 # Host link pins. H2D: FPGA forwards a centre-aligned clock (data changes UI/2 from each clock
@@ -714,6 +720,8 @@ if {[llength $grs_rn]} { set_false_path -through $grs_rn }
 #     (host.crs, core_rst_n) is asynchronous to the wired/RF domains of the core, whose flops are
 #     additionally held by their synchronized ENABLE (pt_sync_bit / pt_enable_release e2..e5).
 set hold_src [pt_cells *host_rate.hold_n*]
+# (macro batch: synthesis names the FSM flops after the kept select inputs; hold_n is bit 0, host_rate.ce_sel.a[0])
+foreach x [pt_cells *host_rate.ce_sel.a*] { if {[string match {*ce_sel.a\[0\]*} [get_full_name $x]]} { lappend hold_src $x } }
 if {[llength $hold_src]} {
     foreach c [all_clocks] {
         if {[get_name $c] ne "hword"} { set_false_path -from $hold_src -to $c }

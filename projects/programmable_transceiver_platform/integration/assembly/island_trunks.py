@@ -56,6 +56,31 @@ _RES = [None]            # reserved plate landing area (reserve -> _plates)
 _BLK = []                # DEF blockage rectangles (name, (x0, y0, x1, y1), layers)
 
 
+SPACE_HK = {'Metal5': (0.46, 0.60), 'Metal4': (0.28, 0.30), 'Metal3': (0.28, 0.30)}; SPACE_MARGIN_HK = 0.1
+
+
+def landing_clear(other, ln, db, um):
+    """other-net metal grown by the spacing rule + margin (wide rule on its wide parts) (tool/supply-hookup)"""
+    sn, sw = SPACE_HK[ln]; wide = (other.sized(-um(5.0)).sized(um(5.0)) & other).merged()
+    return (other.sized(um(sn+SPACE_MARGIN_HK)) + wide.sized(um(sw+SPACE_MARGIN_HK))).merged()
+
+
+def slot_filter(slots, plr, nets, db, um):
+    """hook slots ({net: [[layer, Box, taken], ...]}) of one net that lie within landing_clear of another net's drawn
+    plate / bar on their own layer, or over / under one on the adjacent layer, are marked taken (a hook there must cross that
+    metal: HK47 / HK48, 2026-11-28; tool/supply-hookup ad57dc59). plr: {(net, layer): Region}. Returns the number taken out."""
+    n = 0
+    for net in nets:
+        for sl in slots.get(net, []):
+            if sl[2]: continue
+            b = db.Region(sl[1]); adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}.get(sl[0])
+            for (pn, pln), pr in plr.items():
+                if pn == net: continue
+                if (pln == sl[0] and not (pr & landing_clear(b, pln, db, um)).is_empty()) or (pln == adj and not (pr & b).is_empty()):
+                    sl[2] = True; n += 1; break
+    return n
+
+
 def blockages():
     return list(_BLK)
 
@@ -558,7 +583,8 @@ def _plates(g, h):
         em_ok = (nch == 0 or nv >= 2*mA*nch) and (nv3 == 0 or nv3 >= 2*mA) and mA/W <= 2.09
         if em_ok: done.add((n, L['pin'], net))      # an EM-short plate keeps its router hook in parallel
         rep[f'{n}.{net}'] = dict(mA=mA, pin=L['pin'], width_um=round(W, 1), len_m5_um=L5, len_m4_um=L4, via4=nv, via3=nv3, mA_per_um=round(mA/W, 2),
-                                 mA_per_cut=round(mA/max(1, nv), 3), drop_mV=round(drop, 2), layer_changes=nch, em_ok=em_ok, hook_kept=not em_ok, ok=drop <= PLATE_DROP_MV and em_ok)
+                                 mA_per_cut=round(mA/max(1, nv), 3), drop_mV=round(drop, 2), layer_changes=nch, em_ok=em_ok, hook_kept=not em_ok, ok=drop <= PLATE_DROP_MV and em_ok,
+                                 net=net, boxes={ln_: [[fu(t_.bbox().left), fu(t_.bbox().bottom), fu(t_.bbox().right), fu(t_.bbox().top)] for q_ in pl[ln_].each() for t_ in q_.decompose_trapezoids(1)] for ln_ in LAYERS})
     for (n, net), mA in sorted(HEAVY.get(h['CHIP'], {}).items(), key=lambda kv: -kv[1]):
         one(n, net, mA)
         r_ = rep.get(f'{n}.{net}', {})

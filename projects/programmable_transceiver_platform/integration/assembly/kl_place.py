@@ -864,6 +864,16 @@ for _i in top.each_inst():
     if _i.cell.name in ('pt_pdn', 'pt_top_wiring', 'pt_direct_land', 'pt_island_bar', 'pt_antdiode', 'pt_antdiode_s'): continue
     _blkv4 += db.Region(_i.cell.begin_shapes_rec(VIA['Via4'])).transformed(_i.trans)
 _blkv4k = _blkv4.merged().sized(um(0.52))
+# hook slots on / next to another net's plate or bar (tool/supply-hookup ad57dc59, v0 take): every hook path down crosses it
+# (plan-rf25e DRT: VSS__HK276 / HK221, VDD__HK84 shorts into pdn) - those slots are taken out of the hook pool
+_plr = {}
+for _k, _v in man.get('grid_plates', {}).items():
+    for _ln, _bl in (_v.get('boxes') or {}).items():
+        _r = _plr.setdefault((_v['net'], _ln), db.Region())
+        for b_ in _bl: _r.insert(db.Box(um(b_[0]), um(b_[1]), um(b_[2]), um(b_[3])))
+for _bd in bars:
+    _plr[(_bd['net'], 'Metal5')] = _plr.get((_bd['net'], 'Metal5'), db.Region()) + _bd['region']; _plr[(_bd['net'], 'Metal4')] = _plr.get((_bd['net'], 'Metal4'), db.Region()) + _bd['m4']
+man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0
 for net in GRID_NETS:

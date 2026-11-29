@@ -6,7 +6,7 @@
 import json, os, sys
 import klayout.db as db
 drop = set(sys.argv[1:])
-ly = db.Layout(); ly.read('/run/chip/pt_chip_top.gds'); top = ly.cell('pt_chip_top')
+ly = db.Layout(); ly.read('/run/' + os.environ.get('SC_GDS', 'chip/pt_chip_top.gds')); top = ly.cell('pt_chip_top')      # SC_GDS=placed.gds: place-lint gate (VDD = VSS before routing)
 for i in list(top.each_inst()):
     if i.cell.name in drop: i.delete()
 L = lambda a, b: ly.find_layer(a, b)
@@ -33,4 +33,6 @@ for h in man['hooks'][:400]:
     if v: ids[k].add(v)
 out = dict(dropped=sorted(drop), vdd_nets=len(ids['VDD']), vss_nets=len(ids['VSS']), vdd_vss_one_net=bool(ids['VDD'] & ids['VSS']))
 print(json.dumps(out))
-json.dump(out, open('/run/shortcheck.json', 'w'))
+json.dump(out, open('/run/' + os.environ.get('SC_OUT', 'shortcheck.json'), 'w'))
+print('SUPPLY SHORT CHECK', 'FAIL' if out['vdd_vss_one_net'] or not out['vdd_nets'] or not out['vss_nets'] else 'PASS')
+sys.exit(1 if out['vdd_vss_one_net'] else 0)

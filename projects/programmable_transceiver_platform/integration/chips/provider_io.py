@@ -12,18 +12,20 @@ sites(inst, bondrows)  one record per bond site whose conn instance is a provide
 The ties are transcribed from integration/pt_provider_io.sv (the model; keep in step): inputs (pt_provider_input, bi_24t):
 A = OE = SL = 0, IE = 1, CS / PU / PD per pad; outputs (pt_provider_output, bi_t = layout cell selected_host_output):
 CS = IE = PU = PD = 0, A / OE / PDRV / SL from the macro except SPI_MISO (PDRV = 2'b10, SL = 0); observation pads
-(pt_debug_physical, bi_24t): A / OE from the macro, CS = SL = IE = PU = PD = 0; RESET_N (in_c): PU = 0, PD = 1;
+(pt_debug_physical, bi_24t): A / OE from the macro, CS = SL = IE = PU = PD = 0; RESET_N (in_s, Schmitt): PU = 0, PD = 1;
 POR_BYPASS (pad_strap, in_c): PU / PD as the conn binds them (PU~VSS PD~VDD).
 """
 import os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BI24, BIT, INC, ASIG = 'gf180mcu_fd_io__bi_24t', 'selected_host_output', 'gf180mcu_fd_io__in_c', 'gf180mcu_fd_io__asig_5p0'
+INS = 'gf180mcu_fd_io__in_s'     # RESET_N only: Schmitt input (global async reset, clocks por_path.ovr); same LEF pins / outline as in_c
 DVDD_C, DVSS_C = 'gf180mcu_fd_io__dvdd', 'gf180mcu_fd_io__dvss'
 # pins of each provider cell = its top-cell labels (what the layout extraction names)
 CELL_PINS = {BI24: 'A CS DVDD DVSS IE OE PAD PD PU SL VDD VSS Y'.split(),
              BIT: 'A CS DVDD DVSS IE OE PAD PD PDRV0 PDRV1 PU SL VDD VSS Y'.split(),
              INC: 'DVDD DVSS PAD PD PU VDD VSS Y'.split(),
+             INS: 'DVDD DVSS PAD PD PU VDD VSS Y'.split(),
              ASIG: 'ASIG5V DVDD DVSS VDD VSS'.split(),
              DVDD_C: 'DVDD DVSS VSS'.split(), DVSS_C: 'DVDD DVSS VDD'.split()}
 RAIL = {'DVDD': 'VDD', 'VDD': 'VDD', 'DVSS': 'VSS', 'VSS': 'VSS'}
@@ -64,7 +66,7 @@ def sites(inst, bondrows):
             return BI24, dict(Y=y, A='VSS', OE='VSS', SL='VSS', IE='VDD', CS=B(cs), PU=B(pu), PD=B(pd))
         if m == 'pt_host_physical':
             k = re.fullmatch(r'(H2D|D2H)\[(\d+)\]', bnet)
-            if bnet == 'RESET_N': cell, pins = INC, dict(Y=net(i, 'rst_n'), PU='VSS', PD='VDD')
+            if bnet == 'RESET_N': cell, pins = INS, dict(Y=net(i, 'rst_n'), PU='VSS', PD='VDD')
             elif bnet == 'SPI_SCLK': cell, pins = inp(net(i, 'sclk'), cs=1, pd=1)
             elif bnet == 'SPI_CS_N': cell, pins = inp(net(i, 'cs_n'), cs=1, pu=1)
             elif bnet == 'SPI_MOSI': cell, pins = inp(net(i, 'mosi'), cs=1, pd=1)

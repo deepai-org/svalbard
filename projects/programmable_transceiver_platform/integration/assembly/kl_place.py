@@ -330,10 +330,17 @@ for (net, ln), reg in straps.items():
     reg = (reg & reach[net]) - avoid[ln] - (ring['VSS' if net == 'VDD' else 'VDD'] if net == 'VSS' else db.Region())
     keep = db.Region([p for p in reg.merged().each() if p.area() >= um(10.5)*um(20)])
     straps[(net, ln)] = keep
-for net_, ln_, r_ in (C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP', '1') != '1' else C.GRID_STITCH_PLAN.get(CHIP, [])):      # common.GRID_STITCH (packer floorplan) / GRID_STITCH_PLAN (plan)
+for e_ in (C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP', '1') != '1' else C.GRID_STITCH_PLAN.get(CHIP, [])):      # common.GRID_STITCH (packer floorplan) / GRID_STITCH_PLAN (plan)
+    net_, ln_, r_ = e_[:3]; over_ = len(e_) > 3 and e_[3] == 'over_noover'
     if GRID_SWAP: ln_ = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}[ln_]      # stitch bars follow the horizontal layer
-    st_ = (db.Region(db.Box(*[um(v) for v in r_])) - avoid[ln_] - db.Region([q for o_, l2_ in straps if o_ != net_ and l2_ == ln_ for q in straps[(o_, l2_)].sized(um(2.5)).each()])).merged()      # never onto another net's strap (fpw-20)
+    # 'over_noover': a ground stitch that may run inside a no-route-over halo (the 8 um round NO_OVER blocks); never over
+    # the block outline itself, block metal, pad openings or pin windows (pll_tx VSS: the 10 um gap above pt_pll_ring_core)
+    av_ = (avoid[ln_] - noover + (blkmetal[ln_] + PAD_OPEN + _pinwin[ln_]) + db.Region([db.Box(*[um(x) for x in b['bbox']]) for b in man['blocks'].values() if b['master'] in C.NO_OVER])).merged() if over_ else avoid[ln_]
+    st_ = (db.Region(db.Box(*[um(v) for v in r_])) - av_ - db.Region([q for o_, l2_ in straps if o_ != net_ and l2_ == ln_ for q in straps[(o_, l2_)].sized(um(2.5)).each()])).merged()      # never onto another net's strap (fpw-20)
     man.setdefault('grid_stitch', []).append(dict(net=net_, layer=ln_, rect=list(r_), kept_um2=round(st_.area()/1e6)))
+    _sb_ = db.Region(db.Box(*[um(v) for v in r_]))
+    man['grid_stitch'][-1]['why'] = dict(blk=round((_sb_ & blkmetal[ln_]).area()/1e6), noover=round((_sb_ & noover).area()/1e6), pad_open=round((_sb_ & PAD_OPEN).area()/1e6), pinwin=round((_sb_ & _pinwin[ln_]).area()/1e6), avoid=round((_sb_ & avoid[ln_]).area()/1e6),
+        blk_owners=sorted({n for n, b in man['blocks'].items() if not (db.Region(db.Box(*[um(x) for x in b['bbox']])).sized(um(3)) & _sb_).is_empty()}))
     straps[(net_, ln_)] = (straps[(net_, ln_)] + db.Region([q for q in st_.each() if q.area() >= um(4)*um(20)])).merged()
 # digital macro supply (PDS-25 finding 1): the grid never reached the macro's PDN. Digital's macros carry horizontal Metal5
 # VDD / VSS straps as LEF pins (5 um, 70 um pitch per net, Via4 inside the macro; coordinator 2026-11-25): the top level draws

@@ -70,8 +70,10 @@ global_route -congestion_iterations 30 -congestion_report_file /run/route/conges
 write_guides /run/route/route.guide
 write_def /run/route/groute.def
 if {[info exists ::env(GR_ONLY)]} { puts "GR ONLY"; exit }
+# antenna margin (v0 precheck 2026-11-29: the KLayout deck flagged ANT.16_ii_ANT.3 on wrx_cap -> wire_rx_edge[8] / wire_rx_word[8] that OpenROAD passed at margin 0)
+set ANT_MARGIN [expr {[info exists ::env(ANT_MARGIN)] ? $::env(ANT_MARGIN) : 30}]
 # antenna: layer jumpers on the global routes of long top-level nets (no diode cells: the top has no rows)
-if {[catch {repair_antennas -jumper_only -iterations 3} err]} { puts "ANTENNA REPAIR skipped: $err" }
+if {[catch {repair_antennas -jumper_only -ratio_margin ${ANT_MARGIN} -iterations 6} err]} { puts "ANTENNA REPAIR skipped: $err" }
 assign_classes
 set iters [expr {[info exists ::env(DRT_ITERS)] ? $::env(DRT_ITERS) : 64}]
 detailed_route {*}$PA -output_drc /run/route/drt.rpt -output_maze /run/route/maze.log -droute_end_iter $iters -verbose 1 \
@@ -83,7 +85,7 @@ if {![info exists ::env(NO_ANT2)]} {
   # a pin whose access was recomputed after the jumpers can lose its only access point (DRT-1231, pdn/HK170 under two
   # crossing signal nets, 2026-11-25): retry once on the pin access of the first pass (-no_pin_access)
   set ok 0
-  if {[catch {repair_antennas -jumper_only -iterations 3} err]} { puts "ANTENNA PASS 2 repair failed: $err" } else {
+  if {[catch {repair_antennas -jumper_only -ratio_margin ${ANT_MARGIN} -iterations 6} err]} { puts "ANTENNA PASS 2 repair failed: $err" } else {
     if {![catch {detailed_route {*}$PA -output_drc /run/route/drt2.rpt -droute_end_iter 16 -verbose 1} err]} { set ok 1 } else {
       puts "ANTENNA PASS 2 retry without pin access: $err"
       if {![catch {detailed_route {*}$PA -no_pin_access -output_drc /run/route/drt2.rpt -droute_end_iter 16 -verbose 1} err]} { set ok 1 }

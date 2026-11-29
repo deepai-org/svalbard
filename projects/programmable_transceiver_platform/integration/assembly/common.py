@@ -131,7 +131,11 @@ ISLAND_BARS = {'wired': [dict(net='RAIL_wired_tx', rects=[(2658.0, 2265.0, 3400.
                             vias=[('isw_rf_rx', 'VISL')])]}
 # routing blockages on all metal layers (die um): pt_rf: the 20 um between the core edge and isw_rf_tx's west side, where
 # RAIL_rf_tx kept shorting into the switch (plan-rf5..rf9)
-ROUTE_BLOCKS = {'rf': [(452.0, 3390.0, 471.0, 3680.0)]}
+ROUTE_BLOCKS = {'rf': [(452.0, 3390.0, 471.0, 3680.0)],
+                # v0 (fpw-29 DRT short): s_pg_wired_cap's wire ran over isw_wired_cap's unconnected ISO output pin (Metal4, 1.3 um
+                # below its PG pin): ISO and PG of the switch tied together (contention). Block the ISO pin area for the router.
+                # v1: a generic rule (every open '>-' output pin becomes a router blockage), placement-independent.
+                'wired': [(3327.64, 666.67, 3353.62, 667.73)]}
 # decap tiles the assembly places itself before the other blocks (power delivery 4.1d / PDS-16: the 14 tiles that did not
 # place go inboard of pad_hs_rx, within 500 um of bidir[14], restoring 5.4 nF and the CDM reach): slot, count
 FIXED_DECAP = {'wired': dict(slot=(2453.0, 960.0, 2953.0, 1440.0), count=14)}
@@ -188,7 +192,10 @@ GRID_STITCH = {'rf': [('VDD', 'Metal4', (2690.0, 1213.6, 3275.0, 1217.6)), ('VSS
 # the VSS path is a Metal4 bridge under it (layer 'Metal5' here = Metal4 after the swap) from x 2160 to the VSS Metal4 strap at
 # x 2241-2263, plus a short VSS Metal5 landing pad (x 2160-2200, clear of the VDD row) that the pin's plate lands on; Via4
 # where they overlap. Both are cut 2.5 um off blocks' metal and off other-net straps.
-GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5)), ('VSS', 'Metal4', (2160.0, 2199.5, 2200.0, 2208.5))]}
+# fpw-24: the stitch sat inside pll_tx's (pt_pll_ring_core, NO_OVER) 8 um no-over halo (top 2198.6 + 8), which cut all of
+# it west of x ~2218; the plate then ran 516 um east (28 mV). 'over_noover': this ground stitch may use the halo (never the
+# ring outline, block metal, pad openings or pin windows).
+GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5), 'over_noover'), ('VSS', 'Metal4', (2155.3, 2199.3, 2200.0, 2208.5), 'over_noover')]}
 DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'))]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}

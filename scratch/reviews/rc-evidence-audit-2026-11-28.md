@@ -264,3 +264,25 @@ defaults hid nets: LOCAL_OUT, TOP and BOTTOM.
 - **s16 chain bench (chain13 XPAD)**: it instantiated the 19-port `tx_protected_pad`; the published pad_txpad a16 wrapper
   has 24 ports. Fixed in b0cc00cc: XPAD is now built by port name, TERM_TRIM = code 8 (no default is stated), and
   DVDD_P/N = the bench's VDD rail.
+
+### Stack confirmed; gate-stub nets with the KLayout extractor (2026-11-29)
+**Stack.** Precheck agent, from the shuttle's own files:
+- wafer.space precheck requires gf180mcuD;
+- gf180mcu_fd_pv options give gf180mcuD = 5LM, metal_top 11K;
+- open_pdks nodeinfo gives 5 metal layers + 1.1 µm top.
+
+The PDK `sm141064.ngspice` gives `rsh_tm11k` = 40 mΩ/sq typ (31 / 49 at the corners), which equals the Metal5 value the
+audit used, both in Magic and in the KLayout checks. The Magic tech also carries 31 and 49 mΩ extraction styles for
+corner runs.
+
+**Gate-stub nets** (`kx/kgate.py`: KLayout R network over poly 7.3 Ω/sq, resistor bodies under RES_MK excluded, contacts
+8.0 Ω, vias 4.5 Ω, 5LM metals). Each gate region (poly AND COMP) is one port, so the distributed R inside the gate is
+NOT included. For a single finger contacted on one side, add Rsh·W/(3·L) on top.
+
+| Net | Driver taken as | Gates | R driver → gate (min / median / max) | All gates driven together |
+|---|---|---|---|---|
+| lo_vreg `XCTL.G2` (pass gate) | the poly end of its 100 µm ppolyf filter resistor | 288 (103 200 µm²) | 99 / 281 / 323 Ω | 80 Ω |
+| lo_txbuf input stubs (12 nets, e.g. `a_13322_46742`: AC-coupled self-biased inverter input) | the net's Metal4 MIM plate | 2 per net (p 24 µm, n 12 µm, L 0.28) | 237–241 / 315–319 / 392–396 Ω | 175–179 Ω |
+
+Not checked by hand yet. For lo_txbuf, the in-gate term of a 24 µm one-side-contacted finger is ≈ 7.3·24/(3·0.28) ≈ 210 Ω,
+on top of the values above. The published bench's hand Rg for lo_vreg is 1.4 / 2.2 Ω per unit.

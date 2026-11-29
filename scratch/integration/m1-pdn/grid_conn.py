@@ -15,6 +15,10 @@ um = lambda v: int(round(v/dbu))     # GC_GDS / GC_MAN (run-dir relative): pre-r
 LAY = dict(M1=(34, 0), V1=(35, 0), M2=(36, 0), V2=(38, 0), M3=(42, 0), V3=(40, 0), M4=(46, 0), V4=(41, 0), M5=(81, 0))
 man = json.load(open(R+os.environ.get('GC_MAN', 'chip/manifest.json'))); MJ = json.load(open(R+'masters.json')); nets = json.load(open(R+'nets.json'))
 pads = json.load(open(R+'pads.json')); place = json.load(open(R+'place.json'))
+# negative control (NEG_V4SHORT=1, must FAIL): a plain Via4 (no FuseTop) at a VDD Metal4 x VSS Metal5 crossing
+# (place.json grid_probe) is still a short, so the MIM FuseTop exclusion cannot hide one
+if os.environ.get('NEG_V4SHORT') == '1' and 'cross_vdd4_vss5' in place.get('grid_probe', {}):
+    _x, _y = place['grid_probe']['cross_vdd4_vss5']; top.shapes(ly.layer(41, 0)).insert(db.Box(um(_x) - 130, um(_y) - 130, um(_x) + 130, um(_y) + 130))
 TOPC = {'pt_pdn', 'pt_top_wiring', 'pt_direct_land', 'pt_island_bar', 'pt_antdiode'}
 # NEG_LAND=<inst> (negative control, preroute.sh selftest): the pt_direct_land metal over that instance is dropped
 _nl = next((b for b in man['instances'] if b['name'] == os.environ.get('NEG_LAND')), None)
@@ -45,6 +49,13 @@ for i in top.each_inst():
 for li_k in LAY:          # top cell's own shapes
     li = ly.find_layer(*LAY[li_k])
     if li is not None: c.shapes(L[li_k]).insert(top.shapes(li))
+# Via4 on a MIM top plate (FuseTop 75/0) joins Metal5 to the plate, not to Metal4 (grid MIM decap units, INT-38 class): drop
+# those cuts, else every MIM unit reads as a VDD-VSS short
+_fti = ly.find_layer(75, 0)
+if _fti is not None:
+    _ft = db.Region(top.begin_shapes_rec(_fti)).merged()
+    _v4 = (db.Region(c.shapes(L['V4'])) - _ft); c.shapes(L['V4']).clear(); c.shapes(L['V4']).insert(_v4)
+    if 'V4' in grid: grid['V4'] = grid['V4'] - _ft
 # block supply pins: their rectangles are drawn into the audit layout (the pin metal), probed after extraction
 binst = {b['name']: b for b in man['instances']}
 PINR = []
@@ -153,7 +164,9 @@ if not bars_ok:
 print('block/net with no pin on a pad-fed piece:', len(bad))
 for b in bad: print('  ', b)
 # shorts: a pad-fed piece with both VDD and VSS stubs
-print('pieces with both VDD and VSS stubs:', [d['id'] for d in pieces if len(d['stub_nets']) > 1])
+_sh = [d['id'] for d in pieces if len(d['stub_nets']) > 1]
+print('pieces with both VDD and VSS stubs:', _sh)
+if _sh: print('GRID SHORT: VDD and VSS joined'); bad += [dict(inst='GRID', net='VDD+VSS', master='pt_pdn', kind='short', pins=_sh)]
 # drawn coverage per core region (3 x 3, as place.json pdn_regions_pct) counting only grid metal of the pad-fed pieces
 fedcid = {d['id']: d['stub_nets'][0] for d in pieces if len(d['stub_nets']) == 1}
 core = C.CORE; live = {}

@@ -82,6 +82,9 @@ def draw(g, cell):
     sv = ((sv & (Rm + db.Region(db.Box(bb.left, bb.bottom - um(3.0), bb.right, bb.bottom + um(2))))) - (keep4 - metal[('VSS', 'Metal4')])).merged()
     slo = ((slo & Rm) - keep4 - sv.sized(um(1.5))).merged()
     sv = db.Region([p for p in sv.each() if p.bbox().height() >= um(30)]); slo = db.Region([p for p in slo.each() if p.bbox().height() >= um(30)])
+    # manufacturing grid (5 nm; plan-rf25e: metal4 / fusetop / cap_mk OFFGRID) and minimum widths (MT.1 0.44, M4.1 0.28)
+    snap = lambda r_, w_: r_.snapped(5, 5).merged().sized(-um(w_/2)).sized(um(w_/2)).snapped(5, 5).merged()
+    vss5 = snap(vss5, 0.5); sv = snap(sv, 0.4); slo = snap(slo, 0.4)
     for r, ln in ((vss5, 'Metal5'), (sv, 'Metal4'), (slo, 'Metal4')): cell.shapes(LI[ln]).insert(r)
     sv_tied = sv.interacting(metal[('VSS', 'Metal4')]).count()      # straps joined to the grid VSS stubs (>= 1 needed)
     nv = via_fill(cell, VIA['Via4'], sv & vss5, inset=0.4) + via_fill(cell, VIA['Via4'], slo & lo5, inset=0.4)
@@ -97,7 +100,7 @@ def draw(g, cell):
         sens += (comp_ - big_).sized(um(10)) + (poly_ - big_.sized(um(2))).sized(um(5))
     sens.merge()
     # MIM in the Metal4 gaps
-    gaps = ((Rm - keep4 - sens - (sv + slo).sized(um(1.2))).merged()).sized(-um(4)).sized(um(4))
+    gaps = ((Rm - keep4 - sens - (sv + slo).sized(um(1.2))).merged()).sized(-um(4)).sized(um(4)).snapped(5, 5)
     FT, CM, V4, M4 = ly.layer(75, 0), ly.layer(117, 5), VIA['Via4'], LI['Metal4']
     P_, C_ = um(0.76), um(0.26)
     def cuts(reg_):
@@ -129,7 +132,8 @@ def draw(g, cell):
     for u in units:
         if u.area() < um(10)*um(10): continue
         vc = u.sized(-um(0.4)) & vss5.sized(-um(0.3))
-        ft = (u.sized(-um(1.06)) - vss5.sized(um(0.7))).merged().sized(-um(2.6)).sized(um(2.6))
+        u = u.snapped(5, 5).merged()
+        ft = (u.sized(-um(1.06)) - vss5.sized(um(0.7))).merged().sized(-um(2.6)).sized(um(2.6)).snapped(5, 5).merged()
         ft = db.Region([q for q in ft.each() if q.area() >= um(6)*um(6)])
         tc = ft.sized(-um(0.4)) & lo5.sized(-um(0.3))
         ft = db.Region([q for q in ft.each() if not (db.Region(q) & tc).is_empty()])

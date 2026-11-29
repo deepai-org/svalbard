@@ -56,6 +56,31 @@ _RES = [None]            # reserved plate landing area (reserve -> _plates)
 _BLK = []                # DEF blockage rectangles (name, (x0, y0, x1, y1), layers)
 
 
+SPACE_HK = {'Metal5': (0.46, 0.60), 'Metal4': (0.28, 0.30), 'Metal3': (0.28, 0.30)}; SPACE_MARGIN_HK = 0.1
+
+
+def landing_clear(other, ln, db, um):
+    """other-net metal grown by the spacing rule + margin (wide rule on its wide parts) (tool/supply-hookup)"""
+    sn, sw = SPACE_HK[ln]; wide = (other.sized(-um(5.0)).sized(um(5.0)) & other).merged()
+    return (other.sized(um(sn+SPACE_MARGIN_HK)) + wide.sized(um(sw+SPACE_MARGIN_HK))).merged()
+
+
+def slot_filter(slots, plr, nets, db, um):
+    """hook slots ({net: [[layer, Box, taken], ...]}) of one net that lie within landing_clear of another net's drawn
+    plate / bar on their own layer, or over / under one on the adjacent layer, are marked taken (a hook there must cross that
+    metal: HK47 / HK48, 2026-11-28; tool/supply-hookup ad57dc59). plr: {(net, layer): Region}. Returns the number taken out."""
+    n = 0
+    for net in nets:
+        for sl in slots.get(net, []):
+            if sl[2]: continue
+            b = db.Region(sl[1]); adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}.get(sl[0])
+            for (pn, pln), pr in plr.items():
+                if pn == net: continue
+                if (pln == sl[0] and not (pr & landing_clear(b, pln, db, um)).is_empty()) or (pln == adj and not (pr & b).is_empty()):
+                    sl[2] = True; n += 1; break
+    return n
+
+
 def blockages():
     return list(_BLK)
 
@@ -433,13 +458,14 @@ def solve(np, sp, spl, db, um, tr, vias, sws, src_land, own_bar, loads, scale, m
 # Currents (mA): switch VDD = island design current (PDS-19 / PDS-20, two isw_wired share), load VDD/VSS = worst (README rail
 # plan, hook_em.py tables); every block supply pin above 2 mA.
 HEAVY = {
+
  'rf': {('isw_lod', 'VDD'): 74.1, ('isw_rf_rx', 'VDD'): 43.6, ('isw_debug', 'VDD'): 40.0, ('isw_pll', 'VDD'): 30.7, ('isw_rf_tx', 'VDD'): 45.8,
         ('isw_rf_tx_b', 'VDD'): 45.8, ('isw_lo', 'VDD'): 28.1, ('isw_conv', 'VDD'): 18.7,
         ('lo_txbuf', 'VSS'): 59.3, ('lo_mmd', 'VSS'): 34.8, ('lo_vreg', 'VSS'): 27.5, ('rfdriver', 'VSS'): 24.3, ('lna', 'VSS'): 21.4,
         ('pll_vreg2', 'VSS'): 20.9, ('lo_ext', 'VSS'): 13.7, ('vco_replica', 'VSS'): 11.8, ('lo_mmd_qdum', 'VSS'): 10.0, ('lo_obs', 'VSS'): 8.0,
         ('lo_obs_q', 'VSS'): 8.0, ('adc_i', 'VSS'): 6.3, ('adc_q', 'VSS'): 6.3, ('bbfilter_i', 'VSS'): 5.3, ('bbfilter_q', 'VSS'): 5.3,
         ('clk_obs', 'VSS'): 5.1, ('rx_aux_clk', 'VSS'): 5.1, ('rx_ref_in', 'VDD'): 4.6, ('rx_ref_in', 'VSS'): 4.6, ('rxmix_i', 'VSS'): 3.1,
-        ('rxmix_q', 'VSS'): 3.1, ('prescale', 'VSS'): 2.4, ('prescale_hf', 'VSS'): 2.4, ('prescale_conv', 'VSS'): 2.4, ('dac_i', 'VSS'): 2.3, ('dac_q', 'VSS'): 2.3},
+        ('rxmix_q', 'VSS'): 3.1, ('prescale', 'VSS'): 2.4, ('prescale_hf', 'VSS'): 2.4, ('prescale_conv', 'VSS'): 2.4, ('dac_i', 'VSS'): 2.3},      # dac_q VSS (2.3 mA) left to its router hook for v0 (plan-rf25k: plate piece dead after the pin-approach keep-clear; hook_kept)
  'wired': {('isw_wired_cap', 'VDD'): 72.9, ('isw_wired_tx_a', 'VDD'): 65.7, ('isw_wired_tx_b', 'VDD'): 65.7, ('isw_wired_rx', 'VDD'): 30.9,
            ('isw_pll', 'VDD'): 29.4, ('isw_debug', 'VDD'): 40.0, ('wrx_cap', 'VSS'): 46.6, ('wiredtx', 'VSS'): 60.0, ('ptrim', 'VSS'): 21.0,
            ('usb_txdrv', 'VSS'): 20.0, ('pll_vreg2', 'VSS'): 20.9, ('vco_replica', 'VSS'): 11.8, ('slicer', 'VSS'): 9.8, ('ctle', 'VSS'): 5.3,
@@ -529,9 +555,18 @@ def _plates(g, h):
             # the landing block's other-net pin shapes, inside the landing window too (plan-rf25e: lo_mmd VSS plate on N0,
             # c_lo_mmd_n[0] joined VSS in LVS): a landing needs only its own net's pin
             m_ = placed(n)[0]; own_p = pin_of(n, net)
+            bbx_ = placed(n)[2]
             for pn_ in MJ.get(m_, {}).get('pins', {}):
                 if pn_ == own_p: continue
-                forbid += db.Region([b_ for l_, b_ in pins(n, pn_) if l_ == ln]).sized(um(0.7))
+                for l_, b_ in pins(n, pn_):
+                    if l_ != ln: continue
+                    # the pin and its approach: from the pin out through the nearest block edge + 10 um (the router's way in;
+                    # plan-rf25g: c_lo_mmd_n[0] entered lo_mmd N0 through the VSS plate's corner landing)
+                    dl_, dr_, db_, dt_ = b_.left-bbx_.left, bbx_.right-b_.right, b_.bottom-bbx_.bottom, bbx_.top-b_.top
+                    e_ = min(dl_, dr_, db_, dt_); o_ = um(10)
+                    ap_ = db.Box(bbx_.left-o_, b_.bottom, b_.right, b_.top) if e_ == dl_ else db.Box(b_.left, b_.bottom, bbx_.right+o_, b_.top) if e_ == dr_ else \
+                          db.Box(b_.left, bbx_.bottom-o_, b_.right, b_.top) if e_ == db_ else db.Box(b_.left, b_.bottom, b_.right, bbx_.top+o_)
+                    forbid += db.Region(ap_).sized(um(1.5)) + db.Region(b_).sized(um(0.7))
             if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-um(0.3)).sized(um(0.3)).merged()
         k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
         k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))
@@ -543,8 +578,14 @@ def _plates(g, h):
         pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
         if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
-        vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3))
-        for ln in LAYERS: pdn.shapes(LI[ln]).insert(pl[ln])
+        vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3)) & (pl['Metal5'] + live[net]['Metal5']) & (pl['Metal4'] + live[net]['Metal4'] + L['vialand'])      # V4.4a: a cut keeps Metal5 (and Metal4) over it after the guard clip (plan-rf25e: 86 at the lo_mmd / rf_tx plates)
+        for ln in LAYERS:
+            pdn.shapes(LI[ln]).insert(pl[ln])
+            # notches / slivers where the plate meets same-net grid metal (plan-rf25j preroute: MT.2a 0.43 um notch at the
+            # prescale_hf VSS plate) are filled: closing by 0.25 um of plate + same-net grid, kept within 1 um of the plate
+            u_ = (pl[ln] + metal.get((net, ln), db.Region())).merged()
+            fill_ = ((u_.sized(um(0.25)).sized(-um(0.25)) - u_) & pl[ln].sized(um(1.0))).merged()
+            if not fill_.is_empty(): pdn.shapes(LI[ln]).insert(fill_)
         nv = via_cells(vr, pdn)
         v3 = L['via3land'] & pl['Metal4']
         nv3 = via_cells(v3 - h['cell_m'](n, 'Via3').sized(um(1.0)), pdn, g['ly'].layer(40, 0)) if not v3.is_empty() else 0
@@ -559,7 +600,8 @@ def _plates(g, h):
         em_ok = (nch == 0 or nv >= 2*mA*nch) and (nv3 == 0 or nv3 >= 2*mA) and mA/W <= 2.09
         if em_ok: done.add((n, L['pin'], net))      # an EM-short plate keeps its router hook in parallel
         rep[f'{n}.{net}'] = dict(mA=mA, pin=L['pin'], width_um=round(W, 1), len_m5_um=L5, len_m4_um=L4, via4=nv, via3=nv3, mA_per_um=round(mA/W, 2),
-                                 mA_per_cut=round(mA/max(1, nv), 3), drop_mV=round(drop, 2), layer_changes=nch, em_ok=em_ok, hook_kept=not em_ok, ok=drop <= PLATE_DROP_MV and em_ok)
+                                 mA_per_cut=round(mA/max(1, nv), 3), drop_mV=round(drop, 2), layer_changes=nch, em_ok=em_ok, hook_kept=not em_ok, ok=drop <= PLATE_DROP_MV and em_ok,
+                                 net=net, boxes={ln_: [[fu(t_.bbox().left), fu(t_.bbox().bottom), fu(t_.bbox().right), fu(t_.bbox().top)] for q_ in pl[ln_].each() for t_ in q_.decompose_trapezoids(1)] for ln_ in LAYERS})
     for (n, net), mA in sorted(HEAVY.get(h['CHIP'], {}).items(), key=lambda kv: -kv[1]):
         one(n, net, mA)
         r_ = rep.get(f'{n}.{net}', {})

@@ -50,8 +50,8 @@ def build(ly, name, w, h):
     for k in range(ny + 1):
         net = 'VSS' if k % 2 == 0 else 'VDD'
         yc = k*TILE
-        if k == 0: y0, y1 = 0.1, 1.1
-        elif k == ny: y0, y1 = yc - 1.1, yc - 0.1
+        if k == 0: y0, y1 = 0.2, 1.1          # edge bars 0.2 um in: stacked cells keep M2.2a / M3.2a (plan-rf25e decap_bank_04 / _05)
+        elif k == ny: y0, y1 = yc - 1.1, yc - 0.2
         else: y0, y1 = yc - 1.0, yc + 1.0
         b = db.Box(um(X0), um(y0), um(X1), um(y1))
         c.shapes(L['m2']).insert(b); c.shapes(L['m3']).insert(b)

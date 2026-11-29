@@ -172,8 +172,13 @@ def parse_def_all(deff):
             out.append((cur, ln, (min(a[0], b[0])/1000-h, min(a[1], b[1])/1000-h, max(a[0], b[0])/1000+h, max(a[1], b[1])/1000+h)))
         v = re.search(r'\)\s+(Via(\d)\S*)', rest)
         if v and P:      # a via's landings on both metal layers (a hook dropping through a plate's layer)
-            k_ = int(v.group(2)); x_, y_ = P[-1][0]/1000, P[-1][1]/1000; e_ = 0.38 if via_cuts(v.group(1)) == 1 else 0.69
-            for l_ in (f'Metal{k_}', f'Metal{k_+1}'): out.append((cur, l_, (x_-e_, y_-e_, x_+e_, y_+e_)))
+            # landing sizes from the tech LEF: single cut H = 0.38 x 0.28, V = 0.28 x 0.38 (suffix _<lower><upper>); 2 x 2 arrays
+            # about 0.9 x 0.9 (conservative)
+            k_ = int(v.group(2)); x_, y_ = P[-1][0]/1000, P[-1][1]/1000; nm_ = v.group(1); o_ = re.search(r'_([HV])([HV])$', nm_)
+            for j_, l_ in enumerate((f'Metal{k_}', f'Metal{k_+1}')):
+                if via_cuts(nm_) > 1: ex, ey = 0.45, 0.45
+                else: hv = o_.group(1+j_) if o_ else 'H'; ex, ey = (0.19, 0.14) if hv == 'H' else (0.14, 0.19)
+                out.append((cur, l_, (x_-ex, y_-ey, x_+ex, y_+ey)))
     return out
 
 

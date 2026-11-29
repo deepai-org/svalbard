@@ -736,17 +736,21 @@ if os.environ.get('MIM_GRID', '0') == '1' and GRID_SWAP:
         if ft_.is_empty(): continue
         tc_ = tc_ & ft_.sized(-um(0.4))
         def _cuts(reg_):
-            out_ = []
+            # one global 0.76 um lattice for every MIM cut field (V4.2a: per-trapezoid centred grids put cuts of neighbouring
+            # trapezoids closer than 0.26 um, preroute on plan-rf21: 451 V4.2a at MIM fields); a cut is kept when it lies
+            # inside one trapezoid of the field, duplicates at shared trapezoid edges are dropped
+            P_ = um(0.76); C_ = um(0.26); seen_ = set(); out_ = []
             for q_ in reg_.merged().each():
                 for t_ in q_.decompose_trapezoids(1):
-                    b_ = t_.bbox(); P_ = um(0.76)
-                    nx = (b_.width() - um(0.26)) // P_ + 1; ny = (b_.height() - um(0.26)) // P_ + 1
-                    if nx < 1 or ny < 1: continue
-                    x0 = b_.left + (b_.width() - um(0.26) - (nx - 1) * P_) // 2; y0 = b_.bottom + (b_.height() - um(0.26) - (ny - 1) * P_) // 2
-                    for ix in range(nx):
-                        for iy in range(ny):
-                            x_ = (x0 + ix * P_) // 5 * 5; y_ = (y0 + iy * P_) // 5 * 5
-                            out_.append(db.Box(x_, y_, x_ + um(0.26), y_ + um(0.26)))
+                    b_ = t_.bbox()
+                    if b_.width() < C_ or b_.height() < C_: continue
+                    x_ = -(-b_.left // P_) * P_
+                    while x_ + C_ <= b_.right:
+                        y_ = -(-b_.bottom // P_) * P_
+                        while y_ + C_ <= b_.top:
+                            if (x_, y_) not in seen_: seen_.add((x_, y_)); out_.append(db.Box(x_, y_, x_ + C_, y_ + C_))
+                            y_ += P_
+                        x_ += P_
             return out_
         cv_ = _cuts(vc_)
         # every top plate needs its own cut to the VDD row; every island at least one cut to the VSS row (plan-rf21: two
@@ -819,6 +823,13 @@ for net_ in ('VDD', 'VSS'):
 if man['dead_piece_pins']: print('BLOCK SUPPLY PINS ON DEAD GRID METAL', len(man['dead_piece_pins']), man['dead_piece_pins'][:6])
 _snap('after liveness')
 hook_pins = {}; man['digital_ties_not_hooked'] = 0
+# blocks' own Via4 (+0.52 um = V4.2a 0.26 spacing + one cut): direct-landing cuts keep clear of them (preroute plan-rf21/22:
+# 96 V4.2a at isw_conv, our landing cuts on the 0.62 um lattice beside the block's own Via4 on its lattice)
+_blkv4 = db.Region()
+for _i in top.each_inst():
+    if _i.cell.name in ('pt_pdn', 'pt_top_wiring', 'pt_direct_land', 'pt_island_bar', 'pt_antdiode', 'pt_antdiode_s'): continue
+    _blkv4 += db.Region(_i.cell.begin_shapes_rec(VIA['Via4'])).transformed(_i.trans)
+_blkv4k = _blkv4.merged().sized(um(0.52))
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0
 for net in GRID_NETS:
@@ -847,8 +858,9 @@ for net in GRID_NETS:
                 # VSS open, 2026-11-24); same-layer overlaps are hooked like any other pin (an abstract pin rectangle can be
                 # larger than its metal)
                 if pl == 'Metal4' and sl_ == 'Metal5':
-                    if ov.sized(-um(0.4)).area() >= um(1.24)*um(1.24): direct += via_fill(dland, VIA["Via4"], ov, inset=0.4)
-                    elif min(pb.width(), pb.height()) >= um(0.46): direct += via_fill(dland, VIA["Via4"], ov, inset=0.1, single=True)   # thin pin strip under the strap (atb cells): a row of cuts
+                    ovc = ov - _blkv4k
+                    if ovc.sized(-um(0.4)).area() >= um(1.24)*um(1.24): direct += via_fill(dland, VIA["Via4"], ovc, inset=0.4)
+                    elif min(pb.width(), pb.height()) >= um(0.46): direct += via_fill(dland, VIA["Via4"], ovc, inset=0.1, single=True)   # thin pin strip under the strap (atb cells): a row of cuts
         if direct >= 4:
             man.setdefault('direct_landings', []).append(dict(net=net, inst=n, pin=p, via4=direct)); continue
         c = sh[0][1].center(); best = None
@@ -912,7 +924,7 @@ for r_ in PSITES:
             land_ = land_ & cb      # the landing always sits inside the slot (centre), so the Via3 lands on the slot metal
             dland.shapes(LI['Metal2']).insert(m2_); dland.shapes(LI['Metal2']).insert(land_); dland.shapes(LI['Metal3']).insert(land_)
             nv_ = via_fill(dland, VIA['Via2'], db.Region(land_), inset=0.3) + via_fill(dland, VIA['Via3'], db.Region(land_), inset=0.3)
-            if ln == 'Metal5': dland.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(dland, VIA['Via4'], db.Region(land_), inset=0.3)
+            if ln == 'Metal5': dland.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(dland, VIA['Via4'], db.Region(land_) - _blkv4k, inset=0.3)
             man.setdefault('io_direct_ties', []).append(dict(inst=io_, pin=sh_[0][0], net=net, slot=[fu(cb.left), fu(cb.bottom), fu(cb.right), fu(cb.top)], vias=nv_))
             man['io_ties'].append(dict(site=r_['site'], cell=r_['cell'], net=net, pins=[sh_[0][0]], direct=True)); continue
         hn = f'HK{k}'; k += 1; hook_pins[hn] = (ln, cb, net)

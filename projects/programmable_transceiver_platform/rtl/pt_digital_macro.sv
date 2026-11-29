@@ -321,7 +321,9 @@ module pt_digital_macro(
  wire[`PT_ISLAND_W-1:0] island_en_reg, island_on_reg; // register file: switch enable; switch on AND (pgood OR override)
  wire[`PT_ISLAND_W-1:0] ion = island_on_reg & {`PT_ISLAND_W{reset_seen}};
  assign island_en = island_en_reg & {`PT_ISLAND_W{reset_seen}};
- assign island_on = ion | {{(`PT_ISLAND_W-1){1'b0}}, wired_on_ext & ON_WIRED};
+ // Startup review (2026-11-29): wired_on_ext (bring-up controller WIRED_ON = ~ISO_wired_tx, one switch) counts only with the
+ // power-good of all four wired switches (island_pgood[0]), so it cannot mark the wired island on past an unpowered switch.
+ assign island_on = ion | {{(`PT_ISLAND_W-1){1'b0}}, wired_on_ext & island_pgood[0] & ON_WIRED};
  assign island_off = ~island_on;
  wire rf_rx_clk_i = ON_RF ? rf_rx_clk : 1'b0;      // outside-clamped (CLK_OBS shares it): forced low on pt_wired
 

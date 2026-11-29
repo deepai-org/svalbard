@@ -7,7 +7,11 @@ K=$1; THR=${2:-2}; IN=${3:-chip/pt_chip_top.gds}
 [ "$THR" -le 4 ] || { echo "threads > 4 not allowed"; exit 2; }
 mkdir -p "$RUN/fill"
 SRC=$IN
-if [ "$K" != none ]; then "$SO/kl.sh" fill/keepout.py -rd inp=$IN -rd out=fill/${K}_ko.gds -rd kset=$K || exit 1; SRC=fill/${K}_ko.gds; fi
+if [ "$K" != none ]; then
+  python3 "$SO/fill/keepouts_check.py" --run "$RUN" || exit 1
+  "$SO/kl.sh" fill/keepout.py -rd inp=$IN -rd out=fill/${K}_ko.gds -rd kset=$K || exit 1
+  SRC=fill/${K}_ko.gds
+fi
 T0=$(date +%s)
 docker run --rm --network none --cpus "$THR" --memory 40g --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \
   -v "$RUN":/run -v "$SO":/so:ro -v "$PDK_LIVE/scripts":/pdkscripts:ro --entrypoint /bin/bash "$KL_IMAGE" -c \

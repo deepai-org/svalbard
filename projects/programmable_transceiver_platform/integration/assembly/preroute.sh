@@ -13,6 +13,8 @@
 # 5. labels   label_check.py on run masters.json: every top-cell port label of a LEF-backed block on its LEF pin, every LEF pin
 #              labelled (gated); blocks without a LEF: nets labelled at sites > 25 um apart listed for review (each label is a
 #              chip-abstract pin site and an extraction port; RFT-07 stale-label case)
+# 6. abstract signoff/lvs/abstract_pins.sh (INT-38): every LEF pin rect of every block on metal of its own net only (by-net
+#              extraction of the block GDS), gated; the run dir must sit under the data checkout /home/ubuntu/svalbard
 # Verdict 'PREROUTE PASS' / 'PREROUTE FAIL' (exit 1): any context marker whose rule is not in PREROUTE_ACCEPT (comma list),
 # or any unfed supply that no hook will feed. Window cache: each window's result is stored under a hash of its content
 # (every top-level instance's kept shapes in it, relative to the window, + deck + margin) in PREROUTE_CACHE (default
@@ -114,6 +116,7 @@ print(next(d['inst'] for d in p.get('direct_landings', []) if (d['inst'], d['net
     echo "pad keep-out on $(basename "$d_") must $want: $r_ $([ $ok_ = 1 ] && echo '(PASS)' || { echo '(FAIL)'; FAIL=1; })"
   done
   r_=$(lc -rd selftest=1 | grep 'LABEL CHECK SELFTEST'); echo "port labels (stray label must fail, clean block must pass): $r_"; case "$r_" in *PASS*) ;; *) FAIL=1 ;; esac
+  r_=$(SIGNOFF_CHIP=$CHIP bash "$SO/lvs/abstract_pins.sh" "$RUN" "$O/abstract_pins_st" selftest 2>&1 | tail -1); echo "abstract pins (INT-38 old por.lef must fail, fixed must pass): $r_"; case "$r_" in *PASS*) ;; *) FAIL=1 ;; esac
   [ $FAIL = 0 ] && echo "PREROUTE SELFTEST PASS" || { echo "PREROUTE SELFTEST FAIL"; exit 1; }
   exit 0
 fi
@@ -124,6 +127,7 @@ echo "context markers not accepted (rule, owners):"; NC=$(gate chip | tee "$O/ga
 echo "pad keep-out (CUP.1a):"; kl -r /a/pad_keepout.py -rd inp=/run/placed.gds -rd out=/o/pad_keepout.json > "$O/pad_keepout.log" 2>&1
 NK=$(python3 -c "import json; print(json.load(open('$O/pad_keepout.json'))['violations'])" 2>/dev/null || echo -1); sed -n '1,8p' "$O/pad_keepout.log"
 echo "port labels (label_check.py):"; lc -rd out=/o/label_check.json > "$O/label_check.log" 2>&1; NL_=$?; head -1 "$O/label_check.log"
+echo "abstract pins (INT-38, signoff/lvs/abstract_pins.sh):"; SIGNOFF_CHIP=$CHIP bash "$SO/lvs/abstract_pins.sh" "$RUN" "$O/abstract_pins" > "$O/abstract_pins.txt" 2>&1; NA_=$?; tail -3 "$O/abstract_pins.txt"
 NS=0; case " $* " in *only=*|*neg=*) ;; *) [ "${SUPPLIES:-1}" = 0 ] && { echo "supplies: skipped (SUPPLIES=0)"; } || { echo "supplies:"; NS=$(supplies | tee "$O/supplies.txt" | tail -1); sed '$d' "$O/supplies.txt"; } ;; esac
-echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
-[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }
+echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), abstract pins $([ $NA_ = 0 ] && echo ok || echo FAIL), $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
+[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && [ "$NA_" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }

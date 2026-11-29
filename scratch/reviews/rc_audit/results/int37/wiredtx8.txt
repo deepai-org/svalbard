@@ -6,3 +6,14 @@ wired_tx fast cells: publish-time LVPWELL step (verification/diode_lvpwell_fix.p
   wtx_serq4c: 262999674f38 -> d0cdb328badd
   diode_lvpwell_check: all PASS; KLayout DRC/antenna unchanged vs the published GDS (pt_wiredtx8 antenna 62 = ANT.16 x62 before and after; wtx_serq4 main 45 before and after; wtx_ser8d, wtx_serq8, wtx_serq4c clean before and after)
   KLayout read-back LVS pt_wiredtx8: the 39 diodes now extract (layout 39 / reference 39); the netlists still do not match, as before the step (flat: child-pin label merging; deep: subcircuit mismatch): pre-existing, not from INT-37
+  Read-back LVS follow-up (coordinator 2026-11-29): Magic 8.3.678 read-back of the GDS + netgen vs generated/fast/pt_wiredtx8.spice:
+  Final result "Circuits match uniquely" (1189 devices / 690 nets after parallel merge; wiredtx8-netgen-readback-lvs.txt). The
+  intermediate "do not match" lines are wtx_mux8 and wtx8_aux, whose cell partitioning differs between layout (wtx_mx_slice/rl/rcm/ravg,
+  wtx8_aux_rl) and schematic (wtx_inv1, wtx_idac2m, wtx8_phbuf, wtx8_decap); netgen flattens them and matches. wtx_ser8d (serializer core)
+  matches as a cell. So layout = schematic; the KLayout read-back mismatch is a setup issue: the KLayout deck compares hierarchy and
+  cannot resolve the different partitioning (deep: wtx_mux8 / wtx8_aux NoMatch, every other cell Match; flat: hierarchical reference
+  not flattened).
+  Chip-level precheck (precheck-1128/w18, fpw-18 pt_chip_top 61e9d2c6): antenna 37, of which 27 ANT.16_i_ANT.4 + 4 ANT.16_i_ANT.5 lie
+  inside the wiredtx instance (pt_wiredtx8) -> half of the block-level 62 survive at chip level: real, not a block-boundary artefact.
+  wtx_serq4's main 45 (PRES.1/PRES.5/PP.9 in 9 unused p_ppolyf_u_1k_* primitive cells) is not in the pt_wiredtx8 hierarchy and not on
+  the chip (chip main 4 = MT.2a/MT.2b): an artefact of the standalone file.

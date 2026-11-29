@@ -873,6 +873,8 @@ for _k, _v in man.get('grid_plates', {}).items():
         for b_ in _bl: _r.insert(db.Box(um(b_[0]), um(b_[1]), um(b_[2]), um(b_[3])))
 for _bd in bars:
     _plr[(_bd['net'], 'Metal5')] = _plr.get((_bd['net'], 'Metal5'), db.Region()) + _bd['region']; _plr[(_bd['net'], 'Metal4')] = _plr.get((_bd['net'], 'Metal4'), db.Region()) + _bd['m4']
+for _rn, _rr in ring.items():      # the core ring of the other net too (plan-rf25i: VSS__HK221 slot against the VDD ring at y 4726)
+    for _ln in ('Metal4', 'Metal5'): _plr[(_rn, _ln)] = _plr.get((_rn, _ln), db.Region()) + _rr
 man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0

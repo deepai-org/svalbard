@@ -72,6 +72,8 @@ if '\nJSON\n' not in t: print('grid_conn failed'); print(t[-600:]); print(-1); s
 g = json.loads(t.split('\nJSON\n')[1].splitlines()[0]); p = json.load(open(R + 'place.json'))
 hooked = {(h['inst'], h['net'].split('__')[0]) for h in p.get('hooks', [])}
 bad = [u for u in g['unfed'] if (u['inst'], u['net']) not in hooked]
+li = p.get('lo_island', {}).get('bbox')      # the VDD_LO island bar is fed by lo_vreg VOUT (Via4), not by a switch VISL: LVS checks it
+bad = [u for u in bad if not (u['inst'] == 'ISLAND_BAR' and li and any(pc.get('id') in u['pins'] and abs(pc['bbox'][0]-li[0]) < 2 and abs(pc['bbox'][2]-li[2]) < 2 for pc in g.get('pieces', [])))]
 print(f"   unfed before routing {len(g['unfed'])}, of them fed by a router hook {len(g['unfed']) - len(bad)}, island bars fed {g['island_bars']['ok']}")
 for u in bad[:20]: print('   UNFED', u['inst'], u['net'], u['master'], u['pins'][:4])
 print(len(bad))

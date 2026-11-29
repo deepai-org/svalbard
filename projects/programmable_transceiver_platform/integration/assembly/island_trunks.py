@@ -578,7 +578,13 @@ def _plates(g, h):
         if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
         vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3)) & (pl['Metal5'] + live[net]['Metal5']) & (pl['Metal4'] + live[net]['Metal4'] + L['vialand'])      # V4.4a: a cut keeps Metal5 (and Metal4) over it after the guard clip (plan-rf25e: 86 at the lo_mmd / rf_tx plates)
-        for ln in LAYERS: pdn.shapes(LI[ln]).insert(pl[ln])
+        for ln in LAYERS:
+            pdn.shapes(LI[ln]).insert(pl[ln])
+            # notches / slivers where the plate meets same-net grid metal (plan-rf25j preroute: MT.2a 0.43 um notch at the
+            # prescale_hf VSS plate) are filled: closing by 0.25 um of plate + same-net grid, kept within 1 um of the plate
+            u_ = (pl[ln] + metal.get((net, ln), db.Region())).merged()
+            fill_ = ((u_.sized(um(0.25)).sized(-um(0.25)) - u_) & pl[ln].sized(um(1.0))).merged()
+            if not fill_.is_empty(): pdn.shapes(LI[ln]).insert(fill_)
         nv = via_cells(vr, pdn)
         v3 = L['via3land'] & pl['Metal4']
         nv3 = via_cells(v3 - h['cell_m'](n, 'Via3').sized(um(1.0)), pdn, g['ly'].layer(40, 0)) if not v3.is_empty() else 0

@@ -281,6 +281,7 @@ for bd in ([] if getattr(C, 'ISLAND_BARS_OFF', False) else C.ISLAND_BARS.get(CHI
             if pn_ != p_ and pn_ not in ('VDD', 'VSS'):
                 for ln_, b_ in pin_shapes_die0(i_, pn_): reg -= db.Region(b_.enlarged(um(3), um(3)))
     reg = (reg - noover).merged()      # never over the no-route-over (RF) blocks
+    reg = reg.sized(-um(0.25)).sized(um(0.25)).merged()      # MT.1 (0.44 um): no slivers left by the cuts (plan-rf25j preroute: VDD_LO bar 0.38 um strips)
     reg = db.Region([p for p in reg.each() if p.area() > um(20)*um(20)])
     # MSLOT5 (Metal5 wider than 30 um): slot marks (81/3) drawn with the bar below (_slots), after its Via4
     bars.append(dict(bd, region=reg, m4=m4, merged=not same.is_empty()))

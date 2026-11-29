@@ -364,3 +364,19 @@ the output slightly and gains about 1.3 dB at 78 MHz. No row filed.
 repeat runs of one netlist that share the first ~29 ns (rows that differ after TX_RUN). It cannot carry one netlist's
 ring start-up into another netlist's run. Not built further: KLU gives 3.1x on the chain deck with no change to the
 bench.
+
+### pt_wiredtx8 supply-resisted sanity (2026-11-29)
+Setup:
+- Bench: the s16 sanity deck (chain16.sanity, unchanged) with the fixed XPAD and KLU, run through the worktree overlay
+  (`/tmp` copy of s13 with this branch's chain13).
+- Corner: ss pess. 3.15 V, 3.125 Gb/s.
+- Pad: published C-only pad_txpad a16, trim code 8.
+
+| Netlist | TX_RUN | Gate Vpp | Pad Vpp | XE0 Vpp | Current | Run time |
+|---|---|---|---|---|---|---|
+| s16 fullfix16 (signal R, supplies ideal; old GDS 62e25b01) | 29.47 ns | 1.937 | 0.614 | 3.09 | 51.8 mA | 847 s |
+| this audit, supplies resisted (published GDS fc054a24, diag-equivalent recipe) | 30.15 ns | 1.902 | 0.599 | 3.02 | 50.3 mA | 1671 s |
+
+Supply R costs 2.4 % of pad swing and 3 % of current at this point. The supply mesh is not where pt_wiredtx8's
+margin goes. Its standards rows (WTX-08) remain unverified on any R+C view. The earlier no-KLU supply-R run was stopped
+after this result (it had not finished in 5 h).

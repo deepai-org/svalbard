@@ -47,6 +47,7 @@ else
 fi
 mkdir -p "$O"
 cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/rf_fill.log" "$O/"
+for r in "$WD"/precheck/runs/precheck/*/reports/*.lyrdb; do [ -f "$r" ] && gzip -c "$r" > "$O/$(basename "$(dirname "$(dirname "$r")")")-$(basename "$r").gz"; done   # finding locations
 for T in $(printf '%s\n' "$ROOT" ${SRC_TREE:-} | sort -u); do      # this tree + the run's source tree (SRC_TREE)
   n=$(basename "$T"); git -C "$T" diff HEAD > "$O/uncommitted-$n.patch"; [ -s "$O/uncommitted-$n.patch" ] || rm "$O/uncommitted-$n.patch"
 done

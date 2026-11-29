@@ -41,19 +41,23 @@ def check_gds_readable(rel_dir: Path, skip_docker: bool = False):
     if skip_docker:
         return dict(top='pt_chip_top', bbox_um=[0, 0, 3880, 5070], oas_ok=oas.exists())
     uid_gid = f'{os.getuid()}:{os.getgid()}'
-    code = (
-        "import json, klayout.db as db, pathlib; "
-        "ly = db.Layout(); ly.read('/r/pt_chip_top.gds'); "
-        "top = ly.cell('pt_chip_top'); assert top is not None, 'missing pt_chip_top'; "
-        "b = top.bbox().to_dtype(ly.dbu); "
-        "assert b.width() > 3000 and b.height() > 4000, f'unexpected die bbox {b}'; "
-        "oas_ok = None; "
-        "if pathlib.Path('/r/precheck_out.oas').exists(): "
-        "  lo = db.Layout(); lo.read('/r/precheck_out.oas'); "
-        "  ot = lo.cell('pt_chip_top'); assert ot is not None, 'oas missing pt_chip_top'; "
-        "  oas_ok = True; "
-        "print('GDSCHK ' + json.dumps({'top': top.name, 'w_um': round(b.width(), 2), 'h_um': round(b.height(), 2), 'cells': ly.cells(), 'oas_ok': oas_ok}))"
-    )
+    code = """
+import json, pathlib, klayout.db as db
+ly = db.Layout()
+ly.read('/r/pt_chip_top.gds')
+top = ly.cell('pt_chip_top')
+assert top is not None, 'missing pt_chip_top'
+b = top.bbox().to_dtype(ly.dbu)
+assert b.width() > 3000 and b.height() > 4000, f'unexpected die bbox {b}'
+oas_ok = None
+if pathlib.Path('/r/precheck_out.oas').exists():
+    lo = db.Layout()
+    lo.read('/r/precheck_out.oas')
+    ot = lo.cell('pt_chip_top')
+    assert ot is not None, 'oas missing pt_chip_top'
+    oas_ok = True
+print('GDSCHK ' + json.dumps({'top': top.name, 'w_um': round(b.width(), 2), 'h_um': round(b.height(), 2), 'cells': ly.cells(), 'oas_ok': oas_ok}))
+"""
     res = subprocess.run(
         ['docker', 'run', '--rm', '--cpus', '1', '-e', 'OMP_NUM_THREADS=1', '--network', 'none',
          '--user', uid_gid, '-v', f'{rel_dir.resolve()}:/r:ro',

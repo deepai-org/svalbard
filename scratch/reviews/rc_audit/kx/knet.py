@@ -4,6 +4,8 @@ shuttle stack for gf180mcuD 5LM as in the Magic tech (M1-M4 0.090, M5 0.040 ohm/
 Ports: vertex port at the net's pin label; polygon ports = every Contact (CO) of the net on Metal1 (device taps; the contact
 and diffusion R are NOT included: compare with Magic's port->tap R minus the contact). Prints R(pin -> each tap) stats.
 usage (in the analog image): python3 knet.py <gds> <net label> <label layer/dt> [cell]"""
+import os
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(_v, '2')   # machine rule: tool threads <= 2-4
 import sys, statistics
 import klayout.db as db, klayout.pex as pex
 gds, net, lab = sys.argv[1], sys.argv[2], tuple(map(int, sys.argv[3].split('/')))
@@ -50,7 +52,13 @@ for e in netw.each_element():
     i, j = ix[e.a().to_s()], ix[e.b().to_s()]; g = 1 / max(e.resistance(), 1e-9)
     G[i, i] += g; G[j, j] += g; G[i, j] -= g; G[j, i] -= g
 pin = next(i for i, nd in enumerate(nodes) if nd.type() == pex.RNodeType.VertexPort)
-keep = [i for i in range(N) if i != pin]; Z = np.linalg.pinv(G[np.ix_(keep, keep)])
+keep = [i for i in range(N) if i != pin]; import scipy.sparse as _sp, scipy.sparse.linalg as _spl
+_f = _spl.factorized(_sp.csc_matrix(G[np.ix_(keep, keep)]))
+class _Z:   # Z[i, j] = response at i for unit current at j (sparse LU, no dense inverse)
+    def __getitem__(self, ij):
+        i, j = ij; e = np.zeros(len(keep)); e[j] = 1.0; return _f(e)[i]
+    def __matmul__(self, x): return _f(x)
+Z = _Z()
 tp = [i for i, nd in enumerate(nodes) if nd.type() == pex.RNodeType.PolygonPort]
 rs = sorted(Z[keep.index(i), keep.index(i)] for i in tp)
 print(f'{net}: pin {pt} on {lab_m}; taps {len(tp)}; R(pin->tap) min {rs[0]:.2f} median {statistics.median(rs):.2f} max {rs[-1]:.2f} ohm (metal + vias only)')

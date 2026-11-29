@@ -4,6 +4,8 @@ RES_MK 110/5 excluded), M1-M4 0.090, M5 0.040 (gf180mcuD 5LM, tm11k typ = sm1410
 Vias 4.5 ohm/cut (0.26 um), poly contact 8.0 ohm/cut (0.22 um, Magic pc). Ports: source = the net's poly within 1 um of a
 resistor body (the driving resistor's terminal) or, if --src x,y given, that point; sinks = each gate (poly AND COMP) of the net.
 usage: python3 kgate.py <gds> <x,y gate point um> [--src x,y layer]   -> R(source -> each gate)"""
+import os
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(_v, '2')   # machine rule: tool threads <= 2-4
 import sys, statistics, numpy as np
 import klayout.db as db, klayout.pex as pex
 gds = sys.argv[1]; gx, gy = map(float, sys.argv[2].split(','))
@@ -56,7 +58,13 @@ s0 = sp[0]
 for s in sp[1:]:
     G[s0] += G[s]; G[:, s0] += G[:, s]; G[s0, s0] -= 0
 keep = [i for i in range(N) if i not in sp]
-Z = np.linalg.pinv(G[np.ix_(keep, keep)])
+import scipy.sparse as _sp, scipy.sparse.linalg as _spl
+_f = _spl.factorized(_sp.csc_matrix(G[np.ix_(keep, keep)]))
+class _Z:   # Z[i, j] = response at i for unit current at j (sparse LU, no dense inverse)
+    def __getitem__(self, ij):
+        i, j = ij; e = np.zeros(len(keep)); e[j] = 1.0; return _f(e)[i]
+    def __matmul__(self, x): return _f(x)
+Z = _Z()
 r = sorted(Z[keep.index(i), keep.index(i)] for i in gp)
 Ia = np.zeros(len(keep)); [Ia.__setitem__(keep.index(i), 1 / len(gp)) for i in gp]
 Va = Z @ Ia; ravg = float(np.mean([Va[keep.index(i)] for i in gp]))

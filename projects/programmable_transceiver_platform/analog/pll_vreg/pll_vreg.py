@@ -55,7 +55,7 @@ def hdr(c='typical', t=27):
     lib = {'typical': 'typical', 'ss': 'ss', 'ff': 'ff'}[c]
     r = {'typical': 'res_typical', 'ss': 'res_ss', 'ff': 'res_ff'}[c]
     return (f'.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice\n.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice {lib}\n'
-            f'.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice {r}\n.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical\n.temp {t}\n')
+            f'.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice {r}\n.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical\n.temp {t}\n.options klu\n')   # KLU (exact; rc audit 2026-11-29)
 
 def run(sub, n, text, outvec):
     d = W / sub; d.mkdir(exist_ok=True)

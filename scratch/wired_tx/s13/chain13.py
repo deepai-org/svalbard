@@ -128,7 +128,8 @@ def deck(work, *, corner, temp, vdd, res, pess, ring, words, word_t0, tstop, rat
         names = ['PH0', 'WORD_CLK40']
     isup = 'i(VDD)' if not supply else 'i(VDDX)'
     vecs = ' '.join(f'v({n})' for n in names) + ' ' + isup
-    L += ['.options reltol=1e-3 method=gear interp rshunt=1e10', f'.tran 1.0e-11 {tstop:.6e} 0 4e-12', '.control', f'save {vecs}',
+    L += ['.options reltol=1e-3 method=gear interp rshunt=1e10', '.options klu',   # KLU (exact; rc audit 2026-11-29)
+          f'.tran 1.0e-11 {tstop:.6e} 0 4e-12', '.control', f'save {vecs}',
           'set wr_singlescale', 'run', f'wrdata wave.txt {vecs}', '.endc', '.end']
     (work / 'tb.sp').write_text('\n'.join(L) + '\n')
     return names + ['I']

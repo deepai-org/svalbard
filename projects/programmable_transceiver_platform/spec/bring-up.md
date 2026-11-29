@@ -50,10 +50,7 @@ SPI mode 0, 32 clocks per transaction, ≤ 1 MHz at bring-up, ≤ 5 MHz after (B
 1. `core.aosc.enable` = 1 (0x5E, direct). `debug.dbg_obs.sel0` = 35 (aosc_div): DBG_OBS0 toggles. This is the
    first proof that the core rail, the macro and a clock work.
 2. `refinput.state` = active (0x80; pt_rf: `rfpll.config.lo_mode` not 1/3, ctl_ports `c_rx_ref_en`) with the board
-   REF_IN oscillator on (B23(3): 25 MHz class on pt_wired; pt_rf on-chip LO uses **`N_reg = 21` (`2N = 42`),
-   `f_ref = 57.14–59.13 MHz`** across 2400–2483.5 MHz to keep `RAIL_lod` FB-edge ripple aliases at ≥ 15.2 MHz and
-   spurs ≤ −71 dBc per LO-11 — avoid `N_reg = 23–24` / `50.0–54.0 MHz`, where `156.25 MHz` aliases inside the loop
-   band up to −4 dBc). DBG_OBS0 sel 11 (ref_present) = 1.
+   REF_IN oscillator on (B23(3): 25 MHz class on pt_wired; pt_rf on-chip LO uses **even `N_reg` per LO-17 (`r6b` `pt_lo_mmd`)**: **`N_reg = 20` (`2N = 40`, `f_ref = 60.00–62.09 MHz`** across 2400–2483.5 MHz — typical/fast dies run 62.1 MHz at 3.15–3.30 V and slow dies are trimmed to 3.50 V per section 6 / DIG-09 where ≤ 75 MHz is allowed and `pt_lo_mmd` requires 3.50 V; `156.25 MHz` aliases at 23.75–30.01 MHz, spurs ≤ −84 dBc per LO-11; use **`N_reg = 22`** (`2N = 44`, `54.55–56.44 MHz`) only when the 156.25 MHz host clock is off; avoid odd `N_reg` due to the `r6b` cell-A swallow race and avoid `N_reg = 24` / `50.0–54.0 MHz` where `156.25 MHz` aliases in-band up to −4 dBc). DBG_OBS0 sel 11 (ref_present) = 1.
 3. Frequency counter a: source 5 (aosc), window 1 (1024), commit; read 0xF4 twice ≥ 2 windows apart. Count =
    f_aosc / f_ref × 1024 (aosc 42.7-54.3 MHz over corners, table in section 6). This proves `ref_clk` and the counter.
 
@@ -193,7 +190,7 @@ Each mode's register sequence is the block owner's; the generic rules are:
 - Shadow writes then one commit; `CONFIG_ERROR` 0x05 and `ERROR_INFO` 0x0C after every commit.
 - Break-before-make: a field never goes from one non-zero code to another in one commit (register-map rules).
 - Islands first (section 5), then `dist_en`, then block states warm → active.
-- pt_rf: on-chip LO = analog/timing/README.md "LO integration" LO.4.2 using **`lo_n = 21` (`2N = 42`, `f_ref = 57.14–59.13 MHz`, LO-11 clean band)**, band search on counter source 6, `lo_icp` = 3, **holding `lo_preset = 1` for `≥ 10 ms`** after enabling `rfpll.state = 2` (`pt_lo_vreg` is hard-tied `BYP = 0` and takes 3.73–5.33 ms extracted to settle before `VDD_LO` decap; recheck wait once final `VDD_LO` decap is verified); external LO = B3/B19/B31
+- pt_rf: on-chip LO = analog/timing/README.md "LO integration" LO.4.2 using **even `lo_n = 20` (`2N = 40`, `f_ref = 60.00–62.09 MHz`, LO-17 / LO-11 clean band; `lo_n = 22` only when 156.25 MHz host clock is off; slow dies trimmed to 3.50 V)**, band search on counter source 6, **`lo_icp` = 2 (75 µA nominal at `Kv ≈ 90 MHz/V`; step `lo_icp = 3 / 2 / 1 / 0` = `100 / 75 / 50 / 25 µA` using `Icp_target = 100 µA × min(1, 75 MHz/V / Kv)` for `PM ≥ 41.7°` across corners at `2N = 40`)**, **holding `lo_preset = 1` for `≥ 10 ms`** after enabling `rfpll.state = 2` (`pt_lo_vreg` is hard-tied `BYP = 0` and takes 3.73–5.33 ms extracted to settle before `VDD_LO` decap; recheck wait once final `VDD_LO` decap is verified); external LO = B3/B19/B31
   after power-up (B26); RX = LNA → mixers → bbfilter → ADC, calibration in register-map "Per-board calibration
   sequence" steps 2-7; TX = enable the `B17` test-board `RF_TX` choke load switch **only after `rf` island `s_pg_rf_tx = 1`** (`PP-01`), then DAC → bbfilter tx → txmix → txsum → rfdriver with `rfdriver.mute` until the board
   network (B17) is confirmed (disable the `B17` load switch before turning `rf` island off).
@@ -253,7 +250,7 @@ range widened only where the evidence has no corner data (marked ±30 %, a scree
 | R1 | Current steps per block enable (rf island) | LNA 18.9-21.4 mA (19.0 limit), rxmix 3.01-3.09 each, bbfilter 5.22-5.32 each (power_budget.py MEASURED, extracted) | ±30 % of nominal; LNA ≤ 21.4 mA |
 | R2 | conv island: ADC, DAC, refbuf | ADC 5.73 / 5.72 mA, DAC 2.07 each, refbuf 0.55 mA (+1 mA delivered) | ±30 %; DBG_OBS 13 refbuf_ready = 1; ATB1 36 VREF_CONV recorded |
 | R3 | Converter loopback DAC → bbfilter rx_direct → ADC (MEMORY capture) | tone at the programmed frequency | SNDR recorded; the published ADC FFT is ENOB 4.9 (MOD-04): screening pass ≥ 4 ENOB |
-| R4 | On-chip LO band search, counter source 6 (LO_FB = f_VCO / 2N), `lo_n = 21` (`f_ref = 57.14–59.13 MHz`), `lo_preset = 1` held ≥ 10 ms | count = f_ref × 1024 / 1024 at lock for the band chosen (`LO-11` clean band, `pt_lo_vreg` settled) | a band locks for 2.400-2.4835 GHz; CLK_OBS 1 = f_LO / 8 / 2^N agrees |
+| R4 | On-chip LO band search, counter source 6 (LO_FB = f_VCO / 2N), even `lo_n = 20` (`f_ref = 60.00–62.09 MHz`, slow die at 3.50 V; `lo_n = 22` only with host clock off), `lo_icp = 2` (75 µA nominal, `Kv`-scaled at 75 MHz/V for `PM ≥ 41°`), `lo_preset = 1` held ≥ 10 ms | count = f_ref × 1024 / 1024 at lock for the band chosen (`LO-17` / `LO-11` clean band, `pt_lo_vreg` settled) | a band locks for 2.400-2.4835 GHz; CLK_OBS 1 = f_LO / 8 / 2^N agrees |
 | R5 | RX tone at BB_I/Q taps, then ADC | gain per the rf_rx README chain rows | recorded; I/Q 90° ± 10° before trim |
 | R6 | RF_TX output (spectrum analyser, B17) | per rf_tx README matched powers minus placement loss (test-board-models 3) | recorded; mute drops it > 30 dB |
 | R7 | ATB1 15-21, 33, 38, 39 bias nodes | no published node values (OBS row gap) | record; flag a node at a rail (< 0.1 V or > VDD − 0.1 V) |

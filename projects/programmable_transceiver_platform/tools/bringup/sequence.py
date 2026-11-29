@@ -243,10 +243,10 @@ MODES = {
             {'lna.bias.lo': 1, 'txmix_i.state.state': 2, 'txmix_q.state.state': 2, 'txsum.state.state': 2,
              'rfdriver.state.state': 2, 'dac_i.state.state': 2, 'dac_q.state.state': 2},
             {'rfdriver.mute.mute': 0, 'dac_i.config.hold_zero': 0, 'dac_q.config.hold_zero': 0}], False),
-        ('on-chip LO synthesizer (LO-11 clean f_ref N_reg=21, >=10 ms pt_lo_vreg settle)', [
+        ('on-chip LO synthesizer (LO-17 even N_reg=20 / LO-11 clean f_ref, lo_icp=2 for PM>=41 deg, >=10 ms pt_lo_vreg settle)', [
             {'core.refchain.dist_en_rf': 1},
-            {'rfpll.config.lo_mode': 2, 'rfpll.state.state': 2, 'rfpll.config.lo_n': 21, 'rfpll.config.vco_coarse': 9,
-             'rfpll.config.lo_icp': 3, 'rfpll.config.lo_preset': 1},
+            {'rfpll.config.lo_mode': 2, 'rfpll.state.state': 2, 'rfpll.config.lo_n': 20, 'rfpll.config.vco_coarse': 9,
+             'rfpll.config.lo_icp': 2, 'rfpll.config.lo_preset': 1},
             ('reject', {'rfpll.config.lo_n': 10}),                               # lo_n < 16 with the synthesizer active
             ('wait_analog', 10000), {'rfpll.config.lo_preset': 0}], True),       # >=10 ms for pt_lo_vreg (3.73-5.33 ms + VDD_LO decap)
     ],

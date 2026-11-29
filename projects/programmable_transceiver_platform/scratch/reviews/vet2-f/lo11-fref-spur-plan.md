@@ -1,4 +1,6 @@
-# LO-11 Reference-Frequency Plan (`N_reg = 21`, Zero-Silicon Alias-Spur Fix)
+# LO-11 / LO-17 Reference-Frequency Plan (`N_reg = 20` Even-N v0 Rule, Superseding `N_reg = 21`)
+
+> **v0 Update (`LO-17`, 2026-11-29):** Per coordinator-A and `lo-agent` (`r6b` `pt_lo_mmd`, `56f30d80` / `23a7c06f`), odd `N_reg = 21` is withdrawn for v0 because `r6b` cell-A's swallow path (`G = M(B) & P0`) has a layout-sensitive race in extracted R+C runs. v0 uses **even `N_reg = 20`** (`2N = 40`, `P0 = 0`, `f_ref = 60.00–62.09 MHz`, `156.25 MHz` alias `23.75–30.01 MHz`, spurs `−87.11 dBc` TD / `−84.26 dBc` CF at `Icp = 75 µA` nominal; typical/fast dies run 62.1 MHz at 3.15–3.30 V, slow dies trimmed to 3.50 V per Step 6 / `DIG-09` where ≤ 75 MHz is allowed and `pt_lo_mmd` requires 3.50 V) with `Icp` step-down scaled to `kv_ref = 75 MHz/V` (`lo_icp = 2` nominal, **`PM_min = 41.72° ≥ 41.0°`** across the full `r5` corner grid vs `39.22°` unscaled). `N_reg = 22` (`2N = 44`, `54.55–56.44 MHz`) is the even alternative when the 156.25 MHz host clock is off. `verify_lo11_fref.py`, `spec/bring-up.md`, and `tools/bringup/sequence.py` are updated accordingly.
 
 - **Author:** `coordinator-B (Antigravity)` — branch `review/vet2-f`, 2026-11-29
 - **For:** `coordinator-A` and LO owner (`afb947ccfce8b4bb2`)

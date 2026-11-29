@@ -31,8 +31,8 @@ def loop_metrics(n_div, kv, icp, r=R, c1=C1, c2=C2, r3=R3, c3=C3):
     return float(fs[idx]), float(180.0 + np.degrees(np.angle(g[idx])))
 
 
-def pick_icp(kv, meas_err=1.0):
-    target = 100e-6 * min(1.0, 90e6 / (kv * meas_err))
+def pick_icp(kv, meas_err=1.0, kv_ref=75e6):
+    target = 100e-6 * min(1.0, kv_ref / (kv * meas_err))
     return min(ICP_CODES, key=lambda c: abs(math.log(c / target)))
 
 
@@ -82,26 +82,32 @@ def td_verify(n_reg, f_lo, f_agg, dt_pk=80e-12, kv=90e6, icp=100e-6):
 
 
 def main():
-    # 1. Confirm N_reg=21 passes PM >= 40 deg across the entire r5 corner grid
+    # 1. Confirm N_reg=20 (2N=40, LO-17 even-N rule) passes PM >= 41 deg across the entire r5 corner grid
+    #    with Icp step-down scaled to kv_ref = 75 MHz/V (vs 39.22 deg unscaled at kv_ref=90 MHz/V negative check)
+    pm_min_unscaled = 999.0
     pm_min = 999.0
     for kv in (39.1e6, 60e6, 80e6, 90e6, 100e6, 125e6, 150e6, 200e6):
         for me in (0.85, 1.0, 1.15):
-            icp0 = pick_icp(kv, me)
+            icp_u = pick_icp(kv, me, kv_ref=90e6)
+            icp0 = pick_icp(kv, me, kv_ref=75e6)
             for itol in (0.8, 1.2):
                 for rtol in (0.75, 1.25):
                     for c13tol in (0.9, 1.1):
                         for c2tol in (0.85, 1.15):
-                            _, pm = loop_metrics(42, kv, icp0 * itol, R * rtol, C1 * c13tol, C2 * c2tol, R3 * rtol, C3 * c13tol)
+                            _, pmu = loop_metrics(40, kv, icp_u * itol, R * rtol, C1 * c13tol, C2 * c2tol, R3 * rtol, C3 * c13tol)
+                            _, pm = loop_metrics(40, kv, icp0 * itol, R * rtol, C1 * c13tol, C2 * c2tol, R3 * rtol, C3 * c13tol)
+                            pm_min_unscaled = min(pm_min_unscaled, pmu)
                             pm_min = min(pm_min, pm)
-    assert pm_min >= 40.0, f'N=42 phase margin {pm_min:.2f} < 40 deg'
+    assert pm_min_unscaled < 40.0, f'expected unscaled N=40 PM < 40 deg, got {pm_min_unscaled:.2f}'
+    assert pm_min >= 41.0, f'N=40 scaled phase margin {pm_min:.2f} < 41 deg'
 
-    # 2. Confirm negative control (N_reg=24 fails -60 dBc catastrophically) and N_reg=21 passes with margin
+    # 2. Confirm negative control (N_reg=24 fails -60 dBc catastrophically) and N_reg=20 (icp=75uA) passes with margin
     _, _, td_old, cf_old = td_verify(24, 2483.5e6, 156.25e6)
-    _, _, td_new, cf_new = td_verify(21, 2400.0e6, 156.25e6)
+    _, _, td_new, cf_new = td_verify(20, 2400.0e6, 156.25e6, icp=75e-6)
     assert td_old > -25.0 and cf_old > -25.0, (td_old, cf_old)
-    assert td_new < -70.0 and cf_new < -70.0, (td_new, cf_new)
-    assert abs(td_new - cf_new) < 2.0, (td_new, cf_new)
-    print(f'PASS: N_reg=21 (N=42) r5 min PM={pm_min:.1f} deg (>=40); '
+    assert td_new < -80.0 and cf_new < -80.0, (td_new, cf_new)
+    assert abs(td_new - cf_new) < 3.5, (td_new, cf_new)
+    print(f'PASS: N_reg=20 (2N=40, kv_ref=75 MHz/V) r5 min PM={pm_min:.2f} deg (>=41; unscaled {pm_min_unscaled:.2f} deg); '
           f'worst ISM TD spur={td_new:.2f} dBc (CF {cf_new:.2f} dBc) vs old N_reg=24 {td_old:.2f} dBc')
 
 

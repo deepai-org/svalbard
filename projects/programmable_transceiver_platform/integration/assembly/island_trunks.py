@@ -516,6 +516,26 @@ def _plates(g, h):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped'); return
         own_v = g['ly'].cell(placed(n)[0]); vown = h['cell_m'](n, 'Via4')
         vr = ((pl['Metal4'] & (pl['Metal5'] + live[net]['Metal5'])) + (pl['Metal5'] & live[net]['Metal4']) + (pl['Metal5'] & L['vialand'])) - vown.sized(um(1.0))
+        # final guard (ace41429 hunk, pl-wired 2026-11-28; plan-rf25: a lo_vreg-side plate sat on lo_mmd's N0 pin): nothing of the plate
+        # within 0.7 um of any block metal that is not this pin's own net metal
+        winr = db.Region(L['bbox'].enlarged(um(200), um(200)))
+        for ln in LAYERS:
+            bm = db.Region()
+            for k2, b2 in h['blk_boxes'].items():
+                if k2 != 'digital' and b2.enlarged(um(201), um(201)).overlaps(L['bbox']): bm += h['cell_m'](k2, ln) & winr
+            forbid = (bm.merged() - L['same'][ln] - L['pinreg'][ln]).sized(um(0.7))
+            if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-um(0.3)).sized(um(0.3)).merged()
+        k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
+        k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))
+        for _ in range(10):
+            ov = (pl['Metal4'] & pl['Metal5']).sized(-um(0.5))
+            n5 = (k5 + pl['Metal5'].interacting(ov.interacting(k4))).merged(); n4 = (k4 + pl['Metal4'].interacting(ov.interacting(k5))).merged()
+            if n5.area() == k5.area() and n4.area() == k4.area(): break
+            k5, k4 = n5, n4
+        pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
+        if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
+            rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
+        vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3))
         for ln in LAYERS: pdn.shapes(LI[ln]).insert(pl[ln])
         nv = via_cells(vr, pdn)
         v3 = L['via3land'] & pl['Metal4']

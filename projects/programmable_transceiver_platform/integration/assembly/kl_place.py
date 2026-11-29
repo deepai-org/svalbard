@@ -1024,16 +1024,21 @@ def _slots(cell_, reg_):
     LA, LX = (um(32), um(14))
     A0, A1 = (bb_.bottom, bb_.top) if vert_ else (bb_.left, bb_.right)
     X0, X1 = (bb_.left, bb_.right) if vert_ else (bb_.bottom, bb_.top)
-    k_ = 0; x_ = X0 + um(10)
-    while x_ + um(2) <= X1:
-        a_ = A0 + um(10) + (um(16) if k_ % 2 else 0)
-        while a_ + um(20) <= A1:
+    # columns / rows spread evenly between the 10 um edge margins (plan-rf25e MSLOT5.1: a 36 um unslotted strip at the far edge
+    # of the even-pitch lattice): column pitch <= 14 um (>= 12: slot space 10 + width 2), row pitch 30-32 um (slot space >= 10)
+    spread = lambda a0, a1, pmax, pmin: [a0] if a1 <= a0 else [a0 + (a1 - a0) * i // n for i in range(n + 1)] if False else \
+        (lambda n: [a0 + (a1 - a0) * i // n for i in range(n + 1)])(max(1, min(-(-(a1 - a0) // pmax), (a1 - a0) // pmin)))
+    cols = spread(X0 + um(10), X1 - um(12), um(14), um(12))
+    rows = spread(A0 + um(10), A1 - um(30), um(32), um(30))
+    for k_, x_ in enumerate(cols):
+        x_ = x_ // 5 * 5
+        rr_ = rows if k_ % 2 == 0 else [r + (rows[1] - rows[0]) // 2 for r in rows[:-1]] if len(rows) > 1 else rows
+        for a_ in rr_:
+            a_ = a_ // 5 * 5
             b_ = db.Box(x_, a_, x_ + um(2), a_ + um(20)) if vert_ else db.Box(a_, x_, a_ + um(20), x_ + um(2))
             r_ = db.Region(b_)
             if (r_ - inner_).is_empty() and not (r_ & wide_).is_empty() and (r_ & v4_).is_empty() and (r_ & dont_).is_empty():
                 cell_.shapes(sl_).insert(b_); n_ += 1
-            a_ += LA
-        x_ += LX; k_ += 1
     return n_
 man['island_bars'] = []
 for bd in bars:

@@ -10,6 +10,9 @@ flo = float(sys.argv[5]) if len(sys.argv) > 5 else 2.44e9
 kv = float(sys.argv[6]) if len(sys.argv) > 6 else 90e6
 icp = float(sys.argv[7]) if len(sys.argv) > 7 else 100e-6
 Tp = 1.024e-6
+FIT_W = '/home/ubuntu/svalbard/.claude/worktrees/power-pincur/scratch/integration/m1-pdn/out/rf/droop_asbuilt_lo_mmd_all.txt'
+WF = np.loadtxt(FIT_W)                             # the waveform the fit run was driven with (mmd_droop 'all')
+vf = lambda t: np.interp(np.mod(t, Tp), WF[:, 0], WF[:, 1], period=Tp)
 v = lambda t: np.interp(np.mod(t, Tp), W[:, 0], W[:, 1], period=Tp)
 # --- fit e_k = a v(t_k - tau) + c  (the fit run starts the waveform at tset)
 te = np.array(res['t_edges_s']); f_in = res['f_in']; N = res['N']; ts = res['tset_s']
@@ -17,7 +20,7 @@ te = te[te > ts + 2e-9]
 k = np.round((te - te[0]) * f_in / N); e = te - te[0] - k * N / f_in
 best = None
 for tau in np.arange(0, 3e-9, 10e-12):
-    x = v(te - ts - tau); A = np.vstack([x, np.ones_like(x)]).T
+    x = vf(te - ts - tau); A = np.vstack([x, np.ones_like(x)]).T
     sol, r, *_ = np.linalg.lstsq(A, e, rcond=None); rr = np.sum((A @ sol - e) ** 2)
     if best is None or rr < best[0]: best = (rr, tau, sol[0], sol[1])
 rr, tau, a, c = best

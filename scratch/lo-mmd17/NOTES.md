@@ -105,3 +105,11 @@ harmonics of 78.125 MHz).  The worst spurs are high 78.125 MHz harmonics aliased
 2.05 MHz; the vet2-f single-tone plan (156.25 / 78.125 / 39.06 MHz only) misses them.  With 78.125 MHz harmonics every
 78 MHz, no integer N_reg keeps every alias out of the loop band across the channel plan: the fix is ripple (decap on
 RAIL_lod) or edge sensitivity, about 30 dB short.  Caveats: linear delay model, tt only, one waveform.
+spur.py fix: the edge fit must use the waveform the fit run was driven with (as-built 'all'); before the fix a candidate
+waveform was refit, which cancelled any scaling (as-built numbers above were unaffected).  v0/v1 table (power agent
+waveforms 061a40a2; hp = lines >= 20 MHz, lp = < 20 MHz, hpreg = hp with lo_vreg rejection 34/35 dB): spur/table_v0v1.txt.
+Worst dBc at f_ref 60.0 / 61.0 / 62.09 MHz:
+- v1 pess full: -35.6 / -40.4 / -31.9.
+- v1 pess, HF lines through a lo_vreg-class regulator: -70.6 / -78.6 / -66.9 (passes).
+- LF part (< 20 MHz, packet envelope incl. the wrap step of the 1.024 us window): -40 dBc at 0.98 MHz in every case.
+  It still fails, and needs the regulator's LF rejection or a periodic waveform to judge.

@@ -39,7 +39,9 @@ def one(c):
     ncyc = int(__import__('os').environ.get('NCYC', '6'))
     T = (ncyc + 1) * n / f + 8e-9
     td = T - (ncyc - 1) * n / f - 1e-9
-    extra = (f'.measure tran tfb when v(fb)={v / 2} td={td} rise=1\n'
+    extra = (f'.measure tran perl trig v(fb) val={v / 2} td={T - 5 * n / f - 1e-9} rise=1 targ v(fb) val={v / 2} td={T - 5 * n / f - 1e-9} rise=4\n'
+             f'.measure tran perl1 trig v(fb) val={v / 2} td={T - 5 * n / f - 1e-9} rise=1 targ v(fb) val={v / 2} td={T - 5 * n / f - 1e-9} rise=2\n'
+             f'.measure tran tfb when v(fb)={v / 2} td={td} rise=1\n'
              f'.measure tran tfbf when v(fb)={v / 2} td={td} fall=1\n'
              f'.measure tran trf trig v(fb) val={0.2 * v} td={td} rise=1 targ v(fb) val={0.8 * v} td={td} rise=1\n')
     deck = (rl.header(corner, temp) + rl.tb_mmd('mmd_rc.spice', f, n, v, amp, cm, ncyc)).replace('.option method=gear', '.option klu method=gear')   # KLU (fix/rc-wired-blocks): ~20x faster on R+C
@@ -48,10 +50,12 @@ def one(c):
         deck = deck.replace(f'VEN en 0 {v}\n', 'VEN en vdd 0\n' if START == 'ramp' else f'VEN en 0 PWL(0 0 30n 0 30.2n {v})\n')
     m = tf.ngspice(wd, 'mmd', deck + extra + '.end\n')
     nm = (m.get('per', 0) / 3) * f if m.get('per') else None
+    nl = (m.get('perl', 0) / 3) * f if m.get('perl') else None
+    nl1 = m.get('perl1', 0) * f if m.get('perl1') else None
     n1 = m.get('per1', 0) * f if m.get('per1') else None
     tfb = m.get('tfb')
     r = dict(run=run, tag=tag, corner=corner, temp_c=temp, vdd=v, f_in_hz=f, n_set=n, amp_v_per_leg=amp, cm_v=cm,
-             n_measured=nm, n_single=n1, fb_width_ns=m.get('wid', 0) * 1e9, idd_ma=-m.get('idd', math.nan) * 1e3,
+             n_measured=nm, n_single=n1, n_late3=nl, n_late1=nl1, fb_width_ns=m.get('wid', 0) * 1e9, idd_ma=-m.get('idd', math.nan) * 1e3,
              t_fb_s=tfb, t_fb_mod_2tin_ps=(math.fmod(tfb, 2 / f) * 1e12 if tfb else None), fb_rise_ps=(m.get('trf', math.nan) * 1e12),
              netlist_md5=md5, errors=m['_errors'][:3], expect=expect)
     r['pass'] = bool(nm and abs(nm - n) < 0.02 and n1 and abs(n1 - n) < 0.05)

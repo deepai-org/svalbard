@@ -85,3 +85,23 @@ cycles); edge drift reported separately.  Published r4 R+C tt 3.15: 44.26/44.23 
 ss 3.50 49.977/49.931 PASS (drift 0.07 cyc/period, 16-period confirmation run queued); ss 3.15 66.8 FAIL (trim rule);
 even ratio 40 tt 39.966/39.897, ss3.50 39.978/39.932 PASS.  r7b: all as before.  r7c: tt 51.33/52.00, ss3.50 48.00 FAIL.
 r7g (falling-edge G): tt 3.15 V 3.03 GHz ratio 42: N3 43.998 N1 43.995 = +2 cycle slip FAIL. Likely: G now samples M on the falling cell-B edge, so cell B's slow b-unit M latch must settle within the cell-B clock high time (2 VCO cycles): a new race. Per ruling: r7 stopped; v0 = r6b with N_reg even.
+r6b ratio 44 (N_reg 22): tt 43.966/43.896 22.9 mA, ss 3.50 V 43.979/43.937 21.9 mA: pass by count.
+r6b ff 22 C 3.35 V 3.044 GHz ratio 44: 43.999, 32.4 mA PASS (lod booking point).
+r6b 16-period run #1 invalid: tb_mmd measures from a fixed td (~41 ns) regardless of ncyc; mmd_bench now adds n_late3/n_late1 over the last 5 periods. Rerun r6b_s16.
+r6b ss 3.50 V 16-period run (late window, last 5 periods): N3 49.9767, N1 49.9302 = same as the early window: NOT settling drift. A correct divider cannot have a persistent non-integer mean period; open: FB waveform check (edge pattern / runts) running.
+FB waveform r6b ss 3.50 V ratio 50 (6 periods): periods 50.259 50.073 49.931 50.070 49.930 50.070 -> pairs sum to exactly 100.000: count CORRECT; FB edge alternates +-0.07 cycle (23 ps) on a 2-period pattern. The bench's 3-period average (odd count) reads 49.977: artifact. r6b ss 3.50 V PASS confirmed.
+
+## LO-11 FB-edge spur (r6b, closed-loop linear model; spur/spur.py)
+Fit run: r6b full R+C, tt 3.15 V, ratio 40 at 2.44 GHz (f_ref 61 MHz), as-built "all" RAIL_lod waveform, 16 FB periods
+(mmd_runs/fit_r6b_tt): periods 39.12-40.78 cycles, no slip; edge model e = a v(t - tau): a = -884 ps/V, tau = 1.71 ns,
+fit rms 54 ps of 111 ps edge rms (explains ~76 % of the variance).  Loop: loop_design r5 (R C1 C2 R3 C3, Icp 100 uA,
+Kv 90 MHz/V), phi_vco = Ntot 2 pi f_ref e(f) |G/(1+G)|.
+| f_ref (N_reg 20) | worst spur | offset | edge line |
+| 60.00 MHz | -35.3 dBc | 1.25 MHz | 8.4 ps |
+| 61.00 MHz | -37.3 dBc | 2.13 MHz | 18 ps |
+| 62.09 MHz | -28.4 dBc | 2.05 MHz | 46 ps |
+Waveform lines: 156.25 MHz 162 mV, 234.375 MHz 66 mV, 78.125 MHz 60 mV, 312.5 MHz 52 mV, 390.6 36, 468.75 33 ... (all
+harmonics of 78.125 MHz).  The worst spurs are high 78.125 MHz harmonics aliased to 1-2 MHz, e.g. 312.5 - 5 x 62.09 =
+2.05 MHz; the vet2-f single-tone plan (156.25 / 78.125 / 39.06 MHz only) misses them.  With 78.125 MHz harmonics every
+78 MHz, no integer N_reg keeps every alias out of the loop band across the channel plan: the fix is ripple (decap on
+RAIL_lod) or edge sensitivity, about 30 dB short.  Caveats: linear delay model, tt only, one waveform.

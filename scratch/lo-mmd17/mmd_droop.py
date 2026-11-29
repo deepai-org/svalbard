@@ -13,7 +13,7 @@ H = Path(__file__).resolve().parent
 NET = Path(sys.argv.pop(1)).resolve()
 WAV = Path('/home/ubuntu/svalbard/.claude/worktrees/power-pincur/scratch/integration/m1-pdn/out/rf')
 AMP = {'tt': (1.306, 1.46), 'ss': (1.085, 1.38)}   # per-leg amplitude / CM of the QVCO into the divider (rc_audit mmd cases)
-N = 50
+N = int(__import__('os').environ.get('MMD_N', '50'))
 tag, corner, vnom, f = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
 src = sys.argv[5]; dvss = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
 ncnt = int(sys.argv[7]) if len(sys.argv) > 7 else 6
@@ -37,7 +37,7 @@ else:
 body = rl.tb_mmd('lo_mmd.ext.spice', f, N, vnom, amp, cm, ncnt)
 body = body.replace(f'VDD vdd 0 {vnom}\n', vsrc + f'\nVSSS vss 0 {dvss}\n').replace(' fb vdd 0 pt_lo_mmd', ' fb vdd vss pt_lo_mmd')
 body = body.replace('CL fb 0 50f', 'CL fb vss 50f')
-body = body.split('.tran')[0] + f'.tran 2p {T}\n.control\nrun\nwrdata fb.txt v(fb,vss) v(vdd,vss)\n.endc\n.end\n'
+body = body.split('.tran')[0] + f'.save v(fb) v(vdd) v(vss)\n.tran 2p {T}\n.control\nrun\nwrdata fb.txt v(fb,vss) v(vdd,vss)\n.endc\n.end\n'
 assert 'VSSS' in body and ' fb vdd vss pt_lo_mmd' in body
 tf.ngspice(wd, 'mmd', rl.header(corner, temp).replace('.option method=gear', '.option klu method=gear') + body, timeout=20000)
 x = np.loadtxt(wd / 'fb.txt'); tt, fb, vd = x[:, 0], x[:, 1], x[:, 3]

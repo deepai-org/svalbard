@@ -11,7 +11,8 @@ module pt_host_physical(
  output wire h2d_clk,output wire[9:0]h2d_pin,input wire[9:0]d2h_pin,
  input wire d2h_clk_pin,d2h_oe,input wire[1:0]d2h_pdrv,input wire d2h_sl
 );
- gf180mcu_fd_io__in_c reset_pad(.PAD(RESET_N),.Y(rst_n),.PU(1'b0),.PD(1'b1),
+ // RESET_N: Schmitt in_s (global async reset, clocks por_path.ovr); same pins as in_c
+ gf180mcu_fd_io__in_s reset_pad(.PAD(RESET_N),.Y(rst_n),.PU(1'b0),.PD(1'b1),
   .DVDD(VDD_CORE),.DVSS(VSS_CORE),.VDD(VDD_CORE),.VSS(VSS_CORE));
  // SPI inputs (DT-11, 2026-11-13): Schmitt input on the two edge-sensitive pins (SCLK clocks, CS_N
  // asynchronously resets the bit counter), and pad pulls to the idle level so that a hi-Z or absent

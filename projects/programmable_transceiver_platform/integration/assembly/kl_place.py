@@ -1017,7 +1017,8 @@ def _slots(cell_, reg_):
     wide_ = reg_.sized(-um(14)).sized(um(14))
     if wide_.is_empty(): return 0
     bb_ = reg_.bbox(); vert_ = bb_.height() >= bb_.width()
-    v4_ = db.Region(cell_.begin_shapes_rec(VIA['Via4'])).merged().sized(um(0.2))
+    _sv4 = top.begin_shapes_rec(VIA['Via4']); _sv4.region = reg_.bbox()      # every Via4 under the bar (MSLOT5.8: blocks' and grid cuts too)
+    v4_ = (db.Region(cell_.begin_shapes_rec(VIA['Via4'])) + db.Region(_sv4)).merged().sized(um(0.2))
     ft_ = db.Region(top.begin_shapes_rec(ly.layer(75, 0))); dont_ = ((db.Region(top.begin_shapes_rec(LI['Metal4'])) & ft_).sized(um(5)) + db.Region(top.begin_shapes_rec(ly.layer(37, 0)))).sized(um(5))
     inner_ = reg_.sized(-um(10)); sl_ = ly.layer(81, 3); n_ = 0
     LA, LX = (um(32), um(14))

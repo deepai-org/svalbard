@@ -15,6 +15,11 @@ for view, net in (('conly', R / 'generated' / f'{blk}.ext.spice'), ('rc', rc)):
     if blk.startswith('rxmix'):
         out[view] = dict(nom=tb.rxmix_tran(w, 'ext', NOM, blk), real_tt=tb.rxmix_tran(w, 'ext', NOM, blk, lo=tb.LO_REAL['ext_best_1v16']),
                          real_ss=tb.rxmix_tran(w, 'ext', SS, blk, lo=tb.LO_REAL['cml_1v05']))
+    if blk.startswith('bbfilter'):
+        import characterize as ch
+        out[view] = dict(rx=tb.bbf_ac(w, 'ext', NOM, blk, tag='rx'),
+                         pga_lo=tb.bbf_ac(w, 'ext', NOM, blk, on=ch.pga_on(-6), tag='pgam6'),
+                         pga_hi=tb.bbf_ac(w, 'ext', NOM, blk, on=ch.pga_on(42), tag='pga42'))
     shutil.rmtree(w, ignore_errors=True)
     print(view, json.dumps(out[view], default=str)[:1200], flush=True)
 json.dump(out, open(X / 'bench.json', 'w'), indent=1, default=str)

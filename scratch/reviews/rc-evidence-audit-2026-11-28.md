@@ -319,3 +319,143 @@ moved behind one series R, 80 Ω (uniform drive) or 281 Ω (median per gate).
 
 **pt_lo_vreg passes LO-11 on the full R+C view including the extracted pass-gate R.** The gate R isolates the gate from
 the output slightly and gains about 1.3 dB at 78 MHz. No row filed.
+
+### term_buffer and the chain NF rerun (2026-11-29)
+**term_buffer (wired) loaded-DC bench.**
+- Setup:
+  - Bench: `pads/transmit_loaded_dc.py`, on the Oct-16 fixture `scratch/pad-tx-current-fixture.spice`.
+  - The published compact-array `buffer_compensated_flat` is swapped in as a C-only view and as an R+C view (diagnostic
+    recipe).
+  - Known answer: C-only reproduces the published 3.82 / 5.43 mV.
+
+| Case | C-only | R+C | Limit (spec/analog-architecture.json txpad termination_readiness) | Verdict |
+|---|---|---|---|---|
+| MAIN | 3.8 mV | 14.8 mV | 16.5 mV | pass, 1.7 mV margin |
+| MAIN+POST | 5.4 mV | **25.8 mV** | 16.5 mV | **FAIL** (WTX-12) |
+
+- Limit: the diagnostic recipe resists LOCAL_OUT / TOP / BOTTOM, but COMP and the bleed-resistor nodes remain
+  unresisted (Magic: no driver).
+
+**Chain NF** (`chain_rc.py`; LNA rext view, extpr, tt, LO as delivered):
+
+| Mixers | NF DSB | Gain 4 / 6 / 8.5 MHz |
+|---|---|---|
+| Published C-only | 6.27 dB | 31.1 / 30.5 / 29.7 dB |
+| R+C rxmix_i / rxmix_q | 6.27 dB | 28.7 / 27.2 / 25.1 dB |
+
+- NF is unchanged. The chain rows already miss ≤ 4.1 dB in the published evidence (RFR rows).
+- Gain falls 2.4 dB at 4 MHz and 4.6 dB at 8.5 MHz: the baseband roll-off moves in. That fits the 32 % lower mixer
+  bias current found in round 1.
+- No chain gain limit is stated in the rows, so there is no verdict on gain. It goes to the rf_rx chain owner as a
+  degraded figure.
+- IIP3 has not been rerun.
+
+### KLU default: known answers per deck family (2026-11-29)
+| Family | Case | Without KLU | With KLU | Time |
+|---|---|---|---|---|
+| timing / LO / run_loop / mmd | prescale ext 2.5 GHz /16 | 156.25 MHz, 1.9911 mA | identical | 58 / 59 s (small deck) |
+| pll_vreg | dc tt 3.25 V 7 mA | 2.9018859 V | identical | – |
+| rf_tx | rfdriver driver deck 0.3 V code 15 | 7.1 dBm, 59.8977 mA | identical | 6.0 / 5.9 s |
+| lo_vreg R+C AC (93k R) | ext.one tt | output table | identical (max Δ 1e-3 on dB) | 11 → 5 s |
+| wired_tx chain13 (s16 sanity, signal-R netlist, published C-only pad) | 40 ns ss pess. 3.125 Gb/s | TX_RUN 29.47 ns, gate 1.937, pad 0.614 Vpp, 51.8 mA | identical | **2621 → 847 s** |
+
+**Saved-state start (coordinator item c).** ngspice-47 `snsave` / `snload` works: an RC known answer resumed from a
+2 µs snapshot matches the full run to 0.6 µV. But a snapshot restores only the same circuit, so it saves time only for
+repeat runs of one netlist that share the first ~29 ns (rows that differ after TX_RUN). It cannot carry one netlist's
+ring start-up into another netlist's run. Not built further: KLU gives 3.1x on the chain deck with no change to the
+bench.
+
+### pt_wiredtx8 supply-resisted sanity (2026-11-29)
+Setup:
+- Bench: the s16 sanity deck (chain16.sanity, unchanged) with the fixed XPAD and KLU, run through the worktree overlay
+  (`/tmp` copy of s13 with this branch's chain13).
+- Corner: ss pess. 3.15 V, 3.125 Gb/s.
+- Pad: published C-only pad_txpad a16, trim code 8.
+
+| Netlist | TX_RUN | Gate Vpp | Pad Vpp | XE0 Vpp | Current | Run time |
+|---|---|---|---|---|---|---|
+| s16 fullfix16 (signal R, supplies ideal; old GDS 62e25b01) | 29.47 ns | 1.937 | 0.614 | 3.09 | 51.8 mA | 847 s |
+| this audit, supplies resisted (published GDS fc054a24, diag-equivalent recipe) | 30.15 ns | 1.902 | 0.599 | 3.02 | 50.3 mA | 1671 s |
+
+Supply R costs 2.4 % of pad swing and 3 % of current at this point. The supply mesh is not where pt_wiredtx8's
+margin goes. Its standards rows (WTX-08) remain unverified on any R+C view. The earlier no-KLU supply-R run was stopped
+after this result (it had not finished in 5 h).
+
+### pt_bbfilter_i with full R+C (2026-11-29)
+Setup:
+- Extraction: 12 628 R, 260/356 routed nets resisted, device identity with the C-only netlist passes.
+- Bench: `tb.bbf_ac`, unchanged, at tt 27 C 3.3 V.
+
+| Case | Metric | C-only | R+C | Limit | Verdict |
+|---|---|---|---|---|---|
+| RX, reset codes | DC gain / peak / peaking | −0.24 / 0.40 / 0.63 dB | −0.31 / 0.80 / **1.11 dB** | peaking ≤ 1 dB | **FAIL** (RFR-17) |
+| RX, reset codes | f3 dB | 13.75 MHz | 13.94 MHz | trimmed per part | – |
+| PGA −6 | DC gain | −6.15 dB | −6.17 dB | −6 ± 0.5 | pass |
+| PGA 42 | DC gain / peaking | 41.62 / 0.09 dB | 40.64 / 0.44 dB | 42 ± 0.5 / ≤ 1 dB | **gain −1.36 dB: miss** |
+| all | supply current | 5.22 mA | 3.27 mA (−37 %) | allocation 3.77 | bias point moves |
+
+The PGA top code misses its ±0.5 dB step target; it is listed under RFR-17. The bias currents of bbfilter (−37 %) and rxmix (−32 %)
+both fall by about a third once supply R is in, which points at IR in the mirror reference / VSS distribution rather
+than at a signal-path effect.
+
+### pt_refbuf with full R+C (2026-11-29)
+Setup:
+- Extraction: 519 R, 20/20 routed nets resisted, device identity passes.
+- Bench: `converters/benches.refbuf_deck`, unchanged, at tt.
+
+| Metric | C-only | R+C | Limit | Verdict |
+|---|---|---|---|---|
+| VREF settled | 0.99894 V | 0.99897 V | 0.98–1.02 | pass |
+| VREF avg under 0.42 mA load | 0.99851 V | 0.99588 V | 0.98–1.02 | pass |
+| VREF ripple under 1 mA × 3 ns pulses | 27.0 mV pp | 46.9 mV pp | not specified | degraded |
+| quiescent current | 0.553 mA | 0.525 mA | 2 (allocation 3) | pass |
+
+lo_ext joint3 R+C: tt mixer gain 21.36 (C-only) → 21.13 dB. The ss case is still running.
+
+### KLU rule (coordinator, 2026-11-29)
+- **Rule.** KLU stays the default. A deck whose operating point fails under KLU is rerun once without it, and the record
+  states the solver used.
+- **Implementation.** `timing_flow.ngspice` carries the rule: it detects "operating point could not be simulated",
+  "Timestep too small" or "Transient op failed", keeps the KLU log as `<name>.klu.log`, reruns without KLU and
+  returns `_solver`.
+- **Known answers.**
+  - Prescale: identical, `_solver` klu.
+  - The supply-resisted QVCO deck: OP fails under KLU, and the fallback converges.
+
+### QVCO, pll_ring and lo_ext with supply R (2026-11-29)
+**pt_lc_qvco5, RF cell `pt_lc_qvco_rf`.**
+- Method:
+  - The cell is extracted out of the published composite GDS. The composite itself is refused by rcx.py: IP/IN and QP/QN
+    are shorted through the tank spiral, so extresist would multi-count R.
+  - Diagnostic recipe, supplies resisted: 17 686 R, against 3 450 in the published rft9f netlist (tolerance 10, VSS /
+    VDD_I / VDD_Q ignored).
+  - Bench: `run_qvco_r5_ext.extremes`, unchanged, TT, band codes 0 / 15, driver `qvco_rc.py`.
+  - Ports are re-ordered to the published order; an earlier run with the extraction's own order had failed.
+  - Solver: the supply-resisted deck runs without KLU (KLU rule).
+
+| Netlist | Band 0, VTUNE 3.0 V: f / amp / Q−I / I | Band 15, VTUNE 0.3 V: f / amp / Q−I / I |
+|---|---|---|
+| Published rft9f (signal R only) | 2.971 GHz / 2.35 V / 80.4° / 17.4 mA | 2.080 GHz / 1.61 V / 83.6° / 18.2 mA |
+| Supplies resisted | 2.959 GHz / 2.11 V / 89.3° / 16.0 mA | 2.065 GHz / 1.33 V / 89.2° / 16.4 mA |
+
+- Limits: top ≥ 2.5 GHz, bottom ≤ 2.4 GHz, Q−I 80–100°.
+- **Pass.** Range and quadrature hold, and Q−I moves away from the 80° edge. Amplitude falls by 10–17 %.
+
+**pt_pll_ring, 810 MHz closed loop** (run_timing tb_pll_ring, gating case closed_810m, tt). R+C diagnostic recipe:
+7 344 R, 236/238 routed nets resisted.
+
+| View | Lock | N | VCTRL | Current | Port phase error max |
+|---|---|---|---|---|---|
+| C-only | locks | 16.0002 | 1.267 V | 10.5 mA | 13.2° |
+| Supplies resisted | locks | 16.0000 | 1.340 V | 9.6 mA | 12.9° |
+
+- **Pass** at tt. The ss / 3.15 V range limit (WRX-06, TIM-35) was not rerun.
+- The fix agent separately reports a reference spur from DN–VCTRL coupling (TIM-39).
+
+**pt_lo_ext, published mixer-gain bench** (joint3, extracted mixers snap3).
+- Known answer: C-only reproduces the published 21.36 / 20.24 dB.
+- With R+C:
+  - tt: 21.13 dB, I_VDD 19.1 → 17.9 mA.
+  - ss 3.15 V: 19.98 dB, I_VDD 14.7 → 14.0 mA.
+- Against the square-LO reference: tt about −1.4 dB (published −1.2), ss −1.76 dB (published −1.5).
+- No numeric limit is stated in the row: degraded by about 0.25 dB, no verdict.

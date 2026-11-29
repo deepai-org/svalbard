@@ -1,0 +1,143 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_i.gds",
+ "gds_sha256": "da9a4ba56b8dfe3f0b854445a26a7d8e53f1d2a114f2278bffbde5e882edf0f2",
+ "top": "pt_bbfilter_i",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 30.117,
+  "ground_c_after_pf": 6.855,
+  "ground_c_ref_pf": 6.855,
+  "coupling_pairs_added": 81,
+  "coupling_added_pf": 0.076,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 398,
+  "nets_with_r": 288,
+  "resistors": 12628,
+  "r_total_ohm": 112296387.4,
+  "coupling_pf": 12.043
+ },
+ "coverage_routed": {
+  "nets": 356,
+  "with_r": 260,
+  "without_r": [
+   [
+    311.9,
+    "XX1.XX1_nd"
+   ],
+   [
+    15.7,
+    "XX5.XX2_f0m"
+   ],
+   [
+    15.7,
+    "XX3.XX2_f0m"
+   ],
+   [
+    11.6,
+    "XX2.XX13_ocm"
+   ],
+   [
+    10.9,
+    "XX4.XX13_za"
+   ],
+   [
+    10.9,
+    "XX2.XX13_zb"
+   ],
+   [
+    10.9,
+    "XX1.XX14_za"
+   ],
+   [
+    10.9,
+    "XX1.XX14_ocm"
+   ],
+   [
+    8.8,
+    "XX1.XX14_zb"
+   ],
+   [
+    8.5,
+    "XX4.XX13_ocm"
+   ],
+   [
+    7.7,
+    "XX5.XX1_ocm"
+   ],
+   [
+    7.7,
+    "XX3.XX1_ocm"
+   ],
+   [
+    5.9,
+    "XX4.XX13_zb"
+   ],
+   [
+    5.4,
+    "XX2.XX13_za"
+   ],
+   [
+    4.6,
+    "XX2.XX14_f0m"
+   ],
+   [
+    4.1,
+    "XX6.r2_s9"
+   ],
+   [
+    4.0,
+    "XX5.XX1_zb"
+   ],
+   [
+    4.0,
+    "XX5.XX1_r4_s1"
+   ],
+   [
+    4.0,
+    "XX4.XX14_f0m"
+   ],
+   [
+    4.0,
+    "XX3.XX1_zb"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 369,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "gainc1_b",
+    0.0
+   ],
+   [
+    "XX1.XX1_m1",
+    0.0
+   ],
+   [
+    "XX1.XX16_c2",
+    0.0
+   ],
+   [
+    "XX2.XX15_f0",
+    0.0
+   ],
+   [
+    "XX2.XX15_c3",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": false
+}

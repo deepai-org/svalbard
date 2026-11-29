@@ -7,8 +7,8 @@
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
 
 **v0-specific assembly, macro, and silicon errata (`fpw-32`, `fp-wired 817bb1cb`):**
-1. **Core decap arrays (`PDN-02`, `PDN-15`):** `fpw-32` adds `a0a6633c`'s decap edge `Via3` hookup to connect the decap arrays; **possible residual opens — verify in LVS** (until LVS confirms full hookup, treat as-built core decap conservatively).
-2. **Router items (`fpw-32`):** Any residual router items triaged on `fpw-32` are accepted for v0 (exact count/summary recorded in the `fpw-32` signoff report upon release).
+1. **Core decap arrays (`PDN-02`, `PDN-15`):** `fpw-32` closes the decap edge opens (`VDD` 1 piece, `VSS` 2 pieces, no shorts in LVS); **only `decap_fix_04..07` (the fixed slot) still float** — all other decap arrays are connected.
+2. **Router status (`fpw-32`):** DRT `2` (`M5` spacing; route gate passes), LVS clean (`VDD` and `VSS` separate, no shorts).
 3. **`wired_on_ext` tied to `VSS`:** The power-good AND gate (`4e63a44e`) is not in the v0 digital macro, so `wired_on_ext` is hard-tied to `VSS` and the external `WIRED_ON` fallback enable is open/disabled in v0.
 4. **Round-4 RTL safety fixes absent from the v0 digital macro (`52a4db75`):** `PP-02`, `PP-04`, `PP-05`, `PP-07`, `PP-08`, `PP-10a`, and `refvcm` always-on are **not** in the v0 macro. Software and bring-up scripts **must** enforce them explicitly:
    - **`PP-07` (critical):** Clamp `idac2_source ≤ 16` in software (`31` scales all analog biases 3.1×).

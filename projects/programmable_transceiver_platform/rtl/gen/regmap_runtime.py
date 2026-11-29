@@ -120,9 +120,14 @@ def reset_config():
     return {f['name']: f['default'] for f in FIELDS}
 
 
+VIEW_CHIP = None   # set by chip_view(); None = the both-halves build (PT_CHIP 3)
+
+
 def chip_view(chip):
     """Turn the tables into the view of one chip ('rf' or 'wired'; split decision D4): a field whose `chips` list lacks
     the chip is not stored (reset 0, reads 0, writes accepted and ignored), as pt_regfile does with PT_CHIP."""
+    global VIEW_CHIP
+    VIEW_CHIP = chip
     for f in FIELDS:
         if chip not in f['chips']:
             f['absent'] = True
@@ -243,6 +248,14 @@ def outputs(active, pgood, fault, enable=0):
     for node in ATB_NODES:
         for bus in (0, 1):
             gate = node['island'] is None or (on[node['island']] and (pgood >> ISLANDS[node['island']]) & 1)
+            # PP-04: sense gating of island nodes on codes without an island (as gen_regfile writes the RTL)
+            if node['island'] is None and (node.get('sense_island') or node.get('sense_island_by_chip')):
+                g1 = lambda i: bool(on[i] and (pgood >> ISLANDS[i]) & 1)
+                if node.get('sense_island'):
+                    gate = g1(node['sense_island'])
+                else:
+                    sc = node['sense_island_by_chip']
+                    gate = g1(sc[VIEW_CHIP]) if VIEW_CHIP in sc else (g1(sc['rf']) or g1(sc['wired']))
             if bus == 0 and node.get('force_island'):     # OBS-17: trunk force gated by the island it feeds
                 k = node['force_island']
                 gate = bool(on[k] and (pgood >> ISLANDS[k]) & 1) or bool(node.get('force_or') and active[node['force_or']] & 1)

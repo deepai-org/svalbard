@@ -35,7 +35,7 @@ ly.write('/run/chip/pt_chip_top.gds')
 PL = json.load(open('/run/place.json')); PADS = json.load(open('/run/pads.json'))
 man = dict(top='pt_chip_top', instances=[])
 for n, b in PL['blocks'].items():
-    man['instances'].append(dict(name=n, master=b['master'], cell=b['master'], trans=b['trans'], kind=b['kind'], bbox=b['bbox'], in_conn=b['in_conn']))
+    man['instances'].append(dict(name=n, master=b['master'], cell=b.get('cell', b['master']), trans=b['trans'], kind=b['kind'], bbox=b['bbox'], in_conn=b['in_conn']))
 for n, v in PADS['pads'].items():
     man['instances'].append(dict(name=n, master=v['master'], cell=v['master'], trans=v['trans'], kind='published', bbox=v['bbox'], in_conn=True))
 # provider ring cells of the conn's provider instances (host, debug_pads, pad_por_bypass, atb*_io, supply pads), one per bond

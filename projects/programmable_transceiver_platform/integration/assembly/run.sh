@@ -16,7 +16,7 @@ for S in $STAGES; do
     floorplan) echo "   floorplan: $([ "${PLAN_FP:-1}" = 1 ] && echo "plan fp_plan/${CHIP}_place.json" || echo "packer (PLAN_FP=0)")"; nice -n 10 python3 "$A/floorplan.py" "$CHIP" | grep -v '^pass2' | cut -c1-600 ;;
     place)     "$A/tool.sh" "$CHIP" -c 2 python3 /asm/kl_place.py > "$RUN/place.log" 2>&1; head -2 "$RUN/place.log" | cut -c1-600 ;;
     preroute)  bash "$A/preroute.sh" "$CHIP" ;;      # pre-route in-context DRC windows + supply check (minutes; preroute.sh)
-    lint)      bash "$A/tool.sh" $CHIP python3 /asm/pdn_live.py && python3 "$A/place_lint.py" "$RUN" ;;      # pre-route placement lint (also the first step of route)
+    lint)      bash "$A/tool.sh" $CHIP python3 /asm/pdn_live.py && bash "$A/tool.sh" $CHIP python3 /asm/check_devices.py && python3 "$A/place_lint.py" "$RUN" ;;      # pre-route placement lint (also the first step of route)
     route)     python3 "$A/place_lint.py" "$RUN" > "$RUN/place_lint.log" 2>&1 || { tail -12 "$RUN/place_lint.log"; echo "place lint failed: no route (PLACE_LINT=0 overrides)"; [ "${PLACE_LINT:-1}" = 0 ] || exit 1; }
                rm -f "$RUN"/route/{routed.def,groute.def,drt.rpt,congestion.rpt,unreachable.txt}; touch "$RUN/route/unreachable.txt"
                for k in 1 2 3 4 5 6; do      # pin-access passes: every pin without an access point is taken off its net (reported)
@@ -34,6 +34,7 @@ for S in $STAGES; do
     report)    python3 "$A/report.py" "$CHIP" > "$RUN/report.log"; head -30 "$RUN/report.log" ;;
     drc)       "$A/../signoff/drc/run_all.sh" chip/pt_chip_top.gds pt_chip_top chip live 2 ;;
     lvs)       python3 "$A/../signoff/lvs/gen_netlist.py" "$RUN/lvs/pt_chip_top.ref.spice" --chip "$CHIP" 2>/dev/null || { mkdir -p "$RUN/lvs"; python3 "$A/../signoff/lvs/gen_netlist.py" "$RUN/lvs/pt_chip_top.ref.spice" --chip "$CHIP"; }
+               python3 "$A/lvs_decap.py" "$RUN/lvs/pt_chip_top.ref.spice" "$RUN/chip/manifest.json" || exit 1
                "$A/../signoff/kl.sh" -c 2 lvs/top_lvs.py -rd gds=chip/pt_chip_top.gds -rd top=pt_chip_top -rd ref=lvs/pt_chip_top.ref.spice -rd chip=$CHIP \
                  -rd out=lvs/chip -rd manifest=chip/manifest.json -rd flatten=retained_provider_ring,pt_pdn,pt_direct_land,pt_antdiode,pt_antdiode_s,pt_top_wiring,pt_island_bar,VIA_* > "$RUN/lvs/lvs.log" 2>&1 || true
                tail -5 "$RUN/lvs/lvs.log"
@@ -41,7 +42,8 @@ for S in $STAGES; do
                grep -o "macro supply [A-Z ]*OPEN\|macro supply OK" "$RUN/place.log" || echo "macro supply: NOT CHECKED (rerun place)"
                PS=0; "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_padsup.py > "$RUN/lvs/padsup.log" 2>&1 || PS=$?; tail -1 "$RUN/lvs/padsup.log"
                CC=0; python3 "$A/check_conn.py" "$CHIP" || CC=$?      # the connectivity gate fails the lvs stage (KH-1..3)
-               [ $PS -eq 0 ] && [ $CC -eq 0 ] || exit 1 ;;      # pad supply gate (check_padsup.py) fails it too
+               DV=0; "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_devices.py chip/pt_chip_top.gds > "$RUN/lvs/devices.log" 2>&1 || DV=$?; tail -1 "$RUN/lvs/devices.log"      # no empty block cells (decap placeholders, 2026-11-29)
+               [ $PS -eq 0 ] && [ $CC -eq 0 ] && [ $DV -eq 0 ] || exit 1 ;;      # pad supply gate (check_padsup.py) fails it too
     check)     python3 "$A/check_conn.py" "$CHIP" ;;      # connectivity gate (KH-1..3): unwired macro / pad core pins, non-port single-pin nets, unbound LVS instances
     fill)      "$A/../signoff/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds      # "rf" = the fill keep-out set (common.NO_OVER blocks), not the chip: used for both chips
                "$A/../signoff/drc/run_drc.sh" fill/rf_filled.gds pt_chip_top density chip_filled_density live 2 ;;

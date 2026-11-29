@@ -5,7 +5,8 @@
 # GDS and already carries the template's seal ring and the four gf180mcu_ws_ip__* ID cells). This script does not
 # write into the run dir. Steps:
 #   1. copy chip/pt_chip_top.gds (+ manifest.json) into the release work dir
-#   2. fill with the shuttle PDK fill scripts (signoff/fill/run_fill.sh, keep-out set rf)
+#   2. fill (signoff/fill/run_fill.sh, keep-out set rf) with the fill scripts of PDK 2fdf40d, the PDK precheck 1.8.1
+#      pins (its Poly2 fill avoids block-prefilled COMP dummy; the 792ef67 scripts gave 309 DCF.5 on fpw-29)
 #   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
 #      (default 1.8.1: scratch/integration/signoff-run/pc181 with PC_SHELL=signoff-devshell-181;
 #      PC_ENV=.../pc PC_SHELL=signoff-devshell gives 1.7.4)
@@ -17,13 +18,13 @@
 # Exit 0 only if the precheck passes; a failing candidate goes to release/<chip>/failed-<date>/ (no GDS kept).
 # Heavy jobs: fill (2 threads) then precheck (4 threads), one at a time.  Env: RELEASE_DIR (default <repo>/scratch/release).
 set -u -o pipefail
-[ $# -eq 2 ] || { sed -n 2,16p "$0"; exit 2; }
+[ $# -eq 2 ] || { sed -n 2,17p "$0"; exit 2; }
 CHIP=${1#pt_}; RUN=$(realpath "$2")
 case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
 HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
 DATA=$(git -C "$ROOT" worktree list --porcelain | head -1 | sed 's/^worktree //')     # main checkout: PDK trees, scratch
 export PC_ENV=${PC_ENV:-$DATA/scratch/integration/signoff-run/pc181} PC_SHELL=${PC_SHELL:-signoff-devshell-181}
-export PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/signoff-gap/precheck/pdk_792ef67}
+export PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/pdk-latest/fill-2fdf40d}   # scripts/ = fill scripts of PDK 2fdf40d
 export OMP_NUM_THREADS=1
 REL=${RELEASE_DIR:-$DATA/scratch/release}/pt_$CHIP
 G=$RUN/chip/pt_chip_top.gds

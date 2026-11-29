@@ -21,6 +21,12 @@ META = dict(
                   'Pad-bank resistance/matching: owned and extracted by analog/pads',
                   'TERM_VCM driver is a 1.75k/1k divider (636 ohm Thevenin) with ~1.8 pF: sets DC CM for AC-coupled '
                   'or self-biased sources; it cannot absorb DC common-mode current of a DC-coupled source (use diff mode)']),
+    usb_gndsw=dict(
+        key=[('on', 'ron_ohm', 'pad_usb TERM_VCM pin -> VSS grid < 3 ohm at 17.8 mA, incl. 0.3 ohm route allowance'),
+             ('off', 'ileak', 'off leakage < 1 uA at 3.63 V')],
+        atb=['TERM_VCM through pt_termination (ATB tap there)'], status=[], clocks=[],
+        routes=[('wire_board_termination', 'pass', 'TERM_GND_EN low (divider mode) opens the switch; see termination')],
+        excluded=['Passive cell: no supply pin; the safe cases are its off-state leakage at 3.63 V (case off)']),
     rxlevel=dict(
         key=[('bbm', 'bbm_gap_byp_to_div_ns', 'break-before-make gap > 0'),
              ('bbm', 'bbm_gap_div_to_byp_ns', 'break-before-make gap > 0'),

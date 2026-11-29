@@ -36,6 +36,9 @@ SD_MARGIN = MARGIN     # nets protected only by a driver's (finite) diffusion, k
 DIFF_KEEP = 1.2        # diode diffusion to any PCell bbox (implants, wells, guard rings)
 METAL_SPACE = 0.32     # stack metal to any foreign metal of the same layer
 DIODE_SPACE = 1.0      # diode diffusion to another antenna diode (implants 0.16 each side + NP.2 0.4)
+PW_ENC = 0.3           # LVPWELL ('pwell') drawn over each diode and its tap (PAD-17 / WRX-24, 2026-11-28): the KLayout
+                       # GF180 LVS deck extracts diode_nd2ps_03v3 only with N in DIODE_MK and P = LVPWELL contact; without
+                       # it the diode is invisible to read-back LVS
 TAP_REACH = 15.0       # DF.14_LV: an NCOMP needs a substrate tap within 20 um; every keepout (guard-
                        # ringed PCell / tapped macro) carries taps, so stay within 15 um of one
 
@@ -141,6 +144,9 @@ def plan(requests, painted, keepouts, step=0.1, taps=None):
             placed.append(dict(net=rq['net'], placed=False, area_wanted=rq['area']))
             continue
         x, y, top, stack = done
+        dx = [r_ for r_ in stack if r_[0] in ('ndiode', 'psubdiff')]
+        stack = stack + [('pwell', min(r_[1] for r_ in dx) - PW_ENC, min(r_[2] for r_ in dx) - PW_ENC,
+                          max(r_[3] for r_ in dx) + PW_ENC, max(r_[4] for r_ in dx) + PW_ENC)]
         for l, *r in stack:
             by_layer.setdefault(l, []).append(tuple(r))
             cmds += [f'box values {r[0]:.3f} {r[1]:.3f} {r[2]:.3f} {r[3]:.3f}', f'paint {l}']

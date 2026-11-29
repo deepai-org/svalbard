@@ -80,7 +80,7 @@ ISL_ADJ = []
 # trunks carry them. ISL_CLUSTER=1 turns the pulls back on.
 try:
     if os.environ.get('ISL_CLUSTER') != '1': raise KeyError('island clustering off')
-    _iw = json.load(open(C.P+'/spec/budgets/power-budget.json'))['instance_worst_ma'][chip]
+    _iw = json.load(open(C.TP+'/spec/budgets/power-budget.json'))['instance_worst_ma'][chip]
     _sw = {}
     for n, i in inst0.items():
         if i['master'].startswith('isw'):
@@ -136,6 +136,9 @@ for bk, ms in C.GROUP_BOOK.get(chip, {}).items():
         x += w+4
 blocks['digital'] = dict(master='pt_digital_macro', rect=F['fixed']['digital'], rot=False, in_conn=True, gds=False)
 reserves = {n: r for n, r in F['fixed'].items() if n != 'digital' and not n.startswith(('fix_', 'bar_', 'decapslot', 'decapplan_'))}
+if PLAN:
+    for _k, _r in PLAN.get('reserve_trim', {}).items():      # plan-side narrowing of a die-fit reserve (per chip, <chip>_place.json)
+        if _k in reserves: reserves[_k] = list(_r)
 if PLAN: reserves.pop('lo_legs_rsv', None)      # die-fit's external-LO leg reserve became a Metal1-3 blockage under the plan macro's SE corner pins
 if 'digital' in MARGIN:      # the macro channel stays free in the second pass too (MACRO_CHAN)
     _r = fixed_rects()['fix_digital']; _b = blocks['digital']['rect']

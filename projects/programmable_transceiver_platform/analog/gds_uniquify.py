@@ -41,12 +41,12 @@ print('UNIQUIFY ' + json.dumps(dict(top=top.name, renamed=len(ren))))
 def uniquify(gds, top, prefix=None, new_top=None):
     """Rename every cell under `top` in `gds` to `<prefix or top>__<name>`; returns {top, renamed}."""
     gds = Path(gds).resolve()
-    script = gds.parent / '.gds_uniquify.py'
+    script = gds.parent / f'.gds_uniquify_{gds.stem}.py'    # per GDS: parallel publishes share the directory
     script.write_text(_INNER)
     try:
         r = subprocess.run(['docker', 'run', '--rm', '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}',
                             '-v', f'{gds.parent}:/g', '--entrypoint', '/foss/tools/klayout/klayout', IMAGE,
-                            '-b', '-r', '/g/.gds_uniquify.py', '-rd', f'fname={gds.name}', '-rd', f'topname={top}',
+                            '-b', '-r', f'/g/{script.name}', '-rd', f'fname={gds.name}', '-rd', f'topname={top}',
                             '-rd', f'prefix={prefix or top}', '-rd', f'newtop={new_top or ""}'],
                            capture_output=True, text=True, timeout=600)
     finally:

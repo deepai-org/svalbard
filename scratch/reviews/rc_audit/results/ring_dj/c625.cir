@@ -1,0 +1,312 @@
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.temp 27
+.option klu method=gear reltol=1e-3
+.param vth=1.65
+.include pll_ring.ext.spice
+VDD vdd 0 3.3
+VEN en 0 pwl(0 0 2n 0 2.1n 3.3)
+IB vdd ibias 10u
+VREF ref 0 pulse(0 3.3 0 100p 100p 1.2700000000000001e-08 2.56e-08)
+VPRE pre 0 1.16
+VPC pc 0 pwl(0 3.3 8e-07 3.3 8.009999999999999e-07 0)
+SPRE vctrl pre pc 0 swpre
+.model swpre sw vt=1.65 vh=0.1 ron=50 roff=1e12
+VN4 n4 0 0
+VN8 n8 0 0
+VHOLD hold 0 0
+VN5 n5 0 0
+VN10 n10 0 0
+VFT kp0 0 0
+X1 ref en n4 n8 hold ibias ph0 ph1 ph2 ph3 ph4 ph5 ph6 ph7 lock fbck refo vctrl n5 n10 kp0 kp0 kp0 kp0 kp0 kp0 kp0 kp0 kp0 kp0 kp0 vdd vdd 0 pt_pll_ring
+CRO refo 0 20f
+CP0 ph0 0 20f
+CP1 ph1 0 20f
+CP2 ph2 0 20f
+CP3 ph3 0 20f
+CP4 ph4 0 20f
+CP5 ph5 0 20f
+CP6 ph6 0 20f
+CP7 ph7 0 20f
+.tran 2p 2e-06
+.measure tran per_vco trig v(ph0) val={vth} td=1.9342e-06 rise=1 targ v(ph0) val={vth} td=1.9342e-06 rise=33
+.measure tran per_fb trig v(fbck) val={vth} td=1.7055999999999998e-06 rise=1 targ v(fbck) val={vth} td=1.7055999999999998e-06 rise=11
+.measure tran t0_1 when v(ph0)=1.65 rise=1 td=1.9342e-06
+.measure tran t0_2 when v(ph0)=1.65 rise=2 td=1.9342e-06
+.measure tran t0_3 when v(ph0)=1.65 rise=3 td=1.9342e-06
+.measure tran t0_4 when v(ph0)=1.65 rise=4 td=1.9342e-06
+.measure tran t0_5 when v(ph0)=1.65 rise=5 td=1.9342e-06
+.measure tran t0_6 when v(ph0)=1.65 rise=6 td=1.9342e-06
+.measure tran t0_7 when v(ph0)=1.65 rise=7 td=1.9342e-06
+.measure tran t0_8 when v(ph0)=1.65 rise=8 td=1.9342e-06
+.measure tran t0_9 when v(ph0)=1.65 rise=9 td=1.9342e-06
+.measure tran t0_10 when v(ph0)=1.65 rise=10 td=1.9342e-06
+.measure tran t0_11 when v(ph0)=1.65 rise=11 td=1.9342e-06
+.measure tran t0_12 when v(ph0)=1.65 rise=12 td=1.9342e-06
+.measure tran t0_13 when v(ph0)=1.65 rise=13 td=1.9342e-06
+.measure tran t0_14 when v(ph0)=1.65 rise=14 td=1.9342e-06
+.measure tran t0_15 when v(ph0)=1.65 rise=15 td=1.9342e-06
+.measure tran t0_16 when v(ph0)=1.65 rise=16 td=1.9342e-06
+.measure tran t0_17 when v(ph0)=1.65 rise=17 td=1.9342e-06
+.measure tran t0_18 when v(ph0)=1.65 rise=18 td=1.9342e-06
+.measure tran t0_19 when v(ph0)=1.65 rise=19 td=1.9342e-06
+.measure tran t0_20 when v(ph0)=1.65 rise=20 td=1.9342e-06
+.measure tran t0_21 when v(ph0)=1.65 rise=21 td=1.9342e-06
+.measure tran t0_22 when v(ph0)=1.65 rise=22 td=1.9342e-06
+.measure tran t0_23 when v(ph0)=1.65 rise=23 td=1.9342e-06
+.measure tran t0_24 when v(ph0)=1.65 rise=24 td=1.9342e-06
+.measure tran t0_25 when v(ph0)=1.65 rise=25 td=1.9342e-06
+.measure tran t0_26 when v(ph0)=1.65 rise=26 td=1.9342e-06
+.measure tran t0_27 when v(ph0)=1.65 rise=27 td=1.9342e-06
+.measure tran t0_28 when v(ph0)=1.65 rise=28 td=1.9342e-06
+.measure tran t0_29 when v(ph0)=1.65 rise=29 td=1.9342e-06
+.measure tran t0_30 when v(ph0)=1.65 rise=30 td=1.9342e-06
+.measure tran t0_31 when v(ph0)=1.65 rise=31 td=1.9342e-06
+.measure tran t0_32 when v(ph0)=1.65 rise=32 td=1.9342e-06
+.measure tran t1_1 when v(ph1)=1.65 rise=1 td=1.9342e-06
+.measure tran t1_2 when v(ph1)=1.65 rise=2 td=1.9342e-06
+.measure tran t1_3 when v(ph1)=1.65 rise=3 td=1.9342e-06
+.measure tran t1_4 when v(ph1)=1.65 rise=4 td=1.9342e-06
+.measure tran t1_5 when v(ph1)=1.65 rise=5 td=1.9342e-06
+.measure tran t1_6 when v(ph1)=1.65 rise=6 td=1.9342e-06
+.measure tran t1_7 when v(ph1)=1.65 rise=7 td=1.9342e-06
+.measure tran t1_8 when v(ph1)=1.65 rise=8 td=1.9342e-06
+.measure tran t1_9 when v(ph1)=1.65 rise=9 td=1.9342e-06
+.measure tran t1_10 when v(ph1)=1.65 rise=10 td=1.9342e-06
+.measure tran t1_11 when v(ph1)=1.65 rise=11 td=1.9342e-06
+.measure tran t1_12 when v(ph1)=1.65 rise=12 td=1.9342e-06
+.measure tran t1_13 when v(ph1)=1.65 rise=13 td=1.9342e-06
+.measure tran t1_14 when v(ph1)=1.65 rise=14 td=1.9342e-06
+.measure tran t1_15 when v(ph1)=1.65 rise=15 td=1.9342e-06
+.measure tran t1_16 when v(ph1)=1.65 rise=16 td=1.9342e-06
+.measure tran t1_17 when v(ph1)=1.65 rise=17 td=1.9342e-06
+.measure tran t1_18 when v(ph1)=1.65 rise=18 td=1.9342e-06
+.measure tran t1_19 when v(ph1)=1.65 rise=19 td=1.9342e-06
+.measure tran t1_20 when v(ph1)=1.65 rise=20 td=1.9342e-06
+.measure tran t1_21 when v(ph1)=1.65 rise=21 td=1.9342e-06
+.measure tran t1_22 when v(ph1)=1.65 rise=22 td=1.9342e-06
+.measure tran t1_23 when v(ph1)=1.65 rise=23 td=1.9342e-06
+.measure tran t1_24 when v(ph1)=1.65 rise=24 td=1.9342e-06
+.measure tran t1_25 when v(ph1)=1.65 rise=25 td=1.9342e-06
+.measure tran t1_26 when v(ph1)=1.65 rise=26 td=1.9342e-06
+.measure tran t1_27 when v(ph1)=1.65 rise=27 td=1.9342e-06
+.measure tran t1_28 when v(ph1)=1.65 rise=28 td=1.9342e-06
+.measure tran t1_29 when v(ph1)=1.65 rise=29 td=1.9342e-06
+.measure tran t1_30 when v(ph1)=1.65 rise=30 td=1.9342e-06
+.measure tran t1_31 when v(ph1)=1.65 rise=31 td=1.9342e-06
+.measure tran t1_32 when v(ph1)=1.65 rise=32 td=1.9342e-06
+.measure tran t2_1 when v(ph2)=1.65 rise=1 td=1.9342e-06
+.measure tran t2_2 when v(ph2)=1.65 rise=2 td=1.9342e-06
+.measure tran t2_3 when v(ph2)=1.65 rise=3 td=1.9342e-06
+.measure tran t2_4 when v(ph2)=1.65 rise=4 td=1.9342e-06
+.measure tran t2_5 when v(ph2)=1.65 rise=5 td=1.9342e-06
+.measure tran t2_6 when v(ph2)=1.65 rise=6 td=1.9342e-06
+.measure tran t2_7 when v(ph2)=1.65 rise=7 td=1.9342e-06
+.measure tran t2_8 when v(ph2)=1.65 rise=8 td=1.9342e-06
+.measure tran t2_9 when v(ph2)=1.65 rise=9 td=1.9342e-06
+.measure tran t2_10 when v(ph2)=1.65 rise=10 td=1.9342e-06
+.measure tran t2_11 when v(ph2)=1.65 rise=11 td=1.9342e-06
+.measure tran t2_12 when v(ph2)=1.65 rise=12 td=1.9342e-06
+.measure tran t2_13 when v(ph2)=1.65 rise=13 td=1.9342e-06
+.measure tran t2_14 when v(ph2)=1.65 rise=14 td=1.9342e-06
+.measure tran t2_15 when v(ph2)=1.65 rise=15 td=1.9342e-06
+.measure tran t2_16 when v(ph2)=1.65 rise=16 td=1.9342e-06
+.measure tran t2_17 when v(ph2)=1.65 rise=17 td=1.9342e-06
+.measure tran t2_18 when v(ph2)=1.65 rise=18 td=1.9342e-06
+.measure tran t2_19 when v(ph2)=1.65 rise=19 td=1.9342e-06
+.measure tran t2_20 when v(ph2)=1.65 rise=20 td=1.9342e-06
+.measure tran t2_21 when v(ph2)=1.65 rise=21 td=1.9342e-06
+.measure tran t2_22 when v(ph2)=1.65 rise=22 td=1.9342e-06
+.measure tran t2_23 when v(ph2)=1.65 rise=23 td=1.9342e-06
+.measure tran t2_24 when v(ph2)=1.65 rise=24 td=1.9342e-06
+.measure tran t2_25 when v(ph2)=1.65 rise=25 td=1.9342e-06
+.measure tran t2_26 when v(ph2)=1.65 rise=26 td=1.9342e-06
+.measure tran t2_27 when v(ph2)=1.65 rise=27 td=1.9342e-06
+.measure tran t2_28 when v(ph2)=1.65 rise=28 td=1.9342e-06
+.measure tran t2_29 when v(ph2)=1.65 rise=29 td=1.9342e-06
+.measure tran t2_30 when v(ph2)=1.65 rise=30 td=1.9342e-06
+.measure tran t2_31 when v(ph2)=1.65 rise=31 td=1.9342e-06
+.measure tran t2_32 when v(ph2)=1.65 rise=32 td=1.9342e-06
+.measure tran t3_1 when v(ph3)=1.65 rise=1 td=1.9342e-06
+.measure tran t3_2 when v(ph3)=1.65 rise=2 td=1.9342e-06
+.measure tran t3_3 when v(ph3)=1.65 rise=3 td=1.9342e-06
+.measure tran t3_4 when v(ph3)=1.65 rise=4 td=1.9342e-06
+.measure tran t3_5 when v(ph3)=1.65 rise=5 td=1.9342e-06
+.measure tran t3_6 when v(ph3)=1.65 rise=6 td=1.9342e-06
+.measure tran t3_7 when v(ph3)=1.65 rise=7 td=1.9342e-06
+.measure tran t3_8 when v(ph3)=1.65 rise=8 td=1.9342e-06
+.measure tran t3_9 when v(ph3)=1.65 rise=9 td=1.9342e-06
+.measure tran t3_10 when v(ph3)=1.65 rise=10 td=1.9342e-06
+.measure tran t3_11 when v(ph3)=1.65 rise=11 td=1.9342e-06
+.measure tran t3_12 when v(ph3)=1.65 rise=12 td=1.9342e-06
+.measure tran t3_13 when v(ph3)=1.65 rise=13 td=1.9342e-06
+.measure tran t3_14 when v(ph3)=1.65 rise=14 td=1.9342e-06
+.measure tran t3_15 when v(ph3)=1.65 rise=15 td=1.9342e-06
+.measure tran t3_16 when v(ph3)=1.65 rise=16 td=1.9342e-06
+.measure tran t3_17 when v(ph3)=1.65 rise=17 td=1.9342e-06
+.measure tran t3_18 when v(ph3)=1.65 rise=18 td=1.9342e-06
+.measure tran t3_19 when v(ph3)=1.65 rise=19 td=1.9342e-06
+.measure tran t3_20 when v(ph3)=1.65 rise=20 td=1.9342e-06
+.measure tran t3_21 when v(ph3)=1.65 rise=21 td=1.9342e-06
+.measure tran t3_22 when v(ph3)=1.65 rise=22 td=1.9342e-06
+.measure tran t3_23 when v(ph3)=1.65 rise=23 td=1.9342e-06
+.measure tran t3_24 when v(ph3)=1.65 rise=24 td=1.9342e-06
+.measure tran t3_25 when v(ph3)=1.65 rise=25 td=1.9342e-06
+.measure tran t3_26 when v(ph3)=1.65 rise=26 td=1.9342e-06
+.measure tran t3_27 when v(ph3)=1.65 rise=27 td=1.9342e-06
+.measure tran t3_28 when v(ph3)=1.65 rise=28 td=1.9342e-06
+.measure tran t3_29 when v(ph3)=1.65 rise=29 td=1.9342e-06
+.measure tran t3_30 when v(ph3)=1.65 rise=30 td=1.9342e-06
+.measure tran t3_31 when v(ph3)=1.65 rise=31 td=1.9342e-06
+.measure tran t3_32 when v(ph3)=1.65 rise=32 td=1.9342e-06
+.measure tran t4_1 when v(ph4)=1.65 rise=1 td=1.9342e-06
+.measure tran t4_2 when v(ph4)=1.65 rise=2 td=1.9342e-06
+.measure tran t4_3 when v(ph4)=1.65 rise=3 td=1.9342e-06
+.measure tran t4_4 when v(ph4)=1.65 rise=4 td=1.9342e-06
+.measure tran t4_5 when v(ph4)=1.65 rise=5 td=1.9342e-06
+.measure tran t4_6 when v(ph4)=1.65 rise=6 td=1.9342e-06
+.measure tran t4_7 when v(ph4)=1.65 rise=7 td=1.9342e-06
+.measure tran t4_8 when v(ph4)=1.65 rise=8 td=1.9342e-06
+.measure tran t4_9 when v(ph4)=1.65 rise=9 td=1.9342e-06
+.measure tran t4_10 when v(ph4)=1.65 rise=10 td=1.9342e-06
+.measure tran t4_11 when v(ph4)=1.65 rise=11 td=1.9342e-06
+.measure tran t4_12 when v(ph4)=1.65 rise=12 td=1.9342e-06
+.measure tran t4_13 when v(ph4)=1.65 rise=13 td=1.9342e-06
+.measure tran t4_14 when v(ph4)=1.65 rise=14 td=1.9342e-06
+.measure tran t4_15 when v(ph4)=1.65 rise=15 td=1.9342e-06
+.measure tran t4_16 when v(ph4)=1.65 rise=16 td=1.9342e-06
+.measure tran t4_17 when v(ph4)=1.65 rise=17 td=1.9342e-06
+.measure tran t4_18 when v(ph4)=1.65 rise=18 td=1.9342e-06
+.measure tran t4_19 when v(ph4)=1.65 rise=19 td=1.9342e-06
+.measure tran t4_20 when v(ph4)=1.65 rise=20 td=1.9342e-06
+.measure tran t4_21 when v(ph4)=1.65 rise=21 td=1.9342e-06
+.measure tran t4_22 when v(ph4)=1.65 rise=22 td=1.9342e-06
+.measure tran t4_23 when v(ph4)=1.65 rise=23 td=1.9342e-06
+.measure tran t4_24 when v(ph4)=1.65 rise=24 td=1.9342e-06
+.measure tran t4_25 when v(ph4)=1.65 rise=25 td=1.9342e-06
+.measure tran t4_26 when v(ph4)=1.65 rise=26 td=1.9342e-06
+.measure tran t4_27 when v(ph4)=1.65 rise=27 td=1.9342e-06
+.measure tran t4_28 when v(ph4)=1.65 rise=28 td=1.9342e-06
+.measure tran t4_29 when v(ph4)=1.65 rise=29 td=1.9342e-06
+.measure tran t4_30 when v(ph4)=1.65 rise=30 td=1.9342e-06
+.measure tran t4_31 when v(ph4)=1.65 rise=31 td=1.9342e-06
+.measure tran t4_32 when v(ph4)=1.65 rise=32 td=1.9342e-06
+.measure tran t5_1 when v(ph5)=1.65 rise=1 td=1.9342e-06
+.measure tran t5_2 when v(ph5)=1.65 rise=2 td=1.9342e-06
+.measure tran t5_3 when v(ph5)=1.65 rise=3 td=1.9342e-06
+.measure tran t5_4 when v(ph5)=1.65 rise=4 td=1.9342e-06
+.measure tran t5_5 when v(ph5)=1.65 rise=5 td=1.9342e-06
+.measure tran t5_6 when v(ph5)=1.65 rise=6 td=1.9342e-06
+.measure tran t5_7 when v(ph5)=1.65 rise=7 td=1.9342e-06
+.measure tran t5_8 when v(ph5)=1.65 rise=8 td=1.9342e-06
+.measure tran t5_9 when v(ph5)=1.65 rise=9 td=1.9342e-06
+.measure tran t5_10 when v(ph5)=1.65 rise=10 td=1.9342e-06
+.measure tran t5_11 when v(ph5)=1.65 rise=11 td=1.9342e-06
+.measure tran t5_12 when v(ph5)=1.65 rise=12 td=1.9342e-06
+.measure tran t5_13 when v(ph5)=1.65 rise=13 td=1.9342e-06
+.measure tran t5_14 when v(ph5)=1.65 rise=14 td=1.9342e-06
+.measure tran t5_15 when v(ph5)=1.65 rise=15 td=1.9342e-06
+.measure tran t5_16 when v(ph5)=1.65 rise=16 td=1.9342e-06
+.measure tran t5_17 when v(ph5)=1.65 rise=17 td=1.9342e-06
+.measure tran t5_18 when v(ph5)=1.65 rise=18 td=1.9342e-06
+.measure tran t5_19 when v(ph5)=1.65 rise=19 td=1.9342e-06
+.measure tran t5_20 when v(ph5)=1.65 rise=20 td=1.9342e-06
+.measure tran t5_21 when v(ph5)=1.65 rise=21 td=1.9342e-06
+.measure tran t5_22 when v(ph5)=1.65 rise=22 td=1.9342e-06
+.measure tran t5_23 when v(ph5)=1.65 rise=23 td=1.9342e-06
+.measure tran t5_24 when v(ph5)=1.65 rise=24 td=1.9342e-06
+.measure tran t5_25 when v(ph5)=1.65 rise=25 td=1.9342e-06
+.measure tran t5_26 when v(ph5)=1.65 rise=26 td=1.9342e-06
+.measure tran t5_27 when v(ph5)=1.65 rise=27 td=1.9342e-06
+.measure tran t5_28 when v(ph5)=1.65 rise=28 td=1.9342e-06
+.measure tran t5_29 when v(ph5)=1.65 rise=29 td=1.9342e-06
+.measure tran t5_30 when v(ph5)=1.65 rise=30 td=1.9342e-06
+.measure tran t5_31 when v(ph5)=1.65 rise=31 td=1.9342e-06
+.measure tran t5_32 when v(ph5)=1.65 rise=32 td=1.9342e-06
+.measure tran t6_1 when v(ph6)=1.65 rise=1 td=1.9342e-06
+.measure tran t6_2 when v(ph6)=1.65 rise=2 td=1.9342e-06
+.measure tran t6_3 when v(ph6)=1.65 rise=3 td=1.9342e-06
+.measure tran t6_4 when v(ph6)=1.65 rise=4 td=1.9342e-06
+.measure tran t6_5 when v(ph6)=1.65 rise=5 td=1.9342e-06
+.measure tran t6_6 when v(ph6)=1.65 rise=6 td=1.9342e-06
+.measure tran t6_7 when v(ph6)=1.65 rise=7 td=1.9342e-06
+.measure tran t6_8 when v(ph6)=1.65 rise=8 td=1.9342e-06
+.measure tran t6_9 when v(ph6)=1.65 rise=9 td=1.9342e-06
+.measure tran t6_10 when v(ph6)=1.65 rise=10 td=1.9342e-06
+.measure tran t6_11 when v(ph6)=1.65 rise=11 td=1.9342e-06
+.measure tran t6_12 when v(ph6)=1.65 rise=12 td=1.9342e-06
+.measure tran t6_13 when v(ph6)=1.65 rise=13 td=1.9342e-06
+.measure tran t6_14 when v(ph6)=1.65 rise=14 td=1.9342e-06
+.measure tran t6_15 when v(ph6)=1.65 rise=15 td=1.9342e-06
+.measure tran t6_16 when v(ph6)=1.65 rise=16 td=1.9342e-06
+.measure tran t6_17 when v(ph6)=1.65 rise=17 td=1.9342e-06
+.measure tran t6_18 when v(ph6)=1.65 rise=18 td=1.9342e-06
+.measure tran t6_19 when v(ph6)=1.65 rise=19 td=1.9342e-06
+.measure tran t6_20 when v(ph6)=1.65 rise=20 td=1.9342e-06
+.measure tran t6_21 when v(ph6)=1.65 rise=21 td=1.9342e-06
+.measure tran t6_22 when v(ph6)=1.65 rise=22 td=1.9342e-06
+.measure tran t6_23 when v(ph6)=1.65 rise=23 td=1.9342e-06
+.measure tran t6_24 when v(ph6)=1.65 rise=24 td=1.9342e-06
+.measure tran t6_25 when v(ph6)=1.65 rise=25 td=1.9342e-06
+.measure tran t6_26 when v(ph6)=1.65 rise=26 td=1.9342e-06
+.measure tran t6_27 when v(ph6)=1.65 rise=27 td=1.9342e-06
+.measure tran t6_28 when v(ph6)=1.65 rise=28 td=1.9342e-06
+.measure tran t6_29 when v(ph6)=1.65 rise=29 td=1.9342e-06
+.measure tran t6_30 when v(ph6)=1.65 rise=30 td=1.9342e-06
+.measure tran t6_31 when v(ph6)=1.65 rise=31 td=1.9342e-06
+.measure tran t6_32 when v(ph6)=1.65 rise=32 td=1.9342e-06
+.measure tran t7_1 when v(ph7)=1.65 rise=1 td=1.9342e-06
+.measure tran t7_2 when v(ph7)=1.65 rise=2 td=1.9342e-06
+.measure tran t7_3 when v(ph7)=1.65 rise=3 td=1.9342e-06
+.measure tran t7_4 when v(ph7)=1.65 rise=4 td=1.9342e-06
+.measure tran t7_5 when v(ph7)=1.65 rise=5 td=1.9342e-06
+.measure tran t7_6 when v(ph7)=1.65 rise=6 td=1.9342e-06
+.measure tran t7_7 when v(ph7)=1.65 rise=7 td=1.9342e-06
+.measure tran t7_8 when v(ph7)=1.65 rise=8 td=1.9342e-06
+.measure tran t7_9 when v(ph7)=1.65 rise=9 td=1.9342e-06
+.measure tran t7_10 when v(ph7)=1.65 rise=10 td=1.9342e-06
+.measure tran t7_11 when v(ph7)=1.65 rise=11 td=1.9342e-06
+.measure tran t7_12 when v(ph7)=1.65 rise=12 td=1.9342e-06
+.measure tran t7_13 when v(ph7)=1.65 rise=13 td=1.9342e-06
+.measure tran t7_14 when v(ph7)=1.65 rise=14 td=1.9342e-06
+.measure tran t7_15 when v(ph7)=1.65 rise=15 td=1.9342e-06
+.measure tran t7_16 when v(ph7)=1.65 rise=16 td=1.9342e-06
+.measure tran t7_17 when v(ph7)=1.65 rise=17 td=1.9342e-06
+.measure tran t7_18 when v(ph7)=1.65 rise=18 td=1.9342e-06
+.measure tran t7_19 when v(ph7)=1.65 rise=19 td=1.9342e-06
+.measure tran t7_20 when v(ph7)=1.65 rise=20 td=1.9342e-06
+.measure tran t7_21 when v(ph7)=1.65 rise=21 td=1.9342e-06
+.measure tran t7_22 when v(ph7)=1.65 rise=22 td=1.9342e-06
+.measure tran t7_23 when v(ph7)=1.65 rise=23 td=1.9342e-06
+.measure tran t7_24 when v(ph7)=1.65 rise=24 td=1.9342e-06
+.measure tran t7_25 when v(ph7)=1.65 rise=25 td=1.9342e-06
+.measure tran t7_26 when v(ph7)=1.65 rise=26 td=1.9342e-06
+.measure tran t7_27 when v(ph7)=1.65 rise=27 td=1.9342e-06
+.measure tran t7_28 when v(ph7)=1.65 rise=28 td=1.9342e-06
+.measure tran t7_29 when v(ph7)=1.65 rise=29 td=1.9342e-06
+.measure tran t7_30 when v(ph7)=1.65 rise=30 td=1.9342e-06
+.measure tran t7_31 when v(ph7)=1.65 rise=31 td=1.9342e-06
+.measure tran t7_32 when v(ph7)=1.65 rise=32 td=1.9342e-06
+.measure tran ion avg i(VDD) from=1.9699999999999998e-06 to=2e-06
+.measure tran vc_end avg v(vctrl) from=1.9e-06 to=2e-06
+.measure tran vc_pp pp v(vctrl) from=1.9e-06 to=2e-06
+.measure tran lock_end find v(lock) at=2e-06
+.measure tran vct1 find v(vctrl) at=2e-07
+.measure tran vct2 find v(vctrl) at=4e-07
+.measure tran vct3 find v(vctrl) at=6e-07
+.measure tran vct4 find v(vctrl) at=8e-07
+.measure tran vct5 find v(vctrl) at=1e-06
+.measure tran vct6 find v(vctrl) at=1.2e-06
+.measure tran vct7 find v(vctrl) at=1.4e-06
+.measure tran vct8 find v(vctrl) at=1.6e-06
+.measure tran vct9 find v(vctrl) at=1.8000000000000001e-06
+.measure tran vct10 find v(vctrl) at=2e-06
+.save v(ph0) v(vctrl) v(fbck) v(ref)
+.control
+set wr_singlescale
+run
+wrdata /w/ph.txt v(ph0) v(vctrl) v(ref)
+.endc
+.end

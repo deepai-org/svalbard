@@ -1,0 +1,8 @@
+wired_tx fast cells: publish-time LVPWELL step (verification/diode_lvpwell_fix.py, the pads rule) on the published GDS (generator chain not rerun):
+  pt_wiredtx8: fc054a240e53 -> 773cc44c9821
+  wtx_ser8d: 9b4e81db64a3 -> e5d2a83c0c19
+  wtx_serq4: e835e3ab1cfa -> 0f3ea49aca95
+  wtx_serq8: 779ac0f4bfc9 -> cf326d846df8
+  wtx_serq4c: 262999674f38 -> d0cdb328badd
+  diode_lvpwell_check: all PASS; KLayout DRC/antenna unchanged vs the published GDS (pt_wiredtx8 antenna 62 = ANT.16 x62 before and after; wtx_serq4 main 45 before and after; wtx_ser8d, wtx_serq8, wtx_serq4c clean before and after)
+  KLayout read-back LVS pt_wiredtx8: the 39 diodes now extract (layout 39 / reference 39); the netlists still do not match, as before the step (flat: child-pin label merging; deep: subcircuit mismatch): pre-existing, not from INT-37

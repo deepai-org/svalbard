@@ -22,4 +22,14 @@ for l in open(sys.argv[1]).read().replace('\n+', ' ').splitlines():
         continue
     else:
         out.append(l)
-open(sys.argv[2], 'w').write('\n'.join(out) + '\n')
+# duplicate .subckt definitions (netgen keeps the first; KLayout refuses): keep the first of each name
+seen, res, skip = set(), [], False
+for l in out:
+    t = l.split()
+    if t and t[0].lower() == '.subckt':
+        skip = t[1].lower() in seen; seen.add(t[1].lower())
+    if not skip:
+        res.append(l)
+    if t and t[0].lower() == '.ends':
+        skip = False
+open(sys.argv[2], 'w').write('\n'.join(res) + '\n')

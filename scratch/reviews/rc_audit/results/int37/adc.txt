@@ -1,0 +1,4 @@
+converters ADCs: publish-time LVPWELL step (diode_lvpwell_fix.py) on the published GDS (35 diodes each):
+  pt_adc_i: c418cbe154fd -> 6fb6d992c6d9; KLayout DRC/antenna 0 before and after; diode_lvpwell_check PASS; read-back LVS (the block's own lvs_readback.py: Magic 8.3.678 read-back + netgen vs lvs_ref + PDK stdcells) Circuits match uniquely, negative controls fail as required (adc_i-lvs-readback.json)
+  pt_adc_q: fbd7c307d2f8 -> 2c7051afe0b9; KLayout DRC/antenna 0 before and after; diode_lvpwell_check PASS; read-back LVS (the block's own lvs_readback.py: Magic 8.3.678 read-back + netgen vs lvs_ref + PDK stdcells) Circuits match uniquely, negative controls fail as required (adc_q-lvs-readback.json)
+  KLayout-deck read-back of the ADCs does not match before or after the step (macro / stdcell netlist form; KLayout extracts 35/35 diodes after it, 0 before): not used for these blocks

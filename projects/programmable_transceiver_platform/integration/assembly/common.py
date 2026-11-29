@@ -219,7 +219,7 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 # plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck
 # minimum-size diode (pt_antdiode_s, 0.9 x 0.9 um n+, ~1.2 fF) on excluded clock / status nets, gate ends only: net -> driver
 # instance (coordinator 2026-11-28: LO_FB, WIRE_CK allowed; LO_VTDET allowed because DET is an inverter output, driven)
-ANT_SMALL = {'LO_FB': 'lo_mmd', 'WIRE_CK': 'clockmux', 'LO_VTDET': 'lo_vtdet', 'CDRPH[0]': 'pll_cdr'}      # CDRPH[0]: v0 pt_wired fpw-30 10 x ANT.16_i_ANT.5 (ratio 452.8, gate 5.6 um2, no diode; min-size diode at each gate end)
+ANT_SMALL = {'LO_FB': 'lo_mmd', 'WIRE_CK': 'clockmux', 'LO_VTDET': 'lo_vtdet', 'CDRPH[0]': 'pll_cdr', 'WRX_DW[8]': 'wrx_cap', 'WRX_EW[8]': 'wrx_cap'}      # WRX_DW[8] / WRX_EW[8]: fpw-31 ANT.16_ii_ANT.3 at the macro pins wire_rx_word[8] / wire_rx_edge[8] (their length-rule diode sat at the wrx_cap driver end); CDRPH[0]: v0 pt_wired fpw-30 10 x ANT.16_i_ANT.5 (ratio 452.8, gate 5.6 um2, no diode; min-size diode at each gate end)
 ANT_DIODE_LEN = float(os.environ.get('ANT_DIODE_LEN', '600'))
 # never by the length rule (coordinator 2026-11-27: a diode is a few fF and leaks at hot corners): RF / LO / baseband signal
 # pairs, bias and reference nodes, ATB measurement nets, VCO / loop-filter nodes, CDR phases and forwarded clocks.

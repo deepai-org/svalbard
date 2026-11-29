@@ -303,7 +303,6 @@ def generate(work, cell, ports, devices, rows=None, max_row_width=160.0, image=D
       'pin_metal' 4: signal ports labelled on Metal4 (Via4 from the trunk end) at the top edge instead of Metal5 (ASM-12);
       'pin_w' um: Metal4 pin width with pin_metal 4 (default 0.4);
       'm5_bars' [(net, x0, x1)]: full-height Metal5 bars of a power net with Via4 arrays on its tracks;
-      'pin_at' {net: x}: power port label at x (e.g. the centre of its m5_bars bar) instead of its first strap;
       'port_antenna_um' um: antenna diode on every gate-only port net, sized for that much top-level Metal5;
       'trunk_row'  {net: row}: the net's trunk is placed at the median of its pin columns in that row (default: all rows);
       'trunk_at'   {net: [devices]}: the net's trunk is placed at the mean x of the named devices' centres;
@@ -650,18 +649,17 @@ def generate(work, cell, ports, devices, rows=None, max_row_width=160.0, image=D
         L.vwire('metal5', xx, lo, hi, net_width.get(n, TRUNK_SIG_W))
     # em['m5_bars'] = [(net, x0, x1)]: full-height Metal5 supply bars of a power net with Via4 arrays (0.56 um pitch) on
     # every power track of that net they cross (wide trunks, e.g. 10 um VSS bars) -- WT46
-    bp_ = (em or {}).get('bar_pitch', 0.56)     # em['bar_pitch']: Via4 pitch on the bars (V4.2b: >= 0.62 in large arrays)
     for n_, xa_, xb_ in (em or {}).get('m5_bars', ()):
         L.net = n_
         L.rect('metal5', xa_, 0.0, xb_, top - 0.5)
-        nx_ = int((xb_ - xa_ - 0.44) / bp_ + 1e-9) + 1
+        nx_ = int((xb_ - xa_ - 0.44) / 0.56 + 1e-9) + 1
         for (ri_, net_), ty_ in tracks.items():
             if net_ != n_:
                 continue
-            ky_ = max(1, int((pwr_w(ri_) - 0.44) / bp_ + 1e-9) + 1)
+            ky_ = max(1, int((pwr_w(ri_) - 0.44) / 0.56 + 1e-9) + 1)
             for ix_ in range(nx_):
                 for iy_ in range(ky_):
-                    L.via(snap((xa_ + xb_) / 2 + (ix_ - (nx_ - 1) / 2) * bp_), snap(ty_ + (iy_ - (ky_ - 1) / 2) * bp_), 4, 5)
+                    L.via(snap((xa_ + xb_) / 2 + (ix_ - (nx_ - 1) / 2) * 0.56), snap(ty_ + (iy_ - (ky_ - 1) / 2) * 0.56), 4, 5)
     L.net = None
     # --- antenna diodes (KLayout ANT.16): gate-only nets with long M3-M5 get an N+/Psub diode
     #     under their own M4/M5 wire.  Placed diodes are added to the LVS reference by the caller
@@ -709,8 +707,7 @@ def generate(work, cell, ports, devices, rows=None, max_row_width=160.0, image=D
     L.cmds += dcmds
     for i, prt in enumerate(ports, 1):
         if prt in power_nets:
-            # em['pin_at'] {net: x}: label the power port at x (e.g. on its m5_bars bar) instead of on its first strap
-            xx = (em or {}).get('pin_at', {}).get(prt, next(sx for n, sx in straps if n == prt))
+            xx = next(sx for n, sx in straps if n == prt)
         else:
             xx = trunk_x[prt]
         pm = 'metal5'

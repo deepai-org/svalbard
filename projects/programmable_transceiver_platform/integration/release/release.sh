@@ -20,7 +20,7 @@ set -u -o pipefail
 [ $# -eq 2 ] || { sed -n 2,16p "$0"; exit 2; }
 CHIP=${1#pt_}; RUN=$(realpath "$2")
 case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
-HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../.." && pwd)
+HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
 DATA=$(git -C "$ROOT" worktree list --porcelain | head -1 | sed 's/^worktree //')     # main checkout: PDK trees, scratch
 export PC_ENV=${PC_ENV:-$DATA/scratch/integration/signoff-run/pc181} PC_SHELL=${PC_SHELL:-signoff-devshell-181}
 export PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/signoff-gap/precheck/pdk_792ef67}

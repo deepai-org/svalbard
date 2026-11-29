@@ -295,9 +295,9 @@ inst atb1_leaf39 atb_leaf_s core
 
 # Supply / ground bonds on free signal sites (D12; bond_map.txt gives the site and the reason of each). Provider supply
 # cell at a signal site (demand master until the pads owner confirms it: D-SPLIT-SUPSITE); no COB capacitor on these fingers.
-inst pad_xvss_{0:8} prov_supply_sig chip
+inst pad_xvss_{0:6} prov_supply_sig chip
   PAD~VSS
-inst pad_xvdd_{0:1} prov_supply_sig chip
+inst pad_xvdd_{0:3} prov_supply_sig chip      # pad_xvdd_2 / _3 at bidir[22] / [25] (were pad_xvss_7 / _8): same polarity as pt_wired there (BRD-02, coordinator 2026-11-29)
   PAD~VDD
 # INT-04 (coordinator 2026-11-28): per-chip leaves (were NODE~VDD / VSS / VCM_MASTER in common.conn)
 inst atb1_leaf6 atb_leaf_s core

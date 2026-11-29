@@ -8,8 +8,8 @@
  "sha256": {
   "combined.gds": "5f5a48f76be82a9a6432356599fe231bbaea93a23cd5679326510ea2c29118a7",
   "physical.spice": "02b0fd76d187a686e5f518ba2e8b70449ef881d92a7d9c0809af64bf0213f5e8",
-  "physical-r-typ.spice": "73d0ef6da503b60df767b351a0d477ca82d0c3e07112d88c9f0c744491fc1b97",
-  "physical-r-high.spice": "9a97caa72bfe1535037cd5e3edc579ab2b77cb94b52cb229e8d471098204c3a4",
+  "physical-r-typ.spice": "14de7097a00e5286ae7cead59d9c683b5b0859f2f19214b65e069088db6eefc3",
+  "physical-r-high.spice": "6ae2089e5fa2c61582986bf7c934fd876a97f24f0e074cf4c1ecfba688e233a3",
   "physical-r-typ-rail.spice": "b6405faec37bf93e4db7065d1b75f3954e96cabd706d2184a0700987d80665b4",
   "physical-r-high-rail.spice": "dacd08e9143a61bc3d01bb73b9cf739cb1704b9a566d0343e9fd6bc4919d5c37",
   "lvs-reference.spice": "c6141f8e0d33e53dd44b48c57b12e74c1959500d71f45e3c5dbf7873725fa3b1",
@@ -146,6 +146,13 @@
    "b7_negctrl_M4": 38329.16
   },
   "fs_series_resistor": "ppolyf_s r_width=12u r_length=21u (L/W=1.75 ~ 12.25 ohm, PL.10 12.0 mA DC >= 10.5 mA RMS)",
-  "not_rerun": "physical-r-*.spice R-extracted views and HBM/CDM transient sims remain from b7 (same L/W=1.75 FS resistor; TERM_VCM slot R delta <5%)"
+  "esd_hbm_2kv_high": "10/10 PASS: worst MOS 5.648 V nfet_06v0 (P+N), 0 over limit, MIM 5.027 V, site fwd 4.012 mA/um (b7: 5.649 V)",
+  "esd_cdm_2a_high": "10/10 PASS: worst MOS 7.651 V nfet_06v0 (P+N), 0 over limit, MIM 0.973 V, site fwd 6.070 mA/um (b7: 7.658 V)",
+  "esd_hbm_2kv_typ": "10/10 PASS: worst MOS 5.128 V nfet_06v0 (P+N), 0 over limit, MIM 4.522 V, site fwd 3.866 mA/um (b7: 5.129 V)",
+  "esd_cdm_2a_typ": "10/10 PASS: worst MOS 6.892 V nfet_06v0 (P+N), 0 over limit, MIM 0.769 V, site fwd 5.853 mA/um (b7: 6.897 V)",
+  "esd_known_answer_b7": "ka_b7rh (ngspice-47): HBM 5.649 V / CDM 7.658 V (exact 4-digit match to published b7)",
+  "esd_negative_control": "b8rh_nosite (--strip-site): HBM 76.783 V (128 over limit) / CDM 61.682 V (132 over limit) \u2014 FAIL as required",
+  "published_to_data_checkout": true,
+  "not_rerun": "physical-r-*-rail.spice under-rail C variants and USB HS eye/RL remain from b7 (TERM_VCM/FS_R are outside the bond-site rail band)"
  }
 }

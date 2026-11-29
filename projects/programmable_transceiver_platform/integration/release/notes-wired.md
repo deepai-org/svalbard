@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_wired` v0 — `fpw-31`, `fp-wired 5a6e8f43`)
+## Summary for bring-up (`pt_wired` v0 — `fpw-32`, `fp-wired 28e7d6a3`)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Boot over SPI first; keep `host_word_clk ≤ 120 MHz` until the die is trimmed** (`DIG-08/09`).
@@ -6,9 +6,9 @@
 - **Use the separate, keyed `pt_wired` test board (`BP-5a`).** Never cross-mate a `pt_wired` COB carrier onto a `pt_rf` test board (extra `VDD` contacts `27, 47, 50` and `VSS` contacts `12, 13, 15, 17, 26, 57`).
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
 
-**v0-specific assembly, macro, and silicon errata (`fpw-31`, `fp-wired 5a6e8f43`):**
-1. **Core decap arrays floating (`PDN-02`, `PDN-15`):** The core decap arrays are present in `fpw-31` layout but **floating (opens; harmless, `~0 nF` effective core decap)**, so real on-die decap is block-internal only in v0 (real connected core decap hookup is queued for v1).
-2. **Five router items under triage (`fpw-31`):** Five remaining router items from `fpw-31` are accepted/triaged for v0 (detail updated from `fpw-31` signoff report upon release).
+**v0-specific assembly, macro, and silicon errata (`fpw-32`, `fp-wired 28e7d6a3`):**
+1. **Core decap arrays (`PDN-02`, `PDN-15`):** `fpw-32` adds `a0a6633c`'s decap edge `Via3` hookup to connect the decap arrays; **possible residual opens — verify in LVS** (until LVS confirms full hookup, treat as-built core decap conservatively).
+2. **Router items (`fpw-32`):** Any residual router items triaged on `fpw-32` are accepted for v0 (exact count/summary recorded in the `fpw-32` signoff report upon release).
 3. **`wired_on_ext` tied to `VSS`:** The power-good AND gate (`4e63a44e`) is not in the v0 digital macro, so `wired_on_ext` is hard-tied to `VSS` and the external `WIRED_ON` fallback enable is open/disabled in v0.
 4. **Round-4 RTL safety fixes absent from the v0 digital macro (`52a4db75`):** `PP-02`, `PP-04`, `PP-05`, `PP-07`, `PP-08`, `PP-10a`, and `refvcm` always-on are **not** in the v0 macro. Software and bring-up scripts **must** enforce them explicitly:
    - **`PP-07` (critical):** Clamp `idac2_source ≤ 16` in software (`31` scales all analog biases 3.1×).

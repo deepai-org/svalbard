@@ -276,9 +276,23 @@ def build(g, mode='trunks'):
             for n_, L_ in loads.items():
                 if man['blocks'].get(n_, {}).get('master') not in C.NO_OVER: continue
                 bb_ = L_['bbox']; ring_ = db.Region(bb_.enlarged(um(8), um(8))) - db.Region(bb_.enlarged(um(halo_), um(halo_)))
+                # router access to the load's other pins stays free: a window 3 um round each, run 8 um out of the block (t18-h2.5:
+                # trunk at 2.5 um squeezed TXLO_* / BBI_TX_P access on lo_txbuf / txmix_i north edges, 10 spacing + shorts)
+                m_ = man['blocks'][n_]['master']; t_ = db.Trans.from_s(man['blocks'][n_]['trans']); o_ = MJ[m_].get('origin', [0, 0])
+                acc_ = db.Region()
+                for q_, lst_ in MJ[m_].get('pins', {}).items():
+                    if q_ == L_['pin']: continue
+                    for l_, r_ in lst_:
+                        pb_ = t_*db.Box(um(r_[0]+o_[0]), um(r_[1]+o_[1]), um(r_[2]+o_[0]), um(r_[3]+o_[1]))
+                        aw_ = float(g['os'].environ.get('TRUNK_ACC', '1.5')); ao_ = 5.0
+                        acc_.insert(pb_.enlarged(um(aw_), um(aw_)))
+                        d_ = {'W': pb_.left-bb_.left, 'E': bb_.right-pb_.right, 'S': pb_.bottom-bb_.bottom, 'N': bb_.top-pb_.top}; e_ = min(d_, key=d_.get)
+                        ext_ = {'W': db.Box(bb_.left-um(ao_), pb_.bottom-um(aw_), pb_.right, pb_.top+um(aw_)), 'E': db.Box(pb_.left, pb_.bottom-um(aw_), bb_.right+um(ao_), pb_.top+um(aw_)),
+                                'S': db.Box(pb_.left-um(aw_), bb_.bottom-um(ao_), pb_.right+um(aw_), pb_.top), 'N': db.Box(pb_.left-um(aw_), pb_.bottom, pb_.right+um(aw_), bb_.top+um(ao_))}[e_]
+                        acc_.insert(ext_)
                 for ln in LAYERS:
                     oth_ = cell_m(n_, ln) - L_['same'][ln]
-                    allowed[ln] = (allowed[ln] + (ring_ - other_obstacles(n_, bb_, ln) - oth_.sized(um(2.5)) - taken[ln].sized(um(3)))).merged()
+                    allowed[ln] = (allowed[ln] + (ring_ - other_obstacles(n_, bb_, ln) - oth_.sized(um(2.5)) - taken[ln].sized(um(3)) - acc_)).merged()
         A_land = {}
         for ln in LAYERS:
             la = db.Region()
@@ -352,6 +366,8 @@ def build(g, mode='trunks'):
             if not bad: break
             for n in bad: width[n] = min(W_MAX, width[n]*1.3*res['loads'][n]['drop_mV']/S['allow'])
         t5, t4 = tr['Metal5'], tr['Metal4']
+        po_ = g.get('PAD_OPEN')      # pad openings stay free of trunk metal (fp-plan-code db6f5817)
+        if po_ is not None: t5 = (t5 - po_).merged(); t4 = (t4 - po_).merged(); vias = vias - po_
         if t5.is_empty() and t4.is_empty(): rep[net] = dict(res or {}, error='no trunk drawn', unrouted=unrouted); continue
         # MSLOT holes where the Metal5 is wider than 28 um
         bb_ = t5.bbox(); holes = db.Region()
@@ -661,6 +677,10 @@ def _plates(g, h):
         neck_ok = any(not (k_[ln] & end_[ln]).is_empty() for ln in LAYERS) or all(er[ln].is_empty() for ln in LAYERS)
         # a neck inside the landing corridor (pin-wide, from the block edge) is the block pin's own limit (block list), not the plate's
         neck_pin = (not neck_ok) and any(not (k_[ln] & (end_[ln] + L['carve'][ln].sized(um(1)))).is_empty() for ln in LAYERS)
+        po_ = g.get('PAD_OPEN')      # pad openings: nothing of a plate over them, any layer (fp-plan-code db6f5817; CUP audit)
+        if po_ is not None:
+            for ln in LAYERS: pl[ln] = (pl[ln] - po_).merged()
+            vr = vr - po_
         for ln in LAYERS: pdn.shapes(LI[ln]).insert(pl[ln])
         nv = via_cells(vr, pdn)
         v3 = L['via3land'] & pl['Metal4']

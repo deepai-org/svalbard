@@ -380,3 +380,20 @@ Setup:
 Supply R costs 2.4 % of pad swing and 3 % of current at this point. The supply mesh is not where pt_wiredtx8's
 margin goes. Its standards rows (WTX-08) remain unverified on any R+C view. The earlier no-KLU supply-R run was stopped
 after this result (it had not finished in 5 h).
+
+### pt_bbfilter_i with full R+C (2026-11-29)
+Setup:
+- Extraction: 12 628 R, 260/356 routed nets resisted, device identity with the C-only netlist passes.
+- Bench: `tb.bbf_ac`, unchanged, at tt 27 C 3.3 V.
+
+| Case | Metric | C-only | R+C | Limit | Verdict |
+|---|---|---|---|---|---|
+| RX, reset codes | DC gain / peak / peaking | −0.24 / 0.40 / 0.63 dB | −0.31 / 0.80 / **1.11 dB** | peaking ≤ 1 dB | **FAIL** (RFR-17) |
+| RX, reset codes | f3 dB | 13.75 MHz | 13.94 MHz | trimmed per part | – |
+| PGA −6 | DC gain | −6.15 dB | −6.17 dB | −6 ± 0.5 | pass |
+| PGA 42 | DC gain / peaking | 41.62 / 0.09 dB | 40.64 / 0.44 dB | 42 ± 0.5 / ≤ 1 dB | **gain −1.36 dB: miss** |
+| all | supply current | 5.22 mA | 3.27 mA (−37 %) | allocation 3.77 | bias point moves |
+
+The PGA top code misses its ±0.5 dB step target; it is listed under RFR-17. The bias currents of bbfilter (−37 %) and rxmix (−32 %)
+both fall by about a third once supply R is in, which points at IR in the mirror reference / VSS distribution rather
+than at a signal-path effect.

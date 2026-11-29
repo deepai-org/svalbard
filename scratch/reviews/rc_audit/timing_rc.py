@@ -6,12 +6,15 @@ from pathlib import Path
 T = Path('/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/timing'); sys.path.insert(0, str(T))
 import run_timing as rt
 tf = rt.tf
+_ng0 = tf.ngspice
+tf.ngspice = lambda work, name, deck, timeout=7200: _ng0(work, name, deck, timeout=max(timeout, 43200))   # R+C transients are long
+rt.tf.ngspice = tf.ngspice
 blk, rc = sys.argv[1], Path(sys.argv[2]).resolve()
 kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
 X = Path(__file__).resolve().parent / 'x' / blk
 _stage = tf.stage_sources
 out = {}
-for view in ('conly', 'rc'):
+for view in (sys.argv[4].split(',') if len(sys.argv) > 4 else ('conly', 'rc')):
     tf.SCRATCH = X / f'sim_{view}'
     def stage(work, block, _v=view):
         _stage(work, block)

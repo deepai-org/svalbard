@@ -1,0 +1,71 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/timing/generated/pll_ring.gds",
+ "gds_sha256": "3613314afedaea081321c44c395468b2a52e3642d0653311b16e065d5a2c9e02",
+ "top": "pt_pll_ring",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 11.789,
+  "ground_c_after_pf": 5.606,
+  "ground_c_ref_pf": 5.606,
+  "coupling_pairs_added": 2299,
+  "coupling_added_pf": 1.877,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 356,
+  "nets_with_r": 345,
+  "resistors": 7344,
+  "r_total_ohm": 5672981.8,
+  "coupling_pf": 3.707
+ },
+ "coverage_routed": {
+  "nets": 238,
+  "with_r": 236,
+  "without_r": [
+   [
+    190.5,
+    "XFT.VPBF"
+   ],
+   [
+    5.0,
+    "a_22712_n10260"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 266,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "XRING.O7",
+    0.0
+   ],
+   [
+    "XFT.XFOL.VHD",
+    0.0
+   ],
+   [
+    "XRING.O4",
+    0.0
+   ],
+   [
+    "XD5.CK",
+    0.0
+   ],
+   [
+    "XD5.XB",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

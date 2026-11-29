@@ -421,3 +421,41 @@ lo_ext joint3 R+C: tt mixer gain 21.36 (C-only) → 21.13 dB. The ss case is sti
 - **Known answers.**
   - Prescale: identical, `_solver` klu.
   - The supply-resisted QVCO deck: OP fails under KLU, and the fallback converges.
+
+### QVCO, pll_ring and lo_ext with supply R (2026-11-29)
+**pt_lc_qvco5, RF cell `pt_lc_qvco_rf`.**
+- Method:
+  - The cell is extracted out of the published composite GDS. The composite itself is refused by rcx.py: IP/IN and QP/QN
+    are shorted through the tank spiral, so extresist would multi-count R.
+  - Diagnostic recipe, supplies resisted: 17 686 R, against 3 450 in the published rft9f netlist (tolerance 10, VSS /
+    VDD_I / VDD_Q ignored).
+  - Bench: `run_qvco_r5_ext.extremes`, unchanged, TT, band codes 0 / 15, driver `qvco_rc.py`.
+  - Ports are re-ordered to the published order; an earlier run with the extraction's own order had failed.
+  - Solver: the supply-resisted deck runs without KLU (KLU rule).
+
+| Netlist | Band 0, VTUNE 3.0 V: f / amp / Q−I / I | Band 15, VTUNE 0.3 V: f / amp / Q−I / I |
+|---|---|---|
+| Published rft9f (signal R only) | 2.971 GHz / 2.35 V / 80.4° / 17.4 mA | 2.080 GHz / 1.61 V / 83.6° / 18.2 mA |
+| Supplies resisted | 2.959 GHz / 2.11 V / 89.3° / 16.0 mA | 2.065 GHz / 1.33 V / 89.2° / 16.4 mA |
+
+- Limits: top ≥ 2.5 GHz, bottom ≤ 2.4 GHz, Q−I 80–100°.
+- **Pass.** Range and quadrature hold, and Q−I moves away from the 80° edge. Amplitude falls by 10–17 %.
+
+**pt_pll_ring, 810 MHz closed loop** (run_timing tb_pll_ring, gating case closed_810m, tt). R+C diagnostic recipe:
+7 344 R, 236/238 routed nets resisted.
+
+| View | Lock | N | VCTRL | Current | Port phase error max |
+|---|---|---|---|---|---|
+| C-only | locks | 16.0002 | 1.267 V | 10.5 mA | 13.2° |
+| Supplies resisted | locks | 16.0000 | 1.340 V | 9.6 mA | 12.9° |
+
+- **Pass** at tt. The ss / 3.15 V range limit (WRX-06, TIM-35) was not rerun.
+- The fix agent separately reports a reference spur from DN–VCTRL coupling (TIM-39).
+
+**pt_lo_ext, published mixer-gain bench** (joint3, extracted mixers snap3).
+- Known answer: C-only reproduces the published 21.36 / 20.24 dB.
+- With R+C:
+  - tt: 21.13 dB, I_VDD 19.1 → 17.9 mA.
+  - ss 3.15 V: 19.98 dB, I_VDD 14.7 → 14.0 mA.
+- Against the square-LO reference: tt about −1.4 dB (published −1.2), ss −1.76 dB (published −1.5).
+- No numeric limit is stated in the row: degraded by about 0.25 dB, no verdict.

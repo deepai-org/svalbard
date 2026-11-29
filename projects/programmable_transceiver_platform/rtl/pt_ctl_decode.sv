@@ -230,7 +230,8 @@ module pt_ctl_decode(
  assign rx_en_aux = (rx_en_aux_reg | rx_en_wclk_reg | (((ring_ref == 2'd2) | f_cdr_ac3__fll_ref_wck) & on_debug)) & ~lo_external;
  // the refpad VCM source is bound on the pll island: its enable reads 0 while that island is off (TOP-25; the REF_IN
  // receiver itself is on the always-on rail, so its VCM needs the pll island on or the source must move: D-REFVCM).
- assign c_refvcm_en = (c_lo_ext | c_rx_ref_en | rx_en_aux) & on_pll;
+ // Coordinator 2026-11-29: refvcm moves to the always-on group (REF_IN / AUX_CLK bias with the pll island off): no on_pll.
+ assign c_refvcm_en = c_lo_ext | c_rx_ref_en | rx_en_aux;
 
  // ---------------- clocks (pll island). One-hot, 0 = stopped.
  assign c_clockmux_ps = {ring_ref == 2'd3, ring_ref == 2'd2, ring_ref == 2'd1};
@@ -329,6 +330,8 @@ module pt_ctl_decode(
 
  // ---------------- wired transmit / USB static pins (wired island)
  assign c_wiredtx_ext = f_debug_wtx_ext__enable;
+ // PP-10a (2026-11-29): polarity only while the POST tap is requested (pt_digital_macro ANDs c_txpad_req_post); with the
+ // tap off, polarity 1 would steer the post current into one pad_txpad leg.
  assign c_wiredtx_post_pol = f_wiredtx_config__post_polarity;
  assign c_wiredtx_main_code = f_wiredtx_config__current_code;
  assign c_wiredtx_post_code = f_wiredtx_config__postcursor_code;

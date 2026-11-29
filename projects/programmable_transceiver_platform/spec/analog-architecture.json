@@ -6046,6 +6046,22 @@
           "maximum": 15,
           "unit": "code",
           "description": "LO-DIG-1: highest allowed vco_coarse code (reset 15 = whole range). Set per die below the band where pt_lo_mmd miscounts (the QVCO top of range at ss / sf, 3.15 V)."
+        },
+        "lo_vreg_trim": {
+          "bits": 3,
+          "default": 7,
+          "minimum": 0,
+          "maximum": 7,
+          "unit": "code",
+          "description": "Coordinator 2026-11-29: pt_lo_vreg TRIM0..2 (VDD_LO divider trim). pt_rf drives it on the unbound c_wordclk_en / c_wordclk_d10 / c_wordclk_d20 pins (bits 0 / 1 / 2); reads 0 while the rf group is off."
+        },
+        "lo_vreg_bypass": {
+          "bits": 1,
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "code",
+          "description": "Coordinator 2026-11-29: pt_lo_vreg BYP (regulator bypass). pt_rf drives it on the unbound c_bias_dist_en_wire pin."
         }
       }
     },
@@ -6323,7 +6339,8 @@
           "minimum": 0,
           "maximum": 15,
           "unit": "code",
-          "meaning": "CB8-15 / DG9-TERMTRIM: pad_txpad termination trim TERM_TRIM0..3 (binary-weighted 1/2/4/8 trim units of the native termination switches, analog/pads/README.md pad_txpad a16). Reset 5 = the qualified baseline code (termination within +-10 % over 23 corners; at ff/22 C/3.35 V only codes 2-3 qualify, so firmware/FPGA trims per die). Port c_txpad_term_trim (direct, reads 0 while the wired island is off); static: change only with the TX termination off (txpad.config.term_request = 0)."
+          "gate_and": "txpad.config.term_request",
+          "meaning": "CB8-15 / DG9-TERMTRIM: pad_txpad termination trim TERM_TRIM0..3 (binary-weighted 1/2/4/8 trim units of the native termination switches, analog/pads/README.md pad_txpad a16). Reset 5 = the qualified baseline code (termination within +-10 % over 23 corners; at ff/22 C/3.35 V only codes 2-3 qualify, so firmware/FPGA trims per die). Port c_txpad_term_trim (direct, reads 0 while the wired island is off); static: change only with the TX termination off (txpad.config.term_request = 0). PP-02 (macro batch 2026-11-29): applied only while the termination is requested (gate_and term_request), so the trim switches are open in 100BASE-TX, TMDS and idle."
         }
       },
       "update": "stopped"

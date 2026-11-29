@@ -87,7 +87,7 @@ def expect(F, D, O):
     E['c_wrx_cap_rcs'] = f('slicer.capture.rcsel')
     # wired transmit / USB static
     E['c_wiredtx_idle_mode'] = f('wtx.idle_mode'); E['c_wiredtx_cascode_boost'] = f('wtx.cascode_boost'); E['c_wiredtx_tr'] = f('wtx.phase_trim')     # WT50 (MODE_H / MODE_F removed)
-    E['c_wiredtx_ext'] = f('debug.wtx_ext.enable'); E['c_wiredtx_post_pol'] = f('wiredtx.config.post_polarity')
+    E['c_wiredtx_ext'] = f('debug.wtx_ext.enable'); E['c_wiredtx_post_pol'] = f('wiredtx.config.post_polarity') & (O.get('c_txpad_req_post') or 0)   # PP-10a: polarity only with the POST tap requested (observed request; the WT28 fallback asserts it without a clock)
     E['c_wiredtx_main_code'] = f('wiredtx.config.current_code'); E['c_wiredtx_post_code'] = f('wiredtx.config.postcursor_code')
     E['c_hsbias_en'] = f('usbhs.bias.enable'); E['c_hsbias_c'] = f('usbhs.bias.code')
     E['c_wtxfb_branch'] = f('txpad.config.branch'); E['c_wtxfb_state'] = f('wiredtx.state.state'); E['c_wtxfb_idle'] = f('wiredtx.idle.idle'); E['c_wtxfb_stage_tmds'] = f('consolidation.wiredtx_stage.stage')

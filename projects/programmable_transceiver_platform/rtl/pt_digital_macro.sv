@@ -320,7 +320,11 @@ module pt_digital_macro(
   s_pg_wired_rx & s_pg_wired_cap & s_pg_wired_tx & s_pg_wired_tx_b} & PG_MASK;
  wire[`PT_ISLAND_W-1:0] island_en_reg, island_on_reg; // register file: switch enable; switch on AND (pgood OR override)
  wire[`PT_ISLAND_W-1:0] ion = island_on_reg & {`PT_ISLAND_W{reset_seen}};
- assign island_en = island_en_reg & {`PT_ISLAND_W{reset_seen}};
+ // PP-05 (partial-power review 2026-11-29): pt_wiredtx8's phase inputs float while the pll island is off, so the wired
+ // switch is enabled only while the pll island is on (ion[2]), and the pll switch is held enabled while the wired island is
+ // still on (island_on[0]): pll on before wired, wired off before pll, in hardware. Other bits unchanged.
+ wire[`PT_ISLAND_W-1:0] en_r = island_en_reg & {`PT_ISLAND_W{reset_seen}};
+ assign island_en = ON_WIRED ? {en_r[`PT_ISLAND_W-1:3], en_r[2] | island_on[0], en_r[1], en_r[0] & ion[2]} : en_r;
  // Startup review (2026-11-29): wired_on_ext (bring-up controller WIRED_ON = ~ISO_wired_tx, one switch) counts only with the
  // power-good of all four wired switches (island_pgood[0]), so it cannot mark the wired island on past an unpowered switch.
  assign island_on = ion | {{(`PT_ISLAND_W-1){1'b0}}, wired_on_ext & island_pgood[0] & ON_WIRED};
@@ -522,7 +526,15 @@ module pt_digital_macro(
  // loop is pt_wired only, the cdr's FUP / FDN are tied low on pt_rf). PT_CHIP 3 (benches only) keeps the original pins.
  wire[3:0] cs_dec; wire[1:0] hs_ext;
  // WTX-09 RUN_FORCE (wtx.run_force): pt_wired drives it on the unbound c_adc_i_en pin (converters are pt_rf only).
- wire adc_i_en_dec;
+ wire adc_i_en_dec, post_pol_dec;
+ // Coordinator 2026-11-29: pt_lo_vreg TRIM0..2 / BYP on pt_rf from rfpll.config.lo_vreg_trim / lo_vreg_bypass, on the pins
+ // that are unbound on pt_rf (wired RX word divider, wire bias distribution); pt_wired keeps their decodes.
+ wire bdw_dec, wce_dec, wcd10_dec, wcd20_dec;
+ assign c_bias_dist_en_wire = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_bypass[0] : bdw_dec;
+ assign c_wordclk_en  = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_trim[0] : wce_dec;
+ assign c_wordclk_d10 = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_trim[1] : wcd10_dec;
+ assign c_wordclk_d20 = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_trim[2] : wcd20_dec;
+ assign c_wiredtx_post_pol = post_pol_dec & c_txpad_req_post;   // PP-10a
  assign c_adc_i_en = (PT_CHIP == 2) ? f_wtx__run_force[0] & island_on[0] : adc_i_en_dec;
  assign c_clockmux_cs = (PT_CHIP == 2) ? {2'b00, hs_ext & {2{ion[2]}}} : cs_dec;
  pt_ctl_decode decode(.analog_cfg(analog_cfg), .debug_cfg(debug_cfg), .island_on(ion), .vreg_rx_ok(vreg_rx_ok), .bg_ok(bg_ok),
@@ -546,7 +558,7 @@ module pt_digital_macro(
   .c_bias_dist_en_rf(c_bias_dist_en_rf),
   .c_bias_dist_en_conv(c_bias_dist_en_conv),
   .c_bias_dist_en_pll(c_bias_dist_en_pll),
-  .c_bias_dist_en_wire(c_bias_dist_en_wire),
+  .c_bias_dist_en_wire(bdw_dec),
   .c_bias_dist_en_debug(c_bias_dist_en_debug),
   .c_lna_en(c_lna_en),
   .c_lna_gain_lo(c_lna_gain_lo),
@@ -634,9 +646,9 @@ module pt_digital_macro(
   .c_prescale_conv_d(c_prescale_conv_d),
   .c_prescale_hf_en(c_prescale_hf_en),
   .c_prescale_hf_d(c_prescale_hf_d),
-  .c_wordclk_en(c_wordclk_en),
-  .c_wordclk_d10(c_wordclk_d10),
-  .c_wordclk_d20(c_wordclk_d20),
+  .c_wordclk_en(wce_dec),
+  .c_wordclk_d10(wcd10_dec),
+  .c_wordclk_d20(wcd20_dec),
   .c_pllvreg_byp_tx(c_pllvreg_byp_tx),
   .c_pllvreg_byp_cdr(c_pllvreg_byp_cdr),
   .c_pll_cdr_en(c_pll_cdr_en),
@@ -708,7 +720,7 @@ module pt_digital_macro(
   .c_wrx_cap_b2(c_wrx_cap_b2),
   .c_wrx_cap_b1(c_wrx_cap_b1),
   .c_wiredtx_ext(c_wiredtx_ext),
-  .c_wiredtx_post_pol(c_wiredtx_post_pol),
+  .c_wiredtx_post_pol(post_pol_dec),
   .c_wiredtx_main_code(c_wiredtx_main_code),
   .c_wiredtx_post_code(c_wiredtx_post_code),
   .c_wiredtx_idle_mode(c_wiredtx_idle_mode), .c_wiredtx_cascode_boost(c_wiredtx_cascode_boost),
@@ -757,7 +769,7 @@ module pt_digital_macro(
  // only through these, rate_mode is update = stopped). wrx_ew = the 20-bit edge word of the half selected by
  // wrx.picker.edge_half (0 earlier word, 1 later word), as with the r6 capture.
  wire[39:0] wrx_dx, wrx_ew40; wire[19:0] wrx_ew;
- pt_wrx_gear wgear(.wstb(wire_rx_wstb_c), .run(rst_n & c_wrx_cap_en & c_wordclk_en), .dw(wrx_dw), .ew(wrx_ew_in),
+ pt_wrx_gear wgear(.wstb(wire_rx_wstb_c), .run(rst_n & c_wrx_cap_en & wce_dec), .dw(wrx_dw), .ew(wrx_ew_in),
   .wclk(wire_rx_clk_c), .dx(wrx_dx), .ewx(wrx_ew40));
  assign wrx_ew = f_wrx_picker__edge_half ? wrx_ew40[39:20] : wrx_ew40[19:0];
 

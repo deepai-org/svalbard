@@ -279,7 +279,11 @@
       "island": null,
       "kind": "supply_monitor",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf VDD_LO via the lo_vreg 1 k tap (F2); pt_wired VREG_TX via the pll_vreg2 20 k tap (F5)"
+      "note": "INT-04 (2026-11-28): pt_rf VDD_LO via the lo_vreg 1 k tap (F2); pt_wired VREG_TX via the pll_vreg2 20 k tap (F5) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf VDD_LO: rf group (lo switch); pt_wired VREG_TX: pll.",
+      "sense_island_by_chip": {
+        "rf": "rf",
+        "wired": "pll"
+      }
     },
     {
       "code": 7,
@@ -308,7 +312,11 @@
       "island": null,
       "kind": "supply_monitor",
       "force": "sense_only",
-      "note": "Physical leaf at the USB branch supply root. There is no separate USB rail (USB merged into wired, P2-8; analog/island_support README A3): the leaf taps WIRE_VDD at the usbhs driver branch root, a separate physical tap from code 7 (wire_vdd_sw_sense) on the same switched rail, so it sees that branch's local IR drop. INT-04 F7 (macro batch 2026-11-28): pt_rf CDR ring VCTRL (atb1 only; the code is accepted on pt_rf since this batch)"
+      "note": "Physical leaf at the USB branch supply root. There is no separate USB rail (USB merged into wired, P2-8; analog/island_support README A3): the leaf taps WIRE_VDD at the usbhs driver branch root, a separate physical tap from code 7 (wire_vdd_sw_sense) on the same switched rail, so it sees that branch's local IR drop. INT-04 F7 (macro batch 2026-11-28): pt_rf CDR ring VCTRL (atb1 only; the code is accepted on pt_rf since this batch) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf CDR_VCTRL: pll; pt_wired USB switch supply: wired.",
+      "sense_island_by_chip": {
+        "rf": "pll",
+        "wired": "wired"
+      }
     },
     {
       "code": 11,
@@ -316,7 +324,11 @@
       "island": null,
       "kind": "supply_monitor",
       "force": "sense_only",
-      "note": "INT-04 F7 (macro batch 2026-11-28): pt_wired slicer threshold reference VTAP (atb1 only); pt_rf converter rail as before"
+      "note": "INT-04 F7 (macro batch 2026-11-28): pt_wired slicer threshold reference VTAP (atb1 only); pt_rf converter rail as before PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf converter rail: conv; pt_wired VTAP: wired.",
+      "sense_island_by_chip": {
+        "rf": "conv",
+        "wired": "wired"
+      }
     },
     {
       "code": 12,
@@ -338,8 +350,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_RF; current out of node. Force precondition (commit rule): dist_en_rf=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "rf"
+      "note": "core_support TRK_RF; current out of node. Force precondition (commit rule): dist_en_rf=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "rf",
+      "sense_island": "rf"
     },
     {
       "code": 15,
@@ -396,9 +409,13 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_WIRE; current out of node. Force precondition (commit rule): dist_en_wire=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good (or debug.wtx_ext.enable is set: WTX_EXT fallback force; the fallback cell ANDs it with WIRED_ON); a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). INT-04 F7 (macro batch 2026-11-28): pt_rf atb1 senses TRK_LO (the lo trunk) on this code",
+      "note": "core_support TRK_WIRE; current out of node. Force precondition (commit rule): dist_en_wire=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good (or debug.wtx_ext.enable is set: WTX_EXT fallback force; the fallback cell ANDs it with WIRED_ON); a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). INT-04 F7 (macro batch 2026-11-28): pt_rf atb1 senses TRK_LO (the lo trunk) on this code PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf TRK_LO: rf group; pt_wired TRK_WIRE: wired.",
       "force_island": "wired",
-      "force_or": "debug.wtx_ext.enable"
+      "force_or": "debug.wtx_ext.enable",
+      "sense_island_by_chip": {
+        "rf": "rf",
+        "wired": "wired"
+      }
     },
     {
       "code": 23,
@@ -449,8 +466,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_PLL; current out of node. Force precondition (commit rule): dist_en_pll=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "pll"
+      "note": "core_support TRK_PLL; current out of node. Force precondition (commit rule): dist_en_pll=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "pll",
+      "sense_island": "pll"
     },
     {
       "code": 30,
@@ -496,8 +514,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_CONV; current out of node. Force precondition (commit rule): dist_en_conv=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "conv"
+      "note": "core_support TRK_CONV; current out of node. Force precondition (commit rule): dist_en_conv=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "conv",
+      "sense_island": "conv"
     },
     {
       "code": 36,
@@ -510,10 +529,10 @@
     {
       "code": 37,
       "name": "vreg_tx",
-      "island": "conv",
+      "island": "pll",
       "kind": "reference",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated)"
+      "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated) PP-04: gated by pll (VREG_TX is a pll-island regulator output), not conv."
     },
     {
       "code": 38,
@@ -543,7 +562,11 @@
       "island": null,
       "kind": "reference",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf LO VTUNE via the QVCO gated 20 k + TG tap (F1, rfpll.config.atb_enable); pt_wired CDR_VCTRL (F4)"
+      "note": "INT-04 (2026-11-28): pt_rf LO VTUNE via the QVCO gated 20 k + TG tap (F1, rfpll.config.atb_enable); pt_wired CDR_VCTRL (F4) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf LO VTUNE: rf group; pt_wired CDR_VCTRL: pll.",
+      "sense_island_by_chip": {
+        "rf": "rf",
+        "wired": "pll"
+      }
     },
     {
       "code": 42,
@@ -650,8 +673,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_DEBUG; current out of node. Force precondition (commit rule): dist_en_debug=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "debug"
+      "note": "core_support TRK_DEBUG; current out of node. Force precondition (commit rule): dist_en_debug=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "debug",
+      "sense_island": "debug"
     },
     {
       "code": 57,
@@ -1535,9 +1559,9 @@
           "bits": 5,
           "default": 10,
           "minimum": 0,
-          "maximum": 31,
+          "maximum": 16,
           "unit": "code",
-          "meaning": "distribution reference into ROOT_REF, code x 1 uA; trimmed 8-13"
+          "meaning": "distribution reference into ROOT_REF, code x 1 uA; trimmed 8-13 PP-07 (macro batch 2026-11-29): capped at 16 (1.6x the reset 10); the register file rejects 17-31."
         },
         "idac1_source": {
           "bits": 5,

@@ -397,3 +397,17 @@ Setup:
 The PGA top code misses its ±0.5 dB step target; it is listed under RFR-17. The bias currents of bbfilter (−37 %) and rxmix (−32 %)
 both fall by about a third once supply R is in, which points at IR in the mirror reference / VSS distribution rather
 than at a signal-path effect.
+
+### pt_refbuf with full R+C (2026-11-29)
+Setup:
+- Extraction: 519 R, 20/20 routed nets resisted, device identity passes.
+- Bench: `converters/benches.refbuf_deck`, unchanged, at tt.
+
+| Metric | C-only | R+C | Limit | Verdict |
+|---|---|---|---|---|
+| VREF settled | 0.99894 V | 0.99897 V | 0.98–1.02 | pass |
+| VREF avg under 0.42 mA load | 0.99851 V | 0.99588 V | 0.98–1.02 | pass |
+| VREF ripple under 1 mA × 3 ns pulses | 27.0 mV pp | 46.9 mV pp | not specified | degraded |
+| quiescent current | 0.553 mA | 0.525 mA | 2 (allocation 3) | pass |
+
+lo_ext joint3 R+C: tt mixer gain 21.36 (C-only) → 21.13 dB. The ss case is still running.

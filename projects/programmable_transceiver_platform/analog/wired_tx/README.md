@@ -527,3 +527,15 @@ ngspice 47 (`scratch/pad-ngspice47`). Containers run with `--network none`; raw 
    PMOS-gate bypass at 3.63 V, ESD / CDM of inputs arriving from the digital domain, mismatch / Monte Carlo,
    negative controls for the off / mode / ramp / chirp / tap checks, pad-level run of the input-skew stress.
 8. **Review:** the published netlist has not had an independent review.
+
+### v0 antenna patch of `pt_wiredtx8` (applied to the GDS, not in the generator)
+
+The v0 `generated/fast/pt_wiredtx8.gds` (sha256 f1bfedf7) is the fp-wired cell (49ecee0e) plus 30 antenna diodes and
+5 Metal4 -> Metal5 jumpers (block antenna 62 -> 0, KLayout main 0, netgen read-back match; record
+`scratch/reviews/rc_audit/results/wiredtx8_antenna/record.json`). Reproduce exactly from the pre-patch GDS:
+
+```
+python3 verification/antenna_patch_apply.py <49ecee0e pt_wiredtx8.gds> scratch/reviews/rc_audit/results/wiredtx8_antenna/patch.json generated/fast/pt_wiredtx8.gds
+```
+
+v1: fold the diodes into `pt_wiredtx8_layout.py` (before the dummy fill).

@@ -1,13 +1,16 @@
 {
  "block": "pt_wiredtx8",
  "purpose": "v0 antenna fix (chip-level ANT.16_i_ANT.4 x27 / ANT.5 x4 inside the instance)",
- "input_gds_sha256": "fc054a240e53a5f4 (published generated/fast/pt_wiredtx8.gds, Nov 24)",
- "output_gds_sha256": "05375338fa684b925f8e1fc08ae73a3d90c2a94b7fbfb3a7d867411c25b7cd6f",
- "change": "30 antenna diodes (diode_nd2ps_03v3 0.8x0.8 um in own LVPWELL + p+ tap, contact/via stack to the flagged net, verification/antenna_diode_insert.py, templates antd_m3/antd_m4 drawn by Magic from antenna_diodes._stack/_tap): 27 in pt_wiredtx8, 2 in wtx_mux8, 1 in wtx8_aux; plus 5 Metal4->Metal5 jumpers in wtx_mux8 on the long MAIN/POST code tracks (ANT.5) where no diode site exists",
+ "base": "fp-wired analog/wired_tx/generated/fast/pt_wiredtx8.gds sha256 49ecee0e (the cell pt_wired places: TR*_* trim pins on the top edge, 1326 dummy COMP 22/4 + 6 NDMY tiles)",
+ "output_gds_sha256": "f1bfedf7b24165cd8826515ef7f5dd119c57798d92f5b891570114277c4f1e01",
+ "reproduce": "python3 verification/antenna_patch_apply.py <49ecee0e pt_wiredtx8.gds> scratch/reviews/rc_audit/results/wiredtx8_antenna/patch.json out.gds  -> sha f1bfedf7 (deterministic: no GDS timestamps; run twice, identical)",
+ "patch": "patch.json: 30 diode sites (cell, template antd_m3/antd_m4, x, y, rot) found by verification/antenna_diode_insert.py (insert_pass1/2.json: Metal3/Metal4 sites, then Metal3 sites under ANT.5 nets) + 5 Metal4->Metal5 jumpers in wtx_mux8 on the long MAIN/POST code tracks (no diode site there)",
  "block_antenna_before": 62,
  "block_antenna_after": 0,
  "block_klayout_main_after": 0,
- "netgen_readback": "Magic 8.3.678 read-back of the GDS vs generated/fast/pt_wiredtx8.spice + the 30 diode instances on their nets: Circuits match uniquely, no property errors",
- "outline_and_labels": "unchanged: bbox (0.3,0;744.5,431.1), 241 labels identical",
- "not_done": "the 39 pre-existing bare n+ diodes in wtx_ser8d (INT-37) stay as published for v0"
+ "dummy_fill": "kept (in base); no dummy COMP within 3.5 um of any new diode COMP (DCF.4)",
+ "netgen_readback": "Magic 8.3.678 read-back vs fp-wired generated/fast/pt_wiredtx8.spice + the 30 diode instances: Circuits match uniquely, no property errors",
+ "outline_and_labels": "unchanged vs 49ecee0e: bbox (0,0;744.5,431.1), 241 labels identical",
+ "superseded": "05375338 (built on the older fc054a24, wrong base: interior trim pins, no dummy fill) - do not use",
+ "v1": "fold into pt_wiredtx8_layout.py (diodes before dummy fill); INT-37 LVPWELL on the 39 old ser8d diodes"
 }

@@ -1117,7 +1117,7 @@ _pins_on = lambda l_: db.Region([q_ for sh_ in pin_sh.values() if l_ in sh_ for 
 # exposed bars (ISLAND_BARS expose=True): the bar's Metal5 is a pin of its rail net; the switch VISL pins under it leave the
 # routed net (the bar joins them by Via4), so the router never digs into the switch for VISL (RAIL_rf_tx-VDD, 2026-11-24)
 bar_pins = {}
-BAR_NOHALO = os.environ.get('BAR_NOHALO', '1' if CHIP == 'wired' else '0') == '1'
+BAR_NOHALO = os.environ.get('BAR_NOHALO', '1') == '1'      # both chips (plan-rf25k: RAIL_rf_rx wire in its own bar's halo, DRT short with pdn)
 for k_, bd in enumerate(bars):
     if not bd.get('expose'): continue
     pn_ = f'BAR{k_}'; bar_pins[pn_] = bd

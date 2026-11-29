@@ -172,7 +172,9 @@ ANT_TIGHT = {'rf': ('HOST_CLK', 'BIAS_rfdriver', 'c_bbfilter_i_en', 'AUX_CK', 'A
 # access after its jumpers and stops with DRT-1231 on a hook slot squeezed between two crossing signal nets
 # (pt_rf VSS slot 978-998 x 4209.5-4217.5 under ATB1_LOCAL4 / CHAR_RP_DRV, 2026-11-25)
 HOOK_SLOT_AVOID = {'rf': [(988.0, 4213.5),
-                          (1095.0, 4260.0), (3441.0, 540.0), (2958.0, 4719.0), (3068.0, 4719.0)]}      # plan-rf25g: router hooks HK5 / HK84 / HK221 / HK276 shorted into pdn at these slots
+                          (1095.0, 4260.0), (3441.0, 540.0), (2958.0, 4719.0), (3068.0, 4719.0)]
+                         + [(x_, 4719.0) for x_ in range(2850, 3160, 10)]      # plan-rf25k: the macro's top-edge VSS hooks (HK221) kept shorting at the top ring slots
+                         + [(x_, y_) for x_ in range(2700, 2910, 10) for y_ in (385.0, 403.0)]}      # lo_vreg TRIM / BYP tie hooks on the south ring slots under it (HK66 / HK67 / HK252)      # plan-rf25g: router hooks HK5 / HK84 / HK221 / HK276 shorted into pdn at these slots
 # grid stitches (die um): extra strap metal (net, layer, rect) drawn after the strap cuts and clipped by the same avoid set;
 # Via4 lands wherever it crosses its own net on the other layer. pt_rf: the Metal5 verticals over lo_lf (x 2837-3208,
 # y 1058-1223) were cut off below qvco and fed no pin; two Metal4 bars in the lo_lf / qvco channel join them to the grid

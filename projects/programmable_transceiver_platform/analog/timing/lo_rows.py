@@ -74,6 +74,26 @@ def mmd_rows_ap4(devs, n_first=26, n_chunk=60):
     return _check(R, names)
 
 
+def _mmd_r5():
+    """r5 (LO-17, 2026-11-28): the r4 rows with supply-R fixes.  With supplies resisted r4 counted 44.3 instead of 50
+    (tt 3.15 V, 3.03 GHz; IDD 23 -> 18 mA): single Via4 cuts where each row's 1 um VDD / VSS track meets the 2 um Metal5
+    straps, and single-cut escapes (~17 ohm each) on every supply terminal.  r5: 5 um power tracks, straps every 10 um
+    with Via4 arrays, and 2-4 escape columns (one per 8 um of device width) on every supply S/D terminal of devices >= 4 um."""
+    import math
+    import netlist
+    from pathlib import Path
+    _, devs = netlist.load(Path(__file__).resolve().parent / 'lo_mmd.spice', 'pt_lo_mmd')
+    cuts = {}
+    for d in devs:
+        if d.model.startswith(('nfet', 'pfet')) and len(d.nodes) == 4:
+            for t, n in zip(('d', 's'), (d.nodes[0], d.nodes[2])):
+                if n in ('VDD', 'VSS'):
+                    if d.w >= 4:
+                        cuts[(d.name, t)] = min(4, max(2, math.ceil(d.w / 8)))
+    return dict(rows=mmd_rows_r4, max_row_width=220,
+                em=dict(pin_cuts=cuts, strap_cuts=True, strap_pitch=10.0, power_width={r: 5.0 for r in range(64)}))
+
+
 def _mmd_ap4():
     import netlist
     from pathlib import Path
@@ -265,7 +285,7 @@ PLANS = {
     ('clk_obs16', 'r4'): lambda: dict(max_row_width=200),
     ('clk_obs16', 'ap4'): _clk_obs16_ap4,
 
-    ('lo_mmd', 'r4'): lambda: dict(rows=mmd_rows_r4, max_row_width=220),
+    ('lo_mmd', 'r4'): _mmd_r5,
     ('lo_mmd', 'ap4'): _mmd_ap4,
 }
 

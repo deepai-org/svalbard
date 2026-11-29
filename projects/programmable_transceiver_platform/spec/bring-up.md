@@ -141,9 +141,9 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
 
 | Domain | Rule on a slow die | Effect |
 |---|---|---|
-| Bring-up | SPI first; `host_word_clk` <= 125 MHz until the trim is set (DIG-08a) | boot path closes at ss 3.15 V with the droop |
+| Bring-up | SPI first; `host_word_clk` <= 110 MHz until the trim is set, <= 125 MHz after it (DIG-08a; round-4 STA: hword -0.70 ns at 125 MHz, ss 3.15 V K 1.24, passes at 110 MHz; -0.82 ns at 156 MHz, ss 3.50 V K 1.19, passes at 125 MHz) | boot path closes at ss 3.15 V with the droop |
 | REF_IN | <= 75 MHz | island sequencers, counters |
-| Host link | `debug.host_link.rate` = div2 (hcore 39 MHz) plus FPGA phase training (HL-06) | half host throughput |
+| Host link | `debug.host_link.rate` = div2 (hcore 31-39 MHz at the 125 MHz word-clock limit) plus FPGA phase training (HL-06) | half host throughput |
 | Wired word clocks (wtx / wrx) | <= 60 MHz, i.e. line rate <= 2.4 Gb/s at quarter rate | 3.0-3.24 Gb/s modes need a typical or fast die |
 | `ct_wclk` prescaled clock | <= 115 MHz | |
 | RF converter clock | unchanged (40 MS/s, 80 MHz halfband DAC closes) | |

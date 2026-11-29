@@ -82,8 +82,8 @@ inst pad_ref pad_refpad pll
   PAD_P~REF_IN PAD_N~REF_IN_N VSS~VSS VCM~REF_VCM DVDD~VDD      # DVDD: pad-site up-diode ring landing (PC-75)
 inst pad_aux_clk pad_refpad pll
   PAD_P~AUX_CLK_P PAD_N~AUX_CLK_N VSS~VSS VCM~REF_VCM DVDD~VDD      # DVDD: pad-site up-diode ring landing (PC-75)
-inst refvcm pt_refvcm pll
-  VCM~REF_VCM EN=c_refvcm_en VDD~RAIL_pll VSS~VSS      # refpad VCM (VDD/2 in the LO bench) has no source (MW-6), D-REFVCM
+inst refvcm pt_refvcm core
+  VCM~REF_VCM EN=c_refvcm_en VDD~VDD VSS~VSS      # refpad VCM (VDD/2 in the LO bench) has no source (MW-6), D-REFVCM; always-on (PP-09, coordinator 2026-11-29): the REF_IN / AUX_CLK receivers run with pll off
 
 # ================= clocks (pll island) =================
 # REF_IN receiver on the always-on core rail, OUTN -> ref_clk (analog/timing/README.md (LO integration) LO.5, MW-2a); not in the v6 floorplan

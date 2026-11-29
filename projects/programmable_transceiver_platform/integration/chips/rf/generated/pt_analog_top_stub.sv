@@ -234,6 +234,7 @@ module pt_analog_top_stub(
  wire WIRE_CK;
  wire [1:0] CDRPH;
  wire PRE_HF_CK;
+ wire ATBN_vreg_tx;
  wire PLL_TX_FBCK;
  wire AUX_CK;
  wire AUX_CK_P;
@@ -364,7 +365,9 @@ module pt_analog_top_stub(
  wire LOI_QP;
  wire LOI_QN;
  wire ATBN_quadrature_bias;
+ wire ATBN_vdd_lo;
  wire LO_VTUNE;
+ wire ATBN_lo_vtune;
  wire LO_CP;
  wire LO_OBS;
  wire PRE_CONV_CK;
@@ -465,7 +468,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf3__SEL = atb1_sw[2];
  wire p_atb1_leaf4__SEL = atb1_sw[3];
  wire p_atb1_leaf5__SEL = atb1_sw[4];
- wire p_atb1_leaf6__SEL = atb1_sw[5];
  wire p_atb1_leaf9__SEL = atb1_sw[8];
  wire p_atb1_leaf12__SEL = atb1_sw[11];
  wire p_atb1_leaf13__SEL = atb1_sw[12];
@@ -473,8 +475,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf43__SEL = atb1_sw[42];
  wire p_atb1_leaf44__SEL = atb1_sw[43];
  wire p_atb1_grp1__SEL = atb1_grp[1];
- wire p_atb1_leaf25__SEL = atb1_sw[24];
- wire p_atb1_leaf41__SEL = atb1_sw[40];
  wire p_atb1_leaf58__SEL = atb1_sw[57];
  wire p_atb1_grp2__SEL = atb1_grp[2];
  wire p_atb1_leaf29__SEL = atb1_sw[28];
@@ -482,7 +482,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf31__SEL = atb1_sw[30];
  wire p_atb1_leaf32__SEL = atb1_sw[31];
  wire p_atb1_leaf34__SEL = atb1_sw[33];
- wire p_atb1_leaf37__SEL = atb1_sw[36];
  wire p_atb1_leaf47__SEL = atb1_sw[46];
  wire p_atb1_leaf48__SEL = atb1_sw[47];
  wire p_atb1_grp3__SEL = atb1_grp[3];
@@ -826,9 +825,9 @@ module pt_analog_top_stub(
  wire p_lo_ext__CMLSEL = c_lo_cmlsel;
  wire p_lo_vreg__EN = c_lo_vreg_en;
  wire p_lo_vreg__BYP = VSS;
- wire p_lo_vreg__TRIM0 = VSS;
- wire p_lo_vreg__TRIM1 = VSS;
- wire p_lo_vreg__TRIM2 = VSS;
+ wire p_lo_vreg__TRIM0 = VDD;
+ wire p_lo_vreg__TRIM1 = VDD;
+ wire p_lo_vreg__TRIM2 = VDD;
  wire p_qvco__EN = c_qvco_en;
  wire p_qvco__CMLSEL = c_lo_cmlsel;
  wire p_qvco__BAND0 = c_qvco_band[0];
@@ -1000,4 +999,8 @@ module pt_analog_top_stub(
  wire p_atb1_leaf36__SEL = atb1_sw[35];
  wire p_atb1_leaf38__SEL = atb1_sw[37];
  wire p_atb1_leaf39__SEL = atb1_sw[38];
+ wire p_atb1_leaf6__SEL = atb1_sw[5];
+ wire p_atb1_leaf25__SEL = atb1_sw[24];
+ wire p_atb1_leaf37__SEL = atb1_sw[36];
+ wire p_atb1_leaf41__SEL = atb1_sw[40];
 endmodule

@@ -6,12 +6,12 @@ Xaosc c_aosc_en fc_src[4] NC_aosc_ATB_X VDD VSS pt_aosc
 Xisw_pll VDD RAIL_pll VSS island_en[2] NC_isw_pll_ISO s_pg_pll isw_debug_pex
 Xpad_ref REF_IN REF_IN_N VSS REF_VCM VDD tx_protected_pad
 Xpad_aux_clk AUX_CLK_P AUX_CLK_N VSS REF_VCM VDD tx_protected_pad
-Xrefvcm REF_VCM c_refvcm_en RAIL_pll VSS pt_refvcm
+Xrefvcm REF_VCM c_refvcm_en VDD VSS pt_refvcm
 Xrx_ref_in REF_IN REF_IN_N c_rx_ref_en VSS NC_rx_ref_in_OUTP ref_clk s_ref_present NC_rx_ref_in_ATB_DET VDD VSS pt_diff_clk_rx
 Xiso_host_clk HOST_CLK island_off[2] host_word_clk VDD VSS iso_clamp_x4
 Xprescale WIRE_CK c_prescale_en c_prescale_d[0] c_prescale_d[1] c_prescale_d[2] c_prescale_d[3] PRE_CK RAIL_pll VSS pt_prescale
 Xprescale_hf CDRPH[0] c_prescale_hf_en c_prescale_hf_d[0] c_prescale_hf_d[1] c_prescale_hf_d[2] c_prescale_hf_d[3] PRE_HF_CK RAIL_pll VSS pt_prescale
-Xpll_vreg2 RAIL_pll VREG_TX VREG_CDR VSS c_pllvreg_byp_tx c_pllvreg_byp_cdr NC_pll_vreg2_ATB_OUT NC_pll_vreg2_ATB_G pt_pll_vreg2
+Xpll_vreg2 RAIL_pll VREG_TX VREG_CDR VSS c_pllvreg_byp_tx c_pllvreg_byp_cdr ATBN_vreg_tx NC_pll_vreg2_ATB_G pt_pll_vreg2
 Xiso_pll_tx_fbck PLL_TX_FBCK island_off[2] fc_src[0] VDD VSS iso_clamp_x4
 Xrx_aux_clk AUX_CLK_P AUX_CLK_N rx_en_aux VSS AUX_CK NC_rx_aux_clk_OUTN AUX_PRESENT NC_rx_aux_clk_ATB_DET RAIL_debug VSS pt_diff_clk_rx
 Xiso_aux_ck AUX_CK island_off[5] AUX_CK_P RAIL_pll VSS iso_clamp_x4
@@ -51,7 +51,6 @@ Xatb1_leaf2 VREF0_MASTER ATB1_LOCAL0 atb1_sw[1] VDD VSS atb_leaf_s_flat
 Xatb1_leaf3 VCM_MASTER ATB1_LOCAL0 atb1_sw[2] VDD VSS atb_leaf_s_flat
 Xatb1_leaf4 VSS ATB1_LOCAL0 atb1_sw[3] VDD VSS atb_leaf_s_flat
 Xatb1_leaf5 VDD ATB1_LOCAL0 atb1_sw[4] VDD VSS atb_leaf_s_flat
-Xatb1_leaf6 VDD ATB1_LOCAL0 atb1_sw[5] VDD VSS atb_leaf_s_flat
 Xatb1_leaf9 RAIL_pll ATB1_LOCAL0 atb1_sw[8] VDD VSS atb_leaf_s_flat
 Xatb1_leaf12 RAIL_debug ATB1_LOCAL0 atb1_sw[11] VDD VSS atb_leaf_s_flat
 Xatb1_leaf13 VSS ATB1_LOCAL0 atb1_sw[12] VDD VSS atb_leaf_s_flat
@@ -59,8 +58,6 @@ Xatb1_grp0 ATB1_LOCAL0 ATB1_GLOBAL atb1_grp[0] VDD VSS atb_grp_flat
 Xatb1_leaf43 CHAR_RN_LNA ATB1_LOCAL1 atb1_sw[42] VDD VSS atb_leaf_s_flat
 Xatb1_leaf44 CHAR_RP_LNA ATB1_LOCAL1 atb1_sw[43] VDD VSS atb_leaf_s_flat
 Xatb1_grp1 ATB1_LOCAL1 ATB1_GLOBAL atb1_grp[1] VDD VSS atb_grp_flat
-Xatb1_leaf25 VSS ATB1_LOCAL2 atb1_sw[24] VDD VSS atb_leaf_s_flat
-Xatb1_leaf41 VSS ATB1_LOCAL2 atb1_sw[40] VDD VSS atb_leaf_s_flat
 Xatb1_leaf58 VCO_REPLICA_VCTRL ATB1_LOCAL2 atb1_sw[57] VDD VSS atb_leaf_s_flat
 Xatb1_grp2 ATB1_LOCAL2 ATB1_GLOBAL atb1_grp[2] VDD VSS atb_grp_flat
 Xatb1_leaf29 ATBN_pll_ibias ATB1_LOCAL3 atb1_sw[28] VDD VSS atb_leaf_s_flat
@@ -68,7 +65,6 @@ Xatb1_leaf30 ATBN_pll_vctrl ATB1_LOCAL3 atb1_sw[29] VDD VSS atb_leaf_s_flat
 Xatb1_leaf31 BIAS_pll_ring_tx ATB1_LOCAL3 atb1_sw[30] VDD VSS atb_leaf_s_flat
 Xatb1_leaf32 REF_VCM ATB1_LOCAL3 atb1_sw[31] VDD VSS atb_leaf_s_flat
 Xatb1_leaf34 ATBN_cdr_bias ATB1_LOCAL3 atb1_sw[33] VDD VSS atb_leaf_s_flat
-Xatb1_leaf37 VCM_MASTER ATB1_LOCAL3 atb1_sw[36] VDD VSS atb_leaf_s_flat
 Xatb1_leaf47 CHAR_RN_SMP ATB1_LOCAL3 atb1_sw[46] VDD VSS atb_leaf_s_flat
 Xatb1_leaf48 CHAR_RP_SMP ATB1_LOCAL3 atb1_sw[47] VDD VSS atb_leaf_s_flat
 Xatb1_grp3 ATB1_LOCAL3 ATB1_GLOBAL atb1_grp[3] VDD VSS atb_grp_flat
@@ -86,7 +82,7 @@ Xatb1_leaf56 ATBN_debug_ibias ATB1_LOCAL4 atb1_sw[55] VDD VSS atb_leaf_s_flat
 Xatb1_leaf57 ATBN_idac1 ATB1_LOCAL4 atb1_sw[56] VDD VSS atb_leaf_s_flat
 Xatb1_grp4 ATB1_LOCAL4 ATB1_GLOBAL atb1_grp[4] VDD VSS atb_grp_flat
 Xatb1_pad ATB1 ATB1_GLOBAL atb1_en VDD VSS atb_pad_flat
-Xcore_bias VDD VSS RAIL_pll RAIL_wired_rx RAIL_wired_tx RAIL_debug island_on[5] island_on[2] island_on[0] c_biasgen_ena c_biasgen_ref_sel_vbg c_biasgen_ref_sel_coarse c_biasgen_ref_sel_fine c_biasgen_idac2_source[0] c_biasgen_idac2_source[1] c_biasgen_idac2_source[2] c_biasgen_idac2_source[3] c_biasgen_idac2_source[4] c_biasgen_idac1_source[0] c_biasgen_idac1_source[1] c_biasgen_idac1_source[2] c_biasgen_idac1_source[3] c_biasgen_idac1_source[4] c_biasgen_bandgap_sink1[0] c_biasgen_bandgap_sink1[1] c_biasgen_bandgap_sink1[2] c_biasgen_bandgap_sink2[0] c_biasgen_bandgap_sink2[1] c_biasgen_voltgen_source[0] c_biasgen_voltgen_source[1] c_biasgen_voltgen_source[2] c_biasgen_voltgen_source[3] c_biasgen_voltgen_source[4] c_biasgen_voltgen_sink1[0] c_biasgen_voltgen_sink1[1] c_biasgen_voltgen_sink1[2] c_biasgen_voltgen_sink2[0] c_biasgen_voltgen_sink2[1] c_biasgen_voltgen_sink2[2] c_bgap_ena c_bgap_trim[0] c_bgap_trim[1] c_bgap_trim[2] c_bgap_trim[3] c_bgap_trim[4] c_bgap_trim[5] c_bgap_trim[6] c_bgap_trim[7] c_bgap_trim[8] c_bgap_trim[9] c_bgap_trim[10] c_bgap_trim[11] c_bgap_trim[12] c_bgap_trim[13] c_bgap_trim[14] c_bgap_trim[15] c_bias_dist_en_pll c_bias_dist_en_wire c_bias_dist_en_debug c_pll_tx_en BIAS_pll_ring_tx c_pll_cdr_en BIAS_pll_ring_rx c_cdr_en BIAS_cdr c_ctle_en BIAS_ctle c_detect_en BIAS_detect c_wiredtx_bias_en BIAS_wiredtx c_hsbias_en BIAS_hsbias c_txpad_req_detect BIAS_txpad_det c_bb_tap_wmon_bias_en BIAS_bb_tap_wmon ATBN_master_ibias VREF0_MASTER VCM_MASTER ATBN_vbg ATBN_idac1 ATBN_pll_ibias ATBN_wire_ibias NC_core_bias_TRK_WIRED_TX ATBN_debug_ibias NC_core_bias_VGEN_SOURCE NC_core_bias_VGEN_SINK1 NC_core_bias_VGEN_SINK2 pt_core_bias_wired
+Xcore_bias VDD VSS RAIL_pll RAIL_wired_rx RAIL_wired_tx RAIL_debug island_on[5] island_on[2] island_on[0] c_biasgen_ena c_biasgen_ref_sel_vbg c_biasgen_ref_sel_coarse c_biasgen_ref_sel_fine c_biasgen_idac2_source[0] c_biasgen_idac2_source[1] c_biasgen_idac2_source[2] c_biasgen_idac2_source[3] c_biasgen_idac2_source[4] c_biasgen_idac1_source[0] c_biasgen_idac1_source[1] c_biasgen_idac1_source[2] c_biasgen_idac1_source[3] c_biasgen_idac1_source[4] c_biasgen_bandgap_sink1[0] c_biasgen_bandgap_sink1[1] c_biasgen_bandgap_sink1[2] c_biasgen_bandgap_sink2[0] c_biasgen_bandgap_sink2[1] c_biasgen_voltgen_source[0] c_biasgen_voltgen_source[1] c_biasgen_voltgen_source[2] c_biasgen_voltgen_source[3] c_biasgen_voltgen_source[4] c_biasgen_voltgen_sink1[0] c_biasgen_voltgen_sink1[1] c_biasgen_voltgen_sink1[2] c_biasgen_voltgen_sink2[0] c_biasgen_voltgen_sink2[1] c_biasgen_voltgen_sink2[2] c_bgap_ena c_bgap_trim[0] c_bgap_trim[1] c_bgap_trim[2] c_bgap_trim[3] c_bgap_trim[4] c_bgap_trim[5] c_bgap_trim[6] c_bgap_trim[7] c_bgap_trim[8] c_bgap_trim[9] c_bgap_trim[10] c_bgap_trim[11] c_bgap_trim[12] c_bgap_trim[13] c_bgap_trim[14] c_bgap_trim[15] c_bias_dist_en_pll c_bias_dist_en_wire c_bias_dist_en_debug c_pll_tx_en BIAS_pll_ring_tx c_pll_cdr_en BIAS_pll_ring_rx c_cdr_en BIAS_cdr c_ctle_en BIAS_ctle c_detect_en BIAS_detect c_wiredtx_bias_en BIAS_wiredtx c_hsbias_en BIAS_hsbias c_txpad_req_detect BIAS_txpad_det c_bb_tap_wmon_bias_en BIAS_bb_tap_wmon ATBN_master_ibias VREF0_MASTER VCM_MASTER ATBN_vbg ATBN_idac1 ATBN_pll_ibias ATBN_wire_ibias ATBN_wiredtx_trunk ATBN_debug_ibias NC_core_bias_VGEN_SOURCE NC_core_bias_VGEN_SINK1 NC_core_bias_VGEN_SINK2 pt_core_bias_wired
 Xisw_wired_rx VDD RAIL_wired_rx VSS island_en[0] NC_isw_wired_rx_ISO s_pg_wired_rx isw_debug_pex
 Xisw_debug VDD RAIL_debug VSS island_en[5] NC_isw_debug_ISO s_pg_debug isw_debug_pex
 Xisw_wired_tx_a VDD RAIL_wired_tx VSS island_en[0] ISO_wired_tx s_pg_wired_tx isw_wired_pex
@@ -150,6 +146,10 @@ Xatb1_leaf26 ATBN_wiredtx_bias ATB1_LOCAL2 atb1_sw[25] VDD VSS atb_leaf_s_flat
 Xatb1_leaf27 TERM_VCM ATB1_LOCAL2 atb1_sw[26] VDD VSS atb_leaf_s_flat
 Xatb1_leaf28 ATBN_detect_vref ATB1_LOCAL2 atb1_sw[27] VDD VSS atb_leaf_s_flat
 Xatb1_leaf40 BIAS_hsbias ATB1_LOCAL2 atb1_sw[39] VDD VSS atb_leaf_s_flat
+Xatb1_leaf6 ATBN_vreg_tx ATB1_LOCAL0 atb1_sw[5] VDD VSS atb_leaf_s_flat
+Xatb1_leaf25 ATBN_wiredtx_trunk ATB1_LOCAL2 atb1_sw[24] VDD VSS atb_leaf_s_flat
+Xatb1_leaf37 VCM_MASTER ATB1_LOCAL3 atb1_sw[36] VDD VSS atb_leaf_s_flat
+Xatb1_leaf41 CDR_VCTRL ATB1_LOCAL2 atb1_sw[40] VDD VSS atb_leaf_s_flat
 Xatb1_leaf59 ATBN_wiredtx_avgp ATB1_LOCAL2 atb1_sw[58] VDD VSS atb_leaf_s_flat
 Xatb1_leaf60 ATBN_wiredtx_avgn ATB1_LOCAL0 atb1_sw[59] VDD VSS atb_leaf_s_flat
 .ends pt_analog_top

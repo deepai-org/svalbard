@@ -8,6 +8,8 @@ import klayout.db as db
 def via4_region(ly, pdn, v4_layer, v4_cell):
     r = db.Region([i_.bbox() for i_ in pdn.each_inst() if v4_cell and i_.cell_index == v4_cell.cell_index()])
     r.insert(pdn.shapes(v4_layer))
+    fti = ly.find_layer(75, 0)       # Via4 on a MIM top plate (grid MIM units) is not a Metal4-Metal5 join
+    if fti is not None: r -= db.Region(pdn.begin_shapes_rec(fti))
     return r.merged()
 
 
@@ -33,8 +35,20 @@ def selftest():
     exp = [True, True, False, False]
     k4i, _ = live(m4, m5, db.Region([i_.bbox() for i_ in pdn.each_inst()]).merged(), seed)      # negative control: instances only
     neg = not (k4i & db.Region(B(50, 10, 51, 11))).is_empty()
-    ok = got == exp and neg is False
-    print('pdn_live selftest', 'PASS' if ok else 'FAIL', got, 'instances-only B live:', neg)
+    # MIM case: piece E reachable only through a Via4 that sits on a FuseTop (MIM top-plate cut, not an M4-M5 join): E must stay
+    # dead; with the FuseTop removed the same cut is a plain join and E must be live (the exclusion cannot hide a real join)
+    ft_l = ly.layer(75, 0)
+    m4e = m4 + db.Region(B(200, 0, 210, 100)); m5e = m5 + db.Region(B(0, 60, 215, 70))
+    pdn.shapes(v4).insert(B(2, 62, 2.26, 62.26))                      # A x row2: plain cut, row2 live
+    pdn.shapes(v4).insert(B(202, 62, 202.26, 62.26))                  # E x row2: the cut on the FuseTop
+    pdn.shapes(ft_l).insert(B(201, 61, 203, 63))
+    k4m, _ = live(m4e, m5e, via4_region(ly, pdn, v4, vc), seed)
+    e_mim = not (k4m & db.Region(B(200, 10, 201, 11))).is_empty()
+    pdn.shapes(ft_l).clear()
+    k4p, _ = live(m4e, m5e, via4_region(ly, pdn, v4, vc), seed)
+    e_plain = not (k4p & db.Region(B(200, 10, 201, 11))).is_empty()
+    ok = got == exp and neg is False and e_mim is False and e_plain is True
+    print('pdn_live selftest', 'PASS' if ok else 'FAIL', got, 'instances-only B live:', neg, '| E via a FuseTop cut live:', e_mim, '| same cut plain:', e_plain)
     return 0 if ok else 1
 
 

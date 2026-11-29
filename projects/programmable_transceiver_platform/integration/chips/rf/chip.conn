@@ -199,7 +199,7 @@ inst lo_ext pt_lo_ext lod
 # VDD_LO = quiet rail for the QVCO core and the charge pump (LO21/LO22: regulator not built): build demand
 inst lo_vreg pt_lo_vreg lo
   VIN~RAIL_lo VOUT~VDD_LO EN=c_lo_vreg_en VSS~VSS VREF~ATBN_vbg      # VREF: bandgap VBG (gate load only, own RC filter)
-  BYP=VSS TRIM{0:2}=VSS      # baseline: regulated, trim code 0 (all divider segments in); register fields requested (CB8-13)
+  BYP=VSS TRIM{0:2}=VDD      # PP-09 (coordinator 2026-11-29): regulated, trim 111 (~2.78 V; code 0 gave ~2.34 V); register fields c_lo_vreg_trim[2:0] (reset 7) / c_lo_vreg_byp (reset 0) requested from the macro
   ATB_OUT~ATBN_vdd_lo ATB_G~-          # INT-04 F2: VDD_LO via the block's 1 k tap -> atb1_leaf6
 inst qvco pt_lc_qvco5 lo
   EN=c_qvco_en CMLSEL=c_lo_cmlsel VTUNE~LO_VTUNE IBIAS~BIAS_qvco BAND{0:3}=c_qvco_band[\1] PRE>-

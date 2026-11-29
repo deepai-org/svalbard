@@ -19,6 +19,11 @@ ly = db.Layout(); ly.read('/run/chip/pt_chip_top.gds'); top = ly.cell('pt_chip_t
 names = [('M1', 34), ('V1', 35), ('M2', 36), ('V2', 38), ('M3', 42), ('V3', 40), ('M4', 46), ('V4', 41), ('M5', 81)]
 man = json.load(open('/run/place.json')); MJ = json.load(open('/run/masters.json')); P = json.load(open('/run/pads.json'))
 NETS = json.load(open('/run/nets.json'))
+# negative control (NEG_V4SHORT=1, must FAIL): a plain Via4 (no FuseTop) at a VDD Metal4 x VSS Metal5 crossing
+# (place.json grid_probe) still joins VDD and VSS, so the MIM FuseTop exclusion below cannot hide a real short
+if os.environ.get('NEG_V4SHORT') == '1' and 'cross_vdd4_vss5' in man.get('grid_probe', {}):
+    _x, _y = man['grid_probe']['cross_vdd4_vss5']; _u = lambda v: int(round(v / ly.dbu))
+    top.shapes(ly.layer(41, 0)).insert(db.Box(_u(_x) - 130, _u(_y) - 130, _u(_x) + 130, _u(_y) + 130))
 ISL = {(i_, p_): n_ for n_, v_ in NETS.items() if n_ not in ('VDD', 'VSS') and v_.get('cls') != 'hook' for i_, p_ in v_['ends'] if i_ in P['pads']}
 def shapes(inst, pin):
     if inst in P['pads']: v = P['pads'][inst]; m = v['master']
@@ -28,6 +33,8 @@ def shapes(inst, pin):
 l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, [])); lay = {}
 for n, g in names:
     li = ly.find_layer(g, 0); lay[n] = l2n.make_layer(li, n) if li is not None else l2n.make_layer(n)
+_fti = ly.find_layer(75, 0)      # Via4 on a MIM top plate is not a Metal4-Metal5 join (grid MIM units)
+if _fti is not None: lay['V4'] = lay['V4'] - l2n.make_layer(_fti, 'fusetop'); l2n.register(lay['V4'], 'V4_nomim')
 for a, v, b in (('M1', 'V1', 'M2'), ('M2', 'V2', 'M3'), ('M3', 'V3', 'M4'), ('M4', 'V4', 'M5')):
     for x in (a, v, b): l2n.connect(lay[x])
     l2n.connect(lay[a], lay[v]); l2n.connect(lay[v], lay[b])

@@ -249,6 +249,7 @@ module pt_analog_top_stub(
  wire WIRE_CK;
  wire [7:0] CDRPH;
  wire PRE_HF_CK;
+ wire ATBN_vreg_tx;
  wire PLL_TX_FBCK;
  wire AUX_CK;
  wire AUX_CK_P;
@@ -303,6 +304,7 @@ module pt_analog_top_stub(
  wire BIAS_txpad_det;
  wire BIAS_bb_tap_wmon;
  wire ATBN_wire_ibias;
+ wire ATBN_wiredtx_trunk;
  wire ISO_wired_tx;
  wire HS_TERM_VCM;
  wire HS_TERM_ENABLE;
@@ -465,7 +467,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf3__SEL = atb1_sw[2];
  wire p_atb1_leaf4__SEL = atb1_sw[3];
  wire p_atb1_leaf5__SEL = atb1_sw[4];
- wire p_atb1_leaf6__SEL = atb1_sw[5];
  wire p_atb1_leaf9__SEL = atb1_sw[8];
  wire p_atb1_leaf12__SEL = atb1_sw[11];
  wire p_atb1_leaf13__SEL = atb1_sw[12];
@@ -473,8 +474,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf43__SEL = atb1_sw[42];
  wire p_atb1_leaf44__SEL = atb1_sw[43];
  wire p_atb1_grp1__SEL = atb1_grp[1];
- wire p_atb1_leaf25__SEL = atb1_sw[24];
- wire p_atb1_leaf41__SEL = atb1_sw[40];
  wire p_atb1_leaf58__SEL = atb1_sw[57];
  wire p_atb1_grp2__SEL = atb1_grp[2];
  wire p_atb1_leaf29__SEL = atb1_sw[28];
@@ -482,7 +481,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf31__SEL = atb1_sw[30];
  wire p_atb1_leaf32__SEL = atb1_sw[31];
  wire p_atb1_leaf34__SEL = atb1_sw[33];
- wire p_atb1_leaf37__SEL = atb1_sw[36];
  wire p_atb1_leaf47__SEL = atb1_sw[46];
  wire p_atb1_leaf48__SEL = atb1_sw[47];
  wire p_atb1_grp3__SEL = atb1_grp[3];
@@ -1264,6 +1262,10 @@ module pt_analog_top_stub(
  wire p_atb1_leaf27__SEL = atb1_sw[26];
  wire p_atb1_leaf28__SEL = atb1_sw[27];
  wire p_atb1_leaf40__SEL = atb1_sw[39];
+ wire p_atb1_leaf6__SEL = atb1_sw[5];
+ wire p_atb1_leaf25__SEL = atb1_sw[24];
+ wire p_atb1_leaf37__SEL = atb1_sw[36];
+ wire p_atb1_leaf41__SEL = atb1_sw[40];
  wire p_atb1_leaf59__SEL = atb1_sw[58];
  wire p_atb1_leaf60__SEL = atb1_sw[59];
 endmodule

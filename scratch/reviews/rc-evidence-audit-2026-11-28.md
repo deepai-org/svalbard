@@ -286,3 +286,36 @@ NOT included. For a single finger contacted on one side, add Rsh·W/(3·L) on to
 
 Not checked by hand yet. For lo_txbuf, the in-gate term of a 24 µm one-side-contacted finger is ≈ 7.3·24/(3·0.28) ≈ 210 Ω,
 on top of the values above. The published bench's hand Rg for lo_vreg is 1.4 / 2.2 Ω per unit.
+
+### lo_vreg with the extracted pass-gate R (2026-11-29, coordinator: no LO owner, audit takes it)
+**Hand check of XCTL.G2** (KLayout net geometry, `kx/kgate_info.py`):
+- **Gates.** 288 gate poly islands, each strapped by its own contacts: 240 have 5 contacts, 48 have 84. There is no
+  poly chaining between gates.
+- **Interconnect.** M1 → single-cut V1 (53) → M2 → V2 (51) → M3 → V3 (50) → M4 → V4 (6) → M5, over a 400 × 940 µm
+  net. The driver is the 100 µm ppolyf filter resistor end at (114.0, 463.6) µm, with 2 contacts.
+- **Hand estimate, driver to a far gate:**
+
+  | Path element | Estimate |
+  |---|---|
+  | 8 single-cut via crossings (up and down), 4.5 Ω each | 36 Ω |
+  | M3 trunk (843 µm² over ~940 µm, ≈ 0.9 µm average width) | ≲ 94 Ω end to end |
+  | M1 / M2 runs | ~30–50 Ω |
+  | 2 driver contacts | 4 Ω |
+  | **Total** | **≈ 160–190 Ω to the far gates** |
+
+- **Comparison with KLayout.** KLayout gives 99 / 281 / 323 Ω (min / median / max). That agrees to first order; the
+  hand estimate does not resolve the exact routing, so it is a bound, not a match.
+- **In-gate R.** 7.3·100/(3·2.7) ≈ 90 Ω per finger, about 0.3 Ω for the parallel set: negligible.
+- **Against the bench.** The extracted network is far above the published bench's 1.4 / 2.2 Ω per unit.
+
+**Rerun of the rejection bench** (`lovreg_rc.py rc_g80 rc_g281`): the flat R+C netlist with the 240 pass-device gates
+moved behind one series R, 80 Ω (uniform drive) or 281 Ω (median per gate).
+
+| View | 78.125 MHz tt / ss | 156.25 MHz tt / ss | Limit |
+|---|---|---|---|
+| R+C, gate R ideal (round 1) | 34.2 / 35.8 dB | 25.1 / 26.5 dB | ≥ 33 / ≥ 22 |
+| R+C + 80 Ω pass-gate R | 35.5 / 36.9 dB | 25.7 / 26.8 dB | |
+| R+C + 281 Ω pass-gate R | 35.8 / 37.1 dB | 25.6 / 26.7 dB | |
+
+**pt_lo_vreg passes LO-11 on the full R+C view including the extracted pass-gate R.** The gate R isolates the gate from
+the output slightly and gains about 1.3 dB at 78 MHz. No row filed.

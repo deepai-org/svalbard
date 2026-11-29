@@ -15,6 +15,8 @@ def flat(p):
     return re.sub(r'^\.subckt pt_lo_vreg .*$', '.subckt pt_lo_vreg ' + ORDER, t, count=1, flags=re.M, ) + '\n'
 pub = ext.ext_netlist
 views = dict(pub=pub, conly=lambda **k: flat(X / 'pt_lo_vreg.conly.spice'), rc=lambda **k: flat(X / 'pt_lo_vreg.rc.spice'))
+if len(sys.argv) > 1:   # extra R+C views only, e.g. rc_g80 rc_g281 (KLayout pass-gate R inserted)
+    views = {v: (lambda v=v, **k: flat(X / f'pt_lo_vreg.{v}.spice')) for v in sys.argv[1:]}
 out = {}
 for c, t, vin, trim in (('tt', 27, 3.3, 6), ('ss', 32, 3.15, 1)):
     for vn, fn in views.items():
@@ -22,4 +24,4 @@ for c, t, vin, trim in (('tt', 27, 3.3, 6), ('ss', 32, 3.15, 1)):
         r = ext.one(f'{vn}_{c}', c, t, vin, trim, reg.EXT_NOM)
         out[f'{vn}|{c}/{vin}/t{trim}|ext'] = r
         print(vn, c, 'vout', r['vout'], 'iq_uA', r['iq_uA'], 'lo21', r['lo21'], flush=True)
-json.dump(out, open(X / 'bench.json', 'w'), indent=1, default=str)
+json.dump(out, open(X / ('bench.json' if len(sys.argv) == 1 else 'bench_' + '_'.join(sys.argv[1:]) + '.json'), 'w'), indent=1, default=str)

@@ -720,12 +720,12 @@ if os.environ.get('MIM_GRID', '0') == '1' and GRID_SWAP:
             cut_ = db.Box(a_, bb_.bottom, b2_ - um(1.4), bb_.top) if horiz else db.Box(bb_.left, a_, bb_.right, b2_ - um(1.4))
             if b2_ >= L1: cut_ = db.Box(a_, bb_.bottom, b2_, bb_.top) if horiz else db.Box(bb_.left, a_, bb_.right, b2_)
             _units.append((db.Region(p_) & db.Region(cut_)).merged()); a_ = b2_
-    _ftall = db.Region(); _bot = db.Region(); nft_ = 0
+    _ftall = db.Region(); _bot = db.Region(); nft_ = 0; _rec = []
     for isl_ in _units:
         if isl_.is_empty() or isl_.area() < um(10) * um(10): continue
         vc_ = (isl_.sized(-um(0.4)) & _vss5.sized(-um(0.3)))                # Via4 field island -> VSS row (MIMTM.2 0.4 um enclosure)
         if vc_.is_empty(): continue                                          # no VSS row over it: the bottom plate could not be tied
-        _neg_ = os.environ.get('MIM_NEG') == 'wrongtie' and nft_ == 0      # must-fail control: this unit's top plate tied to VSS
+        _neg_ = os.environ.get('MIM_NEG') == 'wrongtie' and not _rec      # must-fail control: this unit's top plate tied to VSS
         ft_ = (isl_.sized(-um(1.06)) - (db.Region() if _neg_ else vc_.sized(um(0.4 + 0.13)))).merged()   # MIMTM.3 / MIMTM.5
         ft_ = ft_.sized(-um(2.6)).sized(um(2.6))                             # >= 5.2 um wide pieces (MIMTM.8a 25 um2 minimum area)
         ft_ = db.Region([q_ for q_ in ft_.each() if q_.area() >= um(5) * um(5)])
@@ -733,10 +733,8 @@ if os.environ.get('MIM_GRID', '0') == '1' and GRID_SWAP:
         ft_ = db.Region([q_ for q_ in ft_.each() if not (db.Region(q_) & tc_).is_empty()])      # every top plate tied to VDD
         if ft_.is_empty(): continue
         tc_ = tc_ & ft_.sized(-um(0.4))
-        pdn.shapes(_L4).insert(isl_); _bot += isl_
-        for q_ in ft_.each(): pdn.shapes(_FT).insert(q_); pdn.shapes(_CM).insert(q_); nft_ += 1
-        _ftall += ft_
-        for reg_, net_ in ((vc_, 'VSS'), (tc_, 'VDD')):
+        def _cuts(reg_):
+            out_ = []
             for q_ in reg_.merged().each():
                 for t_ in q_.decompose_trapezoids(1):
                     b_ = t_.bbox(); P_ = um(0.76)
@@ -746,7 +744,31 @@ if os.environ.get('MIM_GRID', '0') == '1' and GRID_SWAP:
                     for ix in range(nx):
                         for iy in range(ny):
                             x_ = (x0 + ix * P_) // 5 * 5; y_ = (y0 + iy * P_) // 5 * 5
-                            pdn.shapes(_V4).insert(db.Box(x_, y_, x_ + um(0.26), y_ + um(0.26)))
+                            out_.append(db.Box(x_, y_, x_ + um(0.26), y_ + um(0.26)))
+            return out_
+        cv_ = _cuts(vc_)
+        # every top plate needs its own cut to the VDD row; every island at least one cut to the VSS row (plan-rf21: two
+        # islands whose VSS field held no cut on the 0.76 um grid floated)
+        ft_ = db.Region([q_ for q_ in ft_.each() if _cuts(tc_ & db.Region(q_))])
+        if not cv_ or ft_.is_empty(): continue
+        ct_ = _cuts(tc_ & ft_)
+        _rec.append((isl_, ft_, cv_, ct_))
+    # verify every unit against the final FuseTop of the whole chip (other units and the blocks' own MIMs): its VSS cuts must
+    # not sit on any FuseTop (else a plain cut would land on a top plate), every top plate keeps a VDD cut. A unit that fails
+    # is dropped whole (plan-rf21: one island over bbfilter_i ended with no plain VSS cut)
+    _ftw = (db.Region([q_ for r_ in _rec for q_ in r_[1].each()]) + db.Region(top.begin_shapes_rec(_FT))).merged()
+    _drop = 0
+    for isl_, ft_, cv_, ct_ in _rec:
+        cvok_ = [b_ for b_ in cv_ if (_ftw & db.Region(b_.enlarged(um(0.4), um(0.4)))).is_empty()]
+        if os.environ.get('MIM_DEBUG'):
+            _dx, _dy = [float(v) for v in os.environ['MIM_DEBUG'].split(',')]
+            if isl_.interacting(db.Region(db.Box(um(_dx)-1, um(_dy)-1, um(_dx)+1, um(_dy)+1))).count():
+                print('MIM_DEBUG island', isl_.bbox(), 'cv', len(cv_), 'cvok', len(cvok_), 'ct', len(ct_), 'ft', ft_.bbox(), 'first cv', cv_[:2])
+        if not cvok_ or not ct_: _drop += 1; continue
+        pdn.shapes(_L4).insert(isl_); _bot += isl_
+        for q_ in ft_.each(): pdn.shapes(_FT).insert(q_); pdn.shapes(_CM).insert(q_); nft_ += 1
+        _ftall += ft_
+        for b_ in cvok_ + ct_: pdn.shapes(_V4).insert(b_)
     MIM_BOT = _bot.merged()
     # probe points for mim_check.py: a pad-fed ring point per net, and a VDD Metal4 x VSS Metal5 crossing without a cut
     # (where NEG_V4SHORT plants a plain Via4 to prove the checks still see a short outside FuseTop)
@@ -758,7 +780,7 @@ if os.environ.get('MIM_GRID', '0') == '1' and GRID_SWAP:
     _x_ -= db.Region(pdn.begin_shapes_rec(_V4)).sized(um(1)); _x_ -= _ftall.sized(um(2))
     if not _x_.is_empty(): c_ = next(_x_.each()).bbox().center(); _gp['cross_vdd4_vss5'] = [fu(c_.x), fu(c_.y)]
     man['grid_probe'] = _gp
-    man['grid_mim'] = dict(units=nft_, islands=_bot.count(), fusetop_um2=round(_ftall.area() / 1e6, 1), nF=round(_ftall.area() / 1e6 * 2.0e-6, 3),
+    man['grid_mim'] = dict(units=nft_, dropped=_drop, islands=_bot.count(), fusetop_um2=round(_ftall.area() / 1e6, 1), nF=round(_ftall.area() / 1e6 * 2.0e-6, 3),
                            excluded_masters=sorted(MIM_EXCL), keep_every=_MK)
     print('grid MIM', man['grid_mim'])
 # slot liveness on the final pdn geometry (2026-11-27, fpw-8: 5 VSS slots and the PD tie slot on row pieces cut off after

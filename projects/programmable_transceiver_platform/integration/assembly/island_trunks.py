@@ -457,11 +457,11 @@ def solve(np, sp, spl, db, um, tr, vias, sws, src_land, own_bar, loads, scale, m
 # other grid layer; drawn into pt_pdn. kl_place skips the router hook of every plated pin (place.json 'grid_plates').
 # Currents (mA): switch VDD = island design current (PDS-19 / PDS-20, two isw_wired share), load VDD/VSS = worst (README rail
 # plan, hook_em.py tables); every block supply pin above 2 mA.
-HEAVY = {      # pt_rf ('lo_mmd', 'VSS') 34.8 mA taken out for v0 (plan-rf25e/g: the plate's corner landing blocked c_lo_mmd_n[0]'s pin access, DRT shorts into pdn; 70.6 mV drop): router hook, erratum
+HEAVY = {
 
  'rf': {('isw_lod', 'VDD'): 74.1, ('isw_rf_rx', 'VDD'): 43.6, ('isw_debug', 'VDD'): 40.0, ('isw_pll', 'VDD'): 30.7, ('isw_rf_tx', 'VDD'): 45.8,
         ('isw_rf_tx_b', 'VDD'): 45.8, ('isw_lo', 'VDD'): 28.1, ('isw_conv', 'VDD'): 18.7,
-        ('lo_txbuf', 'VSS'): 59.3, ('lo_vreg', 'VSS'): 27.5, ('rfdriver', 'VSS'): 24.3, ('lna', 'VSS'): 21.4,
+        ('lo_txbuf', 'VSS'): 59.3, ('lo_mmd', 'VSS'): 34.8, ('lo_vreg', 'VSS'): 27.5, ('rfdriver', 'VSS'): 24.3, ('lna', 'VSS'): 21.4,
         ('pll_vreg2', 'VSS'): 20.9, ('lo_ext', 'VSS'): 13.7, ('vco_replica', 'VSS'): 11.8, ('lo_mmd_qdum', 'VSS'): 10.0, ('lo_obs', 'VSS'): 8.0,
         ('lo_obs_q', 'VSS'): 8.0, ('adc_i', 'VSS'): 6.3, ('adc_q', 'VSS'): 6.3, ('bbfilter_i', 'VSS'): 5.3, ('bbfilter_q', 'VSS'): 5.3,
         ('clk_obs', 'VSS'): 5.1, ('rx_aux_clk', 'VSS'): 5.1, ('rx_ref_in', 'VDD'): 4.6, ('rx_ref_in', 'VSS'): 4.6, ('rxmix_i', 'VSS'): 3.1,
@@ -554,9 +554,18 @@ def _plates(g, h):
             # the landing block's other-net pin shapes, inside the landing window too (plan-rf25e: lo_mmd VSS plate on N0,
             # c_lo_mmd_n[0] joined VSS in LVS): a landing needs only its own net's pin
             m_ = placed(n)[0]; own_p = pin_of(n, net)
+            bbx_ = placed(n)[2]
             for pn_ in MJ.get(m_, {}).get('pins', {}):
                 if pn_ == own_p: continue
-                forbid += db.Region([b_ for l_, b_ in pins(n, pn_) if l_ == ln]).sized(um(0.7))
+                for l_, b_ in pins(n, pn_):
+                    if l_ != ln: continue
+                    # the pin and its approach: from the pin out through the nearest block edge + 10 um (the router's way in;
+                    # plan-rf25g: c_lo_mmd_n[0] entered lo_mmd N0 through the VSS plate's corner landing)
+                    dl_, dr_, db_, dt_ = b_.left-bbx_.left, bbx_.right-b_.right, b_.bottom-bbx_.bottom, bbx_.top-b_.top
+                    e_ = min(dl_, dr_, db_, dt_); o_ = um(10)
+                    ap_ = db.Box(bbx_.left-o_, b_.bottom, b_.right, b_.top) if e_ == dl_ else db.Box(b_.left, b_.bottom, bbx_.right+o_, b_.top) if e_ == dr_ else \
+                          db.Box(b_.left, bbx_.bottom-o_, b_.right, b_.top) if e_ == db_ else db.Box(b_.left, b_.bottom, b_.right, bbx_.top+o_)
+                    forbid += db.Region(ap_).sized(um(1.5)) + db.Region(b_).sized(um(0.7))
             if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-um(0.3)).sized(um(0.3)).merged()
         k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
         k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))

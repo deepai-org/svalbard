@@ -10,6 +10,8 @@ were lost to diode placement):
                     (coordinator 2026-11-27: a diode costs channel routing almost nothing)
   grid_touch        place.json grid_touch (VDD / VSS grid metal touching) not empty
   dead_piece_pins   a block VDD / VSS pin on final grid metal joined to no ring (place.json, kl_place final liveness)
+  decap_unhooked    a decap array with < 4 Via3 onto live grid Metal4 for VDD or VSS (kl_place decap hookup)
+  decap_cells       a 'decap' master drawn as an empty placeholder instead of a decap_blk array
   fp_overlaps       floorplan.json overlaps not empty
   rail_diodes       an island rail (RAIL_*) with more than one diode
   macro_supply      place.log lacks 'macro supply OK'
@@ -66,7 +68,12 @@ def lint(D, cover_min):
     # island bars (exposed BARk pins of pt_pdn): each must be one connected Metal5 polygon set (fp-wired 2026-11-28: a
     # 0.05 um gap split RAIL_wired_tx's bar from fpw-2 to fpw-11, seen only in LVS by name)
     res['bar_split'] = []
+    li_ = man.get('lo_island', {}); ib_ = man.get('island_bars', [])
     for pn, rs in D.get('bars', {}).items():
+        k_ = int(pn[3:])
+        if k_ < len(ib_) and li_ and ib_[k_]['net'] == li_.get('net'):      # VDD_LO island rows: joined by straps, not one polygon
+            if li_.get('rows_unjoined'): res['bar_split'].append(f"{pn} (island {li_['net']}): {len(li_['rows_unjoined'])} row pieces joined to no strap {li_['rows_unjoined'][:3]}")
+            continue
         par = list(range(len(rs)))
         def f_(i):
             while par[i] != i: par[i] = par[par[i]]; i = par[i]
@@ -79,6 +86,8 @@ def lint(D, cover_min):
         groups = collections.Counter(f_(i) for i in range(len(rs)))
         if len(groups) > 1: res['bar_split'].append(f'{pn}: {len(groups)} pieces ({sorted(groups.values(), reverse=True)[:4]} rects)')
     res['dead_piece_pins'] = [str(t) for t in man.get('dead_piece_pins', [])]
+    res['decap_unhooked'] = [str(t) for t in man.get('decap_unhooked', [])]
+    res['decap_cells'] = [] if not any(b.get('master') == 'decap' for b in man.get('blocks', {}).values()) or all(b.get('kind') == 'decap_array' for b in man['blocks'].values() if b.get('master') == 'decap') else ['decap master drawn as an empty placeholder']
     res['fp_overlaps'] = [str(t) for t in D['fp'].get('overlaps', [])]
     nets = collections.defaultdict(bool)
     for d in man.get('antenna_diodes', []): nets[d['net']] |= bool(d.get('placed'))
@@ -116,6 +125,8 @@ def selftest(run):
         'coverage': lambda D: D['man']['antenna_diodes'].extend(dict(net=f'X{i}', pin='t.A', placed=False) for i in range(len(D['man']['antenna_diodes']) + 10)),
         'grid_touch': lambda D: D['man'].setdefault('grid_touch', []).append(['Metal5', 'VDD', 'VSS', 0, 0, 1, 1]),
         'dead_piece_pins': lambda D: D['man'].setdefault('dead_piece_pins', []).append(['blk', 'VSS', 'VSS', 'Metal5', 0, 0]),
+        'decap_unhooked': lambda D: D['man'].setdefault('decap_unhooked', []).append(['decap_t', {'VDD': 0, 'VSS': 12}]),
+        'decap_cells': lambda D: D['man']['blocks'].update(decap_neg=dict(master='decap', kind='placeholder')),
         'fp_overlaps': lambda D: D['fp'].setdefault('overlaps', []).append(['a', 'b']),
         'bar_split': lambda D: D.setdefault('bars', {}).setdefault('BAR_TEST', []).extend([(0, 0, 10, 10), (10.05, 0, 20, 10)]),
     }

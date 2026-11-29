@@ -42,6 +42,23 @@ if pdn is not None:
         pt = inner(next(q.each())) if not q.is_empty() else inner(p)
         n = net_at(m4, pt.x * ly.dbu, pt.y * ly.dbu)
         if n != nid.get('VSS'): res['bad_bottom'].append([round(pt.x * ly.dbu, 1), round(pt.y * ly.dbu, 1)])
+# VDD_LO island (lo_island.py, cell pt_island_bar): its top plates on the island net (probe: lo_vreg VOUT), bottoms on VSS,
+# the island net distinct from VDD and VSS
+li = man.get('lo_island', {}); isl = ly.cell('pt_island_bar')
+if li.get('probe') and isl is not None:
+    nlo = net_at(m4, li['probe'][1], li['probe'][2]); res['island'] = dict(net=li.get('net'), id=nlo, top_plates=0, bottom_plates=0, bad_top=[], bad_bottom=[])
+    if nlo is None or nlo in nid.values(): fail.append(f"island net {li.get('net')} missing or shorted to VDD / VSS")
+    FTi = db.Region(isl.begin_shapes_rec(ly.layer(75, 0))).merged(); M4i = db.Region(isl.begin_shapes_rec(ly.layer(46, 0))).merged()
+    inner_ = lambda poly: poly.decompose_trapezoids(1)[0].bbox().center()
+    for p in FTi.each():
+        c = inner_(p); res['island']['top_plates'] += 1
+        if net_at(ft, c.x * ly.dbu, c.y * ly.dbu) != nlo: res['island']['bad_top'].append([round(c.x * ly.dbu, 1), round(c.y * ly.dbu, 1)])
+    for p in M4i.interacting(FTi).each():
+        res['island']['bottom_plates'] += 1
+        q = (db.Region(p) - FTi.sized(u(0.2))).merged(); pt = inner_(next(q.each())) if not q.is_empty() else inner_(p)
+        if net_at(m4, pt.x * ly.dbu, pt.y * ly.dbu) != nid.get('VSS'): res['island']['bad_bottom'].append([round(pt.x * ly.dbu, 1), round(pt.y * ly.dbu, 1)])
+    if res['island']['bad_top']: fail.append(f"{len(res['island']['bad_top'])} island top plates not on {li.get('net')}")
+    if res['island']['bad_bottom']: fail.append(f"{len(res['island']['bad_bottom'])} island bottom plates not on VSS")
 if res['bad_top']: fail.append(f"{len(res['bad_top'])} top plates not on VDD")
 if res['bad_bottom']: fail.append(f"{len(res['bad_bottom'])} bottom plates not on VSS")
 res['fail'] = fail; res['pass'] = not fail

@@ -4686,7 +4686,8 @@
   "names": "bond-map names H2D[i] / D2H[i] / SPI_* are listed as H2D_D[i] / D2H_D[i] / HOST_* (unchanged pin names)",
   "P_N_order": "pad families are placed unmirrored on the east edge (R90): PAD_P is the lower-numbered site (PC-42; pad_wirepad PAD_P traced to its local x 7.5 opening, 2026-11-20)",
   "supplies_grounds": "board-derived (non-signal nets of the 1x1 mezzanine), not the per-chip VDD / VSS sites of the bond map",
-  "bond_mm": "generator's own pad-centre estimate (211 um pitch on all edges), not the GDS openings; see BOND-AUDIT.md for audited lengths"
+  "bond_mm": "generator's own pad-centre estimate (211 um pitch on all edges), not the GDS openings; see BOND-AUDIT.md for audited lengths",
+  "extra_supply_sites": "pt_rf supply / ground bonds on signal sites (bond_map.txt, BRD-02 coordinator 2026-11-29): VDD on inputs[3] (contact 22), bidir[19] (55), bidir[22] (50) and bidir[25] (47); VSS on inputs[5,4,2] (20, 21, 23) and bidir[14,15,17,18] (60, 59, 57, 56). bidir[22] / [25] were VSS: pt_wired has VDD there, so the change removes the VDD-GND short of a cross-mated board (test boards stay keyed and separate). None of these sites is a pin here"
  },
  "bond_wire_assumptions": {
   "diameter_um": 20.3,

@@ -117,5 +117,6 @@ echo "context markers not accepted (rule, owners):"; NC=$(gate chip | tee "$O/ga
 echo "pad keep-out (CUP.1a):"; kl -r /a/pad_keepout.py -rd inp=/run/placed.gds -rd out=/o/pad_keepout.json > "$O/pad_keepout.log" 2>&1
 NK=$(python3 -c "import json; print(json.load(open('$O/pad_keepout.json'))['violations'])" 2>/dev/null || echo -1); sed -n '1,8p' "$O/pad_keepout.log"
 NS=0; case " $* " in *only=*|*neg=*) ;; *) [ "${SUPPLIES:-1}" = 0 ] && { echo "supplies: skipped (SUPPLIES=0)"; } || { echo "supplies:"; NS=$(supplies | tee "$O/supplies.txt" | tail -1); sed '$d' "$O/supplies.txt"; } ;; esac
-echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
-[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }
+ND=0; bash "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_devices.py > "$O/devices.log" 2>&1 || ND=1; echo "devices: $(tail -1 "$O/devices.log")"      # no empty block cells (2026-11-29)
+echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, empty cells $ND, $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
+[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$ND" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }

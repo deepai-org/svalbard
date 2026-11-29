@@ -304,7 +304,7 @@ python3 rextract/netres.py --gds <gds> --top <cell> --spec <spec.json> --out <js
 python3 hs_pad_compose.py <work> <shell dir> <leg dir> <network dir> --stacked
 python3 tlp_site.py --output-dir <dir>
 python3 steering_buffer.py --compact --output-dir <dir>
-python3 termination_buffer_array_layout.py --output-dir <d>/core
+python3 termination_buffer_array_layout.py --output-dir <d>/core --kelvin OUT --trunk VDD=16 TOP=16 LOCAL_OUT=16 OUT=40   # WTX-12
 python3 termination_compensation_layout.py --output-dir <d>/comp --core-dir <d>/core --mim-dir generated/termination-buffer-compensation-mim
 python3 lvs_reference.py                                       # LVS references after a republish
 

@@ -1,18 +1,24 @@
 """Schematic (Magic-style X devices) -> CDL for the KLayout GF180 LVS deck (m expanded, L on the 0.01 um drawn grid).
-Diode lines (antenna diodes, diode_nd2ps_03v3) pass unchanged and are compared."""
-import sys, re
+Diode lines (antenna diodes, diode_nd2ps_03v3) pass unchanged and are compared.  MIM caps become C devices; extracted
+parasitic C lines (C<name> a b <value>) in a reference netlist are dropped (not devices)."""
+import sys
 out = []
 for l in open(sys.argv[1]).read().replace('\n+', ' ').splitlines():
     t = l.split()
-    if t and t[0][0] in 'Xx' and len(t) > 4 and t[-1].startswith(('w=', 'l=', 'm=', 'r_')) or (t and t[0][:1] in 'Xx' and any(x.startswith(('nfet', 'pfet', 'ppolyf')) for x in t)):
+    if t and t[0][0] in 'Xx' and len(t) > 4 and (t[-1].startswith(('w=', 'l=', 'm=', 'r_', 'c_'))
+                                                 or any(x.startswith(('nfet', 'pfet', 'ppolyf', 'cap_mim')) for x in t)):
         p = dict(x.split('=') for x in t if '=' in x); pos = [x for x in t[1:] if '=' not in x]; mdl = pos[-1]; nd = pos[:-1]
         L_ = lambda v: f"{round(float(v.rstrip('u')), 2):g}u"     # layout grid: 4.833u is drawn as 4.83u
         for i in range(int(p.get('m', 1))):
             sfx = f'_m{i}' if 'm' in p else ''
-            if mdl.startswith(('nfet', 'pfet')):
+            if mdl.startswith('cap_mim'):
+                out.append(f"C{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['c_width']} L={p['c_length']}")
+            elif mdl.startswith(('nfet', 'pfet')):
                 out.append(f"M{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['w']} L={L_(p['l'])}")
             else:
                 out.append(f"R{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['r_width']} L={L_(p['r_length'])}")
+    elif t and t[0][0] in 'Cc' and len(t) == 4 and t[3][:1].isdigit():
+        continue
     else:
         out.append(l)
 open(sys.argv[2], 'w').write('\n'.join(out) + '\n')

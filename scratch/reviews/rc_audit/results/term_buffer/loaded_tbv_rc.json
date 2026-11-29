@@ -1,0 +1,117 @@
+{
+  "status": "connected_static_regulation_not_startup_acceptance",
+  "cases": {
+    "main": {
+      "error_limit_v": 0.0165,
+      "max_reference_error_v": 0.0034528699999998302,
+      "within_nominal_window": true,
+      "states": [
+        {
+          "data_v": 0.0,
+          "vcm_v": 1.64654713,
+          "reference_v": 1.65,
+          "bias_v": 0.9,
+          "gain_v": 1.32661756,
+          "local_out_v": 2.23766199,
+          "pad_p_v": 1.42572488,
+          "pad_n_v": 0.929984642,
+          "supply_source_current_a": -0.0308104612,
+          "main_tail_current_a": 0.0207191615,
+          "post_tail_current_a": 2.47173684e-12
+        },
+        {
+          "data_v": 3.3,
+          "vcm_v": 1.64654713,
+          "reference_v": 1.65,
+          "bias_v": 0.9,
+          "gain_v": 1.32661756,
+          "local_out_v": 2.23766199,
+          "pad_p_v": 0.929984642,
+          "pad_n_v": 1.42572488,
+          "supply_source_current_a": -0.0308104612,
+          "main_tail_current_a": 0.0207191615,
+          "post_tail_current_a": 2.4717366e-12
+        }
+      ],
+      "tail_targets_a": {
+        "MAIN": 0.016,
+        "POST": 0.0
+      },
+      "tail_current_error_fraction": {
+        "MAIN": [
+          0.2949475937499999,
+          0.2949475937499999
+        ],
+        "POST": null
+      }
+    },
+    "main_post": {
+      "error_limit_v": 0.0165,
+      "max_reference_error_v": 0.013399649999999985,
+      "within_nominal_window": true,
+      "states": [
+        {
+          "data_v": 0.0,
+          "vcm_v": 1.63660035,
+          "reference_v": 1.65,
+          "bias_v": 0.9,
+          "gain_v": 0.773859307,
+          "local_out_v": 2.69970308,
+          "pad_p_v": 1.12190232,
+          "pad_n_v": 0.862927684,
+          "supply_source_current_a": -0.0327757326,
+          "main_tail_current_a": 0.0197407158,
+          "post_tail_current_a": 0.00888635177
+        },
+        {
+          "data_v": 3.3,
+          "vcm_v": 1.6460755,
+          "reference_v": 1.65,
+          "bias_v": 0.9,
+          "gain_v": 1.21546391,
+          "local_out_v": 2.44960015,
+          "pad_p_v": 0.8156368,
+          "pad_n_v": 1.39030598,
+          "supply_source_current_a": -0.0325369811,
+          "main_tail_current_a": 0.0160446208,
+          "post_tail_current_a": 0.0079847289
+        }
+      ],
+      "tail_targets_a": {
+        "MAIN": 0.016,
+        "POST": 0.008
+      },
+      "tail_current_error_fraction": {
+        "MAIN": [
+          0.23379473750000002,
+          0.0027888000000000357
+        ],
+        "POST": [
+          0.1107939712499999,
+          -0.0019088875000000671
+        ]
+      }
+    }
+  },
+  "scope": "Measure connected static TX regulation separately from startup settling.\n\nExact extracted pad/buffer/control and external network; only source settings\nare held in active DC states. Does not replace retained-state transient tests.\n",
+  "numerical_floating_conductor_anchors": [
+    {
+      "cell": "combined_flat",
+      "node": "m2_34279_176800#",
+      "resistance_ohm": 1000000000000.0
+    }
+  ],
+  "tail_device_counts": {
+    "MAIN": 32,
+    "POST": 32
+  },
+  "source_sha256": {
+    "/home/ubuntu/svalbard-rcfix/projects/programmable_transceiver_platform/analog/pads/transmit_loaded_dc.py": "d83bbf6a28422c4f35779b58be8a8aa1a8f88fa8b202d607d687b8f8f063889c",
+    "/home/ubuntu/svalbard-rcfix/projects/programmable_transceiver_platform/analog/pads/loading_audit.py": "2b01aee3f378ac60e325fcee31129957e3353b7253f8edbb9f28325779fa846c",
+    "/home/ubuntu/svalbard-rcfix/projects/programmable_transceiver_platform/analog/pads/screen.py": "377e2d4c75fcc2b3d49344c6d2a3e686e7468a735425d18ec1260d1189d0f8d5",
+    "/home/ubuntu/svalbard-rcfix/scratch/reviews/rc_audit/x/tbfx/tbv_rc.spice": "05cd2f5a4dd663e3f96e9298349575e9495de81aec4be337c04527d11f075d36",
+    "/home/ubuntu/svalbard-rcfix/projects/programmable_transceiver_platform/spec/analog-architecture.json": "32cad7b0aec11ab0f818d6cca6c519d6a5ef13159fc36f6cf2988f19684dc32d",
+    "/home/ubuntu/svalbard-rcfix/scratch/reviews/rc_audit/x/tbfx/out_tbv_rc/main.spice": "d62a5c2e97a68e78d91a73fe33435e44c042697807862a5af480a902c8f8849a",
+    "/home/ubuntu/svalbard-rcfix/scratch/reviews/rc_audit/x/tbfx/out_tbv_rc/main_post.spice": "0762155819dfb9dbf39d45b9d82c983adfb4f4592671733247e50be0ab2c1d62"
+  }
+}

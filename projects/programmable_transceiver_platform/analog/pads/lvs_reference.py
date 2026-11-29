@@ -29,6 +29,9 @@ def write(d):
     body, n = re.subn(r'(?m)^DWELL_ARRAY \S+ \S+ diode_nw2ps_06v0 [^\n]*\n', '', blocks[flat[0]])
     if n > 1:
         raise SystemExit(f'{d}: appended well-diode line found more than once')
+    bad_pj = re.findall(r'(?m)^D\S+\s+[^\n]*\bpj=[0-9.eE+-]+p\b', body)
+    if bad_pj:
+        raise SystemExit(f'{d}: diode perimeter unit typo (pj=...p picometers) in {len(bad_pj)} lines, e.g. {bad_pj[0]}')
     out = (f'* LVS reference for {flat[0]} (analog/pads/lvs_reference.py): physical.spice without the model-only\n'
            f'* DWELL_ARRAY n-well diode. Simulations keep using physical.spice.\n' + body)
     (d / 'lvs-reference.spice').write_text(out)

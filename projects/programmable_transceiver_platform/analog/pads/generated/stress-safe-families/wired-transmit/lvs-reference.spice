@@ -40,10 +40,10 @@ X33 POST_TAIL_5 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u 
 X34 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X35 TERM_ENABLE_LOCAL XCTL.TERM_BLEED_0 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X36 TU_N_B TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=10.34p ps=47.88u w=23.5u l=1.8u
-D0 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D0 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X37 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X38 SUM_N_D_5 MAIN_N MAIN_TAIL_5 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-D1 VSS PAD_N diode_nd2ps_06v0 pj=51.8p area=22.5p
+D1 VSS PAD_N diode_nd2ps_06v0 pj=51.8u area=22.5p
 X39 XCTL.TERM_BLEED_2 XCTL.TERM_BLEED_3 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X40 TU_P_T0 TERM_TRIM0 TERM_VCM_BUS VSS nfet_06v0_nvt ad=10.34p pd=47.88u as=10.34p ps=47.88u w=23.5u l=1.8u
 X41 SUM_N_D_1 TMDS_N TMDS_TAIL_1 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
@@ -73,7 +73,7 @@ X64 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=
 X65 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X66 XCTL.DETECT_ENABLE_LOCAL XCTL.DETECT_BLEED_0 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X67 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
-D2 VSS PAD_P diode_nd2ps_06v0 pj=51.8p area=22.5p
+D2 VSS PAD_P diode_nd2ps_06v0 pj=51.8u area=22.5p
 X68 SUM_N_D_6 TMDS_N TMDS_TAIL_6 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X69 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X70 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
@@ -85,7 +85,7 @@ X75 VSS TMDS_BIAS TMDS_TAIL_6 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u 
 X76 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X77 POST_TAIL_5 POST_P SUM_P_D_5 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X78 PAD_P CASCODE SUM_P_D_5 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
-D3 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D3 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X79 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X80 TU_N_T3 TERM_TRIM3 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=10.34p ps=47.88u w=23.5u l=1.8u
 X81 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
@@ -96,7 +96,7 @@ X85 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=
 X86 PAD_N TU_N_T3 VSS ppolyf_u r_width=2u r_length=1u
 X87 MAIN_TAIL_0 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X88 MAIN_TAIL_3 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
-D4 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D4 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X89 TERM_VCM_BUS TERM_TRIM2 TU_P_T2 VSS nfet_06v0_nvt ad=10.34p pd=47.88u as=6.11p ps=24.02u w=23.5u l=1.8u
 X90 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=10.56p ps=48.88u w=24u l=0.28u
 X91 TERM_VCM_BUS TERM_TRIM3 TU_N_T3 VSS nfet_06v0_nvt ad=10.34p pd=47.88u as=6.11p ps=24.02u w=23.5u l=1.8u
@@ -125,7 +125,7 @@ X113 TERM_VCM_BUS TERM_ENABLE_LOCAL TU_P_B VSS nfet_06v0_nvt ad=6.11p pd=24.02u 
 X114 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X115 XCTL.DETECT_P_I XCTL.DETECT_ENABLE_LOCAL PAD_P VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
 X116 TERM_VCM_BUS TERM_TRIM2 TU_P_T2 VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
-D5 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D5 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X117 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X118 TU_P_B TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
 X119 TERM_VCM_BUS TERM_TRIM3 TU_N_T3 VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
@@ -149,7 +149,7 @@ X136 POST_TAIL_5 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u
 X137 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X138 MAIN_TAIL_7 MAIN_P SUM_P_D_7 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X139 TU_P_T3 TERM_TRIM3 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
-D6 VSS PAD_N diode_nd2ps_06v0 pj=51.8p area=22.5p
+D6 VSS PAD_N diode_nd2ps_06v0 pj=51.8u area=22.5p
 X140 VSS MAIN_BIAS MAIN_TAIL_1 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X141 VSS MAIN_BIAS MAIN_TAIL_2 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X142 MAIN_TAIL_4 MAIN_P SUM_P_D_4 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
@@ -175,7 +175,7 @@ X161 POST_TAIL_7 POST_P SUM_P_D_7 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.
 X162 PAD_P CASCODE SUM_P_D_7 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
 X163 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X164 PAD_P CASCODE SUM_P_D_4 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
-D7 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D7 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X165 TU_P_T3 TERM_TRIM3 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=10.34p ps=47.88u w=23.5u l=1.8u
 X166 TU_N_B TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
 X167 PAD_N TU_N_B VSS ppolyf_u r_width=2u r_length=2.2u
@@ -189,9 +189,9 @@ X174 VSS POST_BIAS POST_TAIL_6 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u
 X175 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X176 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X177 XCTL.TERM_BLEED_3 XCTL.TERM_BLEED_4 VSS ppolyf_u_1k r_width=1u r_length=12.5u
-D8 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D8 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X178 VSS TMDS_BIAS TMDS_TAIL_1 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
-D9 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D9 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X179 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X180 POST_TAIL_0 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X181 MAIN_TAIL_1 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
@@ -227,12 +227,12 @@ X210 SUM_N_D_7 CASCODE PAD_N VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u
 X211 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X212 POST_TAIL_4 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X213 POST_TAIL_7 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
-D10 VSS PAD_P diode_nd2ps_06v0 pj=51.8p area=22.5p
+D10 VSS PAD_P diode_nd2ps_06v0 pj=51.8u area=22.5p
 X214 TMDS_TAIL_6 TMDS_P SUM_P_D_6 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X215 XCTL.DETECT_BLEED_3 XCTL.DETECT_BLEED_4 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X216 PAD_P TU_P_B VSS ppolyf_u r_width=2u r_length=2.2u
 X217 TU_P_T2 TERM_TRIM2 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
-D11 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D11 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X218 PAD_P TU_P_T0 VSS ppolyf_u r_width=2u r_length=1u
 X219 TERM_VCM_BUS TERM_ENABLE_LOCAL TU_P_B VSS nfet_06v0_nvt ad=10.34p pd=47.88u as=6.11p ps=24.02u w=23.5u l=1.8u
 X220 VSS MAIN_BIAS MAIN_TAIL_0 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
@@ -251,7 +251,7 @@ X232 MAIN_TAIL_4 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u
 X233 MAIN_TAIL_7 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X234 XCTL.DETECT_BLEED_2 XCTL.DETECT_BLEED_3 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X235 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
-D12 VSS PAD_N diode_nd2ps_06v0 pj=51.8p area=22.5p
+D12 VSS PAD_N diode_nd2ps_06v0 pj=51.8u area=22.5p
 X236 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X237 TERM_VCM_BUS TERM_TRIM3 TU_P_T3 VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
 X238 PAD_P TU_P_T3 VSS ppolyf_u r_width=2u r_length=1u
@@ -281,7 +281,7 @@ X261 PAD_N CASCODE SUM_N_D_0 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u
 X262 PAD_N CASCODE SUM_N_D_3 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
 X263 TERM_VCM_BUS TERM_TRIM3 TU_P_T3 VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
 X264 TERM_VCM_BUS TERM_ENABLE_LOCAL TU_N_B VSS nfet_06v0_nvt ad=10.34p pd=47.88u as=6.11p ps=24.02u w=23.5u l=1.8u
-D13 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D13 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X265 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=10.56p pd=48.88u as=6.24p ps=24.52u w=24u l=0.28u
 X266 TU_P_T3 TERM_TRIM3 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
 X267 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
@@ -300,10 +300,10 @@ X279 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as
 X280 VSS POST_BIAS POST_TAIL_6 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X281 PAD_N TU_N_T3 VSS ppolyf_u r_width=2u r_length=1u
 X282 PAD_P TU_P_T1 VSS ppolyf_u r_width=2u r_length=1u
-D14 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D14 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X283 PAD_P TU_P_T2 VSS ppolyf_u r_width=2u r_length=1u
 X284 VSS MAIN_BIAS MAIN_TAIL_5 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
-D15 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D15 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X285 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X286 SUM_P_D_5 CASCODE PAD_P VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
 X287 TERM_VCM_BUS TERM_ENABLE_LOCAL TU_N_B VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=6.11p ps=24.02u w=23.5u l=1.8u
@@ -324,8 +324,8 @@ X301 SUM_P_D_1 CASCODE PAD_P VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u
 X302 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X303 MAIN_TAIL_6 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X304 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
-D16 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
-D17 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D16 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
+D17 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X305 PAD_P TU_P_T2 VSS ppolyf_u r_width=2u r_length=1u
 X306 PAD_N TU_N_T0 VSS ppolyf_u r_width=2u r_length=1u
 X307 TU_N_T2 TERM_TRIM2 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=10.34p ps=47.88u w=23.5u l=1.8u
@@ -338,7 +338,7 @@ X313 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as
 X314 PAD_N TU_N_T3 VSS ppolyf_u r_width=2u r_length=1u
 X315 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X316 TERM_ENABLE_LOCAL XCTL.TERM_ENABLE_B VSS VSS nfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
-D18 VSS PAD_N diode_nd2ps_06v0 pj=51.8p area=22.5p
+D18 VSS PAD_N diode_nd2ps_06v0 pj=51.8u area=22.5p
 X317 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X318 TMDS_TAIL_2 TMDS_P SUM_P_D_2 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X319 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
@@ -349,7 +349,7 @@ X323 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as
 X324 MAIN_TAIL_0 MAIN_P SUM_P_D_0 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X325 MAIN_TAIL_3 MAIN_P SUM_P_D_3 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X326 PAD_N CASCODE SUM_N_D_2 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
-D19 VSS PAD_P diode_nd2ps_06v0 pj=51.8p area=22.5p
+D19 VSS PAD_P diode_nd2ps_06v0 pj=51.8u area=22.5p
 X327 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X328 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X329 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
@@ -359,10 +359,10 @@ X332 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as
 X333 VSS TMDS_BIAS TMDS_TAIL_2 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X334 MAIN_TAIL_2 MAIN_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X335 PAD_N TU_N_T2 VSS ppolyf_u r_width=2u r_length=1u
-D20 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
+D20 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
 X336 POST_TAIL_1 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
 X337 PAD_P CASCODE SUM_P_D_1 VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
-D21 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D21 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X338 PAD_P TU_P_T1 VSS ppolyf_u r_width=2u r_length=1u
 X339 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X340 VSS MAIN_BIAS MAIN_TAIL_7 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
@@ -401,8 +401,8 @@ X372 TMDS_TAIL_6 TMDS_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u
 X373 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X374 PAD_N TU_N_B VSS ppolyf_u r_width=2u r_length=2.2u
 X375 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
-D22 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8p area=22.5p
-D23 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D22 PAD_N DVDD_N diode_pd2nw_06v0 pj=51.8u area=22.5p
+D23 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X376 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X377 TU_P_T1 TERM_TRIM1 TERM_VCM_BUS VSS nfet_06v0_nvt ad=6.11p pd=24.02u as=10.34p ps=47.88u w=23.5u l=1.8u
 X378 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
@@ -415,7 +415,7 @@ X384 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as
 X385 PAD_P TU_P_T3 VSS ppolyf_u r_width=2u r_length=1u
 X386 VSS MAIN_BIAS MAIN_TAIL_1 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X387 TERM_VCM TERM_ENABLE_LOCAL TERM_VCM_BUS VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
-D24 VSS PAD_P diode_nd2ps_06v0 pj=51.8p area=22.5p
+D24 VSS PAD_P diode_nd2ps_06v0 pj=51.8u area=22.5p
 X388 VSS POST_BIAS POST_TAIL_0 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X389 VSS POST_BIAS POST_TAIL_3 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X390 POST_TAIL_0 POST_BIAS VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=1u
@@ -433,7 +433,7 @@ X401 PAD_P TU_P_B VSS ppolyf_u r_width=2u r_length=2.2u
 X402 TERM_VCM_BUS TERM_ENABLE_LOCAL TERM_VCM VSS nfet_03v3 ad=6.24p pd=24.52u as=6.24p ps=24.52u w=24u l=0.28u
 X403 VSS MAIN_BIAS MAIN_TAIL_6 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=1u
 X404 SUM_P_D_6 CASCODE PAD_P VSS nfet_06v0 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.7u
-D25 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8p area=22.5p
+D25 PAD_P DVDD_P diode_pd2nw_06v0 pj=51.8u area=22.5p
 X405 POST_TAIL_0 POST_P SUM_P_D_0 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X406 POST_TAIL_3 POST_P SUM_P_D_3 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
 X407 XCTL.DETECT_P_I DETECT_PBIAS VDD VDD pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=2u

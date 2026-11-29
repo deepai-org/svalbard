@@ -881,6 +881,15 @@ def generate(work, part='all', scales=None, sec=None, sw6=None, upx=None, nvt=No
             f'gds write {top}.gds', 'save', 'quit -noprompt']
     (work / 'layout.tcl').write_text('\n'.join(C.c) + '\n')
     r = docker_magic(work, 'layout.tcl')
+    # Magic's gf180mcuD techfile emits diode perimeter `pj=...p` (picometers) instead of `...u` under `ext2spice scale off`
+    # (CLAIM-B3 / Review a): normalize diode perimeter suffix so physical.spice / lvs-reference.spice match physical geometry.
+    for sp_name in (f'{top}.ext.spice', f'{top}.lvs.spice'):
+        sp_path = work / sp_name
+        if sp_path.exists():
+            txt = sp_path.read_text()
+            fixed = re.sub(r'(?m)^(D\S+\s+\S+\s+\S+\s+diode_\S+\s+[^\n]*?\bpj=[0-9.eE+-]+)p\b', r'\1u', txt)
+            if fixed != txt:
+                sp_path.write_text(fixed)
     drc = (work / 'drc.txt').read_text() if (work / 'drc.txt').exists() else 'no drc output'
     lines = ['.subckt ' + top + ' ' + ' '.join(seen)]
     for d in sch:

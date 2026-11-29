@@ -28,6 +28,21 @@ for c in [c for c in ly.top_cells() if c.name != 'pt_chip_top']: ly.prune_cell(c
 ring = ly.cell('retained_provider_ring')
 byname = {ly.cell(i).name.split('$')[0]: ly.cell(i) for i in ring.each_child_cell()}
 rail = next(c for n, c in byname.items() if n.startswith('5LM_METAL_RAIL'))
+# RESET_N's Schmitt in_s (provider_io.INS) is not in the template ring: copied in from the PDK GDS, after proving that
+# GDS's in_c is the template's in_c (XOR clean on every layer, no template-only layer), so in_s comes from the same release
+REF_GDS = '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_io/gds/gf180mcu_fd_io.gds'     # in both tool images (pad_cup.py)
+if C.PIO.INS not in byname:
+    _ref = db.Layout(); _ref.read(REF_GDS)
+    _tc, _rc = byname['gf180mcu_fd_io__in_c'], _ref.cell('gf180mcu_fd_io__in_c')
+    for _li in _ref.layer_indexes():
+        _inf = _ref.get_info(_li); _lt = ly.find_layer(_inf.layer, _inf.datatype)
+        _x = db.Region(_rc.begin_shapes_rec(_li)) ^ (db.Region(_tc.begin_shapes_rec(_lt)) if _lt is not None else db.Region())
+        if not _x.is_empty(): sys.exit(f'{REF_GDS}: in_c differs from the template in_c on {_inf}: in_s not from the same release')
+    for _li in ly.layer_indexes():
+        _inf = ly.get_info(_li)
+        if _ref.find_layer(_inf.layer, _inf.datatype) is None and not db.Region(_tc.begin_shapes_rec(_li)).is_empty():
+            sys.exit(f'template in_c has layer {_inf} that {REF_GDS} lacks: in_s not from the same release')
+    byname[C.PIO.INS] = ly.create_cell(C.PIO.INS); byname[C.PIO.INS].copy_tree(_ref.cell(C.PIO.INS))
 L_PAD = ly.layer(37, 0)
 _m = db.Layout(); _m.read(R+C.MASK)
 MASK = [q.bbox() for q in db.Region(_m.top_cell().begin_shapes_rec(_m.layer(37, 0))).merged().each()
@@ -120,7 +135,8 @@ for site, side, net, n in BOND:
         i.delete(); new = ring.insert(db.CellInstArray((dvdd if net == 'VDD' else dvss).cell_index(), t))
         site_inst[site] = new; man['supply_swaps'].append(dict(site=site, net=net, was=was, now=new.cell.name))
 # provider signal cells: the cell the model (pt_provider_io.sv, via chips/provider_io) wants at each provider bond site
-# replaces the template's where they differ: POR_BYPASS is an input-only in_c with its pull-down on, not a bi_24t (KH-3)
+# replaces the template's where they differ: POR_BYPASS is an input-only in_c with its pull-down on, not a bi_24t (KH-3);
+# RESET_N is the Schmitt in_s
 man['io_swaps'] = []
 for r in (C.provider_sites(inst, BOND) if C.KH_CONN else []):
     i = site_inst.get(r['site'])
@@ -282,14 +298,16 @@ def abstract(key, path, cellname, full_all, kind, want_pins):
                 full_obs=full_all, obs_rects=nobs, missing_pins=missing, extra_labels=extra_)
 
 MJ = {}
-used = sorted({i['master'] for i in inst.values() if not i['master'].startswith(C.PROVIDER)} | {'gf180mcu_fd_io__'+x for x in ('bi_24t', 'in_c', 'asig_5p0')} | ({C.PIO.BIT} if C.KH_CONN else set()))
+used = sorted({i['master'] for i in inst.values() if not i['master'].startswith(C.PROVIDER)} | {'gf180mcu_fd_io__'+x for x in ('bi_24t', 'in_c', 'in_s', 'asig_5p0')} | ({C.PIO.BIT} if C.KH_CONN else set()))
 for v in C.STAGED.get(CHIP, {}).values(): used.append(v['master'])
 for m in used:
     if m.startswith('gf180mcu_fd_io__') or m == C.PIO.BIT:      # provider cells (bi_t is the template's selected_host_output)
-        cand = [dict(gds=C.BASE_RING, cell=None, kind='provider', sha256='')]
-        tmp = db.Layout(); tmp.read(R+C.BASE_RING)
-        nm = next(tmp.cell(i).name for i in tmp.each_cell_top_down() if tmp.cell(i).name.split('$')[0] == m)
-        cand[0]['cell'] = nm
+        if m == C.PIO.INS: cand = [dict(gds=REF_GDS, cell=m, kind='provider', sha256='')]    # not in the template (above)
+        else:
+            cand = [dict(gds=C.BASE_RING, cell=None, kind='provider', sha256='')]
+            tmp = db.Layout(); tmp.read(R+C.BASE_RING)
+            nm = next(tmp.cell(i).name for i in tmp.each_cell_top_down() if tmp.cell(i).name.split('$')[0] == m)
+            cand[0]['cell'] = nm
     elif any(v['master'] == m for v in C.STAGED.get(CHIP, {}).values()):
         v = next(v for v in C.STAGED[CHIP].values() if v['master'] == m)
         cand = [dict(gds=v['gds'], cell=v['cell'], kind='staged', sha256='')]
@@ -299,7 +317,7 @@ for m in used:
         MJ[m] = dict(kind='none'); continue
     src = cand[0]
     try:
-        info = abstract(m, R+src['gds'], src['cell'], m in C.NO_OVER or m.startswith(('pad_', 'gf180mcu_fd_io')) or m == C.PIO.BIT, src['kind'], C.master_pins(masters, m))
+        info = abstract(m, src['gds'] if src['gds'].startswith('/') else R+src['gds'], src['cell'], m in C.NO_OVER or m.startswith(('pad_', 'gf180mcu_fd_io')) or m == C.PIO.BIT, src['kind'], C.master_pins(masters, m))
     except Exception as e:
         MJ[m] = dict(kind='error', error=str(e)[:300]); continue
     info.update(gds=src['gds'], sha=src['sha256'])

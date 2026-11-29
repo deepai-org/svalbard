@@ -157,7 +157,7 @@
 // synthesis cannot remap the reset equation across the macro (a mux form selected by por_n would glitch on a POR edge).
 (* keep_hierarchy *)
 module pt_por_path(
- input  wire reset_n_pad, // RESET_N pad Y (in_c, pull-down)
+ input  wire reset_n_pad, // RESET_N pad Y (in_s Schmitt, pull-down)
  input  wire por_n,       // on-die POR, 0 = asserted
  input  wire por_bypass,  // strap pad Y, 1 = ignore the POR (first path)
  input  wire spi_cs_n,spi_sclk,spi_mosi, // SPI pad levels (pulled to 1 / 0 / 0)

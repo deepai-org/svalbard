@@ -577,7 +577,7 @@ def _plates(g, h):
         pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
         if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
-        vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3)) & (pl['Metal5'] + live[net]['Metal5']).sized(-um(0.3)) & (pl['Metal4'] + live[net]['Metal4'] + L['vialand']).sized(-um(0.3))      # V4.4a: a cut keeps Metal5 (and Metal4) over it after the guard clip (plan-rf25e: 86 at the lo_mmd / rf_tx plates)
+        vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3)) & (pl['Metal5'] + live[net]['Metal5']) & (pl['Metal4'] + live[net]['Metal4'] + L['vialand'])      # V4.4a: a cut keeps Metal5 (and Metal4) over it after the guard clip (plan-rf25e: 86 at the lo_mmd / rf_tx plates)
         for ln in LAYERS: pdn.shapes(LI[ln]).insert(pl[ln])
         nv = via_cells(vr, pdn)
         v3 = L['via3land'] & pl['Metal4']

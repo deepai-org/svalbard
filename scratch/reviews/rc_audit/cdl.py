@@ -12,7 +12,8 @@ for l in open(sys.argv[1]).read().replace('\n+', ' ').splitlines():
         for i in range(int(p.get('m', 1))):
             sfx = f'_m{i}' if 'm' in p else ''
             if mdl.startswith('cap_mim'):
-                out.append(f"C{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['c_width']} L={p['c_length']}")
+                # the KLayout deck names the 2 fF/um2 MIM cap_mim_2f0fF (Magic: cap_mim_2f0_m4m5_noshield)
+                out.append(f"C{t[0][1:]}{sfx} {' '.join(nd)} cap_mim_2f0fF W={p['c_width']} L={p['c_length']}")
             elif mdl.startswith(('nfet', 'pfet')):
                 out.append(f"M{t[0][1:]}{sfx} {' '.join(nd)} {mdl} W={p['w']} L={L_(p['l'])}")
             else:

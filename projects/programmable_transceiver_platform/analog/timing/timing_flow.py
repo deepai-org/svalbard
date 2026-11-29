@@ -41,7 +41,10 @@ def header(corner='typical', temp=27):
             f'.include {MODELS}/design.ngspice\n'
             f'.temp {temp}\n'
             '.option method=gear reltol=1e-3\n'
-            '.options klu\n')   # KLU sparse solver (exact; R+C decks run ~2x faster, rc audit 2026-11-29)
+            '.options klu\n')   # KLU sparse solver (exact; R+C decks run 2-3x faster, rc audit 2026-11-29).
+# KLU rule (coordinator 2026-11-29): KLU is the default; a deck whose operating point fails under KLU is rerun once
+# without it (ngspice() below does this) and the result records the solver ('_solver'). Seen on the supply-resisted
+# QVCO RF cell: OP fails with KLU, converges with the default solver.
 
 
 def ngspice(work, name, deck, timeout=7200):
@@ -54,6 +57,13 @@ def ngspice(work, name, deck, timeout=7200):
            '-lc', f'ngspice -b {name}.spice > {name}.log 2>&1']
     subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     log = (work / f'{name}.log').read_text(errors='replace')
+    solver = 'klu' if '.options klu' in deck else 'default'
+    OPFAIL = ('operating point could not be simulated', 'Timestep too small', 'Transient op failed')
+    if solver == 'klu' and any(k in log for k in OPFAIL):      # KLU rule: rerun once with the default solver
+        (work / f'{name}.klu.log').write_text(log)
+        (work / f'{name}.spice').write_text(deck.replace('.options klu\n', ''))
+        subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        log = (work / f'{name}.log').read_text(errors='replace'); solver = 'default (KLU OP failed, see .klu.log)'
     meas = {}
     for line in log.splitlines():
         m = re.match(r'^\s*([a-z_][a-z0-9_]*)\s*=\s*([-+0-9.eE]+)', line)
@@ -61,6 +71,7 @@ def ngspice(work, name, deck, timeout=7200):
             meas[m.group(1)] = float(m.group(2))
     failed = [l.strip() for l in log.splitlines() if 'failed' in l.lower() and 'measure' in l.lower()]
     meas['_errors'] = [l.strip() for l in log.splitlines() if l.strip().lower().startswith('error')][:10] + failed[:10]
+    meas['_solver'] = solver
     return meas
 
 

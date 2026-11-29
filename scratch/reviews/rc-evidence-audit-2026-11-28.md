@@ -411,3 +411,13 @@ Setup:
 | quiescent current | 0.553 mA | 0.525 mA | 2 (allocation 3) | pass |
 
 lo_ext joint3 R+C: tt mixer gain 21.36 (C-only) → 21.13 dB. The ss case is still running.
+
+### KLU rule (coordinator, 2026-11-29)
+- **Rule.** KLU stays the default. A deck whose operating point fails under KLU is rerun once without it, and the record
+  states the solver used.
+- **Implementation.** `timing_flow.ngspice` carries the rule: it detects "operating point could not be simulated",
+  "Timestep too small" or "Transient op failed", keeps the KLU log as `<name>.klu.log`, reruns without KLU and
+  returns `_solver`.
+- **Known answers.**
+  - Prescale: identical, `_solver` klu.
+  - The supply-resisted QVCO deck: OP fails under KLU, and the fallback converges.

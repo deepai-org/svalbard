@@ -5,6 +5,8 @@ extraction of the same flattened GDS, dropped coupling pairs restored). Same met
 
   python3 rcx.py <gds> <topcell> <outdir> [--ref <published C-only .ext.spice for port order>] [--tol 0.001]
   -> <outdir>/<top>.conly.spice, <outdir>/<top>.rc.spice (subckt <top>), <outdir>/rcx.json (coverage, C cross-check)
+Solver (KLU rule, coordinator 2026-11-29): decks on these netlists use `.options klu` by default; a deck whose operating
+point fails under KLU is rerun once without it and the record states the solver (timing_flow.ngspice does this).
 Image: the analog image sha256:bd7a702b (Magic 8.3.678, iic-osic-tools); the pinned canary image is not on this machine."""
 import argparse, json, re, shutil, sys, hashlib
 from pathlib import Path

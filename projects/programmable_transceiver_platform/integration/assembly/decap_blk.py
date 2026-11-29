@@ -66,13 +66,11 @@ def build(ly, name, w, h):
 
 
 def write_lef(path, key, w, h, pins):
-    """Pins on Metal3 (USE POWER); OBS: Metal1 / Metal2 full, Metal3 the bars (rest of Metal3 routable)."""
+    """No pins for the router (the assembly draws the Via3 onto the grid itself; plan-rf25: unconnected Metal3 pin bars kept
+    DRT at ~380 violations): OBS Metal1 / Metal2 full, Metal3 the rail bars + 0.5 um (the rest of Metal3 stays routable)."""
     Lr = [f'MACRO {key}', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', f'  FOREIGN {key} 0 0 ;', f'  SIZE {w:.3f} BY {h:.3f} ;', '  SYMMETRY X Y R90 ;']
-    for p, rs in sorted(pins.items()):
-        Lr += [f'  PIN {p}', '    DIRECTION INOUT ;', '    USE POWER ;', '    PORT']
-        Lr += [f'      LAYER {ln} ; RECT {r[0]:.3f} {r[1]:.3f} {r[2]:.3f} {r[3]:.3f} ;' for ln, r in rs]
-        Lr += ['    END', f'  END {p}']
-    Lr += ['  OBS', '    LAYER Metal1 ;', f'      RECT 0 0 {w:.3f} {h:.3f} ;', '    LAYER Metal2 ;', f'      RECT 0 0 {w:.3f} {h:.3f} ;']
+    Lr += ['  OBS', '    LAYER Metal1 ;', f'      RECT 0 0 {w:.3f} {h:.3f} ;', '    LAYER Metal2 ;', f'      RECT 0 0 {w:.3f} {h:.3f} ;', '    LAYER Metal3 ;']
+    Lr += [f'      RECT {max(0, r[0]-0.5):.3f} {max(0, r[1]-0.5):.3f} {min(w, r[2]+0.5):.3f} {min(h, r[3]+0.5):.3f} ;' for p, rs in sorted(pins.items()) for ln, r in rs]
     Lr += ['  END', f'END {key}', '']
     open(path, 'w').write('\n'.join(Lr))
 

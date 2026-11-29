@@ -453,6 +453,7 @@ def _plates(g, h):
     db = h['db']; um = h['um']; fu = h['fu']; man = h['man']; pdn = h['pdn']; LI = h['LI']; avoid = h['avoid']
     rep = h['rep']; cur_net = h['cur_net']; landing = h['landing']; raster = h['raster']; route = h['route']; path_rects = h['path_rects']
     placed = h['placed']; core = h['core']; G_ = G; metal = g['metal']; live = g['live']; via_cells = h['via_cells']
+    pins = h['pins']; pin_of = h['pin_of']; MJ = h['MJ']
     done = set()
     def one(n, net, mA):
         if placed(n) is None or net not in live: return
@@ -524,6 +525,12 @@ def _plates(g, h):
             for k2, b2 in h['blk_boxes'].items():
                 if k2 != 'digital' and b2.enlarged(um(201), um(201)).overlaps(L['bbox']): bm += h['cell_m'](k2, ln) & winr
             forbid = (bm.merged() - L['same'][ln] - L['pinreg'][ln]).sized(um(0.7))
+            # the landing block's other-net pin shapes, inside the landing window too (plan-rf25e: lo_mmd VSS plate on N0,
+            # c_lo_mmd_n[0] joined VSS in LVS): a landing needs only its own net's pin
+            m_ = placed(n)[0]; own_p = pin_of(n, net)
+            for pn_ in MJ.get(m_, {}).get('pins', {}):
+                if pn_ == own_p: continue
+                forbid += db.Region([b_ for l_, b_ in pins(n, pn_) if l_ == ln]).sized(um(0.7))
             if not (pl[ln] & forbid).is_empty(): pl[ln] = (pl[ln] - forbid).merged().sized(-um(0.3)).sized(um(0.3)).merged()
         k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
         k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.5)))

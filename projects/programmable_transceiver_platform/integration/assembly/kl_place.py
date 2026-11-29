@@ -116,6 +116,21 @@ ORIENT_INV = {v: k for k, v in ORIENT.items()}
 booked = {}
 import decap_blk as DB
 DCELLS = {}; man['decap_cells'] = {}
+# decap cells stacked edge to edge (packer halo 0): with an odd row count a cell's bottom rail is VSS and its top rail VDD, so
+# the Metal1 rails of an abutting pair touch VDD to VSS (plan-rf25e LVS: decap_bank_04 / _05 / _06 joined VDD and VSS).
+# A cell sitting on another decap cell's top edge takes the mirror (M0) whenever that makes its bottom rail the net of the top
+# rail below; abutting side by side needs the same orientation and row origin (rails meet same net to same net)
+_drect = {n_: b_['rect'] for n_, b_ in FP['blocks'].items() if b_['master'] == 'decap'}
+DECAP_MX = {}
+for n_ in sorted(_drect, key=lambda k_: _drect[k_][1]):
+    r_ = _drect[n_]; ny_ = int((r_[3]-r_[1]) // DB.TILE + 1e-6); below_ = None
+    for m_, q_ in _drect.items():
+        if m_ != n_ and abs(q_[3]-r_[1]) < 0.5 and min(q_[2], r_[2]) - max(q_[0], r_[0]) > 1: below_ = m_
+    if below_ is None: DECAP_MX[n_] = False; continue
+    nyb_ = int((_drect[below_][3]-_drect[below_][1]) // DB.TILE + 1e-6)
+    top_below_ = ('VDD' if nyb_ % 2 else 'VSS') if not DECAP_MX[below_] else 'VSS'
+    DECAP_MX[n_] = (top_below_ == 'VDD') and ny_ % 2 == 1
+man['decap_mirrored'] = sorted(k_ for k_, v_ in DECAP_MX.items() if v_)
 for n, b in FP['blocks'].items():
     m = b['master']; r = b['rect']; W, H = r[2]-r[0], r[3]-r[1]
     if n not in inst and m != 'decap':          # ledger booking without a conn instance (future block): kept free of wiring below Metal4
@@ -128,7 +143,7 @@ for n, b in FP['blocks'].items():
             DCELLS[cname] = (c_, pins_, info_)
             MJ[cname] = dict(w=W, h=H, origin=[0, 0], pins={p_: [[l_, r_] for l_, r_ in v_] for p_, v_ in pins_.items()}, kind='decap_array', full_obs=False)
             man['decap_cells'][cname] = info_
-        c = DCELLS[cname][0]; bb = c.bbox(); kind = 'decap_array'; rot = False; b = dict(b, orient=None)
+        c = DCELLS[cname][0]; bb = c.bbox(); kind = 'decap_array'; rot = False; b = dict(b, orient='FS' if DECAP_MX.get(n) else None)
     elif MJ.get(m, {}).get('gds') and MJ[m].get('w'):
         c = import_cell(m); bb = c.bbox(); kind = MJ[m]['kind']
         w, h = bb.width(), bb.height()

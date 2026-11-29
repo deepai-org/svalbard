@@ -1,0 +1,63 @@
+#!/bin/bash
+# Release one chip for the wafer.space GF180 shuttle:   release.sh <rf|wired> <routed assembly run dir>
+#
+# The run dir must hold the streamed chip (chip/pt_chip_top.gds from the assembly "stream" stage, which merges the macro
+# GDS and already carries the template's seal ring and the four gf180mcu_ws_ip__* ID cells). This script does not
+# write into the run dir. Steps:
+#   1. copy chip/pt_chip_top.gds (+ manifest.json) into the release work dir
+#   2. fill with the shuttle PDK fill scripts (signoff/fill/run_fill.sh, keep-out set rf)
+#   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
+#      (default 1.8.1: scratch/integration/signoff-run/pc181 with PC_SHELL=signoff-devshell-181;
+#      PC_ENV=.../pc PC_SHELL=signoff-devshell gives 1.7.4)
+#   4. on pass: release/<chip>/v<N>/ (N = next free) with pt_chip_top.gds (the filled layout = the submission), its
+#      sha256, precheck.log + summary.json + exit_code, source.txt (git commit of this tree and of SRC_TREE = the tree the
+#      run was assembled from, if given), uncommitted-<tree>.patch (git diff HEAD of each, if any), run dir,
+#      sha256 of the run's chip GDS, routed.def and manifest), command.txt. The precheck's own output (ID filled in,
+#      .oas) is kept as precheck_out.oas for reference.
+# Exit 0 only if the precheck passes; a failing candidate goes to release/<chip>/failed-<date>/ (no GDS kept).
+# Heavy jobs: fill (2 threads) then precheck (4 threads), one at a time.  Env: RELEASE_DIR (default <repo>/scratch/release).
+set -u -o pipefail
+[ $# -eq 2 ] || { sed -n 2,16p "$0"; exit 2; }
+CHIP=${1#pt_}; RUN=$(realpath "$2")
+case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
+HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../.." && pwd)
+DATA=$(git -C "$ROOT" worktree list --porcelain | head -1 | sed 's/^worktree //')     # main checkout: PDK trees, scratch
+export PC_ENV=${PC_ENV:-$DATA/scratch/integration/signoff-run/pc181} PC_SHELL=${PC_SHELL:-signoff-devshell-181}
+export PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/signoff-gap/precheck/pdk_792ef67}
+export OMP_NUM_THREADS=1
+REL=${RELEASE_DIR:-$DATA/scratch/release}/pt_$CHIP
+G=$RUN/chip/pt_chip_top.gds
+[ -f "$G" ] || { echo "no $G: run the assembly stream stage on the run first"; exit 1; }
+[ -d "$PC_ENV/precheck" ] || { echo "no precheck environment $PC_ENV"; exit 1; }
+PCVER="$(cat "$PC_ENV/VERSION" 2>/dev/null || echo unknown) $(grep -o 'PDK_COMMIT ?= [0-9a-f]*' "$PC_ENV/precheck/Makefile")"   # VERSION: written when the tree is built
+mkdir -p "$REL"; WD=$(mktemp -d "$REL/work-XXXX"); trap 'rm -rf "$WD"' EXIT
+echo "release pt_$CHIP from $RUN, precheck env $PC_ENV ($PCVER), work $WD"
+mkdir -p "$WD/chip"; cp "$G" "$WD/chip/pt_chip_top.gds"; [ -f "$RUN/chip/manifest.json" ] && cp "$RUN/chip/manifest.json" "$WD/chip/"
+SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$WD "$SO/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds > "$WD/fill.out" 2>&1 \
+  && [ -f "$WD/fill/rf_filled.gds" ] || { cat "$WD/fill.out"; echo "FILL FAILED"; exit 1; }
+env -u OMP_NUM_THREADS "$SO/precheck/run_precheck.sh" "$WD/fill/rf_filled.gds" pt_chip_top "$WD/precheck" 4 > "$WD/precheck.out" 2>&1
+RC=$(cat "$WD/precheck/exit_code" 2>/dev/null || echo 99)
+python3 "$SO/precheck/summarise.py" "$WD/precheck" > "$WD/summary.txt" 2>&1
+grep -q "Precheck successfully completed" "$WD/precheck/precheck.log" || [ "$RC" != 0 ] || RC=98
+if [ "$RC" = 0 ]; then
+  N=0; while [ -e "$REL/v$N" ]; do N=$((N + 1)); done; O=$REL/v$N
+else
+  O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ)
+fi
+mkdir -p "$O"
+cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/rf_fill.log" "$O/"
+for T in $(printf '%s\n' "$ROOT" ${SRC_TREE:-} | sort -u); do      # this tree + the run's source tree (SRC_TREE)
+  n=$(basename "$T"); git -C "$T" diff HEAD > "$O/uncommitted-$n.patch"; [ -s "$O/uncommitted-$n.patch" ] || rm "$O/uncommitted-$n.patch"
+done
+{ echo "chip pt_$CHIP"; for T in $(printf '%s\n' "$ROOT" ${SRC_TREE:-} | sort -u); do
+    echo "tree $T commit $(git -C "$T" rev-parse HEAD) branch $(git -C "$T" rev-parse --abbrev-ref HEAD) uncommitted $(git -C "$T" diff HEAD --stat | tail -1)"; done
+  echo "run $RUN"
+  for f in chip/pt_chip_top.gds route/routed.def chip/manifest.json; do [ -f "$RUN/$f" ] && echo "run:$f $(sha256sum "$RUN/$f" | cut -c1-64)"; done
+  echo "precheck $PCVER"; echo "date $(date -u +%FT%TZ)"; } > "$O/source.txt"
+echo "$0 $*  (PC_ENV=$PC_ENV PC_SHELL=$PC_SHELL PDK_LIVE=$PDK_LIVE)" > "$O/command.txt"
+if [ "$RC" = 0 ]; then
+  mv "$WD/fill/rf_filled.gds" "$O/pt_chip_top.gds"; (cd "$O" && sha256sum pt_chip_top.gds > pt_chip_top.gds.sha256)
+  [ -f "$WD/precheck/out/pt_chip_top.oas" ] && mv "$WD/precheck/out/pt_chip_top.oas" "$O/precheck_out.oas"
+  echo "RELEASE pt_$CHIP v$N: $O  sha256 $(cut -c1-16 "$O/pt_chip_top.gds.sha256")"; exit 0
+fi
+tail -25 "$WD/summary.txt"; echo "PRECHECK FAILED (exit $RC): $O"; exit 1

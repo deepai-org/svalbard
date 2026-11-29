@@ -4,7 +4,8 @@
 #   run_precheck.sh <abs gds/oas> <topcell> <workdir> [threads=4]
 # Environment (optional): PC_ID (8 chars, default DEADBEEF), PC_SLOT (1x1), PC_COB (1; 0 = no --cob),
 #   PC_WORKERS (1), PC_EXTRA (extra precheck.py arguments, e.g. "--to KLayout.Density" or "--skip Magic.DRC"),
-#   PC_MEM (28g), PC_CPUSET (cpu list for the container; default 4 consecutive cores chosen at random).
+#   PC_MEM (28g), PC_CPUSET (cpu list for the container; default 4 consecutive cores chosen at random),
+#   PC_ENV (tree with precheck/ and pdk/), PC_SHELL (dev-shell link under /nix/var: signoff-devshell = 1.7.4, signoff-devshell-181 = 1.8.1).
 # The container is pinned to <threads> cores: the density and antenna steps do not pass a thread count to the deck
 # (LibreLane gives the density deck "thr=", which it ignores), so the deck would otherwise take every core.
 # The work directory must not exist or be empty. Result: <workdir>/runs/precheck/ (LibreLane run directory),
@@ -30,7 +31,7 @@ docker run --rm --network none --cpus "$THR" --cpuset-cpus "$CPUSET" --memory "$
   -e HOME=/tmp -e OMP_NUM_THREADS=1 -e PDK_ROOT=/pdk -e PDK=gf180mcuD \
   -v "$VOL":/nix:ro -v "$ENVD/precheck":/precheck:ro -v "$ENVD/pdk":/pdk:ro \
   -v "$IN":/in/"$BN":ro -v "$WD":/wd -w /wd "$IMG" \
-  /nix/var/signoff-devshell/entrypoint python3 /precheck/precheck.py \
+  /nix/var/${PC_SHELL:-signoff-devshell}/entrypoint python3 /precheck/precheck.py \
     --input /in/"$BN" --top "$TOP" --slot "${PC_SLOT:-1x1}" $COB --id "${PC_ID:-DEADBEEF}" \
     --workers "${PC_WORKERS:-1}" --threads "$THR" --dir /wd --run-tag precheck \
     --output /wd/out/"$TOP".oas ${PC_EXTRA:-} > "$WD/precheck.log" 2>&1

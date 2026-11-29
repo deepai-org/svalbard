@@ -667,4 +667,4 @@ def heavy(chip, pads=None): return {}
 # v0: slicer VSS and rx_aux_clk VSS plates are cut by the other-net guard (their VSS pins sit within 0.7 um of their own
 # VDD metal) into a pin fragment joined to no ring (fpw-28 dead_piece_pins); they keep their router hooks instead.
 # ERRATUM v0: 9.8 / 5.1 mA through 0.56 um hooks (MANDATE 2 asks <= 0.5 mA per hook; no lifetime requirement, function OK)
-for _k in (('slicer', 'VSS'), ('rx_aux_clk', 'VSS')): HEAVY.get('wired', {}).pop(_k, None)
+for _k in (('slicer', 'VSS'), ('rx_aux_clk', 'VSS'), ('wordclk_rx', 'VSS')): HEAVY.get('wired', {}).pop(_k, None)

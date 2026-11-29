@@ -33,7 +33,30 @@ ORDER = 'net'
 # Sized for the worst-corner current: 18.6 mA (tail, supply, tank feed) -> 9.4 um; 9.3 mA per side -> 4.5 um.
 WIDE_LNA = {'VDD': 14, 'VSS': 14, 'tailx': 14, 'tail': 14, 'vtk': 14,
         'src_p': 7, 'src_n': 7, 'x_p': 7, 'x_n': 7, 'tank_p': 7, 'tank_n': 7}
-WIDE = {}            # set per cell in build_compact (pt_lna only; rxmix keeps the plain router)
+# CLAIM-B5 (R+C extraction): rxmix_i/q lost 32% bias current (5.04 -> 3.42 mA) and -2.4/-4.6 dB chain gain
+# at 4/8.5 MHz when WIDE={} left 48-finger ts switches, 12-finger tails, 120-finger input pairs, and VDD/VSS
+# on single-via 0.3 um tracks. Size for ~5-10 mA total (2.5-5 mA/OTA + RF/IF paths):
+WIDE_RXMIX = {
+    'VDD': 4, 'VSS': 4,
+    'XX7_ts': 3, 'XX7_ts2': 3, 'XX7_ts3': 3, 'XX7_tail': 3, 'XX7_os': 2,
+    'XX8_ts': 3, 'XX8_ts2': 3, 'XX8_ts3': 3, 'XX8_tail': 3, 'XX8_os': 2,
+    'rf_p': 2, 'rf_n': 2, 'x_p': 3, 'x_n': 3, 'bb_p': 2, 'bb_n': 2,
+}
+RXMIX_ROW_WIDTH = 188.0   # keep W <= 205 um & H_tot <= 415 um to fit rf_place.json (210x421 um slot)
+
+
+def _rxmix_order(act):
+    """Group small devices by height, keep each OTA's switch+mirror bank together (eliminates ts/os trunks),
+    and put the four 186 um differential-pair devices directly below the MIM cap band."""
+    giant = [it for it in act if (it[1]['fp'][2] - it[1]['fp'][0]) > 100.]
+    xx7_sw = [it for it in act if it not in giant and it[0].name.startswith('XX7_XMP')]
+    xx8_sw = [it for it in act if it not in giant and it[0].name.startswith('XX8_XMP')]
+    rest = [it for it in act if it not in giant and it not in xx7_sw and it not in xx8_sw]
+    rest_s = [it for it in rest if (it[1]['fp'][3] - it[1]['fp'][1]) <= 15.]
+    rest_t = [it for it in rest if (it[1]['fp'][3] - it[1]['fp'][1]) > 15.]
+    return rest_s + rest_t + xx7_sw + xx8_sw + giant
+WIDE = {}            # set per cell in build_compact
+CAPS_OFF_ACTIVE = False   # CLAIM-B5 Option 1: place MIM caps in dedicated top cap band (0% COMP/RES under FuseTop)
 VP = 0.66           # via-array pitch (0.52-0.6 um arrays fail KLayout V2.2b; integration fixed its arrays at 0.62)
 
 
@@ -43,7 +66,7 @@ def heavy(d):
             and bool({d.nodes[0], d.nodes[2]} & (set(WIDE) - set(POWER))))
 
 
-def heavy_geom(work, d, g):
+def heavy_geom(work, d, g, max_taps=None):
     """Round 3: per-strip escapes for a heavy multi-finger MOS.  The PCell escape (one 0.4 um Metal2 strap per terminal, one via
     at the device end) carried the whole device current (R+C: 21 ohm VDD -> feed PMOS, 89 ohm tail).  Every S/D strip gets a
     Metal2 stub toward the device centre with two Via1 and two Via2 cuts and its own 0.4 um Metal3 drop to the channel track
@@ -58,7 +81,11 @@ def heavy_geom(work, d, g):
     xs = [(a[0] + a[2]) / 2 for a in strips]
     gx, bx = g['esc'][1], g['esc'][3]
     extra, taps = list(g['extra']), []
+    # When max_taps is set (rxmix 120-finger pairs), stride evenly per S/D parity so trunks can pass cleanly between taps
+    stride = 1 if (not max_taps or len(xs) <= max_taps) else max(1, len(xs) // max_taps)
     for i, x in enumerate(xs):
+        if (i // 2) % stride != 0 and i < len(xs) - 2:
+            continue
         if abs(x - gx) < 1.0 or abs(x - bx) < 1.0:
             continue
         y = ys if i % 2 == 0 else yd
@@ -69,7 +96,7 @@ def heavy_geom(work, d, g):
                   ('rect', 'metal2', x - .2, lo - .2, x + .2, hi + .2),
                   ('rect', 'via2', x - .14, y - .14, x + .14, y + .14), ('rect', 'via2', x - .14, y2 - .14, x + .14, y2 + .14),
                   ('rect', 'metal3', x - .2, lo - .2, x + .2, hi + .2)]
-        taps.append((x, lo, 2 if i % 2 == 0 else 0))
+        taps.append((x, hi, 2 if i % 2 == 0 else 0))
     return dict(g, extra=extra, taps=taps)
 
 
@@ -206,6 +233,8 @@ class Lay:
 
     # ---------------------------------------------------------------- caps
     def place_caps(self):
+        if CAPS_OFF_ACTIVE:
+            return self.place_caps_band()
         self.solve()
         placed = []   # rects
         vert = {}     # channel -> list of x used by cap drops
@@ -237,6 +266,44 @@ class Lay:
             vert.setdefault(ri, []).extend(px)
             self.cap_pins.setdefault(ri, []).extend(zip(px, d.nodes))
             self.cap_place.append((d, g, ri, x))
+
+    def place_caps_band(self):
+        """CLAIM-B5 Option 1: place all MIM caps in dedicated virtual rows strictly above the active rows
+        so zero COMP, Poly2, or RES_MK devices lie under FuseTop (75/0)."""
+        self.solve()
+        if not self.caps:
+            return
+        max_w = max(self.width, self.rw)
+        # Put RF-shunt / signal caps (those touching WIDE non-power nets) in the lowest cap row closest to active devices
+        w_sig = set(WIDE) - set(POWER)
+        ordered = sorted(self.caps, key=lambda it: (
+            0 if (set(it[0].nodes) & w_sig) else 1,
+            -(it[1]['fp'][3] - it[1]['fp'][1]),
+            -(it[1]['fp'][2] - it[1]['fp'][0]),
+        ))
+        crows, cur, cx = [], [], 0.5
+        for d, g in ordered:
+            fp = g['fp']
+            cw = fp[2] - fp[0]
+            if cur and cx + cw > max_w - 0.5:
+                crows.append(cur); cur, cx = [], 0.5
+            x = cx - fp[0]
+            cur.append((d, g, x))
+            cx += cw + CAP_SEP
+        if cur:
+            crows.append(cur)
+        for crow in crows:
+            ri = len(self.rows)
+            used = max(x + g['fp'][2] for _, g, x in crow) + 0.5
+            cap_h = max(g['fp'][3] - g['y_tab'] for _, g, _ in crow)
+            wide = {n for d, _, _ in crow for n in d.nodes if n in WIDE}
+            self.rows.append(dict(items=[], pos=[], esc=[], used=used, wide=wide, row_h=cap_h + CAP_SEP))
+            for d, g, x in crow:
+                px = [x + p[0] for p in g['pins']]
+                self.cap_pins.setdefault(ri, []).extend(zip(px, d.nodes))
+                self.cap_place.append((d, g, ri, x))
+        self.width = max(self.width, max(r['used'] for r in self.rows))
+        self.solve()
 
     # ---------------------------------------------------------------- trunks
     def trunks(self):
@@ -290,6 +357,8 @@ class Lay:
             for b in rects[i + 1:]:
                 if not (a[2] + 1.2 <= b[0] or b[2] + 1.2 <= a[0] or a[3] + 1.2 <= b[1] or b[3] + 1.2 <= a[1]):
                     raise RuntimeError('cap overlap after solve')
+        if not rects:
+            return
         top = max(r[3] for r in rects)
         self.height = max(self.height, top + 1.)
 
@@ -356,7 +425,10 @@ class Lay:
                 p.via(X, Y, 3, 5 if t == 0 else 4)
                 ty = r['track'][net]
                 p.wire('metal3', X, Y, X, ty)
-                p.via(X, ty, 2, 3)
+                if net in r['wide']:
+                    via_array(p, X, ty, .4, r['tw'][net], 2, 3)
+                else:
+                    p.via(X, ty, 2, 3)
                 lo_, hi_ = r['reach'].get(net, (math.inf, -math.inf))
                 r['reach'][net] = (min(lo_, X), max(hi_, X))
         for ri, r in enumerate(self.rows):
@@ -469,6 +541,7 @@ def same_net_fixups(shapes):
     for (layer, net), ss in by.items():
         ss = sorted(set(ss), key=lambda s: (s[1], s[2]))
         if layer in VSPACE:
+            layer_dropped = []
             for i, a in enumerate(ss):
                 if a in dropped:
                     continue
@@ -478,14 +551,21 @@ def same_net_fixups(shapes):
                     if b in dropped or b[1:5] == a[1:5]:
                         continue
                     gx = max(b[1] - a[3], a[1] - b[3]); gy = max(b[2] - a[4], a[2] - b[4])
-                    if (gx > 1e-6 or gy > 1e-6) and max(gx, gy) < VSPACE[layer]:
+                    if max(gx, gy) < VSPACE[layer]:
                         dropped.add(b)
+                        layer_dropped.append(b)
                         cmds += [f'box values {b[1]:.3f} {b[2]:.3f} {b[3]:.3f} {b[4]:.3f}', f'erase {layer}']
                         lo_m = int(layer[3:]); cx, cy = (b[1] + b[3]) / 2, (b[2] + b[4]) / 2
                         ux1, uy1 = min(cx, (a[1] + a[3]) / 2) - .2, min(cy, (a[2] + a[4]) / 2) - .2
                         ux2, uy2 = max(cx, (a[1] + a[3]) / 2) + .2, max(cy, (a[2] + a[4]) / 2) + .2
                         cmds += [f'box values {ux1:.3f} {uy1:.3f} {ux2:.3f} {uy2:.3f}',
                                  f'paint metal{lo_m}', f'paint metal{lo_m + 1}']
+            if layer_dropped:
+                for k in ss:
+                    if k in dropped:
+                        continue
+                    if any(k[1] < d[3] and d[1] < k[3] and k[2] < d[4] and d[2] < k[4] for d in layer_dropped):
+                        cmds += [f'box values {k[1]:.3f} {k[2]:.3f} {k[3]:.3f} {k[4]:.3f}', f'paint {layer}']
             continue
         if layer not in SPACE:
             continue
@@ -521,19 +601,24 @@ LNA_ROW_WIDTH = 190.   # LNA core (round 3: wide current-carrying tracks and per
 
 def build_compact(spice, top, work, row_width=None, dry=False):
     """Lay out `top` (flat) from `spice` into `work`; DRC + extraction + LVS. Returns a build_block()-style dict."""
-    global WIDE
-    WIDE = WIDE_LNA if top == 'pt_lna' else {}
+    global WIDE, CAPS_OFF_ACTIVE, ORDER
+    WIDE = WIDE_LNA if top == 'pt_lna' else (WIDE_RXMIX if top.startswith('pt_rxmix') else {})
+    CAPS_OFF_ACTIVE = top.startswith('pt_rxmix')
+    ORDER = _rxmix_order if top.startswith('pt_rxmix') else 'net'
     src = Path(spice).resolve(); work = Path(work).resolve()
     subs = F.parse_spice(src)
     devs, ports = flatten(subs, top)
     work.mkdir(parents=True, exist_ok=True)
     (work / src.name).write_text(src.read_text())
     geoms = F.build_primitives(work, devs)
+    max_taps = 8 if top.startswith('pt_rxmix') else None
     for d in devs:
         if heavy(d) and d.nf > 1:
-            geoms[(prim_key(d), d.name)] = heavy_geom(work, d, geoms[prim_key(d)])
+            geoms[(prim_key(d), d.name)] = heavy_geom(work, d, geoms[prim_key(d)], max_taps=max_taps)
     if row_width:
         rws = [float(row_width)]
+    elif top.startswith('pt_rxmix'):
+        rws = [RXMIX_ROW_WIDTH]
     else:
         widest = max(geoms[prim_key(d)]['fp'][2] - geoms[prim_key(d)]['fp'][0] for d in devs) + GAP
         rws = [widest * 1.04 ** k for k in range(50)]
@@ -546,7 +631,7 @@ def build_compact(spice, top, work, row_width=None, dry=False):
                 raise
             continue
         a = L.W * L.height
-        if max(L.W / L.height, L.height / L.W) > 2.0:
+        if len(rws) > 1 and max(L.W / L.height, L.height / L.W) > 2.0:
             continue
         if best is None or a < best[0]:
             best = (a, rw, L)

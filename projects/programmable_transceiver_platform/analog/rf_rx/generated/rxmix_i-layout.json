@@ -2,12 +2,12 @@
  "drc_count": 0,
  "drc_raw": "0",
  "bbox_um": [
-  1.09,
-  -20.92,
-  190.97,
-  279.72
+  1.1,
+  -17.16,
+  201.48,
+  394.81
  ],
- "area_um2": 57083.0,
+ "area_um2": 82551.0,
  "lvs": {
   "unique_match": true,
   "final_result": "Circuits match uniquely.",
@@ -15,46 +15,40 @@
  },
  "layout_generator": "lna_layout.py (compact flat, MIMs over active)",
  "compact": {
-  "rw": 194.9,
-  "width": 193.1,
-  "height": 281.3,
-  "area_est": 54314,
+  "rw": 188.0,
+  "width": 203.3,
+  "height": 398.9,
+  "area_est": 81080,
   "rows": [
    [
-    27,
-    30,
-    23.6,
-    191.1
-   ],
-   [
-    16,
-    22,
-    23.2,
-    176.4
-   ],
-   [
-    1,
-    10,
-    23.2,
-    187.4
-   ],
-   [
-    1,
-    4,
-    23.2,
-    187.4
-   ],
-   [
-    9,
-    12,
+    23,
+    25,
     8.2,
-    185.9
+    184.3
+   ],
+   [
+    18,
+    22,
+    8.2,
+    174.0
+   ],
+   [
+    17,
+    23,
+    23.6,
+    173.5
    ],
    [
     5,
-    11,
+    10,
     23.2,
-    111.0
+    182.7
+   ],
+   [
+    6,
+    10,
+    23.2,
+    180.3
    ],
    [
     1,
@@ -69,20 +63,32 @@
     187.4
    ],
    [
-    9,
-    12,
-    8.2,
-    185.9
+    1,
+    4,
+    23.2,
+    187.4
    ],
    [
-    3,
-    8,
+    1,
+    4,
     23.2,
-    44.4
+    187.4
+   ],
+   [
+    0,
+    6,
+    52.2,
+    176.3
+   ],
+   [
+    0,
+    6,
+    35.8,
+    94.4
    ]
   ],
   "ncaps": 7,
-  "ntrunks": 36,
+  "ntrunks": 39,
   "antenna_diodes_placed": 9,
   "antenna_diodes_failed": 0
  },
@@ -100,19 +106,19 @@
  },
  "block": "rxmix_i",
  "top_cell": "pt_rxmix_i",
- "digital_image": "sha256:b60278092f08c0a42fa93ed640d15d84eec53d7799790962781157ec34ceff43",
- "digital_tag": "svalbard/librelane-gf180-canary:2026.08",
+ "digital_image": "svalbard/librelane-gf180-guarded:2026.11",
+ "digital_tag": "svalbard/librelane-gf180-guarded:2026.11",
  "drc_details": "",
  "sources": {
   "rxmix_i.spice": "sha256:3f42e31712b443a8f6e74e051cd3e71fcdb17103c5f3ed15351f0848977b2ef0",
   "netlists.py": "sha256:6f9a5d5b26aeb41d0605c253d5889fb55f6fe933616a2cad17afee1c695fd58c",
-  "rfrx_flow.py": "sha256:5415b01f4e75f7ad0cf5206f2d926209355addc6a56064b90c90c3ff2fddd1a9",
-  "lna_layout.py": "sha256:7c31f275d9db865f1f67e46996feb84f16fae04ab105007a777f25f1a1beb2a3"
+  "rfrx_flow.py": "sha256:806993077016ee15dd3bcbeace0080c24a52b210ba73d84864abace060481072",
+  "lna_layout.py": "sha256:e03c25e4cf0c37f04088c2c701d712231563ac7983b83c561f5eea91e4ed9156"
  },
  "artifacts": {
-  "rxmix_i.gds": "sha256:0b7cb303442dd03db83c03729edce7625c0bb932aec4dd009be3c823601b6b33",
-  "rxmix_i.mag": "sha256:7966dd5ecbe429528f411123a4fe8985c9e028e2796ff1ac7edca6e5d660f628",
-  "rxmix_i.ext.spice": "sha256:4b9b54e370e885b02577ccbaa4959e37a42fb0343390dda4ca798c7868b03831",
-  "rxmix_i-lvs.txt": "sha256:251cac21dbfaf122ac0af254aad8861cbc2e1cf7e24109a4062e970e9f83b275"
+  "rxmix_i.gds": "sha256:98476703f7dd56e9330b1aa373080576199c6dbad97c8e8efb73df7c351b542c",
+  "rxmix_i.mag": "sha256:1f0cd41a8b3cab027cff1b11f2df815d6a044571f8cd3505f5ff1595a1aeb05c",
+  "rxmix_i.ext.spice": "sha256:fedefb7808af9c6e20db4bdb495d203ca39dae53a1fec71bdde39dcfa009db55",
+  "rxmix_i-lvs.txt": "sha256:0b00cb86535f7cd1d557c3aefabfa7cfba228968f4229647af75a907f40b97e4"
  }
 }

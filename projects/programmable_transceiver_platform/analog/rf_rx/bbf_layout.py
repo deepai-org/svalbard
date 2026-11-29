@@ -18,10 +18,62 @@ GAP = 1.0
 TP = 0.7            # M2 track pitch
 TW = 0.3            # M2 track width
 VX = 0.95           # min centre distance between two foreign M3 verticals
-PWR_W = 0.8
-CAP_SEP = 1.4       # cap footprint to cap footprint
+PWR_W = 2.4
+CAP_SEP = 0.90      # cap footprint to cap footprint (fp already adds +-0.3 um around M4 -> 1.50 um M4 gap vs 0.6 um rule)
 PIN_DY = 0.55       # cap pin y above channel top
 ORDER = 'net'
+WIDE = {}           # CLAIM-B5 / RFR-17: per-subcell wide supply & OTA current tracks (set in compact_macro)
+CAPS_OFF_ACTIVE = True   # CLAIM-B5 Option 1: place MIM caps in dedicated top cap band (0% COMP/RES under FuseTop)
+VP = 0.66           # via-array pitch (V2.2b clean)
+
+
+def heavy(d):
+    """MOS carrying OTA/PGA-switch current: different S/D nets, >= 20 um total width, touching a non-supply WIDE net."""
+    return (d.kind == 'mos' and d.nodes[0] != d.nodes[2] and d.w * d.nf >= 20.
+            and bool({d.nodes[0], d.nodes[2]} & (set(WIDE) - set(POWER))))
+
+
+def heavy_geom(work, d, g, max_taps=6):
+    """Per-strip M1/V1/M2/V2/M3 escapes for a heavy multi-finger MOS (strided to keep cells compact)."""
+    r = F._rects(work / (prim_key(d) + '.mag'))
+    diff = next(k for k in ('ndiffc', 'pdiffc', 'mvndiffc', 'mvpdiffc') if k in r)
+    strips = sorted(r[diff], key=lambda a: a[0])
+    ylo, yhi = min(a[1] for a in strips), max(a[3] for a in strips)
+    if yhi - ylo < 2.0:
+        return g
+    yd, ys = yhi - .24, ylo + .24
+    xs = [(a[0] + a[2]) / 2 for a in strips]
+    gx, bx = g['esc'][1], g['esc'][3]
+    extra, taps = list(g['extra']), []
+    stride = 1 if (not max_taps or len(xs) <= max_taps) else max(1, len(xs) // max_taps)
+    for i, x in enumerate(xs):
+        if (i // 2) % stride != 0 and i < len(xs) - 2:
+            continue
+        if abs(x - gx) < 1.0 or abs(x - bx) < 1.0:
+            continue
+        y = ys if i % 2 == 0 else yd
+        y2 = y + .66 if i % 2 == 0 else y - .66
+        lo, hi = min(y, y2), max(y, y2)
+        extra += [('rect', 'metal1', x - .19, lo - .19, x + .19, hi + .19),
+                  ('rect', 'via1', x - .13, y2 - .13, x + .13, y2 + .13),
+                  ('rect', 'metal2', x - .2, lo - .2, x + .2, hi + .2),
+                  ('rect', 'via2', x - .14, y - .14, x + .14, y + .14), ('rect', 'via2', x - .14, y2 - .14, x + .14, y2 + .14),
+                  ('rect', 'metal3', x - .2, lo - .2, x + .2, hi + .2)]
+        taps.append((x, hi, 2 if i % 2 == 0 else 0))
+    return dict(g, extra=extra, taps=taps)
+
+
+def wwidth(n):
+    k = WIDE.get(n, 1)
+    return TW if k == 1 else k * TP - .4
+
+
+def via_array(p, x, y, wx, wy, low, high):
+    """Via cuts on a VP grid inside a wx x wy overlap centred on (x, y) (at least one)."""
+    nx, ny = max(1, int((wx - .4) / VP) + 1), max(1, int((wy - .4) / VP) + 1)
+    for i in range(nx):
+        for j in range(ny):
+            p.via(_snap(x + (i - (nx - 1) / 2) * VP), _snap(y + (j - (ny - 1) / 2) * VP), low, high)
 
 
 def flatten(subs, top):
@@ -64,14 +116,16 @@ def cap_geom(g):
                 fp=(m4[0] - .3, y_tab - .5, m4[2] + .3, m4[3]), y_tab=y_tab)
 
 
-def lefted(ivs, gap=1.2):
+def lefted(ivs, gap=1.2, wide=()):
     tracks, tidx = [], {}
     for lo_, hi_, n in sorted(ivs):
-        for ti, last in enumerate(tracks):
-            if last + gap < lo_:
-                tracks[ti] = hi_; tidx[n] = ti; break
-        else:
-            tracks.append(hi_); tidx[n] = len(tracks) - 1
+        k = WIDE[n] if n in wide else 1; ti = 0
+        while not all(j >= len(tracks) or tracks[j] + gap < lo_ for j in range(ti, ti + k)):
+            ti += 1
+        for j in range(ti, ti + k):
+            if j >= len(tracks): tracks.append(hi_)
+            else: tracks[j] = hi_
+        tidx[n] = ti
     return tidx, len(tracks)
 
 
@@ -79,7 +133,7 @@ class Lay:
     def __init__(self, devs, geoms, ports, rw):
         self.devs, self.geoms, self.ports, self.rw = devs, geoms, ports, rw
         hclass = lambda it: round(math.log((it[1]['fp'][3] - it[1]['fp'][1]) + 1.) / math.log(1.6))
-        act = [(d, geoms[prim_key(d)]) for d in devs if d.kind != 'cap']
+        act = [(d, geoms.get((prim_key(d), d.name), geoms[prim_key(d)])) for d in devs if d.kind != 'cap']
         self.caps = [(d, cap_geom(geoms[prim_key(d)])) for d in devs if d.kind == 'cap']
         if ORDER == 'height':
             act_o = [t[1] for t in sorted(enumerate(act), key=lambda t: (hclass(t[1]), t[0]))]
@@ -102,8 +156,12 @@ class Lay:
                 pos.append(ox)
                 for ex, n in zip(g['esc'], d.nodes):
                     esc.append((ox + ex, n))
+                for tx_, _, ti in g.get('taps', ()):
+                    esc.append((ox + tx_, d.nodes[ti]))
                 cx += g['fp'][2] - g['fp'][0] + GAP
-            self.rows.append(dict(items=items, pos=pos, esc=esc, used=cx,
+            wide = {n for d, _ in items if d.kind == 'mos' and d.nodes[0] != d.nodes[2] and d.w * d.nf >= 30.
+                    and {d.nodes[0], d.nodes[2]} & (set(WIDE) - set(POWER)) for n in (d.nodes[0], d.nodes[2]) if n in WIDE}
+            self.rows.append(dict(items=items, pos=pos, esc=esc, used=cx, wide=wide,
                                   row_h=max(g['fp'][3] - g['fp'][1] for _, g in items)))
         self.width = max(r['used'] for r in self.rows)
         self.cap_pins = {}      # channel -> [(x, net)]
@@ -122,12 +180,14 @@ class Lay:
             for x, n in self.channel_terms(ri):
                 lo, hi = ext.get(n, (math.inf, -math.inf))
                 ext[n] = (min(lo, x), max(hi, x))
-            for n, (tx, _, lo, hi) in trunk.items():
+            for n, (tx, tw_, lo, hi) in trunk.items():
                 if lo <= ri <= hi and n in ext:
-                    ext[n] = (min(ext[n][0], tx), max(ext[n][1], tx))
-            tidx, ntr = lefted([(a, b, n) for n, (a, b) in ext.items()])
+                    pad = tw_ / 2 if n in WIDE else 0.
+                    ext[n] = (min(ext[n][0], tx - pad), max(ext[n][1], tx + pad))
+            tidx, ntr = lefted([(a, b, n) for n, (a, b) in ext.items()], wide=r['wide'])
             r['band0'] = y
-            r['track'] = {n: y + .6 + tidx[n] * TP for n in tidx}
+            r['track'] = {n: y + .6 + (tidx[n] + ((WIDE[n] if n in r['wide'] else 1) - 1) / 2) * TP for n in tidx}
+            r['tw'] = {n: (wwidth(n) if n in r['wide'] else TW) for n in tidx}
             r['ext'] = ext
             r['band_top'] = y + .6 + ntr * TP + .2
             r['pin_y'] = r['band_top'] + PIN_DY
@@ -137,6 +197,8 @@ class Lay:
 
     # ---------------------------------------------------------------- caps
     def place_caps(self):
+        if CAPS_OFF_ACTIVE:
+            return self.place_caps_band()
         self.solve()
         placed = []   # rects
         vert = {}     # channel -> list of x used by cap drops
@@ -169,6 +231,41 @@ class Lay:
             self.cap_pins.setdefault(ri, []).extend(zip(px, d.nodes))
             self.cap_place.append((d, g, ri, x))
 
+    def place_caps_band(self):
+        """CLAIM-B5 Option 1: pack all MIM caps in dedicated virtual rows strictly above the active rows
+        so zero COMP, Poly2, or RES_MK devices lie under FuseTop (75/0)."""
+        self.solve()
+        if not self.caps:
+            return
+        max_w = max(self.width, self.rw)
+        ordered = sorted(self.caps, key=lambda it: (
+            -(it[1]['fp'][3] - it[1]['fp'][1]),
+            -(it[1]['fp'][2] - it[1]['fp'][0]),
+        ))
+        crows, cur, cx = [], [], 0.5
+        for d, g in ordered:
+            fp = g['fp']
+            cw = fp[2] - fp[0]
+            if cur and cx + cw > max_w - 0.5:
+                crows.append(cur); cur, cx = [], 0.5
+            x = cx - fp[0]
+            cur.append((d, g, x))
+            cx += cw + CAP_SEP
+        if cur:
+            crows.append(cur)
+        for crow in crows:
+            ri = len(self.rows)
+            used = max(x + g['fp'][2] for _, g, x in crow) + 0.5
+            cap_h = max(g['fp'][3] - g['y_tab'] for _, g, _ in crow)
+            wide = {n for d, _, _ in crow for n in d.nodes if n in WIDE}
+            self.rows.append(dict(items=[], pos=[], esc=[], used=used, wide=wide, row_h=cap_h + CAP_SEP))
+            for d, g, x in crow:
+                px = [x + p[0] for p in g['pins']]
+                self.cap_pins.setdefault(ri, []).extend(zip(px, d.nodes))
+                self.cap_place.append((d, g, ri, x))
+        self.width = max(self.width, max(r['used'] for r in self.rows))
+        self.solve()
+
     # ---------------------------------------------------------------- trunks
     def trunks(self):
         chans = {}
@@ -181,7 +278,7 @@ class Lay:
         trunk = {}
         for n in sorted(nets, key=lambda n: (n not in POWER, -(span[n][1] - span[n][0]))):
             lo, hi = span[n]
-            w = PWR_W if n in POWER else .4
+            w = wwidth(n) if n in WIDE else (PWR_W if n in POWER else .4)
             own = sorted({round(x, 2) for ri in chans[n] for x, m in self.channel_terms(ri) if m == n})
             med = own[len(own) // 2]
             cands = sorted(own, key=lambda x: abs(x - med)) + \
@@ -219,7 +316,7 @@ class Lay:
             rects.append((x + fp[0], oy + fp[1], x + fp[2], oy + fp[3]))
         for i, a in enumerate(rects):
             for b in rects[i + 1:]:
-                if not (a[2] + 1.2 <= b[0] or b[2] + 1.2 <= a[0] or a[3] + 1.2 <= b[1] or b[3] + 1.2 <= a[1]):
+                if not (a[2] + 0.85 <= b[0] or b[2] + 0.85 <= a[0] or a[3] + 0.85 <= b[1] or b[3] + 0.85 <= a[1]):
                     raise RuntimeError('cap overlap after solve')
         top = max((r[3] for r in rects), default=0.)
         self.height = max(self.height, top + 1.)
@@ -262,6 +359,13 @@ class Lay:
                     p.via(E, ty, 2, 3)
                     lo_, hi_ = reach.get(net, (math.inf, -math.inf))
                     reach[net] = (min(lo_, E), max(hi_, E))
+                for tx_, ty_, ti in g.get('taps', ()):
+                    net = d.nodes[ti]; X, Y = ox + tx_, oy + ty_; ty = r['track'][net]
+                    p.net = net
+                    p.wire('metal3', X, Y, X, ty)
+                    via_array(p, X, ty, .4, r['tw'][net], 2, 3)
+                    lo_, hi_ = reach.get(net, (math.inf, -math.inf))
+                    reach[net] = (min(lo_, X), max(hi_, X))
             r['reach'] = reach
         for d, g, ri, x in self.cap_place:
             r = self.rows[ri]
@@ -280,7 +384,10 @@ class Lay:
                 p.via(X, Y, 3, 5 if t == 0 else 4)
                 ty = r['track'][net]
                 p.wire('metal3', X, Y, X, ty)
-                p.via(X, ty, 2, 3)
+                if net in r['wide']:
+                    via_array(p, X, ty, .4, r['tw'][net], 2, 3)
+                else:
+                    p.via(X, ty, 2, 3)
                 lo_, hi_ = r['reach'].get(net, (math.inf, -math.inf))
                 r['reach'][net] = (min(lo_, X), max(hi_, X))
         for ri, r in enumerate(self.rows):
@@ -290,15 +397,25 @@ class Lay:
                 if net in self.trunk and self.trunk[net][2] <= ri <= self.trunk[net][3]:
                     tx = xo + self.trunk[net][0]
                     xa, xe = min(xa, tx), max(xe, tx)
-                    p.via(tx, ty, 2, 3)
-                if xe > xa:
-                    p.wire('metal2', xa, ty, xe, ty, width=TW)
+                    if net in WIDE:
+                        via_array(p, tx, ty, self.trunk[net][1], r['tw'][net], 2, 3)
+                        xa, xe = min(xa, tx - self.trunk[net][1] / 2 + .2), max(xe, tx + self.trunk[net][1] / 2 - .2)
+                    else:
+                        p.via(tx, ty, 2, 3)
+                if xe > xa or net in WIDE:
+                    hw = max(r['tw'][net], .4) / 2 if net in WIDE else TW / 2
+                    p.rect('metal2', xa - .2, ty - hw, xe + .2, ty + hw)
         port_y = 1.0
         for n, (tx, tw, lo, hi) in self.trunk.items():
             ylo = port_y if lo < 0 else self.rows[lo]['track'][n]
             yhi = self.rows[hi]['track'][n]
             p.net = n
-            p.wire('metal3', xo + tx, ylo, xo + tx, max(yhi, ylo + 1.), width=tw)
+            if n in WIDE:
+                ea = self.rows[lo]['tw'][n] / 2 if lo >= 0 else .2
+                eb = self.rows[hi]['tw'][n] / 2
+                p.rect('metal3', xo + tx - tw / 2, ylo - max(ea, .2), xo + tx + tw / 2, max(yhi, ylo + 1.) + max(eb, .2))
+            else:
+                p.wire('metal3', xo + tx, ylo, xo + tx, max(yhi, ylo + 1.), width=tw)
         p.net = None
         req = ad.requests_from_shapes(p.shapes, terminals)
         dcmds, diodes = ad.plan(req, [s[:5] for s in p.shapes], keepouts, taps=taps)
@@ -345,6 +462,7 @@ def same_net_fixups(shapes):
     for (layer, net), ss in by.items():
         ss = sorted(set(ss), key=lambda s: (s[1], s[2]))
         if layer in VSPACE:
+            layer_dropped = []
             for i, a in enumerate(ss):
                 if a in dropped:
                     continue
@@ -354,14 +472,21 @@ def same_net_fixups(shapes):
                     if b in dropped or b[1:5] == a[1:5]:
                         continue
                     gx = max(b[1] - a[3], a[1] - b[3]); gy = max(b[2] - a[4], a[2] - b[4])
-                    if (gx > 1e-6 or gy > 1e-6) and max(gx, gy) < VSPACE[layer]:
+                    if max(gx, gy) < VSPACE[layer]:
                         dropped.add(b)
+                        layer_dropped.append(b)
                         cmds += [f'box values {b[1]:.3f} {b[2]:.3f} {b[3]:.3f} {b[4]:.3f}', f'erase {layer}']
                         lo_m = int(layer[3:]); cx, cy = (b[1] + b[3]) / 2, (b[2] + b[4]) / 2
                         ux1, uy1 = min(cx, (a[1] + a[3]) / 2) - .2, min(cy, (a[2] + a[4]) / 2) - .2
                         ux2, uy2 = max(cx, (a[1] + a[3]) / 2) + .2, max(cy, (a[2] + a[4]) / 2) + .2
                         cmds += [f'box values {ux1:.3f} {uy1:.3f} {ux2:.3f} {uy2:.3f}',
                                  f'paint metal{lo_m}', f'paint metal{lo_m + 1}']
+            if layer_dropped:
+                for k in ss:
+                    if k in dropped:
+                        continue
+                    if any(k[1] < d[3] and d[1] < k[3] and k[2] < d[4] and d[2] < k[4] for d in layer_dropped):
+                        cmds += [f'box values {k[1]:.3f} {k[2]:.3f} {k[3]:.3f} {k[4]:.3f}', f'paint {layer}']
             continue
         if layer not in SPACE:
             continue
@@ -395,12 +520,46 @@ def build(devs, geoms, ports, rw):
 
 
 COMPACT = ('pt_bbf_s1', 'pt_bbf_tta', 'pt_bbf_ttq', 'pt_bbf_ttb', 'pt_bbf_dcdac', 'pt_bbf_ctl')
-ROW_WIDTH = {}          # cell -> fixed row width (um); default: search for the smallest <= 2:1 bbox
+# CLAIM-B5: tuned widths so the 6 top-level macros pack into 3 balanced rows fitting rf_place.json (~660x720 um)
+ROW_WIDTH = {
+    'pt_bbf_s1': 360.0,
+    'pt_bbf_ctl': 175.0,
+    'pt_bbf_tta': 275.0,
+    'pt_bbf_ttq': 275.0,
+    'pt_bbf_ttb': 265.0,
+}
 ASPECT = 2.0
+
+
+def _bbf_wide_nets(sub_name, devs):
+    """CLAIM-B5 / RFR-17: physics-sized M2/M3 widths (~1 mA/OTA + low-R PGA input/coarse-gain switches)."""
+    if sub_name == 'pt_bbf_dcdac':
+        return {'VDD': 3, 'VSS': 3}
+    if sub_name == 'pt_bbf_ctl':
+        return {'VDD': 3, 'VSS': 3, 'rx_in_p': 3, 'rx_in_n': 3, 'inj_p': 3, 'inj_n': 3}
+    w = {'VDD': 4, 'VSS': 4}
+    all_nets = {n for d in devs for n in d.nodes}
+    if sub_name == 'pt_bbf_s1':
+        sig = {'in_p': 3, 'in_n': 3, 'outp': 2, 'outn': 2, 'mp': 2, 'mn': 2, 'g5p': 2, 'g5n': 2}
+    elif sub_name in ('pt_bbf_tta', 'pt_bbf_ttq'):
+        sig = {'v1_p': 2, 'v1_n': 2, 'gxp': 2, 'gxn': 2, 'mp': 2, 'mn': 2}
+    elif sub_name == 'pt_bbf_ttb':
+        sig = {'v2_p': 2, 'v2_n': 2}
+    else:
+        sig = {}
+    for n in all_nets:
+        if n in POWER:
+            continue
+        if n in ('ts', 'os', 'tail') or n.endswith(('_ts', '_os', '_tail')):
+            w[n] = 2
+        elif n in sig:
+            w[n] = sig[n]
+    return w
 
 
 def compact_macro(sub, work, geoms):
     """HANDMADE entry: compact flat layout of `sub` (all its sub-hierarchy flattened)."""
+    global WIDE
     src = sorted(work.glob('*.spice'))
     subs = None
     for f in src:
@@ -411,8 +570,12 @@ def compact_macro(sub, work, geoms):
         if sub.name in s:
             subs = s; break
     devs, ports = flatten(subs, sub.name)
+    WIDE = _bbf_wide_nets(sub.name, devs)
     geoms = dict(geoms)
     geoms.update(F.build_primitives(work, devs))
+    for d in devs:
+        if heavy(d) and d.nf > 1:
+            geoms[(prim_key(d), d.name)] = heavy_geom(work, d, geoms[prim_key(d)])
     if sub.name in ROW_WIDTH:
         rws = [ROW_WIDTH[sub.name]]
     else:
@@ -454,6 +617,7 @@ def compact_macro(sub, work, geoms):
                 compact=dict(rw=round(rw, 1), ncaps=len(L.cap_place), ntrunks=len(L.trunk)))
 
 
-def register():
+def register(handmade=None):
+    target = F.HANDMADE if handmade is None else handmade
     for n in COMPACT:
-        F.HANDMADE[n] = compact_macro
+        target[n] = compact_macro

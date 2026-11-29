@@ -43,15 +43,15 @@ REPO = PROJECT.parents[1]
 SCRATCH = REPO / 'scratch' / 'rf_rx'
 GENERATED = HERE / 'generated'
 
-DIGITAL_IMAGE = 'sha256:b60278092f08c0a42fa93ed640d15d84eec53d7799790962781157ec34ceff43'
-DIGITAL_TAG = 'svalbard/librelane-gf180-canary:2026.08'
+DIGITAL_IMAGE = os.environ.get('RFRX_DIGITAL_IMAGE', 'svalbard/librelane-gf180-guarded:2026.11')
+DIGITAL_TAG = 'svalbard/librelane-gf180-guarded:2026.11'
 ANALOG_IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
 ANALOG_REF = 'hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3'
 DIGITAL_PDK = '/pdk/gf180mcuD'
 ANALOG_PDK = '/foss/pdks/gf180mcuD'
-PDK_NOTE = ('layout/LVS: canary image /pdk/gf180mcuD; simulation: analog image ciel gf180mcu '
+PDK_NOTE = ('layout/LVS: guarded/canary image /pdk/gf180mcuD; simulation: analog image ciel gf180mcu '
             'f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7')
-DOCKER_LIMITS = ['--network', 'none', '--cpus', '3', '--memory', '6g', '--env', 'OMP_NUM_THREADS=1']
+DOCKER_LIMITS = ['--network', 'none', '--cpus', '2', '--memory', '6g', '--env', 'OMP_NUM_THREADS=1']
 
 MOS = ('nfet_03v3', 'pfet_03v3', 'nfet_06v0')   # nfet_06v0: pad-facing bb_tap switches (PD29)
 RES = ('ppolyf_u_1k', 'ppolyf_u')
@@ -175,7 +175,7 @@ def parse_spice(path):
 
 # ------------------------------------------------------------------ magic helpers
 def magic(work, script, timeout=3600):
-    cmd = f'magic -dnull -noconsole -rcfile {DIGITAL_PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}'
+    cmd = f'export PATH=$PATH:/foss/tools/bin; magic -dnull -noconsole -rcfile {DIGITAL_PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}'
     res = docker(DIGITAL_IMAGE, work, cmd, timeout=timeout)
     (work / (script + '.log')).write_text(res.stdout + res.stderr)
     if res.returncode:
@@ -439,8 +439,14 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
                 static.add(n)
     static |= {n for n in sub.ports if n in STATIC_PORTS}
     hclass = lambda it: round(math.log((it[1]['fp'][3] - it[1]['fp'][1]) + 1.) / math.log(1.6))
-    orderings = {'short_first': sorted(items, key=lambda it: (hclass(it), it[1]['order'])),
-                 'tall_first': sorted(items, key=lambda it: (-hclass(it), it[1]['order']))}
+    if is_top and sub.name.startswith('pt_bbfilter'):
+        # Pair equal-height macros (ctl+s1 with ctl next to M5 bank for short rx_in/inj, then tta+ttq, then ttb+ttb)
+        _bbf_rank = {'pt_bbf_ctl': 0, 'pt_bbf_s1': 1, 'pt_bbf_tta': 2, 'pt_bbf_ttq': 3, 'pt_bbf_ttb': 4}
+        _bbf_ord = sorted(items, key=lambda it: (_bbf_rank.get(it[0].model, 9), it[1]['order']))
+        orderings = {'short_first': _bbf_ord, 'tall_first': _bbf_ord}
+    else:
+        orderings = {'short_first': sorted(items, key=lambda it: (hclass(it), it[1]['order'])),
+                     'tall_first': sorted(items, key=lambda it: (-hclass(it), it[1]['order']))}
     port_y = 1.0
 
     def shelves(rw, order='short_first'):
@@ -478,17 +484,21 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
                 # large-swing RF clock: own track with an empty guard track on each side
                 tracks += [math.inf, math.inf, math.inf]
                 tidx[n] = len(tracks) - 2
+            wide_pwr_top = is_top and sub.name.startswith('pt_bbfilter')   # CLAIM-B5 / RFR-17: wide M4/M5 supply + PGA-in buses at bbfilter top
+            bbf_wide_sig = {'rx_in_p', 'rx_in_n', 'inj_p', 'inj_n'} if wide_pwr_top else set()
             for lo, hi, n in ivs:
                 if n in tidx:
                     continue
-                for ti, last in enumerate(tracks):
-                    if last + 1.2 < lo:
-                        tracks[ti] = hi
-                        tidx[n] = ti
-                        break
-                else:
-                    tracks.append(hi)
-                    tidx[n] = len(tracks) - 1
+                k = 6 if (wide_pwr_top and n in POWER) else (3 if n in bbf_wide_sig else 1)
+                ti = 0
+                while not all(j >= len(tracks) or tracks[j] + 1.2 < lo for j in range(ti, ti + k)):
+                    ti += 1
+                for j in range(ti, ti + k):
+                    if j >= len(tracks):
+                        tracks.append(hi)
+                    else:
+                        tracks[j] = hi
+                tidx[n] = ti + (k - 1) / 2.0
             band0 = y
             track = {n: band0 + .6 + tidx[n] * TRACK for n in ext}
             band_top = band0 + .6 + len(tracks) * TRACK + .4
@@ -519,7 +529,14 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
                         assign[n] = ci
                         break
             if n not in assign:
-                cols.append([POWER_TRUNK_W if kind == 'p' else .44, [(lo, hi)], kind])
+                is_bbf_top = is_top and sub.name.startswith('pt_bbfilter')
+                if kind == 'p':
+                    cw = 5.0 if is_bbf_top else POWER_TRUNK_W
+                elif is_bbf_top and n in ('rx_in_p', 'rx_in_n', 'inj_p', 'inj_n'):
+                    cw = 2.2
+                else:
+                    cw = .44
+                cols.append([cw, [(lo, hi)], kind])
                 assign[n] = len(cols) - 1
         pw = [i for i, c in enumerate(cols) if c[2] == 'p']
         sg = [i for i, c in enumerate(cols) if c[2] == 's']
@@ -609,8 +626,21 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
                     p.via(X, Y, 1, 2)
                     p.wire('metal2', X, Y, E, Y)
                     p.via(E, Y, 2, 3)
-                p.wire('metal3', E, Y, E, ty)
-                p.via(E, ty, 3, 4)
+                is_bbf_top = is_top and sub.name.startswith('pt_bbfilter')
+                is_bbf_sig = is_bbf_top and net in ('rx_in_p', 'rx_in_n', 'inj_p', 'inj_n')
+                if is_bbf_top and net in POWER:
+                    p.wire('metal3', E, Y, E, ty, width=1.6)
+                    for dx in (-0.36, 0.36):
+                        for dy in (-0.36, 0.36):
+                            p.via(E + dx, ty + dy, 3, 4)
+                elif is_bbf_sig:
+                    p.wire('metal3', E, Y, E, ty, width=1.4)
+                    for dx in (-0.35, 0.35):
+                        for dy in (-0.35, 0.35):
+                            p.via(E + dx, ty + dy, 3, 4)
+                else:
+                    p.wire('metal3', E, Y, E, ty)
+                    p.via(E, ty, 3, 4)
                 lo_, hi_ = reach.get(net, (math.inf, -math.inf))
                 reach[net] = (min(lo_, E), max(hi_, E))
             cx += fp[2] - fp[0] + GAP
@@ -619,10 +649,22 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
             p.net = net
             if net in trunk:
                 tx = trunk[net][0]
-                p.wire('metal4', tx, ty, xe, ty)
-                p.via(tx, ty, 4, 5)
+                if is_top and sub.name.startswith('pt_bbfilter') and net in POWER:
+                    p.wire('metal4', tx, ty, xe, ty, width=4.2)
+                    for dx in (-1.4, 0.0, 1.4):
+                        for dy in (-1.4, 0.0, 1.4):
+                            p.via(tx + dx, ty + dy, 4, 5)
+                elif is_top and sub.name.startswith('pt_bbfilter') and net in ('rx_in_p', 'rx_in_n', 'inj_p', 'inj_n'):
+                    p.wire('metal4', tx, ty, xe, ty, width=1.8)
+                    for dx in (-0.45, 0.45):
+                        for dy in (-0.45, 0.45):
+                            p.via(tx + dx, ty + dy, 4, 5)
+                else:
+                    p.wire('metal4', tx, ty, xe, ty)
+                    p.via(tx, ty, 4, 5)
             elif xe > xa:
-                p.wire('metal4', xa, ty, xe, ty)
+                w4 = 1.8 if (is_top and sub.name.startswith('pt_bbfilter') and net in ('rx_in_p', 'rx_in_n', 'inj_p', 'inj_n')) else .3
+                p.wire('metal4', xa, ty, xe, ty, width=w4)
     # ---- trunks, ports, labels
     pins = []
     for n in trunk:
@@ -643,17 +685,30 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
         # row, runs right to a pin column, and a Metal3 drop ends on the bottom edge.  Pins >= PIN_PITCH apart,
         # PIN_W wide (supplies PIN_W_PWR with via arrays).  Order by trunk x, rows rising with x: an M3 drop never
         # meets another port's M4 row; M5 extensions stay in the bank's own columns.
+        is_bbf_top = sub.name.startswith('pt_bbfilter')
+        def _pin_w(n):
+            if n in POWER:
+                return 4.4 if is_bbf_top else PIN_W_PWR
+            if is_bbf_top and n in ('rx_in_p', 'rx_in_n', 'inj_p', 'inj_n'):
+                return 1.6
+            return PIN_W
+        def _row_w(n):
+            if n in POWER:
+                return 4.4 if is_bbf_top else PIN_W_PWR
+            if is_bbf_top and n in ('rx_in_p', 'rx_in_n', 'inj_p', 'inj_n'):
+                return 1.6
+            return .44
         order = sorted(sub.ports, key=lambda n: trunk[n][0])
         rows_y, yy = {}, 3.0
         for n in order:
-            hw = (PIN_W_PWR if n in POWER else .44)
+            hw = _row_w(n)
             yy += hw / 2
             rows_y[n] = yy
             yy += hw / 2 + .5
         band = _snap(yy + 1.0)
         px, prev_r = {}, -math.inf
         for n in order:
-            w_ = PIN_W_PWR if n in POWER else PIN_W
+            w_ = _pin_w(n)
             x_ = max(trunk[n][0], prev_r + PIN_SPACE + w_ / 2)
             px[n] = _snap(x_)
             prev_r = px[n] + w_ / 2
@@ -666,12 +721,13 @@ def layout_subckt(sub, work, geoms, macros, *, row_width=None, top=False):
         for i, n in enumerate(sub.ports, 1):
             t_, w_ = trunk[n]
             yr = rows_y[n] - band
-            pw_ = PIN_W_PWR if n in POWER else PIN_W
+            pw_ = _pin_w(n)
+            rw_ = _row_w(n)
             p.net = n
             p.wire('metal5', t_, yr, t_, port_y, width=w_)
-            via_arr(t_, yr, 4, 5, pw_ if n in POWER else .4)
-            p.wire('metal4', t_, yr, px[n], yr, width=(PIN_W_PWR if n in POWER else .44))
-            via_arr(px[n], yr, 3, 4, pw_ if n in POWER else .4)
+            via_arr(t_, yr, 4, 5, rw_ if (n in POWER or rw_ > 1.0) else .4)
+            p.wire('metal4', t_, yr, px[n], yr, width=rw_)
+            via_arr(px[n], yr, 3, 4, rw_ if (n in POWER or rw_ > 1.0) else .4)
             p.wire('metal3', px[n], yr, px[n], -band + pw_ / 2, width=pw_)
             p.net = None
             p.cmds += [f'box values {px[n] - pw_ / 2:.3f} {-band:.3f} {px[n] + pw_ / 2:.3f} {-band + 2.0:.3f}',
@@ -804,8 +860,22 @@ def build_block(spice, top, work, *, row_widths=None):
     order = macro_order(subs, top)
     prims = [d for n in order for d in subs[n].devices if d.kind != 'macro']
     geoms = build_primitives(work, prims)
+    # Only lay out (and add antenna diodes to lvs_reference.spice for) cells actually instantiated in `top`;
+    # HANDMADE compact macros flatten their children, so dead child subcells must not inject phantom diodes.
+    used = set()
+    def _mark_used(n):
+        if n in used:
+            return
+        used.add(n)
+        if n not in HANDMADE:
+            for d in subs[n].devices:
+                if d.kind == 'macro':
+                    _mark_used(d.model)
+    _mark_used(top)
     macros = {}
     for name in order:
+        if name not in used:
+            continue
         if name in HANDMADE:
             macros[name] = HANDMADE[name](subs[name], work, geoms)
             continue
@@ -848,7 +918,7 @@ def build_block(spice, top, work, *, row_widths=None):
 
 
 def lvs(work, layout_spice, layout_cell, schematic_spice, schematic_cell, out='lvs.txt'):
-    cmd = (f'netgen -batch lvs "{layout_spice} {layout_cell}" "{schematic_spice} {schematic_cell}" '
+    cmd = (f'export PATH=$PATH:/foss/tools/bin; netgen -batch lvs "{layout_spice} {layout_cell}" "{schematic_spice} {schematic_cell}" '
            f'{DIGITAL_PDK}/libs.tech/netgen/gf180mcuD_setup.tcl {out}')
     res = docker(DIGITAL_IMAGE, work, cmd)
     (work / 'netgen.log').write_text(res.stdout + res.stderr)
@@ -935,7 +1005,7 @@ def generate(block):
         shutil.rmtree(work)
     if block.startswith('bbfilter'):   # fork S: compact integrator / DAC / control macros (bbf_layout.py)
         import bbf_layout
-        bbf_layout.register()
+        bbf_layout.register(HANDMADE)
     if block == 'lna':   # RC-16e: compact flat layout (MIMs over active), lna_layout.py
         import lna_layout
         res = lna_layout.build_compact(HERE / f'{block}.spice', top, work, lna_layout.LNA_ROW_WIDTH)
@@ -943,7 +1013,8 @@ def generate(block):
         import lna_layout
         res = lna_layout.build_compact(HERE / f'{block}.spice', top, work)
     else:
-        res = build_block(HERE / f'{block}.spice', top, work)
+        rw = {top: 595.0} if block.startswith('bbfilter') else None
+        res = build_block(HERE / f'{block}.spice', top, work, row_widths=rw)
     # self-contained flat view for inspection: cell `<block>` in generated/<block>.mag
     (work / 'flat.tcl').write_text('\n'.join([
         'crashbackups stop', f'load {top}', 'select top cell', f'flatten -nolabels {block}',
@@ -953,7 +1024,7 @@ def generate(block):
     gds = export_gds(work, top)
     res['klayout_drc'] = klayout_drc(work, gds, top)
     shutil.copy(gds, GENERATED / f'{block}.gds')
-    res['klayout_precheck'] = publish_checked(GENERATED / f'{block}.gds', block, top)   # unique names + KLayout precheck
+    res['klayout_precheck'] = publish_checked(GENERATED / f'{block}.gds', block, top, threads=1)   # unique names + KLayout precheck
     shutil.copy(work / f'{block}.mag', GENERATED / f'{block}.mag')
     shutil.copy(work / f'{top}.ext.spice', GENERATED / f'{block}.ext.spice')
     shutil.copy(work / f'{top}.lvs.spice', GENERATED / f'{block}.lvs.spice')
@@ -972,6 +1043,7 @@ def generate(block):
 
 if __name__ == '__main__':
     import sys
+    sys.modules['rfrx_flow'] = sys.modules[__name__]
     for b in (sys.argv[1:] or BLOCKS):
         r = generate(b)
         print(b, 'DRC', r['drc_count'], 'LVS', r['lvs']['final_result'], 'area_um2', r['area_um2'])

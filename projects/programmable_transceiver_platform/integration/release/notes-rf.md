@@ -1,14 +1,24 @@
-## Summary for bring-up (pt_rf)
+## Summary for bring-up (`pt_rf` v0 — `plan-rf25n`, macro `475fa06f`)
 
-**Operating rules** (spec/bring-up.md, tools/bringup/sequence.py):
-- Boot over SPI first. Keep the host word clock at 125 MHz or less until the die is trimmed (DIG-08/09).
-- Slow dies run at the 3.50 V supply trim. The derated RF modes are TX playback with D2H off, or RX at div4 with 25 MS/s or less (PDN-02, user rule: slow dies may be derated).
-- The LO reference plan is N_reg = 21 (f_ref about 57–59 MHz), or even N_reg if lo_mmd is the r6b cell (LO-11, LO-17).
-- Hold rfdriver warm for at least 2 µs before TX (RFT-07). The macro enforces it with the mute guard.
-- Use the separate, keyed pt_rf test board. Never cross-mate it with pt_wired (BP-4a).
+**Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
+- **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (v0 boot-STA limit under as-built supply droop; tighter than the earlier 125 MHz `DIG-08/09` figure).
+- **Use only even `rfpll.config.lo_n` (`N_reg = 20` or `22`)** on v0's `pt_lo_mmd` `r6b` (`LO-17`): odd `N_reg` miscounts in extracted R+C due to a cell-A swallow race (the earlier `N_reg = 21` plan is **withdrawn** for v0). Program **`N_reg = 20`** (`2N = 40`, `f_ref = 60.00–62.09 MHz`, `lo_icp = 2` = `75 µA` nominal at `Kv ≈ 90 MHz/V` scaled at `75 MHz/V` for `PM ≥ 41.7°`; typical/fast dies run 62.1 MHz at 3.15–3.30 V, slow dies run at the `3.50 V` trim per `DIG-09`); use `N_reg = 22` (`54.55–56.44 MHz`) only when the `156.25 MHz` host clock is off.
+- **Slow dies run at the `3.50 V` supply trim.** Derated RF modes for slow dies are TX playback with D2H off, or RX at `div4` with `≤ 25 MS/s` (`PDN-02`; user rule: slow dies may be derated). Slow dies **must** be trimmed to `3.50 V` for `pt_lo_mmd` (miscounts at `ss / 3.15 V`, counts correctly at `ss / 3.50 V`).
+- **Hold `rfdriver` warm for `≥ 2 µs` before TX** (`RFT-07`, enforced by the macro mute guard) and enable the `B17` test-board `RF_TX` choke load switch only after `s_pg_rf_tx = 1` (`PP-01`). Hold `lo_preset = 1` for `≥ 10 ms` after `rfpll.state = 2` so `pt_lo_vreg` settles (`LO-11`).
+- **Use the separate, keyed `pt_rf` test board (`BP-4a`).** Never cross-mate a `pt_rf` COB carrier onto a `pt_wired` test board (extra `VDD` contacts `22, 47, 50, 55` and `VSS` contacts `20, 21, 23, 56, 57, 59, 60`). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug) and `B53` powered-off pin isolation.
 
-**Biggest known deficiencies in this revision.** The status of each is in the table below.
-- The LO and RF paths have thin margin against the macro's 156 MHz supply ripple (PDN-02, LO-11). The LO spur meets −60 dBc only with the VDD_LO decap.
-- On slow dies rfdriver output power is about 2.3 dB under 0 dBm (RFT-07, accepted).
-- The lo_txbuf R+C failure (LO-16) and the lo_mmd slow-corner race (LO-17) are fixed only in the revision noted in their rows.
-- The ring-PLL reference spur comes from coupling (TIM-39), and the pll_vreg2 jitter share is open (TIM-38).
+**v0-specific assembly, power-grid, and silicon errata (`plan-rf25n`, `fp-plan-code a0a6633c`, macro `475fa06f`):**
+1. **`lo_mmd` feedback-edge spur (`LO-11`):** **`−28 to −37 dBc`** against the `−60 dBc` target on the as-built `RAIL_lod` ripple waveform (`r6b` full R+C, `tt / 3.15 V`, ratio 40 at 2.44 GHz; `78.125 MHz` harmonics fold into `1–2 MHz` for every integer `N_reg`). *Workaround:* external LO (`lo_ext`) for clean-spur RF measurements; requires ~30 dB lower `RAIL_lod` ripple or lower FB-edge sensitivity in a later revision.
+2. **`VDD_LO` decap island (`LO-11`):** As-built `0.758 nF` (`0.368 nF` MOS + `0.390 nF` MIM) passes the nominal LO-spur gate but **misses the pessimistic LO-spur gate** (which needs `~1.15–1.2 nF`, margin `~−0.4 dB` interpolated).
+3. **`lo_vreg` `TRIM` tie (`PP-09`, `LO-11`):** `TRIM` is tied to `111` (`~2.78 V`) and `BYP` is tied to `VSS` in v0. A pessimistic QVCO tank requires `≥ 3.05 V` and is not covered by the tied regulator; recovery (`BYP = 1` + per-chip supply trim to `~2.94–2.98 V` unfiltered) requires the `c_lo_vreg_byp` hookup in a later revision (on v0 silicon, use external LO `lo_ext` if the on-chip tank stalls at pessimistic corners).
+4. **`lo_mmd` `VSS` plate IR drop:** `70.6 mV` static `VSS` drop at the `lo_mmd` plate (`LO-17`).
+5. **Core MOS decap shortfall (`PDN-02`):** As-built core MOS decap is **`1.2 nF`** against **`2.45 nF`** booked, and **grid MIM decap is off**.
+6. **Pessimistic supply-network fails (`PDN-02`, `PDN-17`, `LO-11`, `LO-17`):** Under the pessimistic package/supply network, macro supply ripple, `rfdriver` spectral mask (slow/untrimmed full rate), and `lo_mmd` count slip fail; use the derated RF operating modes and `3.50 V` slow-die trim above.
+7. **RF driver output power on slow dies (`RFT-07`):** Misses the `0 dBm` target by **`~2.3 dB`** on slow dies (risk-accepted; external PA is the fallback).
+8. **RF RX `rxmix_i/q` & `bbfilter_i/q` (`RFR-17`):** v0 ships the pre-rework cells (`300.7 × 189.9 µm` mixers, `586.3 × 640.8 µm` filters) with MIM-over-active and R+C supply-IR regressions (RX peaking `1.11 dB` vs `≤ 1 dB`, PGA top `39.9–40.6 dB` vs `42 ± 0.5 dB`, mixer/filter bias drop `−32%` / `−37%`; rework ready on `review/vet2-f` `48e2e69f` for v1).
+9. **`prescale_hf` placement:** Moved `~1.5 mm` to free the macro-west routing corridor, lengthening its interconnect nets.
+10. **`dac_q` `VSS` connection:** Connected via a router hook (`2.3 mA`) rather than a dedicated supply plate.
+11. **External-LO (`lo_ext`) shield bond (`BRD-02`):** `bidir[22]` is assigned to `VDD` (weaker RF return than `VSS`; accepted).
+12. **Other open block deficiencies (in table below):** `pt_pll_vreg2` R+C drop/rejection/jitter (`TIM-38`), ring-PLL reference spur coupling (`TIM-39`), and `lo_txbuf` R+C (`LO-16`, see row status).
+
+*Register-status note for v0:* `INT-32` (`c_*` macro control hookups), `INT-33` (provider host pad wiring), `INT-34` (`POR_BYPASS` pull-down), `PDN-12` (digital macro supply grid), and `PDN-13` (supply plates, except `dac_q` `VSS` above) are implemented in the `plan-rf25n` v0 assembly, although `spec/risk-register.md` on `main` keeps them open until post-signoff merge.

@@ -15,10 +15,11 @@
 #      run was assembled from, if given), uncommitted-<tree>.patch (git diff HEAD of each, if any), run dir,
 #      sha256 of the run's chip GDS, routed.def and manifest), command.txt. The precheck's own output (ID filled in,
 #      .oas) is kept as precheck_out.oas for reference.
+#      ERRATA.md from errata.py <chip> v<N> --notes notes-<chip>.md (both beside this script).
 # Exit 0 only if the precheck passes; a failing candidate goes to release/<chip>/failed-<date>/ (no GDS kept).
 # Heavy jobs: fill (2 threads) then precheck (4 threads), one at a time.  Env: RELEASE_DIR (default <repo>/scratch/release).
 set -u -o pipefail
-[ $# -eq 2 ] || { sed -n 2,17p "$0"; exit 2; }
+[ $# -eq 2 ] || { sed -n 2,19p "$0"; exit 2; }
 CHIP=${1#pt_}; RUN=$(realpath "$2")
 case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
 HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
@@ -60,6 +61,7 @@ echo "$0 $*  (PC_ENV=$PC_ENV PC_SHELL=$PC_SHELL PDK_LIVE=$PDK_LIVE)" > "$O/comma
 if [ "$RC" = 0 ]; then
   mv "$WD/fill/rf_filled.gds" "$O/pt_chip_top.gds"; (cd "$O" && sha256sum pt_chip_top.gds > pt_chip_top.gds.sha256)
   [ -f "$WD/precheck/out/pt_chip_top.oas" ] && mv "$WD/precheck/out/pt_chip_top.oas" "$O/precheck_out.oas"
+  python3 "$HERE/errata.py" "$CHIP" "v$N" --notes "$HERE/notes-$CHIP.md" > "$O/ERRATA.md" || echo "WARNING: errata.py failed; ERRATA.md incomplete"
   echo "RELEASE pt_$CHIP v$N: $O  sha256 $(cut -c1-16 "$O/pt_chip_top.gds.sha256")"; exit 0
 fi
 tail -25 "$WD/summary.txt"; echo "PRECHECK FAILED (exit $RC): $O"; exit 1

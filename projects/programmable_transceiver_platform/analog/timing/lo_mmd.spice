@@ -177,6 +177,16 @@ XC2 C1P C1N Q2P Q2N CKP CKN NB VDD VSS pt_m_latb
 XG1 MP MN P0 P0B G1P G1N CKN CKP NB VDD VSS pt_m_land2
 XG2 G1P G1N GP GN CKP CKN NB VDD VSS pt_m_lat
 .ends
+* cell 2 (r7, LO-17): cell C as a CML 2/3 cell with the cell-1 "b" units (no G flop).  With the CMOS cell C the
+* extracted divider had only 3-4 % frequency margin at ss / 3.15 V (CMOS at f/8 ~ 390 MHz); CMOS now starts at f/16.
+.subckt pt_m_cell2 CKP CKN MODIN MODINB P PB Q1P Q1N MP MN NB VDD VSS
+XA1 Q1N Q1P Q2N Q2P A1P A1N CKN CKP NB VDD VSS pt_m_land2b
+XA2 A1P A1N Q1P Q1N CKP CKN NB VDD VSS pt_m_latb
+XB1 Q1N Q1P Q2N Q2P MODIN MODINB B1P B1N CKN CKP NB VDD VSS pt_m_land3b
+XB2 B1P B1N MP MN CKP CKN NB VDD VSS pt_m_latb
+XC1 MP MN P PB C1P C1N CKN CKP NB VDD VSS pt_m_land2b
+XC2 C1P C1N Q2P Q2N CKP CKN NB VDD VSS pt_m_latb
+.ends
 * CML -> CMOS (rail-to-rail) converter, Y follows AP; Y = 0 when EN = 0.
 * Inputs must be level-shifted CML (CM ~1.7 V, source followers) so Z reaches < 1 V.
 .subckt pt_m_c2c AP AN Y NB EN VDD VSS
@@ -248,6 +258,8 @@ XP0 N0 P0B VDD VSS pt_t_inv1
 XP0I P0B P0 VDD VSS pt_t_inv1
 XP1 N1 P1B VDD VSS pt_t_inv1
 XP1I P1B P1 VDD VSS pt_t_inv1
+XP2 N2 P2B VDD VSS pt_t_inv1
+XP2I P2B P2 VDD VSS pt_t_inv1
 XP4 N4 N5 P4B VDD VSS pt_t_nand2
 XP4I P4B P4 VDD VSS pt_t_inv1
 * fixed /2 prescaler (CML, 2.6 mA latches, tank clock)
@@ -267,23 +279,34 @@ XF1T K1P NB VSS VSS nfet_03v3 w=64u l=0.28u
 XF2T K1N NB VSS VSS nfet_03v3 w=64u l=0.28u
 * cell B (CML 2/3, <= 0.78 GHz)
 XC1 K1P K1N MOD1 MOD1B P1 P1B P0 P0B F1P F1N GP GN NB VDD VSS pt_m_cell1
-* CML -> CMOS: cell-B output clock
-XS1 VDD F1P L1P VSS nfet_03v3 w=10u l=0.28u
-XS2 VDD F1N L1N VSS nfet_03v3 w=10u l=0.28u
-XS1T L1P NB VSS VSS nfet_03v3 w=16u l=0.28u
-XS2T L1N NB VSS VSS nfet_03v3 w=16u l=0.28u
-XK2 L1P L1N CK2 NB ENI VDD VSS pt_m_c2c
-* clock driver for cell C (single-ended; the flops make their own complements)
+* cell C clock: source followers (as cell B's, 0.5 mA)
+XS1 VDD F1P L1P VSS nfet_03v3 w=20u l=0.28u
+XS2 VDD F1N L1N VSS nfet_03v3 w=20u l=0.28u
+XS1T L1P NB VSS VSS nfet_03v3 w=32u l=0.28u
+XS2T L1N NB VSS VSS nfet_03v3 w=32u l=0.28u
+* cell C (CML 2/3, <= 0.39 GHz); MOD1 = M of cell C (CML pair into cell B)
+XC2 L1P L1N MOD2 MOD2B P2 P2B F2P F2N MOD1 MOD1B NB VDD VSS pt_m_cell2
+XM2I MOD2 MOD2B VDD VSS pt_t_inv1
+* CML -> CMOS: cell-C output clock
+XS3 VDD F2P L2P VSS nfet_03v3 w=10u l=0.28u
+XS4 VDD F2N L2N VSS nfet_03v3 w=10u l=0.28u
+XS3T L2P NB VSS VSS nfet_03v3 w=16u l=0.28u
+XS4T L2N NB VSS VSS nfet_03v3 w=16u l=0.28u
+XK2 L2P L2N CK2 NB ENI VDD VSS pt_m_c2c
+* clock driver for cell D (single-ended; the flops make their own complements)
 XK2I CK2 CK2N VDD VSS pt_t_inv4
 XK2P CK2N CK2P0 VDD VSS pt_t_inv8
-* cells C, D, E (CMOS, <= 390 MHz); MOD1 = M of cell C; cell E is the range extension (N >= 32)
-XC2 CK2P0 MOD2 N2 ENB Q2P MOD1 VDD VSS pt_m_ccell
-XC3 Q2P MOD3 N3 ENB Q3P MOD2 VDD VSS pt_m_ccell
+* cells D, E (CMOS, <= 195 MHz); cell E is the range extension (N >= 32)
+XC3 CK2P0 MOD3 N3 ENB Q3P MOD2 VDD VSS pt_m_ccell
 XE4 M4N N5 MOD3 VDD VSS pt_t_nand2
 XM4I M4P M4N VDD VSS pt_t_inv1
 XC4 Q3P VDD P4 ENB Q4P M4P VDD VSS pt_m_ccell
-XM1I MOD1 MOD1B VDD VSS pt_t_inv1
-* FB = M of cell C
-XO1 MOD1 FBB VDD VSS pt_t_inv2
+* FB = M of cell C, through its own CML -> CMOS converter
+XS5 VDD MOD1 L3P VSS nfet_03v3 w=10u l=0.28u
+XS6 VDD MOD1B L3N VSS nfet_03v3 w=10u l=0.28u
+XS5T L3P NB VSS VSS nfet_03v3 w=16u l=0.28u
+XS6T L3N NB VSS VSS nfet_03v3 w=16u l=0.28u
+XK3 L3P L3N FBC NB ENI VDD VSS pt_m_c2c
+XO1 FBC FBB VDD VSS pt_t_inv2
 XO2 FBB FB VDD VSS pt_t_inv4
 .ends

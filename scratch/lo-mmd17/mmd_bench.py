@@ -12,6 +12,7 @@ tf = rl.tf
 tag, net, cases = sys.argv[1], Path(sys.argv[2]).resolve(), json.load(open(sys.argv[3]))
 jobs = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 ROOT = Path(__file__).resolve().parent / 'mmd' / tag
+START = __import__('os').environ.get('MMD_START')   # 'ramp': VDD 0 -> v in 10 ns from t=0, EN = VDD; 'en': EN low until 30 ns
 src = net.read_text().replace('.subckt pt_lo_mmd_flat', '.subckt pt_lo_mmd').replace('.ends pt_lo_mmd_flat', '.ends')
 md5 = hashlib.md5(net.read_bytes()).hexdigest()
 
@@ -42,6 +43,9 @@ def one(c):
              f'.measure tran tfbf when v(fb)={v / 2} td={td} fall=1\n'
              f'.measure tran trf trig v(fb) val={0.2 * v} td={td} rise=1 targ v(fb) val={0.8 * v} td={td} rise=1\n')
     deck = (rl.header(corner, temp) + rl.tb_mmd('mmd_rc.spice', f, n, v, amp, cm, ncyc)).replace('.option method=gear', '.option klu method=gear')   # KLU (fix/rc-wired-blocks): ~20x faster on R+C
+    if START:
+        deck = deck.replace(f'VDD vdd 0 {v}\n', f'VDD vdd 0 PWL(0 0 10n {v})\n' if START == 'ramp' else f'VDD vdd 0 {v}\n')
+        deck = deck.replace(f'VEN en 0 {v}\n', 'VEN en vdd 0\n' if START == 'ramp' else f'VEN en 0 PWL(0 0 30n 0 30.2n {v})\n')
     m = tf.ngspice(wd, 'mmd', deck + extra + '.end\n')
     nm = (m.get('per', 0) / 3) * f if m.get('per') else None
     n1 = m.get('per1', 0) * f if m.get('per1') else None

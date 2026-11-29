@@ -1,0 +1,21 @@
+python3 mmd_bench.py r7c r7c_mg.spice q/c0.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c1.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c2.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c3.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c4.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c5.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c6.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c7.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c8.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c9.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c10.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c11.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c12.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c13.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c14.json 1
+python3 mmd_bench.py r7c r7c_mg.spice q/c15.json 1
+MMD_START=ramp python3 mmd_bench.py r7c_ramp r7c_mg.spice q/c0.json 1
+MMD_START=en python3 mmd_bench.py r7c_en r7c_mg.spice q/c1.json 1
+python3 mmd_droop.py r7c_mg.spice r7c_tt315_all tt 3.15 2.44e9 all:0 0 16
+python3 mmd_droop.py r7c_mg.spice r7c_ss35_all ss 3.5 2.44e9 all:0 0 16
+python3 mmd_droop.py pub_mg.spice r4_tt315_all tt 3.15 2.44e9 all:0 0 16

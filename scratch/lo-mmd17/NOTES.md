@@ -54,3 +54,19 @@ inverters x4, ENB driver x8; ENB C removed (211 caps, 352 fF, 118 to VSS) -> pas
 Reading: margin at ss is ~3-4 % and spread over the CMOS section (cells C-E run at f/8 ~ 375-390 MHz, the README's stated
 CMOS limit); no single net. Structural fix candidate: make cell C a CML 2/3 cell (b-variant units) so CMOS starts at f/16.
 Schematic (no parasitics) divides at ss up to >= 3.6 GHz.
+
+## r7: CML cell C (coordinator-approved 2026-11-29)
+lo_mmd.spice: pt_m_cell2 (cell-1 b units, no G flop) replaces the CMOS cell C; S1/S2 now 20u / 0.5 mA clock followers for
+cell C; c2c moved after cell C (S3/S4 + XK2 -> CK2 -> cell D); FB from M of cell C through S5/S6 + XK3; P2/P2B and MOD2B
+inverters added. Schematic ss 3.15 V 2.987 GHz: total ratios 32 34 44 50 56 62 64 126 all exact; IDD 22.8 mA (r6: 18.1).
+r7 C-only + hand BIP/BIN gate R, ss 3.15 V: 3.1 GHz 49.9997 pass (r6/pub: no FB), 3.3 GHz 52.02 fail.
+r7b layout (rows rebalanced): 383.8 x 487.9 um, DRC 0, LVS unique, KLayout 0/0. Benches: full R+C merged + gadd.
+r7b full R+C (+BIP/BIN gate R): tt 3.15 3.03 GHz 49.9993 / 28.2 mA PASS; ss 3.50 2.961 GHz 49.9987 / 26.8 mA PASS; ss 3.15 2.987 GHz 64.68 / 21.8 mA FAIL (trim rule).
+r7b ss 3.50 V 3.109 GHz (+5 % over the ss top): 50.0023 / 26.8 mA PASS
+Ripple ("all" as-built waveform, power-droop bench mmd_droop.py adapted: own netlist arg + KLU), 2.44 GHz, N=50:
+r7b ss 3.50: FB periods 50.249 50.243 49.686 49.364 50.459 50.258 (vdd_min 3.039); tt 3.15: 50.021 50.314 49.837 49.411
+50.319 50.134 50.313 (vdd_min 2.689). Bench flags "miscount" at > 0.05 cycles, but no period is off by an integer
+count (a lost count = +-2 cycles): this is edge-time modulation (sum over periods = k*50 +- the edge shift).
+Published r4 same bench ss 3.50: 49.78-50.48 (max dev 0.48 cycle = 195 ps); r7b max dev 0.64 cycle = 262 ps at 2.44 GHz:
+r7 is ~1.3x more supply-sensitive in FB edge time. Spur impact -> closed-loop item (coordinator 2026-11-29).
+r7b ff 22 C 3.50 V 3.044 GHz: 50.0000 / 43.2 mA PASS

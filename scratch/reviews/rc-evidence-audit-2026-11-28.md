@@ -349,3 +349,18 @@ the output slightly and gains about 1.3 dB at 78 MHz. No row filed.
 - No chain gain limit is stated in the rows, so there is no verdict on gain. It goes to the rf_rx chain owner as a
   degraded figure.
 - IIP3 has not been rerun.
+
+### KLU default: known answers per deck family (2026-11-29)
+| Family | Case | Without KLU | With KLU | Time |
+|---|---|---|---|---|
+| timing / LO / run_loop / mmd | prescale ext 2.5 GHz /16 | 156.25 MHz, 1.9911 mA | identical | 58 / 59 s (small deck) |
+| pll_vreg | dc tt 3.25 V 7 mA | 2.9018859 V | identical | – |
+| rf_tx | rfdriver driver deck 0.3 V code 15 | 7.1 dBm, 59.8977 mA | identical | 6.0 / 5.9 s |
+| lo_vreg R+C AC (93k R) | ext.one tt | output table | identical (max Δ 1e-3 on dB) | 11 → 5 s |
+| wired_tx chain13 (s16 sanity, signal-R netlist, published C-only pad) | 40 ns ss pess. 3.125 Gb/s | TX_RUN 29.47 ns, gate 1.937, pad 0.614 Vpp, 51.8 mA | identical | **2621 → 847 s** |
+
+**Saved-state start (coordinator item c).** ngspice-47 `snsave` / `snload` works: an RC known answer resumed from a
+2 µs snapshot matches the full run to 0.6 µV. But a snapshot restores only the same circuit, so it saves time only for
+repeat runs of one netlist that share the first ~29 ns (rows that differ after TX_RUN). It cannot carry one netlist's
+ring start-up into another netlist's run. Not built further: KLU gives 3.1x on the chain deck with no change to the
+bench.

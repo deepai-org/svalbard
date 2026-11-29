@@ -10,6 +10,9 @@
 #              'internal' = the block alone (block owner's DRC, reported only); clip-edge artefacts dropped
 # 4. supplies  grid_conn.py on placed.gds: every block / pad VDD / VSS pin on a pad-fed grid piece, except pins whose only
 #              feed is a router hook (place.json hooks, drawn by the route)
+# 5. labels   label_check.py on run masters.json: every top-cell port label of a LEF-backed block on its LEF pin, every LEF pin
+#              labelled (gated); blocks without a LEF: nets labelled at sites > 25 um apart listed for review (each label is a
+#              chip-abstract pin site and an extraction port; RFT-07 stale-label case)
 # Verdict 'PREROUTE PASS' / 'PREROUTE FAIL' (exit 1): any context marker whose rule is not in PREROUTE_ACCEPT (comma list),
 # or any unfed supply that no hook will feed. Window cache: each window's result is stored under a hash of its content
 # (every top-level instance's kept shapes in it, relative to the window, + deck + margin) in PREROUTE_CACHE (default
@@ -28,6 +31,9 @@ DECKID=$(cat "$PDK_LIVE"/drc/rule_decks/{metal,via,metaltop,mslot}.rb "$PDK_LIVE
 kl() { docker run --rm --network none --cpus "$W" --memory 24g --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \
         -v "$RUN":/run:ro -v "$O":/o -v "$A":/a:ro -v "$PDK_LIVE/drc":/deck:ro -v "$CACHE":/c --entrypoint /bin/bash "$KL_IMAGE" -c \
         "export PATH=\$PATH:/foss/tools/klayout LD_LIBRARY_PATH=/foss/tools/klayout; cd /tmp; klayout -b -zz $*"; }
+
+lc() { docker run --rm --network none --cpus 1 --memory 8g --user "$(id -u):$(id -g)" -v "$DATA":/repo:ro -v "$RUN":/run:ro -v "$A":/a:ro -v "$O":/o \
+        --entrypoint /bin/bash "$KL_IMAGE" -c "export PATH=\$PATH:/foss/tools/klayout LD_LIBRARY_PATH=/foss/tools/klayout; klayout -b -zz -r /a/label_check.py -rd root=/repo -rd masters=/run/masters.json $*"; }
 
 one() {   # one(tag, extra build -rd args): windows -> DRC -> classify; prints the context count
   local T=$1; shift; local D=$O/$T; mkdir -p "$D"; local t0=$(date +%s); local X=""; for a_ in "$@"; do X="$X -rd $a_"; done
@@ -107,6 +113,7 @@ print(next(d['inst'] for d in p.get('direct_landings', []) if (d['inst'], d['net
     ok_=0; { [ "$want" = fail ] && [ "$r_" = "PAD KEEPOUT FAIL" ]; } && ok_=1; { [ "$want" = pass ] && [ "$r_" = "PAD KEEPOUT PASS" ]; } && ok_=1
     echo "pad keep-out on $(basename "$d_") must $want: $r_ $([ $ok_ = 1 ] && echo '(PASS)' || { echo '(FAIL)'; FAIL=1; })"
   done
+  r_=$(lc -rd selftest=1 | grep 'LABEL CHECK SELFTEST'); echo "port labels (stray label must fail, clean block must pass): $r_"; case "$r_" in *PASS*) ;; *) FAIL=1 ;; esac
   [ $FAIL = 0 ] && echo "PREROUTE SELFTEST PASS" || { echo "PREROUTE SELFTEST FAIL"; exit 1; }
   exit 0
 fi
@@ -116,6 +123,7 @@ one chip "$@" || { echo "PREROUTE FAIL (tool)"; exit 1; }
 echo "context markers not accepted (rule, owners):"; NC=$(gate chip | tee "$O/gate.txt" | tail -1); sed '$d' "$O/gate.txt"
 echo "pad keep-out (CUP.1a):"; kl -r /a/pad_keepout.py -rd inp=/run/placed.gds -rd out=/o/pad_keepout.json > "$O/pad_keepout.log" 2>&1
 NK=$(python3 -c "import json; print(json.load(open('$O/pad_keepout.json'))['violations'])" 2>/dev/null || echo -1); sed -n '1,8p' "$O/pad_keepout.log"
+echo "port labels (label_check.py):"; lc -rd out=/o/label_check.json > "$O/label_check.log" 2>&1; NL_=$?; head -1 "$O/label_check.log"
 NS=0; case " $* " in *only=*|*neg=*) ;; *) [ "${SUPPLIES:-1}" = 0 ] && { echo "supplies: skipped (SUPPLIES=0)"; } || { echo "supplies:"; NS=$(supplies | tee "$O/supplies.txt" | tail -1); sed '$d' "$O/supplies.txt"; } ;; esac
-echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
-[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }
+echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
+[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }

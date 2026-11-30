@@ -10,11 +10,11 @@ for c in xr.each_circuit_pair():
         if d.status() != db.NetlistCrossReference.Match:
             a, b = d.first(), d.second()
             print('  dev', a.expanded_name() if a else None, a.device_class().name if a else '', '|', b.expanded_name() if b else None, b.device_class().name if b else ''); n += 1
-            if n > 10: break
+            if n > 25: break
     m = 0
     for p in xr.each_net_pair(c):
         if p.status() != db.NetlistCrossReference.Match:
             print('  net', p.first().name if p.first() else None, '|', p.second().name if p.second() else None); m += 1
-            if m > 8: break
+            if m > 15: break
 P
 docker run --rm --network none -v $1:/w --entrypoint /bin/bash sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 -c 'export LD_LIBRARY_PATH=/foss/tools/klayout PYTHONPATH=/foss/tools/klayout/pymod; python3 /w/rd.py'

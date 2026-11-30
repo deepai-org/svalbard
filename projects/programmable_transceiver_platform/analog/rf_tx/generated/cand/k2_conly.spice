@@ -1,0 +1,1661 @@
+* NGSPICE file created from pt_rfdriver.ext - technology: gf180mcuD
+
+.subckt pt_rfdriver VDD VSS in_p in_n pad_p pad_n ibias en mute bypass g0 g1 g2 g3
++ se atb_bias atb_pre atb_cm
+X0 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X1 byp_g bypass VSS VSS nfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
+X2 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X3 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X4 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0.34616n ps=1.4204m w=10u l=4u
+X5 sk2_b g2 VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X6 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X7 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X8 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X9 to p3_n cp VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X10 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X11 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X12 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X13 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X14 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X15 VSS se_b VSS VSS nfet_06v0 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=4u
+X16 p2_n p1b_p t3 VSS nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X17 pre_on bypass GPRE_x VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X18 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X19 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X20 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X21 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X22 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X23 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X24 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X25 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X26 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X27 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X28 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X29 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X30 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X31 VDD p1b_p VSS ppolyf_u r_width=2u r_length=2.2u
+X32 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X33 t3 p1b_p p2_n VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X34 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X35 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X36 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X37 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X38 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X39 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X40 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X41 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X42 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X43 VSS vb VSS VSS nfet_03v3 ad=2.6p pd=10.52u as=1.59912n ps=6.45896m w=10u l=4u
+X44 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X45 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X46 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X47 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X48 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X49 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X50 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X51 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X52 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X53 VSS vbo3 to VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X54 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X55 sk3_b g3 VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X56 vcp VSS VDD VDD pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.55u
+X57 sk1_b act VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X58 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X59 t1 in_n p1_p VSS nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X60 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X61 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X62 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X63 sk1 sk1_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X64 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X65 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X66 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X67 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X68 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X69 byp_g bypass nwb nwb pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.55u
+X70 p1_n in_p t1 VSS nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X71 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X72 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X73 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X74 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X75 VDD se_b cn VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X76 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X77 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X78 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X79 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X80 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X81 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X82 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X83 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X84 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X85 GS1_x g1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X86 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X87 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X88 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X89 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X90 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X91 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X92 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X93 p3_n pre_off VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X94 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X95 vbo1 sk1 vb VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X96 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X97 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X98 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X99 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X100 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X101 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X102 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X103 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X104 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X105 p2_p p1b_n t3 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X106 p1_n in_p t1 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X107 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X108 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X109 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X110 VSS vbp t2 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X111 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X112 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X113 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X114 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X115 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X116 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X117 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X118 p1_p in_n t1 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X119 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X120 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X121 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X122 t3 p1b_p p2_n VSS nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X123 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X124 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X125 VDD pre_off sfd VDD pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X126 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X127 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X128 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X129 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X130 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X131 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X132 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X133 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X134 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X135 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X136 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X137 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X138 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X139 t1 in_p p1_n VSS nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X140 ibias ibias vss_k VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.5u
+X141 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X142 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X143 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X144 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X145 bm_n byp_g VSS VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
+X146 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X147 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X148 VSS vbp t3 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X149 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X150 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X151 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X152 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X153 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X154 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X155 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X156 VDD VDD cp VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X157 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X158 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X159 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X160 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X161 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X162 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X163 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X164 p3_p p2_p sfd p3_p nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X165 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X166 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X167 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X168 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X169 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X170 vbo2 sk2 vb VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X171 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X172 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X173 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X174 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X175 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X176 t3 p1b_n p2_p VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X177 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X178 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X179 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X180 VSS vbp t2 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X181 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X182 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X183 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X184 VSS vbp t3 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X185 vbo3 sk3 vb VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X186 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X187 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X188 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X189 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X190 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X191 sk3 sk3_b VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X192 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X193 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X194 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X195 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+D0 VSS enb diode_nd2ps_03v3 pj=3.2u area=0.64p
+X196 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X197 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X198 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X199 cn se_b VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X200 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X201 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X202 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X203 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X204 VSS vbo0 to VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X205 p2_n p1b_p t3 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X206 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X207 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.7u
+X208 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X209 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X210 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X211 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X212 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X213 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X214 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X215 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X216 VSS vbp t2 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X217 VDD p1b_n VSS ppolyf_u r_width=2u r_length=2.2u
+X218 vbo0 sk0_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X219 sk2_b act GS2_x VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X220 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X221 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X222 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X223 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X224 vb atb_bias VSS ppolyf_u_1k r_width=1u r_length=20u
+X225 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X226 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X227 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X228 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X229 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X230 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X231 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X232 t2 p1_n p1b_p VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X233 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X234 pre_on bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X235 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X236 sk0_b act VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X237 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X238 VSS vbo1 to VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X239 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X240 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X241 VSS vbp p3_p VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X242 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X243 hdrv pad_p VSS ppolyf_u r_width=10u r_length=44u
+X244 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X245 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X246 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X247 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X248 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X249 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X250 act enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X251 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X252 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X253 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X254 vbp pre_on vb VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X255 VSS vbo0 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X256 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X257 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X258 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X259 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X260 to vbo0 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X261 cp vcp pad_p VSS nfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.7u
+X262 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X263 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X264 pad_n byp_g bm_n nwb pfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.55u
+X265 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X266 to vbo0 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X267 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X268 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X269 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X270 GS0_x g0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X271 VSS vbo0 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X272 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X273 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X274 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X275 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X276 p1b_n p1_p t2 VSS nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X277 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X278 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X279 sk0 sk0_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X280 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X281 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X282 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X283 VDD pre_off hdrv VDD pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+D1 VSS en diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X284 bm_p byp_g VSS VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
+X285 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.55u
+X286 GPRE_x enb VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X287 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X288 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X289 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X290 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X291 p1b_p p1_n t2 VSS nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X292 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X293 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X294 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X295 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X296 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X297 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X298 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X299 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X300 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+D2 VSS g3 diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X301 t2 p1_p p1b_n VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X302 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X303 t1 in_n p1_p VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X304 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X305 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X306 VDD VDD cp VDD pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X307 off_all en VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X308 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X309 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X310 sk1 sk1_b VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X311 in_n byp_g bm_n nwb pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.55u
+X312 p1_n in_p t1 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X313 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X314 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X315 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X316 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X317 se_b se VSS VSS nfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
+X318 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X319 vbp pre_off VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X320 p3_p pre_off VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X321 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X322 p1_p in_n t1 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X323 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X324 p2_n atb_pre VSS ppolyf_u_1k r_width=1u r_length=20u
+X325 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X326 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X327 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X328 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X329 bm_n byp_g pad_n nwb pfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.55u
+X330 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.7u
+X331 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X332 cn se_b VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X333 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X334 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X335 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X336 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X337 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X338 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X339 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X340 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X341 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X342 pre_off pre_on VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X343 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X344 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X345 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X346 act bypass GACT_y VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X347 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X348 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X349 vb enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X350 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X351 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X352 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X353 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X354 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X355 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X356 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X357 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X358 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X359 VSS vbp t3 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X360 VSS vbp t2 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X361 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X362 VSS vb VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=4u
+X363 t3 p1b_p p2_n VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X364 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X365 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X366 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X367 GS2_x g2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X368 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X369 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X370 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X371 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X372 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X373 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X374 pad_n atb_cm VSS ppolyf_u_1k r_width=1u r_length=20u
+X375 VSS vbp t1 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+D3 VSS g2 diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X376 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X377 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X378 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X379 VSS vbp t1 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X380 sk0_b g0 VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X381 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X382 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X383 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X384 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X385 p2_n p1b_p t3 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X386 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X387 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X388 act mute VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X389 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X390 VSS vbp t3 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X391 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X392 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X393 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X394 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X395 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X396 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X397 VSS vbp t3 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X398 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X399 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X400 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X401 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X402 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X403 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X404 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X405 vbo3 sk3_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X406 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X407 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X408 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X409 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X410 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X411 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X412 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X413 off_all bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X414 sk2 sk2_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X415 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X416 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X417 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X418 VSS vbp t1 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X419 t2 p1_n p1b_p VSS nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X420 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X421 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X422 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X423 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X424 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X425 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X426 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X427 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X428 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X429 pad_n byp_g bm_n nwb pfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.55u
+X430 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X431 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X432 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X433 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X434 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X435 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X436 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X437 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X438 VSS vbp t3 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X439 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X440 pre_off pre_on VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X441 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X442 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X443 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X444 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X445 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X446 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X447 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X448 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X449 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X450 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X451 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X452 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X453 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X454 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X455 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X456 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X457 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X458 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X459 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X460 byp_b bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X461 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X462 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X463 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X464 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X465 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X466 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X467 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X468 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X469 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X470 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X471 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X472 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X473 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X474 p3_n p2_n sfd p3_n nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X475 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X476 vb en ibias VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X477 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X478 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X479 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X480 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X481 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X482 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X483 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X484 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+D4 VSS se diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X485 p1b_n p1_p t2 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X486 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X487 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X488 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X489 GACT_x enb VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X490 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X491 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X492 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X493 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X494 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X495 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X496 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X497 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X498 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X499 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X500 p1b_p p1_n t2 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X501 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X502 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X503 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X504 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X505 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X506 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X507 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X508 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X509 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X510 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X511 to vbo0 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X512 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X513 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X514 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X515 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X516 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X517 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X518 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X519 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X520 t2 p1_p p1b_n VSS nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X521 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X522 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X523 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X524 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X525 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X526 pad_p byp_g bm_p nwb pfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.55u
+X527 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X528 VSS vbo0 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X529 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X530 in_p byp_g bm_p nwb pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.55u
+X531 act bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X532 VSS vbo0 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X533 VSS vbp p3_n VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X534 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X535 vbo1 sk1_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X536 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X537 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X538 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X539 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X540 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X541 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X542 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X543 to vbo0 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X544 cn se_b pad_n VSS nfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.7u
+X545 VSS vcp VSS VSS nfet_06v0 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=4u
+X546 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X547 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X548 vbo2 sk2_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X549 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X550 vcp VSS VSS VSS nfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
+X551 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X552 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X553 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X554 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+D5 VSS g1 diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X555 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X556 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X557 off_all bypass GOFF_x VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X558 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X559 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X560 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X561 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X562 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X563 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X564 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X565 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X566 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X567 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X568 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X569 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X570 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X571 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X572 t3 p1b_n p2_p VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X573 sk3_b act GS3_x VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X574 t1 in_p p1_n VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X575 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X576 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X577 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X578 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X579 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X580 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X581 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X582 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X583 VDD p2_p VSS ppolyf_u r_width=2u r_length=2.2u
+X584 sk1_b g1 VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X585 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X586 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X587 sk0 sk0_b VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X588 vss_k VSS VSS ppolyf_s r_width=2u r_length=2u
+X589 bm_p byp_g pad_p nwb pfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.55u
+X590 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X591 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X592 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X593 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X594 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X595 pre_on enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X596 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X597 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X598 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X599 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X600 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X601 p1b_p p1_n t2 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X602 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X603 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X604 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X605 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X606 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X607 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X608 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X609 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X610 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X611 to p3_p cn VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X612 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X613 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X614 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X615 VSS vbp t1 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X616 VDD se_b cn VDD pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X617 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X618 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X619 VSS vbp t1 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X620 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X621 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X622 VSS vbp t2 VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X623 VDD p1_p VSS ppolyf_u r_width=2u r_length=2.4u
+X624 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X625 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X626 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X627 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X628 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X629 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X630 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X631 sk0_b act GS0_x VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X632 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X633 vbo0 sk0 vb VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X634 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X635 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X636 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X637 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X638 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X639 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X640 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X641 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X642 sk2_b act VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X643 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X644 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X645 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X646 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X647 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X648 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X649 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X650 p2_p p1b_n t3 VSS nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X651 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X652 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X653 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X654 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X655 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X656 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X657 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X658 VSS vbp t1 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X659 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X660 GACT_y mute GACT_x VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X661 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X662 VSS vbp t1 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X663 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X664 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X665 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X666 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X667 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X668 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X669 sk3_b act VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X670 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X671 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+D6 VSS mute diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X672 se_b se VDD VDD pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.55u
+X673 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X674 t2 p1_p p1b_n VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X675 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X676 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X677 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X678 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X679 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X680 VSS vbp t3 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X681 t1 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X682 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X683 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X684 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X685 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X686 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X687 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X688 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X689 t2 p1_n p1b_p VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X690 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X691 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X692 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X693 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X694 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X695 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X696 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X697 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.55u
+X698 GOFF_x en VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X699 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X700 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X701 sk2 sk2_b VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X702 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X703 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X704 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X705 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X706 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X707 t3 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X708 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X709 p1b_n p1_p t2 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X710 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X711 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X712 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X713 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X714 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X715 in_p byp_g bm_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X716 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X717 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X718 bm_p byp_g pad_p nwb pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
+X719 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X720 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X721 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X722 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X723 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X724 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X725 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X726 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X727 to vbo0 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X728 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X729 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X730 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X731 hdrv pad_n VSS ppolyf_u r_width=10u r_length=44u
+X732 pad_p atb_cm VSS ppolyf_u_1k r_width=1u r_length=20u
+X733 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X734 VSS vbp t2 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X735 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X736 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X737 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X738 enb en VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X739 byp_b bypass VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X740 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X741 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X742 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X743 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X744 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X745 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X746 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X747 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X748 VSS vbo2 to VSS nfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.5u
+X749 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+D7 VSS g0 diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X750 VDD pre_off sfd VDD pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X751 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X752 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X753 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X754 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X755 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X756 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X757 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X758 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X759 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X760 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X761 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X762 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X763 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X764 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X765 cp VDD VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X766 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X767 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X768 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X769 GS3_x g3 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X770 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X771 enb en VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X772 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X773 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X774 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X775 sk1_b act GS1_x VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X776 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X777 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X778 VSS vcp VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X779 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X780 p2_p p1b_n t3 VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X781 p2_p atb_pre VSS ppolyf_u_1k r_width=1u r_length=20u
+X782 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X783 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X784 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X785 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+D8 VSS bypass diode_nd2ps_03v3 pj=13.88u area=12.0409p
+X786 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X787 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X788 to vbo0 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X789 pad_p vcp cp VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X790 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X791 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X792 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X793 VSS vbp p3_p VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X794 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X795 in_n byp_g bm_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X796 cp vcp pad_p VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X797 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X798 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X799 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X800 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X801 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X802 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X803 p1_p in_n t1 VSS nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X804 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X805 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X806 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X807 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X808 VSS vbp p3_n VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X809 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X810 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X811 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X812 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X813 VDD pre_off hdrv VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X814 VSS vbo0 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X815 VDD p2_n VSS ppolyf_u r_width=2u r_length=2.2u
+X816 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X817 t3 p1b_n p2_p VSS nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X818 bm_n byp_g in_n nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X819 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X820 pad_n se_b cn VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X821 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X822 t1 in_p p1_n VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X823 pad_p byp_g bm_p nwb pfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.55u
+X824 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X825 sk3 sk3_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X826 t2 vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X827 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X828 VSS vbo3 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X829 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X830 sfd p2_p p3_p p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X831 to p3_p cn VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X832 cp VDD VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X833 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X834 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X835 sfd pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X836 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X837 t1 in_n p1_p VSS nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X838 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X839 VDD nwb VSS ppolyf_u_1k r_width=1u r_length=10u
+X840 p3_p vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X841 VSS vbp t2 VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X842 VDD pre_off sfd VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X843 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X844 bm_p byp_g in_p nwb pfet_06v0 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=0.55u
+X845 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X846 p3_n p2_n sfd p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X847 to vbo3 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X848 to p3_n cp VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X849 hdrv pre_off VDD VDD pfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X850 cn se_b pad_n VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
+X851 to vbo2 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X852 p3_n vbp VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.5u
+X853 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X854 cn p3_p to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X855 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X856 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+X857 bm_n byp_g pad_n nwb pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
+X858 to vbo1 VSS VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X859 cp p3_n to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.28u
+X860 VDD p1_n VSS ppolyf_u r_width=2u r_length=2.4u
+X861 p3_p p2_p sfd p3_p nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X862 sfd p2_n p3_n p3_n nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X863 VSS vbo2 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X864 VSS vbo1 to VSS nfet_03v3 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.5u
+X865 VSS se_b VSS VSS nfet_06v0 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=4u
+C0 g3 sk1_b 0.09805f
+C1 pad_p atb_cm 1.178f
+C2 t2 VDD 4.69578f
+C3 GOFF_x vb 1.02817f
+C4 t2 pad_p 0.30402f
+C5 en VDD 26.5992f
+C6 vbp p3_p 15.2804f
+C7 to sk3 0.05173f
+C8 en pad_p 0.24795f
+C9 GS0_x act 0.1407f
+C10 mute VDD 2.81988f
+C11 mute pad_p 0.27981f
+C12 act vbp 0.62998f
+C13 nwb ibias 0.21676f
+C14 g1 bm_p 0.19319f
+C15 sk1_b bypass 0.99302f
+C16 GPRE_x bypass 1.08893f
+C17 sk1 t2 0.16079f
+C18 p1_p in_n 2.60841f
+C19 in_p p1_n 3.51285f
+C20 cn ibias 0.48165f
+C21 t2 sk1_b 0.19707f
+C22 GS3_x GS1_x 1.68995f
+C23 sk2_b GS1_x 0.6346f
+C24 sk1_b en 17.923f
+C25 vcp off_all 0.00522f
+C26 en GPRE_x 0.3214f
+C27 act sk0_b 2.20747f
+C28 pre_off vbp 17.3878f
+C29 nwb g2 0.18513f
+C30 sk1_b mute 0.33644f
+C31 t3 p2_p 5.72546f
+C32 p3_p vb 1.44003f
+C33 nwb cn 0.65554f
+C34 g3 byp_b 0.0982f
+C35 GACT_x byp_g 0.32528f
+C36 pre_off in_p 0.10542f
+C37 GS2_x vb 0.00119f
+C38 GACT_x enb 1.17904f
+C39 bm_n sk0_b 0.09131f
+C40 act GACT_y 0.58676f
+C41 act vb 29.0591f
+C42 vcp vbp 0.00914f
+C43 pre_on GOFF_x 0.32932f
+C44 p1b_n p2_p 2.61345f
+C45 cn g2 0.22725f
+C46 vbo0 byp_g 0.1551f
+C47 GS0_x sfd 0.14735f
+C48 p3_n p2_n 9.80331f
+C49 sk2 p3_p 0.44676f
+C50 enb byp_g 12.3218f
+C51 enb vbo0 0.10978f
+C52 vbo3 GS1_x 0.20509f
+C53 p3_n GS3_x 0.35897f
+C54 bm_n vb 0.02151f
+C55 en vbo2 0.3993f
+C56 act sk2 0.00217f
+C57 byp_g cp 0.53258f
+C58 g3 vbp 0.09805f
+C59 in_n GS1_x 2.39154f
+C60 byp_b bypass 2.41544f
+C61 byp_g g0 0.13287f
+C62 vbo1 p3_p 5.25616f
+C63 GACT_x se_b 0.00703f
+C64 off_all bypass 2.29723f
+C65 pre_off vb 1.61187f
+C66 GS2_x vbo1 0.00265f
+C67 VDD g1 10.0676f
+C68 en byp_b 0.00307f
+C69 se_b byp_g 2.06979f
+C70 g1 pad_p 0.28079f
+C71 act vbo1 0.24373f
+C72 atb_pre g2 0.19599f
+C73 VDD sk3 1.94142f
+C74 ibias vss_k 1.63597f
+C75 p3_n vbo3 0.54319f
+C76 sfd sk0_b 0.13601f
+C77 enb se_b 0.01753f
+C78 vcp vb 0.00813f
+C79 en off_all 1.43872f
+C80 p1_p p1_n 1.3806f
+C81 vbp bypass 14.1721f
+C82 pre_on p3_p 0.17218f
+C83 to byp_g 0.44512f
+C84 p3_n in_n 1.14025f
+C85 to vbo0 8.14121f
+C86 se pad_n 0.21139f
+C87 VDD p2_p 1.94884f
+C88 se_b cp 13.0088f
+C89 atb_bias vb 0.51447f
+C90 enb to 0.62349f
+C91 sfd vb 0.3011f
+C92 to sk3_b 0.2716f
+C93 t2 vbp 7.91281f
+C94 se_b g0 0.95321f
+C95 g3 vb 0.37928f
+C96 act pre_on 0.43574f
+C97 vbp en 0.10207f
+C98 to cp 70.79321f
+C99 sk1_b g1 1.90866f
+C100 vbp mute 0.33644f
+C101 byp_g bm_p 8.28268f
+C102 t3 byp_g 0.24951f
+C103 p3_p GS1_x 0.3794f
+C104 enb t3 0.12751f
+C105 se_b to 0.28966f
+C106 GS2_x GS1_x 1.68995f
+C107 pre_off pre_on 3.26974f
+C108 GACT_y bypass 0.04133f
+C109 bypass vb 0.51254f
+C110 act GS1_x 0.81756f
+C111 pad_n in_n 3.32698f
+C112 g3 vbo1 0.11677f
+C113 g1 t1 0.14053f
+C114 en vb 2.0351f
+C115 en GACT_y 0.00422f
+C116 vcp pre_on 0.01822f
+C117 bm_n GS1_x 1.27238f
+C118 nwb se 2.14319f
+C119 p3_n p3_p 17.0162f
+C120 mute GACT_y 1.31161f
+C121 pre_off GS1_x 0.5131f
+C122 g3 pre_on 0.09805f
+C123 act p3_n 0.4622f
+C124 se cn 0.43331f
+C125 p2_n g2 0.11623f
+C126 sk2_b g2 2.16874f
+C127 GACT_x VDD 2.63756f
+C128 t2 p1_p 1.05961f
+C129 ibias in_n 0.10814f
+C130 VDD byp_g 21.0878f
+C131 VDD vbo0 4.22227f
+C132 atb_bias GS1_x 0.24003f
+C133 enb VDD 19.9925f
+C134 byp_g pad_p 31.5306f
+C135 sfd GS1_x 3.15238f
+C136 VDD sk3_b 14.7106f
+C137 pre_on bypass 20.2978f
+C138 pre_off p3_n 2.98074f
+C139 g3 GS1_x 0.32687f
+C140 nwb in_n 2.98091f
+C141 VDD cp 16.6431f
+C142 p3_p pad_n 0.3804f
+C143 in_p g1 0.23122f
+C144 atb_pre p2_n 0.19515f
+C145 pad_p cp 95.4944f
+C146 en pre_on 0.63f
+C147 vcp p3_n 0.32393f
+C148 VDD g0 5.35922f
+C149 g2 in_n 0.12041f
+C150 t3 p1b_n 0.85132f
+C151 GACT_x sk1_b 0.32932f
+C152 nwb GOFF_x 0.30534f
+C153 cn in_n 3.42919f
+C154 mute pre_on 0.33644f
+C155 se_b VDD 14.7006f
+C156 atb_bias p3_n 0.01732f
+C157 sk1_b byp_g 0.14014f
+C158 sk1_b vbo0 0.4213f
+C159 byp_g GPRE_x 0.29978f
+C160 sfd p3_n 23.3092f
+C161 se_b pad_p 0.51151f
+C162 sk0 vbo0 0.97584f
+C163 bypass GS1_x 9.53446f
+C164 g3 p3_n 1.48475f
+C165 enb sk1_b 0.1196f
+C166 bm_n pad_n 5.90354f
+C167 enb GPRE_x 1.53059f
+C168 cn GOFF_x 0
+C169 to VDD 17.8565f
+C170 t2 GS1_x 0.12385f
+C171 to pad_p 0.5451f
+C172 en GS1_x 0.10097f
+C173 sk3 vb 2.49295f
+C174 pre_off pad_n 20.2627f
+C175 sk1_b g0 0.00294f
+C176 p3_p ibias 0.71518f
+C177 atb_pre in_n 0.608f
+C178 byp_g t1 0.36467f
+C179 pre_off hdrv 17.0004f
+C180 p3_n bypass 0.66876f
+C181 VDD bm_p 0.56656f
+C182 se_b sk1_b 0.00351f
+C183 vcp pad_n 0.58001f
+C184 act ibias 0.12568f
+C185 vbo2 vbo0 0.2765f
+C186 pad_p bm_p 5.60815f
+C187 nwb p3_p 0.35026f
+C188 enb vbo2 6.48234f
+C189 t3 VDD 1.56445f
+C190 t3 pad_p 1.16148f
+C191 atb_bias pad_n 0.27578f
+C192 to sk1_b 0.22035f
+C193 act nwb 0.5349f
+C194 p3_n en 0.66861f
+C195 sfd pad_n 0.29918f
+C196 g2 p3_p 0.00357f
+C197 g3 pad_n 0.22509f
+C198 cn p3_p 12.5215f
+C199 p1b_n VDD 2.8711f
+C200 p3_n mute 3.28994f
+C201 byp_g byp_b 1.31525f
+C202 p1_p g1 0.1866f
+C203 GS2_x g2 1.64958f
+C204 bm_n nwb 7.15177f
+C205 act g2 0.33987f
+C206 pre_off ibias 0.2144f
+C207 act cn 0.0159f
+C208 off_all byp_g 3.37381f
+C209 GACT_x vbp 0.32932f
+C210 sk2_b GS3_x 0.02922f
+C211 pre_off nwb 9.07742f
+C212 t3 sk1_b 0.12402f
+C213 t3 GPRE_x 0.00956f
+C214 vcp ibias 0.21111f
+C215 pad_n bypass 0.16918f
+C216 to vbo2 24.2389f
+C217 vbp byp_g 0.23423f
+C218 atb_cm pad_n 0.67388f
+C219 enb vbp 5.1133f
+C220 se_b byp_b 0.00437f
+C221 in_p byp_g 4.60152f
+C222 pre_off g2 0.30939f
+C223 vcp nwb 0.33525f
+C224 sfd ibias 0.14915f
+C225 pre_off cn 0.54854f
+C226 GS0_x g0 0.91976f
+C227 en pad_n 0.2316f
+C228 se_b off_all 0.00479f
+C229 hdrv atb_cm 0.89362f
+C230 bm_p t1 0.14239f
+C231 nwb atb_bias 0.23092f
+C232 t2 hdrv 0.53199f
+C233 mute pad_n 0.26133f
+C234 sfd nwb 0.12546f
+C235 GS0_x se_b 0.00606f
+C236 vcp cn 3.03361f
+C237 g1 GS1_x 3.75681f
+C238 VDD pad_p 13.6126f
+C239 nwb g3 0.1995f
+C240 vbo0 sk0_b 2.44237f
+C241 to off_all 0.22035f
+C242 se in_n 0.10545f
+C243 sk3 GS1_x 0.31065f
+C244 p2_n in_n 0.47944f
+C245 GACT_x GACT_y 0.58656f
+C246 se_b vbp 0
+C247 atb_bias cn 0.54985f
+C248 sfd cn 12.2858f
+C249 GACT_y byp_g 0.99556f
+C250 byp_g vb 0.35579f
+C251 vbo0 vb 10.958f
+C252 ibias bypass 0.21676f
+C253 g3 cn 0.22691f
+C254 enb GACT_y 0
+C255 enb vb 2.14944f
+C256 p2_n p1b_p 2.59146f
+C257 sk1 VDD 3.8398f
+C258 to vbp 0.22035f
+C259 sk3_b vb 1.74572f
+C260 sk0_b g0 3.50047f
+C261 nwb bypass 3.38786f
+C262 en ibias 8.7452f
+C263 sk1_b VDD 21.6766f
+C264 VDD GPRE_x 2.60823f
+C265 se_b sk0_b 0.00795f
+C266 nwb atb_cm 0.3449f
+C267 VDD sk0 2.11413f
+C268 p3_n sk3 0.01346f
+C269 t2 nwb 0.2477f
+C270 g2 bypass 0.09138f
+C271 nwb en 0.59196f
+C272 cn bypass 0.40211f
+C273 se_b GACT_y 0.00703f
+C274 se_b vb 0.00188f
+C275 in_p bm_p 7.34179f
+C276 t3 vbp 9.6559f
+C277 nwb mute 0.42277f
+C278 vbo0 vbo1 0.10393f
+C279 enb vbo1 0.85844f
+C280 sk1 sk1_b 3.65895f
+C281 en g2 0.09138f
+C282 en cn 0.53352f
+C283 VDD t1 3.7029f
+C284 to vb 10.5874f
+C285 VDD vbo2 0.76052f
+C286 pad_p t1 0.41068f
+C287 p2_n p3_p 0.50911f
+C288 p1b_p in_n 0.42905f
+C289 GACT_x pre_on 0.32932f
+C290 mute cn 0.27152f
+C291 sk1_b GPRE_x 0.32633f
+C292 sk1_b sk0 0
+C293 sk2_b p3_p 0.17298f
+C294 act se 0
+C295 pre_on byp_g 0.62139f
+C296 sk2_b GS2_x 0.80403f
+C297 act sk2_b 11.369f
+C298 act GS3_x 0.31336f
+C299 enb pre_on 1.71608f
+C300 VDD byp_b 2.80328f
+C301 g1 hdrv 0.30628f
+C302 t3 vb 0.14712f
+C303 VDD off_all 4.23582f
+C304 sk1_b t1 0.03378f
+C305 p3_p vbo3 1.73911f
+C306 to vbo1 15.0795f
+C307 GS0_x VDD 0.37875f
+C308 byp_g GS1_x 0.63295f
+C309 vbo0 GS1_x 0.09768f
+C310 se_b pre_on 0.00422f
+C311 p3_p in_n 9.6775f
+C312 enb GS1_x 0.11556f
+C313 vbp VDD 4.0474f
+C314 sk3_b GS1_x 0.62174f
+C315 vcp se 0.54033f
+C316 in_p VDD 15.8649f
+C317 sk1_b byp_b 0.00152f
+C318 act in_n 0.13177f
+C319 en vss_k 0.03217f
+C320 to pre_on 0.22035f
+C321 in_p pad_p 0.22347f
+C322 sk3 ibias 0.18009f
+C323 p1_n in_n 2.49274f
+C324 atb_bias se 0.0152f
+C325 t3 vbo1 0.13059f
+C326 sk1_b off_all 0.00227f
+C327 sfd se 0.11543f
+C328 nwb g1 0.1802f
+C329 sfd p2_n 8.65634f
+C330 bm_n in_n 7.16659f
+C331 act GOFF_x 0.33238f
+C332 p3_n byp_g 0.34362f
+C333 p3_n vbo0 2.18332f
+C334 GS0_x sk1_b 0
+C335 VDD sk0_b 8.21147f
+C336 g3 GS3_x 1.64958f
+C337 p1b_p p1_n 2.67955f
+C338 enb p3_n 0.38874f
+C339 p3_n sk3_b 0.18258f
+C340 p1b_n p1_p 2.59206f
+C341 sk1_b vbp 0.55905f
+C342 pre_off in_n 0.10445f
+C343 vbp GPRE_x 0.00778f
+C344 t3 pre_on 0.13636f
+C345 VDD GACT_y 2.26885f
+C346 p3_n cp 12.9187f
+C347 VDD vb 9.17811f
+C348 to GS1_x 0.22477f
+C349 pre_off GOFF_x 0.33238f
+C350 g2 p2_p 0.35104f
+C351 vcp in_n 0.15369f
+C352 p2_n atb_cm 0.15474f
+C353 se_b p3_n 0.21655f
+C354 VDD sk2 3.8398f
+C355 sk1_b sk0_b 0.01966f
+C356 atb_bias in_n 0.11438f
+C357 sk0 sk0_b 3.86042f
+C358 vcp GOFF_x 0.01164f
+C359 vbp t1 7.54888f
+C360 sfd in_n 0.26612f
+C361 sk1 vb 0.2463f
+C362 act p3_p 0.36997f
+C363 g3 in_n 0.09805f
+C364 t3 GS1_x 0.12549f
+C365 to p3_n 21.428f
+C366 in_p t1 3.91047f
+C367 byp_g pad_n 6.25124f
+C368 act GS2_x 0.14269f
+C369 mute p2_n 0.23182f
+C370 sk1_b vb 0.7567f
+C371 sk1_b GACT_y 0.00208f
+C372 sk0 vb 0.24587f
+C373 VDD vbo1 0.75262f
+C374 p1_p VDD 1.24537f
+C375 hdrv byp_g 0.6131f
+C376 bypass vbo3 0.20913f
+C377 cp pad_n 0.99099f
+C378 atb_pre p2_p 1.01915f
+C379 vbp byp_b 0
+C380 pad_n g0 1.22854f
+C381 act bm_n 0.10475f
+C382 bypass in_n 0.09805f
+C383 pre_off p3_p 2.33861f
+C384 vbp off_all 0
+C385 VDD pre_on 4.09357f
+C386 atb_cm in_n 0.11958f
+C387 se_b pad_n 32.0078f
+C388 sk1 vbo1 1.70355f
+C389 t2 in_n 0.68185f
+C390 act pre_off 13.8701f
+C391 vbo2 vb 2.35203f
+C392 GOFF_x bypass 0.50464f
+C393 vcp p3_p 0.34655f
+C394 en in_n 0.10814f
+C395 sk1_b vbo1 2.11312f
+C396 byp_g ibias 0.22592f
+C397 vbo0 ibias 0.95346f
+C398 p1b_p atb_cm 0.04313f
+C399 mute in_n 0.11254f
+C400 to pad_n 0.47579f
+C401 nwb GACT_x 0.30534f
+C402 enb ibias 0.52323f
+C403 sk3_b ibias 0.23611f
+C404 t2 p1b_p 5.72546f
+C405 sfd p3_p 23.4432f
+C406 en GOFF_x 1.43674f
+C407 nwb vbo0 0.06242f
+C408 g3 p3_p 3.10684f
+C409 nwb byp_g 91.0612f
+C410 vbo2 sk2 1.70355f
+C411 cp ibias 0.24798f
+C412 VDD GS1_x 18.1997f
+C413 act atb_bias 0.13157f
+C414 nwb enb 0.60381f
+C415 GACT_x cn 0
+C416 GS0_x sk0_b 1.61465f
+C417 act sfd 0.15856f
+C418 sk1_b pre_on 18.9195f
+C419 pre_on GPRE_x 1.07734f
+C420 off_all vb 0.00316f
+C421 act g3 0.24022f
+C422 byp_g g2 0.18395f
+C423 nwb cp 0.46424f
+C424 cn byp_g 0.7808f
+C425 enb g2 0.11804f
+C426 p1_p t1 5.74398f
+C427 t3 pad_n 0.30859f
+C428 se_b ibias 0.12568f
+C429 vbo2 vbo1 3.46019f
+C430 enb cn 0.0102f
+C431 nwb g0 0.11438f
+C432 pre_off vcp 0.31189f
+C433 p3_p bypass 0.75469f
+C434 g2 cp 0.21063f
+C435 sk1 GS1_x 2.16861f
+C436 t3 hdrv 0.20664f
+C437 vbp GACT_y 0
+C438 vbp vb 1.17883f
+C439 cn cp 0.98513f
+C440 nwb se_b 0.72684f
+C441 pre_off atb_bias 1.52637f
+C442 to ibias 2.87244f
+C443 p3_n VDD 8.05997f
+C444 pre_off sfd 19.6181f
+C445 cn g0 0.78081f
+C446 p3_n pad_p 0.422f
+C447 pre_off g3 0.19609f
+C448 sk1_b GS1_x 1.2484f
+C449 act bypass 3.78865f
+C450 p1b_n hdrv 0.07958f
+C451 en p3_p 0.87583f
+C452 p2_n p2_p 0.30983f
+C453 nwb to 0.44954f
+C454 se_b g2 0.05134f
+C455 vcp atb_bias 0.28167f
+C456 se_b cn 51.7414f
+C457 vcp sfd 0.18003f
+C458 act t2 0.14548f
+C459 mute p3_p 0.53092f
+C460 vcp g3 0.21283f
+C461 act en 0.55312f
+C462 t2 p1_n 1.46477f
+C463 sk0_b vb 0.23374f
+C464 sfd atb_bias 0.1538f
+C465 to cn 72.38921f
+C466 act mute 5.48907f
+C467 pre_on byp_b 0
+C468 sk3 vbo3 2.04918f
+C469 nwb bm_p 6.70831f
+C470 pre_off bypass 0.7462f
+C471 vbp vbo1 6.71459f
+C472 sfd g3 0.1377f
+C473 t1 GS1_x 0.12471f
+C474 off_all pre_on 0.00134f
+C475 sk1_b p3_n 0.17034f
+C476 g1 in_n 0.12041f
+C477 vbo2 GS1_x 0.21859f
+C478 pre_off atb_cm 0.70467f
+C479 nwb t3 0.25098f
+C480 p1_p in_p 0.23631f
+C481 vbo0 vss_k 0.00107f
+C482 pre_off t2 0.25365f
+C483 VDD pad_n 4.49098f
+C484 vcp bypass 0.11581f
+C485 pre_off en 0.40716f
+C486 enb vss_k 0.33137f
+C487 pad_p pad_n 1.4917f
+C488 sk2 vb 0.24716f
+C489 p2_p in_n 0.67605f
+C490 vbp pre_on 2.01558f
+C491 pre_off mute 0.44898f
+C492 VDD hdrv 95.0318f
+C493 atb_bias bypass 0.24162f
+C494 sfd bypass 0.10867f
+C495 vcp en 0.17129f
+C496 hdrv pad_p 1.6712f
+C497 g3 bypass 15.9553f
+C498 p3_n vbo2 0.22762f
+C499 vcp mute 0.26943f
+C500 vbo1 vb 1.9861f
+C501 sfd en 0.13989f
+C502 g3 en 0.09805f
+C503 sfd mute 0.32181f
+C504 vbp GS1_x 0.1256f
+C505 VDD ibias 4.76254f
+C506 to vss_k 1.5032f
+C507 pad_p ibias 0.26646f
+C508 GACT_y pre_on 0.00123f
+C509 pre_on vb 0.26863f
+C510 se byp_g 0.41102f
+C511 sk3 p3_p 0.00372f
+C512 nwb VDD 64.2803f
+C513 nwb pad_p 1.92162f
+C514 en bypass 1.04639f
+C515 enb sk2_b 0.11438f
+C516 act g1 0.0898f
+C517 GS3_x sk3_b 0.80403f
+C518 sk0_b GS1_x 0.01674f
+C519 g1 p1_n 0.16908f
+C520 se cp 1.11793f
+C521 mute bypass 0.3399f
+C522 p2_p p3_p 12.6037f
+C523 vbp p3_n 14.8746f
+C524 VDD g2 28.0189f
+C525 VDD cn 17.5998f
+C526 t2 en 0.26407f
+C527 g2 pad_p 0.22693f
+C528 cn pad_p 1.09789f
+C529 hdrv t1 0.05527f
+C530 sk1_b ibias 0.1072f
+C531 GS1_x vb 0.83938f
+C532 en mute 0.33023f
+C533 se_b se 14.2062f
+C534 pre_off g1 0.23072f
+C535 nwb sk1_b 0.12149f
+C536 nwb GPRE_x 0.30534f
+C537 sk3_b vbo3 2.10627f
+C538 sk2 GS1_x 2.16861f
+C539 byp_g in_n 2.594f
+C540 vbo0 in_n 0
+C541 sk1_b g2 0.09138f
+C542 VDD atb_pre 0.23595f
+C543 p3_n GACT_y 0.38689f
+C544 p3_n vb 9.29707f
+C545 GOFF_x byp_g 0.29978f
+C546 vbo2 ibias 0.55031f
+C547 cp in_n 5.90803f
+C548 vbo1 GS1_x 0.21859f
+C549 g0 in_n 0.12854f
+C550 nwb t1 0.19787f
+C551 t3 p2_n 5.9657f
+C552 se_b in_n 0.66644f
+C553 t3 sk2_b 0.33874f
+C554 VDD vss_k 0.43129f
+C555 sfd p2_p 5.41452f
+C556 in_p hdrv 0.15276f
+C557 to vbo3 40.5271f
+C558 off_all ibias 0.0508f
+C559 p1b_n p2_n 0.96555f
+C560 se_b GOFF_x 0.00543f
+C561 to in_n 4.43945f
+C562 nwb byp_b 0.20913f
+C563 p3_n vbo1 1.17924f
+C564 nwb off_all 0.31672f
+C565 sk3 bypass 0.31672f
+C566 byp_g p3_p 0.34731f
+C567 vbo0 p3_p 0.21787f
+C568 to GOFF_x 0.36968f
+C569 act GACT_x 0.46889f
+C570 vbp ibias 0.1072f
+C571 cn byp_b 0
+C572 enb p3_p 0.83557f
+C573 p3_p sk3_b 0.00478f
+C574 enb GS2_x 0.13841f
+C575 off_all cn 0
+C576 act byp_g 0.55972f
+C577 act vbo0 0.12901f
+C578 en sk3 0.10045f
+C579 p3_n pre_on 0.17034f
+C580 atb_cm p2_p 0.03359f
+C581 nwb vbp 0.20913f
+C582 act enb 1.54361f
+C583 t3 in_n 1.28062f
+C584 cp p3_p 0.3804f
+C585 act sk3_b 6.49061f
+C586 GS0_x cn 0
+C587 nwb in_p 2.76603f
+C588 bm_n byp_g 8.36565f
+C589 bm_n vbo0 6.26575f
+C590 p1b_n in_n 0.37718f
+C591 vbp g2 0.25821f
+C592 vbp cn 0
+C593 pre_off GACT_x 0.32932f
+C594 t3 p1b_p 1.4486f
+C595 se VDD 5.81644f
+C596 VDD p2_n 10.3314f
+C597 se_b p3_p 0.21839f
+C598 act g0 0.10048f
+C599 se pad_p 1.42889f
+C600 VDD sk2_b 15.1763f
+C601 VDD GS3_x 1.41212f
+C602 pre_off byp_g 0.97983f
+C603 ibias vb 1.07866f
+C604 act se_b 0.02709f
+C605 pre_off enb 0.20104f
+C606 p3_n GS1_x 0.39332f
+C607 p1b_n p1b_p 0.16566f
+C608 vbo2 vss_k 1.78914f
+C609 to p3_p 12.8478f
+C610 vcp byp_g 1.96056f
+C611 nwb vb 0.4422f
+C612 pre_off cp 15.5255f
+C613 nwb GACT_y 0.30534f
+C614 cn sk0_b 0.00123f
+C615 act to 0.22035f
+C616 bm_n se_b 0
+C617 atb_bias byp_g 0.24009f
+C618 sk1_b se 1.16906f
+C619 VDD vbo3 1.49455f
+C620 sfd byp_g 0.1469f
+C621 vcp cp 19.3856f
+C622 g2 vb 1.80864f
+C623 GACT_y cn 0
+C624 cn vb 0
+C625 g3 byp_g 0.19899f
+C626 pre_off se_b 0.22134f
+C627 t3 p3_p 0.3207f
+C628 g3 sk3_b 2.32016f
+C629 VDD in_n 6.45775f
+C630 atb_bias cp 0.94523f
+C631 t3 GS2_x 0.21692f
+C632 pad_p in_n 0.30465f
+C633 sfd cp 0.2551f
+C634 vcp se_b 6.35826f
+C635 act t3 0.27518f
+C636 g3 cp 0.22509f
+C637 pre_off to 0.44069f
+C638 GACT_x bypass 0.32932f
+C639 sfd g0 0.03951f
+C640 VDD GOFF_x 2.52554f
+C641 VDD p1b_p 1.29594f
+C642 atb_bias se_b 0.43397f
+C643 byp_g bypass 4.68982f
+C644 sfd se_b 3.42051f
+C645 vcp to 0.37742f
+C646 pre_on ibias 0.1072f
+C647 byp_g atb_cm 0.3449f
+C648 g3 se_b 0.11653f
+C649 enb bypass 0.4076f
+C650 GACT_x en 0.32438f
+C651 p1b_n p1_n 0.13563f
+C652 sk3_b bypass 0.3071f
+C653 vbo2 sk2_b 2.11307f
+C654 vbo2 GS3_x 0.00265f
+C655 t2 byp_g 0.24623f
+C656 GACT_x mute 1.34471f
+C657 sk1_b in_n 0.14211f
+C658 sfd to 6.95415f
+C659 t2 enb 0.15323f
+C660 cp bypass 0.16703f
+C661 en byp_g 0.58262f
+C662 pre_off t3 0.13155f
+C663 en vbo0 0.00114f
+C664 sk0 in_n 0.13076f
+C665 nwb pre_on 0.61904f
+C666 g3 to 0.59804f
+C667 enb en 2.69993f
+C668 en sk3_b 0.10373f
+C669 p3_n pad_n 0.37579f
+C670 mute byp_g 0.4175f
+C671 enb mute 0.10641f
+C672 sk1_b GOFF_x 0.35482f
+C673 pre_on g2 0.16443f
+C674 en cp 0.22946f
+C675 pre_on cn 0.00602f
+C676 se_b bypass 0.21585f
+C677 ibias GS1_x 0.10838f
+C678 vss_k vb 0
+C679 vbo2 vbo3 3.63109f
+C680 mute cp 0.26133f
+C681 VDD p3_p 8.93122f
+C682 pad_p p3_p 0.42661f
+C683 t1 in_n 0.64575f
+C684 VDD GS2_x 1.41212f
+C685 to bypass 0.98151f
+C686 nwb GS1_x 0.63763f
+C687 se_b en 0.21013f
+C688 act VDD 14.6429f
+C689 vbp sk2_b 0.15074f
+C690 VDD p1_n 1.69805f
+C691 se_b mute 0.14855f
+C692 g2 GS1_x 0.32021f
+C693 to en 1.19049f
+C694 bm_n VDD 15.6271f
+C695 p3_n ibias 0.51679f
+C696 vbo1 vss_k 0.1496f
+C697 sk1_b p3_p 0.17218f
+C698 t3 bypass 0.17236f
+C699 sk1 act 0.00217f
+C700 nwb p3_n 0.34657f
+C701 pre_off VDD 70.0197f
+C702 t3 atb_cm 0.64553f
+C703 hdrv pad_n 1.03744f
+C704 sk1_b GS2_x 0.02922f
+C705 pre_off pad_p 0.19337f
+C706 act sk1_b 11.7218f
+C707 off_all GOFF_x 0.87775f
+C708 t3 en 0.12402f
+C709 vcp VDD 7.05576f
+C710 p3_n g2 0.00629f
+C711 p1b_n atb_cm 0.17093f
+C712 p3_n cn 1.05593f
+C713 sk2_b vb 0.23101f
+C714 GS3_x vb 0.00119f
+C715 vcp pad_p 30.3806f
+C716 bm_n sk1_b 0.10181f
+C717 t2 p1b_n 6.88397f
+C718 bm_n sk0 0.17194f
+C719 atb_bias VDD 1.05263f
+C720 in_p in_n 0.16984f
+C721 g1 byp_g 0.31552f
+C722 sfd VDD 0.1332p
+C723 atb_bias pad_p 0.4873f
+C724 vbo2 p3_p 1.57759f
+C725 vbp GOFF_x 0.33238f
+C726 g3 VDD 4.4739f
+C727 sfd pad_p 0.28707f
+C728 ibias pad_n 0.24798f
+C729 sk2_b sk2 3.44132f
+C730 g3 pad_p 0.33068f
+C731 pre_off sk1_b 0.50601f
+C732 act t1 0.02754f
+C733 sk3 sk3_b 6.1037f
+C734 p1_n t1 6.53688f
+C735 act vbo2 0.24373f
+C736 sk0_b in_n 0.14463f
+C737 nwb pad_n 2.94823f
+C738 vbo3 vb 1.33874f
+C739 vcp sk1_b 0.00167f
+C740 nwb hdrv 0.61242f
+C741 in_n vb 0.13287f
+C742 VDD bypass 43.4656f
+C743 atb_bias sk1_b 0.14191f
+C744 g2 pad_n 0.31754f
+C745 cn pad_n 0.11608p
+C746 VDD atb_cm 0.79832f
+C747 pad_p bypass 0.18551f
+C748 sfd sk1_b 0.15626f
+C749 pre_off t1 0.04603f
+C750 atb_bias VSS 13.685f
+C751 atb_cm VSS 13.259f
+C752 pad_n VSS 0.13765p
+C753 pad_p VSS 0.17073p
+C754 atb_pre VSS 4.81293f
+C755 vss_k VSS 12.04135f
+C756 sk3 VSS 15.4393f
+C757 GS3_x VSS 17.2675f
+C758 sk2 VSS 9.52488f
+C759 GS2_x VSS 4.73441f
+C760 GS1_x VSS 61.7193f
+C761 GS0_x VSS 11.56415f
+C762 vb VSS 3.10254f
+C763 GOFF_x VSS 4.05197f
+C764 off_all VSS 18.5491f
+C765 byp_b VSS 2.38324f
+C766 GACT_y VSS 2.28118f
+C767 GACT_x VSS 4.05696f
+C768 GPRE_x VSS 3.37375f
+C769 bm_n VSS 45.48938f
+C770 bm_p VSS 11.3202f
+C771 hdrv VSS 24.1829f
+C772 cp VSS 0.78372p
+C773 cn VSS 0.21202p
+C774 to VSS 0.5682p
+C775 sfd VSS 72.84962f
+C776 t3 VSS 74.25304f
+C777 t2 VSS 0.13856p
+C778 t1 VSS 98.61089f
+C779 nwb VSS 0.14337p
+.ends
+

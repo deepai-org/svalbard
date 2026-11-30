@@ -27,8 +27,12 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import antenna_diodes as ad  # noqa: E402
 
-DIGITAL_IMAGE = 'svalbard/librelane-gf180-canary:2026.08'
-PDK = '/pdk/gf180mcuD'
+import os
+# TIMING_IMAGE: the pinned canary image is not on every machine; the project KLayout image carries Magic 8.3.678 / netgen with
+# the same PDK (open_pdks f6eeac7) under /foss/pdks (coordinator 2026-11-28: accepted, version recorded with the result)
+DIGITAL_IMAGE = os.environ.get('TIMING_IMAGE', 'svalbard/librelane-gf180-canary:2026.08')
+PDK = '/foss/pdks/gf180mcuD' if 'TIMING_IMAGE' in os.environ else '/pdk/gf180mcuD'
+_SH = 'export PATH=$PATH:/foss/tools/bin PDK_ROOT=/foss/pdks; ' if 'TIMING_IMAGE' in os.environ else ''
 GRID = 0.005
 
 PITCH_COL = 0.8      # M3 escape column pitch
@@ -55,7 +59,7 @@ def snap(v):
 def docker_magic(work, script, image=DIGITAL_IMAGE, timeout=3600):
     cmd = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '3', '--memory', '8g',
            '--entrypoint', '/bin/sh', '--mount', f'type=bind,src={work},dst=/work', '-w', '/work', image,
-           '-c', f'magic -dnull -noconsole -rcfile {PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}']
+           '-c', _SH + f'magic -dnull -noconsole -rcfile {PDK}/libs.tech/magic/gf180mcuD.magicrc /work/{script}']
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     (Path(work) / (script + '.log')).write_text(r.stdout + r.stderr)
     return r
@@ -829,7 +833,7 @@ def drc_errors(raw):
 
 def netgen_lvs(work, layout_spice, layout_cell, schematic_spice, schematic_cell, out='lvs.txt', image=DIGITAL_IMAGE):
     cmd = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '3', '--memory', '8g',
-           '--entrypoint', 'netgen', '--mount', f'type=bind,src={work},dst=/work', '-w', '/work', image,
+           '--entrypoint', '/foss/tools/bin/netgen' if _SH else 'netgen', '--mount', f'type=bind,src={work},dst=/work', '-w', '/work', image,
            '-batch', 'lvs', f'{layout_spice} {layout_cell}', f'{schematic_spice} {schematic_cell}',
            f'{PDK}/libs.tech/netgen/gf180mcuD_setup.tcl', out]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)

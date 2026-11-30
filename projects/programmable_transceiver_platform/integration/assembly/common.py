@@ -1,15 +1,25 @@
 """Shared inputs of the assembly flow (host python and the tool image alike; no tool imports here).
 
-load(chip)        -> instances, ports, masters of integration/chips/<chip>/chip.conn (check_top.py parser)
+load(chip)        -> instances, ports, masters of integration/chips/<chip>/chip.conn (check_top.py parser), the macro's c_*
+                     control outputs added to `digital` (chips/provider_io.macro_ctl: the conn does not list them)
 gds_candidates(m) -> GDS files that hold master m, best first (published, then staged; scratch only where named)
 Geometry constants of the 1x1 slot, the provider-site map and the no-route-over set live here as well.
 """
 import hashlib, json, os, re, sys
 A = os.path.dirname(os.path.abspath(__file__))
 ROOT = '/repo' if A == '/asm' else os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(A))))
+if A != '/asm' and os.environ.get('ASM_DATA'): ROOT = os.environ['ASM_DATA']      # worktree runs: code here, data (scratch, ignored GDS) from the main checkout
 P = ROOT+'/projects/programmable_transceiver_platform'
-sys.path.insert(0, P+'/integration/chips')
+sys.path.insert(0, os.path.join(os.path.dirname(A), 'chips') if A != '/asm' else P+'/integration/chips')
+# the chip conn / masters / bond map always come from THIS tree's integration/ (fp-wired 2026-11-28: with ASM_DATA, host-side
+# floorplan.py read the data checkout's chip.conn and missed usb_gndsw); in the tool image /repo's integration/ is this tree
+INTEG = os.path.dirname(A) if A != '/asm' else P+'/integration'
+TP = os.path.dirname(INTEG) if A != '/asm' else P      # this tree's project dir (spec/ ...); in the tool image /repo's spec is the data checkout's
 import check_top as ct
+import provider_io as PIO
+# KH_CONN=1 (off by default until both chips route clean): macro c_* ports, provider cells with their ties, the tied macro
+# inputs hooked, provider cells bound in LVS, connectivity gate (KH-1..3, chips/provider_io.py, check_conn.py)
+KH_CONN = os.environ.get('KH_CONN', '0') == '1'
 
 DIE = (0.0, 0.0, 3932.0, 5122.0)
 CORE = (452.0, 452.0, 3480.0, 4670.0)        # die-fit core; the provider cells end 376 um from the die edge
@@ -67,8 +77,10 @@ SPECIAL.update({
 })
 # per-chip sources: (chip, master) -> [(gds, cell)]; the digital macro baseline of each chip (DG9-12)
 # the owner's own LEF replaces the label-based abstract (the macro GDS carries labels of internal nets too)
-CHIP_LEF = {(ch, 'pt_digital_macro'): f'scratch/digital-macro-baseline/{ch}/pt_digital_macro.lef' for ch in ('rf', 'wired')}
-CHIP_SPECIAL = {(ch, 'pt_digital_macro'): [(f'scratch/digital-macro-baseline/{ch}/pt_digital_macro.gds', 'pt_digital_macro')] for ch in ('rf', 'wired')}
+# MACRO_DIR=<dir under the repo root>/{chip} (default scratch/digital-macro-baseline): a candidate macro for a variant run
+_MD = os.environ.get('MACRO_DIR', 'scratch/digital-macro-baseline/{chip}')
+CHIP_LEF = {(ch, 'pt_digital_macro'): _MD.format(chip=ch)+'/pt_digital_macro.lef' for ch in ('rf', 'wired')}
+CHIP_SPECIAL = {(ch, 'pt_digital_macro'): [(_MD.format(chip=ch)+'/pt_digital_macro.gds', 'pt_digital_macro')] for ch in ('rf', 'wired')}
 # staged blocks that replace a conn instance's master in the layout before the conn changes (coordinator, 2026-11-20):
 # instance -> master, GDS, cell, placement rule (R0; x origin = x_mod[0] modulo x_mod[1] um), owner report with the grid ties
 STAGED = {'wired': {'ptrim': dict(master='pt_ptrim', gds='scratch/timing/handoff/ptrim.gds', cell='pt_ptrim',
@@ -92,7 +104,7 @@ FIXED_PLACE = {'wired': {'isw_wired_tx_a': (2938.0, 2209.0), 'isw_wired_tx_b': (
 # x >= 598.7, y >= 266.36; island VDD ties T_main / T_post at y 423.1-430.8 (Metal5), east_island column; Metal4 band
 # y 410.9-430.8, x 340-744 is island VDD only
 ISLAND_BARS_OFF = False    # the VDD-VISL join (xy-overlap merge picked the VDD plate) is fixed: merge only Via4-joined Metal5
-ISLAND_BARS = {'wired': [dict(net='RAIL_wired_tx', rects=[(2658.5, 2265.0, 3400.0, 2640.0)], expose=True,
+ISLAND_BARS = {'wired': [dict(net='RAIL_wired_tx', rects=[(2658.0, 2265.0, 3400.0, 2640.0)], expose=True,      # x0 2658.0 (was 2658.5): overlaps the wiredtx free-corner part (ends 2658.45); the 0.05 um gap split RAIL_wired_tx in LVS (fpw-2..fpw-11)
                               rel=('wiredtx', [('Metal5', (598.9, 266.6, 744.5, 430.8)), ('Metal4', (340.0, 411.2, 744.5, 430.8))]),
                               tie_merge=('wiredtx', ['east_island']),
                               tie_vias=('wiredtx', ['T_main_2', 'T_main_3', 'T_post_0', 'T_post_1', 'T_post_2', 'T_post_3']),
@@ -100,13 +112,36 @@ ISLAND_BARS = {'wired': [dict(net='RAIL_wired_tx', rects=[(2658.5, 2265.0, 3400.
                           # wired_cap (PDS-19 72.9 mA design): bar over isw_wired_cap's outline, exposed, so the router never
                           # digs into the switch for VISL (RAIL_wired_cap joined VDD/VSS there, 2026-11-24); trunk to wrx_cap / ptrim later
                           dict(net='RAIL_wired_cap', rects=[], expose=True, rel=('isw_wired_cap', [('Metal5', 'pin:VISL')]),      # VISL strips only: over the whole switch it crowded PG / ISO / EN
-                               vias=[('isw_wired_cap', 'VISL')])],
+                               vias=[('isw_wired_cap', 'VISL')]),
+                          # wired_rx (fp-wired 2026-11-27): same VISL-strip bar, so RAIL_wired_rx (3 um WIDE) reaches the switch on
+                          # the bar instead of beside its Metal5 (fpw-3: 2 x Metal5 spacing RAIL_wired_rx / isw_wired_rx)
+                          dict(net='RAIL_wired_rx', rects=[], expose=True, rel=('isw_wired_rx', [('Metal5', 'pin:VISL')]),
+                               vias=[('isw_wired_rx', 'VISL')]),
+                          # pll (fp-wired 2026-11-28): same VISL-strip bar (fpw-8 / fpw-12: RAIL_pll Metal4 spacing at isw_pll)
+                          dict(net='RAIL_pll', rects=[], expose=True, rel=('isw_pll', [('Metal5', 'pin:VISL')]),
+                               vias=[('isw_pll', 'VISL')])],
                 # pt_rf rf_tx (PDS-20, 91.6 mA design): Metal5 bar over isw_rf_tx (joined to its VISL plate, Via4 onto VISL) and
                 # 465 um south of it towards lo_txbuf / the TX mixers, cut round other blocks' Metal5 and the RF blocks; the bar
                 # is a pin of RAIL_rf_tx (expose), so the router reaches the loads and isw_rf_tx_b from it, never VISL itself
                 'rf': [dict(net='RAIL_rf_tx', rects=[], expose=True,
                             rel=('isw_rf_tx', [('Metal5', 'bbox'), ('Metal5', (0.0, -465.0, 243.1, 0.0))]),
-                            vias=[('isw_rf_tx', 'VISL')])]}
+                            vias=[('isw_rf_tx', 'VISL')]),
+                       # rf_rx (plan-rf8 / rf9: 2 x Metal4 spacing of RAIL_rf_rx at isw_rf_rx's VISL): VISL-strip bar as on pt_wired
+                       dict(net='RAIL_rf_rx', rects=[], expose=True, rel=('isw_rf_rx', [('Metal5', 'pin:VISL')]),
+                            vias=[('isw_rf_rx', 'VISL')])]}
+# routing blockages on all metal layers (die um): pt_rf: the 20 um between the core edge and isw_rf_tx's west side, where
+# RAIL_rf_tx kept shorting into the switch (plan-rf5..rf9)
+# VDD_LO decap island (coordinator 2026-11-29, lo_island.py): lo_vreg's outline + the decap block north of it (rf_place.json
+# 'decap_vddlo', VDD pin on VDD_LO); MOS tiles + MIM, the grid gives way, VDD_LO rows Via4 onto lo_vreg VOUT. y0: row phase
+# (a VDD_LO row over VOUT at y 834-859)
+LO_ISLAND = {'rf': dict(net='VDD_LO', over='lo_vreg', pin='VOUT', decap='decap_vddlo', block=(2831.0, 862.0, 3286.0, 1249.0), y0=443.0,
+                        expose=(2336.0, 760.0, 2460.0, 860.0))}      # routed VDD_LO pin: the island's north-west corner (towards lo_pfdcp / lo_vtdet / qvco)
+DECAP_NETS = {'decap_vddlo': {'VDD': 'VDD_LO', 'VSS': 'VSS'}}      # decap arrays not on VDD / VSS (lvs_decap.py)
+ROUTE_BLOCKS = {'rf': [(452.0, 3390.0, 471.0, 3680.0)],
+                # v0 (fpw-29 DRT short): s_pg_wired_cap's wire ran over isw_wired_cap's unconnected ISO output pin (Metal4, 1.3 um
+                # below its PG pin): ISO and PG of the switch tied together (contention). Block the ISO pin area for the router.
+                # v1: a generic rule (every open '>-' output pin becomes a router blockage), placement-independent.
+                'wired': [(3327.64, 666.67, 3353.62, 667.73)]}
 # decap tiles the assembly places itself before the other blocks (power delivery 4.1d / PDS-16: the 14 tiles that did not
 # place go inboard of pad_hs_rx, within 500 um of bidir[14], restoring 5.4 nF and the CDM reach): slot, count
 FIXED_DECAP = {'wired': dict(slot=(2453.0, 960.0, 2953.0, 1440.0), count=14)}
@@ -137,18 +172,62 @@ PIN_WINDOWS = {'rf': True, 'wired': True}
 PIN_GATE_UM2 = 0.4      # gate area per analog block signal pin for the router antenna model: the SMALLEST gate seen in the deck (0.4-4.5 um2) is the pessimistic value (a 4.0 model left 2334 ANT.5)
 # nets the deck still flags for antenna after the input diodes (2026-11-25, pt_rf tail 243): receiver pins modelled with a
 # 0.02 um2 gate so the router jumps to Metal5 at the receiver
-ANT_TIGHT = {'rf': ('HOST_CLK', 'BIAS_rfdriver', 'c_bbfilter_i_en', 'AUX_CK', 'ADCI_CODEB', 'CONV_CLK', 'CLK_OBS_DBG', 'c_lo_mmd_en', 'ATB1_LOCAL0', 'TXPH', 'ATBN_conv_ibias', 'ATB0', 'ADCI_OVL', 'ADCI_DONE', 'RING_OSC_CK', 'PLL_TX_FBCK')}
+ANT_TIGHT = {'rf': ('HOST_CLK', 'BIAS_rfdriver', 'c_bbfilter_i_en', 'AUX_CK', 'ADCI_CODEB', 'CONV_CLK', 'CLK_OBS_DBG', 'c_lo_mmd_en', 'ATB1_LOCAL0', 'TXPH', 'ATBN_conv_ibias', 'ATB0', 'ADCI_OVL', 'ADCI_DONE', 'RING_OSC_CK', 'PLL_TX_FBCK',
+                  # analog-sensitive nets kept free of diodes (ANT_LEN_EXCLUDE) that the plan-rf4 deck flagged: the router jumps them
+                  'rf_rx_clk', 'RF_TX_N', 'RF_TX_P', 'TXLO_QP', 'TXLO_QN', 'TXLO_IP', 'TXLO_IN', 'LO_FB', 'OBS4_wsmp', 'ATB1_LOCAL2',
+                  'ATB1_LOCAL3', 'ATB0_LOCAL1', 'CHAR_MIM_A', 'CHAR_RP_SMP', 'atb1_grp')}
 # grid slots no hook may take (die um, any slot containing the point): the second antenna pass (route.tcl) re-derives pin
 # access after its jumpers and stops with DRT-1231 on a hook slot squeezed between two crossing signal nets
 # (pt_rf VSS slot 978-998 x 4209.5-4217.5 under ATB1_LOCAL4 / CHAR_RP_DRV, 2026-11-25)
-HOOK_SLOT_AVOID = {'rf': [(988.0, 4213.5)]}
+HOOK_SLOT_AVOID = {'rf': [(988.0, 4213.5),
+                          (1095.0, 4260.0), (3441.0, 540.0), (2958.0, 4719.0), (3068.0, 4719.0)]
+                         + [(x_, 4719.0) for x_ in range(380, 3560, 10)]      # plan-rf25k / 25l: macro top-edge VSS hooks shorting at top VSS-ring slots (HK221, HK283, HK334): no hook on the top ring
+                         + [(x_, y_) for x_ in range(2700, 2910, 10) for y_ in (385.0, 403.0)]}      # lo_vreg TRIM / BYP tie hooks on the south ring slots under it (HK66 / HK67 / HK252)      # plan-rf25g: router hooks HK5 / HK84 / HK221 / HK276 shorted into pdn at these slots
 # grid stitches (die um): extra strap metal (net, layer, rect) drawn after the strap cuts and clipped by the same avoid set;
 # Via4 lands wherever it crosses its own net on the other layer. pt_rf: the Metal5 verticals over lo_lf (x 2837-3208,
 # y 1058-1223) were cut off below qvco and fed no pin; two Metal4 bars in the lo_lf / qvco channel join them to the grid
 # west of lo_lf (PDS-25 finding 3, 2026-11-25)
 GRID_STITCH = {'rf': [('VDD', 'Metal4', (2690.0, 1213.6, 3275.0, 1217.6)), ('VSS', 'Metal4', (2690.0, 1219.0, 3275.0, 1223.0))]}
+# provider tie pins drawn straight to their strap slot instead of a router hook (kl_place): the POR_BYPASS in_c cell's PU / PD
+# strips run 20 um into the cell and the router left 4 shorts on every KH run (VDD__HK331 / HK334 / HK336)
+# pad families whose VDD / VSS pins do not reach the provider ring rails: hooked to the grid like a block pin (fpw-2: pad_tlp
+# VDD / VSS on no net, PAD SUPPLY FAIL; its Metal2 pins sit 90-110 um into a 72 um-deep flat cell)
+# entries: a pad instance (every grid pin of it) or an (instance, pin) pair. pad_tlp is not hooked (fpw-4: its hooks ran
+# 250 um through the provider ring, 19 DRT; coordinator ruling: floating, named exception in LVS / padsup)
+# plan-floorplan grid stitches (layer as for GRID_STITCH: given pre-swap, so 'Metal4' becomes the horizontal Metal5):
+# pt_wired pll_tx VSS (12.2 mA, IR 28 mV on a 520 um plate): a VSS Metal5 stitch in the 10 um gap under wiredtx from x 2160
+# (4 um short of the pll_tx pin, the plate lands on it) to the VSS Metal4 strap at x 2241-2263 (supply-hookup 2026-11-28)
+# pt_wired pll_tx VSS (12.2 mA; coordinator 2026-11-28): the 10 um gap under wiredtx carries a VDD Metal5 row from x ~2205, so
+# the VSS path is a Metal4 bridge under it (layer 'Metal5' here = Metal4 after the swap) from x 2160 to the VSS Metal4 strap at
+# x 2241-2263, plus a short VSS Metal5 landing pad (x 2160-2200, clear of the VDD row) that the pin's plate lands on; Via4
+# where they overlap. Both are cut 2.5 um off blocks' metal and off other-net straps.
+# fpw-24: the stitch sat inside pll_tx's (pt_pll_ring_core, NO_OVER) 8 um no-over halo (top 2198.6 + 8), which cut all of
+# it west of x ~2218; the plate then ran 516 um east (28 mV). 'over_noover': this ground stitch may use the halo (never the
+# ring outline, block metal, pad openings or pin windows).
+GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5), 'over_noover'), ('VSS', 'Metal4', (2155.3, 2199.3, 2200.0, 2208.5), 'over_noover')]}
+DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'))]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
+PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
+PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)
-ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'BIAS_rfdriver', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_CODEB[2]', 'ADCI_CODEB[3]', 'ADCI_CODEB[4]', 'ADCI_CODEB[5]', 'ADCI_CODEB[6]', 'ADCI_CODEB[7]', 'ADCI_CODEB[8]', 'ADCI_CODEB[9]', 'ADCI_CODEB[10]', 'ADCI_CODEB[11]', 'ADCI_OVL', 'CLK_OBS_DBG', 'AUX_CK', 'HOST_CLK', 'CONV_CLK', 'PLL_TX_FBCK', 'c_lo_mmd_en')}
+ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'BIAS_rfdriver', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_CODEB[2]', 'ADCI_CODEB[3]', 'ADCI_CODEB[4]', 'ADCI_CODEB[5]', 'ADCI_CODEB[6]', 'ADCI_CODEB[7]', 'ADCI_CODEB[8]', 'ADCI_CODEB[9]', 'ADCI_CODEB[10]', 'ADCI_CODEB[11]', 'ADCI_OVL', 'CLK_OBS_DBG', 'AUX_CK', 'HOST_CLK', 'CONV_CLK', 'PLL_TX_FBCK', 'c_lo_mmd_en',
+              # coordinator 2026-11-27: every net that has violated in some run (fnmatch patterns)
+              'ADCI_CODE[[]*', 'ADCI_CODEB[[]*', 'CHAR_RP_SMP', 'atb0_sw[[]*', 'atb1_sw[[]*', 'atb1_en', 'CONV_CLK_C', 'RAIL_pll', 'spi_mosi',
+              'host_word_clk', 'island_en[[]*', 'c_rfdriver_en',
+              # plan-rf4 deck (2026-11-27): core-bias controls (short but gate-tiny), island rails
+              'c_bgap_*', 'c_biasgen_*', 'c_refchain_*', 'c_refbuf_*', 'c_pll_cdr_*', 'RAIL_*', 'AUX_PRESENT', 'PLL_CDR_LOCK', 's_pg_*')}
+ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_wired
+# plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck
+# minimum-size diode (pt_antdiode_s, 0.9 x 0.9 um n+, ~1.2 fF) on excluded clock / status nets, gate ends only: net -> driver
+# instance (coordinator 2026-11-28: LO_FB, WIRE_CK allowed; LO_VTDET allowed because DET is an inverter output, driven)
+ANT_SMALL = {'LO_FB': 'lo_mmd', 'WIRE_CK': 'clockmux', 'LO_VTDET': 'lo_vtdet', 'CDRPH[0]': 'pll_cdr', 'WRX_DW[8]': 'wrx_cap', 'WRX_EW[8]': 'wrx_cap'}      # WRX_DW[8] / WRX_EW[8]: fpw-31 ANT.16_ii_ANT.3 at the macro pins wire_rx_word[8] / wire_rx_edge[8] (their length-rule diode sat at the wrx_cap driver end); CDRPH[0]: v0 pt_wired fpw-30 10 x ANT.16_i_ANT.5 (ratio 452.8, gate 5.6 um2, no diode; min-size diode at each gate end)
+ANT_DIODE_LEN = float(os.environ.get('ANT_DIODE_LEN', '600'))
+# never by the length rule (coordinator 2026-11-27: a diode is a few fF and leaks at hot corners): RF / LO / baseband signal
+# pairs, bias and reference nodes, ATB measurement nets, VCO / loop-filter nodes, CDR phases and forwarded clocks.
+# The explicit ANT_DIODE list above still applies to them.
+ANT_LEN_EXCLUDE = ('RF_*', 'BB_[IQ]_*', 'LNA_*', 'LO_*', 'LOI_*', 'TXLO_*', 'TXI_*', 'TXQ_*', 'TXS_*', 'BBI_*', 'BBQ_*', 'DACI_*', 'DACQ_*',
+                   'ADCI_[NP]', 'ADCQ_[NP]', 'HSRX_*', 'WIRE_TX_*', 'WTX_EXT_*', 'REF_IN*', 'AUX_CLK_[NP]', 'WMON*', 'TX_CASCODE*', 'USB_*',
+                   'BIAS_*', 'VCM*', 'VREF*', 'REF_VCM', '*IBIAS*', '*ibias*', 'ATB*', 'ATBN_*', 'ATBP_*', 'atb*_local*', 'ATB*_LOCAL*', 'CHAR_*',
+                   '*VTUNE*', 'LO_CP', 'VREG_*', 'LO_VTDET', 'CDRPH[[]*', 'CKP[[]*', 'CKN[[]*', 'TXPH[[]*', 'PREF', 'WIRE_CK', 'WSMP_CK', '*FWD*', 'fwd_*', 'rf_tx_clk_out', 'rf_rx_clk', 'LNA_*')
 # masters whose supply pins are labelled only on Metal1 inside the cell: pins also on their own Metal4/5 of that net (kl_abstract)
 PIN_UP = {'por': ('vdd3v3', 'vss')}
 # conn blocks placed by the second pass, where decap tiles give way (2026-11-24: with the taller RF / ATB cells the packer
@@ -161,7 +240,7 @@ HARD_NEXT_TO = {'rf': {'lna_deg_p': ('lna', 8.0), 'isw_rf_tx_b': ('isw_rf_tx', 5
 BOOK_NEAR = {}     # pt_lo_txbuf is published (LO-ASM-4) and placed as a conn block next to the TX mixers
 TWIN = {'pt_adc_q': 'pt_adc_i', 'pt_dac_q': 'pt_dac_i'}
 # provider-ring instances of the conn (not core blocks): their pins are on the template's IO cells
-PROVIDER = ('pt_host_physical', 'pt_debug_physical', 'atb_provider_pad', 'pad_strap', 'prov_supply', 'prov_supply_sig')
+PROVIDER = PIO.PROVIDER
 
 # no top-level routing over these masters on any layer (RF, LO, rings, spirals: fill keep-out set `rf`,
 # integration/signoff/fill/keepouts.json); other blocks may be crossed on Metal4 / Metal5 where they draw no metal
@@ -175,9 +254,10 @@ METALS = [('Metal1', (34, 0), (34, 10), None), ('Metal2', (36, 0), (36, 10), (35
 
 
 def load(chip):
-    inst, ports, _w, err = ct.parse(ct.read_conn(f'{P}/integration/chips/{chip}/chip.conn'))
+    inst, ports, _w, err = ct.parse(ct.read_conn(f'{INTEG}/chips/{chip}/chip.conn'))
     assert not err, err
-    masters = ct.load_masters(open(P+'/integration/chips/masters.txt').read())
+    if KH_CONN: PIO.macro_ctl(inst)
+    masters = ct.load_masters(open(INTEG+'/chips/masters.txt').read())
     return inst, ports, masters
 
 
@@ -206,7 +286,7 @@ def gds_candidates(masters, m, chip=None):
 
 
 def bond(chip):
-    return [l.split()[:4] for l in open(f'{P}/integration/chips/{chip}/bond_map.txt') if l.strip() and not l.startswith('#')]
+    return [l.split()[:4] for l in open(f'{INTEG}/chips/{chip}/bond_map.txt') if l.strip() and not l.startswith('#')]
 
 
 def sites():
@@ -237,3 +317,9 @@ def provider_pins(inst, bondrows):
     for i, n in (('atb0_io', 'ATB0'), ('atb1_io', 'ATB1')):
         add(i, 'ASIG5V', n, 'ASIG5V')
     return out
+
+
+# provider-ring cells (KH_CONN): one record per provider bond site, every core pin bound to a net or tied to VDD / VSS
+# (chips/provider_io.sites, transcribed from integration/pt_provider_io.sv)
+def provider_sites(inst, bondrows):
+    return PIO.sites(inst, bondrows)

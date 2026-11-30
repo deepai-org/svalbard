@@ -30,7 +30,9 @@ centre = {}
 for n, b in FP['blocks'].items(): r = b['rect']; centre[n] = ((r[0]+r[2])/2, (r[1]+r[3])/2)
 for n, v in PADS['pads'].items(): r = v['footprint'][0]; centre[n] = ((r[0]+r[2])/2, (r[1]+r[3])/2)
 site_xy = {s: ((v['bbox'][0]+v['bbox'][2])/2, (v['bbox'][1]+v['bbox'][3])/2) for s, v in PADS['io'].items()}
-prov = C.provider_pins(inst, C.bond(CHIP))
+PSITES = C.provider_sites(inst, C.bond(CHIP)) if C.KH_CONN else []      # provider cell per bond site, every core pin on a net or a VDD / VSS tie
+for r_ in PSITES: centre.setdefault(r_['inst'], site_xy[r_['site']])
+prov = [] if C.KH_CONN else C.provider_pins(inst, C.bond(CHIP))
 for i, p, s, iop in prov: centre.setdefault(i, site_xy[s])
 nets = collections.defaultdict(list)
 for n, i in inst.items():
@@ -110,12 +112,39 @@ def import_cell(m):
 comps = []          # (name, macro, x, y, orient)
 # KLayout rotation/mirror -> DEF orientation
 ORIENT = {'r0': 'N', 'r90': 'W', 'r180': 'S', 'r270': 'E', 'm0': 'FS', 'm90': 'FN', 'm45': 'FW', 'm135': 'FE'}   # checked in OpenDB: FW = (y, x)
+ORIENT_INV = {v: k for k, v in ORIENT.items()}
 booked = {}
+import decap_blk as DB
+DCELLS = {}; man['decap_cells'] = {}
+# decap cells stacked edge to edge (packer halo 0): with an odd row count a cell's bottom rail is VSS and its top rail VDD, so
+# the Metal1 rails of an abutting pair touch VDD to VSS (plan-rf25e LVS: decap_bank_04 / _05 / _06 joined VDD and VSS).
+# A cell sitting on another decap cell's top edge takes the mirror (M0) whenever that makes its bottom rail the net of the top
+# rail below; abutting side by side needs the same orientation and row origin (rails meet same net to same net)
+_drect = {n_: b_['rect'] for n_, b_ in FP['blocks'].items() if b_['master'] == 'decap'}
+DECAP_MX = {}
+for n_ in sorted(_drect, key=lambda k_: _drect[k_][1]):
+    r_ = _drect[n_]; ny_ = int((r_[3]-r_[1]) // DB.TILE + 1e-6); below_ = None
+    for m_, q_ in _drect.items():
+        if m_ != n_ and abs(q_[3]-r_[1]) < 0.5 and min(q_[2], r_[2]) - max(q_[0], r_[0]) > 1: below_ = m_
+    if below_ is None: DECAP_MX[n_] = False; continue
+    nyb_ = int((_drect[below_][3]-_drect[below_][1]) // DB.TILE + 1e-6)
+    top_below_ = ('VDD' if nyb_ % 2 else 'VSS') if not DECAP_MX[below_] else 'VSS'
+    DECAP_MX[n_] = (top_below_ == 'VDD') and ny_ % 2 == 1
+man['decap_mirrored'] = sorted(k_ for k_, v_ in DECAP_MX.items() if v_)
 for n, b in FP['blocks'].items():
     m = b['master']; r = b['rect']; W, H = r[2]-r[0], r[3]-r[1]
     if n not in inst and m != 'decap':          # ledger booking without a conn instance (future block): kept free of wiring below Metal4
         booked[n] = r; continue
-    if MJ.get(m, {}).get('gds') and MJ[m].get('w'):
+    cname = m
+    if m == 'decap':        # real MOS decap array (decap_blk.py), drawn in the planned outline, placed R0 (rails horizontal)
+        cname = f'pt_decap_{int(round(W))}x{int(round(H))}'
+        if cname not in DCELLS:
+            c_, pins_, info_ = DB.build(ly, cname, W, H); DB.write_lef(f'/run/lef/{cname}.lef', cname, W, H, pins_)
+            DCELLS[cname] = (c_, pins_, info_)
+            MJ[cname] = dict(w=W, h=H, origin=[0, 0], pins={p_: [[l_, r_] for l_, r_ in v_] for p_, v_ in pins_.items()}, kind='decap_array', full_obs=False)
+            man['decap_cells'][cname] = info_
+        c = DCELLS[cname][0]; bb = c.bbox(); kind = 'decap_array'; rot = False; b = dict(b, orient='FS' if DECAP_MX.get(n) else None)
+    elif MJ.get(m, {}).get('gds') and MJ[m].get('w'):
         c = import_cell(m); bb = c.bbox(); kind = MJ[m]['kind']
         w, h = bb.width(), bb.height()
         if abs(fu(w)-W) < 0.2 and abs(fu(h)-H) < 0.2: rot = False
@@ -125,12 +154,19 @@ for n, b in FP['blocks'].items():
         c, w0, h0, pp = placeholder(n, m, W, H)       # cell drawn in the first instance's orientation
         bb = c.bbox(); rot = not (abs(w0-W) < 0.05 and abs(h0-H) < 0.05); kind = 'placeholder'
     X, Y = um(r[0])//10*10, um(r[1])//10*10          # placement on the 10 nm grid
-    tr = db.Trans(db.Trans.R90, db.Vector(X+bb.top, Y-bb.left)) if rot else db.Trans(db.Trans.R0, db.Vector(X-bb.left, Y-bb.bottom))
-    if os.environ.get('FACE_IN', '1') == '1': tr = TRK.face_inward(n, m, tr, MJ, C, db, um, tr*bb)      # island switch VISL away from the ring (island_trunks.py)
+    o_ = b.get('orient')       # floorplan plan (PLAN_FP=1): any DEF orientation of a real cell; else R0 / R90 from the outline
+    if o_ and kind != 'placeholder':
+        t0 = db.Trans.from_s(ORIENT_INV[o_] + ' 0,0'); g0 = t0*bb
+        tr = db.Trans(db.Vector(X-g0.left, Y-g0.bottom))*t0
+        if abs(fu(g0.width())-W) > 0.2 or abs(fu(g0.height())-H) > 0.2: man['notes'].append(f'{n}: orient {o_} gives {fu(g0.width())} x {fu(g0.height())} vs rect {W:.1f} x {H:.1f}')
+    else:
+        o_ = 'W' if rot else 'N'
+        tr = db.Trans(db.Trans.R90, db.Vector(X+bb.top, Y-bb.left)) if rot else db.Trans(db.Trans.R0, db.Vector(X-bb.left, Y-bb.bottom))
     top.insert(db.CellInstArray(c.cell_index(), tr))
     got = tr*bb
     man['blocks'][n] = dict(master=m, kind=kind, trans=str(tr), bbox=[fu(got.left), fu(got.bottom), fu(got.right), fu(got.top)], in_conn=b['in_conn'])
-    comps.append((n, m, fu(got.left), fu(got.bottom), ORIENT[str(tr).split()[0]]))
+    if cname != m: man['blocks'][n]['cell'] = cname
+    comps.append((n, cname, fu(got.left), fu(got.bottom), o_))
 for n, v in PADS['pads'].items():
     t = db.Trans.from_s(v['trans']); m = v['master']; o = MJ[m]['origin']
     # DEF location = lower-left of the placed outline; orientation from the transformation
@@ -165,6 +201,16 @@ for ln in ('Metal4', 'Metal5'):
 digi = man['blocks'].get('digital', {}).get('bbox')
 blk4 = blkmetal['Metal4'] + (db.Region(db.Box(*[um(x) for x in digi]).enlarged(um(2), um(2))) if digi else db.Region())
 avoid = {'Metal4': (blk4 + noover + padreg.sized(um(3))).merged(), 'Metal5': (blkmetal['Metal5'] + noover + padreg.sized(um(3))).merged()}
+# pad openings (Pad 37/0) of every placed cell, stock, custom and test / characterisation pads: nothing but the pad's own
+# stack under an opening (CUP.1a, wedge bonding). Grid straps avoid them on Metal4 / Metal5 (so no Via4 either) and the
+# router gets an all-layer blockage (precheck CUP audit, plan-rf13: 18 pt_char_rffet* openings over pt_pdn Metal4 / Via4)
+_op = db.Region()
+for i in top.each_inst():
+    if i.cell.name in ('pt_pdn',): continue
+    _op += db.Region(i.cell.begin_shapes_rec(ly.layer(37, 0))).transformed(i.trans)
+PAD_OPEN = _op.merged().sized(um(1.0)).merged()
+man['pad_openings'] = PAD_OPEN.count()
+for ln in ('Metal4', 'Metal5'): avoid[ln] = (avoid[ln] + PAD_OPEN).merged()
 def pin_shapes_die0(n, p):
     m = man['blocks'][n]['master']; t = db.Trans.from_s(man['blocks'][n]['trans']); info = MJ.get(m, {}); o = info.get('origin', [0, 0])
     return [(ln, t*db.Box(um(r[0]+o[0]), um(r[1]+o[1]), um(r[2]+o[0]), um(r[3]+o[1]))) for ln, r in info.get('pins', {}).get(p, [])]
@@ -182,9 +228,12 @@ for net_, users_ in (nets.items() if C.PIN_WINDOWS.get(CHIP) else []):
             elif ln_ == 'Metal5': _pinwin['Metal4'].insert(b_.enlarged(um(3), um(3)))      # HS_TERM_TRIM[2] into the Metal4 grid under a Metal5 pin
 avoid['Metal4'] = (avoid['Metal4'] + _pinwin['Metal4']).merged(); avoid['Metal5'] = (avoid['Metal5'] + _pinwin['Metal5']).merged()
 man['pin_windows_mm2'] = {k: round(v.merged().area()/1e12, 4) for k, v in _pinwin.items()}
+import lo_island as LOI
+LOI.reserve(globals())      # VDD_LO decap island (common.LO_ISLAND): grid gives way, VDD_LO rows join the bars
 bars = []          # island supply bars (common.ISLAND_BARS)
 for bd in ([] if getattr(C, 'ISLAND_BARS_OFF', False) else C.ISLAND_BARS.get(CHIP, [])):
     reg = db.Region([db.Box(*[um(v) for v in r]) for r in bd['rects']]).merged()
+    if bd.get('lo_island'): reg = LOI.bar_region(globals(), None)
     m4 = db.Region()
     if bd.get('rel') and bd['rel'][0] in man['blocks']:
         bx_, by_ = man['blocks'][bd['rel'][0]]['bbox'][:2]
@@ -199,7 +248,7 @@ for bd in ([] if getattr(C, 'ISLAND_BARS_OFF', False) else C.ISLAND_BARS.get(CHI
             else: m4 += db.Region(b_)
         reg = reg.merged()
     # same-net Metal5 of the listed cells (the polygons over their pin, e.g. the isw VISL plate) is joined, not cut
-    same = db.Region(); other = db.Region(); cells_ = db.Region()
+    same = db.Region(); other = db.Region(); cells_ = db.Region(); tie_ = db.Region()
     for i_, p_ in bd['vias']:
         b_ = man['blocks'][i_]; c_ = ly.cell(b_['master']); t_ = db.Trans.from_s(b_['trans'])
         m5 = db.Region(c_.begin_shapes_rec(LI['Metal5'])).merged().transformed(t_)
@@ -216,28 +265,54 @@ for bd in ([] if getattr(C, 'ISLAND_BARS_OFF', False) else C.ISLAND_BARS.get(CHI
         if os.path.isfile(rp_):
             ties_ = json.load(open(rp_)).get('ties', {}).get('VDD', {}); bx_, by_ = man['blocks'][bd['tie_merge'][0]]['bbox'][:2]
             for tn_ in bd['tie_merge'][1]:
-                if tn_ in ties_: t_ = ties_[tn_]; same += db.Region(db.Box(um(bx_+t_[0]), um(by_+t_[2]), um(bx_+t_[1]), um(by_+t_[3])))
+                if tn_ in ties_: t_ = ties_[tn_]; tb_ = db.Region(db.Box(um(bx_+t_[0]), um(by_+t_[2]), um(bx_+t_[1]), um(by_+t_[3]))); same += tb_; tie_ += tb_
     cut = ((blkmetal['Metal5'] - cells_.sized(um(2.5))) + other.sized(um(2.5))) - same.sized(um(2.5)) + (other.sized(um(2.5)))
     reg = (reg - cut - padreg.sized(um(3)) - (ring['VDD'] + ring['VSS']).sized(um(2.5))).merged() + (same & reg.sized(um(50)))   # never on the core ring
+    if bd.get('tie_merge') and not tie_.is_empty():
+        # bridge (fp-wired 2026-11-27): the cut above leaves the bar 2.5 um off the block's Metal5, so the merged tie strip
+        # (wiredtx east_island) did not touch the bar: LVS by name had RAIL_wired_tx in 2 pieces (wiredtx VDD alone). Grow the
+        # tie and the bar towards each other in x only (tie y range kept: nothing above / below the block) and add the overlap
+        # only the block ties (not the listed cells' VISL plates: growing those reached the isw VDD plate, fpw-9 RAIL_wired_tx
+        # joined VDD), and never within 2.5 um of other-net Metal5
+        br_ = (tie_.sized(um(3.0), 0) & reg.sized(um(3.0), 0)) - other.sized(um(2.5)) - (blkmetal['Metal5'] - tie_.sized(um(3.0), 0)).sized(um(2.5))
+        # as 4 um tabs every 20 um (fpw-16 preroute: a full-height bridge merged the bar with wiredtx's 29.65 um east column into
+        # Metal5 wider than 30 um, MSLOT5.1, and its ends left 0.2 um notches, MT.2a); tab edges on the bar's own y edges
+        bb_ = br_.bbox(); tabs_ = db.Region()
+        y_ = bb_.bottom + um(2.0)
+        while y_ + um(4.0) <= bb_.top - um(2.0):
+            tabs_.insert(db.Box(bb_.left, y_, bb_.right, y_ + um(4.0))); y_ += um(20.0)
+        # between the tabs the bar keeps 2.5 um off the block's Metal5 and the tie strip is not drawn (fpw-17 preroute: a 0.2 um
+        # tie-to-bar gap between tabs = MT.2a x 29)
+        tb_ = (br_ & tabs_).snapped(10, 10)
+        blk5_ = blkmetal['Metal5'] & db.Region(bb_.enlarged(um(5.0), um(5.0)))
+        reg = ((reg - tie_ - (blk5_.sized(um(2.5)) - tb_.sized(um(0.6), 0))) + tb_).merged()
     for i_, p_ in bd['vias']:       # the bar keeps 3 um off the listed cells' other pins (PG / EN joined RAIL_wired_cap, 2026-11-24)
         for pn_ in MJ.get(man['blocks'][i_]['master'], {}).get('pins', {}):
             if pn_ != p_ and pn_ not in ('VDD', 'VSS'):
                 for ln_, b_ in pin_shapes_die0(i_, pn_): reg -= db.Region(b_.enlarged(um(3), um(3)))
     reg = (reg - noover).merged()      # never over the no-route-over (RF) blocks
+    reg = reg.sized(-um(0.25)).sized(um(0.25)).merged()      # MT.1 (0.44 um): no slivers left by the cuts (plan-rf25j preroute: VDD_LO bar 0.38 um strips)
     reg = db.Region([p for p in reg.each() if p.area() > um(20)*um(20)])
-    # MSLOT5.1 (Metal5 wider than 30 um must be slotted): 3 x 3 um holes on a 24 um pitch where the bar is wider than 28 um
-    bb_ = reg.bbox(); holes_ = db.Region()
-    for xh in range(bb_.left + um(12), bb_.right, um(24)):
-        for yh in range(bb_.bottom + um(12), bb_.top, um(24)): holes_.insert(db.Box(xh-um(1.5), yh-um(1.5), xh+um(1.5), yh+um(1.5)))
-    wide5_ = reg.sized(-um(14)).sized(um(14))           # the parts wider than 28 um
-    reg = (reg - (holes_ & wide5_.sized(-um(3)))).merged()
+    # MSLOT5 (Metal5 wider than 30 um): slot marks (81/3) drawn with the bar below (_slots), after its Via4
     bars.append(dict(bd, region=reg, m4=m4, merged=not same.is_empty()))
     avoid['Metal4'] = (avoid['Metal4'] + m4.sized(um(2.5))).merged()
     avoid['Metal5'] = (avoid['Metal5'] + reg.sized(um(2.5))).merged()
-if os.environ.get('TRUNKS', '0') == '1': TRK.build(globals())      # island supply trunks (island_trunks.py): off until the new floorplan
+if os.environ.get('TRUNKS', '1') == '1': TRK.build(globals())      # island supply trunks (island_trunks.py, TRUNK_DEFAULT nets; TRUNK_NETS=a,b overrides, TRUNKS=0 off)
+if os.environ.get('PLATES', '1') == '1': TRK.reserve(globals())      # plate landing corridors kept free of grid straps (island_trunks.py)
 PITCH, SW = 70.0, float(os.environ.get('STRAP_W', '10.5'))   # G1 15 % nominal; wider per region from strap_widths.json
 core = C.CORE
 straps = {('VDD', 'Metal4'): db.Region(), ('VSS', 'Metal4'): db.Region(), ('VDD', 'Metal5'): db.Region(), ('VSS', 'Metal5'): db.Region()}
+# strap directions (coordinator 2026-11-26, GRID_SWAP=1 default): Metal4 vertical and Metal5 horizontal, along the tech-LEF
+# preferred directions, so signal Metal4 / Metal5 run between the straps; GRID_SWAP=0 is the old G1 (Metal4 horizontal)
+GRID_SWAP = os.environ.get('GRID_SWAP', '1') == '1'
+HL, VL = ('Metal5', 'Metal4') if GRID_SWAP else ('Metal4', 'Metal5')
+# horizontal strap phase: with the swap the VDD rows sit on the macro's Metal5 VDD pin rows (DG9-29/30: 5 um pins, 70 um
+# per net), so each macro VDD pin strap continues straight into a grid VDD strap
+Y0 = core[1]+10
+if GRID_SWAP and digi:
+    _pv = sorted(b.center().y for ln_, b in pin_shapes_die0('digital', 'VDD') if ln_ == 'Metal5')
+    if _pv: Y0 = fu(_pv[0]) - 5.25 - math.floor((fu(_pv[0]) - 5.25 - core[1]) / PITCH) * PITCH
+man['grid'] = dict(swap=GRID_SWAP, horizontal=HL, vertical=VL, y0=round(Y0, 3))
 # strap width per core region (3 x 3: rows S/M/N, columns W/C/E, as in pdn_regions_pct): strap_widths.json
 # {"<chip>": {"default": um, "SE": um, ...}}, set from the power owner's IR/EM answer (PDS-8); the strap axis stays on
 # the 70 um pitch, so pieces of different width meet on the region border. The default is STRAP_W (10.5 um).
@@ -252,25 +327,29 @@ def cells3():
             yield ry+cx, (0 if i == 0 else x0, 0 if j == 0 else y0, C.DIE[2] if i == 2 else x1, C.DIE[3] if j == 2 else y1)
 for key, (x0, y0, x1, y1) in cells3():
     w = float(SWJ.get(key, SW)); cell = db.Region(db.Box(um(x0), um(y0), um(x1), um(y1)))
-    y = core[1]+10
+    y = Y0
     while y+PITCH <= core[3]+PITCH/2:
         for net, off in (('VDD', 0.0), ('VSS', PITCH/2)):
             c = y+off+5.25
-            if c+w/2 <= core[3]: straps[(net, 'Metal4')] += db.Region(db.Box(0, um(c-w/2), um(C.DIE[2]), um(c+w/2))) & cell
+            if c+w/2 <= core[3]: straps[(net, HL)] += db.Region(db.Box(0, um(c-w/2), um(C.DIE[2]), um(c+w/2))) & cell
         y += PITCH
     x = core[0]+10
     while x+PITCH <= core[2]+PITCH/2:
         for net, off in (('VDD', 0.0), ('VSS', PITCH/2)):
             c = x+off+5.25
-            if c+w/2 <= core[2]: straps[(net, 'Metal5')] += db.Region(db.Box(um(c-w/2), 0, um(c+w/2), um(C.DIE[3]))) & cell
+            if c+w/2 <= core[2]: straps[(net, VL)] += db.Region(db.Box(um(c-w/2), 0, um(c+w/2), um(C.DIE[3]))) & cell
         x += PITCH
 man['strap_widths'] = dict(SWJ, default=SW)
+# pieces of one strap from two width regions meet on the region border with a step: the narrow piece is centred on the axis
+# and stops at the cell edge 0.07 um short of the wide piece's edge (fpw-32 precheck MT.2a x 2 / MT.2b at y 1857.93 / 1858):
+# close sub-0.3 um gaps within each net and layer
+for k_ in straps: straps[k_] = straps[k_].merged().sized(um(0.15)).sized(-um(0.15)).merged()
 # staged blocks with a strap-width rule over them (ptrim r12: a 16-22 um strap would reach its VDD_WIRE_SW strap)
 for n_, v_ in C.STAGED.get(CHIP, {}).items():
     if v_.get('strap_w') and n_ in man['blocks']:
         bb_ = db.Box(*[um(x) for x in man['blocks'][n_]['bbox']]).enlarged(um(3), um(3)); box_ = db.Region(bb_)
         for key_ in list(straps):
-            if key_[1] != 'Metal5': continue
+            if key_[1] != VL: continue
             keep_ = straps[key_] - box_; thin_ = db.Region()
             for p_ in (straps[key_] & box_).each():
                 b_ = p_.bbox(); cx_ = b_.center().x; hw_ = um(v_['strap_w'])//2
@@ -281,9 +360,17 @@ for (net, ln), reg in straps.items():
     reg = (reg & reach[net]) - avoid[ln] - (ring['VSS' if net == 'VDD' else 'VDD'] if net == 'VSS' else db.Region())
     keep = db.Region([p for p in reg.merged().each() if p.area() >= um(10.5)*um(20)])
     straps[(net, ln)] = keep
-for net_, ln_, r_ in C.GRID_STITCH.get(CHIP, []):      # common.GRID_STITCH
-    st_ = (db.Region(db.Box(*[um(v) for v in r_])) - avoid[ln_]).merged()
+for e_ in (C.GRID_STITCH.get(CHIP, []) if os.environ.get('PLAN_FP', '1') != '1' else C.GRID_STITCH_PLAN.get(CHIP, [])):      # common.GRID_STITCH (packer floorplan) / GRID_STITCH_PLAN (plan)
+    net_, ln_, r_ = e_[:3]; over_ = len(e_) > 3 and e_[3] == 'over_noover'
+    if GRID_SWAP: ln_ = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}[ln_]      # stitch bars follow the horizontal layer
+    # 'over_noover': a ground stitch that may run inside a no-route-over halo (the 8 um round NO_OVER blocks); never over
+    # the block outline itself, block metal, pad openings or pin windows (pll_tx VSS: the 10 um gap above pt_pll_ring_core)
+    av_ = (avoid[ln_] - noover + (blkmetal[ln_] + PAD_OPEN + _pinwin[ln_]) + db.Region([db.Box(*[um(x) for x in b['bbox']]) for b in man['blocks'].values() if b['master'] in C.NO_OVER])).merged() if over_ else avoid[ln_]
+    st_ = (db.Region(db.Box(*[um(v) for v in r_])) - av_ - db.Region([q for o_, l2_ in straps if o_ != net_ and l2_ == ln_ for q in straps[(o_, l2_)].sized(um(2.5)).each()])).merged()      # never onto another net's strap (fpw-20)
     man.setdefault('grid_stitch', []).append(dict(net=net_, layer=ln_, rect=list(r_), kept_um2=round(st_.area()/1e6)))
+    _sb_ = db.Region(db.Box(*[um(v) for v in r_]))
+    man['grid_stitch'][-1]['why'] = dict(blk=round((_sb_ & blkmetal[ln_]).area()/1e6), noover=round((_sb_ & noover).area()/1e6), pad_open=round((_sb_ & PAD_OPEN).area()/1e6), pinwin=round((_sb_ & _pinwin[ln_]).area()/1e6), avoid=round((_sb_ & avoid[ln_]).area()/1e6),
+        blk_owners=sorted({n for n, b in man['blocks'].items() if not (db.Region(db.Box(*[um(x) for x in b['bbox']])).sized(um(3)) & _sb_).is_empty()}))
     straps[(net_, ln_)] = (straps[(net_, ln_)] + db.Region([q for q in st_.each() if q.area() >= um(4)*um(20)])).merged()
 # digital macro supply (PDS-25 finding 1): the grid never reached the macro's PDN. Digital's macros carry horizontal Metal5
 # VDD / VSS straps as LEF pins (5 um, 70 um pitch per net, Via4 inside the macro; coordinator 2026-11-25): the top level draws
@@ -294,7 +381,51 @@ for net_, ln_, r_ in C.GRID_STITCH.get(CHIP, []):      # common.GRID_STITCH
 MSTRAP_EXT = 30.0
 MSTRAP_W = 10.0      # top-level width of a macro supply strap outside the outline (PDS-25)
 macro_vias = []
-if digi:
+if digi and GRID_SWAP:
+    # swapped grid: no top-level grid over the macro (it draws its own Metal4 / Metal5); each macro Metal5 pin strap is drawn
+    # at pin width through the outline edge and out to MSTRAP_REACH um, where it meets the vertical Metal4 straps of the same
+    # net (Via4 at every crossing). The horizontal Metal5 grid rows are cut in that zone; the VDD rows line up with the VDD pin
+    # rows (Y0), so VDD runs on at full width beyond the zone, VSS ends at its last crossing.
+    mb_ = db.Box(*[um(v) for v in digi])
+    # reach per side: to the farther of the nearest VDD / VSS vertical Metal4 strap that spans the macro rows, plus the via
+    # landing; the horizontal grid rows give way only in that zone
+    def _reach(side_):
+        r_ = 0
+        for net in ('VDD', 'VSS'):
+            d_ = [ (mb_.left - q.bbox().right) if side_ < 0 else (q.bbox().left - mb_.right) for q in straps[(net, 'Metal4')].each()
+                   if q.bbox().bottom <= mb_.bottom and q.bbox().top >= mb_.top - um(20) and ((q.bbox().right < mb_.left) if side_ < 0 else (q.bbox().left > mb_.right))]
+            d_ = [d for d in d_ if d >= 0]
+            r_ = max(r_, (min(d_) + um(SW) + um(1)) if d_ else um(100))
+        return min(r_, um(100))
+    REACH_ = {-1: _reach(-1), 1: _reach(1)}
+    man['macro_strap_reach_um'] = {str(k): fu(v) for k, v in REACH_.items()}
+    MSTRAP_REACH = 100.0
+    for side_ in (-1, 1):
+        z_ = db.Box(mb_.left-REACH_[side_], mb_.bottom-um(6), mb_.left, mb_.top) if side_ < 0 else db.Box(mb_.right, mb_.bottom-um(6), mb_.right+REACH_[side_], mb_.top)
+        for net in ('VDD', 'VSS'): straps[(net, 'Metal5')] = (straps[(net, 'Metal5')] - db.Region(z_).sized(um(0), um(0))).merged()
+    for net in ('VDD', 'VSS'): straps[(net, 'Metal5')] = (straps[(net, 'Metal5')] - db.Region(mb_).sized(um(2.5))).merged()
+    for net in ('VDD', 'VSS'):
+        p5_ = [b for ln_, b in pin_shapes_die0('digital', net) if ln_ == 'Metal5']
+        ends_ = []; ext_ = db.Region()
+        for b in p5_:
+            ne_ = 0
+            for side_ in (-1, 1):
+                rch_ = REACH_[side_] - (0 if net == 'VDD' else um(6))      # VSS stops 6 um short of the full-width VDD row
+                e_ = db.Box(mb_.left-rch_, b.bottom, b.left, b.top) if side_ < 0 else db.Box(b.right, b.bottom, mb_.right+rch_, b.top)
+                inside_ = db.Box(mb_.left, b.bottom, b.left, b.top) if side_ < 0 else db.Box(b.right, b.bottom, mb_.right, b.top)
+                oth_ = 'VSS' if net == 'VDD' else 'VDD'
+                out_ = (db.Region(e_) - db.Region(mb_)) - (avoid['Metal5'] - db.Region(mb_.enlarged(um(3), um(0)))) - ring.get(oth_, db.Region()).sized(um(2))
+                # keep the part joined to the outline edge
+                out_ = out_.interacting(db.Region(db.Box(mb_.left-um(1), b.bottom, mb_.left, b.top) if side_ < 0 else db.Box(mb_.right, b.bottom, mb_.right+um(1), b.top)))
+                hit_ = out_ & straps[(net, 'Metal4')]
+                if hit_.is_empty(): man.setdefault('macro_supply_open', []).append([net, side_, fu(b.bottom), 'no same-net Metal4 strap within reach']); continue
+                if inside_.width() > 0: ext_ += db.Region(inside_)
+                ext_ += out_; ne_ += 1
+            ends_.append(ne_)
+        straps[(net, 'Metal5')] = (straps[(net, 'Metal5')] + ext_).merged()
+        man.setdefault('macro_supply', {})[net] = dict(kind='metal5 pins, swapped grid', stripes=len(p5_), joined=sum(1 for e in ends_ if e == 2),
+                                                      one_end=sum(1 for e in ends_ if e == 1), via4=-1)
+elif digi:
     mb_ = db.Box(*[um(v) for v in digi]); zone_ = db.Region(mb_.enlarged(um(MSTRAP_EXT), um(3)))
     _m5pins = any(ln_ == 'Metal5' for n_ in ('VDD', 'VSS') for ln_, b in pin_shapes_die0('digital', n_))
     for net in ('VDD', 'VSS'):
@@ -393,57 +524,39 @@ for n, v in C.STAGED.get(CHIP, {}).items():
     for tn, t in rep.get('ties', {}).get('VSS', {}).items():
         if not tn.startswith(('chan', 'grid_tie')): continue      # channel tabs and top-edge landings (WT47)
         tab = db.Region(db.Box(um(x0+t[0]), um(y0+t[2]-3.0), um(x0+t[1]), um(y0+t[3]+3.0)))
-        hit = raw_straps[('VSS', 'Metal5')] & tab
-        if not hit.is_empty():
-            straps[('VSS', 'Metal5')] = (straps[('VSS', 'Metal5')] + hit).merged()
-        man['tab_ties'].append(dict(inst=n, tab=tn, tied=not hit.is_empty(), at=[round(x0+t[0], 2), round(y0+t[2], 2)]))
-# island strap regions (coordinator 2026-11-24: island rails sized for their current, not 1 um routes): inside the box round
-# an island's switch and its loads (+40 um), the grid VDD straps become that island's rail (RAIL_<island>, same width,
-# Via4 at its own crossings); the loads' rail pins and the switch VISL hook to them like VDD pins hook to the grid. Smaller
-# islands claim first; a 3 um gap separates a rail strap from the VDD straps round it. RAIL_wired_tx keeps its bar.
-ISL = sorted({n for n in nets if n.startswith('RAIL_')} - {bd['net'] for bd in bars}) if os.environ.get('ISLAND_STRAPS') == '1' else []   # experimental, off: rails fragment (see README)
-isl_box = {}
-for net in ISL:
-    mem = [man['blocks'][n]['bbox'] for n, p in nets[net] if n in man['blocks'] and man['blocks'][n]['master'] != 'decap']
-    if len(mem) < 2: continue
-    # region = each member's outline + 25 um, joined by 70 um-wide L corridors along a Manhattan minimum spanning tree of the
-    # member centres (a 70 um corridor always holds one VDD axis of the 70 um grid pitch per layer, so the rail is continuous)
-    cen = [((b[0]+b[2])/2, (b[1]+b[3])/2) for b in mem]
-    rg = db.Region([db.Box(um(b[0]-25), um(b[1]-25), um(b[2]+25), um(b[3]+25)) for b in mem])
-    done = {0}; rest = set(range(1, len(cen)))
-    while rest:
-        i_, j_ = min(((i, j) for i in done for j in rest), key=lambda e: abs(cen[e[0]][0]-cen[e[1]][0])+abs(cen[e[0]][1]-cen[e[1]][1]))
-        (x1, y1), (x2, y2) = cen[i_], cen[j_]
-        rg.insert(db.Box(um(min(x1, x2)-35), um(y1-35), um(max(x1, x2)+35), um(y1+35)))
-        rg.insert(db.Box(um(x2-35), um(min(y1, y2)-35), um(x2+35), um(max(y1, y2)+35)))
-        done.add(j_); rest.discard(j_)
-    isl_box[net] = rg.merged()
-claimed = db.Region(); man['island_straps'] = {}
-for net in sorted(isl_box, key=lambda n: isl_box[n].area()):
-    reg_ = (isl_box[net] - claimed.sized(um(3))) - (ring['VDD'] + ring['VSS']).sized(um(3))
-    claimed += reg_
-    for ln in ('Metal4', 'Metal5'):
-        piece = (straps[('VDD', ln)] & reg_).merged()
-        straps[('VDD', ln)] = (straps[('VDD', ln)] - reg_.sized(um(3))).merged()
-        straps[(net, ln)] = db.Region([p_ for p_ in piece.each() if p_.area() >= um(10.5)*um(20)])
-    bb_ = isl_box[net].bbox(); pieces_ = (straps[(net, 'Metal4')] + straps[(net, 'Metal5')]).merged().count()
-    man['island_straps'][net] = dict(box=[fu(bb_.left), fu(bb_.bottom), fu(bb_.right), fu(bb_.top)], area_mm2=round(reg_.area()/1e12, 3), pieces=pieces_,
-                                     m4_mm2=round(straps[(net, 'Metal4')].area()/1e12, 4), m5_mm2=round(straps[(net, 'Metal5')].area()/1e12, 4))
-GRID_NETS = ['VDD', 'VSS']+[n for n in man['island_straps'] if not (straps[(n, 'Metal4')].is_empty() and straps[(n, 'Metal5')].is_empty())]
-# staged blocks with declared grid ties (owner report: ties.VSS chan*): the VSS Metal5 strap in each Metal5-free channel is
-# carried onto its tab (the 2.5 um cut is closed there); grid VDD never ties to a block (its VDD is an island rail)
-man['tab_ties'] = []
-for n, v in C.STAGED.get(CHIP, {}).items():
-    if n not in man['blocks'] or not os.path.exists(R+v['report']): continue
-    rep = json.load(open(R+v['report'])); x0, y0 = man['blocks'][n]['bbox'][:2]
-    for tn, t in rep.get('ties', {}).get('VSS', {}).items():
-        if not tn.startswith(('chan', 'grid_tie')): continue      # channel tabs and top-edge landings (WT47)
-        tab = db.Region(db.Box(um(x0+t[0]), um(y0+t[2]-3.0), um(x0+t[1]), um(y0+t[3]+3.0)))
-        hit = raw_straps[('VSS', 'Metal5')] & tab
-        if not hit.is_empty():
+        if GRID_SWAP:
+            # swapped grid: the tie is a Metal5 run up the block's Metal5-free channel from the tab to the first horizontal
+            # VSS Metal5 strap above or below the block; the VDD rows it crosses give way 2 um round it
+            bx_ = man['blocks'][n]['bbox']
+            run_ = db.Region(db.Box(um(x0+t[0]), um(bx_[1]-PITCH), um(x0+t[1]), um(bx_[3]+PITCH))) - (blkmetal['Metal5'] - tab).sized(um(0))
+            run_ = (run_ - straps[('VDD', 'Metal5')].sized(um(2))).interacting(tab)      # never across a VDD row (plan-wired1 touch)
+            hit = run_ if not (run_ & straps[('VSS', 'Metal5')]).is_empty() else db.Region()
+            if not hit.is_empty():
+                straps[('VSS', 'Metal5')] = (straps[('VSS', 'Metal5')] + hit).merged()
+        else: hit = raw_straps[('VSS', 'Metal5')] & tab
+        if not hit.is_empty() and not GRID_SWAP:
             straps[('VSS', 'Metal5')] = (straps[('VSS', 'Metal5')] + hit).merged()
         man['tab_ties'].append(dict(inst=n, tab=tn, tied=not hit.is_empty(), at=[round(x0+t[0], 2), round(y0+t[2], 2)]))
 # the VSS ring gives way where a VDD strap crosses it on the same layer (the other layer stays continuous)
+# supply pads: Metal2 strips at the inner edge of every dvdd / dvss cell, extended into their ring; Metal3 + Via2/Via3 there
+stubs = {'VDD': db.Region(), 'VSS': db.Region()}
+rcache = {}
+for s, v in PADS['io'].items():
+    cn = v['cell']
+    if not cn.startswith(('gf180mcu_fd_io__dvdd', 'gf180mcu_fd_io__dvss')): continue
+    net = 'VDD' if 'dvdd' in cn else 'VSS'
+    c = next(ly.cell(i) for i in ly.cell('retained_provider_ring').each_child_cell() if ly.cell(i).name.split('$')[0] == cn.split('$')[0])
+    t = db.Trans.from_s(v['trans'])
+    edge = db.Region(c.begin_shapes_rec_touching(LI['Metal2'], db.Box(0, 349000, 75000, 350000))).merged() & db.Region(db.Box(-1000, 340000, 76000, 350000))
+    for poly in edge.transformed(t).each():
+        b = poly.bbox()
+        bx, by, BX, BY = b.left, b.bottom, b.right, b.top
+        d = um(C.IO_INNER+2*W_+G_+2)
+        if bx < um(500): BX = d
+        elif BX > um(C.DIE[2]-500): bx = um(C.DIE[2])-d
+        elif by < um(500): BY = d
+        else: by = um(C.DIE[3])-d
+        stubs[net].insert(db.Box(bx, by, BX, BY))
 metal = {}
 for net in GRID_NETS:
     for ln in ('Metal4', 'Metal5'):
@@ -452,6 +565,31 @@ for net in GRID_NETS:
         rg = rg - (blkmetal[ln] if ln == 'Metal5' else blk4)
         m_ = (rg + straps[(net, ln)]).merged()
         metal[(net, ln)] = m_.sized(-um(0.6)).sized(um(0.6)).merged()     # no piece narrower than 1.2 um (M4.1 / MT.1)
+# dead grid metal (coordinator 2026-11-27): strap pieces of VDD / VSS that reach the core ring through no chain of same-net
+# Metal4 / Metal5 overlaps (Via4 sits on every such overlap) are removed, so floating metal cannot hide real opens later
+man['grid_dead_mm2'] = {}
+for net in ('VDD', 'VSS'):
+    m4_, m5_ = metal[(net, 'Metal4')].merged(), metal[(net, 'Metal5')].merged()
+    # seed = ring metal under a supply-pad stub (pad-fed), not the geometric ring band: ring Metal4 fragments between
+    # crossing other-net straps touch the band but join nothing (fpw-8: 5 dead VSS hook slots on such fragments)
+    l4_ = m4_.interacting(stubs[net]); l5_ = m5_.overlapping(l4_)
+    while True:
+        n4_ = m4_.overlapping(l5_) + l4_; n5_ = m5_.overlapping(l4_) + l5_
+        n4_ = m4_.overlapping(n4_); n5_ = m5_.overlapping(n5_)
+        if n4_.count() == l4_.count() and n5_.count() == l5_.count(): break
+        l4_, l5_ = n4_, n5_
+    man['grid_dead_mm2'][net] = dict(Metal4=round((m4_ - l4_).area()/1e12, 4), Metal5=round((m5_ - l5_).area()/1e12, 4),
+                                     pieces=(m4_.count() - l4_.count()) + (m5_.count() - l5_.count()))
+    metal[(net, 'Metal4')], metal[(net, 'Metal5')] = l4_, l5_
+print('grid dead metal removed', man['grid_dead_mm2'])
+# self-check: grid metal of different nets must not touch on a layer (a VDD / VSS join in the drawn grid)
+man['grid_touch'] = []
+for ln in ('Metal4', 'Metal5'):
+    for a_, b_ in [(x, y) for i_, x in enumerate(GRID_NETS) for y in GRID_NETS[i_+1:]]:
+        t_ = metal[(a_, ln)].interacting(metal[(b_, ln)])
+        for p_ in (metal[(a_, ln)] & metal[(b_, ln)].sized(um(0.01))).each():
+            b0 = p_.bbox(); man['grid_touch'].append([ln, a_, b_, fu(b0.left), fu(b0.bottom), fu(b0.right), fu(b0.top)])
+if man['grid_touch']: print('GRID VDD/VSS TOUCH', len(man['grid_touch']), man['grid_touch'][:8])
 GCELL = 8400        # FastRoute gcell (dbu) of the route stage
 def via_fill(cell, lay, region, inset=0.5, single=False):
     vc = ly.cell('via_'+str(lay)) or ly.create_cell('via_'+str(lay))
@@ -487,27 +625,9 @@ for net in GRID_NETS:
 for net_, land_ in macro_vias:       # Via4 from the horizontal Metal5 straps onto the macro's own Metal4 stripes
     man['macro_supply'][net_]['via4'] = via_fill(pdn, VIA['Via4'], land_ & metal[(net_, 'Metal5')], inset=0.2)
     nvia += man['macro_supply'][net_]['via4']
-# supply pads: Metal2 strips at the inner edge of every dvdd / dvss cell, extended into their ring; Metal3 + Via2/Via3 there
-stubs = {'VDD': db.Region(), 'VSS': db.Region()}
-rcache = {}
-for s, v in PADS['io'].items():
-    cn = v['cell']
-    if not cn.startswith(('gf180mcu_fd_io__dvdd', 'gf180mcu_fd_io__dvss')): continue
-    net = 'VDD' if 'dvdd' in cn else 'VSS'
-    c = next(ly.cell(i) for i in ly.cell('retained_provider_ring').each_child_cell() if ly.cell(i).name.split('$')[0] == cn.split('$')[0])
-    t = db.Trans.from_s(v['trans'])
-    edge = db.Region(c.begin_shapes_rec_touching(LI['Metal2'], db.Box(0, 349000, 75000, 350000))).merged() & db.Region(db.Box(-1000, 340000, 76000, 350000))
-    for poly in edge.transformed(t).each():
-        b = poly.bbox()
-        bx, by, BX, BY = b.left, b.bottom, b.right, b.top
-        d = um(C.IO_INNER+2*W_+G_+2)
-        if bx < um(500): BX = d
-        elif BX > um(C.DIE[2]-500): bx = um(C.DIE[2])-d
-        elif by < um(500): BY = d
-        else: by = um(C.DIE[3])-d
-        stubs[net].insert(db.Box(bx, by, BX, BY))
 for net in ('VDD', 'VSS'):
     land = (stubs[net] & metal[(net, 'Metal4')]).merged()
+    land = land.sized(-um(0.5)).sized(um(0.5)).merged()      # no Metal3 sliver where a strap cut ends on the stub (M3.1, swapped grid)
     pdn.shapes(LI['Metal2']).insert(stubs[net]); pdn.shapes(LI['Metal3']).insert(land)
     nvia += via_fill(pdn, VIA['Via2'], land) + via_fill(pdn, VIA['Via3'], land)
     man[f'pad_stubs_{net}'] = stubs[net].count()
@@ -551,7 +671,7 @@ for net in GRID_NETS:
 live = {}
 for net in [n_ for n_ in GRID_NETS if n_ in ring]:
     m4_ = metal.get((net, 'Metal4'), db.Region()).merged(); m5_ = metal.get((net, 'Metal5'), db.Region()).merged()
-    seed = ring.get(net, db.Region())
+    seed = m4_.interacting(stubs[net])      # pad-fed ring metal (see the dead-metal pruning)
     # Metal4 and Metal5 count as joined only where their overlap is large enough for the Via4 lattice to place a cut
     # (a thin overlap gets none: two pt_rf VSS hooks landed on such an island, 2026-11-24)
     cx_ = (m4_ & m5_).merged().sized(-um(0.75)).sized(um(0.75))
@@ -565,6 +685,10 @@ for net in [n_ for n_ in GRID_NETS if n_ in ring]:
     man.setdefault('grid_floating', {})[net] = dict(m4=m4_.count()-keep4.count(), m5=m5_.count()-keep5.count(), m4_total=m4_.count(), m5_total=m5_.count(), m4_float_mm2=round((m4_-keep4).area()/1e12, 4), m5_float_mm2=round((m5_-keep5).area()/1e12, 4))
     man.setdefault('grid_floating_big', {})[net] = [[ln_, [fu(q.bbox().left), fu(q.bbox().bottom), fu(q.bbox().right), fu(q.bbox().top)], round(q.area()/1e6)] for ln_, r_ in (('Metal4', m4_-keep4), ('Metal5', m5_-keep5)) for q in r_.merged().each() if q.area() >= um(50)*um(50)]
 _blkreg = db.Region([db.Box(*[um(v) for v in b_['bbox']]) for n_, b_ in man['blocks'].items() if b_['master'] != 'decap']).merged()
+SLOT_CLEAN = os.environ.get('SLOT_CLEAN', '1' if CHIP == 'wired' else '0') == '1'
+_barreg = db.Region([p_ for bd_ in bars for p_ in bd_['region'].each()]).merged() if SLOT_CLEAN else db.Region()
+_rsvreg = db.Region([db.Box(*[um(v) for v in r_]) for n_, r_ in FP['reserves'].items() if n_ != 'd2h_strip' and not n_.startswith(('chan_', 'corridor', 'pocket'))]).merged() if SLOT_CLEAN else db.Region()      # blocking reserves (as place_lint)
+_oth4 = {n_: db.Region([p_ for o_ in GRID_NETS if o_ != n_ for p_ in metal.get((o_, 'Metal4'), db.Region()).each()]).merged() for n_ in GRID_NETS} if SLOT_CLEAN else {}
 slots = {}
 for net in GRID_NETS:
     lst = []
@@ -579,19 +703,224 @@ for net in GRID_NETS:
             cb = db.Box(a0, b.bottom, min(a0+um(20), b.right), b.top) if horiz else db.Box(b.left, a0, b.right, min(a0+um(20), b.top))
             if not _blkreg.interacting(db.Region(cb)).is_empty(): continue     # no slot over a block: the hook dropped into adc_q's own Metal4 (SEN_A), 2026-11-24
             if any(cb.contains(db.Point(um(ax), um(ay))) for ax, ay in C.HOOK_SLOT_AVOID.get(CHIP, [])): continue   # common.HOOK_SLOT_AVOID
+            if SLOT_CLEAN:
+                # SLOT_CLEAN (default on for pt_wired, fp-wired 2026-11-27): no slot within 3 um of an island bar (the hook's
+                # Via4 lands in the bar: fpw-3 VDD__HK56 / HK62 under the RAIL_wired_tx bar), and no Metal5 slot whose
+                # Metal4 below is mostly another grid net (no via access from below: fpw-3 VSS__HK278 over a VDD strap)
+                if not (_barreg & db.Region(cb).sized(um(3))).is_empty(): continue
+                if not (_rsvreg & db.Region(cb)).is_empty(): continue      # fpw-12: TMDS_N hook slot over wtx_tcoil_rsv (Metal1-3 blockage) -> Metal3 shorts
+                if ln == 'Metal5' and (db.Region(cb) & _oth4[net]).area() > 0.3*cb.area(): continue
             lst.append([ln, cb, False])
     slots[net] = lst
-PLATED = TRK.build(globals(), 'plates') if os.environ.get('PLATES', '1') == '1' else set()     # heavy supply pins: drawn plates to the grid (island_trunks.py, PDS-25)
+PLATED = TRK.build(globals(), 'plates') if os.environ.get('PLATES', '1') == '1' else set()     # heavy supply pins: drawn plates to the grid (island_trunks.py, PDS-25 / ASM-17)
+# grid MIM decap (coordinator 2026-11-29, power-delivery.md 5.1 'Grid MIM'; MIM option B, 2 fF/um2): units in the Metal4 gaps
+# between the grid straps over block outlines free of the block's own Metal4 / Metal5 / FuseTop. Each unit: a Metal4 island
+# (bottom plate, VSS) >= 1.2 um from all other Metal4 (MIMTM.1), joined to the VSS Metal5 rows it crosses by Via4 (bottom plate
+# only through the upper via, MIMTM.10); FuseTop 1.06 um inside the island (MIMTM.3), cut 0.4 um clear of those cuts (MIMTM.5),
+# joined to the VDD Metal5 rows by Via4 at 0.76 um pitch (MIMTM.9, 0.4 um FuseTop enclosure MIMTM.4); CAP_MK 117/5 = FuseTop
+# (MIMTM.7); <= 10 000 um2 per top and per bottom plate (MIMTM.8b / 11). One Metal4 gap in MIM_KEEP stays open for routing over
+# the block. Not over: no-route-over RF / LO blocks, spirals, MIM_EXCL (LO loop / reference), the macro, pad openings, hook slots,
+# bars, plates and trunks (all pt_pdn metal), booked reserves. MIM_GRID=1 turns it on (default off until mim_check and DRC pass).
+MIM_EXCL = {'pt_lo_lf', 'pt_lo_pfdcp', 'pt_lo_vtdet', 'pt_refbuf'}
+_hc = {}
+def _hascomp(cn_):
+    if cn_ not in _hc:
+        c_ = ly.cell(cn_); lc_ = ly.find_layer(22, 0)
+        _hc[cn_] = c_ is None or (lc_ is not None and not db.Region(c_.begin_shapes_rec(lc_)).is_empty())
+    return _hc[cn_]
+MIM_BOT = db.Region()      # grid MIM bottom plates: Metal4 router obstruction + 1.2 um (MIMTM.1)
+MIM_UNITS = []           # drawn units (shape refs), verified on the final geometry before the GDS is written
+man['grid_mim'] = dict(units=0, fusetop_um2=0.0, nF=0.0)
+if os.environ.get('MIM_GRID', '0') == '1' and GRID_SWAP:
+    _L4, _L5, _FT, _CM, _V4 = LI['Metal4'], LI['Metal5'], ly.layer(75, 0), ly.layer(117, 5), VIA['Via4']
+    _own = db.Region()
+    for i_ in top.each_inst():
+        if i_.cell.name in ('pt_pdn',): continue
+        for li_ in (_L4, _L5, _FT): _own += db.Region(i_.cell.begin_shapes_rec(li_)).transformed(i_.trans)
+    _own.merge()
+    _ok = db.Region()
+    for n_, b_ in man['blocks'].items():
+        ms_ = b_['master']
+        if ms_ in C.NO_OVER or ms_ in MIM_EXCL or ms_ == 'pt_digital_macro' or ms_.startswith(('pad_', 'prov', 'gf180')): continue
+        # G.MIMTM / MP.10 (DRM 16 appendix, review vet2-f A-3, coordinator 2026-11-29): no MIM over active analog circuitry;
+        # grid MIM only over decap arrays and metal-only blocks (no COMP in the cell)
+        if b_['kind'] != 'decap_array' and _hascomp(b_.get('cell', ms_)): continue
+        _ok += db.Region(db.Box(*[um(v) for v in b_['bbox']])).sized(-um(5))
+    _barsr = db.Region()
+    for bd_ in bars: _barsr += bd_['region']
+    _keep = (_own.sized(um(2)) + PAD_OPEN.sized(um(3)) + padreg.sized(um(5)) + noover
+             + db.Region([db.Box(*[um(v) for v in r_]) for n_, r_ in list(booked.items())+list(FP['reserves'].items()) if not n_.startswith(('chan_', 'corridor', 'pocket'))])
+             + db.Region([sl_[1] for lst_ in slots.values() for sl_ in lst_]).sized(um(6))
+             + _barsr.sized(um(3)) + (_LO['R'].sized(um(3)) if '_LO' in globals() else db.Region())).merged()      # not in the VDD_LO island (own MIM)
+    _ok = (_ok - _keep).merged()
+    _m4all = db.Region(pdn.begin_shapes_rec(_L4)).merged()
+    _isl = (_ok - _m4all.sized(um(1.2)) - blk4.sized(um(1.2))).merged().sized(-um(4)).sized(um(4))      # >= 8 um wide islands
+    # rows a unit may tie to: Metal5 of that net that still exists in pt_pdn and is live (flooded from the pad-fed stubs
+    # through Via4), so no plate ends up on a pruned or floating row piece (plan-rf21: 16 top / 15 bottom plates off-net)
+    import pdn_live as _PL
+    _m5p = db.Region(pdn.begin_shapes_rec(_L5)).merged()
+    _v4p = _PL.via4_region(ly, pdn, VIA['Via4'], ly.cell('via_'+str(VIA['Via4'])))
+    _live5 = {n__: _PL.live(_m4all, _m5p, _v4p, stubs[n__])[1] for n__ in ('VDD', 'VSS')}
+    _vss5 = metal.get(('VSS', 'Metal5'), db.Region()) & _live5['VSS']; _vdd5 = metal.get(('VDD', 'Metal5'), db.Region()) & _live5['VDD']
+    _gaps = sorted([p_ for p_ in _isl.each()], key=lambda p_: (p_.bbox().left, p_.bbox().bottom))
+    _MK = int(os.environ.get('MIM_KEEP', '3'))
+    _units = []
+    for k_, p_ in enumerate(_gaps):
+        if _MK and k_ % _MK == _MK - 1: continue                          # every MIM_KEEP-th gap stays free for over-block routing
+        bb_ = p_.bbox()
+        # split the island along its length so each bottom plate carries <= 9 000 um2 of FuseTop (MIMTM.11 / 8b)
+        w_ = min(bb_.width(), bb_.height()); horiz = bb_.width() > bb_.height()
+        seg = max(um(40), int(9.0e9 / max(w_ - um(2.12), um(1))))         # dbu^2: 9 000 um2 / FuseTop width
+        L0, L1 = (bb_.left, bb_.right) if horiz else (bb_.bottom, bb_.top)
+        a_ = L0
+        while a_ < L1:
+            b2_ = min(L1, a_ + seg)
+            cut_ = db.Box(a_, bb_.bottom, b2_ - um(1.4), bb_.top) if horiz else db.Box(bb_.left, a_, bb_.right, b2_ - um(1.4))
+            if b2_ >= L1: cut_ = db.Box(a_, bb_.bottom, b2_, bb_.top) if horiz else db.Box(bb_.left, a_, bb_.right, b2_)
+            for q_ in (db.Region(p_) & db.Region(cut_)).merged().each(): _units.append(db.Region(q_))      # one unit per connected piece
+            a_ = b2_
+    _ftall = db.Region(); _bot = db.Region(); nft_ = 0; _rec = []
+    for isl_ in _units:
+        if isl_.is_empty() or isl_.area() < um(10) * um(10): continue
+        vc_ = (isl_.sized(-um(0.4)) & _vss5.sized(-um(0.3)))                # Via4 field island -> VSS row (MIMTM.2 0.4 um enclosure)
+        if vc_.is_empty(): continue                                          # no VSS row over it: the bottom plate could not be tied
+        _neg_ = os.environ.get('MIM_NEG') == 'wrongtie' and not _rec      # must-fail control: this unit's top plate tied to VSS
+        ft_ = (isl_.sized(-um(1.06)) - (db.Region() if _neg_ else vc_.sized(um(0.4 + 0.13)))).merged()   # MIMTM.3 / MIMTM.5
+        ft_ = ft_.sized(-um(2.6)).sized(um(2.6))                             # >= 5.2 um wide pieces (MIMTM.8a 25 um2 minimum area)
+        ft_ = db.Region([q_ for q_ in ft_.each() if q_.area() >= um(5) * um(5)])
+        tc_ = (ft_.sized(-um(0.4)) & (_vss5 if _neg_ else _vdd5).sized(-um(0.3)))      # Via4 field FuseTop -> VDD row
+        ft_ = db.Region([q_ for q_ in ft_.each() if not (db.Region(q_) & tc_).is_empty()])      # every top plate tied to VDD
+        if ft_.is_empty(): continue
+        tc_ = tc_ & ft_.sized(-um(0.4))
+        def _cuts(reg_):
+            # one global 0.76 um lattice for every MIM cut field (V4.2a: per-trapezoid centred grids put cuts of neighbouring
+            # trapezoids closer than 0.26 um, preroute on plan-rf21: 451 V4.2a at MIM fields); a cut is kept when it lies
+            # inside one trapezoid of the field, duplicates at shared trapezoid edges are dropped
+            P_ = um(0.76); C_ = um(0.26); seen_ = set(); out_ = []
+            for q_ in reg_.merged().each():
+                for t_ in q_.decompose_trapezoids(1):
+                    b_ = t_.bbox()
+                    if b_.width() < C_ or b_.height() < C_: continue
+                    x_ = -(-b_.left // P_) * P_
+                    while x_ + C_ <= b_.right:
+                        y_ = -(-b_.bottom // P_) * P_
+                        while y_ + C_ <= b_.top:
+                            if (x_, y_) not in seen_: seen_.add((x_, y_)); out_.append(db.Box(x_, y_, x_ + C_, y_ + C_))
+                            y_ += P_
+                        x_ += P_
+            return out_
+        cv_ = _cuts(vc_)
+        # every top plate needs its own cut to the VDD row; every island at least one cut to the VSS row (plan-rf21: two
+        # islands whose VSS field held no cut on the 0.76 um grid floated)
+        ft_ = db.Region([q_ for q_ in ft_.each() if _cuts(tc_ & db.Region(q_))])
+        if not cv_ or ft_.is_empty(): continue
+        ct_ = _cuts(tc_ & ft_)
+        _rec.append((isl_, ft_, cv_, ct_, _neg_))
+    # verify every unit against the final FuseTop of the whole chip (other units and the blocks' own MIMs): its VSS cuts must
+    # not sit on any FuseTop (else a plain cut would land on a top plate), every top plate keeps a VDD cut. A unit that fails
+    # is dropped whole (plan-rf21: one island over bbfilter_i ended with no plain VSS cut)
+    _ftw = (db.Region([q_ for r_ in _rec for q_ in r_[1].each()]) + db.Region(top.begin_shapes_rec(_FT))).merged()
+    _drop = 0
+    for isl_, ft_, cv_, ct_, neg_ in _rec:
+        cvok_ = [b_ for b_ in cv_ if (_ftw & db.Region(b_.enlarged(um(0.4), um(0.4)))).is_empty()]
+        if neg_: cvok_ = list(cv_)          # the must-fail control bypasses the generator's own checks (mim_check must catch it)
+        if os.environ.get('MIM_DEBUG'):
+            _dx, _dy = [float(v) for v in os.environ['MIM_DEBUG'].split(',')]
+            if isl_.interacting(db.Region(db.Box(um(_dx)-1, um(_dy)-1, um(_dx)+1, um(_dy)+1))).count():
+                print('MIM_DEBUG island', isl_.bbox(), 'cv', len(cv_), 'cvok', len(cvok_), 'ct', len(ct_), 'ft', ft_.bbox(), 'first cv', cv_[:2])
+        if not cvok_ or not ct_: _drop += 1; continue
+        sh_ = [(_L4, pdn.shapes(_L4).insert(q_)) for q_ in isl_.each()]; _bot += isl_
+        for q_ in ft_.each(): sh_ += [(_FT, pdn.shapes(_FT).insert(q_)), (_CM, pdn.shapes(_CM).insert(q_))]; nft_ += 1
+        _ftall += ft_
+        sh_ += [(_V4, pdn.shapes(_V4).insert(b_)) for b_ in cvok_ + ct_]
+        MIM_UNITS.append(dict(isl=isl_, ft=ft_, shapes=sh_, neg=neg_))
+    MIM_BOT = _bot.merged()
+    # probe points for mim_check.py: a pad-fed ring point per net, and a VDD Metal4 x VSS Metal5 crossing without a cut
+    # (where NEG_V4SHORT plants a plain Via4 to prove the checks still see a short outside FuseTop)
+    _gp = {}
+    for net_ in ('VDD', 'VSS'):
+        st_ = stubs.get(net_, db.Region()) & metal.get((net_, 'Metal4'), db.Region())
+        if not st_.is_empty(): c_ = next(st_.each()).bbox().center(); _gp[net_] = ['Metal4', fu(c_.x), fu(c_.y)]
+    _x_ = (metal.get(('VDD', 'Metal4'), db.Region()) & metal.get(('VSS', 'Metal5'), db.Region())).sized(-um(1))
+    _x_ -= db.Region(pdn.begin_shapes_rec(_V4)).sized(um(1)); _x_ -= _ftall.sized(um(2))
+    if not _x_.is_empty(): c_ = next(_x_.each()).bbox().center(); _gp['cross_vdd4_vss5'] = [fu(c_.x), fu(c_.y)]
+    man['grid_probe'] = _gp
+    man['grid_mim'] = dict(units=nft_, dropped=_drop, islands=_bot.count(), fusetop_um2=round(_ftall.area() / 1e6, 1), nF=round(_ftall.area() / 1e6 * 2.0e-6, 3),
+                           excluded_masters=sorted(MIM_EXCL), keep_every=_MK)
+    print('grid MIM', man['grid_mim'])
+# slot liveness on the final pdn geometry (2026-11-27, fpw-8: 5 VSS slots and the PD tie slot on row pieces cut off after
+# slot selection): Metal4 / Metal5 pieces of pt_pdn joined through its Via4 cuts to the ring of the same net; a slot on no
+# live piece of its net is never used for a hook or a direct tie
+def _snap(tag_):
+    if os.environ.get('PDN_SNAP') != '1': return
+    r_ = db.Region(pdn.begin_shapes_rec(LI['Metal4'])); rm_ = r_.merged()
+    print(f'PDN_SNAP {tag_:28s} M4 shapes {r_.count():7d} merged polys {rm_.count():6d} area {rm_.area()/1e6:12.1f} um2')
+_snap('after MIM')
+_m4f = db.Region(pdn.begin_shapes_rec(LI['Metal4'])).merged(); _m5f = db.Region(pdn.begin_shapes_rec(LI['Metal5'])).merged()
+_v4c = ly.cell('via_'+str(VIA['Via4']))
+import pdn_live as PL
+_v4f = PL.via4_region(ly, pdn, VIA['Via4'], _v4c)      # array outlines + plain cuts (pdn_live)
+man['dead_slots'] = []; _live_all = {}; _live_net = {}
+for net in [n_ for n_ in ('VDD', 'VSS') if n_ in slots and n_ in ring]:
+    k4_, k5_ = PL.live(_m4f, _m5f, _v4f, stubs[net])
+    lv_ = {'Metal4': k4_, 'Metal5': k5_}; _live_net[net] = lv_; _live_all.setdefault('Metal4', db.Region()).insert(k4_); _live_all.setdefault('Metal5', db.Region()).insert(k5_)
+    for sl in slots[net]:
+        if not sl[2] and (lv_[sl[0]] & db.Region(sl[1])).area() < sl[1].area() * 0.9:
+            sl[2] = True; man['dead_slots'].append([net, sl[0], fu(sl[1].left), fu(sl[1].bottom), fu(sl[1].right), fu(sl[1].top)])
+if man['dead_slots']: print('dead hook slots skipped', len(man['dead_slots']))
+# loud check (place_lint dead_piece_pins): a block VDD / VSS pin on grid metal joined to no ring
+_dead = {ln_: (_m4f if ln_ == 'Metal4' else _m5f) - _live_all.get(ln_, db.Region()) for ln_ in ('Metal4', 'Metal5')}
+man['dead_piece_pins'] = []
+for net_ in ('VDD', 'VSS'):
+    for n_, p_ in nets.get(net_, []):
+        if n_ not in man['blocks']: continue
+        for ln_, b_ in pin_shapes_die0(n_, p_):
+            if ln_ in _dead and not (_dead[ln_] & db.Region(b_)).is_empty():
+                man['dead_piece_pins'].append([n_, p_, net_, ln_, fu(b_.left), fu(b_.bottom)]); break
+if man['dead_piece_pins']: print('BLOCK SUPPLY PINS ON DEAD GRID METAL', len(man['dead_piece_pins']), man['dead_piece_pins'][:6])
+_snap('after liveness')
 hook_pins = {}; man['digital_ties_not_hooked'] = 0
+# plates are net-specific obstructions (coordinator 2026-11-28, HK47 / HK48 on t18-h2.5): a hook slot of one net may not lie
+# within spacing + 0.1 um of another net's drawn plate on its own layer, nor over / under such a plate on the adjacent layer
+# (the hook must drop a via through that layer). Such slots are taken out before the hooks pick theirs.
+_plr = {}
+for _k, _v in man.get('grid_plates', {}).items():
+    for _ln, _bl in _v.get('boxes', {}).items():
+        _r = _plr.setdefault((_v['net'], _ln), db.Region())
+        for b in _bl: _r.insert(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
+for _bd in bars:      # island bars / trunks are drawn rail metal of their own net too (agent 2 review)
+    _plr[(_bd['net'], 'Metal5')] = _plr.get((_bd['net'], 'Metal5'), db.Region()) + _bd['region']; _plr[(_bd['net'], 'Metal4')] = _plr.get((_bd['net'], 'Metal4'), db.Region()) + _bd['m4']
+for _tn, _t4 in TRK.TRUNK_M4.items(): _plr[(_tn, 'Metal4')] = _plr.get((_tn, 'Metal4'), db.Region()) + _t4
+man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
+# blocks' own Via4 (+0.52 um = V4.2a 0.26 spacing + one cut): direct-landing cuts keep clear of them (preroute plan-rf21/22:
+# 96 V4.2a at isw_conv, our landing cuts on the 0.62 um lattice beside the block's own Via4 on its lattice)
+_blkv4 = db.Region()
+for _i in top.each_inst():
+    if _i.cell.name in ('pt_pdn', 'pt_top_wiring', 'pt_direct_land', 'pt_island_bar', 'pt_antdiode', 'pt_antdiode_s'): continue
+    _blkv4 += db.Region(_i.cell.begin_shapes_rec(VIA['Via4'])).transformed(_i.trans)
+_blkv4k = _blkv4.merged().sized(um(0.52))
+# hook slots on / next to another net's plate or bar (tool/supply-hookup ad57dc59, v0 take): every hook path down crosses it
+# (plan-rf25e DRT: VSS__HK276 / HK221, VDD__HK84 shorts into pdn) - those slots are taken out of the hook pool
+_plr = {}
+for _k, _v in man.get('grid_plates', {}).items():
+    for _ln, _bl in (_v.get('boxes') or {}).items():
+        _r = _plr.setdefault((_v['net'], _ln), db.Region())
+        for b_ in _bl: _r.insert(db.Box(um(b_[0]), um(b_[1]), um(b_[2]), um(b_[3])))
+for _bd in bars:
+    _plr[(_bd['net'], 'Metal5')] = _plr.get((_bd['net'], 'Metal5'), db.Region()) + _bd['region']; _plr[(_bd['net'], 'Metal4')] = _plr.get((_bd['net'], 'Metal4'), db.Region()) + _bd['m4']
+for _rn, _rr in ring.items():      # the core ring of the other net too (plan-rf25i: VSS__HK221 slot against the VDD ring at y 4726)
+    for _ln in ('Metal4', 'Metal5'): _plr[(_rn, _ln)] = _plr.get((_rn, _ln), db.Region()) + _rr
+man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0
 for net in GRID_NETS:
     for n, p in nets.get(net, []):
         if net != 'VDD' and net != 'VSS' and man['blocks'].get(n, {}).get('master') == 'decap': continue
         if n in man['blocks'] and man['blocks'][n]['master'] == 'decap': continue
-        if n == 'digital': man['digital_ties_not_hooked'] += 1; continue      # tie-offs belong inside the macro (tie cells)
+        if n == 'digital' and not C.KH_CONN: man['digital_ties_not_hooked'] += 1; continue      # pre-KH: tie-offs left to the macro
+        if n == 'digital': man['digital_ties_not_hooked'] += 1      # KH_CONN: macro inputs the conn ties to VDD / VSS: hooked at the top level (coordinator ruling 2026-11-26; the macro pins stay as hardened)
         if (n, p, net) in PLATED: continue      # plated (island_trunks._plates)
-        if n in PADS['pads']: continue      # pad-family supply pins land on the provider ring rails (DVDD / VSS bands), not on the grid
+        if n in PADS['pads'] and n not in C.PAD_HOOK.get(CHIP, ()) and (n, p) not in C.PAD_HOOK.get(CHIP, ()): continue      # pad-family supply pins land on the provider ring rails (DVDD / VSS bands), not on the grid; common.PAD_HOOK: pads whose supply pins do not reach the rails are hooked
         sh = pin_shapes_die(n, p)
         if not sh:
             if n in man['blocks'] or n in PADS['pads']: man['unconnectable'].append(dict(inst=n, pin=p, net=net, why='no pin shape (label) in the abstract'))
@@ -610,8 +939,9 @@ for net in GRID_NETS:
                 # VSS open, 2026-11-24); same-layer overlaps are hooked like any other pin (an abstract pin rectangle can be
                 # larger than its metal)
                 if pl == 'Metal4' and sl_ == 'Metal5':
-                    if ov.sized(-um(0.4)).area() >= um(1.24)*um(1.24): direct += via_fill(dland, VIA["Via4"], ov, inset=0.4)
-                    elif min(pb.width(), pb.height()) >= um(0.46): direct += via_fill(dland, VIA["Via4"], ov, inset=0.1, single=True)   # thin pin strip under the strap (atb cells): a row of cuts
+                    ovc = ov - _blkv4k
+                    if ovc.sized(-um(0.4)).area() >= um(1.24)*um(1.24): direct += via_fill(dland, VIA["Via4"], ovc, inset=0.4)
+                    elif min(pb.width(), pb.height()) >= um(0.46): direct += via_fill(dland, VIA["Via4"], ovc, inset=0.1, single=True)   # thin pin strip under the strap (atb cells): a row of cuts
         if direct >= 4:
             man.setdefault('direct_landings', []).append(dict(net=net, inst=n, pin=p, via4=direct)); continue
         c = sh[0][1].center(); best = None
@@ -629,11 +959,131 @@ for net in GRID_NETS:
         d, sl = best; sl[2] = True; ln, cb = sl[0], sl[1]
         hn = f'HK{k}'; k += 1; hook_pins[hn] = (ln, cb, net)
         man['hooks'].append(dict(net=f'{net}__{hn}', inst=n, pin=p, layer=ln, piece=[fu(cb.left), fu(cb.bottom), fu(cb.right), fu(cb.top)], dist_um=round(fu(d), 1)))
+# provider pad ties (KH-1, pt_provider_io.sv via chips/provider_io): the core pins a pad cell ties to VDD (IE / PU / PD / CS /
+# PDRV of the model) or VSS (A / OE / SL / ...) join one hook net per cell and polarity, to the nearest free grid slot
+_snap('after hooks/direct lands')
+# decap hookup (decap_blk.py): Via3 from each decap cell's Metal3 rail bars onto the live grid Metal4 of the same net
+# (flood-live, pdn_live), clear of other-net Metal4 and of MIM bottom plates (MIMTM.10: a bottom plate is reached only
+# from above). Every decap cell needs >= 4 cuts per net, else DECAP UNHOOKED (place_lint gate)
+man['decap_hookup'] = {}; _dbad = []
+_pdn_m4 = db.Region(pdn.begin_shapes_rec(LI['Metal4'])).merged()
+for n_, b_ in man['blocks'].items():
+    if b_['kind'] != 'decap_array': continue
+    if '_LO' in globals() and n_ == C.LO_ISLAND.get(CHIP, {}).get('decap'): continue      # hooked onto the VDD_LO island straps below
+    t_ = db.Trans.from_s(b_['trans']); got_ = {}
+    for net_, rs_ in DCELLS[b_['cell']][1].items():
+        bars_ = db.Region([t_*db.Box(*[um(v) for v in r_]) for l_, r_ in rs_])
+        land_ = bars_ & _live_net.get(net_, {}).get('Metal4', db.Region())
+        for on_ in GRID_NETS:
+            if on_ != net_: land_ -= metal.get((on_, 'Metal4'), db.Region()).sized(um(1))
+        land_ -= MIM_BOT.sized(um(0.5))
+        got_[net_] = via_fill(dland, VIA['Via3'], land_, inset=0.2, single=True) if not land_.is_empty() else 0      # single: a centred row on the 0.9 um edge bars (plan-rf25m LVS: edge rails had no cut, 2 of 3 rows per cell floated)
+        if got_[net_] < 4:
+            # no same-net grid Metal4 over the cell (straps cut round a neighbour, plan-rf25 decap_tile_13 / _15 VDD): a Metal4
+            # landing pad under the live same-net Metal5 row, Via3 down to the bar and Via4 up to the row, clear of all other Metal4
+            l5_ = (bars_ & _live_net.get(net_, {}).get('Metal5', db.Region())) - _pdn_m4.sized(um(1.5)) - MIM_BOT.sized(um(1.5))
+            for on_ in GRID_NETS:
+                if on_ != net_: l5_ -= metal.get((on_, 'Metal5'), db.Region()).sized(um(1))
+            l5_ = l5_.merged().sized(-um(0.1)).sized(um(0.1))
+            if not l5_.is_empty():
+                dland.shapes(LI['Metal4']).insert(l5_)
+                n3_ = via_fill(dland, VIA['Via3'], l5_, inset=0.3); n4_ = via_fill(dland, VIA['Via4'], l5_ - _blkv4k, inset=0.3)
+                got_[net_] += min(n3_, n4_); got_[net_ + '_via5row'] = [n3_, n4_]
+    man['decap_hookup'][n_] = got_
+    if min(v_ for k_, v_ in got_.items() if k_ in ('VDD', 'VSS')) < 4: _dbad.append([n_, got_])
+man['decap_unhooked'] = _dbad
+man['decap_pF'] = round(sum(DCELLS[b_['cell']][2]['mos_pF'] for b_ in man['blocks'].values() if b_['kind'] == 'decap_array'), 1)
+print(f"DECAP {sum(1 for b_ in man['blocks'].values() if b_['kind'] == 'decap_array')} cells, MOS {man['decap_pF']} pF; unhooked {len(_dbad)}", _dbad[:6])
+def io_pin_shapes(site, p):
+    v = PADS['io'][site]; info = MJ.get(macro_of_io.get(site, ''), {}); o = info.get('origin', [0, 0]); t = RING_T*db.Trans.from_s(v['trans'])
+    return [(ln, t*db.Box(um(r[0]+o[0]), um(r[1]+o[1]), um(r[2]+o[0]), um(r[3]+o[1]))) for ln, r in info.get('pins', {}).get(p, [])]
+RING_T = next((i.trans for i in top.each_inst() if i.cell.name == 'retained_provider_ring'), db.Trans())
+_cm = {c_[0]: c_[1] for c_ in comps}; macro_of_io = {s_: _cm[nm_] for s_, nm_ in iomap.items()}
+man['io_ties'] = []
+for r_ in PSITES:
+    if r_['site'] not in iomap: continue
+    for net in ('VDD', 'VSS'):
+        tp_ = [p_ for p_, n_ in r_['pins'].items() if n_ == net and p_ in C.PIO.CORE[r_['cell']]]
+        if not tp_: continue
+        sh_ = [(p_, io_pin_shapes(r_['site'], p_)) for p_ in tp_]
+        miss_ = [p_ for p_, x_ in sh_ if not x_]
+        for p_ in miss_: man['unconnectable'].append(dict(inst=iomap[r_['site']], pin=p_, net=net, why='provider tie pin not in the abstract'))
+        sh_ = [(p_, x_) for p_, x_ in sh_ if x_]
+        if not sh_: continue
+        c = db.Region([x_[0][1] for p_, x_ in sh_]).bbox().center(); best = None
+        for sl in slots[net]:
+            if sl[2]: continue
+            b = sl[1]; d = max(b.left-c.x, c.x-b.right, 0)+max(b.bottom-c.y, c.y-b.top, 0)
+            if best is None or d < best[0]: best = (d, sl)
+        if best is None: man['unconnectable'] += [dict(inst=iomap[r_['site']], pin=p_, net=net, why='no free strap slot') for p_, x_ in sh_]; continue
+        d, sl = best; sl[2] = True; ln, cb = sl[0], sl[1]
+        io_ = iomap[r_['site']]
+        if (io_, sh_[0][0]) in C.PAD_DIRECT_TIE.get(CHIP, ()) and len(sh_) == 1:
+            # drawn tie (common.PAD_DIRECT_TIE): the pin strip carried out of the cell on Metal2 to the strap slot, Via2 /
+            # Via3 (/ Via4) stack onto it; the router never has to reach a pin 20 um inside the pad cell (DRT, 2026-11-27)
+            pb_ = max((b_ for l_, b_ in sh_[0][1] if l_ == 'Metal2'), key=lambda b_: max(b_.width(), b_.height()))
+            horiz_ = pb_.width() >= pb_.height(); tc_ = cb.center(); hw_ = um(0.3)
+            if horiz_:
+                end_ = pb_.left if abs(pb_.left - tc_.x) < abs(pb_.right - tc_.x) else pb_.right; y_ = pb_.center().y
+                m2_ = db.Box(min(end_, tc_.x) - um(1.5), y_ - hw_, max(end_, tc_.x) + um(1.5), y_ + hw_)
+                # Metal2 jog along the slot to its centre when the pin row is outside it (fpw-9: stacks landed beside the slot)
+                dland.shapes(LI['Metal2']).insert(db.Box(tc_.x - hw_, min(y_, tc_.y) - hw_, tc_.x + hw_, max(y_, tc_.y) + hw_))
+                land_ = db.Box(tc_.x - um(1.5), tc_.y - um(1.5), tc_.x + um(1.5), tc_.y + um(1.5))
+            else:
+                end_ = pb_.bottom if abs(pb_.bottom - tc_.y) < abs(pb_.top - tc_.y) else pb_.top; x_ = pb_.center().x
+                m2_ = db.Box(x_ - hw_, min(end_, tc_.y) - um(1.5), x_ + hw_, max(end_, tc_.y) + um(1.5))
+                dland.shapes(LI['Metal2']).insert(db.Box(min(x_, tc_.x) - hw_, tc_.y - hw_, max(x_, tc_.x) + hw_, tc_.y + hw_))
+                land_ = db.Box(tc_.x - um(1.5), tc_.y - um(1.5), tc_.x + um(1.5), tc_.y + um(1.5))
+            land_ = land_ & cb      # the landing always sits inside the slot (centre), so the Via3 lands on the slot metal
+            dland.shapes(LI['Metal2']).insert(m2_); dland.shapes(LI['Metal2']).insert(land_); dland.shapes(LI['Metal3']).insert(land_)
+            nv_ = via_fill(dland, VIA['Via2'], db.Region(land_), inset=0.3) + via_fill(dland, VIA['Via3'], db.Region(land_), inset=0.3)
+            if ln == 'Metal5': dland.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(dland, VIA['Via4'], db.Region(land_) - _blkv4k, inset=0.3)
+            man.setdefault('io_direct_ties', []).append(dict(inst=io_, pin=sh_[0][0], net=net, slot=[fu(cb.left), fu(cb.bottom), fu(cb.right), fu(cb.top)], vias=nv_))
+            man['io_ties'].append(dict(site=r_['site'], cell=r_['cell'], net=net, pins=[sh_[0][0]], direct=True)); continue
+        hn = f'HK{k}'; k += 1; hook_pins[hn] = (ln, cb, net)
+        man['hooks'].append(dict(net=f'{net}__{hn}', inst=io_, pin=sh_[0][0], more=[[io_, p_] for p_, x_ in sh_[1:]], layer=ln,
+                                 piece=[fu(cb.left), fu(cb.bottom), fu(cb.right), fu(cb.top)], dist_um=round(fu(d), 1)))
+        man['io_ties'].append(dict(site=r_['site'], cell=r_['cell'], net=net, pins=[p_ for p_, x_ in sh_]))
+_snap('after io ties')
 barcell = ly.create_cell('pt_island_bar') if bars else None
+def _slots(cell_, reg_):
+    # Metal5 slotting (DRM 14.7.3.6 / MSLOT5.1-.9, review vet2-f A-7): slot marks Metal5_Slot 81/3, 2 x 20 um along the bar's
+    # long axis (current direction), 12 um apart along it (pitch 32) and across (pitch 14), alternate columns offset by 16
+    # (staggered), >= 10 um inside the metal (MSLOT.5), >= 0.2 um off Via4 (MSLOT.8), >= 5 um off pads / MIM bottom plates
+    # under FuseTop (MSLOT.9); only where the metal is wider than 28 um (sized -14 / +14), so no 30 um solid square is left
+    wide_ = reg_.sized(-um(14)).sized(um(14))
+    if wide_.is_empty(): return 0
+    bb_ = reg_.bbox(); vert_ = bb_.height() >= bb_.width()
+    _sv4 = top.begin_shapes_rec(VIA['Via4']); _sv4.region = reg_.bbox()      # every Via4 under the bar (MSLOT5.8: blocks' and grid cuts too)
+    v4_ = (db.Region(cell_.begin_shapes_rec(VIA['Via4'])) + db.Region(_sv4)).merged().sized(um(0.2))
+    ft_ = db.Region(top.begin_shapes_rec(ly.layer(75, 0))); dont_ = ((db.Region(top.begin_shapes_rec(LI['Metal4'])) & ft_).sized(um(5)) + db.Region(top.begin_shapes_rec(ly.layer(37, 0)))).sized(um(5))
+    inner_ = reg_.sized(-um(10)); sl_ = ly.layer(81, 3); n_ = 0
+    LA, LX = (um(32), um(14))
+    A0, A1 = (bb_.bottom, bb_.top) if vert_ else (bb_.left, bb_.right)
+    X0, X1 = (bb_.left, bb_.right) if vert_ else (bb_.bottom, bb_.top)
+    # columns / rows spread evenly between the 10 um edge margins (plan-rf25e MSLOT5.1: a 36 um unslotted strip at the far edge
+    # of the even-pitch lattice): column pitch <= 14 um (>= 12: slot space 10 + width 2), row pitch 30-32 um (slot space >= 10)
+    spread = lambda a0, a1, pmax, pmin: [a0] if a1 <= a0 else [a0 + (a1 - a0) * i // n for i in range(n + 1)] if False else \
+        (lambda n: [a0 + (a1 - a0) * i // n for i in range(n + 1)])(max(1, min(-(-(a1 - a0) // pmax), (a1 - a0) // pmin)))
+    cols = spread(X0 + um(10), X1 - um(12), um(14), um(12))
+    rows = spread(A0 + um(10), A1 - um(30), um(32), um(30))
+    for k_, x_ in enumerate(cols):
+        x_ = x_ // 5 * 5
+        rr_ = rows if k_ % 2 == 0 else [r + (rows[1] - rows[0]) // 2 for r in rows[:-1]] if len(rows) > 1 else rows
+        for a_ in rr_:
+            a_ = a_ // 5 * 5
+            b_ = db.Box(x_, a_, x_ + um(2), a_ + um(20)) if vert_ else db.Box(a_, x_, a_ + um(20), x_ + um(2))
+            r_ = db.Region(b_)
+            if (r_ - inner_).is_empty() and not (r_ & wide_).is_empty() and (r_ & v4_).is_empty() and (r_ & dont_).is_empty():
+                cell_.shapes(sl_).insert(b_); n_ += 1
+    return n_
 man['island_bars'] = []
+# BAR_VIA_KEEP (default on for pt_wired, fp-wired 2026-11-28): bar Via4 never within 0.36 um of an existing Via4 (blocks, grid):
+# fpw-14 drc_main V4.1 604 / V4.2a 713 where bar cuts overlapped pt_wiredtx8's own Via4 under its Metal5 ties
+_v4keep = db.Region(top.begin_shapes_rec(VIA['Via4'])).sized(um(0.36)) if bars and os.environ.get('BAR_VIA_KEEP', '1' if CHIP == 'wired' else '0') == '1' else db.Region()
 for bd in bars:
     barcell.shapes(LI['Metal5']).insert(bd['region']); barcell.shapes(LI['Metal4']).insert(bd['m4'])
-    nv = via_fill(barcell, VIA['Via4'], bd['m4'] & bd['region'], inset=0.5) if not bd['m4'].is_empty() else 0
+    nv = via_fill(barcell, VIA['Via4'], (bd['m4'] & bd['region']) - _v4keep, inset=0.5) if not bd['m4'].is_empty() else 0
     if bd.get('tie_vias') and bd['tie_vias'][0] in man['blocks']:
         st_ = C.STAGED.get(CHIP, {}).get(bd['tie_vias'][0], {}); rp_ = R+st_.get('report', '')
         if os.path.isfile(rp_):
@@ -641,48 +1091,134 @@ for bd in bars:
             for tn_ in bd['tie_vias'][1]:
                 if tn_ in ties_:
                     t_ = ties_[tn_]; land_ = bd['m4'] & db.Region(db.Box(um(bx_+t_[0]), um(by_+t_[2]), um(bx_+t_[1]), um(by_+t_[3])))
-                    nv += via_fill(barcell, VIA['Via4'], land_, inset=0.4)
+                    nv += via_fill(barcell, VIA['Via4'], land_ - _v4keep, inset=0.4)
     for i_, p_ in bd['vias']:
         for ln, b in pin_shapes_die(i_, p_):
             land = db.Region(b) & bd['region']
-            if ln == 'Metal4' and not bd.get('merged'): nv += via_fill(barcell, VIA['Via4'], land, inset=0.3)
-    man['island_bars'].append(dict(net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
+            if ln == 'Metal4' and not bd.get('merged'): nv += via_fill(barcell, VIA['Via4'], land - _v4keep, inset=0.3)
+    if bd.get('lo_island') and C.LO_ISLAND[CHIP].get('expose'):
+        # the router reaches the island only at its exposed corner (plan-rf25: pin access on the whole 0.4 mm2 row set ended
+        # in 'bad numeric conversion: positive overflow'); the rest of the rows is an obstruction like the grid
+        bd['pin_region'] = (bd['region'] & db.Region(db.Box(*[um(v) for v in C.LO_ISLAND[CHIP]['expose']]))).merged()
+    nsl_ = 0 if bd.get('lo_island') else _slots(barcell, bd['region'])      # island rows are 27 um wide (no slots)
+    man['island_bars'].append(dict(slots=nsl_, net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
                                    bbox=[fu(v) for v in (bd['region'].bbox().left, bd['region'].bbox().bottom, bd['region'].bbox().right, bd['region'].bbox().top)]))
+# drawn straps (common.DRAWN_STRAPS, fp-wired 2026-11-28): a short wide Metal5 strap joins two pins of one net, with a Via4
+# array onto a Metal4 end; drawn into the bar cell (so it is in the pdn obstruction), and the first end leaves the routed net
+# (pt_wired WRX-24: usb_gndsw.TERM_VCM to pad_usb.TERM_VCM <= 0.2 ohm)
+man['drawn_straps'] = []
+STRAP_DROP = set()
+for st_ in C.DRAWN_STRAPS.get(CHIP, []):
+    (ia_, pa_), (ib_, pb_) = st_['a'], st_['b']
+    A_ = pin_shapes_die(ia_, pa_); B_ = pin_shapes_die(ib_, pb_)
+    if not A_ or not B_ or barcell is None: man['drawn_straps'].append(dict(st_, error='pin missing')); continue
+    ra_ = db.Region([b for l, b in A_]).bbox(); rb_ = db.Region([b for l, b in B_]).bbox()
+    y0_, y1_ = max(ra_.bottom, rb_.bottom), min(ra_.top, rb_.top)
+    if y1_ - y0_ < um(2.0): man['drawn_straps'].append(dict(st_, error='pins do not overlap in y')); continue
+    sb_ = db.Box(min(ra_.left, rb_.left), y0_, max(ra_.right, rb_.right), y1_)
+    barcell.shapes(LI['Metal5']).insert(sb_)
+    nv_ = 0
+    for l_, b_ in B_ + A_:
+        if l_ == 'Metal4':
+            land_ = db.Region(b_) & db.Region(sb_); barcell.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(barcell, VIA['Via4'], land_, inset=0.3)
+    w_ = fu(sb_.height()); L_ = fu(sb_.width()); R_ = 0.04*L_/max(w_, 1e-3)
+    STRAP_DROP.add((ia_, pa_))
+    man['drawn_straps'].append(dict(net=st_['net'], box=[fu(sb_.left), fu(sb_.bottom), fu(sb_.right), fu(sb_.top)], via4=nv_, r_ohm_m5=round(R_, 4)))
+print('drawn straps', man['drawn_straps'])
+LO_STRAPS = LOI.draw(globals(), barcell) if barcell else None
+if LO_STRAPS:
+    # the island's decap block: Via3 from its rail bars onto the island straps of the same net (VDD pin = the island net)
+    _cfg = C.LO_ISLAND[CHIP]; n_ = _cfg['decap']
+    if n_ in man['blocks'] and man['blocks'][n_]['kind'] == 'decap_array':
+        b_ = man['blocks'][n_]; t_ = db.Trans.from_s(b_['trans']); got_ = {}
+        for p_, rs_ in DCELLS[b_['cell']][1].items():
+            tgt_ = LO_STRAPS[_cfg['net'] if p_ == 'VDD' else 'VSS']
+            land_ = db.Region([t_*db.Box(*[um(v) for v in r_]) for l_, r_ in rs_]) & tgt_
+            got_[p_] = via_fill(barcell, VIA['Via3'], land_, inset=0.2, single=True) if not land_.is_empty() else 0
+        man['decap_hookup'][n_] = got_
+        if min(got_.values()) < 4: man['decap_unhooked'].append([n_, got_])
+    else: man['decap_unhooked'].append([n_, 'island decap block not placed'])
+    MIM_BOT = (MIM_BOT + _LO['bot']).merged()
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))
 # grid LEF: hook pieces are pins, everything else of the grid is an obstruction
+_snap('after island bars')
 Lp = ['MACRO pt_pdn', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', '  FOREIGN pt_pdn 0 0 ;', f'  SIZE {C.DIE[2]:.3f} BY {C.DIE[3]:.3f} ;', '  SYMMETRY X Y ;']
+# HOOK_DUAL (default on for pt_wired, fp-wired 2026-11-27): a Metal5 hook slot over same-net Metal4 (ring, crossings) is a
+# pin on Metal4 too (1 um inside the slot, opened in the Metal4 obstruction); the Metal4 under it is drawn and joined by
+# the grid's Via4 array, so the router lands on Metal4 instead of putting a Via4 off the slot (fpw-2: 20 Metal5 shorts)
+HOOK_DUAL = os.environ.get('HOOK_DUAL', '1') == '1'      # on for both chips (plan-rf6: 40+ ring hook shorts without it)
+dual4 = {}
 for hn, (ln, cb, net) in hook_pins.items():
-    Lp += [f'  PIN {hn}', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    PORT', f'      LAYER {ln} ; RECT {fu(cb.left):.3f} {fu(cb.bottom):.3f} {fu(cb.right):.3f} {fu(cb.top):.3f} ;', '    END', f'  END {hn}']
+    if HOOK_DUAL and ln == 'Metal5' and (net, 'Metal4') in metal:
+        r4_ = (db.Region(cb).sized(-um(1.0)) & metal[(net, 'Metal4')]).merged()
+        r4_ = db.Region([p_ for p_ in r4_.each() if min(p_.bbox().width(), p_.bbox().height()) >= um(2.0)])
+        if not r4_.is_empty(): dual4[hn] = r4_
+# hook pin shapes keep 0.6 um off the grid's own Via4 cuts: the router waives the pdn Via4 obstruction inside a pin it
+# connects to and dropped its access cut into the grid's array (plan-rf13 V4.1 x4 at 2962, 4714, a ring hook slot). The
+# carved-out slot metal stays an obstruction; a pin with no usable piece left (min side 1 um) keeps its full shape
+_v4o = (_v4f + (PL.via4_region(ly, barcell, VIA['Via4'], _v4c) if barcell else db.Region())).merged()
+_v4k = _v4o.sized(um(0.6)); pin_sh = {}; man['hook_pins_carved'] = 0
+def _carve(reg_):
+    r_ = (reg_ - _v4k).merged().sized(-um(0.5)).sized(um(0.5)) & reg_      # opening: no piece narrower than 1 um (plan-rf16
+    return r_ if not r_.is_empty() else reg_                               # HK339: 0.2 / 0.3 um slivers, no access point)
+for hn, (ln, cb, net) in hook_pins.items():
+    sh_ = {ln: _carve(db.Region(cb))}
+    if hn in dual4: sh_['Metal4'] = _carve(dual4[hn])
+    if any((sh_[l_] ^ (db.Region(cb) if l_ == ln else dual4[hn])).area() > 0 for l_ in sh_): man['hook_pins_carved'] += 1
+    pin_sh[hn] = sh_
+    Lp += [f'  PIN {hn}', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    PORT']
+    for l_, r_ in sh_.items():
+        for p_ in r_.each():
+            for tz in p_.decompose_trapezoids(1):
+                b = tz.bbox(); Lp.append(f'      LAYER {l_} ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
+    Lp += ['    END', f'  END {hn}']
+_pins_on = lambda l_: db.Region([q_ for sh_ in pin_sh.values() if l_ in sh_ for q_ in sh_[l_].each()])
 # exposed bars (ISLAND_BARS expose=True): the bar's Metal5 is a pin of its rail net; the switch VISL pins under it leave the
 # routed net (the bar joins them by Via4), so the router never digs into the switch for VISL (RAIL_rf_tx-VDD, 2026-11-24)
 bar_pins = {}
+BAR_NOHALO = os.environ.get('BAR_NOHALO', '1') == '1'      # both chips (plan-rf25k: RAIL_rf_rx wire in its own bar's halo, DRT short with pdn)
 for k_, bd in enumerate(bars):
     if not bd.get('expose'): continue
     pn_ = f'BAR{k_}'; bar_pins[pn_] = bd
     Lp += [f'  PIN {pn_}', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    PORT']
-    for poly in bd['region'].merged().each():
+    for poly in bd.get('pin_region', bd['region']).merged().each():
         for tz in poly.decompose_trapezoids(1):
             b = tz.bbox(); Lp.append(f'      LAYER Metal5 ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
     Lp += ['    END', f'  END {pn_}']
 Lp.append('  OBS')
 for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
-    reg = (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged() - db.Region([cb for hn, (l2, cb, net) in hook_pins.items() if l2 == ln])
+    reg = (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged() - _pins_on(ln)
     if ln == 'Metal5':
-        for bd in bar_pins.values(): reg -= bd['region']
+        for bd in bar_pins.values(): reg -= bd.get('pin_region', bd['region'])
     # wide-metal spacing (M4.2b / MT.2b: space to metal wider than 10 um) is not in the router's tech LEF: wide grid / ring /
     # bar shapes are obstructions 0.5 um larger, so router wiring keeps the wide-metal spacing (165 of the 180 pt_rf precheck
     # DRC errors were router wiring at the straps, 2026-11-24)
     if ln in ('Metal4', 'Metal5'):
-        wide_ = reg.merged().sized(-um(5.0)).sized(um(5.0))
-        reg = (reg + wide_.sized(um(0.5))).merged() - db.Region([cb for hn, (l2, cb, net) in hook_pins.items() if l2 == ln])
+        # the wide test runs on the full metal (hook slots included), so a slot pin keeps a 0.5 um halo too: hook wires along
+        # their own strap stayed 0.28 um off it (plan-rf4: 22 x M4.2b with the vertical Metal4 straps, 2026-11-27)
+        full_ = reg if os.environ.get('SLOT_HALO', '1') == '0' else (db.Region(pdn.begin_shapes_rec(LI[ln])) + (db.Region(barcell.begin_shapes_rec(LI[ln])) if barcell else db.Region())).merged()
+        wide_ = full_.sized(-um(5.0)).sized(um(5.0))
+        reg = (reg + wide_.sized(um(0.5))).merged() - _pins_on(ln)
+        if ln == 'Metal4' and not MIM_BOT.is_empty(): reg = (reg + MIM_BOT.sized(um(1.2))).merged() - _pins_on(ln)
         if ln == 'Metal5':
-            for bd in bar_pins.values(): reg -= bd['region']
+            # exposed bars are pins of their rail net: no wide-metal halo round them (the rail's own wires reached the bar across
+            # it: fpw-14 2 x RAIL_wired_cap / pdn Metal5 shorts at BAR1); other nets still see the bar pin itself (deck checks MT.2b)
+            for bd in bar_pins.values(): reg -= bd.get('pin_region', bd['region']).sized(um(0.6) if BAR_NOHALO else 0)
     Lp.append(f'    LAYER {ln} ;')
     for poly in reg.merged().each():
         for tz in poly.decompose_trapezoids(1):
             b = tz.bbox(); Lp.append(f'      RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
+# the grid's own Via4 cuts (array outlines + plain cuts, grid and island bars) are a Via4 obstruction: the router keeps the
+# tech-LEF cut spacing from them. A HOOK_DUAL Metal4 pin lies inside a strap crossing, and router Via4 cuts dropped onto
+# the grid's array (pt_rf plan-rf8 / rf8b: V4.1 x4 + V4.2a x2 at 973.4, 2452.8, router cut 0.01 um over a grid cut)
+Lp.append('    LAYER Via4 ;')
+for poly in _v4o.each():
+    for tz in poly.decompose_trapezoids(1):
+        b = tz.bbox(); Lp.append(f'      RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
+man['grid_via4_obs'] = _v4o.count()
 Lp += ['  END', 'END pt_pdn', '']
 open('/run/lef/pt_pdn.lef', 'w').write('\n'.join(Lp))
+_snap('after pdn LEF')
 comps.append(('pdn', 'pt_pdn', 0.0, 0.0, 'N'))
 
 # ------------------------------------------------------------------------------------------- nets
@@ -696,6 +1232,9 @@ def cls(net):
     if u.startswith(('HSRX', 'URX', 'SL_', 'WTX', 'WIRE_TX', 'USB', 'HS_', 'D2H', 'H2D', 'WMON')) or u in ('AUX_CLK_P', 'AUX_CLK_N', 'REF_IN', 'REF_IN_N'): return 'hs'
     if 'CK' in u or 'CLK' in u or u.startswith(('TXPH', 'CDRPH', 'PH', 'FC_SRC')): return 'clock'
     return 'signal'
+io_ends = collections.defaultdict(list)      # net -> provider cell pins on it (chips/provider_io)
+for r_ in PSITES:
+    for iop, pn_ in r_['pins'].items(): io_ends[pn_].append((r_['site'], iop))
 NETS = {}
 for net, users in nets.items():
     if net in SUP or net in GRID_NETS: continue      # grid and island-strap nets reach their pins through hooks
@@ -704,60 +1243,124 @@ for net, users in nets.items():
         if inst[n]['master'].startswith(C.PROVIDER): continue
         if has_pin(n, p): ends.append((n, p))
         else: man['unconnectable'].append(dict(inst=n, pin=p, net=net, why='pin not in the abstract (no label on the block edge or in the cell)' if n in macro_of else 'instance not placed'))
+    for s_, iop in io_ends.get(net, []):
+        if s_ in iomap and has_pin(iomap[s_], iop): ends.append((iomap[s_], iop))
     for i, p, s, iop in prov:
         if inst[i]['pins'].get(p, ('', ''))[1] == net and s in iomap and has_pin(iomap[s], iop): ends.append((iomap[s], iop))
     for pn_, bd in bar_pins.items():
         if bd['net'] == net: ends = [e for e in ends if e not in [tuple(v) for v in bd['vias']]] + [('pdn', pn_)]
+        # a block whose same-net Metal5 tie the bar is merged with (tie_merge, e.g. wiredtx east_island) is joined by drawn
+        # metal: its pins on this net leave the routed net too (fpw-3: the router bridged wiredtx VDD to the bar across the
+        # bar's 0.5 um wide-metal halo, 8 RAIL_wired_tx / pdn shorts). LVS by name still checks the join.
+        if bd['net'] == net and bd.get('merged') and bd.get('tie_merge'): ends = [e for e in ends if e[0] != bd['tie_merge'][0]]
+    ends = [e for e in ends if tuple(e) not in STRAP_DROP]       # drawn strap ends (DRAWN_STRAPS) are joined by drawn metal
     ends = sorted(set(ends))
     if len(ends) >= 2: NETS[net] = dict(ends=ends, cls=cls(net))
     elif users: man['single_pin_nets'].append(net)
+# hooks of supply pins above PLATE_MIN_MA without an EM-clean plate (coordinator 2026-11-28, third path): router hook with the
+# multi-cut non-default rule HOOKMC (route.tcl: wider wire, 2 x 2 cut vias); checked per pin by hookup.py on the routed DEF
+_HMA = TRK.heavy(CHIP, PADS); _MC = []
 for h in man['hooks']:
-    NETS[h['net']] = dict(ends=[(h['inst'], h['pin']), ('pdn', h['net'].split('__')[1])], cls='hook')
+    if _HMA.get((h['inst'], h['net'].split('__')[0]), 0.0) >= TRK.PLATE_MIN_MA: _MC.append(h['net']); h['mc'] = True
+    NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
+open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')      # route.tcl: these hook nets get the HOOKMC rule
 
 # ------------------------------------------------------------------------------------------- top-level antenna diodes
 # common.ANT_DIODE nets: a 2 x 2 um n+ / p-substrate diode (COMP 22/0 + Nplus 32/0, 3 x 3 contacts, Metal1, Via1, Metal2 pin) next to
 # every block receiver of the net, wired by the router (deck ANT.16 tail that router jumpers do not close, 2026-11-25)
-AD_NETS = set(C.ANT_DIODE.get(CHIP, ()))
+import fnmatch as _fn
+_adp = C.ANT_DIODE.get(CHIP, ())
+AD_NETS = {n_ for n_ in NETS if any(_fn.fnmatchcase(n_, p_) for p_ in _adp)}
+for n_, v_ in NETS.items():     # long nets (common.ANT_DIODE_LEN): pin bounding box half perimeter over the threshold
+    if v_.get('cls') in ('hook', 'supply', 'lo') or n_ in ('VDD', 'VSS') or any(_fn.fnmatchcase(n_, p_) for p_ in C.ANT_LEN_EXCLUDE): continue
+    pts_ = [sh_[0][1].center() for i_, p_ in v_['ends'] if i_ in man['blocks'] for sh_ in [pin_shapes_die0(i_, p_)] if sh_]
+    if len(pts_) > 1 and fu(max(p.x for p in pts_)-min(p.x for p in pts_)+max(p.y for p in pts_)-min(p.y for p in pts_)) > C.ANT_DIODE_LEN: AD_NETS.add(n_)
+man['antenna_diode_nets'] = sorted(AD_NETS)
 man['antenna_diodes'] = []
 if AD_NETS:
     dc = ly.create_cell('pt_antdiode')
     L_ = lambda a: ly.layer(a, 0)
-    dc.shapes(L_(22)).insert(db.Box(um(0.25), um(0.25), um(2.25), um(2.25)))           # COMP 2 x 2
-    dc.shapes(L_(32)).insert(db.Box(0, 0, um(2.5), um(2.5)))                          # Nplus, 0.25 enclosure
-    dc.shapes(L_(22)).insert(db.Box(um(3.3), um(0.25), um(3.9), um(2.25)))            # substrate tap (DF.14_LV: p+ within 20 um of n+)
-    dc.shapes(L_(31)).insert(db.Box(um(3.05), 0, um(4.15), um(2.5)))                   # Pplus
-    for i_ in range(3):
-        for j_ in range(3):
+    # 6 x 6 um n+ (36 um2, 2026-11-27): with the swapped grid long nets carry more Metal4; the deck counts 2 x diode area
+    # (ANT.16 MF 2), so a 2 x 2 diode covered only about 1.7 mm of Metal4 at the 400 ratio
+    dc.shapes(L_(22)).insert(db.Box(um(0.25), um(0.25), um(6.25), um(6.25)))           # COMP 6 x 6
+    dc.shapes(L_(32)).insert(db.Box(0, 0, um(6.5), um(6.5)))                          # Nplus, 0.25 enclosure
+    dc.shapes(L_(22)).insert(db.Box(um(7.3), um(0.25), um(7.9), um(6.25)))            # substrate tap (DF.14_LV: p+ within 20 um of n+)
+    dc.shapes(L_(31)).insert(db.Box(um(7.05), 0, um(8.15), um(6.5)))                   # Pplus
+    for i_ in range(11):
+        for j_ in range(11):
             x_ = um(0.25+0.36+0.5*i_); y_ = um(0.25+0.36+0.5*j_)
             dc.shapes(L_(33)).insert(db.Box(x_, y_, x_+um(0.22), y_+um(0.22)))       # contacts 0.22, 0.28 space, 0.36 COMP enclosure
-    dc.shapes(LI['Metal1']).insert(db.Box(um(0.45), um(0.45), um(2.05), um(2.05)))
-    dc.shapes(L_(35)).insert(db.Box(um(1.12), um(1.12), um(1.38), um(1.38)))         # Via1
-    dc.shapes(LI['Metal2']).insert(db.Box(um(0.85), um(0.85), um(1.65), um(1.65)))
+    dc.shapes(LI['Metal1']).insert(db.Box(um(0.45), um(0.45), um(6.05), um(6.05)))
+    dc.shapes(L_(35)).insert(db.Box(um(3.12), um(3.12), um(3.38), um(3.38)))         # Via1
+    dc.shapes(LI['Metal2']).insert(db.Box(um(2.85), um(2.85), um(3.65), um(3.65)))
     open('/run/lef/pt_antdiode.lef', 'w').write('\n'.join(['MACRO pt_antdiode', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', '  FOREIGN pt_antdiode 0 0 ;',
-        '  SIZE 4.200 BY 2.500 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 4.0 ;', '    PORT',
-        '      LAYER Metal2 ; RECT 0.850 0.850 1.650 1.650 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 4.200 2.500 ;',
+        '  SIZE 8.200 BY 6.500 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 36.0 ;', '    PORT',
+        '      LAYER Metal2 ; RECT 2.850 2.850 3.650 3.650 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 8.200 6.500 ;',
         '  END', 'END pt_antdiode', '']))
+    ds = ly.create_cell('pt_antdiode_s')      # minimum-size n+ diode: 0.9 x 0.9 COMP, one contact, p+ tap
+    ds.shapes(L_(22)).insert(db.Box(um(0.25), um(0.25), um(1.15), um(1.15)))
+    ds.shapes(L_(32)).insert(db.Box(0, 0, um(1.4), um(1.4)))
+    ds.shapes(L_(22)).insert(db.Box(um(2.2), um(0.25), um(2.8), um(1.15)))
+    ds.shapes(L_(31)).insert(db.Box(um(1.95), 0, um(3.05), um(1.4)))
+    ds.shapes(L_(33)).insert(db.Box(um(0.59), um(0.59), um(0.81), um(0.81)))
+    ds.shapes(LI['Metal1']).insert(db.Box(um(0.3), um(0.3), um(1.1), um(1.1)))
+    ds.shapes(L_(35)).insert(db.Box(um(0.57), um(0.57), um(0.83), um(0.83)))
+    ds.shapes(LI['Metal2']).insert(db.Box(um(0.3), um(0.3), um(1.1), um(1.1)))
+    open('/run/lef/pt_antdiode_s.lef', 'w').write('\n'.join(['MACRO pt_antdiode_s', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', '  FOREIGN pt_antdiode_s 0 0 ;',
+        '  SIZE 3.100 BY 1.400 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 0.81 ;', '    PORT',
+        '      LAYER Metal2 ; RECT 0.300 0.300 1.100 1.100 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 3.100 1.400 ;',
+        '  END', 'END pt_antdiode_s', '']))
     occ = db.Region([db.Box(*[um(v) for v in b_['bbox']]) for b_ in man['blocks'].values()]).merged().sized(um(3))
     occ += db.Region(db.Box(0, 0, um(C.DIE[2]), um(C.DIE[3]))) - db.Region(db.Box(*[um(v) for v in C.CORE]))
-    for net_ in sorted(AD_NETS & set(NETS)):
-        for i_, p_ in list(NETS[net_]['ends']):
-            if i_ in ('digital', 'pdn') or i_ not in man['blocks']: continue
+    # custom pad families reach into the core (pt_rf west pads to x 975): no diode in their footprint (plan-rf7: 25 diodes
+    # inside pad_bb_q / pad_rf_tx, Metal2 shorts of the diode routes with the pad cells)
+    occ += db.Region([db.Box(*[um(v) for v in r_]) for v_ in PADS['pads'].values() for r_ in v_['footprint']]).sized(um(3))
+    occ += PAD_OPEN.sized(um(3))      # no diode under any pad opening (test pads in blocks included)
+    # booked ledger items and floorplan reserves become Metal1-3 blockages in the DEF: no diode there (fpw-3 antd in a booking, Metal2 short)
+    occ += db.Region([db.Box(*[um(v) for v in r_]) for n_, r_ in list(booked.items())+list(FP['reserves'].items())
+                      if n_ != 'd2h_strip' and not n_.startswith(('chan_', 'corridor', 'pocket'))]).sized(um(2))
+    # ANT_AVOID_GRID (default on for pt_wired, fp-wired 2026-11-27): no diode under grid Metal4 / Metal5; the router then
+    # climbed from the diode's Metal2 pin through the strap (fpw-2: RAIL_wired_tx diode antd_113 under a VDD strap, VDD short)
+    if os.environ.get('ANT_AVOID_GRID', '1') == '1':
+        for k_ in [k_ for k_ in metal if k_[1] in ('Metal4', 'Metal5')]: occ += metal[k_].sized(um(0.5))      # 0.5 um: 22 um straps leave 13 um gaps (pt_wired MC/ME/SE)
+    for net_ in sorted((AD_NETS | set(C.ANT_SMALL)) & set(NETS)):
+        sm_ = net_ in C.ANT_SMALL
+        ends_ = [e for e in NETS[net_]['ends'] if e[0] not in ('digital', 'pdn') and e[0] in man['blocks']]
+        # fallback: where no receiver has room, the diode goes by the macro pin (plan-rf6: adc_q / bbfilter_q corners full)
+        ends_ += [e for e in NETS[net_]['ends'] if e[0] == 'digital']
+        if sm_: ends_ = [e for e in ends_ if e[0] != C.ANT_SMALL[net_]]      # gate ends only, every receiver (macro pin included)
+        hw_, hh_ = (1.55, 0.7) if sm_ else (4.1, 3.25)
+        for i_, p_ in ends_:
+            if not sm_ and i_ == 'digital' and any(x_['placed'] for x_ in man['antenna_diodes'] if x_['net'] == net_): continue
+            # island rails: one diode per rail protects every gate on it; a diode at each load added rail branches into the
+            # switch / iso cells (plan-rf5: 8 rail DRT at isw_rf_tx VDD and iso_conv_clk)
+            if net_.startswith('RAIL_') and any(x_['placed'] for x_ in man['antenna_diodes'] if x_['net'] == net_): break
             sh_ = pin_shapes_die0(i_, p_)
             if not sh_: continue
             c_ = sh_[0][1].center(); spot = None
-            for r_ in range(4, 80, 4):
-                for dx_, dy_ in ((0, -r_), (0, r_), (-r_, 0), (r_, 0), (-r_, -r_), (r_, r_), (-r_, r_), (r_, -r_)):
-                    b_ = db.Box(c_.x+um(dx_)-um(2.1), c_.y+um(dy_)-um(1.25), c_.x+um(dx_)+um(2.1), c_.y+um(dy_)+um(1.25))
-                    if (occ & db.Region(b_.enlarged(um(2), um(2)))).is_empty(): spot = b_; break
-                if spot: break
+            # nearest free spot within 150 um: the free area round the pin eroded by the diode half-size + 2 um margin; its
+            # vertices are legal diode centres (8-direction probing found too few spots between the grid straps)
+            for rw_ in (40, 150, 400):
+                win_ = db.Region(db.Box(c_.x-um(rw_), c_.y-um(rw_), c_.x+um(rw_), c_.y+um(rw_)))
+                cand_ = (win_ - (occ & win_.sized(um(10)))).merged().sized(-um(hw_+1.0), -um(hh_+1.0))
+                best_ = None
+                for poly_ in cand_.each():
+                    for pt_ in poly_.each_point_hull():
+                        d_ = abs(pt_.x-c_.x)+abs(pt_.y-c_.y)
+                        if best_ is None or d_ < best_[0]: best_ = (d_, pt_)
+                if best_:
+                    q_ = best_[1]; q_ = db.Point(q_.x//10*10, q_.y//10*10)
+                    b_ = db.Box(q_.x-um(hw_), q_.y-um(hh_), q_.x+um(hw_), q_.y+um(hh_))
+                    if (occ & db.Region(b_.enlarged(um(1), um(1)))).is_empty(): spot = b_; break
             if spot is None: man['antenna_diodes'].append(dict(net=net_, pin=f'{i_}.{p_}', placed=False)); continue
             nm_ = f'antd_{len(man["antenna_diodes"])}'
-            top.insert(db.CellInstArray(dc.cell_index(), db.Trans(db.Vector(spot.left, spot.bottom))))
-            comps.append((nm_, 'pt_antdiode', fu(spot.left), fu(spot.bottom), 'N'))
-            NETS[net_]['ends'].append((nm_, 'A')); occ += db.Region(spot.enlarged(um(4), um(4)))
-            man['antenna_diodes'].append(dict(net=net_, pin=f'{i_}.{p_}', placed=True, at=[fu(spot.left), fu(spot.bottom)]))
+            top.insert(db.CellInstArray((ds if sm_ else dc).cell_index(), db.Trans(db.Vector(spot.left, spot.bottom))))
+            comps.append((nm_, 'pt_antdiode_s' if sm_ else 'pt_antdiode', fu(spot.left), fu(spot.bottom), 'N'))
+            NETS[net_]['ends'].append((nm_, 'A')); occ += db.Region(spot.enlarged(um(1.5), um(1.5)))
+            man['antenna_diodes'].append(dict(net=net_, pin=f'{i_}.{p_}', placed=True, at=[fu(spot.left), fu(spot.bottom)], size=[fu(spot.width()), fu(spot.height())]))
 
 # ------------------------------------------------------------------------------------------- DEF
+_snap('after antenna diodes')
 D = ['VERSION 5.8 ;', 'DIVIDERCHAR "/" ;', 'BUSBITCHARS "[]" ;', 'DESIGN pt_chip_top ;', 'UNITS DISTANCE MICRONS 1000 ;',
      f'DIEAREA ( 0 0 ) ( {um(C.DIE[2])} {um(C.DIE[3])} ) ;', f'COMPONENTS {len(comps)} ;']
 for n, m, x, y, o in comps: D.append(f'- {n} {m} + FIXED ( {um(x)} {um(y)} ) {o} ;')
@@ -805,7 +1408,11 @@ if _pr is not None and _prt is not None:
     for _poly in _rg.merged().each():
         for _t in _poly.decompose_trapezoids(1):
             _b = _t.bbox(); blk.append(('ring_fill', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))
-blk += TRK.blockages()      # 0.6 um Metal5 ring round each trunk (MT.2b wide-metal spacing for router wiring)
+blk += [(f'route_block_{i_}', list(r_), ML) for i_, r_ in enumerate(C.ROUTE_BLOCKS.get(CHIP, []))]      # common.ROUTE_BLOCKS
+for _p in PAD_OPEN.each():      # pad openings: no router metal or via under them on any layer (CUP.1a)
+    for _t in _p.decompose_trapezoids(1):
+        _b = _t.bbox(); blk.append(('pad_open', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))
+blk += TRK.blockages()      # 0.6 um Metal5 ring round each island trunk (TRUNKS=1 only; empty otherwise)
 D.append(f'BLOCKAGES {sum(len(l) for n, r, l in blk)} ;')
 for n, r, lays in blk:
     for ln in lays: D.append(f'- LAYER {ln} RECT ( {um(r[0])} {um(r[1])} ) ( {um(r[2])} {um(r[3])} ) ;')
@@ -815,6 +1422,41 @@ man['booked'] = booked
 open('/run/design.def', 'w').write('\n'.join(D))
 json.dump({k: dict(cls=v['cls'], ends=v['ends']) for k, v in NETS.items()}, open('/run/nets.json', 'w'), indent=0)
 for c in [c for c in ly.top_cells() if c.name != 'pt_chip_top']: ly.prune_cell(c.cell_index(), -1)
+_snap('before post-verify')
+# grid MIM post-write verify (coordinator 2026-11-29): mim_check's own extraction on the final geometry (Metal4 / Metal5, Via4
+# on a FuseTop joins Metal5 to the plate, other Via4 joins Metal4 to Metal5); any unit whose top plate is not on VDD or whose
+# island is not on VSS is erased (plan-rf21: one island over bbfilter_i was split by later Metal4 edits and lost its VSS cuts)
+if MIM_UNITS and man.get('grid_probe', {}).get('VDD') and man['grid_probe'].get('VSS'):
+    _l2 = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    _m4 = _l2.make_polygon_layer(LI['Metal4'], 'm4'); _m5 = _l2.make_polygon_layer(LI['Metal5'], 'm5')
+    _v4 = _l2.make_polygon_layer(VIA['Via4'], 'v4'); _ft = _l2.make_polygon_layer(ly.layer(75, 0), 'ft')
+    _vm = _v4 & _ft; _vs = _v4 - _ft; _l2.register(_vm, 'vm'); _l2.register(_vs, 'vs')
+    for x_ in (_m4, _m5, _ft, _vm, _vs): _l2.connect(x_)
+    _l2.connect(_m4, _vs); _l2.connect(_vs, _m5); _l2.connect(_m5, _vm); _l2.connect(_vm, _ft)
+    _l2.extract_netlist()
+    def _nid(lay_, x_, y_):
+        n_ = _l2.probe_net(lay_, db.DPoint(x_, y_)); return n_.cluster_id if n_ else None
+    _gpv = man['grid_probe']; _NV = _nid(_m4, _gpv['VDD'][1], _gpv['VDD'][2]); _NS = _nid(_m4, _gpv['VSS'][1], _gpv['VSS'][2])
+    _inn = lambda poly: poly.decompose_trapezoids(1)[0].bbox().center()
+    _FTg = db.Region(top.begin_shapes_rec(ly.layer(75, 0))).merged()
+    _gone = 0
+    for u_ in MIM_UNITS:
+        if u_.get('neg'): continue          # must-fail control: left for mim_check to catch
+        ok_ = _NV is not None and _NS is not None and _NV != _NS
+        for q_ in u_['ft'].each():
+            c_ = _inn(q_); ok_ = ok_ and _nid(_ft, fu(c_.x), fu(c_.y)) == _NV
+        q4_ = (u_['isl'] - _FTg.sized(um(0.2))).merged()
+        for q_ in (q4_.each() if not q4_.is_empty() else []):
+            c_ = _inn(q_); ok_ = ok_ and _nid(_m4, fu(c_.x), fu(c_.y)) == _NS
+        if q4_.is_empty(): ok_ = False
+        if not ok_:
+            for l_, sh_ in u_['shapes']: pdn.shapes(l_).erase(sh_)
+            _gone += 1
+    man['grid_mim']['postverify_dropped'] = _gone
+    _ftf = db.Region(pdn.begin_shapes_rec(ly.layer(75, 0))).merged().area() / 1e6
+    man['grid_mim']['fusetop_um2_final'] = round(_ftf, 1); man['grid_mim']['nF_final'] = round(_ftf * 2.0e-6, 3)
+    print('grid MIM post-verify: dropped', _gone, 'units; final', man['grid_mim']['nF_final'], 'nF')
+_snap('before write')
 ly.write('/run/placed.gds')
 json.dump(man, open('/run/place.json', 'w'), indent=0)
 cnt = collections.Counter(v['cls'] for v in NETS.values())

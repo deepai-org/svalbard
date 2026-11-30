@@ -115,7 +115,7 @@ def termination():
     c = Net('pt_termination',
             ['VDD_WIRE_SW', 'VSS', 'term_en', 'term_mode0', 'term_mode1', 'hs_en', 'hs_term_en',
              'hs_trim0', 'hs_trim1', 'hs_trim2', 'hs_trim3',
-             'TERM_ENABLE', 'DIFF_ENABLE', 'TERM_VCM',
+             'TERM_ENABLE', 'DIFF_ENABLE', 'TERM_VCM', 'TERM_GND_EN',
              'HS_TERM_ENABLE', 'HS_TERM_TRIM0', 'HS_TERM_TRIM1', 'HS_TERM_TRIM2', 'HS_TERM_TRIM3', 'HS_TERM_VCM', 'HS_VBIAS'],
             """Control and bias for the two RX pad termination banks.
 r3 (2026-11-11, PD21/PD22/PD27): USB/legacy pair (pad_wirepad, USB_DP/DN on bond 24/25): term_mode[1:0]
@@ -125,7 +125,9 @@ HS pair (pad_hspad, bond 20/21, on-die AC coupled): hs_en=1 turns on HS_TERM_VCM
 0.3-0.5 V) and HS_VBIAS (1.0 V divider, ~100 uA: the CTLE input common mode behind the pad MIM, load 2 x 40 k);
 both are grounded when hs_en=0.  HS_TERM_ENABLE = hs_en & hs_term_en; HS_TERM_TRIM[3:0] = hs_trim & HS_TERM_ENABLE
 (4-bit, pad bank 1/2/4/8 units; register reset code 5).  r2's TERM_TRIM0..2 (case-colliding with term_trim0..2,
-which ngspice treats as one net, and wired to nothing on pad_wirepad) are removed.""")
+which ngspice treats as one net, and wired to nothing on pad_wirepad) are removed.
+r4 (2026-11-28, WRX-24): the ground switch moved to pt_usb_gndsw (placed at pad_usb: a 2 mm TERM_VCM route cannot stay
+below 0.35 ohm); TERM_GND_EN = !(divider on) drives its gate.  TERM_VCM here carries only the divider (1.25 mA).""")
     c.vdd = 'VDD_WIRE_SW'
     V = 'VDD_WIRE_SW'
     c.inv('term_mode0', 'm0b'); c.inv('term_mode1', 'm1b')
@@ -140,7 +142,8 @@ which ngspice treats as one net, and wired to nothing on pad_wirepad) are remove
     c.r('TERM_VCM', 'vbot', 2, 2)                    # 1.0k
     c.n('vbot', 'dv', 'VSS', w=10)                   # bottom switch
     # Ground switch: on whenever divider is off (USB HS, diff, off)
-    c.n('TERM_VCM', 'dv_b', 'VSS', w=20, m=40)
+    # r4 (WRX-24): the USB HS ground switch is its own cell pt_usb_gndsw beside pad_usb; this cell drives its gate
+    c.inv('dv', 'TERM_GND_EN', wn=4, wp=8)
     c.ncap('TERM_VCM', 20, 5, m=4)
     c.r('TERM_VCM', 'vbl1', 1, 25); c.r('vbl1', 'VSS', 1, 25)
     # ---- HS pair
@@ -162,6 +165,17 @@ which ngspice treats as one net, and wired to nothing on pad_wirepad) are remove
     c.n('hbbot', 'hsq', 'VSS', w=4)
     c.n('HS_VBIAS', 'hsb', 'VSS', w=4)
     c.ncap('HS_VBIAS', 20, 5, m=4)
+    return c
+
+
+def usb_gndsw():
+    c = Net('pt_usb_gndsw', ['TERM_VCM', 'TERM_GND_EN', 'VSS'],
+            """USB HS ground switch (r1, 2026-11-28, WRX-24), placed at pad_usb: TERM_VCM (the pad's USB termination common
+point, 2 x 45 ohm legs, 17.8 mA in USB HS) to VSS while TERM_GND_EN (from pt_termination) is high.  56 x 20 um NMOS drawn
+as ONE strapped 56-finger PCell (wrx_flow.generate_switch_cell).  Spec: Ron < 3 ohm from the pad_usb TERM_VCM pin to the
+VSS grid, i.e. this cell's R+C Ron plus a 0.3 ohm route allowance (TERM_VCM pin-to-pin 0.2, VSS to grid 0.1).""")
+    c.vdd = None
+    c.n('TERM_VCM', 'TERM_GND_EN', 'VSS', w=20, m=56)
     return c
 
 
@@ -1059,7 +1073,7 @@ ws_sae aux pair (W ratio ~ 1/6): LSB ~2-3 mV, range >= +/-250 mV (FPGA-calibrate
     return c
 
 
-BLOCKS = dict(termination=termination, rxlevel=rxlevel, rxselect=rxselect, wmon_sel=wmon_sel,
+BLOCKS = dict(termination=termination, usb_gndsw=usb_gndsw, rxlevel=rxlevel, rxselect=rxselect, wmon_sel=wmon_sel,
               ctle=ctle, slicer=slicer, detect=detect, cdr=cdr, ptrim=ptrim, vthdac=vthdac)
 
 

@@ -41,6 +41,7 @@ axes over the mux (16 um, top edge; R0, x0 = 23.75 mod 70, VSS on block x 268.5 
 neck-zone VSS verticals (ties grid_tie_k); see s13/top/REPORT.md.
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -710,20 +711,34 @@ def build(work=None, bare=False):
             g.label(n, layer, x, y, i + 1)
     # ------------------------------------------------------------------ trim bits: the mux's Metal4 pins on its right side, continued
     #                                                                    under the right-hand Metal5 bars to the block edge at the free corner
+    # ASM (coordinator ruling 2026-11-27, fp-wired): the trim pins used to end on the L's inner edge (inside the bounding box,
+    # reachable only from above at the top level: c_wiredtx_tr congestion). Each trim now continues on Metal3 into the free
+    # corner to its own column, Metal2 up to the top edge, Metal3 pin stub on the top edge. Columns: highest trim y nearest
+    # the L edge, so no Metal2 riser meets another net's Metal3 run (different layers cross without contact anyway).
     trims = {}
+    tr_l = []
     for port, net in cn['wtx_mux8'].items():
         if not port.startswith('TR'):
             continue
         (layer, x, y), = MR['pins'][port]
         if layer != 'metal4':
             raise RuntimeError(f'mux trim pin {port} is not on Metal4')
-        xa_, ya_ = s(XM + x), s(Ym + y)
+        tr_l.append((s(Ym + y), net, s(XM + x)))
+    TRX0, TRP = s(xk + 3.0), 1.12
+    for k, (ya_, net, xa_) in enumerate(sorted(tr_l, reverse=True)):
         xv = s(xr0 + 2.0)                     # Metal4 from the mux pin, Metal3 under the bars to the block edge
+        xc = s(TRX0 + k * TRP)                # this trim's column in the free corner
+        if xc > Wb - 2.0:
+            raise RuntimeError('trim columns run past the block edge')
         g.rect('metal4', xa_ - 0.2, ya_ - 0.2, xv + 0.2, ya_ + 0.2)
         g.via(xv, ya_, 3, 4)
-        g.rect('metal3', xv - 0.2, ya_ - 0.2, xk, ya_ + 0.2)
-        pins[net] = ('metal3', s(xk - 0.6), ya_)
-        trims[net] = dict(y=ya_, metal4_um=round(xk - xa_, 1))
+        g.rect('metal3', xv - 0.2, ya_ - 0.2, xc + 0.2, ya_ + 0.2)
+        g.via(xc, ya_, 2, 3)
+        g.rect('metal2', xc - 0.2, ya_ - 0.2, xc + 0.2, s(Yt - 0.6) + 0.2)
+        g.via(xc, s(Yt - 0.6), 2, 3)
+        g.rect('metal3', xc - 0.2, s(Yt - 1.0), xc + 0.2, Yt)
+        pins[net] = ('metal3', xc, s(Yt - 0.5))
+        trims[net] = dict(y=ya_, x_top=xc, metal4_um=round(xv - xa_, 1), metal3_um=round(xc - xv, 1), metal2_um=round(Yt - ya_, 1))
     for i, n in enumerate(T.PORTS):
         if n.startswith('TR'):
             layer, x, y = pins[n]
@@ -940,6 +955,29 @@ def add_rc(fixed, res):
     return t2, dict(mux_internal=dict(trunks_ohm=tm['trunks_ohm'], bus=tm['bus'], resistors_added=tm['resistors_added']), top=tt)
 
 
+# Density (coordinator 2026-11-28, precheck DCF.1a in the ser8d N/P row gaps): dummy COMP (22/4) where the deck allows it, and
+# NDMY (111/5) tiles over the COMP-free gate-line bands (DCF.1a excepts NDMY). Tiles on a fixed block-local grid: 100 um wide,
+# gaps exactly 20.000 um (DE.4 >= 20), 100 x 134.5 = 13450 um2 (DE.3 15000), asserted in dummy_comp.py. Rule-edge note in
+# README (DE.4 / DCF.1a both at 20 um); proven on the chip GDS with density.rb and dummy_exclude.rb, also shifted one grid step.
+DENSITY_ZONE = (0.0, 0.0, 744.5, 200.0)            # ser8d zone, block um
+NDMY_TILES = (0.0, 700.0, 100.0, 20.0, 5.0, 139.5)  # x0, x1, tile width, gap, y0, y1
+
+
+def add_density_fill(gds):
+    import subprocess
+    img = 'svalbard/librelane-gf180-guarded:2026.11'
+    d = Path(gds).parent
+    shutil.copy(Path(__file__).with_name('dummy_comp.py'), d / 'dummy_comp.py')
+    args = [f'/w/{Path(gds).name}', f'/w/{Path(gds).name}', NAME] + [str(v) for v in DENSITY_ZONE] + [':'.join(str(v) for v in NDMY_TILES)]
+    r = subprocess.run(['docker', 'run', '--rm', '--network', 'none', '--cpus', '1', '--user', f'{os.getuid()}:{os.getgid()}', '-e', 'HOME=/tmp',
+                        '-v', f'{d}:/w', '--entrypoint', '/bin/bash', img, '-c',
+                        'export PATH=/foss/tools/bin:/foss/tools/klayout:$PATH; python3 /w/dummy_comp.py ' + ' '.join(args)],
+                       capture_output=True, text=True, timeout=1800)
+    if r.returncode != 0:
+        raise RuntimeError('density fill failed: ' + r.stdout[-600:] + r.stderr[-600:])
+    return dict(log=r.stdout.strip().splitlines(), zone=DENSITY_ZONE, ndmy_tiles=NDMY_TILES)
+
+
 def run_all():
     res = build()
     if T.DECAP['n'] != res['decap']['fingers']:
@@ -948,6 +986,7 @@ def run_all():
     sch = reference()
     res['build_check'] = L.check(b, NAME, sch)
     gds = L.export_gds(b, NAME)
+    res['density_fill'] = add_density_fill(gds)
     v = L.verify(gds, WORK / 'verify', NAME, sch, negatives(sch))
     res['verify_from_disk'] = v
     f = WORK / 'verify' / f'{NAME}.ext.spice'

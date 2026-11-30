@@ -27,6 +27,14 @@ for pat in filter(None, G.get('flatten', '').split(',')):
         if fnmatch.fnmatch(inst.cell.name, pat): inst.flatten(1)
 for c in ly.each_cell():       # optional: strip a uniquifying prefix from cell names (routed sub-assemblies)
     if G.get('strip') and c.name.startswith(G['strip']): c.name = c.name[len(G['strip']):]
+# template cells carry a '$N' suffix (provider pad cells: gf180mcu_fd_io__bi_24t$1); SPICE reads '$' as a comment, so they
+# take their base name where it is free (the reference names provider cells so: chips/provider_io.py, gen_netlist.py)
+REN = {}
+_kh = G.get('manifest') and any(i.get('kind') == 'provider' for i in json.load(open(RUN+G['manifest']))['instances'])
+for c in (list(ly.each_cell()) if _kh else []):      # only when the manifest binds provider cells (KH_CONN runs)
+    base = c.name.split('$')[0]
+    if base != c.name and ly.cell(base) is None and base not in REN.values(): REN[c.name] = base
+for o_, n_ in REN.items(): ly.cell(o_).name = n_
 children = sorted({inst.cell.name for inst in topc.each_inst()})
 pats = list(filter(None, G.get('boxes', '').split(','))) or ['*']
 boxes = [c for c in children if any(fnmatch.fnmatch(c, p) for p in pats)]
@@ -110,7 +118,7 @@ if G.get('manifest'):
     man = json.load(open(RUN+G['manifest']))
     at = {}
     for i in man['instances']:
-        if i.get('cell'): at[(i['cell'], db.Trans.from_s(i['trans']).disp.x, db.Trans.from_s(i['trans']).disp.y)] = i
+        if i.get('cell'): i['cell'] = REN.get(i['cell'], i['cell']); at[(i['cell'], db.Trans.from_s(i['trans']).disp.x, db.Trans.from_s(i['trans']).disp.y)] = i
     lay_net = {}      # top net id -> set of (inst, pin label)
     inst_of = {}
     unbound_sc = collections.Counter()
@@ -157,6 +165,17 @@ if G.get('manifest'):
     cnt = collections.Counter()
     full = {n for name, nets, master in ref[top]['x'] for n in nets}
     partial = {n for name, nets, master in ref[top]['x'] if name in unbound_inst for n in nets}
+    # name-specific floating-pin exception (coordinator 2026-11-27, pt_wired option (c)): pad_tlp VDD / VSS reach neither the
+    # ring rails nor the grid on this shuttle (test structure). They are taken off their reference net only while their
+    # layout net holds no other pin (a join to anything else stays a finding); listed in res['float_exceptions'].
+    FLOAT_PINS = {('pad_tlp', 'VDD'), ('pad_tlp', 'VSS')} if G.get('chip') == 'wired' else set()     # -rd chip=<chip> (run.sh lvs stage)
+    res['float_exceptions'] = []
+    for n in list(refnet):
+        for x in sorted(refnet[n] & FLOAT_PINS):
+            others = sorted(y for i in where.get(x, set()) for y in lay_net[i] if y != x and y[0] != x[0])     # anything outside pad_tlp itself
+            if not others:
+                refnet[n] = refnet[n] - {x}; res['float_exceptions'].append(dict(pin=f'{x[0]}.{x[1]}', ref_net=n, isolated=True))
+            else: res['float_exceptions'].append(dict(pin=f'{x[0]}.{x[1]}', ref_net=n, isolated=False, joined_to=[f'{a}.{b}' for a, b in others][:8]))
     for n in sorted(refnet):
         mem = refnet[n]
         ids = set().union(*[where.get(x, set()) for x in mem]) if mem else set()
@@ -174,9 +193,11 @@ if G.get('manifest'):
         else:
             cnt['+'.join(st)] += 1
             if len(F) < 400: F.append(dict(net=n, status='+'.join(st), pins=len(mem), pieces=len(ids), not_connected=[f'{a}.{b}' for a, b in missing][:12],
-                                           shorted_to=[f'{a}.{b}' for a, b in foreign][:12], internal=[f'{a}.{b}' for a, b in internal][:12]))
+                                           shorted_to=[f'{a}.{b}' for a, b in foreign][:12], internal=[f'{a}.{b}' for a, b in internal][:12],
+                                           pieces_members=sorted(([len(lay_net[i])] + sorted(f'{a}.{b}' for a, b in lay_net[i])[:6] for i in ids), key=lambda v: v[0])[:6] if len(ids) > 1 else []))
     stray = [sorted(f'{a}.{b}' for a, b in mem)[:8] for nid, mem in lay_net.items()
-             if not any(x in y for y in refnet.values() for x in mem) and any(not a.startswith('<') for a, b in mem)]
+             if not any(x in y for y in refnet.values() for x in mem) and any(not a.startswith('<') for a, b in mem)
+             and not all(x in FLOAT_PINS or x[0] in {p_[0] for p_ in FLOAT_PINS} for x in mem)]
     res.update(by_name=dict(cnt), ref_nets=len(full), nets_with_bound_pins=len(refnet), instances_bound=len(bound)-len(skip & set(bound)),
                instances_in_ref_not_bound=sorted(unbound_inst), layout_subcircuits_not_in_manifest=dict(unbound_sc),
                layout_nets_on_no_reference_net=stray[:40])

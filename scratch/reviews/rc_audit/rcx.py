@@ -10,7 +10,7 @@ point fails under KLU is rerun once without it and the record states the solver 
 Image: the analog image sha256:bd7a702b (Magic 8.3.678, iic-osic-tools); the pinned canary image is not on this machine."""
 import argparse, json, re, shutil, sys, hashlib
 from pathlib import Path
-A = Path('/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/converters')
+A = Path(__file__).resolve().parents[3] / Path('projects/programmable_transceiver_platform/analog/converters')
 sys.path.insert(0, str(A)); sys.path.insert(0, str(A / 'lib'))
 import convkit as ck
 from rcext import fixcap, netstats, joined, base

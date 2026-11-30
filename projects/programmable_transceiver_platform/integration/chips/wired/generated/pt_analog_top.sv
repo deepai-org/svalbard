@@ -209,7 +209,6 @@
  output wire s_pg_wired_tx_b,
  output wire s_ref_present,
  input wire wire_rx_ptrim_en,
- input wire [39:0] wire_tx_data,
- output wire wired_on_ext
+ input wire [39:0] wire_tx_data
 );
 endmodule

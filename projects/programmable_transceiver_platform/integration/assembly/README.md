@@ -43,6 +43,41 @@ named `asm-<chip>-<pid>`: stop a run only by that name (`docker kill asm-...`) o
 - **Net classes** (`kl_place.cls`): island rails / regulator outputs 3 um wide; hooks 1.2 um; clock, high-speed and RF
   nets twice the minimum spacing (no drawn shields). Booked ledger items without a conn instance are Metal1-3 blockages.
 
+## Pre-route check (`preroute.sh`) and custom pad tool (`pad_cup.py`)
+
+- `preroute.sh <chip>` (after place / lint, before route): one window per block and custom pad of `placed.gds`
+  (bbox + 15 um) with everything the top level drew before routing (provider ring, `pt_pdn`, island bars, plates, landings,
+  pads, neighbours), BEOL layers only (Metal2-5, Via2-5, Pad). Runs the signoff deck (shuttle 792ef67, rule decks
+  `beol,-antenna,-density,-cup`) on the windows (`preroute_win.py build`), maps every marker back to chip coordinates and
+  classes it (`preroute_win.py attr`): `context` (touches top-level metal or a second instance on the rule's layers; gated)
+  or `internal` (the block alone; reported). Then `grid_conn.py` on `placed.gds` (`GC_GDS` / `GC_MAN`): every block / pad
+  VDD / VSS pin on a pad-fed grid piece unless a router hook feeds it (`SUPPLIES=0` skips it). `PREROUTE PASS` / `FAIL`;
+  `PREROUTE_ACCEPT=<rules>` accepts classes; `only=<inst>` checks single windows. Output `$RUN/preroute/`.
+- Window cache: each window's result is stored under a hash of its content (every top-level instance's kept shapes in
+  the window, relative to its corner, plus deck and margin) in `PREROUTE_CACHE` (default
+  `scratch/integration/preroute-cache`); a rerun checks only the windows whose content changed.
+- Pad keep-out (`pad_keepout.py`, CUP.1a): under every Pad opening of every placed cell (stock IO, custom pads, test /
+  characterisation pads) no Metal1-5 / Via1-4 from any cell other than that pad's own; part of the PREROUTE verdict.
+  plan-rf18 (36 pt_pdn Metal4 pieces under openings) FAILS, plan-rf19 (fp-plan-code db6f5817 keep-out) PASSES, 15 s each.
+- `preroute.sh <chip> selftest` (fresh cache): a clean window passes; the same window with a drawn Via4 overlap, Via3
+  overlap or Metal5 spacing fault fails; the `pad_txpad` window with a PAD-16 replica (a cut 0.13 um off a provider-ring
+  Via4) fails; a block fed only by its direct landing turns up unfed when the landing is removed (`NEG_LAND`).
+- `pad_cup.py publish <repo root>` rewrites the published custom pad GDS (the one view every consumer reads: assembly,
+  lvs-bb, precheck, chip_smoke) so that under each Pad opening there is only the stock `Bondpad_5LM` stack (generator
+  shapes cut out, stock plates and 0.26 um via arrays put back) and no pad Via3 / Via4 lies in the provider-ring rail
+  band (pad-local y 69.5-348.9 um, the same in every pad site; PAD-16). Rerun it whenever a pad generator rewrites a pad.
+  `pad_cup.py check <repo root>` fails if any published pad has anything else under an opening or cuts in the band.
+  Publishing goes through `analog/pads/pad_publish.py <family> [<built gds>]` (pad_cup publish + check, KLayout
+  read-back LVS against the reference in PDK device form, record sha256); GDS is written without timestamps, so a
+  regeneration gives the recorded sha256 (proved on pad_tlp: `tlp_site.py --publish` twice -> 0dc009e3 both times,
+  generator output XOR the previously published cell = 0). Each pcNN record carries its `publish_command`.
+- Results 2026-11-28 (shuttle deck; the full-chip main deck on fpw-14 took 8771 s). pt_wired fpw-14 (placed before the
+  pads were republished): 5084 context markers = PAD-16 V3.1 1280 / V3.2a 296 / V4.1 1280 / V4.2a 296, RAIL_wired_tx bar
+  on wiredtx V4.1 1208 / V4.2a 713, MT.2a 10, MSLOT5.1 1; with the fixed pads the PAD-16 classes go (1944); unfed 0.
+  Cold run 2171 s (keys 53 s, DRC 1610 s, supplies ~450 s). One change (pt_vthdac moved 2 um), rerun with the cache:
+  2 of 151 windows checked, 63 s without supplies; it finds the 3 MT.2b markers the move creates. pt_rf plan-rf13: 0,
+  unfed 0, PASS. Selftest PASS (1485 s, fresh cache).
+
 ## Results and resume point (2026-11-26)
 
 | | `pt_rf` | `pt_wired` |

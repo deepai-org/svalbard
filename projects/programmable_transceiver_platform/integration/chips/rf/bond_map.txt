@@ -36,10 +36,10 @@ dvdd_pads[1].pad east  VDD        pad_dvdd_1         provider supply site (fixed
 dvss_pads[2].pad east  VSS        pad_dvss_2         provider supply site (fixed)
 bidir[20].pad    east  REF_IN     pad_ref            reference and external-LO I leg
 bidir[21].pad    east  REF_IN_N   pad_ref
-bidir[22].pad    east  VSS        pad_xvss_7         shield between the external-LO I and Q legs
+bidir[22].pad    east  VDD        pad_xvdd_2         shield between the external-LO I and Q legs, on VDD (was VSS): pt_wired has VDD here, so a cross-mate is no VDD-GND short (BRD-02)
 bidir[23].pad    east  AUX_CLK_P  pad_aux_clk        external-LO Q leg, aux / external converter clock
 bidir[24].pad    east  AUX_CLK_N  pad_aux_clk
-bidir[25].pad    east  VSS        pad_xvss_8         ground next to vss_pads[0]
+bidir[25].pad    east  VDD        pad_xvdd_3         supply next to vss_pads[0] (was ground): matches pt_wired's VDD here (BRD-02)
 vss_pads[0].pad  east  VSS        pad_vss_0          provider supply site (fixed)
 vdd_pads[0].pad  east  VDD        pad_vdd_0          provider supply site (fixed)
 dvss_pads[3].pad east  VSS        pad_dvss_3         provider supply site (fixed)

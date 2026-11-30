@@ -210,8 +210,7 @@ module pt_analog_top_stub(
  output wire s_pg_wired_tx_b,
  output wire s_ref_present,
  input wire wire_rx_ptrim_en,
- input wire [39:0] wire_tx_data,
- output wire wired_on_ext
+ input wire [39:0] wire_tx_data
 );
  wire RESET_N;
  wire SPI_SCLK;
@@ -249,6 +248,7 @@ module pt_analog_top_stub(
  wire WIRE_CK;
  wire [7:0] CDRPH;
  wire PRE_HF_CK;
+ wire ATBN_vreg_tx;
  wire PLL_TX_FBCK;
  wire AUX_CK;
  wire AUX_CK_P;
@@ -303,6 +303,7 @@ module pt_analog_top_stub(
  wire BIAS_txpad_det;
  wire BIAS_bb_tap_wmon;
  wire ATBN_wire_ibias;
+ wire ATBN_wiredtx_trunk;
  wire ISO_wired_tx;
  wire HS_TERM_VCM;
  wire HS_TERM_ENABLE;
@@ -349,6 +350,7 @@ module pt_analog_top_stub(
  wire CHAR_RO33_CK;
  wire CHAR_RO50_CK;
  wire CHAR_CMLDIV_CK;
+ wire TERM_GND_EN;
  wire CTLE_P;
  wire CTLE_N;
  wire ATBN_ctle_bias;
@@ -464,7 +466,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf3__SEL = atb1_sw[2];
  wire p_atb1_leaf4__SEL = atb1_sw[3];
  wire p_atb1_leaf5__SEL = atb1_sw[4];
- wire p_atb1_leaf6__SEL = atb1_sw[5];
  wire p_atb1_leaf9__SEL = atb1_sw[8];
  wire p_atb1_leaf12__SEL = atb1_sw[11];
  wire p_atb1_leaf13__SEL = atb1_sw[12];
@@ -472,8 +473,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf43__SEL = atb1_sw[42];
  wire p_atb1_leaf44__SEL = atb1_sw[43];
  wire p_atb1_grp1__SEL = atb1_grp[1];
- wire p_atb1_leaf25__SEL = atb1_sw[24];
- wire p_atb1_leaf41__SEL = atb1_sw[40];
  wire p_atb1_leaf58__SEL = atb1_sw[57];
  wire p_atb1_grp2__SEL = atb1_grp[2];
  wire p_atb1_leaf29__SEL = atb1_sw[28];
@@ -481,7 +480,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf31__SEL = atb1_sw[30];
  wire p_atb1_leaf32__SEL = atb1_sw[31];
  wire p_atb1_leaf34__SEL = atb1_sw[33];
- wire p_atb1_leaf37__SEL = atb1_sw[36];
  wire p_atb1_leaf47__SEL = atb1_sw[46];
  wire p_atb1_leaf48__SEL = atb1_sw[47];
  wire p_atb1_grp3__SEL = atb1_grp[3];
@@ -780,11 +778,13 @@ module pt_analog_top_stub(
  wire p_termination__hs_trim3 = c_term_hs_trim[3];
  assign TERM_ENABLE = 1'b0;
  assign DIFF_ENABLE = 1'b0;
+ assign TERM_GND_EN = 1'b0;
  assign HS_TERM_ENABLE = 1'b0;
  assign HS_TERM_TRIM[0] = 1'b0;
  assign HS_TERM_TRIM[1] = 1'b0;
  assign HS_TERM_TRIM[2] = 1'b0;
  assign HS_TERM_TRIM[3] = 1'b0;
+ wire p_usb_gndsw__TERM_GND_EN = TERM_GND_EN;
  wire p_rxlevel__rxlevel_en = c_rxlevel_en;
  wire p_rxlevel__rxlevel_half = c_rxlevel_half;
  assign DIV_ENABLE = 1'b0;
@@ -1243,7 +1243,6 @@ module pt_analog_top_stub(
  wire p_wtx_fallback_control__L_EXT_ENABLE = c_wiredtx_ext;
  wire p_wtx_fallback_control__ISO_wired = ISO_wired_tx;
  wire p_wtx_fallback_control__FORCE_LEAF = atb0_sw[21];
- assign wired_on_ext = 1'b0;
  assign WTX_FORCE_SELECTED = 1'b0;
  wire p_char_ro33__EN = c_char_en[0];
  assign CHAR_RO33_CK = 1'b0;
@@ -1261,6 +1260,10 @@ module pt_analog_top_stub(
  wire p_atb1_leaf27__SEL = atb1_sw[26];
  wire p_atb1_leaf28__SEL = atb1_sw[27];
  wire p_atb1_leaf40__SEL = atb1_sw[39];
+ wire p_atb1_leaf6__SEL = atb1_sw[5];
+ wire p_atb1_leaf25__SEL = atb1_sw[24];
+ wire p_atb1_leaf37__SEL = atb1_sw[36];
+ wire p_atb1_leaf41__SEL = atb1_sw[40];
  wire p_atb1_leaf59__SEL = atb1_sw[58];
  wire p_atb1_leaf60__SEL = atb1_sw[59];
 endmodule

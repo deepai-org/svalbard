@@ -17,7 +17,7 @@
 #     ohm per 2 x 2 um of overlap), each switch a node behind its on-resistance, the design current of each load spread over
 #     its landing. Per load the drop from the reference switch node; per switch its current; peak mA/um per layer (body,
 #     and the landing necks within 20 um of a pin separately). Result: place.json 'island_trunks'.
-import math
+import math, os
 import numpy as np
 import scipy.sparse as sp, scipy.sparse.linalg as spl
 from scipy.sparse import csgraph
@@ -476,6 +476,9 @@ PLATE_DROP_MV = 10.0
 PLATE_MIN_MA = 2.0       # every pin above ~2 mA on a plate (coordinator 2026-11-28; was 4: a 2.4 mA plate once blocked RAIL_lod)
 
 
+_OV = 0.95 if os.environ.get('CHIP') == 'wired' else 0.5      # plate Metal4/5 overlap erosion: pt_wired v0 0.95 um, pt_rf v0 0.5 um
+
+
 def _plates(g, h):
     db = h['db']; um = h['um']; fu = h['fu']; man = h['man']; pdn = h['pdn']; LI = h['LI']; avoid = h['avoid']
     rep = h['rep']; cur_net = h['cur_net']; landing = h['landing']; raster = h['raster']; route = h['route']; path_rects = h['path_rects']
@@ -531,10 +534,10 @@ def _plates(g, h):
             # (the legal area keeps >= 2.5 um from other metal, so the closing never comes nearer than 2.25 um)
             pl[ln] = pl[ln].merged().sized(um(0.25)).sized(-um(0.25)).merged()
         # keep only the plate pieces joined to the pad-fed grid (same layer overlap, or Via4 between plate layers / onto the grid)
-        k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.95)))
-        k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(0.95)))
+        k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(_OV)))
+        k4 = pl['Metal4'].interacting(live[net]['Metal4']) + pl['Metal4'].interacting((pl['Metal4'] & live[net]['Metal5']).sized(-um(_OV)))
         for _ in range(10):
-            ov = (pl['Metal4'] & pl['Metal5']).sized(-um(0.95))
+            ov = (pl['Metal4'] & pl['Metal5']).sized(-um(_OV))
             n5 = (k5 + pl['Metal5'].interacting(ov.interacting(k4))).merged(); n4 = (k4 + pl['Metal4'].interacting(ov.interacting(k5))).merged()
             if n5.area() == k5.area() and n4.area() == k4.area(): break
             k5, k4 = n5, n4
@@ -662,7 +665,8 @@ def reserve(g):
 # + ace41429's final other-net guard only (fpw-26 on bare 5ed8a2b1: VSS plates on RAIL_debug pins; ace41429 whole file:
 # dead_piece_pins 3). Shims for the kl_place calls added after 5ed8a2b1, with that era's behaviour.
 TRUNK_M4 = {}
-def slot_filter(slots, *a, **k): return 0
+if os.environ.get('CHIP') == 'wired':      # pt_rf v0 was built with the real slot_filter
+    def slot_filter(slots, *a, **k): return 0
 def heavy(chip, pads=None): return {}
 # v0: slicer VSS and rx_aux_clk VSS plates are cut by the other-net guard (their VSS pins sit within 0.7 um of their own
 # VDD metal) into a pin fragment joined to no ring (fpw-28 dead_piece_pins); they keep their router hooks instead.

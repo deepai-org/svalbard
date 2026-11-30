@@ -297,7 +297,7 @@ for bd in ([] if getattr(C, 'ISLAND_BARS_OFF', False) else C.ISLAND_BARS.get(CHI
     bars.append(dict(bd, region=reg, m4=m4, merged=not same.is_empty()))
     avoid['Metal4'] = (avoid['Metal4'] + m4.sized(um(2.5))).merged()
     avoid['Metal5'] = (avoid['Metal5'] + reg.sized(um(2.5))).merged()
-if os.environ.get('TRUNKS', '1') == '1': TRK.build(globals())      # island supply trunks (island_trunks.py, TRUNK_DEFAULT nets; TRUNK_NETS=a,b overrides, TRUNKS=0 off)
+if os.environ.get('TRUNKS', '0') == '1': TRK.build(globals())      # island supply trunks (island_trunks.py, TRUNK_DEFAULT nets; TRUNK_NETS=a,b overrides); off by default: both v0 chips were built without them
 if os.environ.get('PLATES', '1') == '1': TRK.reserve(globals())      # plate landing corridors kept free of grid straps (island_trunks.py)
 PITCH, SW = 70.0, float(os.environ.get('STRAP_W', '10.5'))   # G1 15 % nominal; wider per region from strap_widths.json
 core = C.CORE
@@ -343,7 +343,9 @@ man['strap_widths'] = dict(SWJ, default=SW)
 # pieces of one strap from two width regions meet on the region border with a step: the narrow piece is centred on the axis
 # and stops at the cell edge 0.07 um short of the wide piece's edge (fpw-32 precheck MT.2a x 2 / MT.2b at y 1857.93 / 1858):
 # close sub-0.3 um gaps within each net and layer
-for k_ in straps: straps[k_] = straps[k_].merged().sized(um(0.15)).sized(-um(0.15)).merged()
+# STRAP_CLOSE: default on for pt_wired (v0 built with it), off for pt_rf (v0 built without it)
+if os.environ.get('STRAP_CLOSE', '1' if CHIP == 'wired' else '0') == '1':
+    for k_ in straps: straps[k_] = straps[k_].merged().sized(um(0.15)).sized(-um(0.15)).merged()
 # staged blocks with a strap-width rule over them (ptrim r12: a 16-22 um strap would reach its VDD_WIRE_SW strap)
 for n_, v_ in C.STAGED.get(CHIP, {}).items():
     if v_.get('strap_w') and n_ in man['blocks']:
@@ -880,18 +882,6 @@ for net_ in ('VDD', 'VSS'):
 if man['dead_piece_pins']: print('BLOCK SUPPLY PINS ON DEAD GRID METAL', len(man['dead_piece_pins']), man['dead_piece_pins'][:6])
 _snap('after liveness')
 hook_pins = {}; man['digital_ties_not_hooked'] = 0
-# plates are net-specific obstructions (coordinator 2026-11-28, HK47 / HK48 on t18-h2.5): a hook slot of one net may not lie
-# within spacing + 0.1 um of another net's drawn plate on its own layer, nor over / under such a plate on the adjacent layer
-# (the hook must drop a via through that layer). Such slots are taken out before the hooks pick theirs.
-_plr = {}
-for _k, _v in man.get('grid_plates', {}).items():
-    for _ln, _bl in _v.get('boxes', {}).items():
-        _r = _plr.setdefault((_v['net'], _ln), db.Region())
-        for b in _bl: _r.insert(db.Box(um(b[0]), um(b[1]), um(b[2]), um(b[3])))
-for _bd in bars:      # island bars / trunks are drawn rail metal of their own net too (agent 2 review)
-    _plr[(_bd['net'], 'Metal5')] = _plr.get((_bd['net'], 'Metal5'), db.Region()) + _bd['region']; _plr[(_bd['net'], 'Metal4')] = _plr.get((_bd['net'], 'Metal4'), db.Region()) + _bd['m4']
-for _tn, _t4 in TRK.TRUNK_M4.items(): _plr[(_tn, 'Metal4')] = _plr.get((_tn, 'Metal4'), db.Region()) + _t4
-man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
 # blocks' own Via4 (+0.52 um = V4.2a 0.26 spacing + one cut): direct-landing cuts keep clear of them (preroute plan-rf21/22:
 # 96 V4.2a at isw_conv, our landing cuts on the 0.62 um lattice beside the block's own Via4 on its lattice)
 _blkv4 = db.Region()
@@ -1323,12 +1313,13 @@ if AD_NETS:
     # climbed from the diode's Metal2 pin through the strap (fpw-2: RAIL_wired_tx diode antd_113 under a VDD strap, VDD short)
     if os.environ.get('ANT_AVOID_GRID', '1') == '1':
         for k_ in [k_ for k_ in metal if k_[1] in ('Metal4', 'Metal5')]: occ += metal[k_].sized(um(0.5))      # 0.5 um: 22 um straps leave 13 um gaps (pt_wired MC/ME/SE)
-    for net_ in sorted((AD_NETS | set(C.ANT_SMALL)) & set(NETS)):
-        sm_ = net_ in C.ANT_SMALL
+    ANT_SMALL_ = dict(C.ANT_SMALL, **C.ANT_SMALL_CHIP.get(CHIP, {}))
+    for net_ in sorted((AD_NETS | set(ANT_SMALL_)) & set(NETS)):
+        sm_ = net_ in ANT_SMALL_
         ends_ = [e for e in NETS[net_]['ends'] if e[0] not in ('digital', 'pdn') and e[0] in man['blocks']]
         # fallback: where no receiver has room, the diode goes by the macro pin (plan-rf6: adc_q / bbfilter_q corners full)
         ends_ += [e for e in NETS[net_]['ends'] if e[0] == 'digital']
-        if sm_: ends_ = [e for e in ends_ if e[0] != C.ANT_SMALL[net_]]      # gate ends only, every receiver (macro pin included)
+        if sm_: ends_ = [e for e in ends_ if e[0] != ANT_SMALL_[net_]]      # gate ends only, every receiver (macro pin included)
         hw_, hh_ = (1.55, 0.7) if sm_ else (4.1, 3.25)
         for i_, p_ in ends_:
             if not sm_ and i_ == 'digital' and any(x_['placed'] for x_ in man['antenna_diodes'] if x_['net'] == net_): continue

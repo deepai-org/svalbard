@@ -340,6 +340,10 @@ for key, (x0, y0, x1, y1) in cells3():
             if c+w/2 <= core[2]: straps[(net, VL)] += db.Region(db.Box(um(c-w/2), 0, um(c+w/2), um(C.DIE[3]))) & cell
         x += PITCH
 man['strap_widths'] = dict(SWJ, default=SW)
+# pieces of one strap from two width regions meet on the region border with a step: the narrow piece is centred on the axis
+# and stops at the cell edge 0.07 um short of the wide piece's edge (fpw-32 precheck MT.2a x 2 / MT.2b at y 1857.93 / 1858):
+# close sub-0.3 um gaps within each net and layer
+for k_ in straps: straps[k_] = straps[k_].merged().sized(um(0.15)).sized(-um(0.15)).merged()
 # staged blocks with a strap-width rule over them (ptrim r12: a 16-22 um strap would reach its VDD_WIRE_SW strap)
 for n_, v_ in C.STAGED.get(CHIP, {}).items():
     if v_.get('strap_w') and n_ in man['blocks']:

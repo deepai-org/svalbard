@@ -9,13 +9,20 @@ import json, os, shutil, subprocess, sys, tempfile
 SO = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.abspath(sys.argv[1])
 CHIP = os.environ.get('SIGNOFF_CHIP') or json.load(open(SRC + '/check_conn.json'))['chip']
 FILES = ['place.log', 'route/route.log', 'route/routed.def', 'check_conn.json', 'lvs/chip/lvs.json', 'lvs/padsup.log',
-         'shortcheck.json', 'grid_conn.txt', 'lvs/pt_chip_top.ref.spice', 'signoff/chip_smoke/summary.json'] + [f'drc/chip_{d}/{f}' for d in ('main', 'antenna', 'density') for f in ('counts.json', 'meta.txt')]
+         'shortcheck.json', 'grid_conn.txt', 'lvs/pt_chip_top.ref.spice', 'signoff/chip_smoke/summary.json'] + [f'drc/chip_{d}/{f}' for d in ('main', 'antenna', 'density', 'filled_density') for f in ('counts.json', 'meta.txt')] + \
+        ['fill/rf_filled.src_sha256', 'signoff/cup/cup_audit.json', 'signoff/cup/negctl.json', 'drc/chip_filled_density_negctl/counts.json', 'drc/chip_filled_density_negctl/src_sha256']
 TMP = tempfile.mkdtemp(prefix='signoff_selftest_')
 def make(name):
     r = f'{TMP}/{name}'; os.makedirs(r + '/chip')
     os.symlink(SRC + '/chip/pt_chip_top.gds', r + '/chip/pt_chip_top.gds')
+    os.makedirs(r + '/fill'); os.symlink(SRC + '/fill/rf_filled.gds', r + '/fill/rf_filled.gds')
     for f in FILES:
         os.makedirs(os.path.dirname(f'{r}/{f}'), exist_ok=True); shutil.copy(f'{SRC}/{f}', f'{r}/{f}')   # copies are newer than the GDS
+    # gate-only checks the harness logic is tested on, set to their passing state (the selftest tests the harness, not the chip)
+    p = f'{r}/drc/chip_filled_density/counts.json'; json.dump({'total': 0, 'rules': {}}, open(p, 'w'))
+    p = f'{r}/signoff/cup/cup_audit.json'; d = json.load(open(p)); d['openings_with_non_stack'] = 0
+    for x in d['pads']: x['non_stack'] = {}
+    json.dump(d, open(p, 'w'))
     return r
 def run(r, base):
     bf = f'{r}/base.json'; json.dump(base, open(bf, 'w'))
@@ -71,6 +78,16 @@ expect('grid floating pin', lambda r: gc_json(r, lambda d: d['pieces'].append(di
 if os.path.isfile(SO + '/lvs/run_top_lvs_bb.sh') and os.path.isfile(SRC + '/signoff/lvs_bb/summary.json'):
     FILES.append('signoff/lvs_bb/summary.json'); expect('lvs_bb fail', lvs_bb_fail, {'lvs_bb': 'fail'})
 else: print('SKIP lvs_bb fail           (hook or summary not in this tree / run)')
+expect('density after fill', lambda r: drc_up(r, 'filled_density', 'DCF.1a', 1), {'density_filled': 'fail'})
+def negctl_blind(r):
+    p = f'{r}/drc/chip_filled_density_negctl/counts.json'; json.dump({'total': 0, 'rules': {}}, open(p, 'w'))
+expect('density negctl blind', negctl_blind, {'density_filled': 'fail'})
+expect('fill of other gds', lambda r: edit(r, 'fill/rf_filled.src_sha256', lambda t: '0' + t), {'density_filled': 'fail'})
+def cup_hit(r):
+    p = r + '/signoff/cup/cup_audit.json'; d = json.load(open(p)); d['openings_with_non_stack'] += 1
+    d['pads'][0]['non_stack']['COMP'] = dict(area_um2=1.0); json.dump(d, open(p, 'w'))
+expect('cup shape under pad', cup_hit, {'cup': 'fail'})
+expect('cup negctl blind', lambda r: edit(r, 'signoff/cup/negctl.json', lambda t: t.replace('"COMP"', '"XCOMP"', 1)), {'cup': 'fail'})
 # every signoff check must have a must-fail case here, or a stated reason why not
 import re as _re
 EXEMPT = {'check_top': 'reruns from a HEAD export; its own --selftest is a gate of the check',

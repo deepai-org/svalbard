@@ -85,6 +85,7 @@ def landing_clear(other, ln, db, um, own=None):
     return (other.sized(um(sn+SPACE_MARGIN)) + wide.sized(um(sw+SPACE_MARGIN))).merged()
 LEGACY_LP = dict(own=2.5, opin=3.0, all_sides=False)   # before 2026-11-28: clk_obs / rx_aux_clk plated only with these
 PLATE_W_MAX = 160.0      # um, IR widening cap for plates (trunks keep W_MAX)
+DIRECT_FIRST = __import__('os').environ.get('DIRECT_FIRST', '0') == '1'
 DIRECT_MAX = 60.0         # um, longest straight drawn landing stub (narrow retry)
 TRUNK_M4 = {}             # rail net -> drawn trunk Metal4 (pt_pdn)
 _NARROW = [False]        # narrow-landing retry (touching raster cells + unopened corridor metal), after a failed normal try
@@ -584,7 +585,7 @@ def _plates(g, h):
         # spacing only): the pin-wide stub run straight on, off the routing grid, until it meets pad-fed metal of the net on the
         # same layer within DIRECT_MAX um, through legal area only. Tried first in the narrow retry.
         direct = None; ddiag = []
-        if _NARROW[0]:
+        if _NARROW[0] or DIRECT_FIRST:      # DIRECT_FIRST (env, default off): direct landing before the routed plate for every pin; regressed 6 plates on fpw-24 (landing clipped), under investigation
             for ln in LAYERS:
                 for pc in L['stub'][ln].each():
                     b = pc.bbox()
@@ -615,15 +616,22 @@ def _plates(g, h):
                             ddiag.append((ln, dx, dy, f'blocked {round(d_/1000, 1)} um', str(bad_.bbox()), [k_ for k_, r_ in parts_.items() if not (r_ & db.Region(seg)).is_empty()])); continue
                         if direct is None or d_ < direct[2]: direct = (ln, (db.Region(seg) + db.Region(pc)).merged(), d_, min(b.width(), b.height())/1000)
         # last rung: the drawn hook (coordinator ruling 2026-11-28 option 2), as narrow as EM allows (mA / 2 um, >= 1 um)
-        for W in (W0, max(3.0, W0/2), 3.0, max(1.0, mA/2.0)):
+        # a direct stub is kept when it carries the pin current within the EM limit (pin-wide, Metal4 limit, conservative)
+        if direct and mA > direct[3]*J_LIM: ddiag.append(('direct stub too narrow', direct[3], mA)); direct = None
+        if direct:      # IR of the same-layer stub (no via term): mA x Rs x length / width
+            dmv = mA*RS[direct[0]]*(direct[2]/1000)/max(direct[3], 1e-3)
+            if dmv > PLATE_DROP_MV: ddiag.append(('direct stub IR', round(dmv, 2))); direct = None
+        direct_fb = None
+        if direct and not DIRECT_FIRST: direct_fb, direct = direct, None      # narrow retry: the routed plate first, the stub as fallback
+        for W in (() if direct else (W0, max(3.0, W0/2), 3.0, max(1.0, mA/2.0))):
             near = {ln: ((L['carve'][ln] + L['tgt'][ln]).sized(um(W/2+8)) & A[ln]) for ln in LAYERS}
             free = {ln: raster((allowed[ln].sized(-um(W/2)) + near[ln] + src[ln]).merged()) | corr[ln] for ln in LAYERS}
             P = route(free, srcm, tgt)
             if f'{n}.{net}' in g['os'].environ.get('PLATE_DEBUG', '').split(','):
                 np.savez(f"/run/plate_debug_{n}.{net}_{'n' if _NARROW[0] else 'w'}{W:.1f}.npz", **{f'{k_}_{ln}': v_[ln] for k_, v_ in (('free', free), ('tgt', tgt), ('src', srcm), ('corr', corr)) for ln in LAYERS})
             if P is not None: break
-        if P is None and direct: P = []; W = direct[3]      # the drawn straight stub only where the narrow route found nothing
-        elif P is not None: direct = None
+        if P is None and direct_fb: direct = direct_fb
+        if direct: P = []; W = direct[3]      # the drawn straight stub to pad-fed same-net metal (tried first)
         if P is None:
             ar = lambda r_: round(r_.area()/1e6, 1)
             rep[f'{n}.{net}'] = dict(mA=mA, error='no path', diag=dict(tgt_um2={ln: ar(L['tgt'][ln]) for ln in LAYERS}, carve_um2={ln: ar(L['carve'][ln]) for ln in LAYERS},
@@ -672,7 +680,7 @@ def _plates(g, h):
             # self-touching corners inside the plate (via pad meets path corner, lo_mmd VSS 2026-11-26): closing by 0.25 um, unclipped
             # (the legal area keeps >= 2.5 um from other metal, so the closing never comes nearer than 2.25 um)
             pl[ln] = pl[ln].merged().sized(um(0.25)).sized(-um(0.25)).merged()
-        if _NARROW[0]:      # the openings above erase pin-wide corridor metal (< 1.2 um): put back the corridor pieces the path drew
+        if _NARROW[0] or direct:      # the openings above erase pin-wide corridor metal (< 1.2 um): put back the corridor pieces the path drew
             for ln in LAYERS: pl[ln] = (pl[ln] + (rr[ln] & (touch_[ln] + L['pinreg'][ln] + L['stub'][ln] + (direct[1] if direct and direct[0] == ln else db.Region())) & (A[ln] + L['stub'][ln]))).merged()
         # keep only the plate pieces joined to the pad-fed grid (same layer overlap, or Via4 between plate layers / onto the grid)
         k5 = pl['Metal5'].interacting(live[net]['Metal5']) + pl['Metal5'].interacting((pl['Metal5'] & live[net]['Metal4']).sized(-um(0.5)))
@@ -683,7 +691,7 @@ def _plates(g, h):
             if n5.area() == k5.area() and n4.area() == k4.area(): break
             k5, k4 = n5, n4
         pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
-        touch = sum(((pl[ln] & L['pinreg'][ln]).sized(-um(0.1 if _NARROW[0] else 0.3))).area() for ln in LAYERS)      # narrow pins (0.44 um) overlap less than 0.6 um wide
+        touch = sum(((pl[ln] & L['pinreg'][ln]).sized(-um(0.1 if (_NARROW[0] or direct) else 0.3))).area() for ln in LAYERS)      # narrow pins (0.44 um) overlap less than 0.6 um wide
         if touch < um(1)*um(1) and _NARROW[0] and f'{n}.{net}' in g['os'].environ.get('PLATE_DEBUG', '').split(','):
             dl = db.Layout(); dl.dbu = 0.001; dc = dl.create_cell('clip')
             for k_, ln in ((1, 'Metal5'), (2, 'Metal4')):
@@ -718,7 +726,7 @@ def _plates(g, h):
             if n5.area() == k5.area() and n4.area() == k4.area(): break
             k5, k4 = n5, n4
         pl = {'Metal5': k5.merged(), 'Metal4': k4.merged()}
-        if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.1 if _NARROW[0] else 0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
+        if sum(((pl[ln_] & L['pinreg'][ln_]).sized(-um(0.1 if (_NARROW[0] or direct) else 0.3))).area() for ln_ in LAYERS) < um(1)*um(1):
             rep[f'{n}.{net}'] = dict(mA=mA, error='landing clipped (other-net guard)'); return
         vr = vr & (pl['Metal4'] + pl['Metal5']).sized(-um(0.3))
                 # MSLOT.1 (metal wider than 30 um must be slotted, shuttle precheck deck): the bars' / trunks' pattern, 3 x 3 um holes on a

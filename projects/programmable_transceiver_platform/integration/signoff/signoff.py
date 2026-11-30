@@ -186,14 +186,14 @@ def c_grid_conn():
                       'unfed': len(d['unfed']), 'joined pieces': both, 'floating with pins': flp},
                 src=src + ' grid_conn.txt')
 
-def drc(deck, tag):
-    d = f'{RUN}/drc/{tag}'
+def drc(deck, tag, gds='chip/pt_chip_top.gds', gsha=None):
+    gsha = gsha or GSHA; d = f'{RUN}/drc/{tag}'
     def ok():
-        try: return f'sha256={GSHA}' in open(d + '/meta.txt').read() and json.load(open(d + '/counts.json')).get('total') is not None
+        try: return f'sha256={gsha}' in open(d + '/meta.txt').read() and json.load(open(d + '/counts.json')).get('total') is not None
         except OSError: return False
     if ok(): return 'collected', json.load(open(d + '/counts.json'))
     if COLLECT: raise Fail(f'{tag}: drc/{tag} missing or not of this GDS (--collect-only)')
-    sh([SO + '/drc/run_drc.sh', 'chip/pt_chip_top.gds', 'pt_chip_top', deck, tag, 'live', '2'], OUT + f'/{tag}.log')
+    sh([SO + '/drc/run_drc.sh', gds, 'pt_chip_top', deck, tag, 'live', '2'], OUT + f'/{tag}.log')
     if not ok(): raise Fail(f'{tag}: the deck run wrote no counts for this GDS (see signoff/{tag}.log)')
     if os.path.isfile(d + '/report.lyrdb.gz'):
         r = subprocess.run(['python3', SO + '/drc/locate.py', d + '/report.lyrdb.gz'], env=dict(ENV, N='25'), capture_output=True, text=True)
@@ -202,6 +202,37 @@ def drc(deck, tag):
 def c_density():
     src, c = drc('density', 'chip_density')
     return dict(gates={}, info={'total (before fill, reported only)': c['total'], 'rules': c['rules']}, src=src + ' drc/chip_density', report_only=True)
+def c_density_filled():
+    """post-fill density gate (the shuttle precheck's density step): fill the run's GDS with the shuttle fill (keep-out set
+    rf, as the assembly fill stage), run the PDK density deck on it: any violation fails. Negative control: the same
+    deck on a copy with all fill removed in one 500 um window (fill/unfill_window.py) must report violations."""
+    F = RUN + '/fill/rf_filled.gds'; stamp = RUN + '/fill/rf_filled.src_sha256'; src = 'collected'
+    cur = lambda: os.path.isfile(F) and os.path.isfile(stamp) and open(stamp).read().strip() == GSHA   # fill made by this check from this GDS
+    if not cur():
+        if COLLECT: raise Fail('density_filled: fill/rf_filled.gds missing or not of this GDS (--collect-only)')
+        sh([SO + '/fill/run_fill.sh', 'rf', '2', 'chip/pt_chip_top.gds'], OUT + '/fill.log'); src = 'rerun'
+        if not os.path.isfile(F): raise Fail('density_filled: fill wrote no fill/rf_filled.gds (see signoff/fill.log)')
+        open(stamp, 'w').write(GSHA + '\n')
+    fsha = sha256(F)
+    s1, c = drc('density', 'chip_filled_density', 'fill/rf_filled.gds', fsha)
+    nd = RUN + '/drc/chip_filled_density_negctl'
+    def nok():
+        try: return open(nd + '/src_sha256').read().strip() == fsha and json.load(open(nd + '/counts.json')).get('total') is not None
+        except OSError: return False
+    s2 = 'collected'
+    if not nok():
+        if COLLECT: raise Fail('density_filled: negative control missing or not of this fill (--collect-only)')
+        N = 'fill/negctl_unfilled.gds'
+        sh([SO + '/kl.sh', 'fill/unfill_window.py', '-rd', f'inp={F.replace(RUN, "/run")}', '-rd', f'out=/run/{N}'], OUT + '/negctl_unfill.log')
+        if not os.path.isfile(f'{RUN}/{N}'): raise Fail('density_filled: negative-control layout not written (see signoff/negctl_unfill.log)')
+        sh([SO + '/drc/run_drc.sh', N, 'pt_chip_top', 'density', 'chip_filled_density_negctl', 'live', '2'], OUT + '/chip_filled_density_negctl.log')
+        os.remove(f'{RUN}/{N}')
+        open(nd + '/src_sha256', 'w').write(fsha + '\n'); s2 = 'rerun'
+        if not nok(): raise Fail('density_filled: negative-control deck run wrote no counts')
+    n = json.load(open(nd + '/counts.json'))
+    return dict(gates={'no density violation after fill': c['total'] == 0, 'negative control detected': (n['total'] or 0) > 0},
+                info={'total': c['total'], 'rules': c['rules'], 'negative control': n['rules']},
+                src=f'{src} fill, {s1} drc/chip_filled_density, {s2} negctl')
 def c_antenna():
     src, c = drc('antenna', 'chip_antenna')
     return dict(gates={}, counts={'antenna': c['rules']}, info={'total': c['total']}, src=src + ' drc/chip_antenna')
@@ -247,9 +278,44 @@ def c_chip_smoke():
                 info={'mode': d.get('mode', 'conn'), 'faults_by_check': d.get('faults_by_check') or {}, 'float_exceptions': (d.get('test') or {}).get('float_exceptions', [])},
                 src=src + f' signoff/chip_smoke/summary.json ({mode})')
 
+IO_REF = os.environ.get('CUP_IO_REF') or (ENV.get('ASM_DATA') or ROOT) + '/scratch/integration/signoff-run/pc/pdk/ciel/gf180mcu/versions/792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_io/gds/gf180mcu_fd_io.gds'
+def c_cup():
+    """circuit under pad (wedge bonding, MANDATE 2): precheck/cup_audit.py on the chip GDS; under every Pad opening only the
+    stock Bondpad_5LM stack is allowed (gate: zero other shapes). Negative control: cup_negctl.py layout (clean stock pad,
+    stock pad + COMP, custom opening + Metal1, smaller custom opening on a proper stack = clean, custom opening over fine
+    Metal2 wiring) must read exactly as expected."""
+    if not os.path.isfile(IO_REF): raise Fail(f'cup: no stock IO library {IO_REF} (CUP_IO_REF overrides)')
+    o = OUT + '/cup'; os.makedirs(o, exist_ok=True); p = o + '/cup_audit.json'; n = o + '/negctl.json'
+    kl = lambda *a: sh(['env', f'KL_EXTRA=-v {os.path.dirname(IO_REF)}:/g:ro', SO + '/kl.sh', *a], o + '/kl.log')
+    def cur():
+        try: return json.load(open(p)).get('gds_sha256') == GSHA and json.load(open(n)).get('gds_sha256') == GSHA
+        except (OSError, ValueError): return False
+    src = 'collected'
+    if not cur():
+        if COLLECT: raise Fail('cup: signoff/cup results missing or not of this GDS (--collect-only)')
+        rel = os.path.relpath(o, RUN)
+        kl('precheck/cup_negctl.py', '-rd', 'ref=/g/gf180mcu_fd_io.gds', '-rd', f'out=/run/{rel}/negctl.gds')
+        kl('precheck/cup_audit.py', '-rd', f'inp=/run/{rel}/negctl.gds', '-rd', 'ref=/g/gf180mcu_fd_io.gds', '-rd', f'out=/run/{rel}/negctl.json')
+        m = ['-rd', 'man=/run/chip/manifest.json'] if os.path.isfile(RUN + '/chip/manifest.json') else []
+        kl('precheck/cup_audit.py', '-rd', 'inp=/run/chip/pt_chip_top.gds', '-rd', 'ref=/g/gf180mcu_fd_io.gds', '-rd', f'out=/run/{rel}/cup_audit.json', *m)
+        for f in (p, n):
+            if not os.path.isfile(f): raise Fail(f'cup: audit wrote no {os.path.basename(f)} (see signoff/cup/kl.log)')
+            d = json.load(open(f)); d['gds_sha256'] = GSHA; json.dump(d, open(f, 'w'), indent=1)
+        if os.path.isfile(o + '/negctl.gds'): os.remove(o + '/negctl.gds')
+        src = 'rerun'
+    d = json.load(open(p)); ng = {r['cell']: sorted(r['non_stack']) for r in json.load(open(n))['pads']}
+    neg_ok = ng == {'Bondpad_5LM': [], 'PADA': ['COMP'], 'PADC': ['Metal1'], 'PADD': [], 'PADE': ['Metal2']}
+    by = {}
+    for r in d['pads']:
+        for k in r['non_stack']: by[f"{r['cell']}:{k}"] = by.get(f"{r['cell']}:{k}", 0) + 1
+    return dict(gates={'openings found': d['openings'] > 0, 'no non-pad-stack shape under any opening': d['openings_with_non_stack'] == 0,
+                       'negative control detected': neg_ok},
+                info={'openings': d['openings'], 'with non-stack': d['openings_with_non_stack'], 'by cell:layer': by},
+                src=src + ' signoff/cup/cup_audit.json')
+
 CHECKS = [('check_top', c_check_top), ('drt', c_drt), ('macro_supply', c_macro_supply), ('check_conn', c_check_conn),
-          ('lvs_name', c_lvs_name), ('padsup', c_padsup), ('shortcheck', c_shortcheck), ('grid_conn', c_grid_conn), ('chip_smoke', c_chip_smoke),
-          ('density', c_density), ('antenna', c_antenna), ('drc_main', c_drc_main), ('lvs_bb', c_lvs_bb)]
+          ('lvs_name', c_lvs_name), ('padsup', c_padsup), ('cup', c_cup), ('shortcheck', c_shortcheck), ('grid_conn', c_grid_conn), ('chip_smoke', c_chip_smoke),
+          ('density', c_density), ('density_filled', c_density_filled), ('antenna', c_antenna), ('drc_main', c_drc_main), ('lvs_bb', c_lvs_bb)]
 
 # ------------------------------------------------------------------------------------------------- verdicts
 def verdict(name, r):

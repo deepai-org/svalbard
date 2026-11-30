@@ -74,6 +74,45 @@ def mmd_rows_ap4(devs, n_first=26, n_chunk=60):
     return _check(R, names)
 
 
+def mmd_rows_r6(devs):
+    """r6 rows (LO-17): the v7 compact order (scratch/lo-ap4/mmd7/lay7.py v7): prescaler master + slave and the
+    AC-coupling caps in the top row next to the tank ports, tall bias + cell-A followers one row down, cells A / B below,
+    CMOS at the bottom."""
+    names, G = _mmd_groups(devs)
+    g = lambda *pre: [n for n in names if n.startswith(pre)]
+    cm = G['cmos']; k = len(cm) - 18
+    caps = [G['ccp'][1], G['ccp'][0], G['ccn'][0], G['ccn'][1]]
+    b = G['bias']
+    R = _chunk(cm[:k], 54)   # 54 per CMOS row: local width <= 392 um (pt_rf slot, r90 between lo_vreg and qvco)
+    R[-1] = R[-1] + b[6:12]
+    R += [cm[k:] + G['b_c1'] + G['b_a1'], G['b_a2'] + G['b_g1'] + G['k2'], G['a1'] + G['c1'] + G['b_b1'],
+          G['c0'] + G['b_c2'] + G['b_g2'] + b[:6] + g('K0'),
+          b[12:] + caps[:2] + G['pm'] + g('PS_') + caps[2:]]
+    return _check(R, names)
+
+
+MMD_FAST = ['PM.T', 'PM.S', 'PM.H', 'PAP', 'PAN', 'PQP', 'PQN', 'PS.T', 'PS.S', 'PS.H', 'BIP', 'BIN', 'K0P', 'K0N']
+
+
+def _mmd_r6():
+    """r6 (LO-17, 2026-11-29): r6 rows + the supply options of r5 (5 um power tracks, straps every 10 um with Via4 arrays,
+    2-4 escape columns on supply S/D terminals of devices >= 4 um) + tank-rate nets on the first tracks."""
+    import math
+    import netlist
+    from pathlib import Path
+    _, devs = netlist.load(Path(__file__).resolve().parent / 'lo_mmd.spice', 'pt_lo_mmd')
+    cuts = {}
+    for d in devs:
+        if d.model.startswith(('nfet', 'pfet')) and len(d.nodes) == 4:
+            for t, n in zip(('d', 's'), (d.nodes[0], d.nodes[2])):
+                if n in ('VDD', 'VSS') and d.w >= 4:
+                    cuts[(d.name, t)] = min(4, max(2, math.ceil(d.w / 8)))
+    n = len(mmd_rows_r6(devs))
+    return dict(rows=mmd_rows_r6, max_row_width=220, over_cell=set(range(n - 1)), **TANK_PAIR,
+                em=dict(pin_cuts=cuts, strap_cuts=True, strap_pitch=20.0, power_width={r: 5.0 for r in range(64)},
+                        track_first=MMD_FAST))
+
+
 def _mmd_ap4():
     import netlist
     from pathlib import Path
@@ -267,13 +306,14 @@ PLANS = {
 
     ('lo_mmd', 'r4'): lambda: dict(rows=mmd_rows_r4, max_row_width=220),
     ('lo_mmd', 'ap4'): _mmd_ap4,
+    ('lo_mmd', 'r6'): _mmd_r6,
 }
 
 
 # Plan each block is PUBLISHED with.  A block moves to 'ap4' here only when its ap4 layout has passed the extracted
 # benches and the independent review and generated/ has been republished (2026-11-13: none yet; every ap4 layout is
 # staged only, see scratch/lo-ap4/NOTES.md).  Standard flows (run_timing.py, `lo_rows.py <block>`) use this plan.
-PUBLISHED = {}
+PUBLISHED = {'lo_mmd': 'r6'}
 
 
 def plan(block, name=None):

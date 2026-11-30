@@ -1,0 +1,75 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard-lomdd/scratch/lo-mmd17/x/r6.gds",
+ "gds_sha256": "0de2188cc4fdcb7e0287d31404a52f721a271d4606808766c89ed7e64e6fc08a",
+ "top": "pt_lo_mmd",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 11.215,
+  "ground_c_after_pf": 6.23,
+  "ground_c_ref_pf": 6.23,
+  "coupling_pairs_added": 3037,
+  "coupling_added_pf": 4.123,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 245,
+  "nets_with_r": 239,
+  "resistors": 17394,
+  "r_total_ohm": 2073907.6,
+  "coupling_pf": 4.273
+ },
+ "coverage_routed": {
+  "nets": 225,
+  "with_r": 222,
+  "without_r": [
+   [
+    28.2,
+    "a_23594_69588"
+   ],
+   [
+    22.9,
+    "a_23594_73710"
+   ],
+   [
+    22.4,
+    "a_36634_69512"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 243,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "N3",
+    0.0
+   ],
+   [
+    "LP",
+    0.0
+   ],
+   [
+    "a_6560_38956",
+    0.0
+   ],
+   [
+    "a_3568_69668",
+    0.0
+   ],
+   [
+    "VDD",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

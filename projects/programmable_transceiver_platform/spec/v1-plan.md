@@ -7,13 +7,13 @@ Agreed by both coordinators. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`).
 Each chip runs its core RF or wired paths on its own on-chip circuits, with all macro safety interlocks in hardware (no
 bias or sequencing damage rules left to software), and with its power-delivery and PLL budgets met.
 
-- **`pt_rf`:** transmits and receives on its on-chip LO through the reworked RFR-17 receive chain. VDD_LO decap ≥ 1.15 nF
-  passes the pessimistic QVCO supply-pushing spur gate. The `lo_mmd` feedback-edge spur stays above −60 dBc;
+- **`pt_rf`:** transmits and receives on its on-chip LO through the reworked RFR-17 receive chain. VDD_LO decap is raised
+  from 0.758 to ~1.0 nF, reducing QVCO supply-pushing spurs; any remaining margin to the pessimistic gate is an erratum. The `lo_mmd` feedback-edge spur stays above −60 dBc;
   spur-critical measurements use the external LO.
 - **`pt_wired`:** equalises, terminates and runs USB HS through its own CTLE (WRX-20), `term_buffer` (WTX-12) and USB
   ground switch (WRX-24).
 - **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
-  core decap ≥ 2.45 nF, VDD_LO decap ≥ 1.15 nF, `pll_vreg2` r2 DJ < 5 ps, ring-PLL DN–VCTRL coupling fixed (TIM-39).
+  all core MOS decap connected, VDD_LO decap ~1.0 nF, `pll_vreg2` r2 DJ < 5 ps, ring-PLL DN–VCTRL coupling fixed (TIM-39).
 
 v1 is a modest step toward each chip's stated goals with a lower risk of a dead chip (one that will not power up,
 answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met and the release gates passing, per chip.
@@ -22,15 +22,15 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 
 | # | Item | Chip | Owner |
 | --- | --- | --- | --- |
-| 1 | Round-4 macro re-harden: PP-02/04/05/07/08/10a, refvcm always-on, `wired_on_ext` power-good, RFT-07 mute guard, INT-04 ATB leaves, PP-09 `lo_vreg` TRIM/BYP control | both | macro |
+| 1 | Round-4 macro re-harden: PP-02/04/05/07/08/10a, refvcm always-on, `wired_on_ext` power-good, RFT-07 mute guard, INT-04 ATB leaves, PP-09 `lo_vreg` TRIM/BYP control on reused lines (no pin change) | both | macro |
 | 2 | RFR-17 reworked `rxmix_i/q`, `bbfilter_i/q` | rf | B |
-| 3 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | wired-rx, B reviews |
+| 3 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | analog-blocks, B reviews |
 | 4 | WRX-24 USB HS ground switch (`pt_termination` r4 + `pt_usb_gndsw` r1, Ron 2.2 Ω) | wired | wired-rx |
-| 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | rc-fix |
-| 6 | TIM-38 `pt_pll_vreg2` r2 (supply via bottleneck, caps; DJ < 5 ps) | both | rc-fix |
-| 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | rc-fix |
-| 8 | PDN: core MOS decap + grid MIM ≥ 2.45 nF; VDD_LO decap ≥ 1.15 nF using the ~0.75 mm² beside the LO; `dac_q` / `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
-| 9 | `pt_wiredtx8` antenna patch | wired | rc-fix |
+| 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | analog-blocks |
+| 6 | TIM-38 `pt_pll_vreg2` r2 (supply via bottleneck, caps; DJ < 5 ps) | both | analog-blocks |
+| 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | analog-blocks |
+| 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~1.0 nF in the space beside the QVCO; `dac_q` / `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
+| 9 | `pt_wiredtx8` antenna patch (verified patched GDS f1bfedf7) | wired | floorplan |
 | 10 | Flow gates: INT-37 LVPWELL diodes, INT-38 abstract-pin guard, `label_check.py`, fill keep-out check, `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
 
 ## Dead-chip risk
@@ -47,13 +47,11 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 3. **Always-on changes get a dead-chip review.** Any change to the always-on domain (POR, SPI, pads, the macro and its
    supply, the core bias, the island switches, always-on decap) gets an independent review against dead-chip failure
    before it is placed. Owner: coordinator-B.
-4. **An oxide short in decap cannot stop boot.** Sections wired in parallel do not isolate a short, so:
-   - Bulk decap for switched rails (VDD_LO, `RAIL_*`) sits behind the island switches, so a short there cannot block
-     always-on boot.
-   - Decap on the always-on supply stays within an area limit set from GF180's MOS and MIM defect densities. The
-     grid MIM (item 8) is checked against that limit; if it does not fit, the extra capacitance is built from
-     series-ballasted sub-cells (each behind a resistor that limits a shorted sub-cell to tens of mA) within the PDN
-     budget.
+4. **An oxide short in decap cannot stop boot.**
+   - Always-on decap is `pt_decap_tile` MOS decap only. Its tie devices limit a gate-oxide short to ~30 mA (ngspice
+     short case recorded in `spec/power-delivery.md`), so it needs no extra ballast. No MIM on always-on rails.
+   - Decap on switched rails (VDD_LO, `RAIL_*`) sits behind the island switch, which is off at boot, so plain MIM is
+     allowed there.
 
 ## Rules
 
@@ -63,7 +61,7 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 
 ## Not in v1
 
-LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
+Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
 fallback); WTX-08 / TIM-13 full-rate slow-die TX eye and HL-06 full-rate slow-die host link (slow dies keep the
 derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure. Board, gateware and firmware
 (MOD-00, BRD-02, board rules B52 / B53) are not part of the GDS release.

@@ -714,7 +714,9 @@ for net in GRID_NETS:
     # removed the metal: iso_clamp_x4 VSS hooks landed on nothing, 2026-11-24)
     pieces_ = [(ln_, tz.bbox()) for ln_ in ('Metal4', 'Metal5') for poly in live[net][ln_].each() for tz in poly.decompose_trapezoids(1)] if net in live else strap_pieces[net]
     for ln, b in pieces_:
-        if min(b.width(), b.height()) < um(5): continue          # slivers of the decomposition are no hook slots
+        # slivers of the decomposition are no hook slots; on pt_wired also strap pieces narrower than 8 um across (v1w-5: VDD__HK66 /
+        # HK69 hooks on 5.6 um Metal5 pieces at y 4297 ran out of the piece into the pdn obstruction: route gate)
+        if min(b.width(), b.height()) < um(8 if CHIP == 'wired' else 5): continue
         horiz = b.width() >= b.height(); L = b.width() if horiz else b.height(); n_ = max(1, int(L // um(22)))
         for j in range(n_):
             a0 = (b.left if horiz else b.bottom)+j*um(22)
@@ -1010,6 +1012,7 @@ def io_pin_shapes(site, p):
 RING_T = next((i.trans for i in top.each_inst() if i.cell.name == 'retained_provider_ring'), db.Trans())
 _cm = {c_[0]: c_[1] for c_ in comps}; macro_of_io = {s_: _cm[nm_] for s_, nm_ in iomap.items()}
 man['io_ties'] = []
+_TIE = {}      # drawn pad-tie metal per net (Metal2 / Metal3)
 for r_ in PSITES:
     if r_['site'] not in iomap: continue
     for net in ('VDD', 'VSS'):
@@ -1020,31 +1023,41 @@ for r_ in PSITES:
         for p_ in miss_: man['unconnectable'].append(dict(inst=iomap[r_['site']], pin=p_, net=net, why='provider tie pin not in the abstract'))
         sh_ = [(p_, x_) for p_, x_ in sh_ if x_]
         if not sh_: continue
-        c = db.Region([x_[0][1] for p_, x_ in sh_]).bbox().center(); best = None
-        for sl in slots[net]:
-            if sl[2]: continue
-            b = sl[1]; d = max(b.left-c.x, c.x-b.right, 0)+max(b.bottom-c.y, c.y-b.top, 0)
-            if best is None or d < best[0]: best = (d, sl)
-        if best is None: man['unconnectable'] += [dict(inst=iomap[r_['site']], pin=p_, net=net, why='no free strap slot') for p_, x_ in sh_]; continue
-        d, sl = best; sl[2] = True; ln, cb = sl[0], sl[1]
+        c = db.Region([x_[0][1] for p_, x_ in sh_]).bbox().center()
         io_ = iomap[r_['site']]
-        if (io_, sh_[0][0]) in C.PAD_DIRECT_TIE.get(CHIP, ()) and len(sh_) == 1:
+        direct_ = (io_, sh_[0][0]) in C.PAD_DIRECT_TIE.get(CHIP, ()) and len(sh_) == 1
+        def _tie_geo(cb_):
             # drawn tie (common.PAD_DIRECT_TIE): the pin strip carried out of the cell on Metal2 to the strap slot, Via2 /
             # Via3 (/ Via4) stack onto it; the router never has to reach a pin 20 um inside the pad cell (DRT, 2026-11-27)
             pb_ = max((b_ for l_, b_ in sh_[0][1] if l_ == 'Metal2'), key=lambda b_: max(b_.width(), b_.height()))
-            horiz_ = pb_.width() >= pb_.height(); tc_ = cb.center(); hw_ = um(0.3)
+            horiz_ = pb_.width() >= pb_.height(); tc_ = cb_.center(); hw_ = um(0.3)
             if horiz_:
                 end_ = pb_.left if abs(pb_.left - tc_.x) < abs(pb_.right - tc_.x) else pb_.right; y_ = pb_.center().y
                 m2_ = db.Box(min(end_, tc_.x) - um(1.5), y_ - hw_, max(end_, tc_.x) + um(1.5), y_ + hw_)
                 # Metal2 jog along the slot to its centre when the pin row is outside it (fpw-9: stacks landed beside the slot)
-                dland.shapes(LI['Metal2']).insert(db.Box(tc_.x - hw_, min(y_, tc_.y) - hw_, tc_.x + hw_, max(y_, tc_.y) + hw_))
-                land_ = db.Box(tc_.x - um(1.5), tc_.y - um(1.5), tc_.x + um(1.5), tc_.y + um(1.5))
+                jog_ = db.Box(tc_.x - hw_, min(y_, tc_.y) - hw_, tc_.x + hw_, max(y_, tc_.y) + hw_)
             else:
                 end_ = pb_.bottom if abs(pb_.bottom - tc_.y) < abs(pb_.top - tc_.y) else pb_.top; x_ = pb_.center().x
                 m2_ = db.Box(x_ - hw_, min(end_, tc_.y) - um(1.5), x_ + hw_, max(end_, tc_.y) + um(1.5))
-                dland.shapes(LI['Metal2']).insert(db.Box(min(x_, tc_.x) - hw_, tc_.y - hw_, max(x_, tc_.x) + hw_, tc_.y + hw_))
-                land_ = db.Box(tc_.x - um(1.5), tc_.y - um(1.5), tc_.x + um(1.5), tc_.y + um(1.5))
-            land_ = land_ & cb      # the landing always sits inside the slot (centre), so the Via3 lands on the slot metal
+                jog_ = db.Box(min(x_, tc_.x) - hw_, tc_.y - hw_, max(x_, tc_.x) + hw_, tc_.y + hw_)
+            land_ = db.Box(tc_.x - um(1.5), tc_.y - um(1.5), tc_.x + um(1.5), tc_.y + um(1.5)) & cb_      # inside the slot, so the Via3 lands on the slot metal
+            return m2_, jog_, land_
+        # a drawn tie keeps its Metal2 / Metal3 clear of the other net's drawn ties (v1w-5: io_bidir_16 PD (VDD) and PU (VSS)
+        # ties took slots in one column after the hook-slot trim and their Metal2 runs overlapped: VDD = VSS at place)
+        _oth_tie = _TIE.get('VSS' if net == 'VDD' else 'VDD', db.Region()).sized(um(0.5))
+        best = None
+        for sl in slots[net]:
+            if sl[2]: continue
+            b = sl[1]; d = max(b.left-c.x, c.x-b.right, 0)+max(b.bottom-c.y, c.y-b.top, 0)
+            if best is not None and d >= best[0]: continue
+            if direct_ and not (db.Region(list(_tie_geo(b))) & _oth_tie).is_empty(): continue
+            best = (d, sl)
+        if best is None: man['unconnectable'] += [dict(inst=iomap[r_['site']], pin=p_, net=net, why='no free strap slot') for p_, x_ in sh_]; continue
+        d, sl = best; sl[2] = True; ln, cb = sl[0], sl[1]
+        if direct_:
+            m2_, jog_, land_ = _tie_geo(cb)
+            dland.shapes(LI['Metal2']).insert(jog_)
+            _TIE[net] = _TIE.get(net, db.Region()) + db.Region([m2_, jog_, land_])
             dland.shapes(LI['Metal2']).insert(m2_); dland.shapes(LI['Metal2']).insert(land_); dland.shapes(LI['Metal3']).insert(land_)
             nv_ = via_fill(dland, VIA['Via2'], db.Region(land_), inset=0.3) + via_fill(dland, VIA['Via3'], db.Region(land_), inset=0.3)
             if ln == 'Metal5': dland.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(dland, VIA['Via4'], db.Region(land_) - _blkv4k, inset=0.3)

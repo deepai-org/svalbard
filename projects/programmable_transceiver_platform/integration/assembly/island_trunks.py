@@ -65,7 +65,7 @@ def landing_clear(other, ln, db, um):
     return (other.sized(um(sn+SPACE_MARGIN_HK)) + wide.sized(um(sw+SPACE_MARGIN_HK))).merged()
 
 
-SLOT_MIN = 2.0      # um: smallest hook landing kept after trimming (a 2 x 2 cut via array with enclosure fits)
+SLOT_MIN = 8.0      # um: shortest hook slot kept after trimming, along its strap (2.0 left 3 um stubs: pt_wired v1w-5 VDD__HK73 ran off the stub into the strap's pdn obstruction; floorplan agent 2026-12-01)
 
 
 def slot_trim(slots, other, nets, db, um, cuts=None):

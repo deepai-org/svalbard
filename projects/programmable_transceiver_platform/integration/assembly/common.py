@@ -183,7 +183,7 @@ ANT_TIGHT = {'rf': ('HOST_CLK', 'BIAS_rfdriver', 'c_bbfilter_i_en', 'AUX_CK', 'A
 # grid slots no hook may take (die um, any slot containing the point): the second antenna pass (route.tcl) re-derives pin
 # access after its jumpers and stops with DRT-1231 on a hook slot squeezed between two crossing signal nets
 # (pt_rf VSS slot 978-998 x 4209.5-4217.5 under ATB1_LOCAL4 / CHAR_RP_DRV, 2026-11-25)
-HOOK_SLOT_AVOID = {'wired': [(618.0, 3024.8), (652.0, 3042.7)],      # (652.0, 3042.7): v1w-1 DRT 2 x Via4 Cut Short, atb1_leaf37 VDD hook HK73 dropping its via stack into the grid Via4 array of the slot 642-662 x 3037.4-3047.9 (a strap crossing)
+HOOK_SLOT_AVOID = {'wired': [(618.0, 3024.8), (652.0, 3042.7)],# (652.0, 3042.7): v1w-1 DRT 2 x Via4 Cut Short, atb1_leaf37 VDD hook HK73 dropping its via stack into the grid Via4 array of the slot 642-662 x 3037.4-3047.9 (a strap crossing)
                         # v1 (atb cells 0.48 um wider, INT-37): atb1_leaf37 VSS hook HK296 shorted into pdn from slot 608-628 x 3017.8-3031.8
                    'rf': [(988.0, 4213.5),
                           (1095.0, 4260.0), (3441.0, 540.0), (2958.0, 4719.0), (3068.0, 4719.0)]

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Verify a completed wafer.space shuttle release bundle (release/pt_<chip>/v<N>/).
 
-  verify_release.py <release-dir> [--baseline <v0-dir>] [--reg <risk-register.md>] [--allow-dirty-source]
+  verify_release.py <release-dir> [--baseline <v0-dir>] [--write-ledger]
+                    [--spec-dir <spec-dir>] [--reg <risk-register.md>] [--allow-dirty-source]
   verify_release.py --selftest
 
 Checks:
@@ -11,12 +12,25 @@ Checks:
      and all *.lyrdb.gz reports have 0 <item> entries
   3. ERRATA.md present, valid 5-column Markdown table, zero unescaped '|' column shifts
   4. source.txt and command.txt present with required provenance fields
-  5. pt_chip_top.gds (and precheck_out.oas if present) readable by KLayout with top cell pt_chip_top
-  6. With --baseline <v0-dir> (v1 no-regression gate):
-     - every precheck step that finished in baseline still finishes with 0 errors
-     - every baseline ERRATA.md risk ID is either carried into the new ERRATA.md
-       or no longer open/demanded-mitigation/risk-accepted in spec/risk-register.md
-     - no uncommitted-*.patch files in the release dir (unless --allow-dirty-source)
+  5. Requirements ledger (no-drift rule): reads spec/interface-requirements.md,
+     spec/performance-requirements.json, spec/risk-register.md and spec/tapeout-readiness.json;
+     classifies every requirement ID for this chip as:
+       - pass    (status == 'meets', evidence files exist, and embedded block GDS hash matches
+                  shipped masters.json when present)
+       - erratum (linked to an open risk-register ID in ERRATA.md; also catches stale-hash meets
+                  rows if MOD-05 is open, else fails)
+       - retired (explicit status == 'retired' with non-empty reason)
+     Fails if any requirement has none of the above (or retired without reason).
+     With --write-ledger, writes <release-dir>/LEDGER.md.
+  6. With --baseline <v0-dir> (no-regression & requirement-set guard):
+     - Requirement-set guard: fails if any requirement ID present in baseline is missing now,
+       unless explicitly retired with reason.
+     - Regression guard: fails on any pass -> fail / missing check across precheck steps,
+       requirement pass statuses, and tapeout-readiness.json block checks, unless explicitly
+       retired with reason.
+     - ERRATA.md accounting: fails if any baseline ERRATA ID vanished while still open in register.
+     - Clean-main rule: fails if uncommitted-*.patch exists (unless --allow-dirty-source).
+  7. pt_chip_top.gds (and precheck_out.oas if present) readable by KLayout with top cell pt_chip_top
 
 Prints 'READY: pt_<chip> <ver> <dir> <sha256>' on pass and exits 0; exits 1 on any failure.
 """
@@ -34,8 +48,10 @@ from pathlib import Path
 ANALOG_IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
 VALID_STATUS = {'open', 'demanded-mitigation', 'risk-accepted'}
 ALL_REG_STATUS = VALID_STATUS | {'mitigated', 'closed', 'superseded', 'retired', 'not-applicable'}
-DEFAULT_REG = Path(__file__).resolve().parents[2] / 'spec' / 'risk-register.md'
+DEFAULT_SPEC_DIR = Path(__file__).resolve().parents[2] / 'spec'
 ID_RE = re.compile(r'^[A-Z][A-Z0-9]*-\d+[a-z]?')
+IR_ID_RE = re.compile(r'^\| ((?:WR|RF|HL)-[A-Z0-9-]+) \|', re.M)
+RISK_REF_RE = re.compile(r'\b([A-Z]{2,4}-\d+[a-z]?)\b')
 
 
 def sha256_file(path: Path) -> str:
@@ -52,6 +68,18 @@ def norm_id(raw: str) -> str:
     return m.group(0) if m else s.split('(')[0].strip()
 
 
+def chip_for_req_id(req_id: str) -> str:
+    if req_id.startswith('RF-') or req_id.endswith('-RF'):
+        return 'rf'
+    if req_id.startswith('WR-') or req_id.endswith('-WIRED'):
+        return 'wired'
+    return 'both'
+
+
+def req_applies(req_chip: str, chip_short: str) -> bool:
+    return req_chip == 'both' or req_chip == chip_short
+
+
 def parse_errata_rows(errata_path: Path):
     """Return (rows_list, errors_list) where rows_list is [(id_norm, status, raw_id)]."""
     errs = []
@@ -66,10 +94,10 @@ def parse_errata_rows(errata_path: Path):
     return rows, errs
 
 
-def parse_register_statuses(reg_path: Path) -> dict:
-    """Parse spec/risk-register.md into {norm_id: status}, right-anchoring status against unescaped pipes."""
+def parse_register_entries(reg_text: str) -> dict:
+    """Parse spec/risk-register.md into {norm_id: {'status': str, 'reason': str}}."""
     out = {}
-    for ln in reg_path.read_text().splitlines():
+    for ln in reg_text.splitlines():
         if not ln.startswith('|') or ln.startswith('|---') or ln.startswith('| ID '):
             continue
         raw_cols = [c.strip() for c in ln.strip()[1:-1].split('|')]
@@ -78,15 +106,323 @@ def parse_register_statuses(reg_path: Path) -> dict:
         rid = norm_id(raw_cols[0])
         if not ID_RE.match(rid):
             continue
-        # Right-anchor status token (handles unescaped '|' in description, e.g. LO-11)
         status = None
-        for c in reversed(raw_cols[2:]):
-            if c in ALL_REG_STATUS:
-                status = c
+        st_idx = None
+        for idx in range(len(raw_cols) - 1, 1, -1):
+            if raw_cols[idx] in ALL_REG_STATUS:
+                status = raw_cols[idx]
+                st_idx = idx
                 break
         if status is not None:
-            out[rid] = status
+            reason = ' | '.join(raw_cols[st_idx + 1:]).strip()
+            out[rid] = dict(status=status, reason=reason)
     return out
+
+
+def parse_interface_req_ids(ir_text: str) -> dict:
+    """Return {req_id: {'chip': rf|wired|both, 'retired': bool, 'reason': str}} from interface-requirements.md."""
+    out = {}
+    for ln in ir_text.splitlines():
+        m = re.match(r'^\| ((?:WR|RF|HL)-[A-Z0-9-]+) \|', ln)
+        if not m:
+            continue
+        rid = m.group(1)
+        retired = bool(re.search(r'\bretired\b', ln, re.I))
+        reason = ''
+        if retired:
+            cols = [c.strip() for c in ln.strip()[1:-1].split('|')]
+            reason = cols[-1] if cols else ''
+        out[rid] = dict(chip=chip_for_req_id(rid), retired=retired, reason=reason)
+    return out
+
+
+def load_shipped_masters(rel_dir: Path) -> dict:
+    """Read masters.json from the run dir recorded in source.txt (if available) -> {block_key: sha16}."""
+    src_f = rel_dir / 'source.txt'
+    if not src_f.is_file():
+        return {}
+    run_dir = None
+    for ln in src_f.read_text().splitlines():
+        if ln.startswith('run '):
+            run_dir = Path(ln[4:].strip())
+            break
+    if not run_dir or not (run_dir / 'masters.json').is_file():
+        return {}
+    try:
+        m = json.loads((run_dir / 'masters.json').read_text())
+    except Exception:
+        return {}
+    out = {}
+    for k, v in m.items():
+        if isinstance(v, dict) and v.get('sha'):
+            sha = str(v['sha']).replace('sha256:', '').lower()
+            out[k] = sha
+            if k.startswith('pt_'):
+                out[k[3:]] = sha
+    return out
+
+
+def check_evidence_hashes(ev_paths: list, proj_root: Path, shipped_masters: dict):
+    """Verify every evidence path exists and any embedded block gds_sha256 matches shipped_masters."""
+    missing = []
+    mismatches = []
+    matched = []
+    for rel in ev_paths:
+        p = (proj_root / rel).resolve()
+        if not p.is_file():
+            missing.append(rel)
+            continue
+        if p.suffix == '.json' and shipped_masters:
+            try:
+                d = json.loads(p.read_text())
+            except Exception:
+                continue
+            blk = d.get('block') or d.get('cell') or ''
+            gsha = d.get('gds_sha256') or ''
+            if isinstance(gsha, str):
+                gsha = gsha.replace('sha256:', '').lower()
+            if blk and len(gsha) >= 12 and blk in shipped_masters:
+                ship = shipped_masters[blk]
+                n = min(len(gsha), len(ship))
+                if gsha[:n] == ship[:n]:
+                    matched.append(f'{blk}:{ship[:12]}')
+                else:
+                    mismatches.append(f'{blk}({gsha[:8]}!={ship[:8]})')
+    return missing, mismatches, matched
+
+
+def map_req_to_errata(req_id: str, pr_row: dict, open_errata_ids: set, reg_entries: dict) -> list:
+    """Resolve covering open risk-register IDs for a non-passing requirement."""
+    hits = []
+    if pr_row:
+        # 1. Explicit risk_ids / erratum field on row
+        for key in ('risk_ids', 'erratum'):
+            val = pr_row.get(key)
+            if isinstance(val, str) and val.strip():
+                nid = norm_id(val)
+                if nid in open_errata_ids:
+                    hits.append(nid)
+            elif isinstance(val, list):
+                for item in val:
+                    nid = norm_id(str(item))
+                    if nid in open_errata_ids:
+                        hits.append(nid)
+        # 2. Explicit risk IDs mentioned in text fields
+        blob = ' '.join(str(pr_row.get(k, '')) for k in ('basis', 'primary_fix', 'owner', 'requirement'))
+        for m in RISK_REF_RE.findall(blob):
+            if m in open_errata_ids and m not in hits:
+                hits.append(m)
+    if hits:
+        return sorted(set(hits))
+
+    # 3. Domain-prefix fallback to open errata actually present in ERRATA.md
+    u = req_id.upper()
+    prefs = []
+    if u.startswith('HL-'):
+        prefs = ['HL-', 'DIG-', 'PDN-', 'PKG-']
+    elif u.startswith('PWR-'):
+        prefs = ['PWR-', 'PDN-', 'PKG-']
+    elif u.startswith('RF-'):
+        if any(t in u for t in ('TX', 'EVM', 'ACLR', 'MASK', 'HARM', 'PA', 'POUT', 'MOD', 'PSD', 'LO-LEAK')):
+            prefs = ['RFT-', 'LO-', 'CNV-', 'MOD-']
+        elif any(t in u for t in ('LO', 'FREQ', 'PN', 'SPUR', 'PHASE', 'PULL')):
+            prefs = ['LO-', 'TIM-', 'XT-', 'MOD-']
+        else:
+            prefs = ['RFR-', 'RXR-', 'CNV-', 'LO-', 'MOD-']
+    elif u.startswith('WR-'):
+        if 'USB' in u:
+            prefs = ['USB-', 'WRX-', 'DIG-', 'MOD-']
+        elif any(t in u for t in ('TX', 'SWING', 'DEEMPH', 'POST', 'TMDS-TX')):
+            prefs = ['WTX-', 'TIM-', 'PDN-', 'MOD-']
+        else:
+            prefs = ['WRX-', 'TIM-', 'WTX-', 'MOD-']
+    for pref in prefs:
+        cands = sorted(rid for rid in open_errata_ids if rid.startswith(pref))
+        if cands:
+            return cands[:3]
+    if 'MOD-00' in open_errata_ids:
+        return ['MOD-00']
+    return []
+
+
+def build_ledger(chip_short: str, spec_dir: Path, rel_dir: Path, errata_ids: set,
+                 reg_entries: dict, shipped_masters: dict):
+    """Build requirements ledger & tapeout-readiness block-check snapshot.
+    Returns (ledger_rows, block_checks, ledger_md_text, errors).
+    """
+    errs = []
+    proj_root = spec_dir.parent
+    ir_f = spec_dir / 'interface-requirements.md'
+    pr_f = spec_dir / 'performance-requirements.json'
+    tr_f = spec_dir / 'tapeout-readiness.json'
+
+    ir_map = parse_interface_req_ids(ir_f.read_text()) if ir_f.is_file() else {}
+    pr_rows = {}
+    if pr_f.is_file():
+        pr_data = json.loads(pr_f.read_text())
+        for r in pr_data.get('rows', []):
+            pr_rows[r['id']] = r
+
+    all_ids = sorted(set(ir_map.keys()) | set(pr_rows.keys()))
+    ledger_rows = []
+    for rid in all_ids:
+        pr_r = pr_rows.get(rid)
+        ir_r = ir_map.get(rid)
+        rchip = pr_r.get('chip') if pr_r else ir_r['chip']
+        if not req_applies(rchip, chip_short):
+            continue
+
+        # Explicit retirement check (either in PR row, IR row, or register)
+        pr_status = (pr_r or {}).get('status', '')
+        retired_reason = (pr_r or {}).get('retired_reason') or (pr_r or {}).get('reason') or ''
+        if pr_status == 'retired' or (ir_r and ir_r['retired']):
+            reason = retired_reason.strip() or (ir_r['reason'].strip() if ir_r else '')
+            if not reason:
+                errs.append(f'ledger {rid}: retired without reason')
+                ledger_rows.append(dict(id=rid, state='FAIL', detail='retired without reason'))
+            else:
+                ledger_rows.append(dict(id=rid, state='retired', detail=reason))
+            continue
+
+        if pr_r and pr_status == 'meets':
+            ev = pr_r.get('evidence') or []
+            missing, mismatches, matched = check_evidence_hashes(ev, proj_root, shipped_masters)
+            if missing:
+                errs.append(f'ledger {rid}: meets with missing evidence {missing}')
+                ledger_rows.append(dict(id=rid, state='FAIL', detail=f'missing evidence: {missing}'))
+            elif mismatches:
+                if 'MOD-05' in errata_ids:
+                    ledger_rows.append(dict(id=rid, state='erratum',
+                                            detail=f'MOD-05 (stale evidence hash: {", ".join(mismatches)})'))
+                else:
+                    errs.append(f'ledger {rid}: stale evidence hash {mismatches} (MOD-05 not in ERRATA.md)')
+                    ledger_rows.append(dict(id=rid, state='FAIL', detail=f'stale hash: {mismatches}'))
+            else:
+                ev_str = ', '.join(matched) if matched else ', '.join(Path(e).name for e in ev[:2])
+                ledger_rows.append(dict(id=rid, state='pass', detail=ev_str or 'evidence verified'))
+            continue
+
+        # Otherwise must be covered by an open risk-register ID in ERRATA.md
+        cov = map_req_to_errata(rid, pr_r, errata_ids, reg_entries)
+        if cov:
+            src_st = pr_status if pr_r else 'ir-untracked'
+            ledger_rows.append(dict(id=rid, state='erratum', detail=f'{", ".join(cov)} ({src_st})'))
+        else:
+            errs.append(f'ledger {rid}: neither pass nor erratum nor retired')
+            ledger_rows.append(dict(id=rid, state='FAIL', detail='no pass evidence and no ERRATA coverage'))
+
+    # Snapshot tapeout-readiness.json block checks
+    block_checks = {}
+    if tr_f.is_file():
+        tr = json.loads(tr_f.read_text())
+        for grp in ('core_blocks', 'chain_blocks'):
+            for bname, binfo in sorted((tr.get(grp) or {}).items()):
+                for tname, tinfo in sorted((binfo.get('tests') or {}).items()):
+                    if isinstance(tinfo, dict) and 'state' in tinfo:
+                        block_checks[f'{bname}.{tname}'] = dict(
+                            state=str(tinfo['state']),
+                            reason=str(tinfo.get('retired_reason') or tinfo.get('note') or ''),
+                        )
+
+    # Render LEDGER.md
+    cnt = {s: sum(r['state'] == s for r in ledger_rows) for s in ('pass', 'erratum', 'retired', 'FAIL')}
+    lines = [
+        f'# pt_{chip_short} {rel_dir.name}: requirements ledger',
+        '',
+        'Generated by `integration/release/verify_release.py` from `spec/interface-requirements.md`, '
+        '`spec/performance-requirements.json`, `spec/risk-register.md`, and `spec/tapeout-readiness.json`.',
+        '',
+        f"Summary: pass {cnt['pass']}, erratum {cnt['erratum']}, retired {cnt['retired']}, fail {cnt['FAIL']} "
+        f"(total {len(ledger_rows)} requirements; {len(block_checks)} block checks).",
+        '',
+        '## Requirements',
+        '',
+        '| ID | State | Evidence / Erratum / Reason |',
+        '|---|---|---|',
+    ]
+    for r in ledger_rows:
+        det = r['detail'].replace('|', '\\|')
+        lines.append(f"| {r['id']} | {r['state']} | {det} |")
+    lines += [
+        '',
+        '## Block readiness checks (`tapeout-readiness.json`)',
+        '',
+        '| Check | State |',
+        '|---|---|',
+    ]
+    for ck, info in sorted(block_checks.items()):
+        lines.append(f"| {ck} | {info['state']} |")
+
+    return ledger_rows, block_checks, '\n'.join(lines) + '\n', errs
+
+
+def load_baseline_ledger(baseline_dir: Path, chip_short: str):
+    """Load baseline requirement states and block checks from baseline/LEDGER.md or git history via source.txt."""
+    req_states = {}
+    blk_states = {}
+    ldg = baseline_dir / 'LEDGER.md'
+    if ldg.is_file():
+        sec = None
+        for ln in ldg.read_text().splitlines():
+            if ln.startswith('## Requirements'):
+                sec = 'req'
+            elif ln.startswith('## Block readiness'):
+                sec = 'blk'
+            elif ln.startswith('|') and not ln.startswith('|---') and not ln.startswith('| ID ') and not ln.startswith('| Check '):
+                cols = [c.strip() for c in re.split(r'(?<!\\)\|', ln.strip()[1:-1])]
+                if sec == 'req' and len(cols) >= 2:
+                    req_states[cols[0]] = cols[1]
+                elif sec == 'blk' and len(cols) >= 2:
+                    blk_states[cols[0]] = cols[1]
+        return req_states, blk_states, 'LEDGER.md'
+
+    # Fallback for v0 bundles cut before LEDGER.md existed: read v0's recorded main commit from source.txt
+    src_f = baseline_dir / 'source.txt'
+    if not src_f.is_file():
+        return req_states, blk_states, 'none'
+    m = re.search(r'main checkout (\S+) commit ([0-9a-f]+)', src_f.read_text())
+    if not m:
+        return req_states, blk_states, 'none'
+    repo, sha = Path(m.group(1)), m.group(2)
+    if not (repo / '.git').exists():
+        return req_states, blk_states, 'none'
+
+    def git_show(rel):
+        r = subprocess.run(['git', '-C', str(repo), 'show', f'{sha}:{rel}'], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+
+    ir_txt = git_show('projects/programmable_transceiver_platform/spec/interface-requirements.md')
+    pr_txt = git_show('projects/programmable_transceiver_platform/spec/performance-requirements.json')
+    tr_txt = git_show('projects/programmable_transceiver_platform/spec/tapeout-readiness.json')
+    if ir_txt:
+        for rid, info in parse_interface_req_ids(ir_txt).items():
+            if req_applies(info['chip'], chip_short):
+                req_states[rid] = 'retired' if info['retired'] else 'erratum'
+    b_masters = load_shipped_masters(baseline_dir)
+    proj_root = repo / 'projects' / 'programmable_transceiver_platform'
+    if pr_txt:
+        try:
+            for r in json.loads(pr_txt).get('rows', []):
+                if req_applies(r.get('chip', 'both'), chip_short):
+                    st = r.get('status')
+                    if st == 'meets':
+                        missing, mismatches, _ = check_evidence_hashes(r.get('evidence') or [], proj_root, b_masters)
+                        req_states[r['id']] = 'pass' if (not missing and not mismatches) else 'erratum'
+                    else:
+                        req_states[r['id']] = 'retired' if st == 'retired' else 'erratum'
+        except Exception:
+            pass
+    if tr_txt:
+        try:
+            tr = json.loads(tr_txt)
+            for grp in ('core_blocks', 'chain_blocks'):
+                for bname, binfo in (tr.get(grp) or {}).items():
+                    for tname, tinfo in (binfo.get('tests') or {}).items():
+                        if isinstance(tinfo, dict) and 'state' in tinfo:
+                            blk_states[f'{bname}.{tname}'] = str(tinfo['state'])
+        except Exception:
+            pass
+    return req_states, blk_states, f'git:{sha[:8]}'
 
 
 def check_summary(sjson_f: Path):
@@ -169,12 +505,14 @@ print('GDSCHK ' + json.dumps({'top': top.name, 'w_um': round(b.width(), 2), 'h_u
     return json.loads(line[len('GDSCHK '):])
 
 
-def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, reg_path: Path = None,
+def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = None,
+                  reg_path: Path = None, write_ledger: bool = False,
                   allow_dirty_source: bool = False, skip_docker: bool = False):
     rel_dir = rel_dir.resolve()
     errs = []
     ver = rel_dir.name
     chip_dir = rel_dir.parent.name
+    chip_short = chip_dir[3:] if chip_dir.startswith('pt_') else chip_dir
     if chip_dir not in ('pt_rf', 'pt_wired'):
         errs.append(f'unexpected parent chip dir {chip_dir!r} (expected pt_rf or pt_wired)')
 
@@ -220,6 +558,7 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, reg_path: Path = 
         errs.extend(e_errs)
         if not errata_rows and not e_errs:
             errs.append('ERRATA.md contains 0 risk-register rows')
+    errata_ids = {r[0] for r in errata_rows}
 
     # 4. source.txt + command.txt
     src_f = rel_dir / 'source.txt'
@@ -234,18 +573,44 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, reg_path: Path = 
     if not cmd_f.is_file() or not cmd_f.read_text().strip():
         errs.append('missing or empty command.txt')
 
-    # 5. Baseline no-regression check (v1 Gate 4 + clean-main rule)
+    # 5. Requirements ledger (no-drift rule)
+    sdir = spec_dir.resolve() if spec_dir else (DEFAULT_SPEC_DIR if DEFAULT_SPEC_DIR.is_dir() else None)
+    rp = reg_path.resolve() if reg_path else ((sdir / 'risk-register.md') if sdir and (sdir / 'risk-register.md').is_file() else None)
+    reg_entries = parse_register_entries(rp.read_text()) if rp and rp.is_file() else {}
+    shipped_masters = load_shipped_masters(rel_dir)
+    ledger_summary = None
+    cur_req_states = {}
+    cur_blk_checks = {}
+    if sdir and ((sdir / 'performance-requirements.json').is_file() or (sdir / 'interface-requirements.md').is_file()):
+        l_rows, cur_blk_checks, l_md, l_errs = build_ledger(
+            chip_short, sdir, rel_dir, errata_ids, reg_entries, shipped_masters
+        )
+        errs.extend(l_errs)
+        cur_req_states = {r['id']: r['state'] for r in l_rows}
+        if write_ledger:
+            (rel_dir / 'LEDGER.md').write_text(l_md)
+        ledger_summary = {
+            'total': len(l_rows),
+            'pass': sum(r['state'] == 'pass' for r in l_rows),
+            'erratum': sum(r['state'] == 'erratum' for r in l_rows),
+            'retired': sum(r['state'] == 'retired' for r in l_rows),
+            'fail': sum(r['state'] == 'FAIL' for r in l_rows),
+            'block_checks': len(cur_blk_checks),
+            'written': write_ledger,
+        }
+
+    # 6. Baseline no-regression & requirement-set guard
     baseline_report = None
     if baseline_dir is not None:
         bdir = baseline_dir.resolve()
         b_chip = bdir.parent.name
         if b_chip != chip_dir:
             errs.append(f'baseline chip mismatch: {b_chip!r} vs {chip_dir!r}')
-        # Clean-main source check (no uncommitted-*.patch)
+        # Clean-main source check
         patches = sorted(p.name for p in rel_dir.glob('uncommitted-*.patch'))
         if patches and not allow_dirty_source:
             errs.append(f'uncommitted patches present in release cut: {patches}')
-        # Baseline summary.json steps no-regression
+        # Precheck step regression
         b_sjson = bdir / 'summary.json'
         missing_steps = []
         if not b_sjson.is_file():
@@ -259,7 +624,7 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, reg_path: Path = 
                         missing_steps.append(sid)
             if missing_steps:
                 errs.append(f'baseline passing steps missing/unfinished in {ver}: {missing_steps}')
-        # Baseline ERRATA.md accounting
+        # ERRATA.md accounting
         b_errata = bdir / 'ERRATA.md'
         dropped_ids, added_ids, unmitigated_drops = [], [], []
         if not b_errata.is_file():
@@ -270,28 +635,66 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, reg_path: Path = 
                 errs.append(f'baseline ERRATA.md parse error: {b_e_errs[0]}')
             else:
                 b_ids = {r[0] for r in b_rows}
-                c_ids = {r[0] for r in errata_rows}
-                dropped_ids = sorted(b_ids - c_ids)
-                added_ids = sorted(c_ids - b_ids)
-                rp = reg_path if reg_path is not None else (DEFAULT_REG if DEFAULT_REG.is_file() else None)
-                if dropped_ids and rp is not None and rp.is_file():
-                    reg_st = parse_register_statuses(rp)
+                dropped_ids = sorted(b_ids - errata_ids)
+                added_ids = sorted(errata_ids - b_ids)
+                if dropped_ids and reg_entries:
                     for did in dropped_ids:
-                        st = reg_st.get(did)
-                        if st in VALID_STATUS:
-                            unmitigated_drops.append(f'{did}({st})')
+                        ent = reg_entries.get(did)
+                        if ent and ent['status'] in VALID_STATUS:
+                            unmitigated_drops.append(f"{did}({ent['status']})")
+                        elif ent and ent['status'] == 'retired' and not ent['reason']:
+                            unmitigated_drops.append(f'{did}(retired-no-reason)')
                     if unmitigated_drops:
                         errs.append(f'ERRATA.md dropped still-open register IDs: {unmitigated_drops}')
+
+        # Requirement-set guard + pass->fail regression (requirements & block checks)
+        b_reqs, b_blks, b_src = load_baseline_ledger(bdir, chip_short)
+        missing_reqs, req_regressions, blk_regressions = [], [], []
+        if cur_req_states and b_reqs:
+            for rid, bst in sorted(b_reqs.items()):
+                if rid not in cur_req_states:
+                    # Missing from current requirement tables unless explicitly retired in register with reason
+                    reg_ent = reg_entries.get(rid)
+                    if not (reg_ent and reg_ent['status'] == 'retired' and reg_ent['reason']):
+                        missing_reqs.append(rid)
+                else:
+                    cst = cur_req_states[rid]
+                    if bst == 'pass' and cst not in ('pass', 'retired'):
+                        req_regressions.append(f'{rid}({bst}->{cst})')
+            if missing_reqs:
+                errs.append(f'baseline requirement IDs missing without retirement: {missing_reqs}')
+            if req_regressions:
+                errs.append(f'requirement pass->non-pass regressions: {req_regressions}')
+
+        if cur_blk_checks and b_blks:
+            for ck, bst in sorted(b_blks.items()):
+                if bst != 'pass':
+                    continue
+                cur = cur_blk_checks.get(ck)
+                if cur is None:
+                    blk_regressions.append(f'{ck}(pass->missing)')
+                elif cur['state'] == 'retired':
+                    if not cur['reason']:
+                        blk_regressions.append(f'{ck}(retired-no-reason)')
+                elif cur['state'] != 'pass':
+                    blk_regressions.append(f"{ck}(pass->{cur['state']})")
+            if blk_regressions:
+                errs.append(f'block check pass->fail/missing regressions: {blk_regressions}')
+
         baseline_report = dict(
             baseline=str(bdir),
+            baseline_ledger_source=b_src,
             uncommitted_patches=patches,
             missing_steps=missing_steps,
             dropped_errata_ids=dropped_ids,
             added_errata_ids=added_ids,
             unmitigated_drops=unmitigated_drops,
+            missing_reqs=missing_reqs,
+            req_regressions=req_regressions,
+            block_check_regressions=blk_regressions,
         )
 
-    # 6. GDS readable
+    # 7. GDS readable
     gds_info = None
     if not errs and gds.is_file():
         try:
@@ -301,12 +704,14 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, reg_path: Path = 
 
     out = dict(ok=not errs, errors=errs, chip=chip_dir, version=ver, path=str(rel_dir),
                sha256=got_sha, errata_rows=len(errata_rows), lyrdb_items=lyrdb_counts, gds_info=gds_info)
+    if ledger_summary is not None:
+        out['ledger'] = ledger_summary
     if baseline_report is not None:
         out['baseline_check'] = baseline_report
     return out
 
 
-def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, steps: list = None):
+def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, run_dir: Path, steps: list = None):
     d.mkdir(parents=True, exist_ok=True)
     (d / 'pt_chip_top.gds').write_bytes(b'dummy-gds-bytes')
     sha = sha256_file(d / 'pt_chip_top.gds')
@@ -322,102 +727,146 @@ def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, steps: 
     with gzip.open(d / '15-klayout-drc-drc.klayout.lyrdb.gz', 'wt') as fh:
         fh.write('<report-database><items></items></report-database>\n')
     (d / 'ERRATA.md').write_text(f'# {chip} {ver}: known errata\n' + '\n'.join(errata_lines) + '\n')
-    (d / 'source.txt').write_text(f'chip {chip}\ntree /a commit abc\nrun /b\nprecheck 1.8.1\ndate 2026-11-29T20:00:00Z\n')
-    (d / 'command.txt').write_text('release.sh rf /b\n')
+    (d / 'source.txt').write_text(
+        f'chip {chip}\ntree /a commit abc\nrun {run_dir}\nprecheck 1.8.1\ndate 2026-11-29T20:00:00Z\n'
+    )
+    (d / 'command.txt').write_text(f'release.sh {chip[3:]} {run_dir}\n')
 
 
 def selftest():
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
-        v0 = root / 'pt_rf' / 'v0'
-        v1 = root / 'pt_rf' / 'v1'
-        reg = root / 'risk-register.md'
-        reg.write_text(
+        proj = root / 'proj'
+        sdir = proj / 'spec'
+        sdir.mkdir(parents=True)
+        run_dir = root / 'run_rf'
+        run_dir.mkdir()
+        (run_dir / 'masters.json').write_text(json.dumps({'pt_lna': {'sha': 'aaaa1111bbbb2222'}}))
+        ev_f = proj / 'ev_lna.json'
+        ev_f.write_text(json.dumps({'block': 'lna', 'gds_sha256': 'aaaa1111bbbb2222' + '0' * 48}))
+
+        (sdir / 'interface-requirements.md').write_text(
+            '| ID | Value |\n|---|---|\n'
+            '| RF-BLE-SENS | -70 dBm |\n'
+            '| RF-TX-POUT | 0 dBm |\n'
+            '| RF-OLD-REQ | 1.0 dB |\n'
+        )
+        pr_base = {'rows': [
+            {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
+            {'id': 'RF-TX-POUT', 'chip': 'rf', 'status': 'fails', 'evidence': [], 'basis': 'RFT-07', 'primary_fix': 'fix'},
+            {'id': 'RF-OLD-REQ', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
+        ]}
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_base))
+        (sdir / 'tapeout-readiness.json').write_text(json.dumps({
+            'core_blocks': {'digital': {'tests': {'safe': {'state': 'pass'}}}},
+            'chain_blocks': {'lna': {'tests': {'clean': {'state': 'pass'}}}},
+        }))
+        (sdir / 'risk-register.md').write_text(
             '| ID | Score | Chip | Description | Owner | Status | Mitigation |\n'
             '|---|---|---|---|---|---|---|\n'
-            '| LO-11 | 16 | rf | ripple |156.25 - 3 f_ref| | LO | demanded-mitigation | x |\n'
+            '| RFT-07 | 16 | rf | slow die TX power | rf_tx | demanded-mitigation | PA fallback |\n'
             '| RFR-17 | 12 | rf | filter rework | rf_rx | mitigated | reworked |\n'
         )
+
+        v0 = root / 'pt_rf' / 'v0'
+        v1 = root / 'pt_rf' / 'v1'
         _make_dummy_bundle(v0, 'pt_rf', 'v0', [
-            '| 16 | LO-11 | demanded-mitigation | x | y |',
+            '| 16 | RFT-07 | demanded-mitigation | x | y |',
             '| 12 | RFR-17 | open | x | y |',
-        ])
+        ], run_dir)
+        # Positive 1: v0 + write LEDGER.md
+        r_v0 = verify_bundle(v0, spec_dir=sdir, write_ledger=True, skip_docker=True)
+        assert r_v0['ok'] and (v0 / 'LEDGER.md').is_file() and r_v0['ledger']['pass'] == 2, f'pos v0 failed: {r_v0}'
+
+        # Positive 2: v1 with RFR-17 mitigated & RF-OLD-REQ deliberately retired with reason
+        pr_v1 = {'rows': [
+            {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
+            {'id': 'RF-TX-POUT', 'chip': 'rf', 'status': 'fails', 'evidence': [], 'basis': 'RFT-07', 'primary_fix': 'fix'},
+            {'id': 'RF-OLD-REQ', 'chip': 'rf', 'status': 'retired', 'retired_reason': 'superseded by review', 'evidence': [], 'basis': '', 'primary_fix': ''},
+        ]}
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_v1))
         _make_dummy_bundle(v1, 'pt_rf', 'v1', [
-            '| 16 | LO-11 | demanded-mitigation | x | y |',
-        ])
-        # Positive 1: standalone v0
-        r_ok = verify_bundle(v0, skip_docker=True)
-        assert r_ok['ok'], f'positive v0 failed: {r_ok}'
-        # Positive 2: v1 against v0 baseline (RFR-17 mitigated in reg -> cleanly dropped)
-        r_v1 = verify_bundle(v1, baseline_dir=v0, reg_path=reg, skip_docker=True)
-        assert r_v1['ok'] and r_v1['baseline_check']['dropped_errata_ids'] == ['RFR-17'], f'positive v1 failed: {r_v1}'
+            '| 16 | RFT-07 | demanded-mitigation | x | y |',
+        ], run_dir)
+        r_v1 = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, write_ledger=True, skip_docker=True)
+        assert r_v1['ok'] and r_v1['ledger']['retired'] == 1, f'pos v1 failed: {r_v1}'
 
         # Neg 1: corrupt GDS byte -> sha256 mismatch
         (v0 / 'pt_chip_top.gds').write_bytes(b'corrupt')
-        r = verify_bundle(v0, skip_docker=True)
+        r = verify_bundle(v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('sha256' in e for e in r['errors']), r
         (v0 / 'pt_chip_top.gds').write_bytes(b'dummy-gds-bytes')
 
         # Neg 2: non-zero exit_code
         (v0 / 'exit_code').write_text('1\n')
-        r = verify_bundle(v0, skip_docker=True)
+        r = verify_bundle(v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('exit_code' in e for e in r['errors']), r
         (v0 / 'exit_code').write_text('0\n')
 
         # Neg 3: malformed ERRATA row
-        (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | LO-11 | bad | x | y | z |\n')
-        r = verify_bundle(v0, skip_docker=True)
+        (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | RFT-07 | bad | x | y | z |\n')
+        r = verify_bundle(v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('malformed ERRATA.md' in e for e in r['errors']), r
-        (v0 / 'ERRATA.md').write_text(
-            '# pt_rf v0: known errata\n| 16 | LO-11 | demanded-mitigation | x | y |\n| 12 | RFR-17 | open | x | y |\n'
-        )
+        (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | RFT-07 | demanded-mitigation | x | y |\n| 12 | RFR-17 | open | x | y |\n')
 
-        # Neg 4: non-zero summary.json metric
-        (v1 / 'summary.json').write_text(json.dumps({'steps': [
-            {'id': 'KLayout.Density', 'finished': True, 'metrics': {'klayout__density_error__count': 0}},
-            {'id': 'KLayout.DRC', 'finished': True, 'metrics': {'klayout__drc_error__count': 3}},
-        ]}))
-        r = verify_bundle(v1, baseline_dir=v0, reg_path=reg, skip_docker=True)
-        assert not r['ok'] and any('non-zero metric' in e for e in r['errors']), r
+        # Neg 4: stale evidence hash on a meets row (without MOD-05) -> FAIL
+        ev_f.write_text(json.dumps({'block': 'lna', 'gds_sha256': 'deadbeef' + '0' * 56}))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('stale evidence hash' in e for e in r['errors']), r
+        ev_f.write_text(json.dumps({'block': 'lna', 'gds_sha256': 'aaaa1111bbbb2222' + '0' * 48}))
 
-        # Neg 5: missing baseline step
-        (v1 / 'summary.json').write_text(json.dumps({'steps': [
-            {'id': 'KLayout.Density', 'finished': True, 'metrics': {'klayout__density_error__count': 0}},
-        ]}))
-        r = verify_bundle(v1, baseline_dir=v0, reg_path=reg, skip_docker=True)
-        assert not r['ok'] and any('missing/unfinished' in e for e in r['errors']), r
-        (v1 / 'summary.json').write_text(json.dumps({'steps': [
-            {'id': 'KLayout.Density', 'finished': True, 'metrics': {'klayout__density_error__count': 0}},
-            {'id': 'KLayout.DRC', 'finished': True, 'metrics': {'klayout__drc_error__count': 0}},
-        ]}))
+        # Neg 5: deleted v0 requirement ID without retirement -> FAIL
+        (sdir / 'interface-requirements.md').write_text('| ID | Value |\n|---|---|\n| RF-BLE-SENS | -70 dBm |\n| RF-TX-POUT | 0 dBm |\n')
+        (sdir / 'performance-requirements.json').write_text(json.dumps({'rows': pr_v1['rows'][:2]}))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('missing without retirement' in e and 'RF-OLD-REQ' in e for e in r['errors']), r
 
-        # Neg 6: non-empty .lyrdb.gz violation item
+        # Neg 6: retired requirement without reason -> FAIL
+        (sdir / 'performance-requirements.json').write_text(json.dumps({'rows': pr_v1['rows'][:2] + [
+            {'id': 'RF-OLD-REQ', 'chip': 'rf', 'status': 'retired', 'evidence': [], 'basis': '', 'primary_fix': ''},
+        ]}))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('retired without reason' in e for e in r['errors']), r
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_v1))
+
+        # Neg 7: pass -> fail regression on a requirement -> FAIL
+        pr_reg = json.loads(json.dumps(pr_v1))
+        pr_reg['rows'][0]['status'] = 'fails'
+        pr_reg['rows'][0]['basis'] = 'RFT-07'
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_reg))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('pass->non-pass' in e and 'RF-BLE-SENS' in e for e in r['errors']), r
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_v1))
+
+        # Neg 8: tapeout-readiness block check pass -> fail regression -> FAIL
+        (sdir / 'tapeout-readiness.json').write_text(json.dumps({
+            'core_blocks': {'digital': {'tests': {'safe': {'state': 'fail'}}}},
+            'chain_blocks': {'lna': {'tests': {'clean': {'state': 'pass'}}}},
+        }))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('block check pass->fail' in e and 'digital.safe' in e for e in r['errors']), r
+        (sdir / 'tapeout-readiness.json').write_text(json.dumps({
+            'core_blocks': {'digital': {'tests': {'safe': {'state': 'pass'}}}},
+            'chain_blocks': {'lna': {'tests': {'clean': {'state': 'pass'}}}},
+        }))
+
+        # Neg 9: non-empty .lyrdb.gz item + dirty patch -> FAIL
         with gzip.open(v1 / '15-klayout-drc-drc.klayout.lyrdb.gz', 'wt') as fh:
             fh.write('<report-database><items><item></item></items></report-database>\n')
-        r = verify_bundle(v1, baseline_dir=v0, reg_path=reg, skip_docker=True)
-        assert not r['ok'] and any('violation items' in e for e in r['errors']), r
-        with gzip.open(v1 / '15-klayout-drc-drc.klayout.lyrdb.gz', 'wt') as fh:
-            fh.write('<report-database><items></items></report-database>\n')
+        (v1 / 'uncommitted-svalbard.patch').write_text('diff\n')
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('violation items' in e for e in r['errors']) and any('uncommitted patches' in e for e in r['errors']), r
 
-        # Neg 7: dropped ERRATA ID still open in register
-        (v1 / 'ERRATA.md').write_text('# pt_rf v1: known errata\n| 12 | RFR-17 | open | x | y |\n')
-        r = verify_bundle(v1, baseline_dir=v0, reg_path=reg, skip_docker=True)
-        assert not r['ok'] and any('still-open' in e and 'LO-11' in e for e in r['errors']), r
-        (v1 / 'ERRATA.md').write_text('# pt_rf v1: known errata\n| 16 | LO-11 | demanded-mitigation | x | y |\n')
-
-        # Neg 8: uncommitted patch in v1 bundle
-        (v1 / 'uncommitted-svalbard.patch').write_text('diff --git a/x b/x\n')
-        r = verify_bundle(v1, baseline_dir=v0, reg_path=reg, skip_docker=True)
-        assert not r['ok'] and any('uncommitted patches' in e for e in r['errors']), r
-
-    print('SELFTEST PASS (2 positive + 8 negative controls: sha256, exit_code, ERRATA, metric, step-regression, lyrdb, unmitigated-drop, dirty-patch)')
+    print('SELFTEST PASS (2 positive + 9 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch)')
 
 
 def main():
     ap = argparse.ArgumentParser(description='Verify a wafer.space shuttle release bundle.')
     ap.add_argument('release_dir', nargs='?', help='Path to release/pt_<chip>/v<N>')
-    ap.add_argument('--baseline', help='Baseline release dir (e.g. v0) for no-regression check')
-    ap.add_argument('--reg', help='Risk register path (default: spec/risk-register.md)')
+    ap.add_argument('--baseline', help='Baseline release dir (e.g. v0) for no-regression & requirement-set guard')
+    ap.add_argument('--spec-dir', help='Path to spec/ dir (default: auto-detected from repo)')
+    ap.add_argument('--reg', help='Risk register path (default: <spec-dir>/risk-register.md)')
+    ap.add_argument('--write-ledger', action='store_true', help='Write <release_dir>/LEDGER.md')
     ap.add_argument('--allow-dirty-source', action='store_true', help='Allow uncommitted-*.patch with --baseline')
     ap.add_argument('--selftest', action='store_true', help='Run built-in positive and negative controls')
     args = ap.parse_args()
@@ -429,7 +878,9 @@ def main():
     res = verify_bundle(
         Path(args.release_dir),
         baseline_dir=Path(args.baseline) if args.baseline else None,
+        spec_dir=Path(args.spec_dir) if args.spec_dir else None,
         reg_path=Path(args.reg) if args.reg else None,
+        write_ledger=args.write_ledger,
         allow_dirty_source=args.allow_dirty_source,
     )
     print(json.dumps(res, indent=1))

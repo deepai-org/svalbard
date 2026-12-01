@@ -1,795 +1,110 @@
 {
  "block": "pll_ring",
- "source_hashes": {
-  "pll_ring.spice": "sha256:8386e89fa9889eb66a3178f6771089740fd7b979ad3cb7aed3ccc9b78b71b85d",
-  "timing_cells.spice": "sha256:f9f1f38f3d190cf34a8c02560d70c0061ccefe7951a3022b1803d74656139452",
-  "layout_engine.py": "sha256:144772a3322112f90a14a5767595d99b7b7986b8a8f9de2af95e03f547875883",
-  "netlist.py": "sha256:1dc84f872bc944cfec4c7f8aaaec075d19fa599eccc27c65c9b8c2290e571e0f",
-  "run_timing.py": "sha256:a5fbb62734e9267ee4e6d3bed3fbf121a5c412b3c8e47f0f1ac17a26dd8d6bc3",
-  "timing_flow.py": "sha256:9528372072c369f1e2e258f144c0b4ea4e8d4d7a372524923133a5fc02048c63",
-  "pll.spice": "sha256:20c5b8175bafefc3182dce02693b4e51d845c56811f705344799075af204bf98",
-  "fast/ct_div5.spice": "sha256:2c96b8c9dd86d885b74fef4236da595a556cb228f7456077e4e9f2d42fb718d7",
-  "fast/ct_mux4.spice": "sha256:997cc42985bea11070dce32fe74aa78be46093fb5be17163b8c81d803b922dd3",
-  "fast/ct_phbuf8.spice": "sha256:7192cf012f218a1e873fd71a7cca4b4aa57ea6a8dffaf1b5d02eaf1097fa3f60",
-  "fast/ct_ring8.spice": "sha256:85df0680bad1cbcd7aaa2ab5147974a8605cea0d4b88c30868628e35abdddf10",
-  "fast/ct_ring9.spice": "sha256:1cb374201b9ddea38e6594490534a62cf1c821d2c7f6d07ab0f86c84809aa7c7",
-  "fast/ct_tspc2.spice": "sha256:dc8b1819d67cd96023d16f3d629b346ca6d8eed0ef6ec0d383cb54c6022c60f3",
-  "fast/ct_tspcd.spice": "sha256:7f759e8f2d174555bba624e5447df6c4bf6b3b6cc937902eeed5007c2664e0f7"
+ "top": "pt_pll_ring",
+ "revision": "r9v + TIM-39 Metal5 edit (v1)",
+ "gds_sha256": "cb629576ab7b02c9be57a8293229ccded85fbe45c26ea8dac528bf80259f07d9",
+ "base": "r9v 2e013ad0 (the v0 cell)",
+ "edit": "ATB_VCTRL Metal5 run moved from x 53.18-53.62 to x 59.78-60.22 um (y 199.14-659.94), four Via4 cuts moved to x 60, jog at y 659.5-659.94 to the unchanged top pin stub; outline 220.77 x 793.53 and all pins unchanged. Applied by GDS edit (not a regeneration).",
+ "checks": {
+  "klayout_precheck": "main 0 / antenna 0 (pll_ring-kldrc.json, published bytes)",
+  "int37_diode_lvpwell": "PASS",
+  "xor_vs_extracted_edit": "0 differing layers (publish only renamed cells)",
+  "xor_vs_r9v": "Via4 41/0 and Metal5 81/0 only",
+  "device_netlist_vs_r9v": "netgen, parasitic C stripped: Circuits match uniquely; negative control (one gate rewired) fails pin matching"
  },
- "generated_hashes": {
-  "pll_ring.ext.spice": "sha256:b6b0e19b4439259009f7788698f386acb123ecedcedddc3791eb860b1d3593c2",
-  "pll_ring.gds": "sha256:bf0450b013d7f36183d0399ed57d6604f7e6cad9069e028ae099d0419c737959",
-  "pll_ring.mag": "sha256:a72c15cc8565005450297abb27eddc767d306e01bb9d18ae334f9e1fa8898abb",
-  "pll_ring.lvs.spice": "sha256:a7dea9553b4f029a35462c655a0bf5e54f901764c2fc254bc7b2c095cf15e2c4"
- },
- "images": {
-  "analog": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
-  "analog_ref": "docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3",
-  "digital": "sha256:b60278092f08c0a42fa93ed640d15d84eec53d7799790962781157ec34ceff43",
-  "digital_ref": "svalbard/librelane-gf180-canary:2026.08"
- },
- "pdk": "gf180mcuD (digital image /pdk/gf180mcuD for Magic/Netgen; analog image /foss/pdks/gf180mcuD models for ngspice)",
- "tests": {
-  "safe": {
-   "state": "fail",
-   "cases": [
-    {
-     "case": "reset-default controls (all 0), sources toggling",
-     "corner": "tt",
-     "temp_c": 27,
-     "vdd_v": 3.3,
-     "netlist": "extracted",
-     "i_vdd_avg_ua": 114.257,
-     "i_vdd_peak_ua": 678.609,
-     "output_max_v": {
-      "ph0": 0.00024497,
-      "ph1": 0.000214805,
-      "ph2": 0.000215897,
-      "ph3": 0.000263184,
-      "ph4": 0.000538405,
-      "ph5": 0.000255722,
-      "ph6": 8.71171e-05,
-      "ph7": 0.000159773,
-      "lock": 0.00679362,
-      "fbck": 5.94451e-05,
-      "refo": 0.0018195
-     },
-     "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/safe_tt_27_3.3.spice",
-     "errors": []
-    },
-    {
-     "case": "reset-default controls (all 0), sources toggling",
-     "corner": "ff",
-     "temp_c": 85,
-     "vdd_v": 3.63,
-     "netlist": "extracted",
-     "i_vdd_avg_ua": 86.81370000000001,
-     "i_vdd_peak_ua": 649.141,
-     "output_max_v": {
-      "ph0": 0.000250103,
-      "ph1": 0.000220026,
-      "ph2": 0.000220851,
-      "ph3": 0.000267305,
-      "ph4": 0.000546976,
-      "ph5": 0.000259742,
-      "ph6": 8.79781e-05,
-      "ph7": 0.000162798,
-      "lock": 0.00684796,
-      "fbck": 5.86416e-05,
-      "refo": 0.00184892
-     },
-     "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/safe_ff_85_3.63.spice",
-     "errors": []
-    },
-    {
-     "case": "reset-default controls (all 0), sources toggling",
-     "corner": "ss",
-     "temp_c": 0,
-     "vdd_v": 3.63,
-     "netlist": "extracted",
-     "i_vdd_avg_ua": 162.475,
-     "i_vdd_peak_ua": 729.5020000000001,
-     "output_max_v": {
-      "ph0": 0.000235902,
-      "ph1": 0.000206399,
-      "ph2": 0.000209104,
-      "ph3": 0.000255184,
-      "ph4": 0.000521422,
-      "ph5": 0.000248858,
-      "ph6": 8.50614e-05,
-      "ph7": 0.000154159,
-      "lock": 0.00656492,
-      "fbck": 5.8159e-05,
-      "refo": 0.00175394
-     },
-     "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/safe_ss_0_3.63.spice",
-     "errors": []
-    }
-   ],
-   "notes": "Reset-default = every control input 0; clock/pad inputs toggling. Includes 3.63 V at 85 C (ff) and 0 C (ss)."
-  },
-  "clean": {
-   "state": "pass",
-   "drc": {
-    "errors": 0,
-    "tool": "Magic 8.3.623 drc(full)",
-    "report": "generated/pll_ring-drc.txt",
-    "klayout": {
-     "ran": true,
-     "violations": 0,
-     "by_rule": {},
-     "deck": "gf180mcuD KLayout (sak-drc.sh -k)"
-    },
-    "gds_export": "analog image Magic 8.3.678, cif ostyle gdsii",
-    "klayout_precheck": {
-     "required": true,
-     "ok": true,
-     "record": "generated/pll_ring-kldrc.json",
-     "decks": {
-      "main": 0,
-      "antenna": 0
-     }
-    }
-   },
-   "lvs": {
-    "unique_match": true,
-    "summary": "Final result: Circuits match uniquely.\n.",
-    "tool": "Netgen 1.5.316",
-    "report": "generated/pll_ring-lvs.txt"
-   },
-   "extracted_nominal": {
-    "gating_cases": [
-     "closed_480m",
-     "closed_625m",
-     "closed_810m",
-     "closed_hf125m_n4",
-     "closed_hf156m_n4"
+ "rc_extraction": {
+  "recipe": "diag",
+  "magic_selection": [
+   "extresist threshold 0",
+   "extresist mindelay 0",
+   "extresist minresist 0"
+  ],
+  "coverage": {
+   "nets": 238,
+   "with_r": 236,
+   "without_r": [
+    [
+     190.5,
+     "XFT.VPBF"
     ],
-    "all_pass": true,
-    "results": [
-     {
-      "mode": "closed",
-      "vctrl_v": 1.03777,
-      "f_vco_hz": 480019200.76803076,
-      "f_fb_hz": 29999220.020279475,
-      "n_measured": 16.00105604224169,
-      "port_phase_deg": {
-       "PH1": 50.35,
-       "PH2": 88.91,
-       "PH3": 134.49,
-       "PH4": 182.01,
-       "PH5": 225.86,
-       "PH6": 265.66,
-       "PH7": 311.78
-      },
-      "port_phase_spread_pp_deg": {
-       "PH1": 62.21,
-       "PH2": 58.75,
-       "PH3": 46.66,
-       "PH4": 38.02,
-       "PH5": 25.92,
-       "PH6": 17.28,
-       "PH7": 8.64
-      },
-      "port_phase_error_max_deg": 5.351614064566498,
-      "ph1_minus_ph0_deg": 50.3516140645665,
-      "ph2_minus_ph0_deg": 88.90915636625485,
-      "phase_within_5deg": false,
-      "i_on_ma": 5.33594,
-      "fref_hz": 30000000.0,
-      "pfd_hz": 30000000.0,
-      "target_vco_hz": 480000000.0,
-      "n_selected": 16,
-      "vctrl_precharge_v": 1.05,
-      "vctrl_ripple_pp_v": 0.140541,
-      "lock_end_v": 3.30302,
-      "vco_measured_over_ref_periods": 2,
-      "vctrl_trajectory_v": {
-       "200ns": 1.04957,
-       "400ns": 1.04884,
-       "600ns": 1.04875,
-       "800ns": 1.04886,
-       "1000ns": 1.02929,
-       "1200ns": 1.0269,
-       "1400ns": 1.03101,
-       "1600ns": 1.03093,
-       "1800ns": 1.03077,
-       "2000ns": 1.03083
-      },
-      "frequency_locked": true,
-      "lock_flag_correct": true,
-      "pass": true,
-      "netlist": "extracted",
-      "corner": "tt",
-      "temp_c": 27,
-      "vdd_v": 3.3,
-      "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_480m.spice"
-     },
-     {
-      "mode": "closed",
-      "vctrl_v": 1.13155,
-      "f_vco_hz": 624985351.9058146,
-      "f_fb_hz": 39062957.76903636,
-      "n_measured": 15.999437513183281,
-      "port_phase_deg": {
-       "PH1": 49.15,
-       "PH2": 88.17,
-       "PH3": 133.66,
-       "PH4": 182.11,
-       "PH5": 224.51,
-       "PH6": 264.1,
-       "PH7": 311.13
-      },
-      "port_phase_spread_pp_deg": {
-       "PH1": 11.25,
-       "PH2": 18.0,
-       "PH3": 27.0,
-       "PH4": 29.25,
-       "PH5": 20.25,
-       "PH6": 15.75,
-       "PH7": 9.0
-      },
-      "port_phase_error_max_deg": 5.9040022499443126,
-      "ph1_minus_ph0_deg": 49.147285610495246,
-      "ph2_minus_ph0_deg": 88.16980852011079,
-      "phase_within_5deg": false,
-      "i_on_ma": 6.9362699999999995,
-      "fref_hz": 39062500.0,
-      "pfd_hz": 39062500.0,
-      "target_vco_hz": 625000000.0,
-      "n_selected": 16,
-      "vctrl_precharge_v": 1.16,
-      "vctrl_ripple_pp_v": 0.137976,
-      "lock_end_v": 3.29717,
-      "vco_measured_over_ref_periods": 2,
-      "vctrl_trajectory_v": {
-       "200ns": 1.16613,
-       "400ns": 1.15875,
-       "600ns": 1.15994,
-       "800ns": 1.15952,
-       "1000ns": 1.26787,
-       "1200ns": 1.11453,
-       "1400ns": 1.12197,
-       "1600ns": 1.11994,
-       "1800ns": 1.11804,
-       "2000ns": 1.2516
-      },
-      "frequency_locked": true,
-      "lock_flag_correct": true,
-      "pass": true,
-      "netlist": "extracted",
-      "corner": "tt",
-      "temp_c": 27,
-      "vdd_v": 3.3,
-      "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_625m.spice"
-     },
-     {
-      "mode": "closed",
-      "vctrl_v": 1.26671,
-      "f_vco_hz": 810001493.4402535,
-      "f_fb_hz": 50624196.34088309,
-      "n_measured": 16.000283500522702,
-      "port_phase_deg": {
-       "PH1": 47.66,
-       "PH2": 86.75,
-       "PH3": 132.4,
-       "PH4": 181.7,
-       "PH5": 222.86,
-       "PH6": 262.4,
-       "PH7": 311.52
-      },
-      "port_phase_spread_pp_deg": {
-       "PH1": 8.75,
-       "PH2": 14.58,
-       "PH3": 20.41,
-       "PH4": 26.24,
-       "PH5": 17.5,
-       "PH6": 14.58,
-       "PH7": 8.75
-      },
-      "port_phase_error_max_deg": 7.595054940894329,
-      "ph1_minus_ph0_deg": 47.658462870298166,
-      "ph2_minus_ph0_deg": 86.75115994747235,
-      "phase_within_5deg": false,
-      "i_on_ma": 8.523019999999999,
-      "fref_hz": 50625000.0,
-      "pfd_hz": 50625000.0,
-      "target_vco_hz": 810000000.0,
-      "n_selected": 16,
-      "vctrl_precharge_v": 1.33,
-      "vctrl_ripple_pp_v": 0.135693,
-      "lock_end_v": 0.00252184,
-      "vco_measured_over_ref_periods": 2,
-      "vctrl_trajectory_v": {
-       "200ns": 1.32408,
-       "400ns": 1.3284,
-       "600ns": 1.32976,
-       "800ns": 1.32983,
-       "1000ns": 1.2677,
-       "1200ns": 1.25361,
-       "1400ns": 1.2497,
-       "1600ns": 1.25187,
-       "1800ns": 1.31252,
-       "2000ns": 1.28906
-      },
-      "frequency_locked": true,
-      "lock_flag_correct": false,
-      "pass": true,
-      "netlist": "extracted",
-      "corner": "tt",
-      "temp_c": 27,
-      "vdd_v": 3.3,
-      "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_810m.spice"
-     },
-     {
-      "mode": "closed",
-      "vctrl_v": 1.04968,
-      "f_vco_hz": 500203207.5530684,
-      "f_fb_hz": 62498828.14697224,
-      "n_measured": 8.003401381811361,
-      "port_phase_deg": {
-       "PH1": 49.97,
-       "PH2": 88.91,
-       "PH3": 134.15,
-       "PH4": 181.73,
-       "PH5": 225.4,
-       "PH6": 265.69,
-       "PH7": 311.61
-      },
-      "port_phase_spread_pp_deg": {
-       "PH1": 12.61,
-       "PH2": 18.01,
-       "PH3": 28.81,
-       "PH4": 36.01,
-       "PH5": 25.21,
-       "PH6": 16.21,
-       "PH7": 9.0
-      },
-      "port_phase_error_max_deg": 4.970300434558148,
-      "ph1_minus_ph0_deg": 49.97030043455815,
-      "ph2_minus_ph0_deg": 88.91112014256697,
-      "phase_within_5deg": true,
-      "i_on_ma": 5.74902,
-      "fref_hz": 125000000.0,
-      "pfd_hz": 62500000.0,
-      "target_vco_hz": 500000000.0,
-      "n_selected": 4,
-      "vctrl_precharge_v": 1.08,
-      "vctrl_ripple_pp_v": 0.141616,
-      "lock_end_v": -3.93204e-05,
-      "vco_measured_over_ref_periods": 2,
-      "vctrl_trajectory_v": {
-       "180ns": 1.07936,
-       "360ns": 1.08073,
-       "540ns": 1.08011,
-       "720ns": 1.0802,
-       "900ns": 1.03979,
-       "1080ns": 1.03415,
-       "1260ns": 1.15863,
-       "1440ns": 1.02936,
-       "1620ns": 1.03026,
-       "1800ns": 1.03094
-      },
-      "frequency_locked": true,
-      "lock_flag_correct": false,
-      "pass": true,
-      "netlist": "extracted",
-      "corner": "tt",
-      "temp_c": 27,
-      "vdd_v": 3.3,
-      "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_hf125m_n4.spice"
-     },
-     {
-      "mode": "closed",
-      "vctrl_v": 1.1324,
-      "f_vco_hz": 624907240.3315133,
-      "f_fb_hz": 78123779.31594819,
-      "n_measured": 7.998937657691436,
-      "port_phase_deg": {
-       "PH1": 49.49,
-       "PH2": 88.3,
-       "PH3": 133.86,
-       "PH4": 181.94,
-       "PH5": 224.69,
-       "PH6": 264.34,
-       "PH7": 310.79
-      },
-      "port_phase_spread_pp_deg": {
-       "PH1": 13.5,
-       "PH2": 20.25,
-       "PH3": 27.0,
-       "PH4": 35.99,
-       "PH5": 42.74,
-       "PH6": 47.24,
-       "PH7": 6.75
-      },
-      "port_phase_error_max_deg": 5.664237339767908,
-      "ph1_minus_ph0_deg": 49.492653434264334,
-      "ph2_minus_ph0_deg": 88.2993930588447,
-      "phase_within_5deg": false,
-      "i_on_ma": 6.8515299999999995,
-      "fref_hz": 156250000.0,
-      "pfd_hz": 78125000.0,
-      "target_vco_hz": 625000000.0,
-      "n_selected": 4,
-      "vctrl_precharge_v": 1.16,
-      "vctrl_ripple_pp_v": 0.139504,
-      "lock_end_v": 0.00504172,
-      "vco_measured_over_ref_periods": 2,
-      "vctrl_trajectory_v": {
-       "180ns": 1.15911,
-       "360ns": 1.15783,
-       "540ns": 1.15994,
-       "720ns": 1.15969,
-       "900ns": 1.07304,
-       "1080ns": 1.11492,
-       "1260ns": 1.10981,
-       "1440ns": 1.10828,
-       "1620ns": 1.11017,
-       "1800ns": 1.11157
-      },
-      "frequency_locked": true,
-      "lock_flag_correct": false,
-      "pass": true,
-      "netlist": "extracted",
-      "corner": "tt",
-      "temp_c": 27,
-      "vdd_v": 3.3,
-      "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_hf156m_n4.spice"
-     }
+    [
+     5.0,
+     "a_22712_n10260"
     ]
-   },
-   "layout": {
-    "size_um": [
-     210.0,
-     792.6
+   ]
+  },
+  "ground_c_check": {
+   "nets": 266,
+   "max_rel_err": 0.0,
+   "worst": [
+    [
+     "XFT.XFOL.VHD",
+     0.0
     ],
-    "area_um2": 166446.0,
-    "devices": 408,
-    "gds": "generated/pll_ring.gds",
-    "mag": "generated/pll_ring.mag",
-    "extracted": "generated/pll_ring.ext.spice"
-   }
+    [
+     "XRING.VT",
+     0.0
+    ],
+    [
+     "XRING.O4",
+     0.0
+    ],
+    [
+     "XRING.O7",
+     0.0
+    ],
+    [
+     "XD5.XB",
+     0.0
+    ]
+   ]
   },
-  "observable": {
-   "state": "pass",
-   "atb_taps": [
-    "ATB_VCTRL"
-   ],
-   "status_bits": [
-    "LOCK"
-   ],
-   "clock_obs": [
-    "FBCK",
-    "PH0..PH7"
-   ],
-   "notes": "Points exist as ports; register-file / test-bus / CLK_OBS mux codes are assigned at integration (register map not yet published)."
-  },
-  "fallback": {
-   "state": "open",
-   "bypass_loading_fF": null,
-   "bypass_loading_note": null,
-   "routes": [
-    "wire_clk_external_ref",
-    "wire_clk_wclk_in"
-   ],
-   "notes": "Wired PLL with the compact 8-phase ring."
+  "stats": {
+   "signal_nets": 356,
+   "nets_with_r": 345,
+   "resistors": 7344,
+   "r_total_ohm": 5672982.3,
+   "coupling_pf": 3.65
   }
  },
- "performance_vs_target": [
-  {
-   "kind": "nominal_extracted",
-   "mode": "closed",
-   "vctrl_v": 1.03777,
-   "f_vco_hz": 480019200.76803076,
-   "f_fb_hz": 29999220.020279475,
-   "n_measured": 16.00105604224169,
-   "port_phase_deg": {
-    "PH1": 50.35,
-    "PH2": 88.91,
-    "PH3": 134.49,
-    "PH4": 182.01,
-    "PH5": 225.86,
-    "PH6": 265.66,
-    "PH7": 311.78
-   },
-   "port_phase_spread_pp_deg": {
-    "PH1": 62.21,
-    "PH2": 58.75,
-    "PH3": 46.66,
-    "PH4": 38.02,
-    "PH5": 25.92,
-    "PH6": 17.28,
-    "PH7": 8.64
-   },
-   "port_phase_error_max_deg": 5.351614064566498,
-   "ph1_minus_ph0_deg": 50.3516140645665,
-   "ph2_minus_ph0_deg": 88.90915636625485,
-   "phase_within_5deg": false,
-   "i_on_ma": 5.33594,
-   "fref_hz": 30000000.0,
-   "pfd_hz": 30000000.0,
-   "target_vco_hz": 480000000.0,
-   "n_selected": 16,
-   "vctrl_precharge_v": 1.05,
-   "vctrl_ripple_pp_v": 0.140541,
-   "lock_end_v": 3.30302,
-   "vco_measured_over_ref_periods": 2,
-   "vctrl_trajectory_v": {
-    "200ns": 1.04957,
-    "400ns": 1.04884,
-    "600ns": 1.04875,
-    "800ns": 1.04886,
-    "1000ns": 1.02929,
-    "1200ns": 1.0269,
-    "1400ns": 1.03101,
-    "1600ns": 1.03093,
-    "1800ns": 1.03077,
-    "2000ns": 1.03083
-   },
-   "frequency_locked": true,
-   "lock_flag_correct": true,
-   "pass": true,
-   "netlist": "extracted",
-   "corner": "tt",
-   "temp_c": 27,
-   "vdd_v": 3.3,
-   "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_480m.spice"
+ "dn_vctrl_coupling_fF": {
+  "r9v": 69.9,
+  "fixed": 7.6
+ },
+ "dj_bench": "closed loop (run_timing closed_<rate>m deck, KLU), tt 27 C, ideal 3.3 V, R+C netlists; PH0 TIE vs linear fit over 1.5-4 us; DJ pk = TIE pk-pk / 2 (same metric as the TIM-39 row); known answer: published C-only r9v reproduces 441 / 639 ps folded pk-pk at 625 / 480 MHz (recorded 447 / 642)",
+ "dj": {
+  "r9v_625MHz": {
+   "f_vco_MHz": 624.9997416935288,
+   "tie_pkpk_ps": 405.64930605956073,
+   "dj_folded_pkpk_ps": 386.2380638148835,
+   "dj_pk_ps": 202.82465302978036,
+   "vctrl_pp_mV": 140.06289999999998,
+   "vctrl_mean": 1.1768760162076728,
+   "edges": 1563,
+   "solver": "klu"
   },
-  {
-   "kind": "nominal_extracted",
-   "mode": "closed",
-   "vctrl_v": 1.13155,
-   "f_vco_hz": 624985351.9058146,
-   "f_fb_hz": 39062957.76903636,
-   "n_measured": 15.999437513183281,
-   "port_phase_deg": {
-    "PH1": 49.15,
-    "PH2": 88.17,
-    "PH3": 133.66,
-    "PH4": 182.11,
-    "PH5": 224.51,
-    "PH6": 264.1,
-    "PH7": 311.13
-   },
-   "port_phase_spread_pp_deg": {
-    "PH1": 11.25,
-    "PH2": 18.0,
-    "PH3": 27.0,
-    "PH4": 29.25,
-    "PH5": 20.25,
-    "PH6": 15.75,
-    "PH7": 9.0
-   },
-   "port_phase_error_max_deg": 5.9040022499443126,
-   "ph1_minus_ph0_deg": 49.147285610495246,
-   "ph2_minus_ph0_deg": 88.16980852011079,
-   "phase_within_5deg": false,
-   "i_on_ma": 6.9362699999999995,
-   "fref_hz": 39062500.0,
-   "pfd_hz": 39062500.0,
-   "target_vco_hz": 625000000.0,
-   "n_selected": 16,
-   "vctrl_precharge_v": 1.16,
-   "vctrl_ripple_pp_v": 0.137976,
-   "lock_end_v": 3.29717,
-   "vco_measured_over_ref_periods": 2,
-   "vctrl_trajectory_v": {
-    "200ns": 1.16613,
-    "400ns": 1.15875,
-    "600ns": 1.15994,
-    "800ns": 1.15952,
-    "1000ns": 1.26787,
-    "1200ns": 1.11453,
-    "1400ns": 1.12197,
-    "1600ns": 1.11994,
-    "1800ns": 1.11804,
-    "2000ns": 1.2516
-   },
-   "frequency_locked": true,
-   "lock_flag_correct": true,
-   "pass": true,
-   "netlist": "extracted",
-   "corner": "tt",
-   "temp_c": 27,
-   "vdd_v": 3.3,
-   "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_625m.spice"
+  "fixed_625MHz": {
+   "f_vco_MHz": 625.0001423391925,
+   "tie_pkpk_ps": 90.88000308188843,
+   "dj_folded_pkpk_ps": 80.62739775425418,
+   "dj_pk_ps": 45.440001540944216,
+   "vctrl_pp_mV": 23.45549999999985,
+   "vctrl_mean": 1.1769705764527232,
+   "edges": 1563,
+   "solver": "klu"
   },
-  {
-   "kind": "nominal_extracted",
-   "mode": "closed",
-   "vctrl_v": 1.26671,
-   "f_vco_hz": 810001493.4402535,
-   "f_fb_hz": 50624196.34088309,
-   "n_measured": 16.000283500522702,
-   "port_phase_deg": {
-    "PH1": 47.66,
-    "PH2": 86.75,
-    "PH3": 132.4,
-    "PH4": 181.7,
-    "PH5": 222.86,
-    "PH6": 262.4,
-    "PH7": 311.52
-   },
-   "port_phase_spread_pp_deg": {
-    "PH1": 8.75,
-    "PH2": 14.58,
-    "PH3": 20.41,
-    "PH4": 26.24,
-    "PH5": 17.5,
-    "PH6": 14.58,
-    "PH7": 8.75
-   },
-   "port_phase_error_max_deg": 7.595054940894329,
-   "ph1_minus_ph0_deg": 47.658462870298166,
-   "ph2_minus_ph0_deg": 86.75115994747235,
-   "phase_within_5deg": false,
-   "i_on_ma": 8.523019999999999,
-   "fref_hz": 50625000.0,
-   "pfd_hz": 50625000.0,
-   "target_vco_hz": 810000000.0,
-   "n_selected": 16,
-   "vctrl_precharge_v": 1.33,
-   "vctrl_ripple_pp_v": 0.135693,
-   "lock_end_v": 0.00252184,
-   "vco_measured_over_ref_periods": 2,
-   "vctrl_trajectory_v": {
-    "200ns": 1.32408,
-    "400ns": 1.3284,
-    "600ns": 1.32976,
-    "800ns": 1.32983,
-    "1000ns": 1.2677,
-    "1200ns": 1.25361,
-    "1400ns": 1.2497,
-    "1600ns": 1.25187,
-    "1800ns": 1.31252,
-    "2000ns": 1.28906
-   },
-   "frequency_locked": true,
-   "lock_flag_correct": false,
-   "pass": true,
-   "netlist": "extracted",
-   "corner": "tt",
-   "temp_c": 27,
-   "vdd_v": 3.3,
-   "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_810m.spice"
+  "fixed_480MHz": {
+   "f_vco_MHz": 480.0000629763125,
+   "tie_pkpk_ps": 167.35045530451157,
+   "dj_folded_pkpk_ps": 110.74330319066766,
+   "dj_pk_ps": 83.67522765225578,
+   "vctrl_pp_mV": 24.784630000000085,
+   "vctrl_mean": 1.0672003872494704,
+   "edges": 1200,
+   "solver": "klu"
   },
-  {
-   "kind": "nominal_extracted",
-   "mode": "closed",
-   "vctrl_v": 1.04968,
-   "f_vco_hz": 500203207.5530684,
-   "f_fb_hz": 62498828.14697224,
-   "n_measured": 8.003401381811361,
-   "port_phase_deg": {
-    "PH1": 49.97,
-    "PH2": 88.91,
-    "PH3": 134.15,
-    "PH4": 181.73,
-    "PH5": 225.4,
-    "PH6": 265.69,
-    "PH7": 311.61
-   },
-   "port_phase_spread_pp_deg": {
-    "PH1": 12.61,
-    "PH2": 18.01,
-    "PH3": 28.81,
-    "PH4": 36.01,
-    "PH5": 25.21,
-    "PH6": 16.21,
-    "PH7": 9.0
-   },
-   "port_phase_error_max_deg": 4.970300434558148,
-   "ph1_minus_ph0_deg": 49.97030043455815,
-   "ph2_minus_ph0_deg": 88.91112014256697,
-   "phase_within_5deg": true,
-   "i_on_ma": 5.74902,
-   "fref_hz": 125000000.0,
-   "pfd_hz": 62500000.0,
-   "target_vco_hz": 500000000.0,
-   "n_selected": 4,
-   "vctrl_precharge_v": 1.08,
-   "vctrl_ripple_pp_v": 0.141616,
-   "lock_end_v": -3.93204e-05,
-   "vco_measured_over_ref_periods": 2,
-   "vctrl_trajectory_v": {
-    "180ns": 1.07936,
-    "360ns": 1.08073,
-    "540ns": 1.08011,
-    "720ns": 1.0802,
-    "900ns": 1.03979,
-    "1080ns": 1.03415,
-    "1260ns": 1.15863,
-    "1440ns": 1.02936,
-    "1620ns": 1.03026,
-    "1800ns": 1.03094
-   },
-   "frequency_locked": true,
-   "lock_flag_correct": false,
-   "pass": true,
-   "netlist": "extracted",
-   "corner": "tt",
-   "temp_c": 27,
-   "vdd_v": 3.3,
-   "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_hf125m_n4.spice"
-  },
-  {
-   "kind": "nominal_extracted",
-   "mode": "closed",
-   "vctrl_v": 1.1324,
-   "f_vco_hz": 624907240.3315133,
-   "f_fb_hz": 78123779.31594819,
-   "n_measured": 7.998937657691436,
-   "port_phase_deg": {
-    "PH1": 49.49,
-    "PH2": 88.3,
-    "PH3": 133.86,
-    "PH4": 181.94,
-    "PH5": 224.69,
-    "PH6": 264.34,
-    "PH7": 310.79
-   },
-   "port_phase_spread_pp_deg": {
-    "PH1": 13.5,
-    "PH2": 20.25,
-    "PH3": 27.0,
-    "PH4": 35.99,
-    "PH5": 42.74,
-    "PH6": 47.24,
-    "PH7": 6.75
-   },
-   "port_phase_error_max_deg": 5.664237339767908,
-   "ph1_minus_ph0_deg": 49.492653434264334,
-   "ph2_minus_ph0_deg": 88.2993930588447,
-   "phase_within_5deg": false,
-   "i_on_ma": 6.8515299999999995,
-   "fref_hz": 156250000.0,
-   "pfd_hz": 78125000.0,
-   "target_vco_hz": 625000000.0,
-   "n_selected": 4,
-   "vctrl_precharge_v": 1.16,
-   "vctrl_ripple_pp_v": 0.139504,
-   "lock_end_v": 0.00504172,
-   "vco_measured_over_ref_periods": 2,
-   "vctrl_trajectory_v": {
-    "180ns": 1.15911,
-    "360ns": 1.15783,
-    "540ns": 1.15994,
-    "720ns": 1.15969,
-    "900ns": 1.07304,
-    "1080ns": 1.11492,
-    "1260ns": 1.10981,
-    "1440ns": 1.10828,
-    "1620ns": 1.11017,
-    "1800ns": 1.11157
-   },
-   "frequency_locked": true,
-   "lock_flag_correct": false,
-   "pass": true,
-   "netlist": "extracted",
-   "corner": "tt",
-   "temp_c": 27,
-   "vdd_v": 3.3,
-   "deck": "scratch/wired_rx/r8ring/tscratch/pll_ring/sim/closed_hf156m_n4.spice"
-  },
-  {
-   "kind": "area",
-   "area_um2": 166446.0,
-   "ceiling_um2": null,
-   "ceiling_source": "analog-architecture.json blocks.pll_ring",
-   "fits": null
-  }
- ],
- "excluded_coverage": [
-  "non-gating nominal cases (cold start, HOLD, open-loop VCTRL ends) and the 24 corner cases were not rerun on r9v; corner range: scratch/wired_rx/r8ring range table (README Resume 7 / RING ECO)"
- ],
- "publish_2026_11_24": {
-  "rev": "r12 (TIM-19 duty pairs, ECO over r9d core, DCF taps)",
-  "gds_sha256": "3613314afedaea081321c44c395468b2a52e3642d0653311b16e065d5a2c9e02",
-  "source": "scratch/timing/handoff (assembled master since 860f6502)",
-  "checks": "shuttle main 0, antenna 0, DCF.1a 0 (handoff MANIFEST); read-back LVS from disk unique, negative control fails (scratch/timing/drc12/rbl/pll_ring_r12/readback.json)",
-  "rc": "pll_ring.rc.spice: full-coverage R+C, scratch/timing/ringrc/out/rc.json",
-  "results": "TIM-30 / TIM-34: chain 3.24 Gb/s ss/3.50 V 0/112 with R+C ring + ptrim; R+C ring max 740 MHz at ss/3.15 V (3.0-3.24 Gb/s need the 3.50 V trim, ruling TIM-35)",
-  "superseded": "older sections of this file describe the previous published revision"
- }
+  "fixed_810MHz": "running"
+ },
+ "limit": "WR-PLL-JIT 0.05 UI = 20 ps (spec/interface-requirements.md)",
+ "verdict": "improved 4.5x at 625 MHz, still over 20 ps: v1 erratum TIM-39"
 }

@@ -174,19 +174,23 @@ without fast tune and N5 / N10). Both run on a `pt_pll_vreg2` output (`../pll_vr
   array (`pt_pll_ring_ft`); `FU` / `FD` are the capture votes, `KP` the gain (0 = off).
 * `REFO`, `FBCK`: reference and feedback for the lock counter. `LOCK`: informative only.
 
-Extracted, closed loop, tt/27 C/3.3 V on an ideal supply (`generated/pll_ring-evidence.json`, hashes match the
-published GDS and extraction):
+**v1 layout (TIM-39):** r9v with one GDS edit: `ATB_VCTRL`'s Metal5 run moved from x = 53.4 to 60.0 um, away from
+the PFD `DN` track it ran beside for ~460 um (coupling 69.9 -> 7.6 fF). Outline 220.77 x 793.53 um and pins unchanged;
+`generated/pll_ring.gds` sha256 cb629576...; KLayout precheck 0 / 0; device netlist identical to r9v (netgen, read
+back, with a failing negative control). Records: `generated/pll_ring-evidence.json`.
 
-| Case | VCO | Worst port phase error | Current | Analog `LOCK` |
+Closed loop on the full R+C extraction (qualified recipe), tt/27 C/3.3 V ideal supply, N = 16; DJ pk = half the
+pk-pk PH0 TIE over 1.5-4 us (reference spur):
+
+| VCO | r9v (v0) | v1 | VCTRL ripple v1 | Limit |
 | --- | --- | --- | --- | --- |
-| N = 16, 30 MHz reference | 480.02 MHz | 5.4 deg | 5.3 mA | correct |
-| N = 16, 39.0625 MHz | 624.99 MHz | 5.9 deg | 6.9 mA | correct |
-| N = 16, 50.625 MHz | 810.00 MHz | 7.6 deg | 8.5 mA | wrong |
-| N = 4, 125 MHz (host_follow) | 500.2 MHz | 5.0 deg | 5.7 mA | wrong |
-| N = 4, 156.25 MHz (host_follow) | 624.9 MHz | 5.7 deg | 6.9 mA | wrong |
+| 480 MHz | 321 ps (C-only) | 83.7 ps | 24.8 mV pp | 20 ps |
+| 625 MHz | 202.8 ps | 45.4 ps | 23.5 mV pp (r9v 140) | 20 ps |
+| 810 MHz | 150 ps (C-only) | running | | 20 ps |
 
-VCTRL ripple is 136-142 mV peak to peak in these runs. **Safe test: fail.** With every control at 0 and the
-inputs toggling the cell draws 87-162 uA average (114 uA at tt), against the 1 uA criterion.
+Still over the 20 ps budget (v1 erratum TIM-39); the rest of the kick is coupling into other loop / ring nodes, not
+located. Not rerun on v1: ss / ff, lock-detector, CDR mode (HOLD + `pt_cdr` pump). **Safe test: fail** (87-162 uA with
+every control at 0 and the inputs toggling, against 1 uA; unchanged by the edit).
 
 Frequency range over corners and regulated supply, vote gain and CDR closed-loop behaviour are wired RX results:
 `../wired_rx/README.md`. `pt_pll_ring_core` has DRC / LVS / precheck records only.

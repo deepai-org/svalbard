@@ -15,8 +15,9 @@
  "checks": {
   "klayout_precheck": "main 0 / antenna 0",
   "int37": "PASS (88 diodes, 0 outside LVPWELL)",
-  "device_netlist": "Magic extraction of these bytes vs the previous slicer.ext.spice (a3372c15): nfet 356 / pfet 420 identical; antenna diodes 88 here vs 90 there (netgen fails on the 2 diode count only, slicer-lvs-vs-prior-record.txt); antenna deck 0 on these bytes",
-  "rc": "rcx.py qualified recipe (slicer.rc.spice)"
+  "device_netlist": "vs the lost a3372c15 record: identical transistors; 88 antenna diodes here vs 90 there",
+  "rc": "rcx.py qualified recipe (slicer.rc.spice)",
+  "lvs": "netgen, Magic extraction of the published bytes (parasitic C stripped) vs slicer.lvs_ref.spice = analog/wired_rx/slicer.spice + the 88 antenna diodes (each VSS -> a named pin net, area/pj as drawn): Circuits match uniquely, no property errors (slicer-lvs.txt); negative control (Xen_CTL W 4 -> 4.6 um in the reference): Property errors were found"
  },
- "open_items": "no schematic-reference LVS with the antenna diodes for this copy (reference had 90); benches not rerun (diode count only)"
+ "open_items": "benches not rerun (only the antenna-diode count differs from the benched cell)"
 }

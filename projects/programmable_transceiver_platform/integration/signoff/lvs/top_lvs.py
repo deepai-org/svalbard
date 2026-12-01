@@ -118,14 +118,16 @@ if G.get('manifest'):
     man = json.load(open(RUN+G['manifest']))
     at = {}
     for i in man['instances']:
-        if i.get('cell'): i['cell'] = REN.get(i['cell'], i['cell']); at[(i['cell'], db.Trans.from_s(i['trans']).disp.x, db.Trans.from_s(i['trans']).disp.y)] = i
+        # bound by the full transform (cell, displacement, rotation, mirror): a mirrored cell that shares its displacement with
+        # an unmirrored neighbour of the same cell (pt_wired fpw-32 decap_fix_04 m0 / decap_fix_08 r0 at 2453,1200) collided
+        if i.get('cell'): i['cell'] = REN.get(i['cell'], i['cell']); t_ = db.Trans.from_s(i['trans']); at[(i['cell'], t_.disp.x, t_.disp.y, t_.angle % 360, t_.is_mirror())] = i
     lay_net = {}      # top net id -> set of (inst, pin label)
     inst_of = {}
     unbound_sc = collections.Counter()
     for sc in ctop.each_subcircuit():
         cn = sc.circuit_ref().name
         tr = sc.trans
-        i = at.get((cn, int(round(tr.disp.x/ly.dbu)), int(round(tr.disp.y/ly.dbu))))
+        i = at.get((cn, int(round(tr.disp.x/ly.dbu)), int(round(tr.disp.y/ly.dbu)), int(round(tr.angle)) % 360, tr.is_mirror()))
         nm = i['name'] if i else f'<{cn}>'
         if not i: unbound_sc[cn] += 1
         for p in sc.circuit_ref().each_pin():

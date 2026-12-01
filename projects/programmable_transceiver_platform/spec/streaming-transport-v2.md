@@ -21,7 +21,7 @@ framed capacity is 10 × 59/64 bits per word clock:
 
 For framed wired rates the host word clock is the line rate / 8, which gives 1.152 × the line rate. 40 MS/s complex
 samples at 12 bits need 0.96 Gb/s. With the stopped-only `digital.transport_config.linecode` the chip does the
-8b/10b decode and encode at the wired boundary and the host carries 9-bit symbols (0.9 × line rate).
+8b/10b decode and encode at the wired boundary and the host carries 9-bit symbols (0.9 × line rate). Receive-side latency (v1 macro, round 6): the 8b/10b receiver (`pt_lc_rx`) registers its comma matches one stage earlier, so line-to-host latency with the line code on is one wire_rx_clk (one 40-bit word, 12.8 ns at 3.125 Gb/s) longer than in v0; alignment, the decoded symbol stream and the status bits are unchanged (`sim/tb_lc_rx_retime_equiv.sv`, exactly two clocks against the pre-retiming reference). Nothing on the FPGA side depends on the absolute latency (the framed transport carries no timestamps); any FPGA model that counts clocks from the line to the D2H frame must add one.
 
 `debug.host_link.rate` runs the word side and the whole transport core at the host word clock /1, /2 or /4;
 `debug.host_link.mode` selects DDR at full rate or SDR at the reduced rates. Both change only while `ENABLE` = 0.

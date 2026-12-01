@@ -16,7 +16,7 @@ outputs.
 SPI and the generated register file, the control decode (`pt_ctl_decode`) and the control blocks for wired
 transmit, wired receive and USB (`pt_wtx_ctl`, `pt_wrx_ctl`, `pt_usb`), the framed host transport with its two
 storage banks (`spec/streaming-transport-v2.md`), capture and playback memory, the pattern generator and checker,
-the optional 8b/10b line code, two frequency counters, the ADC core merge, the supply/clock monitor, the regulated
+the optional 8b/10b line code (v1: receive latency one wire_rx_clk longer than v0, see `spec/streaming-transport-v2.md`), two frequency counters, the ADC core merge, the supply/clock monitor, the regulated
 ring-supply sequencer, the reset path and the clocked half of the host link.
 
 ## Ports

@@ -65,7 +65,7 @@ def draw(g, cell):
     keep5 = (blkmetal['Metal5'] + noover + padreg.sized(um(3)) + (ring['VDD'] + ring['VSS']).sized(um(2.5))).merged()
     keep4 = (blkmetal['Metal4'] + noover + padreg.sized(um(3)) + (ring['VDD'] + ring['VSS']).sized(um(2.5))).merged()
     vss5 = (L['rows_vss'] - keep5 - lo5.sized(um(1.5))).merged()
-    vss5 = db.Region([p for p in vss5.each() if p.bbox().width() >= um(10)])
+    vss5 = db.Region([p for p in vss5.each() if p.bbox().width() >= um(10) and p.bbox().height() >= um(2)])      # no clipped 1 um row slivers at piece edges (v1-rf10: floating 88 x 1 um piece)
     # VSS straps: grid VSS Metal4 stubs that end at the island's south edge, every S_PER um, extended through the island
     south = db.Region(db.Box(bb.left, bb.bottom - um(4), bb.right, bb.bottom))
     stubs = [p.bbox() for p in metal[('VSS', 'Metal4')].merged().interacting(south).each() if p.bbox().width() >= um(SVSS_W) - 10]

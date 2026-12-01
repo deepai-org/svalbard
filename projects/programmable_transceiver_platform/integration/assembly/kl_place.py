@@ -1107,6 +1107,13 @@ for bd in bars:
         # in 'bad numeric conversion: positive overflow'); the rest of the rows is an obstruction like the grid
         _ex = C.LO_ISLAND[CHIP]['expose']; _ex = _ex if isinstance(_ex[0], (list, tuple)) else [_ex]
         bd['pin_region'] = (bd['region'] & db.Region([db.Box(*[um(v) for v in e_]) for e_ in _ex])).merged()
+        # evidence per named VDD_LO piece for the preroute supplies check: a routed pin window inside it, or Via4 onto VOUT
+        _cfg_ = C.LO_ISLAND[CHIP]; _pcs = [('island', man['lo_island']['bbox'])] + [(n_, list(e_)) for n_, e_ in zip(_cfg_.get('decaps', [])[1:], _cfg_.get('extra', []))]
+        man['lo_island']['pieces'] = []
+        for n_, bx_ in _pcs:
+            r_ = db.Region(db.Box(*[um(v) for v in bx_]))
+            if n_ == 'island' and _cfg_.get('extra'): r_ -= db.Region([db.Box(*[um(v) for v in e_]) for e_ in _cfg_['extra']])
+            man['lo_island']['pieces'].append(dict(name=n_, bbox=bx_, pin_window=not (bd['pin_region'] & r_).is_empty()))
     nsl_ = 0 if bd.get('lo_island') else _slots(barcell, bd['region'])      # island rows are 27 um wide (no slots)
     man['island_bars'].append(dict(slots=nsl_, net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
                                    bbox=[fu(v) for v in (bd['region'].bbox().left, bd['region'].bbox().bottom, bd['region'].bbox().right, bd['region'].bbox().top)]))

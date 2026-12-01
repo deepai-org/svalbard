@@ -81,7 +81,21 @@ g = json.loads(t.split('\nJSON\n')[1].splitlines()[0]); p = json.load(open(R + '
 hooked = {(h['inst'], h['net'].split('__')[0]) for h in p.get('hooks', [])}
 bad = [u for u in g['unfed'] if (u['inst'], u['net']) not in hooked]
 li = p.get('lo_island', {}).get('bbox')      # the VDD_LO island bar is fed by lo_vreg VOUT (Via4), not by a switch VISL: LVS checks it
-bad = [u for u in bad if not (u['inst'] == 'ISLAND_BAR' and li and any(pc.get('id') in u['pins'] and pc['bbox'][0] >= li[0]-2 and pc['bbox'][2] <= li[2]+2 and pc['bbox'][1] >= li[1]-2 and pc['bbox'][3] <= li[3]+2 for pc in g.get('pieces', [])))]      # every VDD_LO island piece (main + extra pieces)
+LP = p.get('lo_island', {}).get('pieces', [])      # named VDD_LO pieces (island, decap_vddlo_a/b) with their evidence (kl_place)
+VO = sum(b_.get('via4', 0) for b_ in p.get('island_bars', []) if b_.get('net') == 'VDD_LO')
+def _named(pc):
+    # a VDD_LO row piece (Metal5-dominant) lying inside one named piece that shows a routed pin window or Via4 onto VOUT
+    if pc['m5_mm2'] <= pc['m4_mm2']: return None
+    for q in LP:
+        b = q['bbox']
+        if pc['bbox'][0] >= b[0]-2 and pc['bbox'][2] <= b[2]+2 and pc['bbox'][1] >= b[1]-2 and pc['bbox'][3] <= b[3]+2 and (q['pin_window'] or (q['name'] == 'island' and VO > 0)):
+            return q['name'] + (' (pin window)' if q['pin_window'] else '') + (f' (VOUT Via4 {VO})' if q['name'] == 'island' and VO else '')
+    return None
+_pcs = {pc['id']: pc for pc in g.get('pieces', [])}
+for u in [u for u in bad if u['inst'] == 'ISLAND_BAR']:
+    ev = [_named(_pcs[i]) for i in u['pins'] if i in _pcs]
+    if ev and all(ev): print('   VDD_LO piece', u['pins'], 'fed by', ev)
+bad = [u for u in bad if not (u['inst'] == 'ISLAND_BAR' and all(_named(_pcs[i]) for i in u['pins'] if i in _pcs) and any(i in _pcs for i in u['pins']))]
 print(f"   unfed before routing {len(g['unfed'])}, of them fed by a router hook {len(g['unfed']) - len(bad)}, island bars fed {g['island_bars']['ok']}")
 for u in bad[:20]: print('   UNFED', u['inst'], u['net'], u['master'], u['pins'][:4])
 print(len(bad))

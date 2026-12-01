@@ -56,13 +56,15 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 ## Rules
 
 - **No silent drift from the chips' functions.** Every row of `spec/interface-requirements.md` and
-  `spec/performance-requirements.md` stays in force: a requirement is never deleted or weakened to make a check pass.
+  `spec/performance-requirements.md` stays in force unless deliberately changed: a requirement or check may be retired or relaxed
+  only by an explicit, reviewed decision with its reason recorded (in the requirement table or risk register),
+  never as a side effect of making a check pass.
   Each release carries a requirements ledger, generated rather than hand-written, with one line per requirement ID:
   `pass` with evidence for the exact shipped block hash, or `erratum` with its risk-register ID. Each scope
   simplification is listed as an erratum, not dropped.
 - **Full regression on every candidate.** Every check that has ever passed (block evidence, chip-level checks, v0's
-  gates) is re-run on each candidate, not only the checks for changed blocks. A check that passed before and now fails
-  blocks the release until it is fixed or recorded as an erratum.
+  gates) is re-run on each candidate, not only the checks for changed blocks. A check that passed before and now fails or
+  disappears blocks the release until it is fixed, recorded as an erratum, or deliberately retired as above.
 - Both builds come from clean `main`; a release cut carries no uncommitted patches in `source.txt`.
 - Every block that changes footprint (items 2–7) declares its final outline and pins before the floorplan places it;
   later changes need the floorplan owner's OK.

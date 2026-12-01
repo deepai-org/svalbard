@@ -1,22 +1,5 @@
 {
- "direction_errors": [],
- "direction_listed": [],
- "counts": {
-  "K1": 21,
-  "K2": 12,
-  "K3": 0,
-  "K4": 0,
-  "K5": 0,
-  "K6": 0,
-  "K7": 7
- },
- "groups": {
-  "K1 island-to-island / island-to-core gate with no clamp": 21,
-  "K2 core / digital source onto p-diffusion of an off island": 4,
-  "K2 pad back-drive into an off island": 8,
-  "K7 ATB leaf not gated by its island": 7
- },
- "fails": [
+ "waived": [
   {
    "rule": "K1",
    "net": "CDRPH[0]",
@@ -26,7 +9,8 @@
    "receiver": "ptrim.PH0",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -37,7 +21,8 @@
    "receiver": "obs_pre4_cdr.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); the macro holds EN = 0 unless the source (pll) island is on, so a floating CK gate has no current path"
   },
   {
    "rule": "K1",
@@ -48,7 +33,8 @@
    "receiver": "ptrim.PH1",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -59,7 +45,8 @@
    "receiver": "ptrim.PH2",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -70,7 +57,8 @@
    "receiver": "ptrim.PH3",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -81,7 +69,8 @@
    "receiver": "ptrim.PH4",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -92,7 +81,8 @@
    "receiver": "ptrim.PH5",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -103,7 +93,8 @@
    "receiver": "ptrim.PH6",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -114,7 +105,8 @@
    "receiver": "ptrim.PH7",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -125,7 +117,8 @@
    "receiver": "wiredtx.PH0",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -136,7 +129,8 @@
    "receiver": "obs_pre4_pll.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); the macro holds EN = 0 unless the source (pll) island is on, so a floating CK gate has no current path"
   },
   {
    "rule": "K1",
@@ -147,7 +141,8 @@
    "receiver": "wiredtx.PH1",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -158,7 +153,8 @@
    "receiver": "wiredtx.PH2",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -169,7 +165,8 @@
    "receiver": "wiredtx.PH3",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -180,7 +177,8 @@
    "receiver": "wiredtx.PH4",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -191,7 +189,8 @@
    "receiver": "wiredtx.PH5",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -202,7 +201,8 @@
    "receiver": "wiredtx.PH6",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -213,7 +213,8 @@
    "receiver": "wiredtx.PH7",
    "receiver_domain": "wired",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "PP-05 hardware ordering: the wired switches are enabled only while the pll island is on, and pll is held on while wired is on, so the wired-island phase gates never see an off pll driver"
   },
   {
    "rule": "K1",
@@ -224,7 +225,8 @@
    "receiver": "term_buffer.BIAS",
    "receiver_domain": "core",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "high"
+   "severity": "high",
+   "waiver": "term_buffer is enabled by island_on[0]; disabled, its tail return (X40) is open, so the BIAS gate carries no current (DC sim: BIAS 0 A at 3.63 V, tt / ff / ss; integration/chips/sim/term_buffer_off.py)"
   },
   {
    "rule": "K1",
@@ -235,7 +237,8 @@
    "receiver": "obs_pre4_wire.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); wire_line / wire_sample are driven by pll-island clocks and the macro holds their EN = 0 unless pll is on"
   },
   {
    "rule": "K1",
@@ -246,7 +249,8 @@
    "receiver": "obs_pre4_wsmp.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); wire_line / wire_sample are driven by pll-island clocks and the macro holds their EN = 0 unless pll is on"
   },
   {
    "rule": "K2",
@@ -257,7 +261,8 @@
    "via": "pdiff:R",
    "source": "term_buffer.REF",
    "source_domain": "core",
-   "detail": "core driver can be high while wired is off"
+   "detail": "core driver can be high while wired is off",
+   "waiver": "term_buffer.REF is not a driver while wired is off (buffer disabled by island_on[0]): only subthreshold leakage, <= 0.23 nA into REF at 3.63 V ff 32 C (term_buffer_off.py)"
   },
   {
    "rule": "K2",
@@ -268,7 +273,8 @@
    "via": "pdiff:R",
    "source": "term_buffer.OUT",
    "source_domain": "core",
-   "detail": "core driver can be high while wired is off"
+   "detail": "core driver can be high while wired is off",
+   "waiver": "term_buffer.OUT is isolated by its ENABLE-gated series nfet_06v0 while wired is off: <= 0.37 nA at 3.63 V ff 32 C (term_buffer_off.py)"
   },
   {
    "rule": "K2",
@@ -279,7 +285,8 @@
    "via": "pdiff",
    "source": "pad_usb.RX_N",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "a USB host drives D+/D- only after it sees the device pull-up, which is in the wired island; with wired off the host only presents its 15 k pull-downs; drive before die power is B53"
   },
   {
    "rule": "K2",
@@ -290,7 +297,8 @@
    "via": "pdiff",
    "source": "pad_usb.RX_N",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "a USB host drives D+/D- only after it sees the device pull-up, which is in the wired island; with wired off the host only presents its 15 k pull-downs; drive before die power is B53"
   },
   {
    "rule": "K2",
@@ -301,7 +309,8 @@
    "via": "pdiff",
    "source": "pad_usb.RX_N",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "a USB host drives D+/D- only after it sees the device pull-up, which is in the wired island; with wired off the host only presents its 15 k pull-downs; drive before die power is B53"
   },
   {
    "rule": "K2",
@@ -312,7 +321,8 @@
    "via": "pdiff",
    "source": "pad_usb.RX_P",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "a USB host drives D+/D- only after it sees the device pull-up, which is in the wired island; with wired off the host only presents its 15 k pull-downs; drive before die power is B53"
   },
   {
    "rule": "K2",
@@ -323,7 +333,8 @@
    "via": "pdiff",
    "source": "pad_usb.RX_P",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "a USB host drives D+/D- only after it sees the device pull-up, which is in the wired island; with wired off the host only presents its 15 k pull-downs; drive before die power is B53"
   },
   {
    "rule": "K2",
@@ -334,7 +345,8 @@
    "via": "pdiff",
    "source": "pad_usb.RX_P",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "a USB host drives D+/D- only after it sees the device pull-up, which is in the wired island; with wired off the host only presents its 15 k pull-downs; drive before die power is B53"
   },
   {
    "rule": "K2",
@@ -345,7 +357,8 @@
    "via": "pdiff:R",
    "source": "<pad>.WIRE_TX_N",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "the 'core' source is pad_wire_tx's ESD p-diffusion to VDD (a diode, not a driver); external drive (partner / TMDS sink pull-ups) while wired is off is a board rule: B53 power-before-drive and the B9 powered-off TMDS switch, closed only while the wired island is on (open risk WRX-25)"
   },
   {
    "rule": "K2",
@@ -356,7 +369,8 @@
    "via": "pdiff:R",
    "source": "pad_wire_tx.PAD_N",
    "source_domain": "core",
-   "detail": "core driver can be high while wired is off"
+   "detail": "core driver can be high while wired is off",
+   "waiver": "the 'core' source is pad_wire_tx's ESD p-diffusion to VDD (a diode, not a driver); external drive (partner / TMDS sink pull-ups) while wired is off is a board rule: B53 power-before-drive and the B9 powered-off TMDS switch, closed only while the wired island is on (open risk WRX-25)"
   },
   {
    "rule": "K2",
@@ -367,7 +381,8 @@
    "via": "pdiff:R",
    "source": "<pad>.WIRE_TX_P",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "the 'core' source is pad_wire_tx's ESD p-diffusion to VDD (a diode, not a driver); external drive (partner / TMDS sink pull-ups) while wired is off is a board rule: B53 power-before-drive and the B9 powered-off TMDS switch, closed only while the wired island is on (open risk WRX-25)"
   },
   {
    "rule": "K2",
@@ -378,68 +393,39 @@
    "via": "pdiff:R",
    "source": "pad_wire_tx.PAD_P",
    "source_domain": "core",
-   "detail": "core driver can be high while wired is off"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf6",
-   "node": "ATBN_vreg_tx",
-   "island": "pll",
-   "sel": "atb1_sw[5]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf29",
-   "node": "ATBN_pll_ibias",
-   "island": "pll",
-   "sel": "atb1_sw[28]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf56",
-   "node": "ATBN_debug_ibias",
-   "island": "debug",
-   "sel": "atb1_sw[55]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[5]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "core driver can be high while wired is off",
+   "waiver": "the 'core' source is pad_wire_tx's ESD p-diffusion to VDD (a diode, not a driver); external drive (partner / TMDS sink pull-ups) while wired is off is a board rule: B53 power-before-drive and the B9 powered-off TMDS switch, closed only while the wired island is on (open risk WRX-25)"
   },
   {
    "rule": "K7",
    "leaf": "atb0_leaf22",
-   "detail": "select WTX_FORCE_SELECTED has no decode in pt_regfile.sv"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf22",
-   "node": "ATBN_wire_ibias",
-   "island": "wired",
-   "sel": "atb1_sw[21]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[0]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf41",
-   "node": "CDR_VCTRL",
-   "island": "pll",
-   "sel": "atb1_sw[40]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf11",
-   "node": "VTAP",
-   "island": "wired",
-   "sel": "atb1_sw[10]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[0]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "select WTX_FORCE_SELECTED has no decode in pt_regfile.sv",
+   "waiver": "checker artefact: the select is not a regfile decode but FORCE_LEAF AND WIRED_ON in pt_wtx_fallback_control, so the leaf closes only while the fallback has the wired island on"
   }
  ],
+ "waiver_problems": [],
+ "raw_counts": {
+  "K1": 21,
+  "K2": 12,
+  "K3": 0,
+  "K4": 0,
+  "K5": 0,
+  "K6": 0,
+  "K7": 1
+ },
+ "direction_errors": [],
+ "direction_listed": [],
+ "counts": {
+  "K1": 0,
+  "K2": 0,
+  "K3": 0,
+  "K4": 0,
+  "K5": 0,
+  "K6": 0,
+  "K7": 0
+ },
+ "groups": {},
+ "fails": [],
  "macro_internal_clamps": 58,
  "k1_clamped_ok": 72,
  "coverage": {

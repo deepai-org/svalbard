@@ -1,21 +1,5 @@
 {
- "direction_errors": [],
- "direction_listed": [],
- "counts": {
-  "K1": 8,
-  "K2": 2,
-  "K3": 0,
-  "K4": 0,
-  "K5": 0,
-  "K6": 0,
-  "K7": 13
- },
- "groups": {
-  "K1 island-to-island / island-to-core gate with no clamp": 8,
-  "K2 pad back-drive into an off island": 2,
-  "K7 ATB leaf not gated by its island": 13
- },
- "fails": [
+ "waived": [
   {
    "rule": "K1",
    "net": "BBI_OBS_N",
@@ -25,7 +9,8 @@
    "receiver": "bb_tap_i.in_n",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "bb_tap mode reads 0 unless rf and debug are both on, so the observe enable and the follower bias (c_bb_tap_*_bias_en) are off while rf is off: the floating follower gate carries no current"
   },
   {
    "rule": "K1",
@@ -36,7 +21,8 @@
    "receiver": "bb_tap_i.in_p",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "bb_tap mode reads 0 unless rf and debug are both on, so the observe enable and the follower bias (c_bb_tap_*_bias_en) are off while rf is off: the floating follower gate carries no current"
   },
   {
    "rule": "K1",
@@ -47,7 +33,8 @@
    "receiver": "bb_tap_q.in_n",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "bb_tap mode reads 0 unless rf and debug are both on, so the observe enable and the follower bias (c_bb_tap_*_bias_en) are off while rf is off: the floating follower gate carries no current"
   },
   {
    "rule": "K1",
@@ -58,7 +45,8 @@
    "receiver": "bb_tap_q.in_p",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "bb_tap mode reads 0 unless rf and debug are both on, so the observe enable and the follower bias (c_bb_tap_*_bias_en) are off while rf is off: the floating follower gate carries no current"
   },
   {
    "rule": "K1",
@@ -69,7 +57,8 @@
    "receiver": "obs_pre4_cdr.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); the macro holds EN = 0 unless the source (pll) island is on, so a floating CK gate has no current path"
   },
   {
    "rule": "K1",
@@ -80,7 +69,8 @@
    "receiver": "obs_pre4_pll.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); the macro holds EN = 0 unless the source (pll) island is on, so a floating CK gate has no current path"
   },
   {
    "rule": "K1",
@@ -91,7 +81,8 @@
    "receiver": "obs_pre4_wire.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); wire_line / wire_sample are driven by pll-island clocks and the macro holds their EN = 0 unless pll is on"
   },
   {
    "rule": "K1",
@@ -102,7 +93,8 @@
    "receiver": "obs_pre4_wsmp.CK",
    "receiver_domain": "debug",
    "detail": "gate floats when the driving island is off (no iso_clamp)",
-   "severity": "medium"
+   "severity": "medium",
+   "waiver": "pt_obs_pre4 input is NAND(CK, EN); wire_line / wire_sample are driven by pll-island clocks and the macro holds their EN = 0 unless pll is on"
   },
   {
    "rule": "K2",
@@ -113,7 +105,8 @@
    "via": "pdiff",
    "source": "<pad>.RF_TX_N",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "external drive into the off rf island: the only DC source on RF_TX is the test-board feed, switched on only after s_pg_rf_tx and off before rf turns off (B17); B53 covers drive before die power"
   },
   {
    "rule": "K2",
@@ -124,25 +117,8 @@
    "via": "pdiff",
    "source": "<pad>.RF_TX_P",
    "source_domain": "pad",
-   "detail": "pad can be driven externally while the island is off"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf37",
-   "node": "ATBN_vreg_tx",
-   "island": "pll",
-   "sel": "atb1_sw[36]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf29",
-   "node": "ATBN_pll_ibias",
-   "island": "pll",
-   "sel": "atb1_sw[28]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "pad can be driven externally while the island is off",
+   "waiver": "external drive into the off rf island: the only DC source on RF_TX is the test-board feed, switched on only after s_pg_rf_tx and off before rf turns off (B17); B53 covers drive before die power"
   },
   {
    "rule": "K7",
@@ -151,7 +127,8 @@
    "island": "rf",
    "sel": "atb0_sw[54]",
    "bus": "ATB0 force",
-   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island",
+   "waiver": "checker artefact: vbg is the always-on core_bias output; its only rf terminal is a poly resistor into lo_vreg.VREF (no diffusion), so a closed leaf adds no path into the off rf island"
   },
   {
    "rule": "K7",
@@ -160,16 +137,8 @@
    "island": "rf",
    "sel": "atb1_sw[54]",
    "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf56",
-   "node": "ATBN_debug_ibias",
-   "island": "debug",
-   "sel": "atb1_sw[55]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[5]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island",
+   "waiver": "checker artefact: vbg is the always-on core_bias output; its only rf terminal is a poly resistor into lo_vreg.VREF (no diffusion), so a closed leaf adds no path into the off rf island"
   },
   {
    "rule": "K7",
@@ -178,7 +147,8 @@
    "island": "conv",
    "sel": "atb1_sw[1]",
    "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[4]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "leaf on an island node but its select is not gated by island_on[4]: a closed leaf connects the ATB bus/pad to diffusions in the off island",
+   "waiver": "checker artefact: always-on core_bias reference; its conv terminal is refbuf's input gate only (sense leaf, no diffusion in the conv well)"
   },
   {
    "rule": "K7",
@@ -187,63 +157,33 @@
    "island": "conv",
    "sel": "atb1_sw[2]",
    "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[4]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf14",
-   "node": "ATBN_rf_ibias",
-   "island": "rf",
-   "sel": "atb1_sw[13]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf35",
-   "node": "ATBN_conv_ibias",
-   "island": "conv",
-   "sel": "atb1_sw[34]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[4]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf22",
-   "node": "ATBN_trk_lo",
-   "island": "rf",
-   "sel": "atb1_sw[21]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf6",
-   "node": "ATBN_vdd_lo",
-   "island": "rf",
-   "sel": "atb1_sw[5]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf41",
-   "node": "ATBN_lo_vtune",
-   "island": "rf",
-   "sel": "atb1_sw[40]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
-  },
-  {
-   "rule": "K7",
-   "leaf": "atb1_leaf10",
-   "node": "CDR_VCTRL",
-   "island": "pll",
-   "sel": "atb1_sw[9]",
-   "bus": "ATB1 sense",
-   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+   "detail": "leaf on an island node but its select is not gated by island_on[4]: a closed leaf connects the ATB bus/pad to diffusions in the off island",
+   "waiver": "checker artefact: always-on core_bias reference; its conv terminals are ADC n-diffusions in the substrate (no switched well), driven by core_bias whether or not the leaf is closed"
   }
  ],
+ "waiver_problems": [],
+ "raw_counts": {
+  "K1": 8,
+  "K2": 2,
+  "K3": 0,
+  "K4": 0,
+  "K5": 0,
+  "K6": 0,
+  "K7": 4
+ },
+ "direction_errors": [],
+ "direction_listed": [],
+ "counts": {
+  "K1": 0,
+  "K2": 0,
+  "K3": 0,
+  "K4": 0,
+  "K5": 0,
+  "K6": 0,
+  "K7": 0
+ },
+ "groups": {},
+ "fails": [],
  "macro_internal_clamps": 61,
  "k1_clamped_ok": 68,
  "coverage": {

@@ -199,6 +199,35 @@ def classify(r, facts):
     return out
 
 
+def waive(chip, fails):
+    """Apply <chip>/iso_waivers.txt (rule | net regex | site regex | <path> :: <evidence regex> | reason). A finding is
+    waived by a matching waiver whose evidence regex still matches its file; a waiver that matches no finding is stale.
+    Returns (kept findings, waived [(finding, reason)], problems [str]) - problems fail the audit."""
+    path = f'{HERE}/{chip}/iso_waivers.txt'
+    ws, probs = [], []
+    if os.path.exists(path):
+        for ln, l in enumerate(open(path), 1):
+            if not l.strip() or l.lstrip().startswith('#'): continue
+            parts = [q.strip() for q in l.rstrip('\n').split(' | ')]
+            if len(parts) != 5: probs.append(f'iso_waivers.txt:{ln}: expected 5 fields, got {len(parts)}'); continue
+            rule, net, site, ev, why = parts
+            f_, rx_ = [q.strip() for q in ev.split(' :: ', 1)]
+            ok = os.path.exists(ct.P+'/'+f_) and re.search(rx_, open(ct.P+'/'+f_).read()) is not None
+            if not ok: probs.append(f'iso_waivers.txt:{ln}: evidence no longer holds ({f_} :: {rx_[:60]})')
+            ws.append(dict(ln=ln, rule=rule, net=re.compile(net), site=re.compile(site), ok=ok, why=why, used=0))
+    kept, waived = [], []
+    for f in fails:
+        nm = f.get('net') or f.get('node') or ''
+        st = f.get('receiver') or f.get('victim') or f.get('leaf') or f.get('inst') or ''
+        hit = [w for w in ws if w['rule'] == f['rule'] and w['net'].fullmatch(nm) and w['site'].fullmatch(st)]
+        for w in hit: w['used'] += 1
+        good = [w for w in hit if w['ok']]
+        if good: waived.append((f, good[0]['why']))
+        else: kept.append(f)
+    probs += [f'iso_waivers.txt:{w["ln"]}: stale (matches no finding)' for w in ws if not w['used']]
+    return kept, waived, probs
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('chip', choices=sorted(ct.CHIPS)); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--out')
     ap.add_argument('--keep', help='directory for the generated audit netlist (default: temporary)'); ap.add_argument('-v', action='store_true')
@@ -217,6 +246,10 @@ def main():
         A.PROJ = work+'/head'; x = TopAudit(); src = f'git HEAD (working-tree rtl/ not parsable: {type(e).__name__})'
     print('RTL facts (ATB decode gating, reset expression) from:', src)
     r = x.run()
+    raw_counts = dict(r['counts'])
+    r['fails'], waived, wprobs = waive(a.chip, r['fails'])
+    r['counts'] = {k: sum(1 for f in r['fails'] if f['rule'] == k) for k in raw_counts}
+    r['fail'] = bool(r['fails']) or bool(wprobs)
     groups = classify(r, facts)
     print(f'ISO AUDIT on pt_{a.chip}: {"FAIL" if r["fail"] else "PASS"}  {r["counts"]}  (total {len(r["fails"])})')
     for k, v in groups.items():
@@ -224,6 +257,10 @@ def main():
         for f in (v if a.v else v[:4]):
             print('      ' + (f.get('net') or f.get('leaf') or f.get('inst') or '') + ': ' + ' | '.join(str(f[q]) for q in ('victim', 'receiver', 'source', 'node', 'detail') if q in f)[:230])
         if not a.v and len(v) > 4: print(f'      ... {len(v)-4} more (-v)')
+    print(f'  waived ({len(waived)}, integration/chips/{a.chip}/iso_waivers.txt; raw counts {raw_counts}):')
+    for f, why in (waived if a.v else []):
+        print('      ' + f['rule'] + ' ' + (f.get('net') or f.get('node') or '') + ' @ ' + (f.get('receiver') or f.get('victim') or f.get('leaf') or '') + ': ' + why[:150])
+    for q in wprobs: print('  WAIVER PROBLEM:', q)
     print(f'  clamped crossings that pass K1: {len(r["k1_clamped_ok"])} (of which macro-internal, required of digital: {len(facts["mc"])})')
     print(f'  coverage: {r["coverage"]}; empty boxes (no device terminals): {sorted(facts["empty"])}')
     for n in facts['note']: print('  note:', n)
@@ -247,7 +284,7 @@ def main():
     print(f'  [D2 conn says input, pin has diffusion and no gate (listed, not failed)] {len(d2)} {dict(d2g)}')
     pads = [p for p in r['pads'] if 'NO pull' in str(p.get('before_spi', ''))]
     print(f'  K8 (table, not a rule): provider input pads with no pull: {len(pads)} rows = SPI_SCLK, SPI_CS_N, SPI_MOSI, H2D[9:0], H2D_CLK (14 pads; straps in integration/pt_provider_io.sv, INT6-5)')
-    summary = dict(direction_errors=sorted(d1), direction_listed=sorted(d2), counts=r['counts'], groups={k: len(v) for k, v in groups.items()}, fails=r['fails'], macro_internal_clamps=len(facts['mc']),
+    summary = dict(waived=[dict(f, waiver=w) for f, w in waived], waiver_problems=wprobs, raw_counts=raw_counts, direction_errors=sorted(d1), direction_listed=sorted(d2), counts=r['counts'], groups={k: len(v) for k, v in groups.items()}, fails=r['fails'], macro_internal_clamps=len(facts['mc']),
                    k1_clamped_ok=len(r['k1_clamped_ok']), coverage=r['coverage'], empty_boxes=sorted(facts['empty']))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     json.dump(summary, open(a.out, 'w'), indent=1, default=str)

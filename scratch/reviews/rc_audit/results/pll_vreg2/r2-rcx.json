@@ -1,0 +1,143 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/tmp/claude-1000/-home-ubuntu-svalbard/d92c7dcb-09e3-473c-b151-dceee8ac0510/scratchpad/v5/pt_pll_vreg2.gds",
+ "gds_sha256": "35cdd8fdd37d32afe16366f68be372997e2ba77ec06a69c03ac616c5ce825c30",
+ "top": "pt_pll_vreg2",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": false,
+ "fixcap": {
+  "ground_c_before_pf": 13.865,
+  "ground_c_after_pf": 3.151,
+  "ground_c_ref_pf": 3.151,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 39,
+  "nets_with_r": 12,
+  "resistors": 62484,
+  "r_total_ohm": 3587296.6,
+  "coupling_pf": 5.462
+ },
+ "coverage_routed": {
+  "nets": 38,
+  "with_r": 12,
+  "without_r": [
+   [
+    43.4,
+    "INP"
+   ],
+   [
+    23.9,
+    "NB"
+   ],
+   [
+    9.9,
+    "RB_16"
+   ],
+   [
+    9.9,
+    "R2_8"
+   ],
+   [
+    9.8,
+    "R2_1"
+   ],
+   [
+    9.6,
+    "RB_1"
+   ],
+   [
+    8.2,
+    "R2_7"
+   ],
+   [
+    8.2,
+    "R2_6"
+   ],
+   [
+    8.1,
+    "RB_9"
+   ],
+   [
+    8.1,
+    "RB_8"
+   ],
+   [
+    8.1,
+    "RB_7"
+   ],
+   [
+    8.1,
+    "RB_6"
+   ],
+   [
+    8.1,
+    "RB_5"
+   ],
+   [
+    8.1,
+    "RB_4"
+   ],
+   [
+    8.1,
+    "RB_3"
+   ],
+   [
+    8.1,
+    "RB_15"
+   ],
+   [
+    8.1,
+    "RB_14"
+   ],
+   [
+    8.1,
+    "RB_13"
+   ],
+   [
+    8.1,
+    "RB_12"
+   ],
+   [
+    8.1,
+    "RB_11"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 38,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "VOUT_CDR",
+    0.0
+   ],
+   [
+    "VG",
+    0.0
+   ],
+   [
+    "VOUT_TX",
+    0.0
+   ],
+   [
+    "ATB_OUT",
+    0.0
+   ],
+   [
+    "X1",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

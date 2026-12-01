@@ -5,7 +5,7 @@ Pass criterion (fixed, from run_mmd_rc): ratio over 3 periods within 0.02 of N a
 import sys, json, math, shutil, hashlib
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-L = '/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/timing/lcvco'
+L = str(Path(__file__).resolve().parents[3]) + '/projects/programmable_transceiver_platform/analog/timing/lcvco'
 sys.path.insert(0, L)
 import run_loop as rl
 tf = rl.tf
@@ -41,7 +41,8 @@ def one(c):
     extra = (f'.measure tran tfb when v(fb)={v / 2} td={td} rise=1\n'
              f'.measure tran tfbf when v(fb)={v / 2} td={td} fall=1\n'
              f'.measure tran trf trig v(fb) val={0.2 * v} td={td} rise=1 targ v(fb) val={0.8 * v} td={td} rise=1\n')
-    m = tf.ngspice(wd, 'mmd', rl.header(corner, temp) + rl.tb_mmd('mmd_rc.spice', f, n, v, amp, cm, ncyc) + extra + '.end\n')
+    deck = (rl.header(corner, temp) + rl.tb_mmd('mmd_rc.spice', f, n, v, amp, cm, ncyc)).replace('.option method=gear', '.option klu method=gear')   # KLU (fix/rc-wired-blocks): ~20x faster on R+C
+    m = tf.ngspice(wd, 'mmd', deck + extra + '.end\n')
     nm = (m.get('per', 0) / 3) * f if m.get('per') else None
     n1 = m.get('per1', 0) * f if m.get('per1') else None
     tfb = m.get('tfb')

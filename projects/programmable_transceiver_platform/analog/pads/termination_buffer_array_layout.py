@@ -131,7 +131,10 @@ MIN_CHUNKS = {('TAIL', 'TAIL_RETURN'): 3, ('TAIL_RETURN', 'VSS'): 3, ('LOCAL_OUT
 TRUNK_UM = {'BOTTOM': 3., 'BUFFER_COMPLEMENT_WELL': 4., 'VSS': 4., 'VDD': 11., 'TOP': 11., 'LOCAL_OUT': 11.}
 
 
-def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS, wide_nets=(), trunk_um=None, signal_gap_um=1.):
+def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS, wide_nets=(), trunk_um=None, signal_gap_um=1., kelvin=()):
+    """kelvin (WTX-12, 2026-11-29): nets whose MOS GATE pins (the regulation loop's sense inputs) get their own 0.44 um
+    Metal5 sense trunk, joined to the net's main trunk only at the top edge (a Metal4 bridge under the port label), so
+    the load current in the main trunk does not drop across the sense connection."""
     trunk_um = {**TRUNK_UM, **(trunk_um or {})}
     work.mkdir(parents=True, exist_ok=False)
     if circuit is None:
@@ -181,6 +184,8 @@ def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS,
     for net in order:
         width = trunk_um.get(net, 8.) if net in big else .44
         tracks[net] = edge + width / 2; widths[net] = width; edge += width + (1. if net in big else signal_gap_um)   # WT24: wider signal-trunk gap cuts trunk-to-trunk coupling
+    for net in kelvin:                                                    # sense trunks at the right end of the bank
+        tracks[net + '~S'] = edge + .22; widths[net + '~S'] = .44; edge += .44 + signal_gap_um
     x0 = edge + 2.                                                       # devices right of the trunk bank
     width_w = max(boxes[u[0]][2] - boxes[u[0]][0] for u in units)
     row_w = max(width_w, 80.)
@@ -228,14 +233,19 @@ def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS,
         rect(layer, min(x1, x2) - hh, min(y1, y2) - hh, max(x1, x2) + hh, max(y1, y2) + hh)
     access = defaultdict(list)
     lanes_of = lambda p: ({1: 0, 3: 1} if p['power'] else {0: 0, 1: 1, 2: 2, 3: 3})  # noqa: E731
+    is_mos = lambda kk: not kk[0].startswith('ppoly')  # noqa: E731
+    tnet = lambda p, pin, net: net + '~S' if (net in kelvin and pin == 1 and is_mos(p['u'][0]) and not p['power']) else net  # noqa: E731
     for p in placed:
         for pin, net in enumerate(p['u'][1]):
+            net = tnet(p, pin, net)
             if p['power'] and pin in (0, 2):
                 for st in straps[p['u'][0]]['s' if pin == 2 else 'd']:
                     access[net] += [p['cy'] + st[0], p['cy'] + st[1]]
             else:
                 access[net].append(p['lane0'] + lanes_of(p)[pin] * LANE)
     spans = {net: ([min(access[net]) - .5, max(access[net]) + .5] if net not in circuit.ports else [origin - .5, height + .5]) for net in nets}
+    for net in kelvin:                                                    # sense trunk up to the bridge just below the port label
+        spans[net + '~S'] = [min(access[net + '~S']) - .5, height - 1.5]
     for net, xx in tracks.items():
         rect('metal5', xx - widths[net] / 2, spans[net][0], xx + widths[net] / 2, spans[net][1])
     strap_report = []
@@ -245,6 +255,7 @@ def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS,
         is_res = kk[0].startswith('ppoly')
         for pin, ((dx, dy), net) in enumerate(zip(pins[kk], nodes)):
             xx, yy = p['cx'] + dx, p['cy'] + dy
+            net = tnet(p, pin, net)
             if p['power'] and pin in (0, 2):
                 st = straps[kk]
                 for bar in st['s' if pin == 2 else 'd']:
@@ -266,6 +277,9 @@ def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS,
             via(xx, yy, 1, 2); wire('metal2', xx, yy, esc, yy); via(esc, yy, 2, 3)
             wire('metal3', esc, yy, esc, ry); via(esc, ry, 3, 4)
             wire('metal4', esc, ry, tracks[net], ry); via(tracks[net], ry, 4, 5)
+    for net in kelvin:                                                    # Kelvin bridge: sense trunk -> main trunk at the top only
+        yb = height - 2.
+        wire('metal4', tracks[net], yb, tracks[net + '~S'], yb); via(tracks[net], yb, 4, 5); via(tracks[net + '~S'], yb, 4, 5)
     for net in nets:
         xx = tracks[net]; label_y = height if net in circuit.ports else spans[net][1] - .5
         commands += [f'box values {xx - .2} {label_y - .5} {xx + .2} {label_y}', f'label {net} FreeSans 0.3 0 0 0 c metal5']
@@ -312,4 +326,7 @@ def generate(work, circuit=None, cell_name='buffer_core', power_nets=POWER_NETS,
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output-dir', type=Path, required=True)
-    a = p.parse_args(); generate(a.output_dir.resolve())
+    p.add_argument('--kelvin', nargs='*', default=[], help='nets whose gate (sense) pins get a Kelvin trunk (WTX-12: OUT)')
+    p.add_argument('--trunk', nargs='*', default=[], help='NET=um Metal5 trunk widths (WTX-12: VDD=16 TOP=16 LOCAL_OUT=16 OUT=40)')
+    a = p.parse_args()
+    generate(a.output_dir.resolve(), kelvin=tuple(a.kelvin), trunk_um={k: float(v) for k, v in (t.split('=') for t in a.trunk)})

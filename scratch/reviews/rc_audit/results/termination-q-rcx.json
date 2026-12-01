@@ -1,0 +1,115 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "../../../projects/programmable_transceiver_platform/analog/wired_rx/generated/termination.gds",
+ "gds_sha256": "c19445d732228861833e28e58418ea1f59d1e7002444710e2035721693e49076",
+ "top": "pt_termination",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 2.239,
+  "ground_c_after_pf": 0.681,
+  "ground_c_ref_pf": 0.681,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 65,
+  "nets_with_r": 51,
+  "resistors": 1041,
+  "r_total_ohm": 336673.9,
+  "coupling_pf": 0.785
+ },
+ "coverage_routed": {
+  "nets": 58,
+  "with_r": 45,
+  "without_r": [
+   [
+    3.1,
+    "HS_VBIAS_hbbot_r0"
+   ],
+   [
+    3.0,
+    "TERM_VCM_vbl1_r2"
+   ],
+   [
+    2.8,
+    "TERM_VCM_vbl1_r1"
+   ],
+   [
+    2.8,
+    "TERM_VCM_vbl1_r0"
+   ],
+   [
+    2.7,
+    "vbl1"
+   ],
+   [
+    2.5,
+    "vbl1_VSS_r2"
+   ],
+   [
+    2.5,
+    "vbl1_VSS_r0"
+   ],
+   [
+    2.5,
+    "hbtop_HS_VBIAS_r0"
+   ],
+   [
+    2.4,
+    "vbl1_VSS_r1"
+   ],
+   [
+    2.4,
+    "hbtop_HS_VBIAS_r1"
+   ],
+   [
+    2.3,
+    "hbtop_HS_VBIAS_r2"
+   ],
+   [
+    2.1,
+    "hvtop_HS_TERM_VCM_r0"
+   ],
+   [
+    2.0,
+    "hvtop_HS_TERM_VCM_r1"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 64,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "de_b_s0",
+    0.0
+   ],
+   [
+    "htt1_b_s0",
+    0.0
+   ],
+   [
+    "m0b",
+    0.0
+   ],
+   [
+    "hte_b_s0",
+    0.0
+   ],
+   [
+    "DIFF_ENABLE",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

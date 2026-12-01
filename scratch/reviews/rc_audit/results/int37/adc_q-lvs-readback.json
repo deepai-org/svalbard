@@ -1,0 +1,38 @@
+{
+ "block": "adc_q",
+ "top": "pt_adc_q",
+ "gds": "/tmp/claude-1000/-home-ubuntu-svalbard/d92c7dcb-09e3-473c-b151-dceee8ac0510/scratchpad/adc/adc_q.gds",
+ "gds_sha256": "sha256:2c7051afe0b9af39ce34b09c492a16570cfbbddba64004a8c699a63fbecbcc4f",
+ "reference": "adc_q.lvs_ref.spice",
+ "reference_sha256": "sha256:ee8f52b8f9d3940905c63ec2b2c1f619fdb0d1c9daa0264427c7823aee39fab5",
+ "extractor": "magic (analog image) gds read -> extract all -> ext2spice lvs",
+ "lvs": "netgen gf180mcuD_setup.tcl",
+ "images": {
+  "analog": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+  "digital": "svalbard/librelane-gf180-canary:2026.08"
+ },
+ "readback_devices": 28,
+ "real": {
+  "final": "Circuits match uniquely.",
+  "property_errors": false,
+  "does_not_match": false,
+  "passed": true
+ },
+ "negative_controls": {
+  "width_x1.5": {
+   "final": "Circuits match uniquely.",
+   "property_errors": true,
+   "does_not_match": false,
+   "passed": false,
+   "line": "X0 a_400_n200# a_n400_n360# a_n488_n200# w_n650_n516# pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=3.000u l=4u"
+  },
+  "gate_drain_swap": {
+   "final": "Netlists do not match.",
+   "property_errors": false,
+   "does_not_match": true,
+   "passed": false,
+   "line": "X0 a_n36_n1156# a_28_n1000# a_n116_n1000# a_n254_n1292# nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.28u"
+  }
+ },
+ "pass": true
+}

@@ -46,12 +46,15 @@ def circuit(name='pt_pll_vreg2', macro_dir=None):
               Mos(f'MBIP{s}', P, 4., 0.28, f'BYPN_{s}', f'BYP_{s}', 'VIN', 'VIN', flip=True),
               Mos(f'MBIN{s}', N, 2., 0.28, f'BYPN_{s}', f'BYP_{s}', 'VSS', 'VSS')]
     d += [Res('RATO', 1.0, 20., 'VOUT_TX', 'ATB_OUT', 'VSS'), Res('RATG', 1.0, 20., 'VG', 'ATB_G', 'VSS')]
-    rows = [['MPA', 'MPB'],
-            ['MCG0'], ['MCG1'],
+    rows = [['MCG0'], ['MCG1'],
             ['MCOA', 'MCOB', 'MCR', 'MN1', 'MN2', 'MT', 'MB', 'MBINTX', 'MBINCDR', 'R10'] + [f'R2{k}' for k in range(9)]
             + [f'RB{k}' for k in range(17)] + ['RATO', 'RATG'],
-            ['MCG2', 'MP1', 'MP2', 'MST', 'MBIPTX', 'MBIPCDR', 'MBYPTX', 'MBYPCDR']]
-    c = Circuit(name, PORTS, d, rows=rows, wide_nets={'VIN': 4.0, 'VOUT_TX': 4.0, 'VOUT_CDR': 4.0, 'VSS': 4.0, 'VG': 1.0})
+            ['MCG2', 'MP1', 'MP2', 'MST', 'MBIPTX', 'MBIPCDR', 'MBYPTX', 'MBYPCDR'],
+            ['MPA', 'MPB']]     # r2 (TIM-38): pass macros in the top row, next to the port edge (short VIN / VOUT trunks)
+    # r2 (TIM-38, 2026-11-28): VIN / VOUT_* tracks and trunks 12 um with via arrays (convkit low_r) onto the pass macros'
+    # 85 um edge pins; r1 had 4 um, single Via2/Via3 cuts and 0.4 um pins (VOUT_CDR port -> pass source 26 ohm extracted)
+    c = Circuit(name, PORTS, d, rows=rows, wide_nets={'VIN': 12.0, 'VOUT_TX': 12.0, 'VOUT_CDR': 12.0, 'VSS': 12.0, 'VG': 4.0},
+                low_r=('VIN', 'VOUT_TX', 'VOUT_CDR', 'VSS', 'VG'))
     c.notes = ['pt_pll_vreg2 layout netlist (pll_vreg2_layout.py); dual-output PD33']
     return c
 

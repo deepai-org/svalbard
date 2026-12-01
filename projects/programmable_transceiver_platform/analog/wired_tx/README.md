@@ -540,3 +540,15 @@ over the gate-line bands: 6 tiles of 100 x 134.5 um on a fixed block grid (x 0-7
 DCF.1a's 10 um shrink-grow removes. Geometry is generator output on the manufacturing grid, translated only by grid-aligned
 placement. Proof on the filled chip (fpw-16, PDK fill with the seam pass): density.rb 0 and dummy_exclude.rb 0, and the same
 with the block shifted by one 0.005 um grid step in x and in y. Lane caps (28 nets) unchanged; risk WTX-11.
+
+### v0 antenna patch of `pt_wiredtx8` (applied to the GDS, not in the generator)
+
+The v0 `generated/fast/pt_wiredtx8.gds` (sha256 f1bfedf7) is the fp-wired cell (49ecee0e) plus 30 antenna diodes and
+5 Metal4 -> Metal5 jumpers (block antenna 62 -> 0, KLayout main 0, netgen read-back match; record
+`scratch/reviews/rc_audit/results/wiredtx8_antenna/record.json`). Reproduce exactly from the pre-patch GDS:
+
+```
+python3 verification/antenna_patch_apply.py <49ecee0e pt_wiredtx8.gds> scratch/reviews/rc_audit/results/wiredtx8_antenna/patch.json generated/fast/pt_wiredtx8.gds
+```
+
+v1: fold the diodes into `pt_wiredtx8_layout.py` (before the dummy fill).

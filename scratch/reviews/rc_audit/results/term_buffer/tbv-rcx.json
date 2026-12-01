@@ -1,0 +1,95 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/tmp/claude-1000/-home-ubuntu-svalbard/d92c7dcb-09e3-473c-b151-dceee8ac0510/scratchpad/tbv/comp/buffer_compensated_flat.gds",
+ "gds_sha256": "4eeffd1a3dbbcd803e54e1f4f4e4fa16e0477b9674b88ec5eae90bbf8a07cc31",
+ "top": "buffer_compensated_flat",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 5.991,
+  "ground_c_after_pf": 1.896,
+  "ground_c_ref_pf": 1.896,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 26,
+  "nets_with_r": 14,
+  "resistors": 37739,
+  "r_total_ohm": 228572.9,
+  "coupling_pf": 2.084
+ },
+ "coverage_routed": {
+  "nets": 23,
+  "with_r": 15,
+  "without_r": [
+   [
+    19.0,
+    "COMP"
+   ],
+   [
+    12.6,
+    "BUFFER_COMPLEMENT_BLEED_4"
+   ],
+   [
+    11.8,
+    "BUFFER_COMPLEMENT_BLEED_5"
+   ],
+   [
+    11.1,
+    "BUFFER_COMPLEMENT_BLEED_3"
+   ],
+   [
+    9.6,
+    "BUFFER_COMPLEMENT_BLEED_2"
+   ],
+   [
+    8.2,
+    "BUFFER_COMPLEMENT_BLEED_1"
+   ],
+   [
+    7.0,
+    "BUFFER_COMPLEMENT_BLEED_0"
+   ],
+   [
+    6.3,
+    "BUFFER_COMPLEMENT_BLEED_6"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 23,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "ENABLE",
+    0.0
+   ],
+   [
+    "BUFFER_COMPLEMENT_GATE",
+    0.0
+   ],
+   [
+    "BIAS",
+    0.0
+   ],
+   [
+    "OUT",
+    0.0
+   ],
+   [
+    "GAIN",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

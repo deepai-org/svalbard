@@ -1,0 +1,37 @@
+{
+ "block": "usb_gndsw",
+ "corner": [
+  "ss",
+  32,
+  3.15
+ ],
+ "rc_netlist": "/home/ubuntu/svalbard-rcfix/scratch/reviews/rc_audit/x/usb_gndsw_q/pt_usb_gndsw.rc.spice",
+ "results": {
+  "conly": {
+   "on": {
+    "v0": -1.07617e-06,
+    "v1": 0.0336218,
+    "ron_ohm": 1.8889256275280901,
+    "route_allowance_ohm": 0.30000000000000004,
+    "pass": true
+   },
+   "off": {
+    "ileak": 3.156444e-10,
+    "pass": true
+   }
+  },
+  "rc": {
+   "on": {
+    "v0": 1.32603e-07,
+    "v1": 0.042308,
+    "ron_ohm": 2.376846482977528,
+    "route_allowance_ohm": 0.30000000000000004,
+    "pass": true
+   },
+   "off": {
+    "ileak": 3.135749e-10,
+    "pass": true
+   }
+  }
+ }
+}

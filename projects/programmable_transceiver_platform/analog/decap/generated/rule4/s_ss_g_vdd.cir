@@ -1,0 +1,13 @@
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.temp 27
+.include pt_decap_tile_ext.spice
+V1 vdd 0 DC 3.63
+X1 0 vdd pt_decap_tile
+Rsh x1.a_320_300# vdd 1
+.control
+op
+print i(V1)
+.endc
+.end

@@ -511,6 +511,31 @@ The island rail sees the die anti-resonance through its switch resistance, which
 - The LNA common-mode resistance itself (RQ-3a's bench, `analog/rf_rx/lna_close.py stab_lf`) stays the rf_rx owner's
   check against these numbers.
 
+### 5.5 Decap and dead-chip rule 4 (v1-plan, pt_rf record)
+
+Rule: an oxide short in decap must not stop always-on boot, and the always-on hard-short probability from decap must not
+exceed v0's (coordinator ruling). The defect densities below are working assumptions, conservative and not foundry data
+(GF180 does not publish them openly): gate oxide (3.3 V) D0 = 0.1 /cm2, MIM D0 = 0.5 /cm2.
+
+- **MOS decap is self-ballasted.** In `pt_decap_tile` the capacitor's gate (GB) is held low by MNT (16 x 4/0.5 nfet,
+  gate G held high by MPT, 1/0.5 pfet); no gate connects to a rail. An oxide short therefore draws only through the tie
+  devices. ngspice on the extracted tile (`analog/decap/generated/pt_decap_tile_ext.spice`), 1 ohm short, VDD 3.63 V:
+  | Short | tt | ss | ff |
+  | --- | --- | --- | --- |
+  | MPCAP gate GB to VDD (channel / N-well) | 27.4 mA | 23.5 mA | 31.3 mA |
+  | MNT gate G to VSS | 0.17 mA | 0.14 mA | 0.19 mA |
+  | GB to VSS, G to VDD | ~0 | ~0 | ~0 |
+  A short in any one tile costs at most about 31 mA and does not pull VDD down, so MOS decap does not count against the
+  rule-4 area limit; any amount may be placed. Decks: `analog/decap/generated/rule4/s_*.cir`.
+- **Always-on MIM: none in v1** (coordinator ruling: no grid MIM on the always-on rail, no ballasted MIM cell). The
+  v0 hard-short probability from decap is therefore unchanged: v0 had MOS decap only (about 0.28 mm2 of gate oxide,
+  self-ballasted as above).
+- **Switched-rail decap behind the island switch.** The VDD_LO decap (MOS + plain MIM, `lo_island.py`) sits on VDD_LO,
+  the output of `lo_vreg`, whose input is the LO island rail behind `isw_lo`: a short there cannot block always-on boot.
+- **pt_rf v1 amounts.** Core MOS decap: 34 cells (120 x 125 / 125 x 120 um, 9 tiles each), about 1.14 nF; the 2.45 nF
+  target was dropped from v1 (area). VDD_LO: island + the two extra pieces beside the LO, about 1.0 nF (target changed
+  to ~1.0 nF; the remaining margin to the pessimistic QVCO-pushing gate is carried as an erratum).
+
 ## 6. Rails
 
 ### 6.1 QVCO: own regulated rail (VDD_LO), pt_rf

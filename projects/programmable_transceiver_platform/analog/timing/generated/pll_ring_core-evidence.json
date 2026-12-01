@@ -1,7 +1,7 @@
 {
  "block": "pll_ring_core",
  "top": "pt_pll_ring_core",
- "revision": "r12-grid (the cell both chips build; formerly the timing handoff copy)",
+ "revision": "r12-grid + TIM-39 Metal5 edit (v1)",
  "provenance": "scratch/timing/handoff/pll_ring_core.gds 928ec46f + INT-37 LVPWELL step (99869d67, f6c8bcd0) -> published here after gds_uniquify.publish_checked; the r9d cell previously in generated/ (2a2b0d89, 196 x 438.9) was never built into a chip and is replaced",
  "handoff_record": {
   "top": "pt_pll_ring_core",
@@ -14,13 +14,21 @@
   "gds_sha256_16": "928ec46f58f86a71",
   "grid": "m5_keep 70"
  },
- "gds_sha256": "aed1ebc35ee907335775d9e0fca6bde1986ec2bae15f2aadd451ad092579cda0",
+ "gds_sha256": "ff4eaad63142bfe4e8e4010fd2db07b2dd01c3f1b71796e5704d3aea6f94410a",
  "outline_um": "260.6 x 385.6 (bbox 1.5..262.1 x 0..385.56)",
  "checks": {
-  "klayout_precheck": "main 0 / antenna 0",
+  "klayout_precheck": "main 0 / antenna 0 (published bytes)",
   "int37": "PASS (14 diodes in LVPWELL)",
-  "lvs": "netgen: Magic C-only extraction of the published GDS vs pll_ring_core.sch.spice: Circuits match uniquely, no property errors; negative control (ATB R length x1.2) -> Property errors were found",
+  "lvs": "netgen, extraction of the edited layout vs pll_ring_core.sch.spice: Circuits match uniquely, no property errors; negative control (ATB R length x1.2): Property errors were found",
   "rc": "scratch/reviews/rc_audit/rcx.py qualified recipe: 178/178 routed nets resisted, per-net ground C error 0.0 (pll_ring_core.rc.spice)"
  },
- "tim39": "no DN-ATB_VCTRL adjacency: ATB_VCTRL couplings <= 15.3 fF (N4), DN <= 3.6 fF (r9d extraction; same check pending on this cell)"
+ "tim39": {
+  "cause": "PFD DN Metal5 track (x 173.18-173.62, y 135.7-377.5) 0.76 um beside the ATB_VCTRL Metal5 run (x 171.98-172.42): DN-VCTRL 38.6 fF",
+  "edit": "ATB_VCTRL Metal5 run moved to x 189.78-190.22 (y 170.48-379.44), its two Via4 cuts moved to x 190 on the same Metal4 rows, jog at y 379.0-379.44 to the unchanged top pin stub (x 172.2, y 379-384.78); outside the old m5_keep columns; outline and pins unchanged; XOR vs aed1ebc3 = Via4 41/0 + Metal5 81/0 only",
+  "coupling_fF": {
+   "before": 38.6,
+   "after": 7.3
+  },
+  "dj": "closed-loop R+C runs at 405 MHz (before / after) pending"
+ }
 }

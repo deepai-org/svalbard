@@ -6,8 +6,7 @@
 #        fixtures/por_int38_good.lef (the same with the three vcap rects removed) must PASS. Needs a run with a por master.
 set -u; SO=$(cd "$(dirname "$0")/.." && pwd)
 A=$(cd "$1" && pwd); O=$(mkdir -p "$2" && cd "$2" && pwd); export SIGNOFF_RUN=$O
-case "$A" in /home/ubuntu/svalbard/*) R=/ext/${A#/home/ubuntu/svalbard/};; *) echo "run dir must be under the data checkout"; exit 2;; esac
-export KL_EXTRA="-v /home/ubuntu/svalbard:/ext:ro"
+R=/extrun; export KL_EXTRA="-v $A:/extrun:ro"      # the run dir itself, wherever it is (worktree runs too)
 cp "$SO/lvs/fixtures/"por_int38_*.lef "$O/"
 k() { "$SO/kl.sh" lvs/abstract_pins.py -rd run=$R "$@"; }
 if [ "${3:-}" = selftest ]; then

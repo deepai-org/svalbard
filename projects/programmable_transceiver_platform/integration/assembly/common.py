@@ -67,6 +67,9 @@ for _n in ('isw_wired', 'isw_rf', 'isw_pll', 'isw_conv', 'isw_debug', 'atb_leaf_
     _p = AN+f'island_support/generated/isw/{_n}.gds'            # isw / atb in isw/ first, then the tracked views (PDS-27)
     SPECIAL[_n] = ([(_p, _n)] if os.path.exists(ROOT+'/'+_p) else [])+[(AN+f'island_support/generated/views/layout/{_n}.gds', _n)]
 # baseline (MANDATE 1, 2026-11-22): every instance real layout; owners' current best GDS before publication
+# chip-specific block versions (v1: pt_rf keeps pll_vreg2 r1, pt_wired takes r2; coordinator, cc05afb4): GDS for the
+# abstract / place (CHIP env of the tool run) and the ext.spice the masters point at (load())
+CHIP_MASTER_SPICE = {'rf': {'pt_pll_vreg2': ROOT+'/'+AN+'pll_vreg/generated/pt_pll_vreg2_r1.ext.spice'}}
 SPECIAL.update({
     'iso_clamp_x4': [(AN+'island_support/generated/iso-family/iso_clamp_x4.gds', 'iso_clamp_x4')],
     'iso_pd': [(AN+'island_support/generated/iso-family/iso_pd.gds', 'iso_pd')],
@@ -81,6 +84,7 @@ SPECIAL.update({
 _MD = os.environ.get('MACRO_DIR', 'projects/programmable_transceiver_platform/integration/macro/{chip}')      # tracked macro per chip (GDS gzipped, unpack_gds.sh)
 CHIP_LEF = {(ch, 'pt_digital_macro'): _MD.format(chip=ch)+'/pt_digital_macro.lef' for ch in ('rf', 'wired')}
 CHIP_SPECIAL = {(ch, 'pt_digital_macro'): [(_MD.format(chip=ch)+'/pt_digital_macro.gds', 'pt_digital_macro')] for ch in ('rf', 'wired')}
+CHIP_SPECIAL[('rf', 'pt_pll_vreg2')] = [(AN+'pll_vreg/generated/pt_pll_vreg2_r1.gds', 'pt_pll_vreg2')]
 # staged blocks that replace a conn instance's master in the layout before the conn changes (coordinator, 2026-11-20):
 # instance -> master, GDS, cell, placement rule (R0; x origin = x_mod[0] modulo x_mod[1] um), owner report with the grid ties
 STAGED = {'wired': {'ptrim': dict(master='pt_ptrim', gds='scratch/timing/handoff/ptrim.gds', cell='pt_ptrim',
@@ -265,6 +269,8 @@ def load(chip):
     assert not err, err
     if KH_CONN: PIO.macro_ctl(inst)
     masters = ct.load_masters(open(INTEG+'/chips/masters.txt').read())
+    for _m, _sp in CHIP_MASTER_SPICE.get(chip, {}).items():      # chip-specific block versions (pt_rf keeps pll_vreg2 r1)
+        if _m in masters and masters[_m].get('kind') == 'file': masters[_m] = dict(masters[_m], path=_sp)
     return inst, ports, masters
 
 

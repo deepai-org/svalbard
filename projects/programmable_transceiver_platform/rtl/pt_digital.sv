@@ -40,12 +40,15 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  // IX-2 8b/10b wired line-code offload (stopped-only level) and the RXR-D2 fast gain (opcode4) state:
  // rf_rx_clk-domain levels; rx_gain = {LNA index[6:5], PGA index[4:0]} as the opcode4 argument.
  input wire linecode,output wire[6:0]rx_gain,output wire rx_gain_active,
+ // USB HS (macro batch 2026-11-28; wire_tx_clk domain except the static levels): x4 bit repetition and the on-chip
+ // turnaround gate of the wired egress (pt_core).
+ input wire hs_repeat,ta_mode,ta_go,output wire ta_running,
  // IX-11 fast thresholds (host clock registers) and the read-only status of the macro's control blocks
  // (spec/debug-controls.json status_registers: status.monitor, status.wired, status.usb).
  output wire[1:0]vth_fast,output wire[7:0]vth_a,vth_b,
  input wire[9:0]mon_cause,mon_qualified,input wire mon_cause_clk,mon_ready,mon_dead,mon_ref_alive,mon_in_alive,mon_fault,
  input wire[2:0]wtx_state,wrx_state,input wire wtx_seq_fault,wtx_ring_ready,input wire[7:0]wrx_flags,wrx_fll_win,wrx_pick_acc,wrx_slip_cnt,
- input wire[13:0]wrx_fll_err,input wire[4:0]wrx_viol,input wire[1:0]usb_line,input wire[6:0]usb_flags,input wire[4:0]usb_stream,
+ input wire[13:0]wrx_fll_err,input wire[4:0]wrx_viol,input wire[1:0]usb_line,input wire[6:0]usb_flags,input wire[4:0]usb_stream,input wire[1:0]usb_ta,
  // status.health: raw island-switch power-good, sticky H2D FIFO overflow / underflow (OBS-3, OBS-IMPL)
  input wire[9:0]sw_pg,input wire h2d_ovf,h2d_unf,
  input wire wtx_run, // status.health.wtx_run: pt_wiredtx8 TX_RUN, wired-clamped in the macro (WT50)
@@ -64,7 +67,7 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
   analog_status[3:0],island_pgood};
  wire[15:0]wire_status={wire_analog_status[12],wire_idle,wire_tx_request,wire_rx_valid,wire_analog_status[11:0]};
  // Pattern checker status (wire_rx_clk domain; pt_mgmt synchronizes each bit to SCLK).
- wire pattern_locked,pattern_lost_lock;wire[15:0]pattern_errors_gray;
+ wire pattern_locked,pattern_lost_lock;wire[15:0]pattern_errors_gray;wire[13:0]pattern_words_lo_gray,pattern_words_hi_gray;
  wire fca_locked,fca_lost,fcb_locked,fcb_lost;wire[13:0]fca_diff,fcb_diff;wire[15:0]fca_count,fcb_count;
  pt_toggle_div hd(host_rx_clk,core_rst_n,host_rx_div);
  localparam[1:0] CHIP_ID = PT_CHIP;
@@ -80,12 +83,13 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
   .dbg_obs1(dbg_obs1),.dbg_obs1_oe(dbg_obs1_oe),
   .commit_toggle(commit_toggle),.config_error(config_error),
   .pattern_locked(pattern_locked),.pattern_lost_lock(pattern_lost_lock),.pattern_errors_gray(pattern_errors_gray),
+  .pattern_words_lo_gray(pattern_words_lo_gray),.pattern_words_hi_gray(pattern_words_hi_gray),
   .fca_locked(fca_locked),.fca_lost(fca_lost),.fca_diff(fca_diff),.fca_count(fca_count),
   .fcb_locked(fcb_locked),.fcb_lost(fcb_lost),.fcb_diff(fcb_diff),.fcb_count(fcb_count),
   .mon_cause(mon_cause),.mon_cause_clk(mon_cause_clk),.mon_ready(mon_ready),.mon_dead(mon_dead),.mon_ref_alive(mon_ref_alive),
   .mon_in_alive(mon_in_alive),.mon_fault(mon_fault),.mon_qualified(mon_qualified),.wtx_state(wtx_state),.wtx_seq_fault(wtx_seq_fault),
   .wtx_ring_ready(wtx_ring_ready),.wrx_state(wrx_state),.wrx_flags(wrx_flags),.wrx_fll_err(wrx_fll_err),.wrx_viol(wrx_viol),
-  .wrx_fll_win(wrx_fll_win),.wrx_pick_acc(wrx_pick_acc),.wrx_slip_cnt(wrx_slip_cnt),.usb_line(usb_line),.usb_flags(usb_flags),.usb_stream(usb_stream),
+  .wrx_fll_win(wrx_fll_win),.wrx_pick_acc(wrx_pick_acc),.wrx_slip_cnt(wrx_slip_cnt),.usb_line(usb_line),.usb_flags(usb_flags),.usb_stream(usb_stream),.usb_ta(usb_ta),
   .chip_id(CHIP_ID),   // status.chip.id
   .sw_pg(sw_pg),.h2d_ovf(h2d_ovf),.h2d_unf(h2d_unf),.wtx_run(wtx_run),
   .lo_vt_high(lo_vt_high),.lo_vt_runaway(lo_vt_runaway),.lo_vt_runaway_clr(lo_vt_runaway_clr),
@@ -138,7 +142,9 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  reg rfc_r,rfc_f;
  always @(posedge rf_tx_clk or negedge rst_n)if(!rst_n)rfc_r<=1'b0;else rfc_r<=~rfc_r;
  always @(negedge rf_tx_clk or negedge rst_n)if(!rst_n)rfc_f<=1'b0;else rfc_f<=rfc_r;
- pt_out_mux1 rf_clk_out(.I0(rfc_r^rfc_f),.I1(1'b0),.S(1'b0),.Z(rf_tx_clk_out));
+ // PP-08 (macro batch 2026-11-29): the forwarded DAC clock reads 0 while the conv island is off (no DAC CLK into an
+ // unpowered converter); island_on[4] is quasi-static, the AND sits in front of the same kept output mux.
+ pt_out_mux1 rf_clk_out(.I0((rfc_r^rfc_f)&island_on[4]),.I1(1'b0),.S(1'b0),.Z(rf_tx_clk_out));
  wire rf_req_core;
  // cleared asynchronously by disable (as the core's valid is, through the RF reservoir reset)
  pt_rf_out_reg rf_out(.clk(rf_tx_clk),.rst_n(rst_n&&enable),.halfband(tx_halfband),.in_sample(rf_tx_sample_i),.in_valid(rf_tx_valid_i),
@@ -156,7 +162,8 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  analog_cfg[`PT_A_DIGITAL_TRANSPORT_CONFIG__PAYLOAD_IQ_LSB],linecode,rx_gain,rx_gain_active,
  // MEMORY v3 (sharing S1): capture/playback in the transport banks; pt_memory is deleted.
  capture_enable,playback_enable,memory_loop,memory_last,host_sclk,memory_write,index,memory_wdata,capture_data,capture_done,
- prbs_select,prbs_word,tx_enabled&&prbs_ready,!tx_enabled,wire_req_int,vth_fast,vth_a,vth_b,core_release_n);
+ prbs_select,prbs_word,tx_enabled&&prbs_ready,!tx_enabled,wire_req_int,vth_fast,vth_a,vth_b,core_release_n,
+ hs_repeat,ta_mode,ta_go,ta_running);
  pt_sync_bit e(wire_tx_clk,rst_n,enable,tx_enabled);
  // Shared wired pattern generator/checker (rtl/pt_pattern.sv, consolidation P2-6): 40-bit cores directly
  // on the 40-bit quad clocks (AC-1 S3: no gearbox, no clock gate). CDC: the quasi-static
@@ -172,7 +179,19 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  // and advances on every clock where the consumer takes it (wire_tx_request with prbs_select).
  wire prbs_rst_n=rst_n&&tx_enabled;
  always @(posedge wire_tx_clk or negedge prbs_rst_n)if(!prbs_rst_n)prbs_ready<=0;else prbs_ready<=1;
- pt_pattern_gen #(.W(40)) prbs(.clk(wire_tx_clk),.rst_n(prbs_rst_n),.ce(1'b1),.step(wire_req_int&&prbs_select&&prbs_ready),
+ // Internal loopback (veteran audit 5, macro batch 2026-11-28; debug.pattern.loopback, stopped-only): the generator's
+ // word goes through a 4-deep CDC FIFO (wire_tx_clk -> wire_rx_clk) to the checker instead of the received word. The
+ // generator then steps only when the FIFO takes its word, so the line carries a gapped pattern while loopback is on.
+ wire lb_cfg=debug_cfg[`PT_D_DEBUG_PATTERN__LOOPBACK_LSB];
+ wire lb_tx,lb_rx,lb_full,lb_empty;wire[39:0]lb_dout;
+ pt_sync_bit lbt(wire_tx_clk,rst_n,lb_cfg,lb_tx);
+ pt_sync_bit lbr(wire_rx_clk,rst_n,lb_cfg,lb_rx);
+ wire lb_push=lb_tx&&prbs_ready&&!lb_full;
+ wire lb_pop=lb_rx&&!lb_empty;
+ pt_async_fifo #(.W(40),.A(2),.REG_OUT(0)) lb_fifo(.wr_clk(wire_tx_clk),.rd_clk(wire_rx_clk),.rst_n(rst_n&&lb_cfg&&tx_enabled),
+  .din(prbs_word),.push(lb_push),.pop(lb_pop),.dout(lb_dout),.full(lb_full),.empty(lb_empty),.wr_count(),.rd_count(),
+  .overflow(),.underflow(),.wr_active(),.rd_active());
+ pt_pattern_gen #(.W(40)) prbs(.clk(wire_tx_clk),.rst_n(prbs_rst_n),.ce(1'b1),.step(lb_tx?lb_push:(wire_req_int&&prbs_select&&prbs_ready)),
   .cfg_mode(pat_tx_cfg[13:11]),.cfg_invert(pat_tx_cfg[10]),.cfg_user({4{pat_tx_cfg[9:0]}}),.data_in(40'd0),
   .inject(pat_inj_s&&!pat_inj_d),.word(prbs_word));
  wire rx_check_en,pat_clr_s;reg pat_clr_d;wire[3:0]pat_rx_cfg;wire[15:0]prbs_errors;
@@ -180,9 +199,34 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  pt_sync_vec #(4) prxc(wire_rx_clk,rst_n,{pat_check_eff,debug_cfg[`PT_D_DEBUG_PATTERN__CHECK_INVERT_LSB]},pat_rx_cfg);
  pt_sync_bit prxl(wire_rx_clk,rst_n,debug_cfg[`PT_D_DEBUG_PATTERN__CHECK_CLEAR_LSB],pat_clr_s);
  always @(posedge wire_rx_clk or negedge rst_n)if(!rst_n)pat_clr_d<=0;else pat_clr_d<=pat_clr_s;
- pt_pattern_check #(.W(40),.CW(16)) prbs_check(.clk(wire_rx_clk),.rst_n(rst_n),.ce(1'b1),.enable(rx_check_en),.valid(wire_rx_valid),
-  .data(wire_rx_data),.cfg_mode(pat_rx_cfg[3:1]),.cfg_invert(pat_rx_cfg[0]),.clear(!rx_check_en||(pat_clr_s&&!pat_clr_d)),
+ // Checker input register (macro batch 2026-11-28): received word or loopback word, one wrx register stage (the checker
+ // is free-running, so the extra word of latency changes nothing; its data now comes from low-fanout flops).
+ reg[39:0]chk_d;reg chk_v;
+ always @(posedge wire_rx_clk or negedge rst_n)
+  if(!rst_n)begin chk_d<=40'd0;chk_v<=1'b0;end
+  else begin chk_d<=lb_rx?lb_dout:wire_rx_data;chk_v<=lb_rx?lb_pop:wire_rx_valid;end
+ wire chk_clear=!rx_check_en||(pat_clr_s&&!pat_clr_d);
+ pt_pattern_check #(.W(40),.CW(16)) prbs_check(.clk(wire_rx_clk),.rst_n(rst_n),.ce(1'b1),.enable(rx_check_en),.valid(chk_v),
+  .data(chk_d),.cfg_mode(pat_rx_cfg[3:1]),.cfg_invert(pat_rx_cfg[0]),.clear(chk_clear),
   .locked(pattern_locked),.lost_lock(pattern_lost_lock),.errors(prbs_errors),.errors_gray(pattern_errors_gray));
+ // Checked-word counter (veteran audit 4): words taken while the checker is locked, in units of 4096 words, 28 bits,
+ // saturating, cleared with the error count. Two 14-bit halves, each Gray-coded at the source (status.pattern.words_lo,
+ // status.chip.pattern_words_hi); one count lasts >= 65 us at 62.5 MHz, far slower than the SCLK synchronizers.
+ reg[11:0]wc_pre;reg[13:0]wc_lo,wc_hi;reg wc_sat;reg[13:0]wc_lo_g,wc_hi_g;
+ always @(posedge wire_rx_clk or negedge rst_n)
+  if(!rst_n)begin wc_pre<=0;wc_lo<=0;wc_hi<=0;wc_sat<=0;wc_lo_g<=0;wc_hi_g<=0;end
+  else if(chk_clear)begin wc_pre<=0;wc_lo<=0;wc_hi<=0;wc_sat<=0;wc_lo_g<=0;wc_hi_g<=0;end
+  else begin
+   if(chk_v&&pattern_locked&&!wc_sat)begin
+    if((&wc_pre)&&(&wc_lo)&&(&wc_hi))wc_sat<=1'b1;   // stop at 2^28 - 1 (no wrap, so the Gray halves never jump)
+    else begin
+     wc_pre<=wc_pre+1'b1;
+     if(&wc_pre)begin wc_lo<=wc_lo+1'b1; if(&wc_lo)wc_hi<=wc_hi+1'b1; end
+    end
+   end
+   wc_lo_g<=wc_lo^(wc_lo>>1);wc_hi_g<=wc_hi^(wc_hi>>1);
+  end
+ assign pattern_words_lo_gray=wc_lo_g,pattern_words_hi_gray=wc_hi_g;
  // The pattern word shares the core's wire lane registers (falling-edge low half, rising-edge high
  // half), so wire_tx_data always leaves from the same launch flops (ff-corner hold, AC1_R4 -0.34 ns).
  assign wire_tx_data=stream_wire;

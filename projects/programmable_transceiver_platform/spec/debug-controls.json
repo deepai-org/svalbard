@@ -279,7 +279,11 @@
       "island": null,
       "kind": "supply_monitor",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf VDD_LO via the lo_vreg 1 k tap (F2); pt_wired VREG_TX via the pll_vreg2 20 k tap (F5)"
+      "note": "INT-04 (2026-11-28): pt_rf VDD_LO via the lo_vreg 1 k tap (F2); pt_wired VREG_TX via the pll_vreg2 20 k tap (F5) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf VDD_LO: rf group (lo switch); pt_wired VREG_TX: pll.",
+      "sense_island_by_chip": {
+        "rf": "rf",
+        "wired": "pll"
+      }
     },
     {
       "code": 7,
@@ -308,14 +312,23 @@
       "island": null,
       "kind": "supply_monitor",
       "force": "sense_only",
-      "note": "Physical leaf at the USB branch supply root. There is no separate USB rail (USB merged into wired, P2-8; analog/island_support README A3): the leaf taps WIRE_VDD at the usbhs driver branch root, a separate physical tap from code 7 (wire_vdd_sw_sense) on the same switched rail, so it sees that branch's local IR drop."
+      "note": "Physical leaf at the USB branch supply root. There is no separate USB rail (USB merged into wired, P2-8; analog/island_support README A3): the leaf taps WIRE_VDD at the usbhs driver branch root, a separate physical tap from code 7 (wire_vdd_sw_sense) on the same switched rail, so it sees that branch's local IR drop. INT-04 F7 (macro batch 2026-11-28): pt_rf CDR ring VCTRL (atb1 only; the code is accepted on pt_rf since this batch) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf CDR_VCTRL: pll; pt_wired USB switch supply: wired.",
+      "sense_island_by_chip": {
+        "rf": "pll",
+        "wired": "wired"
+      }
     },
     {
       "code": 11,
       "name": "conv_vdd_sw_sense",
       "island": null,
       "kind": "supply_monitor",
-      "force": "sense_only"
+      "force": "sense_only",
+      "note": "INT-04 F7 (macro batch 2026-11-28): pt_wired slicer threshold reference VTAP (atb1 only); pt_rf converter rail as before PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf converter rail: conv; pt_wired VTAP: wired.",
+      "sense_island_by_chip": {
+        "rf": "conv",
+        "wired": "wired"
+      }
     },
     {
       "code": 12,
@@ -337,8 +350,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_RF; current out of node. Force precondition (commit rule): dist_en_rf=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "rf"
+      "note": "core_support TRK_RF; current out of node. Force precondition (commit rule): dist_en_rf=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "rf",
+      "sense_island": "rf"
     },
     {
       "code": 15,
@@ -395,9 +409,13 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_WIRE; current out of node. Force precondition (commit rule): dist_en_wire=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good (or debug.wtx_ext.enable is set: WTX_EXT fallback force; the fallback cell ANDs it with WIRED_ON); a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
+      "note": "core_support TRK_WIRE; current out of node. Force precondition (commit rule): dist_en_wire=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good (or debug.wtx_ext.enable is set: WTX_EXT fallback force; the fallback cell ANDs it with WIRED_ON); a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). INT-04 F7 (macro batch 2026-11-28): pt_rf atb1 senses TRK_LO (the lo trunk) on this code PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf TRK_LO: rf group; pt_wired TRK_WIRE: wired.",
       "force_island": "wired",
-      "force_or": "debug.wtx_ext.enable"
+      "force_or": "debug.wtx_ext.enable",
+      "sense_island_by_chip": {
+        "rf": "rf",
+        "wired": "wired"
+      }
     },
     {
       "code": 23,
@@ -448,8 +466,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_PLL; current out of node. Force precondition (commit rule): dist_en_pll=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "pll"
+      "note": "core_support TRK_PLL; current out of node. Force precondition (commit rule): dist_en_pll=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "pll",
+      "sense_island": "pll"
     },
     {
       "code": 30,
@@ -495,8 +514,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_CONV; current out of node. Force precondition (commit rule): dist_en_conv=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "conv"
+      "note": "core_support TRK_CONV; current out of node. Force precondition (commit rule): dist_en_conv=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "conv",
+      "sense_island": "conv"
     },
     {
       "code": 36,
@@ -509,10 +529,10 @@
     {
       "code": 37,
       "name": "vreg_tx",
-      "island": "conv",
+      "island": "pll",
       "kind": "reference",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated)"
+      "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated) PP-04: gated by pll (VREG_TX is a pll-island regulator output), not conv."
     },
     {
       "code": 38,
@@ -542,7 +562,11 @@
       "island": null,
       "kind": "reference",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf LO VTUNE via the QVCO gated 20 k + TG tap (F1, rfpll.config.atb_enable); pt_wired CDR_VCTRL (F4)"
+      "note": "INT-04 (2026-11-28): pt_rf LO VTUNE via the QVCO gated 20 k + TG tap (F1, rfpll.config.atb_enable); pt_wired CDR_VCTRL (F4) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf LO VTUNE: rf group; pt_wired CDR_VCTRL: pll.",
+      "sense_island_by_chip": {
+        "rf": "rf",
+        "wired": "pll"
+      }
     },
     {
       "code": 42,
@@ -649,8 +673,9 @@
       "island": null,
       "kind": "bias",
       "force": "allowed",
-      "note": "core_support TRK_DEBUG; current out of node. Force precondition (commit rule): dist_en_debug=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57).",
-      "force_island": "debug"
+      "note": "core_support TRK_DEBUG; current out of node. Force precondition (commit rule): dist_en_debug=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+      "force_island": "debug",
+      "sense_island": "debug"
     },
     {
       "code": 57,
@@ -919,14 +944,14 @@
             "ref_in",
             "aux_clk",
             "wclk_in",
-            "host_follow"
+            "host_follow",
+            "h2d_direct"
           ],
           "forbidden": [
-            "ref_in",
             "aux_clk",
             "wclk_in"
           ],
-          "meaning": "host-transport clock domain: internal_pll = carrier/wire divided (clocktree), host_follow = pll_ring locked to the FPGA-forwarded H2D_CLK then prescale (P3-3)"
+          "meaning": "host-transport clock domain: internal_pll = carrier/wire divided (clocktree), host_follow = pll_ring locked to the FPGA-forwarded H2D_CLK then prescale (P3-3); CM-1 PLL-free bypasses (macro batch 2026-11-28): ref_in = REF_IN receiver straight to HOST_CLK, h2d_direct = the FPGA-forwarded H2D_CLK straight to HOST_CLK (pt_clockmux XMH spare inputs HS_REF / HS_H2D: pt_wired drives them on the unbound c_clockmux_cs[0] / [1] pins, pt_rf on the unbound c_cdr_fup / c_cdr_fdn pins), so a dead ring PLL does not strand the host link"
         }
       }
     },
@@ -1382,7 +1407,7 @@
       }
     },
     "debug.pattern": {
-      "description": "PRBS/pattern generator and RX checker in pt_digital (pass-2 P2-6). tx_mode payload (0) keeps the legacy behaviour (wire_trim[15] selects PRBS31). inject and check_clear are live levels: one error is injected / the checker is cleared on each 0->1 transition, synchronized into the word-clock domain. Status is read-only at status.pattern.",
+      "description": "PRBS/pattern generator and RX checker in pt_digital (pass-2 P2-6). tx_mode payload (0) keeps the legacy behaviour (wire_trim[15] selects PRBS31). inject and check_clear are live levels: one error is injected / the checker is cleared on each 0->1 transition, synchronized into the word-clock domain. Status is read-only at status.pattern. loopback (macro batch 2026-11-28) feeds the checker from the generator through an internal CDC FIFO; status.pattern.words_lo / status.chip.pattern_words_hi count checked words.",
       "update": "stopped",
       "islands": [],
       "live": false,
@@ -1459,6 +1484,14 @@
           "maximum": 1,
           "unit": "code",
           "live": true
+        },
+        "loopback": {
+          "bits": 1,
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "code",
+          "meaning": "veteran audit 3 (macro batch 2026-11-28): 1 = the checker takes the generator's words through an internal 8-deep wire_tx_clk -> wire_rx_clk FIFO instead of the received words (digital self-test of generator, checker and counters without the analog path). The generator then steps only when the FIFO has room, so the line carries a gapped pattern. Both word clocks must run."
         }
       }
     },
@@ -1526,9 +1559,9 @@
           "bits": 5,
           "default": 10,
           "minimum": 0,
-          "maximum": 31,
+          "maximum": 16,
           "unit": "code",
-          "meaning": "distribution reference into ROOT_REF, code x 1 uA; trimmed 8-13"
+          "meaning": "distribution reference into ROOT_REF, code x 1 uA; trimmed 8-13 PP-07 (macro batch 2026-11-29): capped at 16 (1.6x the reset 10); the register file rejects 17-31."
         },
         "idac1_source": {
           "bits": 5,
@@ -1868,6 +1901,14 @@
           "minimum": 0,
           "maximum": 1,
           "unit": "code"
+        },
+        "run_force": {
+          "bits": 1,
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "unit": "code",
+          "meaning": "WTX-09 (macro batch 2026-11-28): force pt_wiredtx8 TX_RUN (RUN_FORCE, ORed in at the XMUX.RUNB point the netlist-only bypass uses) so a run-detector failure on silicon does not leave the wired TX bank off. pt_wired drives it on the unbound c_adc_i_en pin (pt_rf: the converter enable as before), gated by the wired island; the block input and the top net are the wired TX and floorplan owners' items. Debug only: set only with wiredtx.state off, then raise the state."
         }
       }
     }
@@ -3130,6 +3171,102 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "hs_repeat_excludes_linecode",
+      "class": "legality",
+      "node": "wired egress transform slot (pt_core: 8b/10b offload or USB HS x4 repeater, one at a time)",
+      "if_any": [
+        [
+          "digital.transport_config.hs_repeat",
+          "eq",
+          1
+        ]
+      ],
+      "then_all": [
+        [
+          "digital.transport_config.linecode",
+          "eq",
+          0
+        ],
+        [
+          "digital.transport_config.payload_iq",
+          "eq",
+          0
+        ],
+        [
+          "digital.transport_config.direct_stream_enable",
+          "eq",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "usb_turnaround_needs_hs",
+      "class": "legality",
+      "node": "DIG-03 on-chip turnaround (HS packet mode through the serializer)",
+      "if_any": [
+        [
+          "usb.config.hs_turnaround",
+          "eq",
+          1
+        ]
+      ],
+      "then_all": [
+        [
+          "usbdrive.select.branch",
+          "eq",
+          "hs"
+        ],
+        [
+          "digital.transport_config.hs_repeat",
+          "eq",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "usb_ls_slow_needs_hs_bias",
+      "class": "legality",
+      "node": "USB-02: LS_SLOW (pad PD41/PD47) needs the HS bias source on (usbhs.bias.enable), no hardware interlock",
+      "if_any": [
+        [
+          "usbfs.config.ls_slow",
+          "eq",
+          1
+        ]
+      ],
+      "then_all": [
+        [
+          "usbhs.bias.enable",
+          "eq",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "host_follow_needs_line_pll",
+      "class": "legality",
+      "node": "TIM-04: the host_follow clock (CDR ring PLL locked to H2D_CLK) runs in line-PLL mode (pt_cdr PFD); the CDR-vote mode drives the ring's HOLD, which fails extracted",
+      "if_any": [
+        [
+          "debug.clk_select.host_clk",
+          "eq",
+          "host_follow"
+        ],
+        [
+          "debug.clk_select.conv_sample",
+          "eq",
+          "host_follow"
+        ]
+      ],
+      "then_all": [
+        [
+          "ring_c.config.line_pll",
+          "eq",
+          1
+        ]
+      ]
     }
   ],
   "break_before_make": [
@@ -3249,6 +3386,12 @@
             "bits": 1,
             "port": "pattern_lost_lock",
             "meaning": "sticky: lock was lost since the checker was cleared"
+          },
+          "words_lo": {
+            "bits": 14,
+            "port": "pattern_words_lo_gray",
+            "encoding": "gray",
+            "meaning": "veteran audit 4 (macro batch 2026-11-28): checked-word counter, low 14 bits; one count = 4096 words (40 bits each, 163840 bits) received while the checker was locked; cleared with the error count (check_clear / check disabled); saturates with words_hi at 2^28 - 1. Read hi, lo, hi and repeat if hi changed (each half is its own Gray code)"
           },
           "errors": {
             "bits": 16,
@@ -3449,6 +3592,11 @@
             "bits": 5,
             "port": "usb_stream",
             "meaning": "{tx_armed, tx_blocked, tx_underrun, tx_busy, rx_active}"
+          },
+          "turnaround": {
+            "bits": 2,
+            "port": "usb_ta",
+            "meaning": "DIG-03 (macro batch 2026-11-28): {sent toggle, armed}: armed = 1 while hs_turnaround holds a staged response (egress not empty, not sending); the toggle flips at the end of each response sent (wire_tx_clk levels)"
           }
         }
       },
@@ -3460,6 +3608,12 @@
             "port": "chip_id",
             "sync": false,
             "meaning": "1 = pt_rf, 2 = pt_wired (3 = the both-halves build used by module-level benches only; no chip is built with it)"
+          },
+          "pattern_words_hi": {
+            "bits": 14,
+            "port": "pattern_words_hi_gray",
+            "encoding": "gray",
+            "meaning": "veteran audit 4 (macro batch 2026-11-28): checked-word counter of the pattern checker, high 14 bits (see status.pattern.words_lo); placed in the free bits of 0xFE so no status address moves"
           }
         }
       },

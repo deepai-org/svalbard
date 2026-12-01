@@ -5,6 +5,9 @@ def expect(F, D, O):
     """O: observed outputs used as inputs of the model where the contract refers to another macro output (rx_en_aux)."""
     f = lambda n: F[n]; E = {}; A = 2
     for n in ('ena', 'ref_sel_coarse', 'ref_sel_fine'): E['c_biasgen_' + n] = f('core.biasgen.' + n)
+    # the register file gates fine with coarse in hardware (rule biasgen_fine_needs_coarse, 'also gated in hardware');
+    # a forced vector with fine=1, coarse=0 first appeared with the macro-batch field set (2026-11-28)
+    E['c_biasgen_ref_sel_fine'] = f('core.biasgen.ref_sel_fine') & f('core.biasgen.ref_sel_coarse')
     E['c_biasgen_ref_sel_vbg'] = f('core.biasgen.ref_sel_vbg') & D['bg_ok']
     for n in ('idac2_source', 'idac1_source', 'bandgap_sink1', 'bandgap_sink2', 'voltgen_source', 'voltgen_sink1', 'voltgen_sink2'): E['c_biasgen_' + n] = f('core.biasgen.' + n)
     E['c_aosc_en'] = f('core.aosc.enable'); E['c_bgap_ena'] = f('core.refchain.bgap_ena'); E['c_bgap_trim'] = (1 << f('core.refchain.bgap_trim')) - 1
@@ -34,7 +37,9 @@ def expect(F, D, O):
     # RF transmit
     for n in ('txmix_i', 'txmix_q', 'txsum', 'rfdriver'): E[f'c_{n}_en'] = int(f(n + '.state.state') == A)
     E['c_txmix_sel_dac'] = f('consolidation.bbfilter.tx_dac_direct'); E['c_txmix_sat'] = f('consolidation.txmix.sat_mode')
-    E['c_rfdriver_mute'] = f('rfdriver.mute.mute') | D['rf_mute']; E['c_rfdriver_bypass'] = f('debug.rf_tx_bypass.rfdriver'); E['c_rfdriver_g'] = f('rfdriver.gain.code'); E['c_rfdriver_se'] = f('rfdriver.gain.single_ended')
+    # RFT-07: the start-up guard also holds mute while the driver is enabled and rf_tx_clk has not run 256 cycles
+    # (the static decode vectors never clock rf_tx_clk, so an enabled driver reads muted)
+    E['c_rfdriver_mute'] = f('rfdriver.mute.mute') | D['rf_mute'] | E['c_rfdriver_en']; E['c_rfdriver_bypass'] = f('debug.rf_tx_bypass.rfdriver'); E['c_rfdriver_g'] = f('rfdriver.gain.code'); E['c_rfdriver_se'] = f('rfdriver.gain.single_ended')
     # LO
     m = f('rfpll.config.lo_mode'); E['c_lo_ext'] = int(m in (1, 3)); E['c_lo_int'] = int(m in (2, 3)); E['c_lo_cmlsel'] = int(m == 3)
     syn = int(f('rfpll.state.state') == A and m == 2)
@@ -82,7 +87,7 @@ def expect(F, D, O):
     E['c_wrx_cap_rcs'] = f('slicer.capture.rcsel')
     # wired transmit / USB static
     E['c_wiredtx_idle_mode'] = f('wtx.idle_mode'); E['c_wiredtx_cascode_boost'] = f('wtx.cascode_boost'); E['c_wiredtx_tr'] = f('wtx.phase_trim')     # WT50 (MODE_H / MODE_F removed)
-    E['c_wiredtx_ext'] = f('debug.wtx_ext.enable'); E['c_wiredtx_post_pol'] = f('wiredtx.config.post_polarity')
+    E['c_wiredtx_ext'] = f('debug.wtx_ext.enable'); E['c_wiredtx_post_pol'] = f('wiredtx.config.post_polarity') & (O.get('c_txpad_req_post') or 0)   # PP-10a: polarity only with the POST tap requested (observed request; the WT28 fallback asserts it without a clock)
     E['c_wiredtx_main_code'] = f('wiredtx.config.current_code'); E['c_wiredtx_post_code'] = f('wiredtx.config.postcursor_code')
     E['c_hsbias_en'] = f('usbhs.bias.enable'); E['c_hsbias_c'] = f('usbhs.bias.code')
     E['c_wtxfb_branch'] = f('txpad.config.branch'); E['c_wtxfb_state'] = f('wiredtx.state.state'); E['c_wtxfb_idle'] = f('wiredtx.idle.idle'); E['c_wtxfb_stage_tmds'] = f('consolidation.wiredtx_stage.stage')

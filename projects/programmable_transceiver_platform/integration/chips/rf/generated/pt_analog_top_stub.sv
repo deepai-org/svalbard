@@ -301,6 +301,7 @@ module pt_analog_top_stub(
  wire BIAS_bb_tap_q;
  wire ATBN_rf_ibias;
  wire ATBN_conv_ibias;
+ wire ATBN_trk_lo;
  wire RFA_I_P;
  wire RFA_I_N;
  wire RFA_Q_P;
@@ -1003,4 +1004,6 @@ module pt_analog_top_stub(
  wire p_atb1_leaf25__SEL = atb1_sw[24];
  wire p_atb1_leaf37__SEL = atb1_sw[36];
  wire p_atb1_leaf41__SEL = atb1_sw[40];
+ wire p_atb1_leaf22__SEL = atb1_sw[21];
+ wire p_atb1_leaf10__SEL = atb1_sw[9];
 endmodule

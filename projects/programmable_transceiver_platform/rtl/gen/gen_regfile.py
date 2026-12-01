@@ -757,6 +757,17 @@ def emit_sv(model):
         for n in model['atb_nodes']:
             k = islands[n['island']] if n['island'] else None
             gate = f'&&island_on[{k}]&&island_pgood[{k}]' if n['island'] else ''
+            # PP-04 (macro batch 2026-11-29): sense gating of nodes that sit on an island although the code has no
+            # island of its own (core trunks, per-chip rebound INT-04 leaves): sense_island (one island, both chips) or
+            # sense_island_by_chip {rf, wired}. Applies to every bus without a force_island rule on that bus.
+            def g1(isl):
+                kk = islands[isl]; return f'island_on[{kk}]&&island_pgood[{kk}]'
+            if not n['island'] and n.get('sense_island'):
+                gate = '&&' + g1(n['sense_island'])
+            elif not n['island'] and n.get('sense_island_by_chip'):
+                sc = n['sense_island_by_chip']
+                gr, gw = g1(sc['rf']), g1(sc['wired'])
+                gate = f'&&((PT_CHIP==1)?({gr}):(PT_CHIP==2)?({gw}):(({gr})||({gw})))'
             if bus == 0 and n.get('force_island'):
                 kf = islands[n['force_island']]
                 alt = f'||a_{by_name[n["force_or"]]["sv"]}[0]' if n.get('force_or') else ''

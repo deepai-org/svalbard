@@ -166,7 +166,11 @@
    "island": null,
    "kind": "supply_monitor",
    "name": "vdd_lo_vreg_tx",
-   "note": "INT-04 (2026-11-28): pt_rf VDD_LO via the lo_vreg 1 k tap (F2); pt_wired VREG_TX via the pll_vreg2 20 k tap (F5)"
+   "note": "INT-04 (2026-11-28): pt_rf VDD_LO via the lo_vreg 1 k tap (F2); pt_wired VREG_TX via the pll_vreg2 20 k tap (F5) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf VDD_LO: rf group (lo switch); pt_wired VREG_TX: pll.",
+   "sense_island_by_chip": {
+    "rf": "rf",
+    "wired": "pll"
+   }
   },
   {
    "code": 7,
@@ -195,14 +199,23 @@
    "island": null,
    "kind": "supply_monitor",
    "name": "usb_vdd_sw_sense",
-   "note": "Physical leaf at the USB branch supply root. There is no separate USB rail (USB merged into wired, P2-8; analog/island_support README A3): the leaf taps WIRE_VDD at the usbhs driver branch root, a separate physical tap from code 7 (wire_vdd_sw_sense) on the same switched rail, so it sees that branch's local IR drop."
+   "note": "Physical leaf at the USB branch supply root. There is no separate USB rail (USB merged into wired, P2-8; analog/island_support README A3): the leaf taps WIRE_VDD at the usbhs driver branch root, a separate physical tap from code 7 (wire_vdd_sw_sense) on the same switched rail, so it sees that branch's local IR drop. INT-04 F7 (macro batch 2026-11-28): pt_rf CDR ring VCTRL (atb1 only; the code is accepted on pt_rf since this batch) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf CDR_VCTRL: pll; pt_wired USB switch supply: wired.",
+   "sense_island_by_chip": {
+    "rf": "pll",
+    "wired": "wired"
+   }
   },
   {
    "code": 11,
    "force": "sense_only",
    "island": null,
    "kind": "supply_monitor",
-   "name": "conv_vdd_sw_sense"
+   "name": "conv_vdd_sw_sense",
+   "note": "INT-04 F7 (macro batch 2026-11-28): pt_wired slicer threshold reference VTAP (atb1 only); pt_rf converter rail as before PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf converter rail: conv; pt_wired VTAP: wired.",
+   "sense_island_by_chip": {
+    "rf": "conv",
+    "wired": "wired"
+   }
   },
   {
    "code": 12,
@@ -225,7 +238,8 @@
    "island": null,
    "kind": "bias",
    "name": "rf_ibias",
-   "note": "core_support TRK_RF; current out of node. Force precondition (commit rule): dist_en_rf=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57)."
+   "note": "core_support TRK_RF; current out of node. Force precondition (commit rule): dist_en_rf=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+   "sense_island": "rf"
   },
   {
    "code": 15,
@@ -284,7 +298,11 @@
    "island": null,
    "kind": "bias",
    "name": "wire_ibias",
-   "note": "core_support TRK_WIRE; current out of node. Force precondition (commit rule): dist_en_wire=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good (or debug.wtx_ext.enable is set: WTX_EXT fallback force; the fallback cell ANDs it with WIRED_ON); a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57)."
+   "note": "core_support TRK_WIRE; current out of node. Force precondition (commit rule): dist_en_wire=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good (or debug.wtx_ext.enable is set: WTX_EXT fallback force; the fallback cell ANDs it with WIRED_ON); a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). INT-04 F7 (macro batch 2026-11-28): pt_rf atb1 senses TRK_LO (the lo trunk) on this code PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf TRK_LO: rf group; pt_wired TRK_WIRE: wired.",
+   "sense_island_by_chip": {
+    "rf": "rf",
+    "wired": "wired"
+   }
   },
   {
    "code": 23,
@@ -336,7 +354,8 @@
    "island": null,
    "kind": "bias",
    "name": "pll_ibias",
-   "note": "core_support TRK_PLL; current out of node. Force precondition (commit rule): dist_en_pll=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57)."
+   "note": "core_support TRK_PLL; current out of node. Force precondition (commit rule): dist_en_pll=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+   "sense_island": "pll"
   },
   {
    "code": 30,
@@ -383,7 +402,8 @@
    "island": null,
    "kind": "bias",
    "name": "conv_ibias",
-   "note": "core_support TRK_CONV; current out of node. Force precondition (commit rule): dist_en_conv=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57)."
+   "note": "core_support TRK_CONV; current out of node. Force precondition (commit rule): dist_en_conv=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+   "sense_island": "conv"
   },
   {
    "code": 36,
@@ -396,10 +416,10 @@
   {
    "code": 37,
    "force": "sense_only",
-   "island": "conv",
+   "island": "pll",
    "kind": "reference",
    "name": "vreg_tx",
-   "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated)"
+   "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated) PP-04: gated by pll (VREG_TX is a pll-island regulator output), not conv."
   },
   {
    "code": 38,
@@ -429,7 +449,11 @@
    "island": null,
    "kind": "reference",
    "name": "lo_vtune_cdr_vctrl",
-   "note": "INT-04 (2026-11-28): pt_rf LO VTUNE via the QVCO gated 20 k + TG tap (F1, rfpll.config.atb_enable); pt_wired CDR_VCTRL (F4)"
+   "note": "INT-04 (2026-11-28): pt_rf LO VTUNE via the QVCO gated 20 k + TG tap (F1, rfpll.config.atb_enable); pt_wired CDR_VCTRL (F4) PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on. pt_rf LO VTUNE: rf group; pt_wired CDR_VCTRL: pll.",
+   "sense_island_by_chip": {
+    "rf": "rf",
+    "wired": "pll"
+   }
   },
   {
    "code": 42,
@@ -537,7 +561,8 @@
    "island": null,
    "kind": "bias",
    "name": "debug_ibias",
-   "note": "core_support TRK_DEBUG; current out of node. Force precondition (commit rule): dist_en_debug=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57)."
+   "note": "core_support TRK_DEBUG; current out of node. Force precondition (commit rule): dist_en_debug=0, or the island switched off. OBS-17: the ATB0 switch itself closes only while the island it feeds is on with real power-good; a force written with the island off is accepted but leaves the switch open (the idac2 trim measures on ATB1 code 57). PP-04 (macro batch 2026-11-29): sense switch gated by the island its node sits on.",
+   "sense_island": "debug"
   },
   {
    "code": 57,
@@ -597,8 +622,8 @@
  ],
  "break_before_make_rule": "A commit may not change one of these fields directly from one non-zero code to a different non-zero code; it must commit the zero (stopped/off/open) code first. Two SPI transactions separate the commits, far exceeding the 4 ns switch dead time in control_semantics.switch_dead_time_s.",
  "bus_widths": {
-  "analog": 622,
-  "debug": 256
+  "analog": 631,
+  "debug": 258
  },
  "cdc_semantics": "The register file is clocked only by SPI SCLK and asynchronously reset by RESET_N AND POR. Active fields are quasi-static: they change only on a successful commit, which also toggles commit_toggle. A consuming clock domain that must see a coherent multi-bit value synchronizes commit_toggle through two flops and reloads its local copy on a toggle edge; the next commit cannot occur for at least one more 32-clock SPI transaction. Purely analog consumers see each field change once per commit; stopped-only fields are changed only while their outputs are isolated.",
  "chip_atb_no_leaf": {
@@ -608,8 +633,6 @@
    ],
    "atb1": [
     7,
-    10,
-    22,
     23,
     24,
     26,
@@ -628,7 +651,6 @@
    ],
    "atb1": [
     8,
-    11,
     14,
     15,
     16,
@@ -1445,7 +1467,9 @@
    "allowed": [
     0,
     1,
-    5
+    2,
+    5,
+    6
    ],
    "atb_bus": null,
    "bits": 3,
@@ -1479,7 +1503,7 @@
    "live": false,
    "mantissa_bits": null,
    "maximum": null,
-   "meaning": "host-transport clock domain: internal_pll = carrier/wire divided (clocktree), host_follow = pll_ring locked to the FPGA-forwarded H2D_CLK then prescale (P3-3)",
+   "meaning": "host-transport clock domain: internal_pll = carrier/wire divided (clocktree), host_follow = pll_ring locked to the FPGA-forwarded H2D_CLK then prescale (P3-3); CM-1 PLL-free bypasses (macro batch 2026-11-28): ref_in = REF_IN receiver straight to HOST_CLK, h2d_direct = the FPGA-forwarded H2D_CLK straight to HOST_CLK (pt_clockmux XMH spare inputs HS_REF / HS_H2D: pt_wired drives them on the unbound c_clockmux_cs[0] / [1] pins, pt_rf on the unbound c_cdr_fup / c_cdr_fdn pins), so a dead ring PLL does not strand the host link",
    "minimum": null,
    "name": "debug.clk_select.host_clk",
    "range_text": null,
@@ -1499,7 +1523,8 @@
     "ref_in",
     "aux_clk",
     "wclk_in",
-    "host_follow"
+    "host_follow",
+    "h2d_direct"
    ]
   },
   {
@@ -3613,10 +3638,58 @@
    "address_slots": 1,
    "allowed": null,
    "atb_bus": null,
+   "bits": 1,
+   "bus": "debug",
+   "bus_bits": 1,
+   "bus_lsb": 95,
+   "chips": [
+    "wired"
+   ],
+   "chunks": [
+    {
+     "addr": 85,
+     "field_lsb": 0,
+     "reg_lsb": 5,
+     "width": 1
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 0,
+   "direct": false,
+   "field": "loopback",
+   "gate_and": null,
+   "group": "debug.pattern",
+   "islands": [],
+   "kind": "debug",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 1,
+   "meaning": "veteran audit 3 (macro batch 2026-11-28): 1 = the checker takes the generator's words through an internal 8-deep wire_tx_clk -> wire_rx_clk FIFO instead of the received words (digital self-test of generator, checker and counters without the analog path). The generator then steps only when the FIFO has room, so the line carries a gapped pattern. Both word clocks must run.",
+   "minimum": 0,
+   "name": "debug.pattern.loopback",
+   "range_text": null,
+   "split": false,
+   "store": [
+    0,
+    0
+   ],
+   "store_mask": 1,
+   "sv": "debug_pattern__loopback",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped",
+   "values": null
+  },
+  {
+   "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
    "bits": 6,
    "bus": "debug",
    "bus_bits": 6,
-   "bus_lsb": 95,
+   "bus_lsb": 96,
    "chips": [
     "rf"
    ],
@@ -3666,7 +3739,7 @@
    "bits": 6,
    "bus": "debug",
    "bus_bits": 6,
-   "bus_lsb": 101,
+   "bus_lsb": 102,
    "chips": [
     "rf"
    ],
@@ -3716,7 +3789,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 107,
+   "bus_lsb": 108,
    "chips": [
     "rf",
     "wired"
@@ -3765,7 +3838,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 108,
+   "bus_lsb": 109,
    "chips": [
     "rf",
     "wired"
@@ -3814,7 +3887,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 109,
+   "bus_lsb": 110,
    "chips": [
     "rf",
     "wired"
@@ -3863,7 +3936,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 110,
+   "bus_lsb": 111,
    "chips": [
     "rf",
     "wired"
@@ -3912,7 +3985,7 @@
    "bits": 5,
    "bus": "debug",
    "bus_bits": 5,
-   "bus_lsb": 111,
+   "bus_lsb": 112,
    "chips": [
     "rf",
     "wired"
@@ -3937,8 +4010,8 @@
    "kind": "debug",
    "live": false,
    "mantissa_bits": null,
-   "maximum": 31,
-   "meaning": "distribution reference into ROOT_REF, code x 1 uA; trimmed 8-13",
+   "maximum": 16,
+   "meaning": "distribution reference into ROOT_REF, code x 1 uA; trimmed 8-13 PP-07 (macro batch 2026-11-29): capped at 16 (1.6x the reset 10); the register file rejects 17-31.",
    "minimum": 0,
    "name": "core.biasgen.idac2_source",
    "range_text": null,
@@ -3961,7 +4034,7 @@
    "bits": 5,
    "bus": "debug",
    "bus_bits": 5,
-   "bus_lsb": 116,
+   "bus_lsb": 117,
    "chips": [
     "rf",
     "wired"
@@ -4010,7 +4083,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 121,
+   "bus_lsb": 122,
    "chips": [
     "rf",
     "wired"
@@ -4059,7 +4132,7 @@
    "bits": 2,
    "bus": "debug",
    "bus_bits": 2,
-   "bus_lsb": 124,
+   "bus_lsb": 125,
    "chips": [
     "rf",
     "wired"
@@ -4108,7 +4181,7 @@
    "bits": 5,
    "bus": "debug",
    "bus_bits": 5,
-   "bus_lsb": 126,
+   "bus_lsb": 127,
    "chips": [
     "rf",
     "wired"
@@ -4157,7 +4230,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 131,
+   "bus_lsb": 132,
    "chips": [
     "rf",
     "wired"
@@ -4206,7 +4279,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 134,
+   "bus_lsb": 135,
    "chips": [
     "rf",
     "wired"
@@ -4255,7 +4328,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 137,
+   "bus_lsb": 138,
    "chips": [
     "rf",
     "wired"
@@ -4304,7 +4377,7 @@
    "bits": 5,
    "bus": "debug",
    "bus_bits": 16,
-   "bus_lsb": 138,
+   "bus_lsb": 139,
    "chips": [
     "rf",
     "wired"
@@ -4353,7 +4426,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 154,
+   "bus_lsb": 155,
    "chips": [
     "rf"
    ],
@@ -4401,7 +4474,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 155,
+   "bus_lsb": 156,
    "chips": [
     "rf"
    ],
@@ -4449,7 +4522,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 156,
+   "bus_lsb": 157,
    "chips": [
     "rf",
     "wired"
@@ -4498,7 +4571,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 157,
+   "bus_lsb": 158,
    "chips": [
     "wired"
    ],
@@ -4546,7 +4619,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 158,
+   "bus_lsb": 159,
    "chips": [
     "rf",
     "wired"
@@ -4604,7 +4677,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 159,
+   "bus_lsb": 160,
    "chips": [
     "rf",
     "wired"
@@ -4667,7 +4740,7 @@
    "bits": 2,
    "bus": "debug",
    "bus_bits": 2,
-   "bus_lsb": 162,
+   "bus_lsb": 163,
    "chips": [
     "rf",
     "wired"
@@ -4730,7 +4803,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 164,
+   "bus_lsb": 165,
    "chips": [
     "rf",
     "wired"
@@ -4793,7 +4866,7 @@
    "bits": 2,
    "bus": "debug",
    "bus_bits": 2,
-   "bus_lsb": 167,
+   "bus_lsb": 168,
    "chips": [
     "rf",
     "wired"
@@ -4847,7 +4920,7 @@
    "bits": 16,
    "bus": "debug",
    "bus_bits": 16,
-   "bus_lsb": 169,
+   "bus_lsb": 170,
    "chips": [
     "rf",
     "wired"
@@ -4905,7 +4978,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 185,
+   "bus_lsb": 186,
    "chips": [
     "rf",
     "wired"
@@ -4968,7 +5041,7 @@
    "bits": 2,
    "bus": "debug",
    "bus_bits": 2,
-   "bus_lsb": 188,
+   "bus_lsb": 189,
    "chips": [
     "rf",
     "wired"
@@ -5031,7 +5104,7 @@
    "bits": 3,
    "bus": "debug",
    "bus_bits": 3,
-   "bus_lsb": 190,
+   "bus_lsb": 191,
    "chips": [
     "rf",
     "wired"
@@ -5094,7 +5167,7 @@
    "bits": 2,
    "bus": "debug",
    "bus_bits": 2,
-   "bus_lsb": 193,
+   "bus_lsb": 194,
    "chips": [
     "rf",
     "wired"
@@ -5148,7 +5221,7 @@
    "bits": 16,
    "bus": "debug",
    "bus_bits": 16,
-   "bus_lsb": 195,
+   "bus_lsb": 196,
    "chips": [
     "rf",
     "wired"
@@ -5197,7 +5270,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 211,
+   "bus_lsb": 212,
    "chips": [
     "rf",
     "wired"
@@ -5249,7 +5322,7 @@
    "bits": 8,
    "bus": "debug",
    "bus_bits": 8,
-   "bus_lsb": 212,
+   "bus_lsb": 213,
    "chips": [
     "rf",
     "wired"
@@ -5298,7 +5371,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 220,
+   "bus_lsb": 221,
    "chips": [
     "rf",
     "wired"
@@ -5347,7 +5420,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 221,
+   "bus_lsb": 222,
    "chips": [
     "rf"
    ],
@@ -5397,7 +5470,7 @@
    "bits": 32,
    "bus": "debug",
    "bus_bits": 32,
-   "bus_lsb": 222,
+   "bus_lsb": 223,
    "chips": [
     "wired"
    ],
@@ -5453,7 +5526,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 254,
+   "bus_lsb": 255,
    "chips": [
     "wired"
    ],
@@ -5503,7 +5576,7 @@
    "bits": 1,
    "bus": "debug",
    "bus_bits": 1,
-   "bus_lsb": 255,
+   "bus_lsb": 256,
    "chips": [
     "wired"
    ],
@@ -5541,6 +5614,56 @@
    ],
    "store_mask": 1,
    "sv": "wtx__cascode_boost",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped",
+   "values": null
+  },
+  {
+   "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
+   "bits": 1,
+   "bus": "debug",
+   "bus_bits": 1,
+   "bus_lsb": 257,
+   "chips": [
+    "wired"
+   ],
+   "chunks": [
+    {
+     "addr": 93,
+     "field_lsb": 0,
+     "reg_lsb": 2,
+     "width": 1
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 0,
+   "direct": false,
+   "field": "run_force",
+   "gate_and": null,
+   "group": "wtx",
+   "islands": [
+    "wired"
+   ],
+   "kind": "debug",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 1,
+   "meaning": "WTX-09 (macro batch 2026-11-28): force pt_wiredtx8 TX_RUN (RUN_FORCE, ORed in at the XMUX.RUNB point the netlist-only bypass uses) so a run-detector failure on silicon does not leave the wired TX bank off. pt_wired drives it on the unbound c_adc_i_en pin (pt_rf: the converter enable as before), gated by the wired island; the block input and the top net are the wired TX and floorplan owners' items. Debug only: set only with wiredtx.state off, then raise the state.",
+   "minimum": 0,
+   "name": "wtx.run_force",
+   "range_text": null,
+   "split": false,
+   "store": [
+    0,
+    0
+   ],
+   "store_mask": 1,
+   "sv": "wtx__run_force",
    "trim": null,
    "unit": "code",
    "update": "stopped",
@@ -7268,6 +7391,55 @@
    ],
    "chunks": [
     {
+     "addr": 120,
+     "field_lsb": 0,
+     "reg_lsb": 4,
+     "width": 1
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 0,
+   "direct": false,
+   "field": "hs_repeat",
+   "gate_and": null,
+   "group": "digital.transport_config",
+   "islands": [],
+   "kind": "analog",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 1,
+   "meaning": "USB-02 (macro batch 2026-11-28): USB HS bit repetition in the macro (stopped-only). Each egress quad carries 40 USB bits and leaves as four line quads with every bit repeated 4 times (the serializer runs at 1.92 Gb/s for 480 Mb/s, pt_wiredtx MODE_F), so the host link carries each USB bit once. Exclusive with linecode; wired ownership only.",
+   "minimum": 0,
+   "name": "digital.transport_config.hs_repeat",
+   "range_text": null,
+   "split": false,
+   "store": [
+    0,
+    0
+   ],
+   "store_mask": 1,
+   "sv": "digital_transport_config__hs_repeat",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped_only; requires trained100MHz SDR host_follow, warmed480MHz line clock, both FIFO epochs reset and initial credits acknowledged",
+   "values": null
+  },
+  {
+   "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
+   "bits": 1,
+   "bus": "analog",
+   "bus_bits": 1,
+   "bus_lsb": 69,
+   "chips": [
+    "rf",
+    "wired"
+   ],
+   "chunks": [
+    {
      "addr": 121,
      "field_lsb": 0,
      "reg_lsb": 0,
@@ -7310,7 +7482,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 69,
+   "bus_lsb": 70,
    "chips": [
     "rf",
     "wired"
@@ -7359,7 +7531,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 71,
+   "bus_lsb": 72,
    "chips": [
     "rf",
     "wired"
@@ -7408,7 +7580,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 72,
+   "bus_lsb": 73,
    "chips": [
     "rf",
     "wired"
@@ -7461,7 +7633,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 73,
+   "bus_lsb": 74,
    "chips": [
     "rf"
    ],
@@ -7515,7 +7687,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 75,
+   "bus_lsb": 76,
    "chips": [
     "rf",
     "wired"
@@ -7564,7 +7736,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 76,
+   "bus_lsb": 77,
    "chips": [
     "rf",
     "wired"
@@ -7613,7 +7785,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 77,
+   "bus_lsb": 78,
    "chips": [
     "rf"
    ],
@@ -7661,7 +7833,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 78,
+   "bus_lsb": 79,
    "chips": [
     "rf",
     "wired"
@@ -7710,7 +7882,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 79,
+   "bus_lsb": 80,
    "chips": [
     "rf",
     "wired"
@@ -7759,7 +7931,7 @@
    "bits": 12,
    "bus": "analog",
    "bus_bits": 12,
-   "bus_lsb": 85,
+   "bus_lsb": 86,
    "chips": [
     "rf",
     "wired"
@@ -7808,7 +7980,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 97,
+   "bus_lsb": 98,
    "chips": [
     "rf",
     "wired"
@@ -7857,7 +8029,7 @@
    "bits": 16,
    "bus": "analog",
    "bus_bits": 16,
-   "bus_lsb": 98,
+   "bus_lsb": 99,
    "chips": [
     "rf",
     "wired"
@@ -7906,7 +8078,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 114,
+   "bus_lsb": 115,
    "chips": [
     "rf",
     "wired"
@@ -7959,7 +8131,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 115,
+   "bus_lsb": 116,
    "chips": [
     "rf"
    ],
@@ -8017,7 +8189,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 117,
+   "bus_lsb": 118,
    "chips": [
     "rf",
     "wired"
@@ -8070,7 +8242,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 119,
+   "bus_lsb": 120,
    "chips": [
     "rf"
    ],
@@ -8120,7 +8292,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 123,
+   "bus_lsb": 124,
    "chips": [
     "rf"
    ],
@@ -8170,7 +8342,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 124,
+   "bus_lsb": 125,
    "chips": [
     "rf"
    ],
@@ -8224,7 +8396,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 125,
+   "bus_lsb": 126,
    "chips": [
     "rf"
    ],
@@ -8283,7 +8455,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 127,
+   "bus_lsb": 128,
    "chips": [
     "rf"
    ],
@@ -8338,7 +8510,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 129,
+   "bus_lsb": 130,
    "chips": [
     "rf"
    ],
@@ -8388,7 +8560,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 133,
+   "bus_lsb": 134,
    "chips": [
     "rf"
    ],
@@ -8438,7 +8610,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 139,
+   "bus_lsb": 140,
    "chips": [
     "rf"
    ],
@@ -8488,7 +8660,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 141,
+   "bus_lsb": 142,
    "chips": [
     "rf"
    ],
@@ -8538,7 +8710,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 142,
+   "bus_lsb": 143,
    "chips": [
     "rf"
    ],
@@ -8589,7 +8761,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 143,
+   "bus_lsb": 144,
    "chips": [
     "rf"
    ],
@@ -8639,7 +8811,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 147,
+   "bus_lsb": 148,
    "chips": [
     "rf"
    ],
@@ -8684,6 +8856,106 @@
   },
   {
    "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
+   "bits": 3,
+   "bus": "analog",
+   "bus_bits": 3,
+   "bus_lsb": 152,
+   "chips": [
+    "rf"
+   ],
+   "chunks": [
+    {
+     "addr": 239,
+     "field_lsb": 0,
+     "reg_lsb": 8,
+     "width": 3
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 7,
+   "direct": false,
+   "field": "lo_vreg_trim",
+   "gate_and": null,
+   "group": "rfpll.config",
+   "islands": [
+    "rf"
+   ],
+   "kind": "analog",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 7,
+   "meaning": "Coordinator 2026-11-29: pt_lo_vreg TRIM0..2 (VDD_LO divider trim). pt_rf drives it on the unbound c_wordclk_en / c_wordclk_d10 / c_wordclk_d20 pins (bits 0 / 1 / 2); reads 0 while the rf group is off.",
+   "minimum": 0,
+   "name": "rfpll.config.lo_vreg_trim",
+   "range_text": null,
+   "split": false,
+   "store": [
+    2,
+    0
+   ],
+   "store_mask": 7,
+   "sv": "rfpll_config__lo_vreg_trim",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped",
+   "values": null
+  },
+  {
+   "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
+   "bits": 1,
+   "bus": "analog",
+   "bus_bits": 1,
+   "bus_lsb": 155,
+   "chips": [
+    "rf"
+   ],
+   "chunks": [
+    {
+     "addr": 239,
+     "field_lsb": 0,
+     "reg_lsb": 11,
+     "width": 1
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 0,
+   "direct": false,
+   "field": "lo_vreg_bypass",
+   "gate_and": null,
+   "group": "rfpll.config",
+   "islands": [
+    "rf"
+   ],
+   "kind": "analog",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 1,
+   "meaning": "Coordinator 2026-11-29: pt_lo_vreg BYP (regulator bypass). pt_rf drives it on the unbound c_bias_dist_en_wire pin.",
+   "minimum": 0,
+   "name": "rfpll.config.lo_vreg_bypass",
+   "range_text": null,
+   "split": false,
+   "store": [
+    0,
+    0
+   ],
+   "store_mask": 1,
+   "sv": "rfpll_config__lo_vreg_bypass",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped",
+   "values": null
+  },
+  {
+   "address_slots": 1,
    "allowed": [
     0,
     1,
@@ -8693,7 +8965,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 151,
+   "bus_lsb": 156,
    "chips": [
     "rf"
    ],
@@ -8751,7 +9023,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 153,
+   "bus_lsb": 158,
    "chips": [
     "wired"
    ],
@@ -8809,7 +9081,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 155,
+   "bus_lsb": 160,
    "chips": [
     "rf"
    ],
@@ -8867,7 +9139,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 157,
+   "bus_lsb": 162,
    "chips": [
     "rf"
    ],
@@ -8924,7 +9196,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 159,
+   "bus_lsb": 164,
    "chips": [
     "wired"
    ],
@@ -8981,7 +9253,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 160,
+   "bus_lsb": 165,
    "chips": [
     "wired"
    ],
@@ -9035,7 +9307,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 162,
+   "bus_lsb": 167,
    "chips": [
     "wired"
    ],
@@ -9085,7 +9357,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 172,
+   "bus_lsb": 177,
    "chips": [
     "wired"
    ],
@@ -9135,7 +9407,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 182,
+   "bus_lsb": 187,
    "chips": [
     "wired"
    ],
@@ -9185,7 +9457,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 192,
+   "bus_lsb": 197,
    "chips": [
     "wired"
    ],
@@ -9235,7 +9507,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 202,
+   "bus_lsb": 207,
    "chips": [
     "wired"
    ],
@@ -9285,7 +9557,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 212,
+   "bus_lsb": 217,
    "chips": [
     "wired"
    ],
@@ -9335,7 +9607,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 222,
+   "bus_lsb": 227,
    "chips": [
     "wired"
    ],
@@ -9385,7 +9657,7 @@
    "bits": 10,
    "bus": "analog",
    "bus_bits": 10,
-   "bus_lsb": 232,
+   "bus_lsb": 237,
    "chips": [
     "wired"
    ],
@@ -9439,7 +9711,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 242,
+   "bus_lsb": 247,
    "chips": [
     "wired"
    ],
@@ -9493,7 +9765,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 244,
+   "bus_lsb": 249,
    "chips": [
     "wired"
    ],
@@ -9547,7 +9819,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 245,
+   "bus_lsb": 250,
    "chips": [
     "wired"
    ],
@@ -9601,7 +9873,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 247,
+   "bus_lsb": 252,
    "chips": [
     "wired"
    ],
@@ -9651,7 +9923,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 248,
+   "bus_lsb": 253,
    "chips": [
     "wired"
    ],
@@ -9701,7 +9973,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 249,
+   "bus_lsb": 254,
    "chips": [
     "wired"
    ],
@@ -9755,7 +10027,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 253,
+   "bus_lsb": 258,
    "chips": [
     "rf"
    ],
@@ -9813,7 +10085,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 255,
+   "bus_lsb": 260,
    "chips": [
     "rf"
    ],
@@ -9872,7 +10144,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 257,
+   "bus_lsb": 262,
    "chips": [
     "wired"
    ],
@@ -9927,7 +10199,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 259,
+   "bus_lsb": 264,
    "chips": [
     "wired"
    ],
@@ -9977,7 +10249,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 260,
+   "bus_lsb": 265,
    "chips": [
     "wired"
    ],
@@ -9995,7 +10267,7 @@
    "default": 5,
    "direct": false,
    "field": "term_trim",
-   "gate_and": null,
+   "gate_and": "txpad.config.term_request",
    "group": "txpad.config",
    "islands": [
     "wired"
@@ -10004,7 +10276,7 @@
    "live": false,
    "mantissa_bits": null,
    "maximum": 15,
-   "meaning": "CB8-15 / DG9-TERMTRIM: pad_txpad termination trim TERM_TRIM0..3 (binary-weighted 1/2/4/8 trim units of the native termination switches, analog/pads/README.md pad_txpad a16). Reset 5 = the qualified baseline code (termination within +-10 % over 23 corners; at ff/22 C/3.35 V only codes 2-3 qualify, so firmware/FPGA trims per die). Port c_txpad_term_trim (direct, reads 0 while the wired island is off); static: change only with the TX termination off (txpad.config.term_request = 0).",
+   "meaning": "CB8-15 / DG9-TERMTRIM: pad_txpad termination trim TERM_TRIM0..3 (binary-weighted 1/2/4/8 trim units of the native termination switches, analog/pads/README.md pad_txpad a16). Reset 5 = the qualified baseline code (termination within +-10 % over 23 corners; at ff/22 C/3.35 V only codes 2-3 qualify, so firmware/FPGA trims per die). Port c_txpad_term_trim (direct, reads 0 while the wired island is off); static: change only with the TX termination off (txpad.config.term_request = 0). PP-02 (macro batch 2026-11-29): applied only while the termination is requested (gate_and term_request), so the trim switches are open in 100BASE-TX, TMDS and idle.",
    "minimum": 0,
    "name": "txpad.config.term_trim",
    "range_text": null,
@@ -10031,7 +10303,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 264,
+   "bus_lsb": 269,
    "chips": [
     "rf"
    ],
@@ -10089,7 +10361,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 266,
+   "bus_lsb": 271,
    "chips": [
     "wired"
    ],
@@ -10147,7 +10419,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 268,
+   "bus_lsb": 273,
    "chips": [
     "wired"
    ],
@@ -10201,7 +10473,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 270,
+   "bus_lsb": 275,
    "chips": [
     "wired"
    ],
@@ -10251,7 +10523,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 271,
+   "bus_lsb": 276,
    "chips": [
     "wired"
    ],
@@ -10301,7 +10573,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 272,
+   "bus_lsb": 277,
    "chips": [
     "wired"
    ],
@@ -10351,7 +10623,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 273,
+   "bus_lsb": 278,
    "chips": [
     "wired"
    ],
@@ -10401,7 +10673,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 274,
+   "bus_lsb": 279,
    "chips": [
     "wired"
    ],
@@ -10454,7 +10726,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 275,
+   "bus_lsb": 280,
    "chips": [
     "wired"
    ],
@@ -10507,7 +10779,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 276,
+   "bus_lsb": 281,
    "chips": [
     "wired"
    ],
@@ -10557,7 +10829,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 277,
+   "bus_lsb": 282,
    "chips": [
     "wired"
    ],
@@ -10607,7 +10879,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 285,
+   "bus_lsb": 290,
    "chips": [
     "wired"
    ],
@@ -10708,7 +10980,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 286,
+   "bus_lsb": 291,
    "chips": [
     "wired"
    ],
@@ -10758,7 +11030,7 @@
    "bits": 3,
    "bus": "analog",
    "bus_bits": 3,
-   "bus_lsb": 287,
+   "bus_lsb": 292,
    "chips": [
     "wired"
    ],
@@ -10808,7 +11080,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 290,
+   "bus_lsb": 295,
    "chips": [
     "wired"
    ],
@@ -10858,7 +11130,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 291,
+   "bus_lsb": 296,
    "chips": [
     "wired"
    ],
@@ -10908,7 +11180,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 293,
+   "bus_lsb": 298,
    "chips": [
     "wired"
    ],
@@ -10958,7 +11230,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 301,
+   "bus_lsb": 306,
    "chips": [
     "wired"
    ],
@@ -11008,7 +11280,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 309,
+   "bus_lsb": 314,
    "chips": [
     "wired"
    ],
@@ -11058,7 +11330,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 310,
+   "bus_lsb": 315,
    "chips": [
     "wired"
    ],
@@ -11112,7 +11384,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 311,
+   "bus_lsb": 316,
    "chips": [
     "wired"
    ],
@@ -11166,7 +11438,7 @@
    "bits": 3,
    "bus": "analog",
    "bus_bits": 3,
-   "bus_lsb": 313,
+   "bus_lsb": 318,
    "chips": [
     "rf",
     "wired"
@@ -11217,7 +11489,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 316,
+   "bus_lsb": 321,
    "chips": [
     "rf",
     "wired"
@@ -11268,7 +11540,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 317,
+   "bus_lsb": 322,
    "chips": [
     "rf",
     "wired"
@@ -11319,7 +11591,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 323,
+   "bus_lsb": 328,
    "chips": [
     "wired"
    ],
@@ -11370,7 +11642,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 328,
+   "bus_lsb": 333,
    "chips": [
     "wired"
    ],
@@ -11421,7 +11693,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 333,
+   "bus_lsb": 338,
    "chips": [
     "wired"
    ],
@@ -11472,7 +11744,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 338,
+   "bus_lsb": 343,
    "chips": [
     "wired"
    ],
@@ -11523,7 +11795,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 343,
+   "bus_lsb": 348,
    "chips": [
     "wired"
    ],
@@ -11574,7 +11846,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 348,
+   "bus_lsb": 353,
    "chips": [
     "wired"
    ],
@@ -11625,7 +11897,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 353,
+   "bus_lsb": 358,
    "chips": [
     "wired"
    ],
@@ -11676,7 +11948,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 358,
+   "bus_lsb": 363,
    "chips": [
     "wired"
    ],
@@ -11727,7 +11999,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 363,
+   "bus_lsb": 368,
    "chips": [
     "rf"
    ],
@@ -11777,7 +12049,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 367,
+   "bus_lsb": 372,
    "chips": [
     "rf"
    ],
@@ -11827,7 +12099,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 368,
+   "bus_lsb": 373,
    "chips": [
     "rf"
    ],
@@ -11877,7 +12149,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 369,
+   "bus_lsb": 374,
    "chips": [
     "rf"
    ],
@@ -11927,7 +12199,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 374,
+   "bus_lsb": 379,
    "chips": [
     "rf"
    ],
@@ -11977,7 +12249,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 375,
+   "bus_lsb": 380,
    "chips": [
     "rf",
     "wired"
@@ -12028,7 +12300,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 376,
+   "bus_lsb": 381,
    "chips": [
     "rf",
     "wired"
@@ -12079,7 +12351,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 377,
+   "bus_lsb": 382,
    "chips": [
     "rf"
    ],
@@ -12129,7 +12401,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 378,
+   "bus_lsb": 383,
    "chips": [
     "rf"
    ],
@@ -12179,7 +12451,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 384,
+   "bus_lsb": 389,
    "chips": [
     "rf"
    ],
@@ -12229,7 +12501,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 390,
+   "bus_lsb": 395,
    "chips": [
     "rf"
    ],
@@ -12279,7 +12551,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 396,
+   "bus_lsb": 401,
    "chips": [
     "rf"
    ],
@@ -12329,7 +12601,7 @@
    "bits": 7,
    "bus": "analog",
    "bus_bits": 7,
-   "bus_lsb": 402,
+   "bus_lsb": 407,
    "chips": [
     "rf"
    ],
@@ -12379,7 +12651,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 409,
+   "bus_lsb": 414,
    "chips": [
     "rf"
    ],
@@ -12429,7 +12701,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 414,
+   "bus_lsb": 419,
    "chips": [
     "rf"
    ],
@@ -12479,7 +12751,7 @@
    "bits": 9,
    "bus": "analog",
    "bus_bits": 9,
-   "bus_lsb": 418,
+   "bus_lsb": 423,
    "chips": [
     "rf"
    ],
@@ -12529,7 +12801,7 @@
    "bits": 7,
    "bus": "analog",
    "bus_bits": 7,
-   "bus_lsb": 427,
+   "bus_lsb": 432,
    "chips": [
     "rf"
    ],
@@ -12579,7 +12851,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 434,
+   "bus_lsb": 439,
    "chips": [
     "rf"
    ],
@@ -12629,7 +12901,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 439,
+   "bus_lsb": 444,
    "chips": [
     "rf"
    ],
@@ -12679,7 +12951,7 @@
    "bits": 9,
    "bus": "analog",
    "bus_bits": 9,
-   "bus_lsb": 443,
+   "bus_lsb": 448,
    "chips": [
     "rf"
    ],
@@ -12729,7 +13001,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 452,
+   "bus_lsb": 457,
    "chips": [
     "rf"
    ],
@@ -12779,7 +13051,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 453,
+   "bus_lsb": 458,
    "chips": [
     "rf"
    ],
@@ -12829,7 +13101,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 455,
+   "bus_lsb": 460,
    "chips": [
     "rf",
     "wired"
@@ -12884,7 +13156,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 456,
+   "bus_lsb": 461,
    "chips": [
     "rf",
     "wired"
@@ -12939,7 +13211,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 458,
+   "bus_lsb": 463,
    "chips": [
     "rf",
     "wired"
@@ -12990,7 +13262,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 459,
+   "bus_lsb": 464,
    "chips": [
     "rf",
     "wired"
@@ -13046,7 +13318,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 467,
+   "bus_lsb": 472,
    "chips": [
     "rf",
     "wired"
@@ -13102,7 +13374,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 469,
+   "bus_lsb": 474,
    "chips": [
     "rf",
     "wired"
@@ -13159,7 +13431,7 @@
    "bits": 3,
    "bus": "analog",
    "bus_bits": 3,
-   "bus_lsb": 470,
+   "bus_lsb": 475,
    "chips": [
     "rf",
     "wired"
@@ -13216,7 +13488,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 473,
+   "bus_lsb": 478,
    "chips": [
     "rf",
     "wired"
@@ -13267,7 +13539,7 @@
    "bits": 3,
    "bus": "analog",
    "bus_bits": 3,
-   "bus_lsb": 474,
+   "bus_lsb": 479,
    "chips": [
     "rf",
     "wired"
@@ -13318,7 +13590,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 477,
+   "bus_lsb": 482,
    "chips": [
     "wired"
    ],
@@ -13368,7 +13640,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 478,
+   "bus_lsb": 483,
    "chips": [
     "wired"
    ],
@@ -13418,7 +13690,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 486,
+   "bus_lsb": 491,
    "chips": [
     "wired"
    ],
@@ -13468,7 +13740,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 494,
+   "bus_lsb": 499,
    "chips": [
     "wired"
    ],
@@ -13518,7 +13790,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 496,
+   "bus_lsb": 501,
    "chips": [
     "wired"
    ],
@@ -13568,7 +13840,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 498,
+   "bus_lsb": 503,
    "chips": [
     "wired"
    ],
@@ -13618,7 +13890,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 500,
+   "bus_lsb": 505,
    "chips": [
     "wired"
    ],
@@ -13668,7 +13940,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 502,
+   "bus_lsb": 507,
    "chips": [
     "wired"
    ],
@@ -13722,7 +13994,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 503,
+   "bus_lsb": 508,
    "chips": [
     "wired"
    ],
@@ -13780,7 +14052,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 505,
+   "bus_lsb": 510,
    "chips": [
     "wired"
    ],
@@ -13834,7 +14106,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 507,
+   "bus_lsb": 512,
    "chips": [
     "wired"
    ],
@@ -13884,7 +14156,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 508,
+   "bus_lsb": 513,
    "chips": [
     "wired"
    ],
@@ -13934,7 +14206,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 509,
+   "bus_lsb": 514,
    "chips": [
     "wired"
    ],
@@ -13984,7 +14256,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 511,
+   "bus_lsb": 516,
    "chips": [
     "wired"
    ],
@@ -14034,7 +14306,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 519,
+   "bus_lsb": 524,
    "chips": [
     "wired"
    ],
@@ -14084,7 +14356,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 521,
+   "bus_lsb": 526,
    "chips": [
     "wired"
    ],
@@ -14134,7 +14406,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 522,
+   "bus_lsb": 527,
    "chips": [
     "wired"
    ],
@@ -14184,7 +14456,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 523,
+   "bus_lsb": 528,
    "chips": [
     "wired"
    ],
@@ -14234,7 +14506,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 524,
+   "bus_lsb": 529,
    "chips": [
     "wired"
    ],
@@ -14284,7 +14556,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 532,
+   "bus_lsb": 537,
    "chips": [
     "wired"
    ],
@@ -14334,7 +14606,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 537,
+   "bus_lsb": 542,
    "chips": [
     "wired"
    ],
@@ -14384,7 +14656,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 545,
+   "bus_lsb": 550,
    "chips": [
     "wired"
    ],
@@ -14434,7 +14706,107 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 549,
+   "bus_lsb": 554,
+   "chips": [
+    "wired"
+   ],
+   "chunks": [
+    {
+     "addr": 177,
+     "field_lsb": 0,
+     "reg_lsb": 12,
+     "width": 1
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 0,
+   "direct": false,
+   "field": "hs_turnaround",
+   "gate_and": null,
+   "group": "usb.config",
+   "islands": [
+    "wired"
+   ],
+   "kind": "analog",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 1,
+   "meaning": "DIG-03 (macro batch 2026-11-28): on-chip HS bus turnaround. The wired egress is held (line idle, HS_DRV low) until the end of the next received HS packet (squelch after activity, not while this chip drives) plus ta_delay word clocks, then sends the response the FPGA staged in the egress bank ahead of time, and holds again once the bank is empty. The FPGA stages a complete response (handshake or data packet, NRZI-coded and bit-stuffed, with SYNC and EOP) before the host packet ends; status.usb.turnaround reports it.",
+   "minimum": 0,
+   "name": "usb.config.hs_turnaround",
+   "range_text": null,
+   "split": false,
+   "store": [
+    0,
+    0
+   ],
+   "store_mask": 1,
+   "sv": "usb_config__hs_turnaround",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped",
+   "values": null
+  },
+  {
+   "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
+   "bits": 3,
+   "bus": "analog",
+   "bus_bits": 3,
+   "bus_lsb": 555,
+   "chips": [
+    "wired"
+   ],
+   "chunks": [
+    {
+     "addr": 177,
+     "field_lsb": 0,
+     "reg_lsb": 13,
+     "width": 3
+    }
+   ],
+   "clear_when_running": null,
+   "decode": null,
+   "decoded_bits": null,
+   "default": 2,
+   "direct": false,
+   "field": "ta_delay",
+   "gate_and": null,
+   "group": "usb.config",
+   "islands": [
+    "wired"
+   ],
+   "kind": "analog",
+   "live": false,
+   "mantissa_bits": null,
+   "maximum": 7,
+   "meaning": "DIG-03: extra word clocks (wire_tx_clk, 20.8 ns at 48 MHz) between the end-of-packet trigger and the response; the fixed path is about 6 word clocks plus the serializer, so code 2 starts the response about 170-200 ns after the host EOP (USB HS allows 8-192 bit times = 17-400 ns)",
+   "minimum": 0,
+   "name": "usb.config.ta_delay",
+   "range_text": null,
+   "split": false,
+   "store": [
+    2,
+    0
+   ],
+   "store_mask": 7,
+   "sv": "usb_config__ta_delay",
+   "trim": null,
+   "unit": "code",
+   "update": "stopped",
+   "values": null
+  },
+  {
+   "address_slots": 1,
+   "allowed": null,
+   "atb_bus": null,
+   "bits": 1,
+   "bus": "analog",
+   "bus_bits": 1,
+   "bus_lsb": 558,
    "chips": [
     "wired"
    ],
@@ -14487,7 +14859,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 550,
+   "bus_lsb": 559,
    "chips": [
     "wired"
    ],
@@ -14540,7 +14912,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 552,
+   "bus_lsb": 561,
    "chips": [
     "wired"
    ],
@@ -14588,7 +14960,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 553,
+   "bus_lsb": 562,
    "chips": [
     "wired"
    ],
@@ -14636,7 +15008,7 @@
    "bits": 3,
    "bus": "analog",
    "bus_bits": 3,
-   "bus_lsb": 554,
+   "bus_lsb": 563,
    "chips": [
     "wired"
    ],
@@ -14684,7 +15056,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 557,
+   "bus_lsb": 566,
    "chips": [
     "wired"
    ],
@@ -14732,7 +15104,7 @@
    "bits": 12,
    "bus": "analog",
    "bus_bits": 12,
-   "bus_lsb": 565,
+   "bus_lsb": 574,
    "chips": [
     "wired"
    ],
@@ -14780,7 +15152,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 577,
+   "bus_lsb": 586,
    "chips": [
     "wired"
    ],
@@ -14828,7 +15200,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 578,
+   "bus_lsb": 587,
    "chips": [
     "wired"
    ],
@@ -14876,7 +15248,7 @@
    "bits": 8,
    "bus": "analog",
    "bus_bits": 8,
-   "bus_lsb": 579,
+   "bus_lsb": 588,
    "chips": [
     "wired"
    ],
@@ -14924,7 +15296,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 587,
+   "bus_lsb": 596,
    "chips": [
     "wired"
    ],
@@ -14972,7 +15344,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 588,
+   "bus_lsb": 597,
    "chips": [
     "wired"
    ],
@@ -15020,7 +15392,7 @@
    "bits": 6,
    "bus": "analog",
    "bus_bits": 6,
-   "bus_lsb": 589,
+   "bus_lsb": 598,
    "chips": [
     "wired"
    ],
@@ -15068,7 +15440,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 595,
+   "bus_lsb": 604,
    "chips": [
     "wired"
    ],
@@ -15116,7 +15488,7 @@
    "bits": 3,
    "bus": "analog",
    "bus_bits": 3,
-   "bus_lsb": 599,
+   "bus_lsb": 608,
    "chips": [
     "wired"
    ],
@@ -15164,7 +15536,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 602,
+   "bus_lsb": 611,
    "chips": [
     "wired"
    ],
@@ -15212,7 +15584,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 603,
+   "bus_lsb": 612,
    "chips": [
     "wired"
    ],
@@ -15260,7 +15632,7 @@
    "bits": 1,
    "bus": "analog",
    "bus_bits": 1,
-   "bus_lsb": 604,
+   "bus_lsb": 613,
    "chips": [
     "wired"
    ],
@@ -15308,7 +15680,7 @@
    "bits": 5,
    "bus": "analog",
    "bus_bits": 5,
-   "bus_lsb": 605,
+   "bus_lsb": 614,
    "chips": [
     "wired"
    ],
@@ -15356,7 +15728,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 610,
+   "bus_lsb": 619,
    "chips": [
     "wired"
    ],
@@ -15404,7 +15776,7 @@
    "bits": 4,
    "bus": "analog",
    "bus_bits": 4,
-   "bus_lsb": 614,
+   "bus_lsb": 623,
    "chips": [
     "wired"
    ],
@@ -15452,7 +15824,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 618,
+   "bus_lsb": 627,
    "chips": [
     "wired"
    ],
@@ -15505,7 +15877,7 @@
    "bits": 2,
    "bus": "analog",
    "bus_bits": 2,
-   "bus_lsb": 620,
+   "bus_lsb": 629,
    "chips": [
     "wired"
    ],
@@ -15866,7 +16238,7 @@
    "update": "stopped"
   },
   {
-   "description": "PRBS/pattern generator and RX checker in pt_digital (pass-2 P2-6). tx_mode payload (0) keeps the legacy behaviour (wire_trim[15] selects PRBS31). inject and check_clear are live levels: one error is injected / the checker is cleared on each 0->1 transition, synchronized into the word-clock domain. Status is read-only at status.pattern.",
+   "description": "PRBS/pattern generator and RX checker in pt_digital (pass-2 P2-6). tx_mode payload (0) keeps the legacy behaviour (wire_trim[15] selects PRBS31). inject and check_clear are live levels: one error is injected / the checker is cleared on each 0->1 transition, synchronized into the word-clock domain. Status is read-only at status.pattern. loopback (macro batch 2026-11-28) feeds the checker from the generator through an internal CDC FIFO; status.pattern.words_lo / status.chip.pattern_words_hi count checked words.",
    "fallback_routes": [],
    "fields": [
     "debug.pattern.tx_mode",
@@ -15876,7 +16248,8 @@
     "debug.pattern.check_enable",
     "debug.pattern.check_mode",
     "debug.pattern.check_invert",
-    "debug.pattern.check_clear"
+    "debug.pattern.check_clear",
+    "debug.pattern.loopback"
    ],
    "kind": "debug",
    "name": "debug.pattern",
@@ -16025,7 +16398,8 @@
    "fields": [
     "wtx.phase_trim",
     "wtx.idle_mode",
-    "wtx.cascode_boost"
+    "wtx.cascode_boost",
+    "wtx.run_force"
    ],
    "kind": "debug",
    "name": "wtx",
@@ -16281,7 +16655,8 @@
     "digital.transport_config.payload_iq",
     "digital.transport_config.direct_stream_enable",
     "digital.transport_config.tx_interp",
-    "digital.transport_config.linecode"
+    "digital.transport_config.linecode",
+    "digital.transport_config.hs_repeat"
    ],
    "kind": "analog",
    "name": "digital.transport_config",
@@ -16431,7 +16806,9 @@
     "rfpll.config.lo_preset",
     "rfpll.config.atb_enable",
     "rfpll.config.band_min",
-    "rfpll.config.band_max"
+    "rfpll.config.band_max",
+    "rfpll.config.lo_vreg_trim",
+    "rfpll.config.lo_vreg_bypass"
    ],
    "kind": "analog",
    "name": "rfpll.config",
@@ -16977,7 +17354,9 @@
     "usb.config.rx_divider",
     "usb.config.rx_quiet",
     "usb.config.debounce_se",
-    "usb.config.debounce_diff"
+    "usb.config.debounce_diff",
+    "usb.config.hs_turnaround",
+    "usb.config.ta_delay"
    ],
    "kind": "analog",
    "name": "usb.config",
@@ -17050,7 +17429,7 @@
  },
  "last_analog": 183,
  "last_debug": 93,
- "map_hash16": 42540,
+ "map_hash16": 50224,
  "obs_status": [
   "island_pgood_wired",
   "island_pgood_rf",
@@ -17605,12 +17984,18 @@
      0,
      1,
      4
+    ],
+    [
+     "debug.pattern.loopback",
+     0,
+     1,
+     5
     ]
    ],
    "group": "debug.pattern",
    "kind": "debug",
    "reset": 0,
-   "writable_mask": 31
+   "writable_mask": 63
   },
   {
    "addr": 86,
@@ -17959,12 +18344,18 @@
      0,
      1,
      1
+    ],
+    [
+     "wtx.run_force",
+     0,
+     1,
+     2
     ]
    ],
    "group": "wtx",
    "kind": "debug",
    "reset": 0,
-   "writable_mask": 3
+   "writable_mask": 7
   },
   {
    "addr": 96,
@@ -18373,12 +18764,18 @@
      0,
      1,
      3
+    ],
+    [
+     "digital.transport_config.hs_repeat",
+     0,
+     1,
+     4
     ]
    ],
    "group": "digital.transport_config",
    "kind": "analog",
    "reset": 0,
-   "writable_mask": 15
+   "writable_mask": 31
   },
   {
    "addr": 121,
@@ -18658,12 +19055,24 @@
      0,
      4,
      4
+    ],
+    [
+     "rfpll.config.lo_vreg_trim",
+     0,
+     3,
+     8
+    ],
+    [
+     "rfpll.config.lo_vreg_bypass",
+     0,
+     1,
+     11
     ]
    ],
    "group": "rfpll.config",
    "kind": "analog",
-   "reset": 240,
-   "writable_mask": 255
+   "reset": 2032,
+   "writable_mask": 4095
   },
   {
    "addr": 133,
@@ -19783,12 +20192,24 @@
      0,
      4,
      8
+    ],
+    [
+     "usb.config.hs_turnaround",
+     0,
+     1,
+     12
+    ],
+    [
+     "usb.config.ta_delay",
+     0,
+     3,
+     13
     ]
    ],
    "group": "usb.config",
    "kind": "analog",
-   "reset": 265,
-   "writable_mask": 4095
+   "reset": 16649,
+   "writable_mask": 65535
   },
   {
    "addr": 178,
@@ -21582,6 +22003,134 @@
   },
   {
    "cls": "legality",
+   "id": "hs_repeat_excludes_linecode",
+   "if_all": [],
+   "if_any": [
+    [
+     "digital.transport_config.hs_repeat",
+     "eq",
+     [
+      1
+     ]
+    ]
+   ],
+   "node": "wired egress transform slot (pt_core: 8b/10b offload or USB HS x4 repeater, one at a time)",
+   "source": "spec/debug-controls.json",
+   "then_all": [
+    [
+     "digital.transport_config.linecode",
+     "eq",
+     [
+      0
+     ]
+    ],
+    [
+     "digital.transport_config.payload_iq",
+     "eq",
+     [
+      0
+     ]
+    ],
+    [
+     "digital.transport_config.direct_stream_enable",
+     "eq",
+     [
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "cls": "legality",
+   "id": "usb_turnaround_needs_hs",
+   "if_all": [],
+   "if_any": [
+    [
+     "usb.config.hs_turnaround",
+     "eq",
+     [
+      1
+     ]
+    ]
+   ],
+   "node": "DIG-03 on-chip turnaround (HS packet mode through the serializer)",
+   "source": "spec/debug-controls.json",
+   "then_all": [
+    [
+     "usbdrive.select.branch",
+     "eq",
+     [
+      1
+     ]
+    ],
+    [
+     "digital.transport_config.hs_repeat",
+     "eq",
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "cls": "legality",
+   "id": "usb_ls_slow_needs_hs_bias",
+   "if_all": [],
+   "if_any": [
+    [
+     "usbfs.config.ls_slow",
+     "eq",
+     [
+      1
+     ]
+    ]
+   ],
+   "node": "USB-02: LS_SLOW (pad PD41/PD47) needs the HS bias source on (usbhs.bias.enable), no hardware interlock",
+   "source": "spec/debug-controls.json",
+   "then_all": [
+    [
+     "usbhs.bias.enable",
+     "eq",
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "cls": "legality",
+   "id": "host_follow_needs_line_pll",
+   "if_all": [],
+   "if_any": [
+    [
+     "debug.clk_select.host_clk",
+     "eq",
+     [
+      5
+     ]
+    ],
+    [
+     "debug.clk_select.conv_sample",
+     "eq",
+     [
+      5
+     ]
+    ]
+   ],
+   "node": "TIM-04: the host_follow clock (CDR ring PLL locked to H2D_CLK) runs in line-PLL mode (pt_cdr PFD); the CDR-vote mode drives the ring's HOLD, which fails extracted",
+   "source": "spec/debug-controls.json",
+   "then_all": [
+    [
+     "ring_c.config.line_pll",
+     "eq",
+     [
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "cls": "legality",
    "id": "atb0_force_conv_vref_needs_override",
    "if_all": [],
    "if_any": [
@@ -21676,6 +22225,20 @@
    "name": "status.pattern.lost_lock",
    "port": "pattern_lost_lock",
    "reg_lsb": 1,
+   "reserved": false,
+   "sync": true,
+   "w1c": false
+  },
+  {
+   "addr": 240,
+   "bits": 14,
+   "encoding": "gray",
+   "field": "words_lo",
+   "group": "status.pattern",
+   "meaning": "veteran audit 4 (macro batch 2026-11-28): checked-word counter, low 14 bits; one count = 4096 words (40 bits each, 163840 bits) received while the checker was locked; cleared with the error count (check_clear / check disabled); saturates with words_hi at 2^28 - 1. Read hi, lo, hi and repeat if hi changed (each half is its own Gray code)",
+   "name": "status.pattern.words_lo",
+   "port": "pattern_words_lo_gray",
+   "reg_lsb": 2,
    "reserved": false,
    "sync": true,
    "w1c": false
@@ -22129,6 +22692,20 @@
    "w1c": false
   },
   {
+   "addr": 253,
+   "bits": 2,
+   "encoding": "binary",
+   "field": "turnaround",
+   "group": "status.usb",
+   "meaning": "DIG-03 (macro batch 2026-11-28): {sent toggle, armed}: armed = 1 while hs_turnaround holds a staged response (egress not empty, not sending); the toggle flips at the end of each response sent (wire_tx_clk levels)",
+   "name": "status.usb.turnaround",
+   "port": "usb_ta",
+   "reg_lsb": 14,
+   "reserved": false,
+   "sync": true,
+   "w1c": false
+  },
+  {
    "addr": 254,
    "bits": 2,
    "encoding": "binary",
@@ -22140,6 +22717,20 @@
    "reg_lsb": 0,
    "reserved": false,
    "sync": false,
+   "w1c": false
+  },
+  {
+   "addr": 254,
+   "bits": 14,
+   "encoding": "gray",
+   "field": "pattern_words_hi",
+   "group": "status.chip",
+   "meaning": "veteran audit 4 (macro batch 2026-11-28): checked-word counter of the pattern checker, high 14 bits (see status.pattern.words_lo); placed in the free bits of 0xFE so no status address moves",
+   "name": "status.chip.pattern_words_hi",
+   "port": "pattern_words_hi_gray",
+   "reg_lsb": 2,
+   "reserved": false,
+   "sync": true,
    "w1c": false
   },
   {
@@ -22214,6 +22805,12 @@
      0,
      1,
      1
+    ],
+    [
+     "status.pattern.words_lo",
+     0,
+     14,
+     2
     ]
    ],
    "group": "status.pattern",
@@ -22510,6 +23107,12 @@
      0,
      5,
      9
+    ],
+    [
+     "status.usb.turnaround",
+     0,
+     2,
+     14
     ]
    ],
    "group": "status.usb",
@@ -22524,6 +23127,12 @@
      0,
      2,
      0
+    ],
+    [
+     "status.chip.pattern_words_hi",
+     0,
+     14,
+     2
     ]
    ],
    "group": "status.chip",

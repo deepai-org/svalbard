@@ -559,20 +559,36 @@ module pt_host_rate_clock(input wire clk,rst_n,input wire[1:0]rate,
  // after cur_n was updated at gap == 1, so the sequence is otherwise unchanged.
  // cur_n is the logic copy stored inverted so synthesis cannot merge it with cur.
  reg[1:0]cur_n;reg ne;
+ // DIG-08a (macro batch 2026-11-28): the FSM (rate_q, want, ne, gap, cur, cur_n, hold_n) runs on a 1-in-4 clock
+ // enable `ce` (registered decode of div == 2, so ce is high in the cycle where div == 3), and the SDC gives every
+ // path between these flops 4 hword cycles (set_multicycle_path -setup 4 -hold 3, HOST_RATE_FSM). Only div, ce and
+ // the 2-flop rate synchronizer remain single-cycle (one gate each). The sequence is the same, counted in ce
+ // ticks: a rate change asserts hold_n=0 within about 5 ticks (20 hword cycles), switches cur at gap == 1 and
+ // releases at gap == 3. Root cause of the miss: dffrnq_1 clk-q 2.5 ns at ss 3.15 V plus three gates and 0.9 ns
+ // setup did not fit 6.4 ns (ne -> gap[1] -0.13 ns, -1.42 ns with the E12 droop factor 1.24).
+ reg ce;reg[1:0]rate_q;
  always @(posedge clk or negedge rst_n)
-  if(!rst_n)div<=0;else div<=div+1'b1;
- always @(posedge clk or negedge rst_n)begin
-  if(!rst_n)begin cur<=0;cur_n<=2'b11;ne<=0;hold_n<=0;gap<=0;want<=0;end
-  else begin want<=rate_s[1]?2'd2:rate_s;ne<=want!=~cur_n;
-  if(hold_n)begin
-   if(ne)begin hold_n<=0;gap<=0;end
-  end else begin
-   gap<=gap+1'b1;
-   if(gap==1)begin cur<=want;cur_n<=~want;end
-   if(gap==3&&!ne)hold_n<=1;
-  end
+  if(!rst_n)begin div<=0;ce<=0;end else begin div<=div+1'b1;ce<=div==2'd2;end
+ // Next state without ce, then one kept 2:1 per flop selects it on ce (batch run 1: synthesis folded ce deep into the
+ // gap logic, ce -> gap[0] -3.2 ns at ss 3.50 V with the droop factor; now ce reaches only the final kept select).
+ reg[1:0]n_rate_q,n_want,n_gap,n_cur,n_cur_n;reg n_ne,n_hold_n;
+ always @*begin
+  n_rate_q=rate_s;n_want=rate_q[1]?2'd2:rate_q;n_ne=want!=~cur_n;
+  n_gap=gap;n_cur=cur;n_cur_n=cur_n;n_hold_n=hold_n;
+  if(hold_n)begin if(ne)begin n_hold_n=1'b0;n_gap=2'd0;end end
+  else begin
+   n_gap=gap+1'b1;
+   if(gap==1)begin n_cur=want;n_cur_n=~want;end
+   if(gap==3&&!ne)n_hold_n=1'b1;
   end
  end
+ wire[11:0]fsm_q,fsm_n,fsm_d;
+ assign fsm_q={rate_q,want,ne,gap,cur,cur_n,hold_n};
+ assign fsm_n={n_rate_q,n_want,n_ne,n_gap,n_cur,n_cur_n,n_hold_n};
+ pt_sel2 #(.W(12)) ce_sel(.s(ce),.a(fsm_q),.b(fsm_n),.z(fsm_d));
+ always @(posedge clk or negedge rst_n)
+  if(!rst_n)begin cur<=0;cur_n<=2'b11;ne<=0;hold_n<=0;gap<=0;want<=0;rate_q<=0;end
+  else {rate_q,want,ne,gap,cur,cur_n,hold_n}<=fsm_d;
  wire slow_clk;
 `ifdef SYNTHESIS
  (* keep=1,dont_touch=1 *) gf180mcu_fd_sc_mcu7t5v0__mux2_2 rate_slow_mux(

@@ -8,13 +8,13 @@
   "K4": 0,
   "K5": 0,
   "K6": 0,
-  "K7": 4
+  "K7": 7
  },
  "groups": {
   "K1 island-to-island / island-to-core gate with no clamp": 21,
   "K2 core / digital source onto p-diffusion of an off island": 4,
   "K2 pad back-drive into an off island": 8,
-  "K7 ATB leaf not gated by its island": 4
+  "K7 ATB leaf not gated by its island": 7
  },
  "fails": [
   {
@@ -382,6 +382,15 @@
   },
   {
    "rule": "K7",
+   "leaf": "atb1_leaf6",
+   "node": "ATBN_vreg_tx",
+   "island": "pll",
+   "sel": "atb1_sw[5]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
    "leaf": "atb1_leaf29",
    "node": "ATBN_pll_ibias",
    "island": "pll",
@@ -411,15 +420,33 @@
    "sel": "atb1_sw[21]",
    "bus": "ATB1 sense",
    "detail": "leaf on an island node but its select is not gated by island_on[0]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
+   "leaf": "atb1_leaf41",
+   "node": "CDR_VCTRL",
+   "island": "pll",
+   "sel": "atb1_sw[40]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
+   "leaf": "atb1_leaf11",
+   "node": "VTAP",
+   "island": "wired",
+   "sel": "atb1_sw[10]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[0]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
   }
  ],
- "macro_internal_clamps": 78,
- "k1_clamped_ok": 92,
+ "macro_internal_clamps": 58,
+ "k1_clamped_ok": 72,
  "coverage": {
-  "instances": 261,
-  "nets": 1124,
+  "instances": 243,
+  "nets": 1065,
   "unbound_ports": 0,
-  "iso_clamp_instances": 91
+  "iso_clamp_instances": 71
  },
  "empty_boxes": [
   "atb_provider_pad",

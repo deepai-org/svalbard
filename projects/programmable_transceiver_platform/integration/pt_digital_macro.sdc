@@ -56,6 +56,14 @@ if {[lsearch -exact {rf wired both} $PT_CHIP_NAME] < 0} {error "PT_CHIP must be 
 if {[info exists ::env(PT_SCLK_PERIOD)]} { set SCLK_PERIOD $::env(PT_SCLK_PERIOD) }
 # W7-GEAR: a caller that sets only WRX_PERIOD (sta_signoff fmax sweep) sets the WSTB period to half of it.
 if {[info exists WRX_PERIOD] && ![info exists WSTB_PERIOD]} { set WSTB_PERIOD [expr {$WRX_PERIOD / 2.0}] }
+# HL-06 / OBS-2 (macro batch 2026-11-28): fc2 (ring_osc) period per timing corner. The ring and the toggle flop are on the
+# same die at the same corner: at ss the ring is at most ~200 MHz up to the 3.50 V trim (165 MHz at ss nominal,
+# analog/timing/README.md), so the ss checks use 5.0 ns; 3.6 ns (278 MHz, the ff ring + margin) stays for ff and tt.
+set pt_fc_corner ss_window
+if {[info exists PT_TIMING_CORNER]} { set pt_fc_corner $PT_TIMING_CORNER } elseif {[info exists ::env(PT_TIMING_CORNER)]} { set pt_fc_corner $::env(PT_TIMING_CORNER) }
+if {![info exists FC_FAST_PERIOD] && [string match ss* $pt_fc_corner]} { set FC_FAST_PERIOD 5.4 }   ;# ss ring 183.1 MHz at 3.50 V (bring-up table)
+# tt: the ring is at most ~220 MHz at tt up to 3.50 V (analog/timing README ring_osc 211 MHz tt, bring-up table 220.3 at 3.50 V)
+if {![info exists FC_FAST_PERIOD] && $pt_fc_corner eq "tt"} { set FC_FAST_PERIOD 4.4 }
 foreach {v d} {SCLK_PERIOD 200.0 REF_PERIOD 10.0 HWORD_PERIOD 6.4 WTX_PERIOD 12.3 WSTB_PERIOD 6.0
                RFTX_PERIOD 20.0 RFRX_PERIOD 20.0 CTW_PERIOD 6.4 CTDET_PERIOD 6.4 FC_PERIOD 6.4
                FC_FAST_PERIOD 3.6 DRING_PERIOD 5.0} {
@@ -154,6 +162,7 @@ create_clock -name rfrx  -period $RFRX_PERIOD  [get_ports rf_rx_clk]
 create_clock -name ctw   -period $CTW_PERIOD   [get_ports ct_wclk]
 # r6 (mode-walk rework): pt_clocktree_slow left the macro; ct_ref_clk / ct_det_clk_in no longer exist. The detector
 # divider (pt_det_clk) runs on ct_wclk (clock ctw).
+proc pt_cells_early {pattern} { return [get_cells -quiet $pattern] }
 # Reduced-rate fallback (debug.host_link.rate, rtl/pt_host_link.sv pt_host_rate_clock). The host
 # link and the whole transport core run from hddr = hword / HOST_RATE_DIV, selected by two kept
 # mux2 cells. Each setting is a separate STA mode: HOST_RATE_DIV 1 (reset, full rate), 2 or 4.
@@ -169,9 +178,24 @@ if {[llength $word_mux] == 1} {
     set_case_analysis [expr {$HOST_RATE_DIV == 4 ? 1 : 0}] [get_pins -hierarchical *host_rate.word_clock_mux/S]
     create_generated_clock -name hsdr -source [get_ports host_word_clk] -divide_by [expr {$HOST_RATE_DIV == 4 ? 2 : 1}] $word_mux
 }
+# HOST_RATE_FSM (DIG-08a, macro batch 2026-11-28): the rate-switch FSM of pt_host_rate_clock updates only on its 1-in-4
+# clock enable (ce, a registered decode of the div counter), so every path between its flops has 4 hword cycles.
+# div, ce and the rate synchronizer stay single-cycle. Synthesis names the FSM flops after the kept select inputs they drive (host_rate.ce_sel.a[*]). hold_n keeps its own cut to the other clocks (1c below).
+set hr_fsm {}
+foreach pat {*host_rate.rate_q* *host_rate.want* *host_rate.ne* *host_rate.gap* *host_rate.cur* *host_rate.hold_n* *host_rate.ce_sel.a*} {
+    set hr_fsm [concat $hr_fsm [pt_cells_early $pat]]
+}
+if {[llength $hr_fsm] < 9} {
+    puts "pt_digital_macro.sdc: ERROR: host_rate FSM flops found: [llength $hr_fsm] (expected >= 9)"
+    if {![info exists ::env(PT_SDC_LENIENT)]} { error "host_rate FSM flops not found" }
+}
+if {[llength $hr_fsm]} {
+    set_multicycle_path -setup 4 -from $hr_fsm -to $hr_fsm
+    set_multicycle_path -hold 3 -from $hr_fsm -to $hr_fsm
+}
 # AC-1 core clock (rtl/pt_host_link.sv pt_host_divider): one hddr toggle flop behind a kept root
 # buffer; every hcore edge coincides with a rising hddr edge, as the generated-clock waveform states.
-set core_root [get_pins -quiet -hierarchical *host.divider.core_root*/Z]
+set core_root [get_pins -quiet -hierarchical *host.divider.core_root.cell/Z]
 if {[llength $core_root] != 1} {error "Expected one hcore divider root"}
 create_generated_clock -name hcore -source $rate_mux -divide_by 2 $core_root
 set host_clks {hddr hcore}
@@ -495,6 +519,10 @@ foreach c {ref wtx wrx rftx rfrx hcore ctw} {
 # into the analog enables (a >= 50 us hold window), not an SCLK-cycle path.
 # PD8: WIRED_ON from the analog bring-up controller, an asynchronous level ORed into island_on[0].
 set_false_path -from [get_ports wired_on_ext]
+# Macro batch: the SDR forwarded-clock enable host.en_sdr (word_clk domain) samples host.en_d, the synchronized static
+# d2h_enable / mode level (changes only while the link is stopped); not a cycle path.
+set ensdr [pt_cells *host.en_sdr*]; set end_ [pt_cells *host.en_d*]
+if {[llength $ensdr] && [llength $end_]} { set_false_path -from $end_ -to $ensdr }
 
 # ---------------------------------------------------------------------------------------
 # Host link pins. H2D: FPGA forwards a centre-aligned clock (data changes UI/2 from each clock
@@ -657,6 +685,29 @@ foreach pat {*.wr_reset* *.rd_reset* *.wr_active* *.rd_active* *.release_state* 
     }
 }
 if {[llength $rst_sync_pins]} { set_false_path -to $rst_sync_pins }
+# DIG-08b (macro batch 2026-11-28): pt_wtx_ctl ring / serializer reset synchronizers. Their asynchronous clears
+# (ring_arst_n, ser_arst_n: rst_n, c_pll_tx_en with vreg_seq.rdy_tx, island, fault, wtx_ext) release flops whose D
+# is 0 at the release (the second stages ron_s / ok_s, and ser_q / de_q, whose D is state_n = S_OFF while ok_s = 0),
+# so only the two first stages (s_ron.meta, s_ok.meta, already cut above) can resolve late. The RN recovery of the
+# second stages and of ser_q / de_q is cut; their D paths stay timed in ref.
+set wtx_rst_pins {}
+foreach pat {*wtx.ron_s* *wtx.ok_s* *wtx.s_ron.q* *wtx.s_ok.q* *wtx.ser_q* *wtx.de_q*} {
+    foreach c [pt_cells $pat] {
+        foreach pin [get_pins -quiet -of_objects $c -filter "direction == input"] {
+            if {[get_property $pin lib_pin_name] eq "RN"} { lappend wtx_rst_pins $pin }
+        }
+    }
+}
+if {$PT_CHIP_NAME ne "rf" && [llength $wtx_rst_pins] < 4} {
+    puts "pt_digital_macro.sdc: ERROR: wtx reset synchronizer RN pins found: [llength $wtx_rst_pins] (expected >= 4)"
+    if {![info exists ::env(PT_SDC_LENIENT)]} { error "wtx reset synchronizer pins not found" }
+}
+if {[llength $wtx_rst_pins]} { set_false_path -to $wtx_rst_pins }
+# RFT-07 rfdriver start-up guard: its counter is cleared asynchronously by the SCLK-domain enable; a late release only
+# lengthens the >= 256 rf_tx_clk hold, so the RN recovery is not timed.
+set rg_pins {}
+foreach c [pt_cells *rfdrv_guard.cnt*] { foreach pin [get_pins -quiet -of_objects $c -filter "direction == input"] { if {[get_property $pin lib_pin_name] eq "RN"} { lappend rg_pins $pin } } }
+if {[llength $rg_pins]} { set_false_path -to $rg_pins }
 # W7-GEAR: the gear release synchronizer wgear.grs is cleared asynchronously by run (SCLK-domain decode AND rst_n); the
 # assertion through its RN -> Q arc is asynchronous by design (WSTB is stopped then); its release is timed in wstb.
 set grs_rn {}
@@ -669,6 +720,8 @@ if {[llength $grs_rn]} { set_false_path -through $grs_rn }
 #     (host.crs, core_rst_n) is asynchronous to the wired/RF domains of the core, whose flops are
 #     additionally held by their synchronized ENABLE (pt_sync_bit / pt_enable_release e2..e5).
 set hold_src [pt_cells *host_rate.hold_n*]
+# (macro batch: synthesis names the FSM flops after the kept select inputs; hold_n is bit 0, host_rate.ce_sel.a[0])
+foreach x [pt_cells *host_rate.ce_sel.a*] { if {[string match {*ce_sel.a\[0\]*} [get_full_name $x]]} { lappend hold_src $x } }
 if {[llength $hold_src]} {
     foreach c [all_clocks] {
         if {[get_name $c] ne "hword"} { set_false_path -from $hold_src -to $c }
@@ -689,6 +742,26 @@ set clock_periods [dict create hword $HWORD_PERIOD hddr $HDDR_PERIOD hcore $HCOR
                               h2d $H2D_PERIOD wtx $WTX_PERIOD wrx $WRX_PERIOD rftx $RFTX_PERIOD rfrx $RFRX_PERIOD \
                               ingress_wrx $WRX_PERIOD ingress_rfrx $RFRX_PERIOD egress_wtx $WTX_PERIOD egress_rftx $RFTX_PERIOD]
 # H2D quad FIFO (pin clock -> hcore): pointers, then storage read by hcore.
+# Macro batch 2026-11-28: the PRBS loopback FIFO (debug.pattern.loopback, wire_tx_clk -> wire_rx_clk), same bounds.
+foreach {f wr rd} [list *digital.lb_fifo wtx wrx] {
+    set lim [expr {min([dict get $clock_periods $wr], [dict get $clock_periods $rd])}]
+    set r1 [pt_cells "${f}.rg1*"]
+    if {[llength $r1]} { pt_bound_xing $lim -from [get_clocks $rd] -to $r1 }
+    set w1 [pt_cells "${f}.wg1*"]
+    if {[llength $w1]} { pt_bound_xing $lim -from [get_clocks $wr] -to $w1 }
+    set m [pt_cells "${f}.mem*"]
+    if {[llength $m]} { pt_bound_xing [dict get $clock_periods $rd] -from $m -to [get_clocks $rd] }
+}
+# DIG-03 turnaround: first stages of the end-of-packet toggle (wrx -> wtx) and mode (sclk -> wtx) synchronizers.
+set ta_first {}
+foreach x [concat [pt_cells *ta_es*] [pt_cells *ta_ms*]] {
+    if {[string match {*ta_es\[0\]*} [get_full_name $x]] || [string match {*ta_ms\[0\]*} [get_full_name $x]]} { lappend ta_first $x }
+}
+if {$PT_CHIP_NAME ne "rf" && [llength $ta_first] < 2} {
+    puts "pt_digital_macro.sdc: ERROR: DIG-03 synchronizer first stages found: [llength $ta_first] (expected >= 2)"
+    if {![info exists ::env(PT_SDC_LENIENT)]} { error "DIG-03 synchronizer first stages not found" }
+}
+if {[llength $ta_first]} { set_false_path -to $ta_first }
 foreach {f wr rd} [list *host.h2d h2d hcore] {
     set lim [expr {min([dict get $clock_periods $wr], [dict get $clock_periods $rd])}]
     set r1 [pt_cells "${f}.rg1*"]

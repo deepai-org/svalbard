@@ -8,12 +8,12 @@
   "K4": 0,
   "K5": 0,
   "K6": 0,
-  "K7": 8
+  "K7": 13
  },
  "groups": {
   "K1 island-to-island / island-to-core gate with no clamp": 8,
   "K2 pad back-drive into an off island": 2,
-  "K7 ATB leaf not gated by its island": 8
+  "K7 ATB leaf not gated by its island": 13
  },
  "fails": [
   {
@@ -128,6 +128,15 @@
   },
   {
    "rule": "K7",
+   "leaf": "atb1_leaf37",
+   "node": "ATBN_vreg_tx",
+   "island": "pll",
+   "sel": "atb1_sw[36]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
    "leaf": "atb1_leaf29",
    "node": "ATBN_pll_ibias",
    "island": "pll",
@@ -197,12 +206,48 @@
    "sel": "atb1_sw[34]",
    "bus": "ATB1 sense",
    "detail": "leaf on an island node but its select is not gated by island_on[4]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
+   "leaf": "atb1_leaf22",
+   "node": "ATBN_trk_lo",
+   "island": "rf",
+   "sel": "atb1_sw[21]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
+   "leaf": "atb1_leaf6",
+   "node": "ATBN_vdd_lo",
+   "island": "rf",
+   "sel": "atb1_sw[5]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
+   "leaf": "atb1_leaf41",
+   "node": "ATBN_lo_vtune",
+   "island": "rf",
+   "sel": "atb1_sw[40]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[1]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
+  },
+  {
+   "rule": "K7",
+   "leaf": "atb1_leaf10",
+   "node": "CDR_VCTRL",
+   "island": "pll",
+   "sel": "atb1_sw[9]",
+   "bus": "ATB1 sense",
+   "detail": "leaf on an island node but its select is not gated by island_on[2]: a closed leaf connects the ATB bus/pad to diffusions in the off island"
   }
  ],
  "macro_internal_clamps": 61,
  "k1_clamped_ok": 68,
  "coverage": {
-  "instances": 254,
+  "instances": 256,
   "nets": 947,
   "unbound_ports": 0,
   "iso_clamp_instances": 68

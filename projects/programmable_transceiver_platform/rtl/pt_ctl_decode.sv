@@ -52,7 +52,7 @@ module pt_ctl_decode(
  output wire c_lo_vreg_en, c_lo_obs_en, c_refvcm_en,
  // ---- clocks
  output wire c_rx_ref_en, output wire[2:0] c_clockmux_ps, output wire[3:0] c_clockmux_ws, output wire[2:0] c_clockmux_ss,
- output wire[3:0] c_clockmux_cs, output wire[1:0] c_clockmux_hs,
+ output wire[3:0] c_clockmux_cs, output wire[1:0] c_clockmux_hs, output wire[1:0] hs_ext,
  output wire c_prescale_en, output wire[3:0] c_prescale_d, output wire c_prescale_conv_en, output wire[3:0] c_prescale_conv_d,
  output wire c_prescale_hf_en, output wire[3:0] c_prescale_hf_d,
  output wire c_wordclk_en, c_wordclk_d10, c_wordclk_d20, c_pllvreg_byp_tx, c_pllvreg_byp_cdr,
@@ -230,7 +230,8 @@ module pt_ctl_decode(
  assign rx_en_aux = (rx_en_aux_reg | rx_en_wclk_reg | (((ring_ref == 2'd2) | f_cdr_ac3__fll_ref_wck) & on_debug)) & ~lo_external;
  // the refpad VCM source is bound on the pll island: its enable reads 0 while that island is off (TOP-25; the REF_IN
  // receiver itself is on the always-on rail, so its VCM needs the pll island on or the source must move: D-REFVCM).
- assign c_refvcm_en = (c_lo_ext | c_rx_ref_en | rx_en_aux) & on_pll;
+ // Coordinator 2026-11-29: refvcm moves to the always-on group (REF_IN / AUX_CLK bias with the pll island off): no on_pll.
+ assign c_refvcm_en = c_lo_ext | c_rx_ref_en | rx_en_aux;
 
  // ---------------- clocks (pll island). One-hot, 0 = stopped.
  assign c_clockmux_ps = {ring_ref == 2'd3, ring_ref == 2'd2, ring_ref == 2'd1};
@@ -240,6 +241,9 @@ module pt_ctl_decode(
  assign c_clockmux_ss = {ss == 3'd4, ss == 3'd2, ss == 3'd1};               // {wck, ref, int}
  assign c_clockmux_cs = {cs == 3'd5, cs == 3'd3, cs == 3'd2, cs == 3'd1};   // {hf, aux, ref, int}
  assign c_clockmux_hs = {hs == 3'd5, hs == 3'd1};                           // {hf, int}
+ // CM-1 (macro batch 2026-11-28): PLL-free host clock. {HS_H2D, HS_REF} for the pt_clockmux XMH spare inputs; the macro
+ // drives them on pins that are unbound on each chip (pt_digital_macro: pt_wired c_clockmux_cs[1:0], pt_rf c_cdr_fdn/fup).
+ assign hs_ext = {hs == 3'd6, hs == 3'd2};                                  // {h2d_direct, ref_in}
  function automatic [3:0] presc(input [2:0] c);   // 0 stopped, 1 /2, 2 /4, 3 /8, 4 /16 -> {D16, D8, D4, D2}
   presc = {c == 3'd4, c == 3'd3, c == 3'd2, c == 3'd1};
  endfunction
@@ -326,6 +330,8 @@ module pt_ctl_decode(
 
  // ---------------- wired transmit / USB static pins (wired island)
  assign c_wiredtx_ext = f_debug_wtx_ext__enable;
+ // PP-10a (2026-11-29): polarity only while the POST tap is requested (pt_digital_macro ANDs c_txpad_req_post); with the
+ // tap off, polarity 1 would steer the post current into one pad_txpad leg.
  assign c_wiredtx_post_pol = f_wiredtx_config__post_polarity;
  assign c_wiredtx_main_code = f_wiredtx_config__current_code;
  assign c_wiredtx_post_code = f_wiredtx_config__postcursor_code;

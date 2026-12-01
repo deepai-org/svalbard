@@ -320,7 +320,11 @@ module pt_digital_macro(
   s_pg_wired_rx & s_pg_wired_cap & s_pg_wired_tx & s_pg_wired_tx_b} & PG_MASK;
  wire[`PT_ISLAND_W-1:0] island_en_reg, island_on_reg; // register file: switch enable; switch on AND (pgood OR override)
  wire[`PT_ISLAND_W-1:0] ion = island_on_reg & {`PT_ISLAND_W{reset_seen}};
- assign island_en = island_en_reg & {`PT_ISLAND_W{reset_seen}};
+ // PP-05 (partial-power review 2026-11-29): pt_wiredtx8's phase inputs float while the pll island is off, so the wired
+ // switch is enabled only while the pll island is on (ion[2]), and the pll switch is held enabled while the wired island is
+ // still on (island_on[0]): pll on before wired, wired off before pll, in hardware. Other bits unchanged.
+ wire[`PT_ISLAND_W-1:0] en_r = island_en_reg & {`PT_ISLAND_W{reset_seen}};
+ assign island_en = ON_WIRED ? {en_r[`PT_ISLAND_W-1:3], en_r[2] | island_on[0], en_r[1], en_r[0] & ion[2]} : en_r;
  // Startup review (2026-11-29): wired_on_ext (bring-up controller WIRED_ON = ~ISO_wired_tx, one switch) counts only with the
  // power-good of all four wired switches (island_pgood[0]), so it cannot mark the wired island on past an unpowered switch.
  assign island_on = ion | {{(`PT_ISLAND_W-1){1'b0}}, wired_on_ext & island_pgood[0] & ON_WIRED};
@@ -422,6 +426,8 @@ module pt_digital_macro(
  wire[13:0] wrx_fll_err; wire[7:0] wrx_fll_win, wrx_pick_acc, wrx_slip_cnt; wire[4:0] wrx_viol;
  wire[1:0] usb_line; wire usb_j, usb_k, usb_se0, usb_se1, usb_diff, usb_squelch, usb_disconnect;
  wire usb_rx_active, usb_tx_busy, usb_tx_underrun, usb_tx_blocked, usb_tx_armed;
+ wire usb_eop_t, ta_running, ta_mode; wire[1:0] usb_ta;
+ reg[2:0] ta_es; reg ta_arm; reg[2:0] ta_cnt; reg ta_go, ta_run_d, ta_sent; reg[1:0] ta_ms;
  wire wire_rx_valid_q, wire_tx_request_q;
  // Observation vectors (spec/debug-controls.json obs_status / wire_status order; see pt_digital).
  wire[11:0] analog_status = {aosc_div, adc_q_ovl | adc_q_b_ovl, adc_i_ovl | adc_i_b_ovl, adc_q_done, adc_i_done,
@@ -461,7 +467,8 @@ module pt_digital_macro(
   .wrx_flags({wrx_slm_seen, wrx_slp_seen, wrx_idle, wrx_sig_ok, wrx_wclk_alive, wrx_freq_ok, wrx_fll_lost, wrx_fll_done}),
   .wrx_fll_win(wrx_fll_win), .wrx_pick_acc(wrx_pick_acc), .wrx_slip_cnt(wrx_slip_cnt), .wrx_fll_err(wrx_fll_err), .wrx_viol(wrx_viol),
   .usb_line(usb_line), .usb_flags({usb_disconnect, usb_squelch, usb_diff, usb_se1, usb_se0, usb_k, usb_j}),
-  .usb_stream({usb_tx_armed, usb_tx_blocked, usb_tx_underrun, usb_tx_busy, usb_rx_active}),
+  .usb_stream({usb_tx_armed, usb_tx_blocked, usb_tx_underrun, usb_tx_busy, usb_rx_active}), .usb_ta(usb_ta),
+  .hs_repeat(f_digital_transport_config__hs_repeat), .ta_mode(ta_mode), .ta_go(ta_go), .ta_running(ta_running),
   .sw_pg(sw_pg), .h2d_ovf(h2d_ovf), .h2d_unf(h2d_unf), .wtx_run(wtx_run),
   .lo_vt_high(lo_vt_high), .lo_vt_runaway(lo_vt_runaway), .lo_vt_runaway_clr(lo_vt_runaway_clr));
  assign rx_en_wclk = 1'b0;   // CP4-3: the forwarded wire clock uses the AUX_CLK pair (rx_en_aux); no WCLK_IN receiver
@@ -506,6 +513,30 @@ module pt_digital_macro(
  pt_vreg_seq vreg_seq(.rst_n(rst_n), .ref_clk(ref_clk), .pll_on(ion[2]),
   .tx_bypass(f_pllvreg_config__tx_bypass), .rx_bypass(f_pllvreg_config__rx_bypass), .tx_ok(vreg_tx_ok), .rx_ok(vreg_rx_ok));
  pt_bgap_interlock bgap(.rst_n(rst_n), .sclk(spi_sclk), .bgap_ena(f_core_refchain__bgap_ena & reset_seen), .ok(bg_ok));
+ // RFT-07 (macro batch 2026-11-28): rfdriver start-up guard. The driver needs >= 2 us after its enable before TX data
+ // (start-up 1.31 us to 90 % at ss / 3.50 V). c_rfdriver_mute stays high for 256 rf_tx_clk cycles after c_rfdriver_en rises
+ // (3.2 us at the fastest DAC clock, 80 MHz halfband; 6.4 us at 40 MHz), restarts whenever the enable drops, and stays high
+ // while rf_tx_clk is stopped (no TX data exists then). rf_tx_clk, not REF_CLK: in the external-LO modes REF_IN carries the
+ // LO and its receiver is off. Enforced in hardware for every register setting (no programmable shortcut).
+ wire rfdrv_mute_dec, rfdrv_hold;
+ pt_startup_guard #(.LOG2N(8)) rfdrv_guard(.clk(rf_tx_clk_c), .rst_n(rst_n), .en(c_rfdriver_en), .hold(rfdrv_hold));
+ assign c_rfdriver_mute = rfdrv_mute_dec | rfdrv_hold;
+ // CM-1 host-clock bypass outputs (HS_REF, HS_H2D): spare pins per chip, gated with the pll island like the clockmux rail.
+ // pt_wired: c_clockmux_cs[1:0] (the converter-clock select is pt_rf only); pt_rf: c_cdr_fup / c_cdr_fdn (the frequency
+ // loop is pt_wired only, the cdr's FUP / FDN are tied low on pt_rf). PT_CHIP 3 (benches only) keeps the original pins.
+ wire[3:0] cs_dec; wire[1:0] hs_ext;
+ // WTX-09 RUN_FORCE (wtx.run_force): pt_wired drives it on the unbound c_adc_i_en pin (converters are pt_rf only).
+ wire adc_i_en_dec, post_pol_dec;
+ // Coordinator 2026-11-29: pt_lo_vreg TRIM0..2 / BYP on pt_rf from rfpll.config.lo_vreg_trim / lo_vreg_bypass, on the pins
+ // that are unbound on pt_rf (wired RX word divider, wire bias distribution); pt_wired keeps their decodes.
+ wire bdw_dec, wce_dec, wcd10_dec, wcd20_dec;
+ assign c_bias_dist_en_wire = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_bypass[0] : bdw_dec;
+ assign c_wordclk_en  = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_trim[0] : wce_dec;
+ assign c_wordclk_d10 = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_trim[1] : wcd10_dec;
+ assign c_wordclk_d20 = (PT_CHIP == 1) ? f_rfpll_config__lo_vreg_trim[2] : wcd20_dec;
+ assign c_wiredtx_post_pol = post_pol_dec & c_txpad_req_post;   // PP-10a
+ assign c_adc_i_en = (PT_CHIP == 2) ? f_wtx__run_force[0] & island_on[0] : adc_i_en_dec;
+ assign c_clockmux_cs = (PT_CHIP == 2) ? {2'b00, hs_ext & {2{ion[2]}}} : cs_dec;
  pt_ctl_decode decode(.analog_cfg(analog_cfg), .debug_cfg(debug_cfg), .island_on(ion), .vreg_rx_ok(vreg_rx_ok), .bg_ok(bg_ok),
   .reset_seen(reset_seen), .rx_gain(rx_gain), .rx_gain_active(rx_gain_active), .rf_mute(rf_mute),
   .rx_en_aux_reg(rx_en_aux_reg), .rx_en_wclk_reg(rx_en_wclk_reg), .vth_fast(vth_fast), .vth_fast_a(vth_a), .vth_fast_b(vth_b),
@@ -527,7 +558,7 @@ module pt_digital_macro(
   .c_bias_dist_en_rf(c_bias_dist_en_rf),
   .c_bias_dist_en_conv(c_bias_dist_en_conv),
   .c_bias_dist_en_pll(c_bias_dist_en_pll),
-  .c_bias_dist_en_wire(c_bias_dist_en_wire),
+  .c_bias_dist_en_wire(bdw_dec),
   .c_bias_dist_en_debug(c_bias_dist_en_debug),
   .c_lna_en(c_lna_en),
   .c_lna_gain_lo(c_lna_gain_lo),
@@ -566,7 +597,7 @@ module pt_digital_macro(
   .c_bb_tap_q_bias_en(c_bb_tap_q_bias_en),
   .c_bb_tap_wmon_bias_en(c_bb_tap_wmon_bias_en),
   .c_wmon_obs_en(c_wmon_obs_en),
-  .c_adc_i_en(c_adc_i_en),
+  .c_adc_i_en(adc_i_en_dec),
   .c_adc_q_en(c_adc_q_en),
   .c_adc_i_test(c_adc_i_test),
   .c_adc_q_test(c_adc_q_test),
@@ -584,7 +615,7 @@ module pt_digital_macro(
   .c_txmix_sat(c_txmix_sat),
   .c_txsum_en(c_txsum_en),
   .c_rfdriver_en(c_rfdriver_en),
-  .c_rfdriver_mute(c_rfdriver_mute),
+  .c_rfdriver_mute(rfdrv_mute_dec),
   .c_rfdriver_bypass(c_rfdriver_bypass),
   .c_rfdriver_g(c_rfdriver_g),
   .c_rfdriver_se(c_rfdriver_se),
@@ -607,7 +638,7 @@ module pt_digital_macro(
   .c_clockmux_ps(c_clockmux_ps),
   .c_clockmux_ws(c_clockmux_ws),
   .c_clockmux_ss(c_clockmux_ss),
-  .c_clockmux_cs(c_clockmux_cs),
+  .c_clockmux_cs(cs_dec), .hs_ext(hs_ext),
   .c_clockmux_hs(c_clockmux_hs),
   .c_prescale_en(c_prescale_en),
   .c_prescale_d(c_prescale_d),
@@ -615,9 +646,9 @@ module pt_digital_macro(
   .c_prescale_conv_d(c_prescale_conv_d),
   .c_prescale_hf_en(c_prescale_hf_en),
   .c_prescale_hf_d(c_prescale_hf_d),
-  .c_wordclk_en(c_wordclk_en),
-  .c_wordclk_d10(c_wordclk_d10),
-  .c_wordclk_d20(c_wordclk_d20),
+  .c_wordclk_en(wce_dec),
+  .c_wordclk_d10(wcd10_dec),
+  .c_wordclk_d20(wcd20_dec),
   .c_pllvreg_byp_tx(c_pllvreg_byp_tx),
   .c_pllvreg_byp_cdr(c_pllvreg_byp_cdr),
   .c_pll_cdr_en(c_pll_cdr_en),
@@ -689,7 +720,7 @@ module pt_digital_macro(
   .c_wrx_cap_b2(c_wrx_cap_b2),
   .c_wrx_cap_b1(c_wrx_cap_b1),
   .c_wiredtx_ext(c_wiredtx_ext),
-  .c_wiredtx_post_pol(c_wiredtx_post_pol),
+  .c_wiredtx_post_pol(post_pol_dec),
   .c_wiredtx_main_code(c_wiredtx_main_code),
   .c_wiredtx_post_code(c_wiredtx_post_code),
   .c_wiredtx_idle_mode(c_wiredtx_idle_mode), .c_wiredtx_cascode_boost(c_wiredtx_cascode_boost),
@@ -738,7 +769,7 @@ module pt_digital_macro(
  // only through these, rate_mode is update = stopped). wrx_ew = the 20-bit edge word of the half selected by
  // wrx.picker.edge_half (0 earlier word, 1 later word), as with the r6 capture.
  wire[39:0] wrx_dx, wrx_ew40; wire[19:0] wrx_ew;
- pt_wrx_gear wgear(.wstb(wire_rx_wstb_c), .run(rst_n & c_wrx_cap_en & c_wordclk_en), .dw(wrx_dw), .ew(wrx_ew_in),
+ pt_wrx_gear wgear(.wstb(wire_rx_wstb_c), .run(rst_n & c_wrx_cap_en & wce_dec), .dw(wrx_dw), .ew(wrx_ew_in),
   .wclk(wire_rx_clk_c), .dx(wrx_dx), .ewx(wrx_ew40));
  assign wrx_ew = f_wrx_picker__edge_half ? wrx_ew40[39:20] : wrx_ew40[19:0];
 
@@ -755,7 +786,8 @@ module pt_digital_macro(
  // kept library flops (stable names fup_out.cell / fdn_out.cell) fixed next to their pins by hio_shift.py
  pt_clock_dff fup_out(.clk(ref_clk), .rst_n(rst_n), .d(wrx_fup), .q(fup_q));
  pt_clock_dff fdn_out(.clk(ref_clk), .rst_n(rst_n), .d(wrx_fdn), .q(fdn_q));
- assign c_cdr_fup = fup_q & ion[2], c_cdr_fdn = fdn_q & ion[2];
+ assign c_cdr_fup = (PT_CHIP == 1) ? hs_ext[0] & ion[2] : fup_q & ion[2];
+ assign c_cdr_fdn = (PT_CHIP == 1) ? hs_ext[1] & ion[2] : fdn_q & ion[2];
  assign c_wrx_cap_psel = wrx_psel & {3{ion[0]}}, c_wrx_cap_slipp = wrx_slipp & ion[0], c_wrx_cap_slipm = wrx_slipm & ion[0];
  pt_wrx_ctl wrx(.ref_clk(ref_clk), .wire_rx_clk(wire_rx_clk_c), .rst_n(rst_n), .cfg_en(wrx_en), .cfg_restart(f_wrx_loop__restart),
   .cfg_freq_src(f_wrx_loop__freq_source), .cfg_fll_auto(f_wrx_loop__fll_auto), .cfg_fll_inv(f_wrx_loop__fll_invert),
@@ -807,7 +839,23 @@ module pt_digital_macro(
   .cfg_ls(f_usbfs_config__slew), .cfg_thr_disc(f_detect_config__low_threshold_code == 2'd3), .cfg_rx_div(f_usb_config__rx_divider),
   .cfg_rx_quiet(f_usb_config__rx_quiet), .cfg_deb_se(f_usb_config__debounce_se), .cfg_deb_diff(f_usb_config__debounce_diff),
   .rx_data(usb_rx_quad), .rx_valid(usb_rx_valid), .st_rx_active(usb_rx_active), .st_line(usb_line), .st_j(usb_j), .st_k(usb_k),
-  .st_se0(usb_se0), .st_se1(usb_se1), .st_diff(usb_diff), .st_squelch(usb_squelch), .st_disconnect(usb_disconnect));
+  .st_se0(usb_se0), .st_se1(usb_se1), .st_diff(usb_diff), .st_squelch(usb_squelch), .st_disconnect(usb_disconnect), .st_eop_t(usb_eop_t));
+ // DIG-03 on-chip HS turnaround (wire_tx_clk domain): the end-of-packet toggle from the receive side is synchronized,
+ // delayed by usb.config.ta_delay word clocks and released to the wired egress as one ta_go pulse (pt_core holds the
+ // staged response until then). ta_mode: usb.config.hs_turnaround with the HS branch selected.
+ assign ta_mode = ta_ms[1];
+ always @(posedge wire_tx_clk_c or negedge rst_n)
+  if (!rst_n) begin ta_es <= 3'd0; ta_arm <= 1'b0; ta_cnt <= 3'd0; ta_go <= 1'b0; ta_run_d <= 1'b0; ta_sent <= 1'b0; ta_ms <= 2'd0; end
+  else begin
+   ta_ms <= {ta_ms[0], f_usb_config__hs_turnaround[0] & (f_usbdrive_select__branch == 2'd1)};
+   ta_es <= {ta_es[1:0], usb_eop_t};
+   ta_go <= 1'b0;
+   if (ta_es[2] != ta_es[1] && ta_mode) begin ta_arm <= 1'b1; ta_cnt <= f_usb_config__ta_delay; end
+   else if (ta_arm) begin if (ta_cnt == 3'd0) begin ta_arm <= 1'b0; ta_go <= 1'b1; end else ta_cnt <= ta_cnt - 3'd1; end
+   ta_run_d <= ta_running;
+   if (ta_run_d && !ta_running) ta_sent <= ~ta_sent;
+  end
+ assign usb_ta = {ta_sent, ta_mode & ~ta_running & ~ta_arm};
  assign core_rx_quad = usb_direct ? usb_rx_quad : wrx_quad;
  assign core_rx_valid = usb_direct ? usb_rx_valid : wrx_quad_valid;
  assign core_tx_request = usb_direct ? usb_tx_ready : wire_tx_request_q;
@@ -816,10 +864,20 @@ module pt_digital_macro(
  assign wire_tx_data = wire_tx_quad & {40{island_on[0]}};
 
  // ---------------- RF RX sample register (rtl/pt_boundary.sv pt_adc_merge) and the detector clock
- pt_adc_merge adc_merge(.clk(rf_rx_clk_i), .rst_n(rst_n), .adc_en(c_adc_i_en | c_adc_q_en), .ilen(c_adc_ilen),
+ pt_adc_merge adc_merge(.clk(rf_rx_clk_i), .rst_n(rst_n), .adc_en(adc_i_en_dec | c_adc_q_en), .ilen(c_adc_ilen),
   .ph_i(rf_ph_i), .ph_q(rf_ph_q), .sample_a(rf_rx_a), .sample_b(rf_rx_b), .sample(rf_rx_merged), .valid(rf_rx_valid));
  wire det_clk_q;
  pt_det_clk det(.clk(ct_wclk_c), .rst_n(rst_n), .en(c_detect_en), .cfg_rate_khz(f_cdr_config__nominal_rate_khz), .det_clk(det_clk_q));
  assign ct_det_clk = det_clk_q & island_on[0];   // pt_detect is on the wired_rx island
 endmodule
 `default_nettype wire
+
+// RFT-07 start-up guard: hold = 1 from the rise of en until 2^LOG2N clk cycles later; cleared asynchronously (and
+// restarted) whenever en or rst_n is low, so a stopped clock keeps hold = 1 while en = 1.
+module pt_startup_guard #(parameter integer LOG2N = 8)(input wire clk, rst_n, en, output wire hold);
+ reg[LOG2N:0] cnt;
+ wire arst_n = rst_n & en;
+ always @(posedge clk or negedge arst_n)
+  if (!arst_n) cnt <= {(LOG2N+1){1'b0}}; else if (!cnt[LOG2N]) cnt <= cnt + 1'b1;
+ assign hold = en & ~cnt[LOG2N];
+endmodule

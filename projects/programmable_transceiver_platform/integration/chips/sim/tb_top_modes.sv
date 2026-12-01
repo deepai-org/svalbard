@@ -25,6 +25,7 @@ module tb_top_modes;
 `endif
  reg aosc = 0; always #10.5 aosc = analog.p_aosc__EN ? ~aosc : 1'b0;                    // always-on oscillator
  // section 9b only: host word clock (156.25 MHz -> core_clk 78.125 MHz) and a free-running H2D_CLK; edge counters
+ reg rtx_en = 0, rtx_clk = 0; always #12.5 rtx_clk = rtx_en ? ~rtx_clk : 1'b0;   // RF DAC clock (40 MHz), only where a check needs it
  reg hw_en = 0, hword = 0, h2d_en = 0; always #3.2 hword = hw_en ? ~hword : 1'b0;
  always #3.2 h2d_clk = h2d_en ? ~h2d_clk : 1'b0;
  integer n_mon = 0, n_core = 0, n_aosc = 0;
@@ -41,7 +42,7 @@ module tb_top_modes;
   .atb1_grp(atb1_grp), .atb0_en(atb0_en), .atb1_en(atb1_en), .wire_rx_ptrim_en(wire_rx_ptrim_en), .fault(fault_pin),
   .rx_en_aux(rx_en_aux), .rx_en_wtx_ext(rx_en_wtx_ext),
   .host_word_clk(hword), .h2d_clk(h2d_clk), .h2d_pin(10'b0), .ref_clk(ref_clk), .wire_rx_wstb(1'b0), .wire_tx_clk(wtx_clk),
-  .rf_rx_clk(1'b0), .rf_tx_clk(1'b0), .ct_wclk(1'b0), .fc_src({1'b0, aosc, 4'b0}), .wire_rx_word(20'b0), .wire_rx_edge(20'b0),
+  .rf_rx_clk(1'b0), .rf_tx_clk(rtx_clk), .ct_wclk(1'b0), .fc_src({1'b0, aosc, 4'b0}), .wire_rx_word(20'b0), .wire_rx_edge(20'b0),
   .rf_rx_sample(24'b0), .rf_rx_sample_b(24'b0), .rf_rx_ph_i(1'b0), .rf_rx_ph_q(1'b0),
   .s_pll_tx_lock(1'b0), .s_pll_cdr_lock(1'b0), .s_ref_present(1'b1), .s_refbuf_ready(1'b0), .s_adc_i_ovl(1'b0), .s_adc_i_b_ovl(1'b0),
   .s_adc_q_ovl(1'b0), .s_adc_q_b_ovl(1'b0), .s_adc_i_done(1'b0), .s_adc_i_b_done(1'b0), .s_adc_q_done(1'b0), .s_adc_q_b_done(1'b0),
@@ -225,7 +226,12 @@ module tb_top_modes;
   setf(`F_RFDRIVER_MUTE__MUTE, 0); setf(`F_DAC_I_CONFIG__HOLD_ZERO, 0); commit(1, "unmute register");
   chk(analog.p_rfdriver__mute === 1'b1, "rfdriver unmuted although the transport is not sending (transport mute is part of the gate)");
   force dut.rf_mute = 1'b0; #1;
-  chk(analog.p_rfdriver__mute === 1'b0, "rfdriver mute did not release with register 0 and transport mute 0");
+  // RFT-07 start-up guard: mute holds until rf_tx_clk has run 256 cycles after the driver enable (negative first)
+  chk(analog.p_rfdriver__mute === 1'b1, "rfdriver mute released before the start-up guard ran (no rf_tx_clk)");
+  rtx_en = 1; #(25 * 200);
+  chk(analog.p_rfdriver__mute === 1'b1, "rfdriver mute released before 256 rf_tx_clk cycles");
+  #(25 * 80); rtx_en = 0;
+  chk(analog.p_rfdriver__mute === 1'b0, "rfdriver mute did not release with register 0, transport mute 0 and the guard elapsed");
   fault_pin = 1; #1;
   chk(analog.p_rfdriver__mute === 1'b1 && analog.p_rfdriver__en === 1'b0 && analog.p_txmix_i__en === 1'b0 && analog.p_dac_i__HOLD_ZERO === 1'b1,
       "fault did not force the RF TX outputs off / muted");

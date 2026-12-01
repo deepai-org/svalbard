@@ -293,6 +293,10 @@ module tb_top_modes;
 
   // ================= 6. wired transmit: ring -> SER_EN -> pad requests, in that order =================
   setf(`F_RING_L_CONFIG__LOCK_TIME, 3); setf(`F_RING_L_CONFIG__MODULUS, 1); setf(`F_TXPAD_CONFIG__BRANCH, 1); setf(`F_WIREDTX_IDLE__IDLE, 0);
+  // PP-10a positive (coordinator-B review): postcursor and POST_POLARITY = 1 are set while wired TX is stopped (the
+  // polarity rule), so the bring-up requests the POST tap; the polarity must reach the pin then and drop at shutdown.
+  setf(`F_WIREDTX_CONFIG__POSTCURSOR_CODE, 8'h20); setf(`F_WIREDTX_CONFIG__POST_POLARITY, 1); commit(1, "postcursor and POST polarity, wired TX stopped");
+  chk(analog.p_wiredtx__POST_POL === 1'b0, "PP-10a: POST_POL on the pin with no POST request (TX stopped)");
   setf(`F_CONSOLIDATION_WIREDTX_STAGE__RATE_MODE, 2); setf(`F_WIREDTX_STATE__STATE, 2); commit(1, "wired TX active, ring still disabled");
   #20000;
   chk(analog.p_wiredtx__SER_EN === 0 && analog.p_attached_tx_interlock__REQ_MAIN === 0 && analog.p_pll_tx__EN === 0, "serializer or pad request on with the TX ring disabled (negative control)");
@@ -302,10 +306,20 @@ module tb_top_modes;
   chk(t_en <= t_ser && t_ser < t_main, "wired TX order: ring EN, then SER_EN, then REQ_MAIN");
   chk((t_ser - t_en) >= 4 * 64 * 20, "wired TX: SER_EN earlier than the ring lock time after the ring enable");
   chk(analog.p_core_bias__EN_wiredtx === 1'b1 && dut.wire_tx_request_q === 1'b1, "wired TX bias enable or the transport request missing after bring-up");
+  chk(analog.p_attached_tx_interlock__REQ_POST === 1'b1 && analog.p_wiredtx__POST_POL === 1'b1, "PP-10a: POST_POL did not reach the pin with the POST tap requested");
   fault_pin = 1; #1; chk(analog.p_attached_tx_interlock__REQ_MAIN === 1'b0 && analog.p_wiredtx__SER_EN === 1'b0, "fault did not drop the pad request and SER_EN"); fault_pin = 0;
   setf(`F_WIREDTX_STATE__STATE, 0); setf(`F_TXPAD_CONFIG__BRANCH, 0); setf(`F_WIREDTX_IDLE__IDLE, 1); commit(1, "wired TX off"); #100000;
   chk(analog.p_attached_tx_interlock__REQ_MAIN === 1'b0 && analog.p_wiredtx__SER_EN === 1'b0, "wired TX did not shut down");
-
+  chk(analog.p_attached_tx_interlock__REQ_POST === 1'b0 && analog.p_wiredtx__POST_POL === 1'b0, "PP-10a: POST_POL stayed 1 after the POST request dropped");
+  setf(`F_WIREDTX_CONFIG__POSTCURSOR_CODE, 0); setf(`F_WIREDTX_CONFIG__POST_POLARITY, 0); commit(1, "postcursor and polarity off");
+  // PP-02 positive: with the TX termination requested the trim pin carries the field value, and 0 again without it
+  setf(`F_TXPAD_CONFIG__TERM_TRIM, 4'd9); setf(`F_TXPAD_CONFIG__TERM_REQUEST, 1); commit(1, "TX termination requested");
+  chk({analog.p_pad_wire_tx__TERM_TRIM3, analog.p_pad_wire_tx__TERM_TRIM2, analog.p_pad_wire_tx__TERM_TRIM1, analog.p_pad_wire_tx__TERM_TRIM0} === 4'd9,
+      "PP-02: TERM_TRIM pin is not the field value with the termination requested");
+  setf(`F_TXPAD_CONFIG__TERM_REQUEST, 0); commit(1, "TX termination off");
+  chk({analog.p_pad_wire_tx__TERM_TRIM3, analog.p_pad_wire_tx__TERM_TRIM2, analog.p_pad_wire_tx__TERM_TRIM1, analog.p_pad_wire_tx__TERM_TRIM0} === 4'd0,
+      "PP-02: TERM_TRIM pin not 0 with the termination request off");
+  setf(`F_TXPAD_CONFIG__TERM_TRIM, 4'd5); commit(1, "term_trim back to reset");
   // ================= 7. USB full speed through the pre-driver (direct stream, forced symbol) =================
   setf(`F_CDR_STATE__STATE, 0); setf(`F_USBDRIVE_SELECT__BRANCH, 2); setf(`F_USBDRIVE_STATE__STATE, 2); setf(`F_USBFS_CONFIG__DRIVE_ENABLE, 1);
   setf(`F_USB_CONFIG__FORCE_SYMBOL, 1); setf(`F_USB_CONFIG__FORCE_ENABLE, 1); setf(`F_USBFS_CONFIG__PULLUP_P, 1); commit(1, "USB FS drive, forced J");

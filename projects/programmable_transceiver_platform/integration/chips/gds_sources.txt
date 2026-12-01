@@ -7,7 +7,7 @@ atb_pad | projects/programmable_transceiver_platform/analog/island_support/gener
 gf180mcu_fd_io__asig_5p0 | projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds | OK | foundry IO cell, from packaging-assembly.gds
 gf180mcu_fd_io__bi_24t | projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds | OK | foundry IO cell, from packaging-assembly.gds
 gf180mcu_fd_io__in_c | projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds | OK | foundry IO cell, from packaging-assembly.gds
-iso_clamp | projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/iso_clamp.gds | OPEN | island_support iso-family/iso_clamp.gds (3b29809b, untracked) differs from this views/layout copy. Owner: island-support
+iso_clamp | projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/iso_clamp.gds | OK | views/layout/iso_clamp.gds (92ff6457, its kldrc / evidence / DRC / LVS records) is geometrically identical to iso-family/iso_clamp.gds (3b29809b, KLayout XOR empty); only the header differs
 iso_clamp_x4 | projects/programmable_transceiver_platform/analog/island_support/generated/iso-family/iso_clamp_x4.gds | OK | iso-family layout
 iso_pd | projects/programmable_transceiver_platform/analog/island_support/generated/iso-family/iso_pd.gds | OK | iso-family layout
 pad_hspad | projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/pad_hspad.gds | OK | pad family GDS as published by pad_publish.py (pad_cup step); netlist beside it is physical.spice
@@ -19,8 +19,8 @@ pad_txpad | projects/programmable_transceiver_platform/analog/pads/generated/str
 pad_wirepad | projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-usb/combined.gds | OK | pad family GDS as published by pad_publish.py (pad_cup step); netlist beside it is physical.spice
 por | projects/programmable_transceiver_platform/analog/core_support/por/gds/gf180mcu_ocd_ip__por.gds.gz | OK | foundry-style IP, published gzipped under por/gds
 pt_cdr | scratch/timing/handoff/cdr.gds | OK | timing handoff copy = published wired_rx/generated/cdr.gds bytes (plus INT-37 LVPWELL)
-pt_clk_obs16 | scratch/timing/handoff/clk_obs16.gds | OPEN | published timing/generated/clk_obs16.gds (36da02ed, untracked) differs from this handoff copy. Owner: timing
-pt_clockmux | scratch/timing/handoff/clockmux.gds | OPEN | published timing/generated/clockmux.gds (5d5d9de0, untracked) differs from this handoff copy. Owner: timing
+pt_clk_obs16 | scratch/timing/handoff/clk_obs16.gds | OK | the handoff copy is the current layout: the published timing/generated/clk_obs16.gds (36da02ed, 2026-11-10, untracked) predates it, lacks its antenna diodes and taps (XOR on COMP / implants / Metal1-3) and fails INT-37 (28 bare diodes); this copy built v0 (precheck clean), is tracked with its MANIFEST entry and INT-37 record (main DRC 0)
+pt_clockmux | scratch/timing/handoff/clockmux.gds | OK | the handoff copy is the current layout: the published timing/generated/clockmux.gds (5d5d9de0, 2026-11-10, untracked) predates it and lacks its antenna diodes (XOR on COMP / implants / Metal1-3); this copy built v0 (precheck clean), tracked with its MANIFEST entry and INT-37 record (main DRC 0)
 pt_core_bias_rf | scratch/core-bias-rf/routing/pt_core_bias_routed.gds | OK | routed core_bias per chip (scratch/core-bias-rf/routing; record beside it)
 pt_core_bias_wired | scratch/core-bias-wired/routing/pt_core_bias_routed.gds | OK | routed core_bias per chip (scratch/core-bias-wired/routing; record beside it)
 pt_ctle | scratch/timing/handoff/ctle.gds | OPEN | WRX-20 r6 published in wired_rx/generated/ctle.gds; build reads the old timing handoff copy (v1 item 3). Owner: wired-rx / timing
@@ -32,12 +32,12 @@ pt_lna_deg | projects/programmable_transceiver_platform/analog/rf_rx/generated/l
 pt_lna_ind | projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_ind.gds | OK | passive (inductor), layout only; black-boxed in top LVS
 pt_pll_ring | scratch/timing/handoff/pll_ring.gds | OPEN | TIM-39 r9v published (8931cc11); build reads the v0 timing handoff copy (v1 item 7). Owner: timing
 pt_pll_ring_core | scratch/timing/handoff/pll_ring_core.gds | OPEN | published timing/generated/pll_ring_core.gds (2a2b0d89) is untracked and differs from this handoff copy. Owner: timing
-pt_pll_vreg2 | projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds | OPEN | pt_rf reads r1; v1 item 6 is r2 (pt_pll_vreg2.gds, used by pt_wired). Owner: pt_rf floorplan / rc-fix
+pt_pll_vreg2 | projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds | OK | pt_rf keeps r1 by plan decision (coordinator 2026-12-01); r2 is used on pt_wired
 pt_ptrim | scratch/timing/handoff/ptrim.gds | OK | timing handoff copy = published bytes
 pt_refvcm | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_refvcm.gds.gz | OK | published gzipped (.gds.gz)
 pt_slicer | scratch/timing/handoff/slicer.gds | OPEN | published wired_rx/generated/slicer.gds (92456b10, untracked) differs from this handoff copy. Owner: wired-rx / timing
-pt_txpad_bias | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias.gds.gz | OPEN | pt_txpad_bias.gds (efe6e254, untracked) beside this .gds.gz differs from it. Owner: core-support
-pt_vco_replica | scratch/timing/handoff/vco_replica.gds | OPEN | published timing/generated/vco_replica.gds (ff00cb7f, untracked) differs from this handoff copy. Owner: timing
+pt_txpad_bias | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias.gds.gz | OK | the .gds.gz is the published block: its content is byte-identical to pt_txpad_bias.gds (efe6e254, pt_txpad_bias-layout.json); the earlier OPEN compared the compressed file
+pt_vco_replica | scratch/timing/handoff/vco_replica.gds | OK | the handoff copy is the current layout: the published timing/generated/vco_replica.gds (ff00cb7f, 2026-11-10, untracked) has one cell fewer and differs on COMP / PPLUS (283 shapes); this copy carries its own DRC and read-back LVS records (scratch/timing/drc12) and built v0
 pt_wrx_cap | scratch/timing/handoff/wrx_cap_r8.gds | OK | timing handoff r8 copy = published wrx_cap bytes (plus INT-37 LVPWELL)
 selected_host_output | projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds | OK | cell inside packaging-assembly.gds
 term_buffer | projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/buffer_compensated_flat.gds | OK | WTX-12 v1 term_buffer GDS (4eeffd1a, its layout.json)

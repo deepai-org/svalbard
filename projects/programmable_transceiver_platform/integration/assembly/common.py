@@ -63,6 +63,7 @@ for _d in HANDOFFS:
         if isinstance(_v, dict) and _v.get('gds') and _v.get('top') and os.path.exists(f'{ROOT}/{_d}/{_v["gds"]}'):
             SPECIAL[_v['top']] = [(f'{_d}/{_v["gds"]}', _v['top'])]+SPECIAL.get(_v['top'], [])
             if str(_v.get('grid', '')).startswith('m5_keep'): GRID_SNAP[_v['top']] = float(str(_v['grid']).split()[-1])
+GRID_SNAP['pt_pll_ring_core'] = 70.0    # r12-grid, published in analog/timing/generated (was the handoff 'grid: m5_keep 70')
 for _n in ('isw_wired', 'isw_rf', 'isw_pll', 'isw_conv', 'isw_debug', 'atb_leaf_s', 'atb_leaf_f', 'atb_grp', 'atb_pad'):
     _p = AN+f'island_support/generated/isw/{_n}.gds'            # isw / atb in isw/ first, then the tracked views (PDS-27)
     SPECIAL[_n] = ([(_p, _n)] if os.path.exists(ROOT+'/'+_p) else [])+[(AN+f'island_support/generated/views/layout/{_n}.gds', _n)]

@@ -1,0 +1,26 @@
+{
+ "block": "pll_ring_core",
+ "top": "pt_pll_ring_core",
+ "revision": "r12-grid (the cell both chips build; formerly the timing handoff copy)",
+ "provenance": "scratch/timing/handoff/pll_ring_core.gds 928ec46f + INT-37 LVPWELL step (99869d67, f6c8bcd0) -> published here after gds_uniquify.publish_checked; the r9d cell previously in generated/ (2a2b0d89, 196 x 438.9) was never built into a chip and is replaced",
+ "handoff_record": {
+  "top": "pt_pll_ring_core",
+  "rev": "r12-grid: committed ct_ring9 + ct_phbuf8x, re-placed at max row width 260 with the chip-grid Metal5 channels kept free, DCF taps",
+  "size": "262.6 x 385.1 (0.101 mm2; r12 202.1 x 442.5 = 0.089)",
+  "checks": "shuttle main 0, antenna 0, DCF.1a 0; flow LVS + read-back LVS unique vs pll_ring_core.sch.spice, negative control fails; Metal5 4 097 um2, 0 in channels",
+  "misses": "C-only extraction; phase position / slot error ps: 405 MHz ss315 -23..+17 / -26..+19, tt -21..+22 / -25..+39; 340 MHz ss315 -27..+22 / -31..+37, ff -37..+32 / -42..+70 (equal or better than r12); duty 0.48-0.51; other corners not rerun",
+  "rows": "TIM-16, TIM-18",
+  "gds": "pll_ring_core.gds",
+  "gds_sha256_16": "928ec46f58f86a71",
+  "grid": "m5_keep 70"
+ },
+ "gds_sha256": "aed1ebc35ee907335775d9e0fca6bde1986ec2bae15f2aadd451ad092579cda0",
+ "outline_um": "260.6 x 385.6 (bbox 1.5..262.1 x 0..385.56)",
+ "checks": {
+  "klayout_precheck": "main 0 / antenna 0",
+  "int37": "PASS (14 diodes in LVPWELL)",
+  "lvs": "netgen: Magic C-only extraction of the published GDS vs pll_ring_core.sch.spice: Circuits match uniquely, no property errors; negative control (ATB R length x1.2) -> Property errors were found",
+  "rc": "scratch/reviews/rc_audit/rcx.py qualified recipe: 178/178 routed nets resisted, per-net ground C error 0.0 (pll_ring_core.rc.spice)"
+ },
+ "tim39": "no DN-ATB_VCTRL adjacency: ATB_VCTRL couplings <= 15.3 fF (N4), DN <= 3.6 fF (r9d extraction; same check pending on this cell)"
+}

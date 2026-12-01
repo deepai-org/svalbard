@@ -15,5 +15,7 @@ transient fails under KLU):
 - `publish.py <blk> <staged gds> <old> <new>`: copy, publish_checked, read-back DRC + LVS (no property errors),
   parameter negative control; `evid.py` writes `ctle-evidence.json`; `pins.py` lists the pin stripes from a .mag.
 
-Open (not run): the chain with real ring / `pt_ptrim` clocks on r6; derated rates between 1.25 and 2.5 Gb/s (the
-bench's eye metric is not valid on 600 / 500 MHz rings); `pt_rxselect` r2 direct path with R+C and sf/fs.
+`r5lib.py` refuses a transient that ngspice aborted part-way (its partial data used to be folded into a false eye)
+and `tran` reruns it once without KLU.
+
+Open (not run): the chain with real ring / `pt_ptrim` clocks on r6; `pt_rxselect` r2 direct path with R+C and sf/fs.

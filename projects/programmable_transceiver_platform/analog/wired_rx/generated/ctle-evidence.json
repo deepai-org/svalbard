@@ -2104,189 +2104,6 @@
   }
  },
  "transient": {
-  "ssp315@s_2.5G_T3_padtyp_ideal": {
-   "key": "ssp315@s_2.5G_T3_padtyp_ideal",
-   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
-   "term_code": 10,
-   "corner": "ssp315@s",
-   "rate_gbps": 2.5,
-   "mode": "quarter",
-   "ring_MHz": 625.0,
-   "stim": "T3",
-   "padr_ohm": 40.0,
-   "ctle_code": 0,
-   "clock": "ideal",
-   "trim_codes": null,
-   "neg": null,
-   "seconds": 214,
-   "netlists": {
-    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
-    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
-    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
-    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
-    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
-    "well": {
-     "area_m2": 8.9225e-11,
-     "perim_m": 3.988e-05,
-     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
-    },
-    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
-    "ring_tag": "ss315625"
-   },
-   "sl_cm_V": 0.497,
-   "sl_swing_mVppd": 202.8,
-   "ckp": [
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    },
-    {
-     "delay_ps": 0.0,
-     "pp_ps": 0.0,
-     "duty": 0.5,
-     "hi": 3.15,
-     "lo": 0.0
-    }
-   ],
-   "ckp_pos_err_ps": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "idd_ptrim_mA": 0.0,
-   "eye_mVppd": 73.4,
-   "eye_width_ui_ge60": 0.325,
-   "eye_best_phase_ui": -0.025,
-   "sl_crossing_mean_ui": -0.035,
-   "sl_crossing_pp_ui": 0.352,
-   "data_samplers": [
-    {
-     "sampler": 0,
-     "offset_from_centre_ui": 0.008,
-     "eye_at_instant_mVppd": 72.8,
-     "margin_left_ui": 0.175,
-     "margin_right_ui": 0.125
-    },
-    {
-     "sampler": 2,
-     "offset_from_centre_ui": -0.003,
-     "eye_at_instant_mVppd": 72.8,
-     "margin_left_ui": 0.175,
-     "margin_right_ui": 0.125
-    },
-    {
-     "sampler": 4,
-     "offset_from_centre_ui": 0.027,
-     "eye_at_instant_mVppd": 71.6,
-     "margin_left_ui": 0.2,
-     "margin_right_ui": 0.1
-    },
-    {
-     "sampler": 6,
-     "offset_from_centre_ui": 0.027,
-     "eye_at_instant_mVppd": 71.6,
-     "margin_left_ui": 0.2,
-     "margin_right_ui": 0.1
-    }
-   ],
-   "errors_per_sampler": {
-    "0": [
-     0,
-     28
-    ],
-    "1": [
-     5,
-     28
-    ],
-    "2": [
-     0,
-     28
-    ],
-    "3": [
-     8,
-     28
-    ],
-    "4": [
-     0,
-     28
-    ],
-    "5": [
-     4,
-     28
-    ],
-    "6": [
-     1,
-     28
-    ],
-    "7": [
-     6,
-     28
-    ]
-   },
-   "bit_errors": 1,
-   "bits_checked": 112,
-   "read_phase": 0.925,
-   "min_eye_at_instant_mVppd": 71.6,
-   "min_margin_ui": 0.1,
-   "pass_eye": true,
-   "pass_inst": true,
-   "pass_ber": false,
-   "pass": false,
-   "pda": {
-    "best_code": 0,
-    "eye_mVppd": 90.5
-   }
-  },
   "tt@t_3.24G_T3_padtyp_ideal_noklu": {
    "key": "tt@t_3.24G_T3_padtyp_ideal_noklu",
    "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
@@ -3370,9 +3187,1473 @@
     "best_code": 0,
     "eye_mVppd": 135.2
    }
+  },
+  "ka_prev_ssp315@s_2.5G": {
+   "key": "ssp315@s_2.5G_T3_padtyp_ideal",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 10,
+   "corner": "ssp315@s",
+   "rate_gbps": 2.5,
+   "mode": "quarter",
+   "ring_MHz": 625.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 214,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315625"
+   },
+   "sl_cm_V": 0.497,
+   "sl_swing_mVppd": 202.8,
+   "ckp": [
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 73.4,
+   "eye_width_ui_ge60": 0.325,
+   "eye_best_phase_ui": -0.025,
+   "sl_crossing_mean_ui": -0.035,
+   "sl_crossing_pp_ui": 0.352,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": 0.008,
+     "eye_at_instant_mVppd": 72.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.125
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.003,
+     "eye_at_instant_mVppd": 72.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.125
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": 0.027,
+     "eye_at_instant_mVppd": 71.6,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.1
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": 0.027,
+     "eye_at_instant_mVppd": 71.6,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.1
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     5,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     8,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     4,
+     28
+    ],
+    "6": [
+     1,
+     28
+    ],
+    "7": [
+     6,
+     28
+    ]
+   },
+   "bit_errors": 1,
+   "bits_checked": 112,
+   "read_phase": 0.925,
+   "min_eye_at_instant_mVppd": 71.6,
+   "min_margin_ui": 0.1,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": false,
+   "pass": false,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 90.5
+   }
+  },
+  "ssp315@s_2.5G_T3_padtyp_ideal": {
+   "key": "ssp315@s_2.5G_T3_padtyp_ideal",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 10,
+   "corner": "ssp315@s",
+   "rate_gbps": 2.5,
+   "mode": "quarter",
+   "ring_MHz": 625.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 232,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315625"
+   },
+   "sl_cm_V": 0.497,
+   "sl_swing_mVppd": 202.8,
+   "ckp": [
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.0,
+     "pp_ps": 0.0,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 73.4,
+   "eye_width_ui_ge60": 0.325,
+   "eye_best_phase_ui": -0.025,
+   "sl_crossing_mean_ui": -0.035,
+   "sl_crossing_pp_ui": 0.352,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": 0.008,
+     "eye_at_instant_mVppd": 72.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.125
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.003,
+     "eye_at_instant_mVppd": 72.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.125
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": 0.027,
+     "eye_at_instant_mVppd": 71.6,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.1
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": 0.027,
+     "eye_at_instant_mVppd": 71.6,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.1
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     5,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     8,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     4,
+     28
+    ],
+    "6": [
+     1,
+     28
+    ],
+    "7": [
+     6,
+     28
+    ]
+   },
+   "bit_errors": 1,
+   "bits_checked": 112,
+   "read_phase": 0.925,
+   "min_eye_at_instant_mVppd": 71.6,
+   "min_margin_ui": 0.1,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": false,
+   "pass": false,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 90.5
+   }
+  },
+  "ssp315@s_2.4G_T3_padtyp_ideal_noklu": {
+   "key": "ssp315@s_2.4G_T3_padtyp_ideal_noklu",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 10,
+   "corner": "ssp315@s",
+   "rate_gbps": 2.4,
+   "mode": "quarter",
+   "ring_MHz": 600.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 771,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315600"
+   },
+   "sl_cm_V": 0.497,
+   "sl_swing_mVppd": 203.5,
+   "ckp": [
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 81.4,
+   "eye_width_ui_ge60": 0.375,
+   "eye_best_phase_ui": 0.0,
+   "sl_crossing_mean_ui": -0.016,
+   "sl_crossing_pp_ui": 0.328,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": 0.007,
+     "eye_at_instant_mVppd": 81.4,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.175
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.002,
+     "eye_at_instant_mVppd": 81.4,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.175
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": 0.026,
+     "eye_at_instant_mVppd": 81.0,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.15
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": 0.026,
+     "eye_at_instant_mVppd": 81.0,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.15
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     5,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     8,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     4,
+     28
+    ],
+    "6": [
+     0,
+     28
+    ],
+    "7": [
+     6,
+     28
+    ]
+   },
+   "bit_errors": 0,
+   "bits_checked": 112,
+   "read_phase": 0.875,
+   "min_eye_at_instant_mVppd": 81.0,
+   "min_margin_ui": 0.15,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": true,
+   "pass": true,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 99.5
+   }
+  },
+  "ss315@s_2.4G_T3_padtyp_ideal_noklu": {
+   "key": "ss315@s_2.4G_T3_padtyp_ideal_noklu",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 10,
+   "corner": "ss315@s",
+   "rate_gbps": 2.4,
+   "mode": "quarter",
+   "ring_MHz": 600.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 668,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315600"
+   },
+   "sl_cm_V": 0.497,
+   "sl_swing_mVppd": 208.4,
+   "ckp": [
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 128.6,
+   "eye_width_ui_ge60": 0.55,
+   "eye_best_phase_ui": 0.025,
+   "sl_crossing_mean_ui": 0.028,
+   "sl_crossing_pp_ui": 0.271,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": -0.014,
+     "eye_at_instant_mVppd": 120.2,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.325
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.024,
+     "eye_at_instant_mVppd": 120.2,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.325
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": -0.014,
+     "eye_at_instant_mVppd": 120.2,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.325
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": -0.014,
+     "eye_at_instant_mVppd": 120.2,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.325
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     5,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     6,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     13,
+     28
+    ],
+    "6": [
+     0,
+     28
+    ],
+    "7": [
+     6,
+     28
+    ]
+   },
+   "bit_errors": 0,
+   "bits_checked": 112,
+   "read_phase": 0.675,
+   "min_eye_at_instant_mVppd": 120.2,
+   "min_margin_ui": 0.2,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": true,
+   "pass": true,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 133.3
+   }
+  },
+  "ss315@f_2.4G_T3_padtyp_ideal_noklu": {
+   "key": "ss315@f_2.4G_T3_padtyp_ideal_noklu",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 7,
+   "corner": "ss315@f",
+   "rate_gbps": 2.4,
+   "mode": "quarter",
+   "ring_MHz": 600.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 694,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315600"
+   },
+   "sl_cm_V": 0.417,
+   "sl_swing_mVppd": 153.2,
+   "ckp": [
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 111.3,
+   "eye_width_ui_ge60": 0.575,
+   "eye_best_phase_ui": 0.05,
+   "sl_crossing_mean_ui": 0.058,
+   "sl_crossing_pp_ui": 0.246,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": -0.014,
+     "eye_at_instant_mVppd": 103.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.375
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.024,
+     "eye_at_instant_mVppd": 103.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.375
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": -0.014,
+     "eye_at_instant_mVppd": 103.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.375
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": -0.014,
+     "eye_at_instant_mVppd": 103.8,
+     "margin_left_ui": 0.175,
+     "margin_right_ui": 0.375
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     4,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     6,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     12,
+     28
+    ],
+    "6": [
+     0,
+     28
+    ],
+    "7": [
+     6,
+     28
+    ]
+   },
+   "bit_errors": 0,
+   "bits_checked": 112,
+   "read_phase": 0.675,
+   "min_eye_at_instant_mVppd": 103.8,
+   "min_margin_ui": 0.175,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": true,
+   "pass": true,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 112.2
+   }
+  },
+  "ss350@f_2.4G_T3_padtyp_ideal_noklu": {
+   "key": "ss350@f_2.4G_T3_padtyp_ideal_noklu",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 7,
+   "corner": "ss350@f",
+   "rate_gbps": 2.4,
+   "mode": "quarter",
+   "ring_MHz": 600.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 663,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss350600"
+   },
+   "sl_cm_V": 0.484,
+   "sl_swing_mVppd": 143.0,
+   "ckp": [
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.5,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 102.8,
+   "eye_width_ui_ge60": 0.525,
+   "eye_best_phase_ui": 0.05,
+   "sl_crossing_mean_ui": 0.114,
+   "sl_crossing_pp_ui": 0.273,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": -0.007,
+     "eye_at_instant_mVppd": 94.4,
+     "margin_left_ui": 0.125,
+     "margin_right_ui": 0.375
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.026,
+     "eye_at_instant_mVppd": 89.1,
+     "margin_left_ui": 0.1,
+     "margin_right_ui": 0.4
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": -0.007,
+     "eye_at_instant_mVppd": 94.4,
+     "margin_left_ui": 0.125,
+     "margin_right_ui": 0.375
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": -0.007,
+     "eye_at_instant_mVppd": 94.4,
+     "margin_left_ui": 0.125,
+     "margin_right_ui": 0.375
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     3,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     6,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     13,
+     28
+    ],
+    "6": [
+     0,
+     28
+    ],
+    "7": [
+     10,
+     28
+    ]
+   },
+   "bit_errors": 0,
+   "bits_checked": 112,
+   "read_phase": 0.625,
+   "min_eye_at_instant_mVppd": 89.1,
+   "min_margin_ui": 0.1,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": true,
+   "pass": true,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 104.6
+   }
+  },
+  "ssp315@f_2.4G_T3_padtyp_ideal": {
+   "key": "ssp315@f_2.4G_T3_padtyp_ideal",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 7,
+   "corner": "ssp315@f",
+   "rate_gbps": 2.4,
+   "mode": "quarter",
+   "ring_MHz": 600.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": null,
+   "seconds": 336,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315600"
+   },
+   "sl_cm_V": 0.417,
+   "sl_swing_mVppd": 148.1,
+   "ckp": [
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 92.3,
+   "eye_width_ui_ge60": 0.45,
+   "eye_best_phase_ui": 0.05,
+   "sl_crossing_mean_ui": 0.001,
+   "sl_crossing_pp_ui": 0.296,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": 0.007,
+     "eye_at_instant_mVppd": 91.4,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.225
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.002,
+     "eye_at_instant_mVppd": 91.4,
+     "margin_left_ui": 0.2,
+     "margin_right_ui": 0.225
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": 0.026,
+     "eye_at_instant_mVppd": 92.2,
+     "margin_left_ui": 0.225,
+     "margin_right_ui": 0.2
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": 0.026,
+     "eye_at_instant_mVppd": 92.2,
+     "margin_left_ui": 0.225,
+     "margin_right_ui": 0.2
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     0,
+     28
+    ],
+    "1": [
+     5,
+     28
+    ],
+    "2": [
+     0,
+     28
+    ],
+    "3": [
+     8,
+     28
+    ],
+    "4": [
+     0,
+     28
+    ],
+    "5": [
+     4,
+     28
+    ],
+    "6": [
+     0,
+     28
+    ],
+    "7": [
+     6,
+     28
+    ]
+   },
+   "bit_errors": 0,
+   "bits_checked": 112,
+   "read_phase": 0.875,
+   "min_eye_at_instant_mVppd": 91.4,
+   "min_margin_ui": 0.2,
+   "pass_eye": true,
+   "pass_inst": true,
+   "pass_ber": true,
+   "pass": true,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 103.4
+   }
+  },
+  "ssp315@s_2.4G_T3_padtyp_ideal_negsl3p_noklu": {
+   "key": "ssp315@s_2.4G_T3_padtyp_ideal_negsl3p_noklu",
+   "pad": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-receive-hs/physical-r-typ.spice",
+   "term_code": 10,
+   "corner": "ssp315@s",
+   "rate_gbps": 2.4,
+   "mode": "quarter",
+   "ring_MHz": 600.0,
+   "stim": "T3",
+   "padr_ohm": 40.0,
+   "ctle_code": 0,
+   "clock": "ideal",
+   "trim_codes": null,
+   "neg": "sl3p",
+   "seconds": 763,
+   "netlists": {
+    "ctle": "44ec82ada91f3a1854b54c5ae7ef15a1704db0115a634083a9fe1e329a2f81c7",
+    "rxselect": "99d68434744c1a2ef5ee79f8d715ac9e35a19286f59053d23eab5043c088726c",
+    "slicer": "4b9060bdabab07b86f4e505cef86dfa275a21c0779090097c64ea98dfcfdfdd1",
+    "wmon_sel": "650ec4d41ed6e8ccfcb3601a16262be2228a805be7e6dc3bda38bf2dbb485bdb",
+    "pad_hspad": "e8402507b9d6c747e3e254b7e0edc40af896da5b35cded72cbc3934887e6f836",
+    "well": {
+     "area_m2": 8.9225e-11,
+     "perim_m": 3.988e-05,
+     "source": "stage/ctle/gen/ctle-iso-wells.json prim_7"
+    },
+    "ptrim": "f35d8a841f10427e58c44a6e261485bfbb37a3b0749bf3c6ba481f619f8db30e",
+    "ring_tag": "ss315600"
+   },
+   "sl_cm_V": 0.498,
+   "sl_swing_mVppd": 147.4,
+   "ckp": [
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    },
+    {
+     "delay_ps": 0.01,
+     "pp_ps": 0.01,
+     "duty": 0.5,
+     "hi": 3.15,
+     "lo": 0.0
+    }
+   ],
+   "ckp_pos_err_ps": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "idd_ptrim_mA": 0.0,
+   "eye_mVppd": 17.7,
+   "eye_width_ui_ge60": 0.0,
+   "eye_best_phase_ui": 0.175,
+   "sl_crossing_mean_ui": 0.098,
+   "sl_crossing_pp_ui": 0.982,
+   "data_samplers": [
+    {
+     "sampler": 0,
+     "offset_from_centre_ui": 0.007,
+     "eye_at_instant_mVppd": 11.1,
+     "margin_left_ui": 0.0,
+     "margin_right_ui": 0.0
+    },
+    {
+     "sampler": 2,
+     "offset_from_centre_ui": -0.002,
+     "eye_at_instant_mVppd": 11.1,
+     "margin_left_ui": 0.0,
+     "margin_right_ui": 0.0
+    },
+    {
+     "sampler": 4,
+     "offset_from_centre_ui": 0.026,
+     "eye_at_instant_mVppd": 12.9,
+     "margin_left_ui": 0.0,
+     "margin_right_ui": 0.0
+    },
+    {
+     "sampler": 6,
+     "offset_from_centre_ui": 0.026,
+     "eye_at_instant_mVppd": 12.9,
+     "margin_left_ui": 0.0,
+     "margin_right_ui": 0.0
+    }
+   ],
+   "errors_per_sampler": {
+    "0": [
+     6,
+     28
+    ],
+    "1": [
+     2,
+     28
+    ],
+    "2": [
+     5,
+     28
+    ],
+    "3": [
+     3,
+     28
+    ],
+    "4": [
+     6,
+     28
+    ],
+    "5": [
+     3,
+     28
+    ],
+    "6": [
+     10,
+     28
+    ],
+    "7": [
+     10,
+     28
+    ]
+   },
+   "bit_errors": 27,
+   "bits_checked": 112,
+   "read_phase": 0.925,
+   "min_eye_at_instant_mVppd": 11.1,
+   "min_margin_ui": 0.0,
+   "pass_eye": false,
+   "pass_inst": false,
+   "pass_ber": false,
+   "pass": false,
+   "pda": {
+    "best_code": 0,
+    "eye_mVppd": 99.5
+   }
   }
  },
- "transient_note": "ideal clocks; _noklu = KLU run failed (timestep too small), rerun once without KLU. 2.4 / 2.0 Gb/s attempts dropped: bench not qualified at those rings (eye metric invalid)",
+ "transient_note": "ideal clocks; _noklu = KLU run failed (timestep too small), rerun once without KLU. bench defect fixed in v1: a transient that aborted part-way (Timestep too small) left partial data that was folded into a false eye; r5lib now refuses aborted runs and reruns once without KLU (known answer: ssp315@s 2.5 Gb/s reproduces 73.4 mV / 0.325 UI / 1 error)",
  "slicer_wrx02": {
   "offset_trim0_tt_cmr0.42": {
    "offset_mV_d0": -7.644382125854138,

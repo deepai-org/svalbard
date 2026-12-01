@@ -70,6 +70,16 @@ def _hdr(ck, title='r12'):
 
 
 L.hdr = _hdr
+_run_prev = L.run
+def _run_guard(tag, lines, timeout=7200):
+    """v1 fix: a transient that aborts part-way ('Timestep too small') still writes its partial wrdata; rc11.tran then
+    folds an eye over the clamped tail (2.4 Gb/s: -30.9 mV with 0 errors in 76 of 112 bits).  Refuse such a run."""
+    log = _run_prev(tag, lines, timeout=timeout)
+    if 'simulation(s) aborted' in log or 'Timestep too small' in log:
+        for f in L.RUN.glob(f'{tag}.txt'): f.unlink()
+        raise RuntimeError(f'{tag}: ngspice aborted ({"KLU" if rc11.KLU else "no KLU"})')
+    return log
+L.run = _run_guard
 for _k in list(L.CORN):
     if '@' in _k and _k.split('@')[0] in rc11.SLCM: rc11.SLCM.setdefault(_k, rc11.SLCM[_k.split('@')[0]])
 

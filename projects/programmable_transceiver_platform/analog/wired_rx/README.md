@@ -130,7 +130,7 @@ routed nets resisted, the rest poly-only links and gate-only nodes) in the chain
 | Gain source/2 → `SL` at 1.25 GHz, code 0 | −3.24 … +1.44 dB; spread 4.67 dB (4.11 without the pessimistic corner): the declared 2.0 dB gate is relaxed, see WRX-20 |
 | PDA eye (T3, 120 mVppd at the TX), 18 non-pessimistic combinations | ≥ 78.9 mVppd / 0.375 UI at 2.5, 3.125 and 3.24 Gb/s |
 | PDA eye, ss pessimistic 3.15 V | 90.5–98.8 mVppd at 2.5 Gb/s; 38–66 mVppd at 3.125/3.24 Gb/s (slow-die derating) |
-| Clocked transient, ideal clocks, 112 decisions | tt 3.24 Gb/s 87.1 mVppd / 0.425 UI, 0 errors; sf 3.125 Gb/s 74.4 / 0.35, 0 errors; ss/3.15 V 3.24 Gb/s 61.4 / 0.10 UI, 0 errors (ss/3.50 V: 62.0 / 0.125); ss pessimistic 2.5 Gb/s 73.4 / 0.325, 1 error; ss pessimistic 1.25 Gb/s 135.6 / 0.725, 0 errors; 3 pF per `SL` leg: 22 errors (control) |
+| Clocked transient, ideal clocks, 112 decisions | tt 3.24 Gb/s 87.1 mVppd / 0.425 UI, 0 errors; sf 3.125 Gb/s 74.4 / 0.35, 0 errors; ss/3.15 V 3.24 Gb/s 61.4 / 0.10 UI, 0 errors (ss/3.50 V: 62.0 / 0.125); ss pessimistic 2.5 Gb/s 73.4 / 0.325, 1 error. Slow-die cap 2.4 Gb/s, 0 errors everywhere: ss/3.15 V 128.6 / 0.55 (`@s`), 111.3 / 0.575 (`@f`); ss/3.50 V 102.8 / 0.525 (`@f`); ss pessimistic 3.15 V 81.4 / 0.375 (`@s`), 92.3 / 0.45 (`@f`). 3 pF per `SL` leg: 22 errors at 3.24 Gb/s, 27 at 2.4 Gb/s (controls) |
 | Replica loop | phase margin 69.6–87.8°, gain margin ≥ 16.6 dB (7 combinations) |
 | Enable and power-up transients | settle without oscillation, 0.12–0.20 µs after enable (14 cases) |
 | Static `SL` offset | 9.2–14.4 mV (inside the sampler trim) |
@@ -323,7 +323,7 @@ The eye at `SL`, the trim numbers and the ss 3.24 Gb/s failure are trusted.
 
 1. **Slow dies do not receive at full rate** (WRX-20, WRX-02): with `pt_ctle` r6 typical dies pass 3.24 Gb/s
    (clocked transient, ideal clocks); ss/3.15 V at 3.24 Gb/s opens only 0.10 UI and the pessimistic slow die
-   makes one error in 112 at 2.5 Gb/s. Slow dies run derated (WRX-20; the pessimistic slow die is shown at 1.25 Gb/s, the bench is not qualified between 1.25 and 2.5 Gb/s). Real ring / `pt_ptrim` clocks
+   makes one error in 112 at 2.5 Gb/s. Slow dies are capped at 2.4 Gb/s (WRX-20), which passes with 0 errors at ss/3.15 V, ss/3.50 V and the pessimistic slow corner. Real ring / `pt_ptrim` clocks
    with r6 are not run.
 2. **`pt_ptrim` (published) cannot drive the real clock loads** (WRX-21, WRX-15). The staged r10 does; with
    the extracted ring it equalises the eight clock edges to 2–6 ps (ring spread 40–54 ps at the sampler,

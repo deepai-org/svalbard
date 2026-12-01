@@ -20,6 +20,7 @@
 * at 0.30 VDD, one load strip, one follower finger in its own isolated well, two sink fingers) holds its follower output at
 * 0.15 VDD (ratio of poly units).  I_tail x R_load and the SL common mode no longer depend on the poly sheet or on IBIAS.
 * Loads are 6 x (1 x 3.6 um) = 600 ohm straight to VSS (no enable switch).  ~16 uA divider and ~0.9 mA replica extra.
+* r6 (v1): a 10 uA start-up sink on the replica follower output (IBIAS mirror) removes the all-off state of the loop.
 .subckt pt_ctle VDD_WIRE_SW VSS IBIAS ctle_en wire_ctle_bypass ctle_peak0 ctle_peak1 ctle_peak2 lf_zero0 lf_zero1 lf_zero2 RX_P RX_N CTLE_P CTLE_N atb_ctle_pbias atb_ctle_src
 XMN13 bypb wire_ctle_bypass VSS VSS nfet_03v3 w=1u l=0.28u
 XMP21 bypb wire_ctle_bypass VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=2u l=0.28u
@@ -155,6 +156,7 @@ XMP73 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 w=20u l=1u
 XMP74 cpr vgr spr spr pfet_03v3 w=16u l=0.28u
 XR21 cpr VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
 XMN62 cpr ena_b VSS VSS nfet_03v3 w=1u l=0.28u
+XMN71 slr nbias VSS VSS nfet_03v3 w=2u l=1u
 * ROWBREAK
 XMN69 VDD_WIRE_SW cpr slr slr nfet_03v3 w=3.34u l=0.28u m=3
 XMN70 slr fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
@@ -285,20 +287,20 @@ XR40 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
 XMN63 cp ena_b VSS VSS nfet_03v3 w=2u l=0.28u
 XMN67 VDD_WIRE_SW cp CTLE_P CTLE_P nfet_03v3 w=10u l=0.28u m=6
 * ROWBREAK
-XMN71 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN72 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN73 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN74 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN75 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN76 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN77 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN78 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN79 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN80 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN81 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN82 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
-XMN83 RX_P byp_q CTLE_P VSS nfet_03v3 w=20u l=0.28u
+XMN72 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN73 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN74 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN75 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN76 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN77 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN78 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN79 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN80 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN81 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN82 CTLE_P fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN83 CTLE_N fbias VSS VSS nfet_03v3 w=18u l=0.5u m=2
+XMN84 RX_P byp_q CTLE_P VSS nfet_03v3 w=20u l=0.28u
 XMP127 RX_P byp_bb CTLE_P VDD_WIRE_SW pfet_03v3 w=20u l=0.28u
-XMN84 RX_N byp_q CTLE_N VSS nfet_03v3 w=20u l=0.28u
+XMN85 RX_N byp_q CTLE_N VSS nfet_03v3 w=20u l=0.28u
 XMP128 RX_N byp_bb CTLE_N VDD_WIRE_SW pfet_03v3 w=20u l=0.28u
 .ends pt_ctle

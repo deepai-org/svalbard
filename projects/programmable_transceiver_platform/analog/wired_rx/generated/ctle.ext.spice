@@ -2,1591 +2,1916 @@
 
 .subckt pt_ctle VDD_WIRE_SW VSS IBIAS ctle_en wire_ctle_bypass ctle_peak0 ctle_peak1
 + ctle_peak2 lf_zero0 lf_zero1 lf_zero2 RX_P RX_N CTLE_P CTLE_N atb_ctle_pbias atb_ctle_src
-D0 VSS ctle_en diode_nd2ps_03v3 pj=7.16u area=3.2041p
-X0 lg5_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X1 lg4_n ena lg4_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X2 sp sp_rl5_r0 VSS ppolyf_u_1k r_width=2u r_length=6.46u
-X3 lz1b lzn1 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X4 CTLE_N RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X5 lz1b lzn1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X6 on0_s1 ctle_peak1 on0_s0 VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
-X7 sp sp_rl3_r0 VSS ppolyf_u_1k r_width=2u r_length=3.35u
+X0 VDD_WIRE_SW cn CTLE_N CTLE_N nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X1 fbias atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X2 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X3 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X4 dv2 dv3 VSS ppolyf_u_1k r_width=1u r_length=10u
+X5 dv12 vgr VSS ppolyf_u_1k r_width=1u r_length=10u
+X6 cp RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X7 a10 ctle_peak0 a10_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
 X8 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X9 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X10 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X11 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X12 lg0_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X13 on5 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X14 rl2 lg2_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
-X15 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X16 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X17 lz2b lzn2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X18 on4 r10 on4_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X19 on2 n10 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X20 lzn0_s0 lf_zero0 VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X21 CTLE_P RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-D1 VSS on2 diode_nd2ps_03v3 pj=2.4u area=0.36p
-X22 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X23 a10 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X24 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X25 CTLE_P_rl ena VSS VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-X26 CTLE_P clamp VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X27 on1 ctle_peak1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X28 on1 ctle_peak1 on1_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X29 on6 ctle_peak0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X30 atb_ctle_pbias atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
-X31 clamp ena VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X32 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X33 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X34 o10 ctle_peak0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X35 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X36 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X37 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X38 CTLE_P CTLE_P_rl VSS ppolyf_u_1k r_width=5u r_length=2.4u
-X39 lg1_n on1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X40 lg2_n ena lg2_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X41 rl6 lg6_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
-X42 clamp wire_ctle_bypass clamp_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X43 a10 ctle_peak0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X44 on1 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X45 on5_s0 ctle_peak2 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X46 lg6_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X47 CTLE_N RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X48 lg4_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X49 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X50 lz0b lzn0 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X51 a10_s0 ctle_peak1 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X52 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X53 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X54 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X55 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X56 on0_s0 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
-X57 n10 a10 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X58 sp_rl6_r1 rl6 VSS ppolyf_u_1k r_width=2u r_length=6u
-X59 lz1a lzn1 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X60 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X61 lz0a lzn0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X62 atb_ctle_pbias ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X63 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X64 bypb wire_ctle_bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X65 on6 ctle_peak0 on6_s1 VSS nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
-X66 lg3_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X67 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X68 nbias nbias VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
-X69 CTLE_N CTLE_N_rl VSS ppolyf_u_1k r_width=5u r_length=2.4u
-X70 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X71 lzn1_s0 lf_zero1 VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X72 lzn2 lf_zero2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X73 lz2a lzn2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X74 a10 ctle_peak0 a10_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X75 VSS lz0b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=1.03664n ps=4.77712m w=80u l=6.2u
-X76 lg5_n on5 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X77 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X78 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X79 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X80 lz1a lzn1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X81 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X82 rl4 lg4_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
-X83 sp rl0 VSS ppolyf_u_1k r_width=2u r_length=2.5u
-X84 on6 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X85 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X86 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-D2 VSS wire_ctle_bypass diode_nd2ps_03v3 pj=4.08u area=1.0404p
-X87 n10 a10 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X88 o10 ctle_peak1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X89 o10_s0 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X90 bypb wire_ctle_bypass VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X91 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X92 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X93 lg6_n ena lg6_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X94 lg3_n_s0 on3 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X95 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X96 atb_ctle_pbias nbias VSS VSS nfet_03v3 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=1u
-X97 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X98 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X99 ena_b_s0 ctle_en VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X100 rl3 lg3_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X101 VSS lz0a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X102 VSS lz1a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X103 sp rl2 VSS ppolyf_u_1k r_width=2u r_length=4.86u
-X104 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X9 CTLE_N cn VDD_WIRE_SW CTLE_N nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X10 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X11 on0_s0 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+X12 on6 ctle_peak0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X13 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X14 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X15 slr cpr VDD_WIRE_SW slr nfet_03v3 ad=0.8684p pd=3.86u as=0.8684p ps=3.86u w=3.34u l=0.28u
+X16 RX_N byp_q CTLE_N VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
+X17 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X18 na slr otail VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X19 on0 ctle_peak1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X20 VSS lz0a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=1.23684n ps=5.71352m w=80u l=6.2u
+X21 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X22 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X23 lz1a lzn1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X24 a10_s0 ctle_peak1 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X25 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X26 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X27 CTLE_P cp VDD_WIRE_SW CTLE_P nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X28 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X29 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X30 byp_q byp_bb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X31 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X32 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X33 cn VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X34 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X35 VSS lz1a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X36 lz2b lzn2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X37 on0 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X38 on3 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X39 n10 a10 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X40 lg6_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X41 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X42 lz0b lzn0 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X43 VSS lz1b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X44 slr fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X45 lg0_n ena lg0_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X46 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X47 on2_s0 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X48 on1 ctle_peak1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X49 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X50 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X51 lzn0 lf_zero0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X52 lz0a lzn0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X53 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X54 cpr ena_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X55 lg4_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X56 on3 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X57 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X58 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X59 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X60 cp RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X61 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X62 VDD_WIRE_SW cp CTLE_P CTLE_P nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X63 lzn2 ena lzn2_s0 VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X64 nbias ena_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X65 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X66 vgr dv13 VSS ppolyf_u_1k r_width=1u r_length=10u
+X67 lg6_n on6 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X68 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X69 na na VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X70 on1 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X71 on0 ctle_peak0 on0_s1 VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+X72 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X73 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X74 cn VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X75 nb vref otail VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X76 on2 n10 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X77 o10 ctle_peak0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X78 fbias fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+D0 VSS lf_zero0 diode_nd2ps_03v3 pj=4.6u area=1.3225p
+X79 a10 ctle_peak0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X80 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X81 VSS lz1b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X82 dv0 dv1 VSS ppolyf_u_1k r_width=1u r_length=10u
+X83 dv10 dv11 VSS ppolyf_u_1k r_width=1u r_length=10u
+X84 cp RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X85 na ena_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X86 lg0_n on0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X87 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X88 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X89 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X90 byp_bb wire_ctle_bypass VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X91 lg1_n on1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X92 RX_P byp_q CTLE_P VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
+X93 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X94 VDD_WIRE_SW cn CTLE_N CTLE_N nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X95 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X96 on2 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X97 VDD_WIRE_SW cpr slr slr nfet_03v3 ad=0.8684p pd=3.86u as=1.4696p ps=7.56u w=3.34u l=0.28u
+X98 a10 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X99 ena_b bypb ena_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X100 cn RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X101 rl0 lg0_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=10.56p pd=48.88u as=10.56p ps=48.88u w=24u l=0.28u
+X102 vref dv15 VSS ppolyf_u_1k r_width=1u r_length=10u
+X103 on1 ctle_peak1 on1_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X104 r10 o10 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
 X105 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
 X106 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X107 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X108 lg3_n on3 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X109 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X110 lzn2_s0 lf_zero2 VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X111 CTLE_P RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X112 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X113 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X114 ena_b bypb ena_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X115 lg1_n_s0 on1 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X116 on6_s0 ctle_peak2 VSS VSS nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
-X117 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X118 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X119 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X120 lz0a lzn0 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X121 lzn0 lf_zero0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X122 CTLE_P RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X123 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X124 on2 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X125 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X126 on3 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X127 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X128 lg0_n_s0 on0 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X129 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X130 VSS lz1a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X131 on4 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X132 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X133 lzn1 lf_zero1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X134 sp_rl5_r0 rl5 VSS ppolyf_u_1k r_width=2u r_length=6.46u
-X135 on2 n10 on2_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X136 sp rl1 VSS ppolyf_u_1k r_width=2u r_length=3.48u
-X137 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X138 r10 o10 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X139 sp sp_rl4_r0 VSS ppolyf_u_1k r_width=2u r_length=4.74u
-D3 VSS lf_zero0 diode_nd2ps_03v3 pj=4.92u area=1.5129p
-X140 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X141 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X142 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X143 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X144 lzn2 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X145 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X146 nbias ena IBIAS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X147 lg5_n_s0 on5 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X148 clamp wire_ctle_bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-D4 VSS lf_zero1 diode_nd2ps_03v3 pj=4.6u area=1.3225p
-X149 byp_bb wire_ctle_bypass VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X150 nbias ena_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X151 lg2_n on2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X152 sp_rl4_r0 rl4 VSS ppolyf_u_1k r_width=2u r_length=4.74u
-X153 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X154 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X155 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X156 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X157 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X158 lg4_n_s0 on4 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X159 RX_P byp_q CTLE_P VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-X160 RX_N byp_q CTLE_N VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-X161 lz1b lzn1 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X162 ena ena_b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X163 CTLE_N RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X164 lz0b lzn0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X165 ena_b ctle_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X166 RX_N byp_bb CTLE_N VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-X167 rl5 lg5_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X168 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X169 RX_P byp_bb CTLE_P VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-X170 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X171 lzn1 ena lzn1_s0 VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X107 dv6 dv7 VSS ppolyf_u_1k r_width=1u r_length=10u
+X108 o10 ctle_peak0 o10_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X109 rl5 lg5_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X110 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X111 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X112 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X113 pref ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X114 lg0_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X115 fbias atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X116 VDD_WIRE_SW cp CTLE_P CTLE_P nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X117 lg2_n ena lg2_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X118 lg1_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X119 on1_s0 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X120 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X121 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X122 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X123 o10_s0 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X124 ena ena_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X125 bypb wire_ctle_bypass VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X126 lg1_n_s0 on1 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X127 CTLE_P cp VDD_WIRE_SW CTLE_P nfet_03v3 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=0.28u
+X128 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X129 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X130 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X131 lzn2 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X132 on2 n10 on2_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+D1 VSS ctle_en diode_nd2ps_03v3 pj=7.68u area=3.6864p
+X133 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X134 lzn1 ena lzn1_s0 VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X135 lg2_n_s0 on2 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X136 atb_ctle_pbias ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X137 cn ena_b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X138 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X139 ena ena_b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X140 lg6_n_s0 on6 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X141 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X142 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X143 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X144 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X145 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X146 lz1b lzn1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X147 byp_q byp_bb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X148 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X149 cn RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X150 sp rl0 VSS ppolyf_u_1k r_width=2u r_length=2.5u
+X151 cpr vgr spr spr pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X152 rl4 lg4_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+X153 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X154 on5 ctle_peak1 on5_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X155 lzn0_s0 lf_zero0 VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X156 lg1_n ena lg1_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X157 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X158 dv16 VSS VSS ppolyf_u_1k r_width=1u r_length=10u
+X159 sp sp_rl4_r0 VSS ppolyf_u_1k r_width=2u r_length=4.74u
+X160 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X161 dv8 dv9 VSS ppolyf_u_1k r_width=1u r_length=10u
+X162 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X163 lzn0 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X164 ena_b bypb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X165 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X166 n10 a10 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X167 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X168 cn VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X169 byp_bb wire_ctle_bypass VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X170 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X171 dv13 dv14 VSS ppolyf_u_1k r_width=1u r_length=10u
 X172 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X173 byp_bb wire_ctle_bypass VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X174 lg0_n on0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X175 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X176 on4_s0 ctle_peak2 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X177 sp_rl6_r0 sp_rl6_r1 VSS ppolyf_u_1k r_width=2u r_length=6u
-X178 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X179 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X180 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X181 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X182 CTLE_P RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X183 ena_b bypb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X184 lg2_n_s0 on2 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X185 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X186 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X187 byp_q byp_bb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X188 ena ena_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X189 on2_s0 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X190 rl0 lg0_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=10.56p pd=48.88u as=10.56p ps=48.88u w=24u l=0.28u
-X191 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X192 sp_rl3_r0 rl3 VSS ppolyf_u_1k r_width=2u r_length=3.35u
-X193 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X194 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X195 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X196 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X197 on0 ctle_peak2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X198 CTLE_N RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-D5 VSS ena_b diode_nd2ps_03v3 pj=2.4u area=0.36p
-X199 on5 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X200 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X201 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X202 lg6_n on6 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X203 clamp_s0 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X204 lg4_n on4 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X205 lzn0 ena lzn0_s0 VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X206 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X207 byp_q byp_bb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X208 on0 ctle_peak1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X209 lg6_n_s0 on6 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X210 lz1a lzn1 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X211 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X212 lzn2 ena lzn2_s0 VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X213 CTLE_P RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X214 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X215 VSS lz1b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X216 lg1_n ena lg1_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X217 on6_s1 ctle_peak1 on6_s0 VSS nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
-X218 rl1 lg1_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X219 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X220 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X221 sp sp_rl6_r0 VSS ppolyf_u_1k r_width=2u r_length=6u
-X222 CTLE_P RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X223 lzn0 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X224 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
-X225 on0 ctle_peak0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X226 CTLE_N RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X227 lg1_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X228 on6 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X229 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X230 lg0_n ena lg0_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X231 lzn1 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X232 on5 ctle_peak1 on5_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X233 on4 r10 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X234 on3 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X235 CTLE_N RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
-X236 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-D6 VSS on6 diode_nd2ps_03v3 pj=2.4u area=0.36p
-X237 CTLE_N_rl ena VSS VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
-X238 CTLE_N clamp VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X239 o10 ctle_peak0 o10_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X240 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X241 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X173 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X174 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X175 on5 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X176 sp rl2 VSS ppolyf_u_1k r_width=2u r_length=4.86u
+X177 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X178 ena_b ctle_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X179 on4_s0 ctle_peak2 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X180 nbias ena IBIAS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X181 lz2a lzn2 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X182 pref nbias VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X183 o10 ctle_peak1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X184 sp rl1 VSS ppolyf_u_1k r_width=2u r_length=3.48u
+X185 rl1 lg1_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X186 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X187 cp RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X188 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X189 fbias ena_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X190 cn RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X191 rl6 lg6_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
+X192 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X193 slr fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X194 lg5_n_s0 on5 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X195 lz1a lzn1 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X196 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X197 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X198 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X199 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X200 VDD_WIRE_SW cp CTLE_P CTLE_P nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X201 lz0b lzn0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X202 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X203 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X204 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X205 lz1a lzn1 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X206 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X207 lg2_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X208 on4 r10 on4_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X209 CTLE_N cn VDD_WIRE_SW CTLE_N nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X210 ena_b_s0 ctle_en VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X211 sp sp_rl3_r0 VSS ppolyf_u_1k r_width=2u r_length=3.35u
+X212 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X213 dv4 dv5 VSS ppolyf_u_1k r_width=1u r_length=10u
+X214 lg5_n on5 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X215 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X216 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X217 atb_ctle_pbias na VSS VSS nfet_03v3 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=1u
+X218 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X219 cp ena_b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X220 cn VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X221 nb vref otail VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X222 lg3_n_s0 on3 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X223 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X224 sp_rl3_r0 rl3 VSS ppolyf_u_1k r_width=2u r_length=3.35u
+X225 sp_rl4_r0 rl4 VSS ppolyf_u_1k r_width=2u r_length=4.74u
+D2 VSS lf_zero1 diode_nd2ps_03v3 pj=4.6u area=1.3225p
+X226 sp atb_ctle_src VSS ppolyf_u_1k r_width=1u r_length=4.1u
+X227 rl3 lg3_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X228 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X229 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X230 dv1 dv2 VSS ppolyf_u_1k r_width=1u r_length=10u
+X231 dv11 dv12 VSS ppolyf_u_1k r_width=1u r_length=10u
+X232 lg4_n_s0 on4 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X233 fbias atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X234 cp RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X235 rl2 lg2_n atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X236 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X237 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X238 bypb wire_ctle_bypass VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X239 sp_rl6_r0 sp_rl6_r1 VSS ppolyf_u_1k r_width=2u r_length=6u
+X240 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+D3 VSS ena_b diode_nd2ps_03v3 pj=2.4u area=0.36p
+X241 sp_rl6_r1 rl6 VSS ppolyf_u_1k r_width=2u r_length=6u
 X242 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X243 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X244 VSS lz1b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X245 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X246 VSS lz2a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
-X247 lg5_n ena lg5_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X248 sp atb_ctle_src VSS ppolyf_u_1k r_width=1u r_length=4.1u
-X249 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X250 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X251 r10 o10 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X252 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X253 on1_s0 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-D7 VSS lf_zero2 diode_nd2ps_03v3 pj=4.6u area=1.3225p
-X254 on0 ctle_peak0 on0_s1 VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
-X255 lg3_n ena lg3_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X256 lg2_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X257 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X258 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X259 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-C0 ena_b on3 0
-C1 lg2_n rl3 1.98757f
-C2 ena_b ena_b_s0 0.51819f
-C3 RX_P ctle_peak2 0.07622f
-C4 RX_P sp 5.34541f
-C5 on6_s0 lg1_n 0
-C6 VDD_WIRE_SW sp_rl6_r1 1.02879f
-C7 RX_N sp_rl4_r0 0.03975f
-C8 lg2_n sp 0.04881f
-C9 lg2_n ctle_peak2 0.07227f
-C10 a10_s0 a10 0.28462f
-C11 on0_s1 VDD_WIRE_SW 2.68316f
-C12 VDD_WIRE_SW lg4_n_s0 0.01267f
-C13 ctle_peak1 lzn2 0.06547f
-C14 clamp_s0 lg6_n 0.04997f
-C15 CTLE_N clamp 0.97834f
-C16 lf_zero2 byp_q 0.03557f
-C17 on2 lg2_n 0.5058f
-C18 clamp_s0 rl5 0
-C19 lg5_n lg6_n 86.1287f
-C20 ctle_peak0 on1_s0 0.00121f
-C21 CTLE_N ctle_peak1 0.14679f
-C22 lz0b sp_rl4_r0 0.05081f
-C23 VDD_WIRE_SW ena 22.8745f
-C24 sp_rl6_r1 ctle_peak1 0.06547f
-C25 rl1 lg0_n 0.0015f
-C26 on3 lg6_n_s0 0.89903f
-C27 lf_zero2 CTLE_P 0.09036f
-C28 ctle_en IBIAS 0.05456f
-C29 lz2b sp_rl5_r0 0.07622f
-C30 lg5_n rl5 0.55359f
-C31 on0_s1 ctle_peak1 0.32105f
-C32 clamp_s0 RX_P 0.03975f
-C33 sp_rl3_r0 lzn1 0.05531f
-C34 clamp_s0 lg2_n 0
-C35 VDD_WIRE_SW lg2_n_s0 0.93889f
-C36 on4 lg1_n 0.03439f
-C37 lzn0 nbias 0.62441f
-C38 atb_ctle_src sp_rl4_r0 0.10218f
-C39 lg5_n RX_P 0.03174f
-C40 ena clamp 2.82207f
-C41 sp_rl3_r0 lg0_n 0.08527f
-C42 lg5_n lg2_n 0.18035f
-C43 lg6_n rl5 0.20327f
-C44 lz2b sp 0.73781f
-C45 ctle_peak1 ena 0.60956f
-C46 VDD_WIRE_SW lzn1_s0 0.00912f
-C47 lz2b ctle_peak2 0.07622f
-C48 lg4_n VDD_WIRE_SW 4.85028f
-C49 lf_zero0 sp_rl4_r0 0.06819f
-C50 VDD_WIRE_SW wire_ctle_bypass 3.54418f
-C51 ctle_peak1 lg2_n_s0 0.20253f
-C52 lg6_n RX_P 0.03174f
-C53 lzn0_s0 lzn0 0.71616f
-C54 ctle_peak0 ena_b_s0 0
-C55 ctle_peak0 on3 0.06964f
-C56 lg6_n lg2_n 0.04917f
-C57 lz1b sp_rl4_r0 0.07622f
-C58 on2_s0 VDD_WIRE_SW 2.44304f
-C59 on6_s0 ena 0
-C60 VDD_WIRE_SW lg3_n 4.88547f
-C61 wire_ctle_bypass clamp 0.59769f
-C62 atb_ctle_pbias sp_rl4_r0 0.22358f
-C63 lg4_n ctle_peak1 0.0598f
-C64 ctle_peak1 wire_ctle_bypass 0.07999f
-C65 on6_s0 lg2_n_s0 0
-C66 CTLE_P_rl CTLE_P 1.89137f
-C67 ctle_peak0 lz1a 0.11096f
-C68 nbias sp_rl6_r1 0.28344f
-C69 sp_rl3_r0 lz2a 0.07622f
-C70 on1 on1_s0 0.71622f
-C71 on1_s0 ctle_peak2 0.35318f
-C72 RX_P lg2_n 0.1478f
-C73 on4 lg4_n_s0 0.42577f
-C74 lf_zero2 ctle_peak0 0
-C75 lg5_n lz2b 0
-C76 on2_s0 ctle_peak1 0
-C77 ctle_peak1 lg3_n 0.05531f
-C78 RX_N lg0_n 0.26332f
-C79 on2 on1_s0 0.35723f
-C80 ctle_peak0 lz0a 0.08196f
-C81 lzn0 lzn2 0.27002f
-C82 on4 ena 0.30454f
-C83 lf_zero2 byp_bb 0.02541f
-C84 clamp CTLE_N_rl 0.10774f
-C85 lz0b lzn1 0.07268f
-C86 lz2b lg6_n 0.01607f
-C87 lzn0_s0 sp_rl6_r1 0
-C88 nbias ena 0.60303f
-C89 on4 lg2_n_s0 0.10059f
-C90 o10_s0 on3 0
-C91 CTLE_N lg1_n 0.11889f
-C92 sp_rl4_r0 CTLE_P 0.03975f
-C93 lzn0 sp_rl6_r1 0.08825f
-C94 ena_b sp_rl4_r0 0.03785f
-C95 atb_ctle_src lzn1 0.901f
-C96 lg1_n sp_rl6_r1 0.03473f
-C97 lg4_n on4 0.41225f
-C98 lz1a sp_rl5_r0 0.08639f
-C99 ctle_peak2 ena_b_s0 0
-C100 on1 on3 0.02644f
-C101 on3 ctle_peak2 1.30659f
-C102 lzn0_s0 ena 0.64625f
-C103 lf_zero1 sp_rl3_r0 0.03557f
-C104 lg0_n atb_ctle_src 5.93051f
-C105 VDD_WIRE_SW rl4 1.93159f
-C106 on4 wire_ctle_bypass 0.09261f
-C107 lf_zero2 sp_rl5_r0 0.02541f
-C108 lf_zero0 lzn1 0.09917f
-C109 on2 on3 17.2603f
-C110 VDD_WIRE_SW on6 6.24571f
-C111 on4 lg3_n 0.15141f
-C112 lzn0 ena 1.63121f
-C113 lf_zero0 lg0_n 0.0299f
-C114 lz1a sp 2.11964f
-C115 sp_rl6_r1 lzn2 0.08412f
-C116 lz1b lzn1 1.24208f
-C117 lf_zero2 rl3 0.06683f
-C118 lz0a sp_rl5_r0 0.06899f
-C119 lg1_n ena 2.30163f
-C120 sp_rl4_r0 lg6_n_s0 0.04543f
-C121 lz1a ctle_peak2 0.08299f
-C122 lf_zero2 sp 0.28856f
-C123 lf_zero2 ctle_peak2 0.00195f
-C124 VDD_WIRE_SW rl0 4.71f
-C125 clamp_s0 ena_b_s0 0
-C126 atb_ctle_pbias lzn1 0.06968f
-C127 lz0b lz2a 1.24927f
-C128 CTLE_N sp_rl6_r1 0.03174f
-C129 lg1_n lg2_n_s0 6.83941f
-C130 ctle_peak1 on6 0.60517f
-C131 atb_ctle_pbias lg0_n 0.0299f
-C132 lzn0 lzn1_s0 0
-C133 lz0a sp 1.04078f
-C134 lg5_n on3 0.03496f
-C135 lz0a ctle_peak2 0.06331f
-C136 lzn2 ena 0.89831f
-C137 clamp_s0 rl6 0.00161f
-C138 sp_rl3_r0 ctle_en 0.08596f
-C139 lg4_n lg1_n 0.02572f
-C140 lzn0 wire_ctle_bypass 0.13893f
-C141 atb_ctle_src lz2a 0.77714f
-C142 lg1_n wire_ctle_bypass 0.08478f
-C143 on6_s0 on6 0.26268f
-C144 lg5_n rl6 0.0015f
-C145 CTLE_N ena 0.09339f
-C146 lf_zero1 RX_N 0.05081f
-C147 ctle_peak0 sp_rl4_r0 0.07448f
-C148 lf_zero2 clamp_s0 0.03217f
-C149 wire_ctle_bypass a10 0
-C150 on0_s0 on0 0.26062f
-C151 on0 lg0_n 0.60847f
-C152 lf_zero0 lz2a 0.1174f
-C153 lg5_n lz1a 0
-C154 lg1_n lg3_n 0.03227f
-C155 sp_rl6_r1 ena 0.3091f
-C156 lf_zero2 lg5_n 0.02541f
-C157 on2_s0 a10 0
-C158 ena lg4_n_s0 0.62843f
-C159 lzn2 lzn1_s0 0.35723f
-C160 lg0_n on5 0.04336f
-C161 lzn2 wire_ctle_bypass 0.10277f
-C162 lz1b lz2a 43.6765f
-C163 lg6_n rl6 0.62681f
-C164 on0_s0 byp_q 0
-C165 lf_zero1 lz0b 0.05212f
-C166 lg0_n byp_q 0
-C167 lzn2_s0 VDD_WIRE_SW 0.00912f
-C168 IBIAS VDD_WIRE_SW 38.2812f
-C169 lg6_n lz1a 3.09376f
-C170 CTLE_N lg4_n 0.03174f
-C171 lg5_n lz0a 0.00106f
-C172 rl5 rl6 0
-C173 atb_ctle_pbias lz2a 0.10059f
-C174 ctle_en n10 0.11216f
-C175 lg2_n on3 0.14212f
-C176 lg0_n CTLE_P 0.24411f
-C177 lg0_n ena_b 10.2439f
-C178 lf_zero2 lg6_n 0.02541f
-C179 CTLE_N wire_ctle_bypass 32.6792f
-C180 lg4_n sp_rl6_r1 0.07258f
-C181 on4 on6 0.1403f
-C182 lf_zero1 atb_ctle_src 0.01278f
-C183 sp_rl6_r1 wire_ctle_bypass 3.37412f
-C184 lg4_n lg4_n_s0 0.51819f
-C185 ena lg2_n_s0 1.07654f
-C186 CTLE_N lg3_n 0.03174f
-C187 RX_N ctle_en 9.28881f
-C188 lg6_n lz0a 1.76178f
-C189 sp_rl4_r0 sp_rl5_r0 88.9369f
-C190 sp_rl6_r1 lg3_n 0.07258f
-C191 IBIAS ctle_peak1 0.03557f
-C192 lf_zero1 lf_zero0 89.66779f
-C193 ena lzn1_s0 0.35242f
-C194 lg4_n ena 2.60246f
-C195 lg3_n lg4_n_s0 0
-C196 lf_zero2 RX_P 0.07622f
-C197 lg0_n lg6_n_s0 0
-C198 lf_zero2 lg2_n 0.03341f
-C199 ena wire_ctle_bypass 0.47767f
-C200 sp_rl4_r0 rl3 2.81184f
-C201 lf_zero1 lz1b 0.15857f
-C202 lz0b ctle_en 0.08811f
-C203 lg4_n lg2_n_s0 0.05806f
-C204 CTLE_N CTLE_N_rl 2.01154f
-C205 sp_rl4_r0 sp 1.02904f
-C206 sp_rl4_r0 ctle_peak2 0.05882f
-C207 lf_zero1 atb_ctle_pbias 0.11959f
-C208 wire_ctle_bypass lg2_n_s0 0.09261f
-C209 ena lg3_n 7.51906f
-C210 lg2_n lz0a 0
-C211 lzn0 on6 1.20163f
-C212 lg1_n on6 0
-C213 lg3_n lg2_n_s0 4.06538f
-C214 ctle_peak0 lzn1 0.07396f
-C215 VDD_WIRE_SW lg0_n_s0 0.0073f
-C216 lg4_n wire_ctle_bypass 0.13448f
-C217 on0_s0 ctle_peak0 0
-C218 ctle_peak0 lg0_n 0.17549f
-C219 lz2b lz1a 0.27468f
-C220 ena CTLE_N_rl 1.03446f
-C221 lg1_n rl0 0.00212f
-C222 lg4_n lg3_n 92.7179f
-C223 clamp_s0 sp_rl4_r0 0.0449f
-C224 lf_zero2 lz2b 0.17756f
-C225 lg3_n wire_ctle_bypass 0.12999f
-C226 ctle_en lz1b 0.13217f
-C227 IBIAS nbias 0.45725f
-C228 ctle_en bypb 0.14747f
-C229 lg5_n sp_rl4_r0 0.03486f
-C230 on0_s0 byp_bb 0
-C231 lf_zero1 byp_q 0.03557f
-C232 lg0_n byp_bb 0
-C233 VDD_WIRE_SW on4_s0 0.00981f
-C234 o10 VDD_WIRE_SW 3.06537f
-C235 sp_rl6_r1 rl4 0.07302f
-C236 lz2b lz0a 0.11454f
-C237 lg1_n_s0 VDD_WIRE_SW 0.0072f
-C238 lf_zero1 CTLE_P 0.08521f
-C239 sp_rl6_r1 on6 0.05552f
-C240 lg6_n sp_rl4_r0 0.19845f
-C241 lg3_n_s0 VDD_WIRE_SW 0.00755f
-C242 lg4_n_s0 on6 0.10281f
-C243 CTLE_N rl0 0.0034f
-C244 sp_rl5_r0 lzn1 0.05531f
-C245 rl1 rl2 0
-C246 ctle_peak1 on4_s0 0
-C247 o10 ctle_peak1 0.6722f
-C248 ena rl4 0
-C249 ctle_en on0 0.25441f
-C250 ctle_peak0 lz2a 0.10419f
-C251 lg0_n sp_rl5_r0 0.03557f
-C252 ena on6 0.58409f
-C253 IBIAS lzn0 0.19393f
-C254 IBIAS lg1_n 0.04107f
-C255 ctle_en on5 0.14683f
-C256 RX_P sp_rl4_r0 0.0399f
-C257 sp_rl3_r0 rl2 0.11259f
-C258 lzn1 ctle_peak2 0.05531f
-C259 lzn1 sp 0.85693f
-C260 lg2_n sp_rl4_r0 0.03341f
-C261 lg0_n rl3 0.04646f
-C262 ctle_en byp_q 0.04387f
-C263 rl1 VDD_WIRE_SW 3.3994f
-C264 on6 lg2_n_s0 0.09802f
-C265 on0_s0 ctle_peak2 0.36998f
-C266 lg0_n sp 0.08818f
-C267 lg4_n rl4 0.61775f
-C268 on1 lg0_n 0.14608f
-C269 lg0_n ctle_peak2 0.16758f
-C270 ctle_en CTLE_P 25.8337f
-C271 ctle_en ena_b 0.6705f
-C272 wire_ctle_bypass rl4 0.10002f
-C273 lzn2_s0 lzn2 0.72136f
-C274 lg4_n on6 0.19104f
-C275 on2 lg0_n 0.16899f
-C276 IBIAS lzn2 0.09679f
-C277 sp_rl3_r0 VDD_WIRE_SW 0.81928f
-C278 wire_ctle_bypass on6 0.15927f
-C279 r10 on4_s0 0.34893f
-C280 o10 r10 0.51679f
-C281 lg3_n rl4 0.0015f
-C282 lf_zero1 ctle_peak0 0.00131f
-C283 sp_rl5_r0 lz2a 0.07622f
-C284 lg3_n on6 0.18842f
-C285 IBIAS sp_rl6_r1 17.6514f
-C286 o10 on4 0.70387f
-C287 clamp_s0 lg0_n 0.00106f
-C288 ctle_en lg6_n_s0 0.09261f
-C289 on4 on4_s0 0.59452f
-C290 lz2b sp_rl4_r0 0.07622f
-C291 sp_rl3_r0 ctle_peak1 0.06098f
-C292 sp_rl6_r0 VDD_WIRE_SW 0.0032f
-C293 lg5_n lg0_n 0.03571f
-C294 lf_zero2 lz1a 0.83068f
-C295 lf_zero1 byp_bb 0.02541f
-C296 sp lz2a 4.10986f
-C297 lg3_n_s0 on4 0.07714f
-C298 lz2a ctle_peak2 0.07622f
-C299 lzn2_s0 ena 0.25457f
-C300 lg1_n lg0_n_s0 0.3462f
-C301 VDD_WIRE_SW n10 2.78901f
-C302 IBIAS ena 1.1797f
-C303 lz1a lz0a 0.12065f
-C304 lg6_n lg0_n 0.04907f
-C305 lf_zero2 lz0a 1.57802f
-C306 IBIAS lg2_n_s0 0.00417f
-C307 ctle_en ctle_peak0 2.82973f
-C308 RX_N VDD_WIRE_SW 6.20923f
-C309 lf_zero1 sp_rl5_r0 0.02541f
-C310 ctle_peak1 n10 0.38233f
-C311 lg4_n IBIAS 0.04107f
-C312 atb_ctle_src rl2 1.30087f
-C313 lf_zero1 rl3 0.06683f
-C314 lg1_n_s0 lg1_n 0.51819f
-C315 IBIAS wire_ctle_bypass 0.05422f
-C316 ctle_en byp_bb 0.03288f
-C317 RX_P lg0_n 0.12757f
-C318 lz0b VDD_WIRE_SW 2.64249f
-C319 lg2_n lg0_n 0.08412f
-C320 lg5_n lz2a 0
-C321 lf_zero1 sp 0.29577f
-C322 a10_s0 n10 0.09568f
-C323 lf_zero1 ctle_peak2 0.00321f
-C324 RX_N ctle_peak1 0.05081f
-C325 IBIAS lg3_n 0.04107f
-C326 sp_rl3_r0 nbias 0.17988f
-C327 atb_ctle_src VDD_WIRE_SW 0.22755p
-C328 lg6_n lz2a 0.01902f
-C329 lz0b ctle_peak1 0.05081f
-C330 ena lg0_n_s0 0.72859f
-C331 ctle_en sp_rl5_r0 0.08029f
-C332 lf_zero0 VDD_WIRE_SW 2.40813f
-C333 rl1 lg1_n 0.60181f
-C334 lf_zero1 clamp_s0 0.03217f
-C335 lz2b lzn1 12.7358f
-C336 atb_ctle_src clamp 0
-C337 lg0_n_s0 lg2_n_s0 0.09293f
-C338 ctle_en rl3 0.0795f
-C339 atb_ctle_src ctle_peak1 0
-C340 lz1b VDD_WIRE_SW 5.00741f
-C341 on4 n10 0.04424f
-C342 lf_zero1 lg5_n 0.02541f
-C343 VDD_WIRE_SW bypb 3.86224f
-C344 ctle_en sp 0.42365f
-C345 sp_rl3_r0 lzn0 0.05137f
-C346 on1 ctle_en 0.09261f
-C347 ctle_en ctle_peak2 0.0839f
-C348 sp_rl3_r0 lg1_n 0.0751f
-C349 atb_ctle_pbias VDD_WIRE_SW 0.1778p
-C350 lz1a sp_rl4_r0 0.08639f
-C351 lf_zero0 ctle_peak1 0.00424f
-C352 on2 ctle_en 0.19765f
-C353 on6_s1 VDD_WIRE_SW 0.00905f
-C354 lzn0_s0 sp_rl6_r0 0
-C355 lf_zero2 sp_rl4_r0 0.03341f
-C356 lg1_n_s0 ena 0.62927f
-C357 lf_zero1 lg6_n 0.02541f
-C358 lz1b ctle_peak1 0.07622f
-C359 ctle_peak1 bypb 0.16569f
-C360 lg3_n_s0 ena 0.72662f
-C361 lg1_n_s0 lg2_n_s0 0.3462f
-C362 lz0a sp_rl4_r0 0.06899f
-C363 sp_rl3_r0 lzn2 0.06547f
-C364 on0 VDD_WIRE_SW 4.16876f
-C365 sp_rl6_r0 lzn0 0.05828f
-C366 atb_ctle_pbias ctle_peak1 0.00142f
-C367 clamp_s0 ctle_en 3.04543f
-C368 on5_s0 VDD_WIRE_SW 0.00981f
-C369 IBIAS on6 0.0519f
-C370 on6_s1 ctle_peak1 0.24563f
-C371 VDD_WIRE_SW on5 4.67713f
-C372 lf_zero1 RX_P 0.07622f
-C373 lg5_n ctle_en 0.08478f
-C374 CTLE_N sp_rl3_r0 0.13983f
-C375 lz2b lz2a 50.2264f
-C376 lf_zero1 lg2_n 0.03341f
-C377 VDD_WIRE_SW byp_q 3.38992f
-C378 sp_rl3_r0 sp_rl6_r1 0.10288f
-C379 lg3_n_s0 lg4_n 0.3462f
-C380 n10 a10 1.17559f
-C381 VDD_WIRE_SW CTLE_P 5.73929f
-C382 ena_b VDD_WIRE_SW 4.35411f
-C383 on0 ctle_peak1 0.83724f
-C384 on6_s1 on6_s0 0.35826f
-C385 RX_N lg1_n 0.25883f
-C386 on5_s0 ctle_peak1 0.28544f
-C387 lg6_n ctle_en 0.08029f
-C388 ctle_peak1 on5 1.0186f
-C389 lf_zero0 nbias 0
-C390 lg3_n_s0 lg3_n 0.51819f
-C391 ctle_peak1 byp_q 0.10522f
-C392 clamp CTLE_P 1.02233f
-C393 sp_rl3_r0 ena 0.19636f
-C394 on0 on6_s0 0
-C395 sp_rl6_r0 sp_rl6_r1 0.75787f
-C396 lz0b lzn0 1.12634f
-C397 ctle_peak1 CTLE_P 0.08521f
-C398 ena_b ctle_peak1 0.06229f
-C399 lg0_n on3 0.0299f
-C400 on6_s0 on5 0
-C401 VDD_WIRE_SW lg6_n_s0 0.98926f
-C402 ctle_en RX_P 0.11771f
-C403 atb_ctle_pbias on4 0.00121f
-C404 ctle_en lg2_n 0.08381f
-C405 lf_zero1 lz2b 0.1706f
-C406 atb_ctle_pbias nbias 0.6904f
-C407 lf_zero0 lzn0_s0 0.646f
-C408 lz1a lzn1 1.32642f
-C409 atb_ctle_src lzn0 0.44086f
-C410 atb_ctle_src lg1_n 1.82416f
-C411 on6 lg0_n_s0 0
-C412 RX_N CTLE_N 5.15768f
-C413 lf_zero2 lzn1 0.06093f
-C414 sp_rl3_r0 wire_ctle_bypass 0.08596f
-C415 on5_s0 r10 0
-C416 RX_N sp_rl6_r1 0.04191f
-C417 lz0b lzn2 0.09188f
-C418 lf_zero0 lzn0 2.5013f
-C419 r10 on5 1.0588f
-C420 ctle_peak1 lg6_n_s0 0.05531f
-C421 on0 on4 0.02572f
-C422 lf_zero2 lg0_n 0.0299f
-C423 lf_zero0 lg1_n 0.02541f
-C424 lz0a lzn1 0.07675f
-C425 on5_s0 on4 0
-C426 lz1b lzn0 0.19492f
-C427 ctle_peak0 VDD_WIRE_SW 6.75037f
-C428 atb_ctle_src lzn2 1.6602f
-C429 on4 on5 21.2829f
-C430 lz0b sp_rl6_r1 0.06946f
-C431 atb_ctle_pbias lzn0 0.33785f
-C432 RX_N ena 0.03174f
-C433 atb_ctle_pbias lg1_n 0.02541f
-C434 lf_zero0 lzn2 0.12121f
-C435 CTLE_N atb_ctle_src 0.54052f
-C436 lz2b ctle_en 0.13217f
-C437 VDD_WIRE_SW lg5_n_s0 0.00135f
-C438 on6_s1 lg1_n 0
-C439 byp_bb VDD_WIRE_SW 6.30716f
-C440 ena_b nbias 0.62873f
-C441 atb_ctle_src sp_rl6_r1 0.18091f
-C442 wire_ctle_bypass n10 0.11216f
-C443 lg3_n_s0 on6 0.1034f
-C444 ctle_peak0 ctle_peak1 0.13793p
-C445 lz1b lzn2 0.2099f
-C446 lz0b ena 0.04197f
-C447 lz1a lz2a 0.26636f
-C448 lf_zero0 CTLE_N 0.14679f
-C449 RX_N lg4_n 0.03174f
-C450 lf_zero0 sp_rl6_r1 0.07601f
-C451 on2_s0 n10 0.25547f
-C452 lf_zero2 lz2a 0.43576f
-C453 on0 lg1_n 0.04878f
-C454 atb_ctle_pbias lzn2 0.08515f
-C455 ctle_peak0 a10_s0 0.95968f
-C456 RX_N wire_ctle_bypass 0.06369f
-C457 rl3 rl2 0.62425f
-C458 ctle_peak0 on6_s0 0
-C459 byp_bb ctle_peak1 0.17905f
-C460 on4 lg6_n_s0 0.62892f
-C461 atb_ctle_src ena 0.25965f
-C462 sp rl2 0.31105f
-C463 lz1b sp_rl6_r1 0.10419f
-C464 lz0a lz2a 0.11589f
-C465 lg1_n on5 0.04791f
-C466 VDD_WIRE_SW sp_rl5_r0 0.87989f
-C467 RX_N lg3_n 0.03174f
-C468 atb_ctle_pbias CTLE_N 0.33279f
-C469 lg1_n byp_q 0
-C470 lz0b lzn1_s0 0
-C471 lz0b lg4_n 0
-C472 atb_ctle_pbias sp_rl6_r1 0.31374f
-C473 lf_zero0 ena 3.15665f
-C474 ena_b lzn0 0.05691f
-C475 o10_s0 VDD_WIRE_SW 3.12652f
-C476 lz0b wire_ctle_bypass 0.08811f
-C477 a10 byp_q 0
-C478 ena_b lg1_n 0.0366f
-C479 lg1_n CTLE_P 0.23956f
-C480 VDD_WIRE_SW rl3 2.54641f
-C481 atb_ctle_pbias lg4_n_s0 0.00424f
-C482 ctle_peak0 r10 0
-C483 rl1 rl0 0
-C484 VDD_WIRE_SW sp 0.21835p
-C485 atb_ctle_src lzn1_s0 0
-C486 lg4_n atb_ctle_src 0.89227f
-C487 on1 VDD_WIRE_SW 3.05723f
-C488 VDD_WIRE_SW ctle_peak2 11.6266f
-C489 lz1b ena 0.12946f
-C490 lz0b lg3_n 0
-C491 sp_rl3_r0 on6 0.03968f
-C492 lf_zero1 lz1a 0.18209f
-C493 ctle_peak1 sp_rl5_r0 0.05531f
-C494 bypb ena 0.16569f
-C495 atb_ctle_src wire_ctle_bypass 0.29114f
-C496 lf_zero1 lf_zero2 91.8342f
-C497 sp_rl4_r0 lzn1 0.05531f
-C498 on2 VDD_WIRE_SW 3.96944f
-C499 atb_ctle_pbias ena 5.05331f
-C500 ctle_peak0 on4 0.18178f
-C501 o10_s0 ctle_peak1 0.59784f
-C502 lf_zero0 lg4_n 0.02541f
-C503 on0_s1 on0 0.79812f
-C504 ctle_peak1 rl3 0.06683f
-C505 atb_ctle_src lg3_n 0.91882f
-C506 sp_rl3_r0 rl0 0.09983f
-C507 on6_s1 ena 0
-C508 lzn0 lg6_n_s0 3.29383f
-C509 lg0_n sp_rl4_r0 0.03557f
-C510 lf_zero0 wire_ctle_bypass 0.03688f
-C511 lg1_n lg6_n_s0 0
-C512 CTLE_N byp_q 0.48753f
-C513 atb_ctle_pbias lg2_n_s0 0
-C514 lf_zero1 lz0a 0.09968f
-C515 ctle_peak1 sp 0.28677f
-C516 lz1b lzn1_s0 0
-C517 lg4_n lz1b 0
-C518 on1 ctle_peak1 1.1055f
-C519 ctle_peak1 ctle_peak2 0.1401p
-C520 ctle_en ena_b_s0 0.43257f
-C521 ctle_en on3 0.08811f
-C522 CTLE_N CTLE_P 6.8625f
-C523 on5 lg4_n_s0 0.07726f
-C524 on6_s1 lg2_n_s0 0
-C525 lf_zero0 lg3_n 0.02541f
-C526 clamp_s0 VDD_WIRE_SW 4.47818f
-C527 lz1b wire_ctle_bypass 0.13217f
-C528 sp_rl6_r1 CTLE_P 0.04191f
-C529 on0 ena 0.41322f
-C530 bypb wire_ctle_bypass 0.68531f
-C531 ena_b sp_rl6_r1 0.05483f
-C532 on2 ctle_peak1 0.54901f
-C533 atb_ctle_pbias lg4_n 0.02931f
-C534 on1 a10_s0 0
-C535 a10_s0 ctle_peak2 0.07669f
-C536 lg5_n VDD_WIRE_SW 4.80607f
-C537 atb_ctle_pbias wire_ctle_bypass 0.03557f
-C538 lz1b lg3_n 0
-C539 on1 on6_s0 0
-C540 on6_s0 ctle_peak2 0.29456f
-C541 on5 ena 0.39633f
-C542 on0 lg2_n_s0 6.63417f
-C543 ctle_en lz1a 0.13893f
-C544 on2 a10_s0 0.12144f
-C545 clamp_s0 clamp 0.78797f
-C546 ena byp_q 0.07292f
-C547 on2 on6_s0 0
-C548 ctle_peak0 lzn0 0.11096f
-C549 atb_ctle_pbias lg3_n 0.02989f
-C550 clamp_s0 ctle_peak1 0.07199f
-C551 on5 lg2_n_s0 0.11432f
-C552 ena CTLE_P 0.14537f
-C553 ctle_peak0 lg1_n 0.18752f
-C554 ena_b ena 39.63f
-C555 lg6_n VDD_WIRE_SW 4.73863f
-C556 byp_q lg2_n_s0 0
-C557 sp_rl6_r1 lg6_n_s0 0.06413f
-C558 nbias sp_rl5_r0 0.21048f
-C559 on0 wire_ctle_bypass 2.04544f
-C560 sp_rl4_r0 lz2a 0.07622f
-C561 ctle_peak0 a10 1.75349f
-C562 lg2_n rl2 0.6855f
-C563 lg5_n ctle_peak1 0.0598f
-C564 r10 ctle_peak2 0.13816f
-C565 ctle_en lz0a 0.10061f
-C566 o10_s0 on4 0.20148f
-C567 ena_b lg2_n_s0 0
-C568 rl5 VDD_WIRE_SW 1.53804f
-C569 lg4_n on5 0.15839f
-C570 sp_rl3_r0 IBIAS 0.15611f
-C571 lg6_n_s0 lg4_n_s0 0.10962f
-C572 byp_bb lg1_n 0
-C573 on5 wire_ctle_bypass 0.14683f
-C574 lg6_n clamp 0
-C575 on1 on4 0.02593f
-C576 on4 ctle_peak2 1.13835f
-C577 wire_ctle_bypass byp_q 0.042f
-C578 byp_bb a10 0
-C579 nbias sp 0.82894f
-C580 ctle_peak0 lzn2 0.08412f
-C581 lg4_n CTLE_P 0.03178f
-C582 RX_P VDD_WIRE_SW 47.5769f
-C583 lg4_n ena_b 0.03571f
-C584 lg6_n ctle_peak1 0.05531f
-C585 atb_ctle_src rl4 0.7139f
-C586 on5 lg3_n 0.13466f
-C587 lg6_n_s0 ena 1.19005f
-C588 lg2_n VDD_WIRE_SW 5.04387f
-C589 wire_ctle_bypass CTLE_P 9.40284f
-C590 ena_b wire_ctle_bypass 0.3336f
-C591 on2 on4 0.14243f
-C592 lg3_n byp_q 0.01383f
-C593 CTLE_N ctle_peak0 11.8849f
-C594 o10 on4_s0 0
-C595 lg6_n_s0 lg2_n_s0 0.05127f
-C596 ctle_peak0 sp_rl6_r1 0.08113f
-C597 lg3_n CTLE_P 0.03181f
-C598 ena_b lg3_n 0.04211f
-C599 lzn0 sp_rl5_r0 0.0511f
-C600 lg1_n sp_rl5_r0 0.02541f
-C601 on0_s1 ctle_peak0 0.32119f
-C602 lf_zero0 on6 0.04162f
-C603 atb_ctle_src rl0 2.49471f
-C604 lf_zero1 sp_rl4_r0 0.03341f
-C605 RX_P ctle_peak1 0.07622f
-C606 lg2_n ctle_peak1 0.05882f
-C607 lg4_n lg6_n_s0 0.15513f
-C608 CTLE_N byp_bb 0.57742f
-C609 lg6_n_s0 wire_ctle_bypass 0.09261f
-C610 lg1_n rl3 0.04424f
-C611 lzn0 sp 14.2632f
-C612 lg5_n on4 0.03475f
-C613 lzn0 ctle_peak2 0.08299f
-C614 lg1_n sp 0.07834f
-C615 CTLE_N_rl CTLE_P 0
-C616 ctle_peak0 ena 0.53655f
-C617 lg1_n ctle_peak2 0.1796f
-C618 RX_N IBIAS 0
-C619 on1 lg1_n 0.55686f
-C620 atb_ctle_pbias on6 0.05493f
-C621 lg2_n on6_s0 0.00383f
-C622 lzn2 sp_rl5_r0 0.06547f
-C623 lg6_n_s0 lg3_n 0.14975f
-C624 lz2b VDD_WIRE_SW 9.2371f
-C625 a10 ctle_peak2 0.45398f
-C626 on6_s1 on6 0.5032f
-C627 ctle_peak0 lg2_n_s0 0.17399f
-C628 on2 lg1_n 0.19066f
-C629 ena lg5_n_s0 0.53046f
-C630 byp_bb ena 0.00362f
-C631 CTLE_N sp_rl5_r0 0.03174f
-C632 on2 a10 0.28883f
-C633 lg6_n nbias 0
-C634 lz0b IBIAS 0.08213f
-C635 sp_rl6_r1 sp_rl5_r0 86.9091f
-C636 lzn2 sp 8.46541f
-C637 lzn1 lz2a 0.06612f
-C638 ctle_peak0 lg4_n 0.07546f
-C639 on0 on6 0.00217f
-C640 lzn2 ctle_peak2 0.06547f
-C641 ctle_en sp_rl4_r0 0.08381f
-C642 ctle_peak0 wire_ctle_bypass 18.9765f
-C643 byp_bb lg2_n_s0 0
-C644 CTLE_N rl3 0.18564f
-C645 clamp_s0 lg1_n 0
-C646 lz2b ctle_peak1 0.07622f
-C647 lzn2_s0 atb_ctle_src 0
-C648 sp_rl6_r1 rl3 0.12012f
-C649 on5 on6 16.0714f
-C650 CTLE_N sp 28.8533f
-C651 CTLE_N ctle_peak2 0.14679f
-C652 lg4_n lg5_n_s0 0
-C653 lg2_n on4 0.12998f
-C654 sp_rl6_r1 sp 0.67932f
-C655 ctle_peak0 lg3_n 0.07101f
-C656 lg5_n lg1_n 0.02561f
-C657 sp_rl6_r1 ctle_peak2 0.06547f
-C658 ena sp_rl5_r0 0.24444f
-C659 VDD_WIRE_SW on1_s0 2.62086f
-C660 byp_bb wire_ctle_bypass 0.58223f
-C661 on0_s1 ctle_peak2 0
-C662 lf_zero0 IBIAS 0.05066f
-C663 ena_b on6 0.0571f
-C664 lg6_n lzn0 1.12634f
-C665 lzn2_s0 lz1b 0
-C666 ena rl3 0.0483f
-C667 lg6_n lg1_n 0.03894f
-C668 IBIAS lz1b 0.1232f
-C669 on1 ena 0.18885f
-C670 ena sp 0.23941f
-C671 ena ctle_peak2 6.75284f
-C672 clamp_s0 CTLE_N 0.03858f
-C673 on1_s0 ctle_peak1 0.35295f
-C674 lf_zero1 lzn1 0.55735f
-C675 lg4_n sp_rl5_r0 0.07345f
-C676 atb_ctle_pbias IBIAS 0.04832f
-C677 clamp_s0 sp_rl6_r1 0.0449f
-C678 on2 ena 0.34905f
-C679 sp_rl5_r0 wire_ctle_bypass 0.1343f
-C680 rl1 sp_rl3_r0 0.09983f
-C681 lg5_n CTLE_N 0.03174f
-C682 lf_zero1 lg0_n 0.0299f
-C683 on1 lg2_n_s0 0.89877f
-C684 lg2_n_s0 ctle_peak2 0.17648f
-C685 lg6_n_s0 on6 0.57068f
-C686 lg5_n sp_rl6_r1 0.08248f
-C687 lg4_n rl3 0.04862f
-C688 RX_P lg1_n 0.12081f
-C689 sp_rl5_r0 lg3_n 0.06325f
-C690 VDD_WIRE_SW ena_b_s0 0.00187f
-C691 lg2_n lg1_n 85.2951f
-C692 VDD_WIRE_SW on3 2.57909f
-C693 on2 lg2_n_s0 0.84635f
-C694 lg5_n lg4_n_s0 0.3462f
-C695 wire_ctle_bypass rl3 0.12868f
-C696 lg4_n ctle_peak2 0.07319f
-C697 wire_ctle_bypass sp 0.41433f
-C698 CTLE_N lg6_n 0.03174f
-C699 on1 wire_ctle_bypass 0.09261f
-C700 wire_ctle_bypass ctle_peak2 0.0929f
-C701 clamp_s0 ena 0.11362p
-C702 lg3_n rl3 0.72469f
-C703 lg6_n sp_rl6_r1 0.2484f
-C704 on2 lg4_n 0.04797f
-C705 VDD_WIRE_SW rl6 1.30925f
-C706 clamp_s0 lg2_n_s0 0
-C707 lg5_n ena 2.2531f
-C708 on2 wire_ctle_bypass 0.19765f
-C709 lz1a VDD_WIRE_SW 5.63079f
-C710 on2_s0 ctle_peak2 0.25507f
-C711 lg3_n ctle_peak2 0.06874f
-C712 IBIAS byp_q 0.0553f
-C713 ctle_peak1 ena_b_s0 0
-C714 on3 ctle_peak1 0.05181f
-C715 ctle_en lzn1 0.09261f
-C716 rl5 sp_rl6_r1 0.24669f
-C717 ctle_peak0 on6 0.921f
-C718 lf_zero2 VDD_WIRE_SW 2.36799f
-C719 lg5_n lg2_n_s0 0.05746f
-C720 on2 on2_s0 0.72136f
-C721 on2 lg3_n 0.04338f
-C722 IBIAS ena_b 0.09225f
-C723 clamp rl6 0
-C724 clamp_s0 lg4_n 0.03615f
-C725 ctle_en lg0_n 0.08478f
-C726 CTLE_N RX_P 11.8049f
-C727 lf_zero1 lz2a 0.15857f
-C728 CTLE_N lg2_n 0.14589f
-C729 lg6_n ena 1.98416f
-C730 clamp_s0 wire_ctle_bypass 0.41618f
-C731 RX_P sp_rl6_r1 0.04219f
-C732 lz2b lzn0 23.1175f
-C733 lg2_n sp_rl6_r1 0.04274f
-C734 VDD_WIRE_SW lz0a 2.70429f
-C735 on6 lg5_n_s0 0.10281f
-C736 lz1a ctle_peak1 0.08299f
-C737 lg5_n lg4_n 94.1324f
-C738 lg5_n wire_ctle_bypass 0.13448f
-C739 rl5 ena 0
-C740 lf_zero2 ctle_peak1 0.00131f
-C741 clamp_s0 lg3_n 0.04923f
-C742 IBIAS lg6_n_s0 0.0452f
-C743 lg5_n lg3_n 0.21239f
-C744 RX_P ena 0.03174f
-C745 RX_N sp_rl3_r0 0.34009f
-C746 lg6_n lg4_n 0.08702f
-C747 lg2_n ena 7.07936f
-C748 lz0a ctle_peak1 0.06331f
-C749 sp_rl5_r0 rl4 0.24642f
-C750 lg6_n wire_ctle_bypass 0.15288f
-C751 on0 lg0_n_s0 0.60435f
-C752 lz2b lzn2 4.25184f
-C753 sp_rl5_r0 on6 0.04444f
-C754 rl5 lg4_n 0.0015f
-C755 lg2_n lg2_n_s0 4.65847f
-C756 rl5 wire_ctle_bypass 0.09985f
-C757 rl4 rl3 0
-C758 on4 on3 19.5325f
-C759 ctle_en lz2a 0.13217f
-C760 rl1 atb_ctle_src 1.70086f
-C761 lg6_n lg3_n 0.0805f
-C762 lz0b sp_rl3_r0 0.05081f
-C763 lz2b sp_rl6_r1 0.10419f
-C764 lg3_n_s0 atb_ctle_pbias 0
-C765 RX_P lg4_n 0.03174f
-C766 lg4_n lg2_n 0.18088f
-C767 RX_P wire_ctle_bypass 0.10846f
-C768 sp on6 2.91244f
-C769 lg2_n wire_ctle_bypass 0.08381f
-C770 on1 on6 0.00296f
-C771 on6 ctle_peak2 0.57702f
-C772 ctle_peak0 IBIAS 0.0449f
-C773 sp_rl3_r0 atb_ctle_src 0.9927f
-C774 CTLE_P_rl clamp 0.10131f
-C775 rl3 rl0 0.29811f
-C776 RX_P lg3_n 0.03174f
-C777 on2 on6 1.39671f
-C778 lg2_n lg3_n 27.9827f
-C779 on5 on4_s0 0.34664f
-C780 o10 on5 0.27125f
-C781 lz2b ena 0.24829f
-C782 sp rl0 0.40037f
-C783 lf_zero0 sp_rl3_r0 0.07037f
-C784 IBIAS byp_bb 0.0553f
-C785 clamp_s0 rl4 0
-C786 lg3_n_s0 on5 0.07726f
-C787 VDD_WIRE_SW sp_rl4_r0 0.77225f
-C788 sp_rl3_r0 lz1b 0.07622f
-C789 on3 lg1_n 0.03439f
-C790 lg5_n rl4 0
-C791 atb_ctle_pbias sp_rl3_r0 0.22578f
-C792 lz2b lzn1_s0 0
-C793 lg5_n on6 0.21177f
-C794 lf_zero0 sp_rl6_r0 0
-C795 lz2b wire_ctle_bypass 0.13217f
-C796 lz1a lzn0 0.18386f
-C797 IBIAS sp_rl5_r0 0.19453f
-C798 lg6_n rl4 0.29542f
-C799 lf_zero2 lzn0 0.05118f
-C800 sp_rl4_r0 ctle_peak1 0.05882f
-C801 lf_zero2 lg1_n 0.02541f
-C802 lg6_n on6 0.63003f
-C803 RX_N atb_ctle_src 7.40108f
-C804 rl5 rl4 0
-C805 IBIAS rl3 0.09815f
-C806 ctle_peak0 lg0_n_s0 0
-C807 lzn0 lz0a 1.00237f
-C808 IBIAS sp 0.50112f
-C809 IBIAS ctle_peak2 0.04897f
-C810 lg3_n_s0 lg6_n_s0 0.10496f
-C811 lz0a lg1_n 0
-C812 RX_N lf_zero0 0.05081f
-C813 lz1a lzn2 0.2102f
-C814 lz0b atb_ctle_src 1.20966f
-C815 on2 IBIAS 0.00266f
-C816 lf_zero2 lzn2 0.4883f
-C817 lg2_n on6 0.18189f
-C818 sp_rl3_r0 ena_b 0.0381f
-C819 sp_rl6_r1 rl6 0.30682f
-C820 sp_rl3_r0 CTLE_P 0.33568f
-C821 ctle_peak0 o10 1.32279f
-C822 lz0b lf_zero0 0.09204f
-C823 lz1a sp_rl6_r1 0.11436f
-C824 RX_N atb_ctle_pbias 0.06763f
-C825 lf_zero2 CTLE_N 0.14679f
-C826 lz0a lzn2 0.10198f
-C827 ena ena_b_s0 0.00212f
-C828 on3 ena 0.2249f
-C829 lf_zero2 sp_rl6_r1 0.02541f
-C830 clamp_s0 IBIAS 0.05123f
-C831 on0 n10 8.36588f
-C832 lg2_n rl0 0.53902f
-C833 lz0b lz1b 0.9377f
-C834 on3 lg2_n_s0 0.10054f
-C835 lf_zero0 atb_ctle_src 0.00293f
-C836 lg5_n IBIAS 0.04107f
-C837 ena rl6 0.01269f
-C838 lz0b atb_ctle_pbias 0.06573f
-C839 on5 n10 0.05567f
-C840 lz0a sp_rl6_r1 0.08764f
-C841 nbias sp_rl4_r0 0.18012f
-C842 VDD_WIRE_SW lzn1 5.78721f
-C843 sp_rl3_r0 lg6_n_s0 0.04532f
-C844 lz1a ena 0.14634f
-C845 lz1b atb_ctle_src 2.48956f
-C846 lg4_n on3 0.03464f
-C847 on0_s0 VDD_WIRE_SW 3.43299f
-C848 lf_zero2 ena 1.16415f
-C849 lg0_n VDD_WIRE_SW 5.03292f
-C850 wire_ctle_bypass ena_b_s0 0.11951f
-C851 on3 wire_ctle_bypass 0.08811f
-C852 lg6_n IBIAS 0.09231f
-C853 atb_ctle_pbias atb_ctle_src 0.13798p
-C854 on1 lg0_n_s0 0.07669f
-C855 RX_N byp_q 0.43404f
-C856 lf_zero0 lz1b 0.1174f
-C857 on3 lg3_n 0.45426f
-C858 lz0a ena 0.89777f
-C859 ctle_peak1 lzn1 0.05531f
-C860 on2 lg0_n_s0 0.09993f
-C861 lz1a lzn1_s0 0
-C862 RX_N CTLE_P 12.4348f
-C863 lg4_n lz1a 0
-C864 wire_ctle_bypass rl6 0.27314f
-C865 lf_zero0 atb_ctle_pbias 1.66436f
-C866 lz1a wire_ctle_bypass 0.13893f
-C867 on0_s0 ctle_peak1 0.37023f
-C868 lf_zero2 lzn1_s0 0
-C869 lg0_n ctle_peak1 0.20702f
-C870 lf_zero2 lg4_n 0.02541f
-C871 o10_s0 o10 0.45721f
-C872 CTLE_N CTLE_P_rl 0
-C873 lzn0 sp_rl4_r0 0.0512f
-C874 sp_rl3_r0 ctle_peak0 0.07664f
-C875 RX_P IBIAS 0.00159f
-C876 lf_zero2 wire_ctle_bypass 0.03626f
-C877 atb_ctle_pbias lz1b 0.09366f
-C878 lg1_n sp_rl4_r0 0.02541f
-C879 IBIAS lg2_n 0.06045f
-C880 ctle_peak2 on4_s0 0.38358f
-C881 o10 ctle_peak2 0.84812f
-C882 lz1a lg3_n 0
-C883 lz0a lzn1_s0 0
-C884 lg4_n lz0a 0
-C885 lg1_n_s0 on1 0.56745f
-C886 lf_zero2 lg3_n 0.02541f
-C887 lz0a wire_ctle_bypass 0.10061f
-C888 atb_ctle_src byp_q 0.06015f
-C889 VDD_WIRE_SW lz2a 9.5903f
-C890 lg1_n_s0 on2 0.09993f
-C891 atb_ctle_src CTLE_P 32.5294f
-C892 lz0a lg3_n 0
-C893 CTLE_P_rl ena 1.0841f
-C894 sp_rl4_r0 lzn2 0.06547f
-C895 on0 bypb 0.2112f
-C896 lf_zero0 byp_q 0.03557f
-C897 CTLE_N sp_rl4_r0 0.03975f
-C898 lf_zero0 ena_b 2.8113f
-C899 ctle_peak0 n10 0.2797f
-C900 lf_zero0 CTLE_P 0.08521f
-C901 rl1 rl3 0.38405f
-C902 ctle_peak1 lz2a 0.07622f
-C903 lz2b lzn2_s0 0
-C904 on0 on6_s1 0
-C905 bypb byp_q 1.92509f
-C906 sp_rl6_r1 sp_rl4_r0 0.14427f
-C907 rl1 sp 0.39011f
-C908 lz2b IBIAS 0.1232f
-C909 sp_rl3_r0 sp_rl5_r0 0.08262f
-C910 lg0_n on4 0.0299f
-C911 atb_ctle_pbias byp_q 0.03577f
-C912 RX_N ctle_peak0 0.06348f
-C913 ena_b bypb 1.14731f
-C914 CTLE_P_rl wire_ctle_bypass 0.00133f
-C915 on3 on6 0.13942f
-C916 sp_rl3_r0 rl3 0.8353f
-C917 atb_ctle_pbias CTLE_P 0.13773f
-C918 atb_ctle_pbias ena_b 0.05098f
-C919 lf_zero1 VDD_WIRE_SW 2.11624f
-C920 lg3_n_s0 lg5_n 0.10496f
-C921 sp_rl3_r0 sp 85.07729f
-C922 sp_rl3_r0 ctle_peak2 0.06098f
-C923 lf_zero0 lg6_n_s0 0.03579f
-C924 sp_rl4_r0 ena 0.22975f
-C925 on0 on5 0.0395f
-C926 RX_N byp_bb 0.52506f
-C927 sp_rl6_r0 sp_rl5_r0 0.00537f
-C928 lz0b ctle_peak0 0.06946f
-C929 on0 byp_q 0.11277f
-C930 on5_s0 on5 0.5216f
-C931 lzn0 lzn1 9.3607f
-C932 on0 ena_b 3.30319f
-C933 lf_zero1 ctle_peak1 0.00195f
-C934 atb_ctle_pbias lg6_n_s0 0.06079f
-C935 ctle_peak0 atb_ctle_src 0
-C936 lg4_n sp_rl4_r0 0.03521f
-C937 sp_rl6_r0 sp 0.31285f
-C938 lg0_n lg1_n 93.34779f
-C939 sp_rl4_r0 wire_ctle_bypass 0.13782f
-C940 byp_q CTLE_P 0.54663f
-C941 ena_b byp_q 0.00155f
-C942 RX_N sp_rl5_r0 0.03174f
-C943 lf_zero0 ctle_peak0 0.00248f
-C944 ctle_en VDD_WIRE_SW 2.21624f
-C945 on1 n10 0.91853f
-C946 n10 ctle_peak2 7.53433f
-C947 byp_bb atb_ctle_src 0.0388f
-C948 lg3_n_s0 lg2_n 0
-C949 sp_rl4_r0 lg3_n 0.08259f
-C950 lzn2 lzn1 32.2347f
-C951 RX_N rl3 0.36355f
-C952 ctle_peak0 lz1b 0.10419f
-C953 on2 n10 3.08757f
-C954 ctle_peak0 bypb 0.1717f
-C955 lz0b sp_rl5_r0 0.05081f
-C956 lf_zero0 byp_bb 0.02541f
-C957 RX_N ctle_peak2 0.05081f
-C958 RX_N sp 0.26949f
-C959 on5 lg6_n_s0 0.48691f
-C960 atb_ctle_pbias ctle_peak0 0
-C961 sp_rl3_r0 lg6_n 0.1041f
-C962 sp_rl6_r1 lzn1 0.07396f
-C963 ctle_en ctle_peak1 0.08496f
-C964 ctle_peak0 on6_s1 0.24563f
-C965 CTLE_N lg0_n 0.12614f
-C966 rl1 lg2_n 0.29542f
-C967 ena_b lg6_n_s0 0.05132f
-C968 atb_ctle_src sp_rl5_r0 0.13705f
-C969 byp_bb bypb 0.00424f
-C970 lzn0 lz2a 0.29904f
-C971 lg0_n sp_rl6_r1 0.0449f
-C972 lz0b sp 0.1695f
-C973 on0_s1 on0_s0 0.65531f
-C974 lz0b ctle_peak2 0.05081f
-C975 atb_ctle_pbias byp_bb 0.02541f
-C976 ctle_peak0 on0 1.23191f
-C977 atb_ctle_src rl3 1.82118f
-C978 IBIAS lz1a 0.13337f
-C979 sp_rl3_r0 RX_P 0.1413f
-C980 lf_zero0 sp_rl5_r0 0.06463f
-C981 lf_zero2 lzn2_s0 0.25466f
-C982 RX_N clamp_s0 0.03851f
-C983 ena lzn1 0.95201f
-C984 sp_rl3_r0 lg2_n 0.08964f
-C985 atb_ctle_src sp 10.1831f
-C986 atb_ctle_src ctle_peak2 0.0013f
-C987 ctle_peak0 on5 0.22998f
-C988 lg0_n ena 35.5106f
-C989 RX_N lg5_n 0.03174f
-C990 lz1b sp_rl5_r0 0.07622f
-C991 lf_zero0 rl3 0.06683f
-C992 ctle_peak0 byp_q 0.58693f
-C993 lzn2_s0 lz0a 0
-C994 lzn2 lz2a 1.91772f
-C995 on0 byp_bb 0.2352f
-C996 lf_zero0 sp 0.29646f
-C997 IBIAS lz0a 0.10031f
-C998 lf_zero0 ctle_peak2 95.08871f
-C999 atb_ctle_pbias sp_rl5_r0 0.24419f
-C1000 ctle_peak0 CTLE_P 0.10421f
-C1001 lg0_n lg2_n_s0 0.13982f
-C1002 ctle_peak0 ena_b 0.08302f
-C1003 on5 lg5_n_s0 0.37926f
-C1004 sp_rl4_r0 rl4 0.40933f
-C1005 lzn1 lzn1_s0 0.71622f
-C1006 lf_zero1 lzn0 0.05636f
-C1007 lz1b sp 0.40467f
-C1008 byp_bb byp_q 0.13229p
-C1009 lz0b lg5_n 0
-C1010 RX_N lg6_n 0.03174f
-C1011 ctle_en on4 0.09261f
-C1012 lz1b ctle_peak2 0.07622f
-C1013 sp_rl6_r1 lz2a 0.10419f
-C1014 sp_rl4_r0 on6 0.03882f
-C1015 wire_ctle_bypass lzn1 0.09261f
-C1016 atb_ctle_pbias rl3 0.06683f
-C1017 lf_zero1 lg1_n 0.02541f
-C1018 bypb ctle_peak2 0.16569f
-C1019 clamp_s0 atb_ctle_src 1.88494f
-C1020 lg4_n lg0_n 0.03578f
-C1021 byp_bb ena_b 0
-C1022 byp_bb CTLE_P 0.56058f
-C1023 atb_ctle_pbias sp 44.5613f
-C1024 lg0_n wire_ctle_bypass 0.08478f
-C1025 atb_ctle_pbias ctle_peak2 0.08929f
-C1026 lz2b sp_rl3_r0 0.07622f
-C1027 on1 on6_s1 0
-C1028 lg5_n atb_ctle_src 0.87154f
-C1029 clamp_s0 lf_zero0 0.03217f
-C1030 lz0b lg6_n 0.04144f
-C1031 on6_s1 ctle_peak2 0
-C1032 ctle_peak0 lg6_n_s0 0.07396f
-C1033 on2 atb_ctle_pbias 0
-C1034 lg0_n lg3_n 0.04222f
-C1035 RX_N RX_P 4.07974f
-C1036 RX_N lg2_n 0.3238f
-C1037 ena lz2a 0.2972f
-C1038 lf_zero1 lzn2 0.17695f
-C1039 on2 on6_s1 0
-C1040 lg5_n lf_zero0 0.02541f
-C1041 o10_s0 on5 0.11472f
-C1042 clamp_s0 bypb 2.0853f
-C1043 on1 on0 20.6692f
-C1044 on0 ctle_peak2 1.30449f
-C1045 lg6_n_s0 lg5_n_s0 0.35315f
-C1046 lg6_n atb_ctle_src 0.88204f
-C1047 sp_rl5_r0 CTLE_P 0.03174f
-C1048 ena_b sp_rl5_r0 0.04386f
-C1049 on5_s0 ctle_peak2 0.28562f
-C1050 lf_zero1 CTLE_N 0.14679f
-C1051 clamp_s0 atb_ctle_pbias 0.03217f
-C1052 lg5_n lz1b 0
-C1053 ctle_en lzn0 0.13893f
-C1054 on2 on0 0.28761f
-C1055 rl5 atb_ctle_src 0.51811f
-C1056 lz0b lg2_n 0
-C1057 on1 on5 0.04017f
-C1058 lf_zero1 sp_rl6_r1 0.02541f
-C1059 on5 ctle_peak2 0.9627f
-C1060 ctle_en lg1_n 0.08478f
-C1061 lf_zero0 lg6_n 1.7292f
-C1062 rl3 CTLE_P 0.34427f
-C1063 lzn1_s0 lz2a 0
-C1064 lg4_n lz2a 0
-C1065 lg5_n atb_ctle_pbias 0.02541f
-C1066 lg3_n_s0 on3 0.46995f
-C1067 byp_q ctle_peak2 0.12461f
-C1068 on2 on5 2.93172f
-C1069 wire_ctle_bypass lz2a 0.13217f
-C1070 sp CTLE_P 0.24975f
-C1071 ena_b sp 0.04427f
-C1072 ctle_peak2 CTLE_P 0.08521f
-C1073 ena_b ctle_peak2 0.0894f
-C1074 RX_P atb_ctle_src 0.2513f
-C1075 lg6_n lz1b 0.02328f
-C1076 lg2_n atb_ctle_src 1.75664f
-C1077 clamp_s0 on0 0.05262f
-C1078 lg6_n_s0 sp_rl5_r0 0.05144f
-C1079 on2 ena_b 0
-C1080 lf_zero1 ena 1.45011f
-C1081 IBIAS sp_rl4_r0 0.1574f
-C1082 atb_ctle_pbias lg6_n 0.07509f
-C1083 lf_zero0 RX_P 0.07622f
-C1084 ctle_en lzn2 0.10277f
-C1085 ctle_peak0 byp_bb 0.22347f
-C1086 lf_zero0 lg2_n 0.03341f
-C1087 clamp_s0 byp_q 0.10906p
-C1088 CTLE_N ctle_en 0.00124f
-C1089 lg6_n_s0 sp 0.04543f
-C1090 lg5_n on5 0.36459f
-C1091 VDD_WIRE_SW rl2 2.67442f
-C1092 lg6_n_s0 ctle_peak2 0.0687f
-C1093 clamp_s0 CTLE_P 0.03863f
-C1094 ctle_en sp_rl6_r1 0.10062f
-C1095 clamp_s0 ena_b 0.00304f
-C1096 lz0b lz2b 0.98274f
-C1097 lf_zero1 lzn1_s0 0.35252f
-C1098 lf_zero1 lg4_n 0.02541f
-C1099 on1_s0 n10 0
-C1100 atb_ctle_pbias RX_P 0.12191f
-C1101 lg0_n on6 0
-C1102 atb_ctle_pbias lg2_n 0.03398f
-C1103 on2 lg6_n_s0 3.33892f
-C1104 lg5_n CTLE_P 0.03174f
-C1105 lf_zero1 wire_ctle_bypass 0.03648f
-C1106 lg5_n ena_b 0.04201f
-C1107 ctle_peak0 sp_rl5_r0 0.07097f
-C1108 lg2_n on6_s1 0.00365f
-C1109 lz2b atb_ctle_src 4.45759f
-C1110 lf_zero1 lg3_n 0.02541f
-C1111 ctle_peak0 o10_s0 0.59804f
-C1112 lg0_n rl0 0.71497f
-C1113 ctle_en ena 0.48827f
-C1114 ctle_peak0 rl3 0.0795f
-C1115 lg6_n CTLE_P 0.03174f
-C1116 sp_rl3_r0 lz1a 0.08639f
-C1117 lf_zero0 lz2b 0.1174f
-C1118 lg6_n ena_b 1.71005f
-C1119 on1 ctle_peak0 0.20678f
-C1120 ctle_peak0 ctle_peak2 0.63984f
-C1121 ctle_peak0 sp 0.35539f
-C1122 VDD_WIRE_SW clamp 2.1849f
-C1123 lf_zero2 sp_rl3_r0 0.03557f
-C1124 ctle_en lg2_n_s0 0.09261f
-C1125 lg5_n lg6_n_s0 6.71196f
-C1126 lz2b lz1b 0.27073f
-C1127 VDD_WIRE_SW ctle_peak1 9.11509f
-C1128 lg2_n on5 0.13351f
-C1129 RX_P byp_q 0.52911f
-C1130 on2 ctle_peak0 0.43441f
-C1131 lg2_n byp_q 0
-C1132 on3 n10 0.03842f
-C1133 ctle_en lg4_n 0.08478f
-C1134 sp_rl3_r0 lz0a 0.06899f
-C1135 RX_P CTLE_P 4.46787f
-C1136 byp_bb ctle_peak2 0.22209f
-C1137 lz2b atb_ctle_pbias 0.13131f
-C1138 ctle_en wire_ctle_bypass 20.4961f
-C1139 lg2_n CTLE_P 0.30452f
-C1140 a10_s0 VDD_WIRE_SW 0.01123f
-C1141 lg2_n ena_b 0.04244f
-C1142 lg6_n lg6_n_s0 4.3112f
-C1143 VDD_WIRE_SW on6_s0 0.01601f
-C1144 lzn2_s0 lzn1 0
-C1145 clamp_s0 ctle_peak0 0.99838f
-C1146 IBIAS lzn1 0.08663f
-C1147 ctle_en lg3_n 0.08029f
-C1148 sp_rl5_r0 rl3 0.10147f
-C1149 lg5_n ctle_peak0 0.07546f
-C1150 IBIAS lg0_n 0.05123f
-C1151 sp_rl5_r0 sp 0.96032f
-C1152 a10_s0 ctle_peak1 0.65338f
-C1153 clamp_s0 byp_bb 0.00382f
-C1154 sp_rl5_r0 ctle_peak2 0.05531f
-C1155 VDD_WIRE_SW r10 2.02578f
-C1156 lg2_n lg6_n_s0 0.13862f
-C1157 on6_s0 ctle_peak1 0.29471f
-C1158 lf_zero2 RX_N 0.05081f
-C1159 lg5_n lg5_n_s0 0.51819f
-C1160 o10_s0 ctle_peak2 0.09732f
-C1161 sp rl3 7.98226f
-C1162 rl3 ctle_peak2 0.06683f
-C1163 lg6_n ctle_peak0 0.07097f
-C1164 on4 VDD_WIRE_SW 4.61149f
-C1165 sp ctle_peak2 0.28677f
-C1166 lz0b lz1a 15.7453f
-C1167 VDD_WIRE_SW nbias 0.0117f
-C1168 on1 ctle_peak2 0.6845f
-C1169 lz0b lf_zero2 0.26865f
-C1170 clamp_s0 sp_rl5_r0 0.03557f
-C1171 atb_ctle_src rl6 0.42025f
-C1172 on1 on2 21.0154f
-C1173 on2 ctle_peak2 0.95148f
-C1174 on0 on1_s0 0
-C1175 lzn2_s0 lz2a 0
-C1176 RX_P ctle_peak0 0.09523f
-C1177 lz1a atb_ctle_src 1.08951f
-C1178 ctle_peak0 lg2_n 0.07448f
-C1179 lg1_n rl2 0.0015f
-C1180 lg5_n sp_rl5_r0 0.02579f
-C1181 IBIAS lz2a 0.1232f
-C1182 on4 ctle_peak1 0.1634f
-C1183 lz0b lz0a 23.7357f
-C1184 clamp_s0 rl3 0.05842f
-C1185 lf_zero2 atb_ctle_src 0.01465f
-C1186 bypb ena_b_s0 0.43251f
-C1187 clamp_s0 ctle_peak2 0.08109f
-C1188 lf_zero0 lz1a 0.1242f
-C1189 sp_rl3_r0 sp_rl4_r0 76.2592f
-C1190 atb_ctle_pbias on3 0
-C1191 lg5_n rl3 0.04919f
-C1192 RX_P byp_bb 0.54814f
-C1193 lg0_n lg0_n_s0 0.51819f
-C1194 lg2_n byp_bb 0
-C1195 atb_ctle_src lz0a 11.3958f
-C1196 lf_zero2 lf_zero0 0.04823f
-C1197 lzn0 VDD_WIRE_SW 5.34676f
-C1198 lg6_n sp_rl5_r0 0.20877f
-C1199 ctle_en on6 0.15927f
-C1200 lg5_n ctle_peak2 0.07319f
-C1201 lz1b lz1a 41.2152f
-C1202 VDD_WIRE_SW lg1_n 4.97947f
-C1203 VDD_WIRE_SW a10 5.21814f
-C1204 rl5 sp_rl5_r0 0.35456f
-C1205 lf_zero2 lz1b 0.19129f
-C1206 lf_zero0 lz0a 0.13005f
-C1207 lg5_n on2 0.04828f
-C1208 lg6_n rl3 2.6823f
-C1209 atb_ctle_pbias lz1a 0.13807f
-C1210 on0 ena_b_s0 0.34701f
-C1211 on0 on3 0.02593f
-C1212 lf_zero2 atb_ctle_pbias 88.7656f
-C1213 lg6_n sp 0.12316f
-C1214 lg6_n ctle_peak2 0.05531f
-C1215 on4 r10 0.57959f
-C1216 lzn0 ctle_peak1 0.08299f
-C1217 lz1b lz0a 0.11638f
-C1218 lz2b ctle_peak0 0.10419f
-C1219 RX_P sp_rl5_r0 0.03195f
-C1220 on3 on5 0.21033f
-C1221 VDD_WIRE_SW lzn2 7.83337f
-C1222 lg2_n sp_rl5_r0 0.03341f
-C1223 lg1_n ctle_peak1 0.22507f
-C1224 lg1_n_s0 lg0_n 0
-C1225 byp_q ena_b_s0 0
-C1226 clamp_s0 lg5_n 0.03585f
-C1227 ctle_peak1 a10 0.61428f
-C1228 atb_ctle_pbias lz0a 0.07033f
-C1229 RX_P rl3 0.18755f
-C1230 CTLE_N VDD_WIRE_SW 4.18156f
-C1231 ctle_peak0 VSS 23.0627f
-C1232 ctle_peak2 VSS 22.923f
-C1233 ctle_peak1 VSS 17.3953f
-C1234 IBIAS VSS 9.57995f
-C1235 ctle_en VSS 30.3983f
-C1236 lf_zero0 VSS 6.26685f
-C1237 lf_zero1 VSS 5.04074f
-C1238 lf_zero2 VSS 5.95994f
-C1239 atb_ctle_pbias VSS 26.3654f
-C1240 wire_ctle_bypass VSS 15.1396f
-C1241 RX_N VSS 33.3839f
-C1242 CTLE_N VSS 19.998f
-C1243 RX_P VSS 20.0321f
-C1244 CTLE_P VSS 14.7156f
-C1245 atb_ctle_src VSS 98.1613f
-C1246 VDD_WIRE_SW VSS 1.33128p
-C1247 on0_s1 VSS 0.3353f
-C1248 on0_s0 VSS 0.34699f
-C1249 ena_b_s0 VSS 2.3091f
-C1250 bypb VSS 4.01678f
-C1251 on2_s0 VSS 0.31473f
-C1252 a10 VSS 5.60052f
-C1253 a10_s0 VSS 3.10781f
-C1254 on1_s0 VSS 0.27854f
-C1255 on5_s0 VSS 2.04476f
-C1256 on4_s0 VSS 2.19924f
-C1257 r10 VSS 2.58179f
-C1258 o10 VSS 5.46325f
-C1259 o10_s0 VSS 0.40209f
-C1260 n10 VSS 7.55574f
-C1261 lg1_n_s0 VSS 2.86604f
-C1262 on1 VSS 6.15085f
-C1263 lg0_n_s0 VSS 3.12946f
-C1264 on0 VSS 12.2548f
-C1265 on6_s1 VSS 1.95472f
-C1266 on6_s0 VSS 2.40881f
-C1267 lg5_n_s0 VSS 2.69461f
-C1268 on5 VSS 8.89066f
-C1269 lg4_n_s0 VSS 2.94321f
-C1270 on4 VSS 5.60061f
-C1271 lg3_n_s0 VSS 3.21646f
-C1272 on3 VSS 4.0647f
-C1273 on2 VSS 13.85f
-C1274 lg2_n_s0 VSS 6.27379f
-C1275 lzn0_s0 VSS 3.61165f
-C1276 sp_rl6_r0 VSS 2.54422f
-C1277 ena_b VSS 9.96066f
-C1278 nbias VSS 8.16793f
-C1279 on6 VSS 11.6859f
-C1280 lg6_n_s0 VSS 6.40452f
-C1281 lzn2_s0 VSS 2.67366f
-C1282 lzn1_s0 VSS 2.81959f
-C1283 lzn0 VSS 13.0434f
-C1284 lz0b VSS 20.3892f
-C1285 lz0a VSS 21.1857f
-C1286 lz2b VSS 62.2077f
-C1287 lz2a VSS 61.3746f
-C1288 lzn2 VSS 13.8441f
-C1289 lz1b VSS 32.6391f
-C1290 lz1a VSS 33.9497f
-C1291 lzn1 VSS 6.60672f
-C1292 sp_rl3_r0 VSS 8.20426f
-C1293 lg2_n VSS 8.1073f
-C1294 rl2 VSS 1.32546f
-C1295 lg1_n VSS 7.16901f
-C1296 rl1 VSS 1.37946f
-C1297 lg0_n VSS 8.87532f
-C1298 rl0 VSS 1.49924f
-C1299 CTLE_N_rl VSS 10.1542f
-C1300 CTLE_P_rl VSS 10.1232f
-C1301 ena VSS 57.6229f
-C1302 clamp VSS 11.1212f
-C1303 clamp_s0 VSS 7.64367f
-C1304 lg6_n VSS 14.4697f
-C1305 rl6 VSS 1.46504f
-C1306 sp_rl6_r1 VSS 10.6205f
-C1307 lg5_n VSS 6.9324f
-C1308 rl5 VSS 1.51148f
-C1309 sp_rl5_r0 VSS 5.84941f
-C1310 lg4_n VSS 6.53184f
-C1311 rl4 VSS 1.54979f
-C1312 sp_rl4_r0 VSS 5.82388f
-C1313 rl3 VSS 5.11892f
-C1314 lg3_n VSS 7.30039f
-C1315 byp_bb VSS 37.2528f
-C1316 byp_q VSS 11.763f
-C1317 sp VSS 96.03471f
+X243 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X244 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X245 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X246 on4 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X247 sp_rl5_r0 rl5 VSS ppolyf_u_1k r_width=2u r_length=6.46u
+X248 lg3_n ena lg3_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X249 sp sp_rl5_r0 VSS ppolyf_u_1k r_width=2u r_length=6.46u
+X250 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X251 cpr VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X252 dv7 dv8 VSS ppolyf_u_1k r_width=1u r_length=10u
+X253 dv15 dv16 VSS ppolyf_u_1k r_width=1u r_length=10u
+X254 RX_P byp_bb CTLE_P VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
+X255 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X256 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X257 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X258 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X259 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X260 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X261 lg4_n ena lg4_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X262 r10 o10 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X263 fbias atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X264 cn VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X265 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X266 lzn0 ena lzn0_s0 VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X267 lzn1 ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X268 lz2a lzn2 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X269 on4 r10 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+D4 VSS lf_zero2 diode_nd2ps_03v3 pj=4.6u area=1.3225p
+X270 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X271 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X272 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X273 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X274 lg2_n on2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X275 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X276 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X277 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X278 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X279 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X280 dv3 dv4 VSS ppolyf_u_1k r_width=1u r_length=10u
+X281 lg6_n ena lg6_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X282 cp RX_N atb_ctle_src atb_ctle_src pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X283 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X284 lg3_n on3 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X285 on5_s0 ctle_peak2 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X286 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X287 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X288 lzn2_s0 lf_zero2 VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X289 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X290 lzn1 lf_zero1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X291 cn RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X292 lz2b lzn2 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X293 nb nb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X294 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X295 VSS lz2b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X296 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X297 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X298 CTLE_N cn VDD_WIRE_SW CTLE_N nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X299 na slr otail VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X300 lz0a lzn0 sp VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+D5 VSS ctle_peak0 diode_nd2ps_03v3 pj=2.4u area=0.36p
+X301 sp sp_rl6_r0 VSS ppolyf_u_1k r_width=2u r_length=6u
+X302 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X303 lz1b lzn1 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X304 dtop dv0 VSS ppolyf_u_1k r_width=1u r_length=10u
+X305 dv9 dv10 VSS ppolyf_u_1k r_width=1u r_length=10u
+D6 VSS ena_b diode_nd2ps_03v3 pj=2.4u area=0.36p
+X306 on6 ctle_peak0 on6_s1 VSS nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
+X307 lg5_n ena lg5_n_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X308 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X309 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X310 lg4_n on4 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X311 lg3_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X312 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X313 VDD_WIRE_SW cpr slr slr nfet_03v3 ad=1.4696p pd=7.56u as=0.8684p ps=3.86u w=3.34u l=0.28u
+X314 slr nbias VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X315 pref pref VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X316 CTLE_P cp VDD_WIRE_SW CTLE_P nfet_03v3 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=0.28u
+X317 nbias nbias VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X318 otail pref VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=1u
+X319 dv14 vref VSS ppolyf_u_1k r_width=1u r_length=10u
+X320 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X321 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X322 VDD_WIRE_SW cn CTLE_N CTLE_N nfet_03v3 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=0.28u
+X323 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X324 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X325 VSS lz0b VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X326 on5 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+D7 VSS ena_b diode_nd2ps_03v3 pj=2.4u area=0.36p
+X327 VSS lz1a VSS VSS nfet_03v3 ad=35.2p pd=0.16088m as=0 ps=0 w=80u l=6.2u
+X328 RX_N byp_bb CTLE_N VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
+X329 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X330 on6 ctle_peak2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X331 atb_ctle_pbias atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X332 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X333 cn RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X334 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X335 spr atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X336 on6_s0 ctle_peak2 VSS VSS nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
+X337 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X338 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X339 lzn2 lf_zero2 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X340 dtop ena_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X341 lzn1_s0 lf_zero1 VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X342 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X343 atb_ctle_src atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X344 sp atb_ctle_pbias VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
+X345 lz1b lzn1 atb_ctle_src VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X346 CTLE_P fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+D8 VSS wire_ctle_bypass diode_nd2ps_03v3 pj=6.32u area=2.4964p
+X347 lg0_n_s0 on0 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X348 cn RX_P sp sp pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X349 on6 ctle_peak1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X350 lg5_n ena VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X351 dv5 dv6 VSS ppolyf_u_1k r_width=1u r_length=10u
+X352 on0_s1 ctle_peak1 on0_s0 VDD_WIRE_SW pfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+X353 cp VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X354 cn VSS VSS ppolyf_u_1k r_width=1u r_length=3.6u
+X355 on6_s1 ctle_peak1 on6_s0 VSS nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
+X356 CTLE_N fbias VSS VSS nfet_03v3 ad=7.92p pd=36.88u as=7.92p ps=36.88u w=18u l=0.5u
+X357 on0 ctle_peak0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+C0 lzn1 sp_rl6_r1 0.06166f
+C1 lz2a lz1a 0.15344f
+C2 dv3 VDD_WIRE_SW 0.00211f
+C3 dv3 dv1 0
+C4 ctle_peak1 on6_s0 0.06004f
+C5 fbias CTLE_P 12.846f
+C6 cpr byp_bb 0.00206f
+C7 dv1 VDD_WIRE_SW 0.0022f
+C8 dv8 VDD_WIRE_SW 0.01021f
+C9 sp_rl5_r0 dv4 0
+C10 wire_ctle_bypass on4_s0 0
+C11 lf_zero0 CTLE_P 0.24617f
+C12 on6 on0 0.39289f
+C13 dv0 sp_rl5_r0 0
+C14 lg3_n pref 0.32119f
+C15 otail VDD_WIRE_SW 15.1797f
+C16 lzn2_s0 lf_zero2 0.23558f
+C17 dv11 dv12 0.09214f
+C18 on3 lg2_n_s0 0
+C19 lf_zero1 CTLE_P 0.24617f
+C20 on3 on2 19.9727f
+C21 VDD_WIRE_SW on6_s0 0.06992f
+C22 ena ena_b_s0 0.11678f
+C23 n10 on2 1.40657f
+C24 lz2a atb_ctle_src 3.01906f
+C25 wire_ctle_bypass byp_bb 0.48635f
+C26 ena_b ctle_peak2 0.12831f
+C27 lg2_n lz1a 0
+C28 cp w_35160_91192# 0.00495f
+C29 lz1a lz0a 0.00882f
+C30 on5 on5_s0 1.08306f
+C31 IBIAS lz1a 0.09877f
+C32 on3 on1_s0 0
+C33 ctle_peak0 lzn2_s0 0.01643f
+C34 nbias on4 0.57185f
+C35 ctle_en lz2a 0.93404f
+C36 dv2 atb_ctle_src 0.17831f
+C37 dv7 VDD_WIRE_SW 0.00211f
+C38 dv7 dv8 0.38581f
+C39 vref ctle_peak1 0.03553f
+C40 lg3_n lz1a 0
+C41 IBIAS na 0.14538f
+C42 byp_bb byp_q 0.11652p
+C43 ena_b on4 0.10037f
+C44 sp_rl4_r0 rl5 0.29561f
+C45 on5 sp 0.00139f
+C46 wire_ctle_bypass on0 0.24492f
+C47 rl6 atb_ctle_src 0.3899f
+C48 ctle_peak2 CTLE_N 0.26572f
+C49 sp_rl5_r0 ctle_peak1 0.0299f
+C50 lg1_n lg0_n_s0 0.2601f
+C51 lg2_n atb_ctle_src 1.37976f
+C52 lz0a atb_ctle_src 0.35489f
+C53 ctle_peak1 on1 1.00662f
+C54 sp_rl5_r0 lzn0 0
+C55 slr atb_ctle_pbias 0.18718f
+C56 dv6 VDD_WIRE_SW 0.00211f
+C57 dv8 dv6 0
+C58 ena atb_ctle_pbias 0.76513f
+C59 ena_b CTLE_P 0.29501f
+C60 a10_s0 a10 0.20573f
+C61 dv3 sp_rl5_r0 0
+C62 IBIAS atb_ctle_src 0.5944f
+C63 rl0 VDD_WIRE_SW 3.74052f
+C64 ctle_peak0 dv0 0.07493f
+C65 atb_ctle_pbias fbias 2.34465f
+C66 vref VDD_WIRE_SW 2.95378f
+C67 lzn0_s0 lzn0 0.58788f
+C68 cn RX_P 3.72329f
+C69 on5 on2 0.15153f
+C70 lf_zero0 atb_ctle_pbias 0.25054f
+C71 vref otail 2.39903f
+C72 dv1 sp_rl5_r0 0
+C73 lg3_n atb_ctle_src 1.40622f
+C74 lg2_n r10 0.22316f
+C75 sp_rl5_r0 VDD_WIRE_SW 1.45753f
+C76 ena on5_s0 0.09134f
+C77 dv11 atb_ctle_pbias 0.12663f
+C78 o10 lg2_n 0.29742f
+C79 lf_zero1 atb_ctle_pbias 0.16674f
+C80 on4_s0 lg1_n 0.11781f
+C81 lg2_n ctle_en 0.10519f
+C82 VDD_WIRE_SW on1 2.35724f
+C83 sp_rl5_r0 otail 0.05949f
+C84 bypb VDD_WIRE_SW 1.60632f
+C85 on6 on6_s1 1.11202f
+C86 lg4_n ctle_peak1 0.03682f
+C87 ena_b ena_b_s0 0.70725f
+C88 lf_zero2 ctle_peak1 0.03566f
+C89 lg4_n lzn0 0.14202f
+C90 slr sp 2.36543f
+C91 IBIAS ctle_en 0
+C92 ena sp 1.13152f
+C93 rl4 VDD_WIRE_SW 1.09834f
+C94 sp_rl6_r1 atb_ctle_pbias 0.37712f
+C95 CTLE_N CTLE_P 7.04798f
+C96 sp_rl4_r0 slr 0.06373f
+C97 on6_s0 on1 0.09713f
+C98 lg5_n_s0 lg1_n 0
+C99 lg2_n lg1_n_s0 0.25962f
+C100 sp_rl4_r0 ena 0.02573f
+C101 nb VDD_WIRE_SW 8.3811f
+C102 lg3_n r10 0.22424f
+C103 lg3_n o10 0.3039f
+C104 sp fbias 0.29109f
+C105 lg1_n byp_bb 0
+C106 lg3_n ctle_en 0.11395f
+C107 lg5_n lg5_n_s0 0.66443f
+C108 lf_zero0 sp 0.73886f
+C109 dv7 dv6 0.33663f
+C110 otail nb 2.60336f
+C111 sp_rl4_r0 fbias 0.14545f
+C112 VDD_WIRE_SW lg3_n_s0 0.00327f
+C113 lg4_n VDD_WIRE_SW 4.19456f
+C114 byp_bb on0_s0 0
+C115 sp_rl4_r0 lf_zero0 0.02541f
+C116 ena lg2_n_s0 0.26881f
+C117 lf_zero2 VDD_WIRE_SW 2.19364f
+C118 lg2_n spr 0.06096f
+C119 lf_zero1 sp 0.45024f
+C120 ena on2 0.184f
+C121 lg3_n lg1_n_s0 0.00137f
+C122 lz0b sp 0.21633f
+C123 lg6_n lzn0 0.14196f
+C124 ctle_peak1 lg0_n 0.06942f
+C125 on6 lg2_n 0.25046f
+C126 sp_rl4_r0 lf_zero1 0.03634f
+C127 ctle_peak0 ctle_peak1 0.11657p
+C128 sp_rl4_r0 lz0b 0
+C129 sp_rl3_r0 lz1a 0.79058f
+C130 lg4_n on6_s0 0.12585f
+C131 IBIAS spr 0.08757f
+C132 nbias atb_ctle_pbias 0.26028f
+C133 lzn0 lg0_n 0.06289f
+C134 sp_rl6_r1 sp 0.62563f
+C135 lz1b ena 0.01251f
+C136 sp_rl6_r1 sp_rl4_r0 0.06776f
+C137 on6 IBIAS 0.24213f
+C138 lg3_n lg4_n_s0 0
+C139 na sp_rl3_r0 0.04018f
+C140 lg3_n spr 0.12242f
+C141 wire_ctle_bypass lz2a 1.58407f
+C142 ena_b atb_ctle_pbias 2.15391f
+C143 on4_s0 ctle_peak2 0.18822f
+C144 lg6_n VDD_WIRE_SW 5.02565f
+C145 lg1_n on0 0.16194f
+C146 lz1b lf_zero0 0.04157f
+C147 wire_ctle_bypass on6_s1 0.02017f
+C148 lg1_n rl2 0.0016f
+C149 lg3_n on6 0.25018f
+C150 on0 on0_s0 0.363f
+C151 lg6_n otail 0.0024f
+C152 ctle_peak0 dv1 0.00617f
+C153 VDD_WIRE_SW lg0_n 7.10632f
+C154 ctle_peak0 VDD_WIRE_SW 6.37909f
+C155 lz1b lf_zero1 0.13987f
+C156 lzn2 ena 0.09304f
+C157 lg2_n cpr 0.06547f
+C158 vref sp_rl5_r0 0.06847f
+C159 lz1b lz0b 0.54745f
+C160 sp_rl3_r0 atb_ctle_src 0.82816f
+C161 ctle_peak2 byp_bb 0.03206f
+C162 o10 on0_s1 0.12705f
+C163 on6_s0 lg0_n 0.10343f
+C164 nbias sp 0.40901f
+C165 ctle_peak0 on6_s0 0.02872f
+C166 lf_zero0 lzn2 0.12658f
+C167 on4_s0 on4 0.44415f
+C168 lz1b sp_rl6_r1 0.18739f
+C169 IBIAS cpr 0.05526f
+C170 sp_rl4_r0 nbias 0.03704f
+C171 ena_b sp 2.32375f
+C172 CTLE_N atb_ctle_pbias 0.46477f
+C173 lzn2 lf_zero1 0.13923f
+C174 lg3_n cpr 0.06547f
+C175 lz0b lzn2 0
+C176 sp_rl4_r0 ena_b 0.16622f
+C177 vref nb 2.08204f
+C178 sp_rl6_r0 atb_ctle_pbias 0.06664f
+C179 lg2_n wire_ctle_bypass 0.11156f
+C180 lg5_n_s0 on4 0
+C181 sp_rl3_r0 ctle_en 0.12314f
+C182 sp_rl5_r0 nb 0.03055f
+C183 sp_rl6_r1 lzn2 0.16024f
+C184 on4 byp_bb 0.01735f
+C185 IBIAS vgr 0.79353f
+C186 on3 ctle_peak1 0.24841f
+C187 ctle_peak2 on0 0.83609f
+C188 n10 ctle_peak1 0.18464f
+C189 lg4_n sp_rl5_r0 0
+C190 lg3_n wire_ctle_bypass 0.12032f
+C191 lg4_n on1 0.6284f
+C192 byp_bb CTLE_P 0.79204f
+C193 CTLE_N sp 0.29095f
+C194 lg2_n byp_q 0
+C195 pref na 0
+C196 lz2b lz2a 39.1727f
+C197 lg4_n lzn0_s0 0.00171f
+C198 sp_rl6_r0 sp 0.37926f
+C199 byp_q lz0a 0.30773f
+C200 ena lzn2_s0 0.04709f
+C201 lz2a lzn1_s0 0.09806f
+C202 lg4_n rl4 0.13396f
+C203 on3 VDD_WIRE_SW 3.77113f
+C204 sp_rl3_r0 spr 0.04493f
+C205 n10 VDD_WIRE_SW 1.49441f
+C206 ena_b cp 3.20025f
+C207 rl0 lg0_n 0.62783f
+C208 IBIAS byp_q 0.04599f
+C209 lg6_n sp_rl5_r0 0.0067f
+C210 on0 on4 0.1658f
+C211 on6 sp_rl3_r0 0.78096f
+C212 ctle_peak0 vref 0.04847f
+C213 lf_zero0 lzn2_s0 0.0174f
+C214 lg4_n lg3_n_s0 0.25902f
+C215 lg1_n on6_s1 0.11975f
+C216 byp_bb ena_b_s0 0.09736f
+C217 sp_rl5_r0 lg0_n 0.03083f
+C218 on3 on6_s0 0.09713f
+C219 lg3_n byp_q 0
+C220 lg5_n lz2a 0
+C221 ctle_peak0 sp_rl5_r0 0.04284f
+C222 lg6_n lzn0_s0 0
+C223 lzn2_s0 lf_zero1 0.04363f
+C224 ctle_peak0 on1 0.26891f
+C225 lg0_n on1 0.03239f
+C226 lg6_n rl4 0.00614f
+C227 lzn0_s0 lg0_n 0.06822f
+C228 lz2b lz0a 0.00149f
+C229 sp_rl3_r0 cpr 0.11121f
+C230 on5 ctle_peak1 0.15253f
+C231 lg6_n lg4_n 0.00331f
+C232 lz2b IBIAS 0.19399f
+C233 lg4_n lg0_n 0.07424f
+C234 lg2_n lg1_n 80.7977f
+C235 lg1_n lz0a 0.39301f
+C236 ctle_peak0 lg4_n 0.04969f
+C237 ctle_peak0 lf_zero2 0.04911f
+C238 lf_zero2 lg0_n 0.03717f
+C239 IBIAS lzn1_s0 0.01159f
+C240 rl6 lg5_n 0.0016f
+C241 IBIAS lg6_n_s0 0.01278f
+C242 lg2_n lg5_n 0.02593f
+C243 lz1a atb_ctle_src 0.6251f
+C244 VDD_WIRE_SW rl5 1.08632f
+C245 lg5_n lz0a 0.06701f
+C246 sp_rl6_r1 dv4 0
+C247 dv9 dv10 0.01421f
+C248 byp_bb atb_ctle_pbias 0.04594f
+C249 IBIAS lg1_n 0.04509f
+C250 dv0 sp_rl6_r1 0
+C251 sp_rl3_r0 vgr 0.04608f
+C252 ctle_peak2 lz2a 0.4978f
+C253 on5 VDD_WIRE_SW 3.12965f
+C254 sp_rl3_r0 wire_ctle_bypass 0.13167f
+C255 RX_P atb_ctle_src 0.1864f
+C256 lzn1 lz2a 0.47154f
+C257 ctle_peak2 on6_s1 0.14495f
+C258 lg3_n lg1_n 0.03069f
+C259 dv16 atb_ctle_pbias 0.06216f
+C260 lg6_n lg0_n 0.04437f
+C261 dv16 dv15 0.13813f
+C262 on5 on6_s0 0.19188f
+C263 slr ctle_peak1 0.03557f
+C264 lg3_n lg5_n 0.0366f
+C265 ena ctle_peak1 1.23931f
+C266 ctle_peak0 lg0_n 0.09294f
+C267 ctle_en lz1a 0
+C268 o10 on2_s0 0.11952f
+C269 ena lzn0 0.18118f
+C270 on3 on1 0.04387f
+C271 ctle_peak1 a10 0.17888f
+C272 ctle_peak2 dv2 0
+C273 ctle_peak1 fbias 0.11141f
+C274 dv10 dv12 0
+C275 ctle_en RX_P 0.08965f
+C276 lzn0 fbias 0.06016f
+C277 on4_s0 on2 0.17802f
+C278 on4 on6_s1 0.11368f
+C279 na ctle_en 0.15141f
+C280 byp_bb sp 0.00932f
+C281 lf_zero0 ctle_peak1 0.02758f
+C282 rl2 rl1 0.02121f
+C283 lf_zero0 lzn0 0.23575f
+C284 sp_rl4_r0 byp_bb 0.0062f
+C285 lg2_n ctle_peak2 0.07498f
+C286 slr VDD_WIRE_SW 6.89126f
+C287 dv0 ena_b 0.00153f
+C288 lf_zero1 ctle_peak1 0.02683f
+C289 lf_zero1 lzn0 0.00587f
+C290 ena VDD_WIRE_SW 12.7025f
+C291 o10 o10_s0 0.91868f
+C292 lzn1 lg2_n 0
+C293 lzn1 lz0a 0.02991f
+C294 RX_N RX_P 5.81876f
+C295 slr otail 2.64971f
+C296 lz0b lzn0 1.54771f
+C297 ena otail 0
+C298 on0 on5_s0 0.11382f
+C299 VDD_WIRE_SW fbias 19.1253f
+C300 ctle_en atb_ctle_src 0.67357f
+C301 on3 lg3_n_s0 0.54935f
+C302 VDD_WIRE_SW a10 2.21757f
+C303 sp_rl6_r1 ctle_peak1 0.03873f
+C304 lg4_n on3 0.49738f
+C305 lf_zero0 VDD_WIRE_SW 2.38902f
+C306 lzn1 IBIAS 0.08986f
+C307 ena on6_s0 0.09886f
+C308 lg3_n ctle_peak2 0.08269f
+C309 dv11 VDD_WIRE_SW 0.01026f
+C310 na spr 0.13931f
+C311 lf_zero1 VDD_WIRE_SW 2.72731f
+C312 lzn1 lg3_n 0.00324f
+C313 lg2_n on4 0.22419f
+C314 dv3 sp_rl6_r1 0
+C315 RX_N atb_ctle_src 8.85906f
+C316 lz0b VDD_WIRE_SW 1.96686f
+C317 rl2 sp 0.20401f
+C318 lz2b sp_rl3_r0 0.12393f
+C319 on0_s0 on0_s1 0.763f
+C320 o10 r10 1.70224f
+C321 o10 ctle_en 0.29115f
+C322 dv1 sp_rl6_r1 0
+C323 sp_rl5_r0 rl5 0.03685f
+C324 sp_rl3_r0 lzn1_s0 0.06598f
+C325 sp_rl6_r1 VDD_WIRE_SW 3.38996f
+C326 sp_rl3_r0 lg6_n_s0 0
+C327 sp_rl6_r1 otail 0.1341f
+C328 spr atb_ctle_src 0.11801f
+C329 sp_rl3_r0 lg1_n 0.03356f
+C330 on0 on2 0.03642f
+C331 on3 lg0_n 0.04329f
+C332 ctle_peak0 on3 0.24303f
+C333 on5 on1 0.15133f
+C334 lg3_n on4 0.31052f
+C335 ctle_peak0 n10 0.25073f
+C336 IBIAS CTLE_P 0.24984f
+C337 rl4 rl5 0
+C338 RX_N ctle_en 9.16045f
+C339 ena_b ctle_peak1 0.16686f
+C340 ena_b lzn0 0.12323f
+C341 pref byp_q 0.00265f
+C342 dv10 atb_ctle_pbias 0.13895f
+C343 nbias VDD_WIRE_SW 1.21828f
+C344 spr ctle_en 0.05773f
+C345 lg4_n rl5 0.00215f
+C346 on6 r10 0.52528f
+C347 vref slr 0.0314f
+C348 nbias otail 0.3808f
+C349 on0 on1_s0 0.07855f
+C350 lg4_n on5 0.30205f
+C351 lz2a atb_ctle_pbias 0.38297f
+C352 on6 ctle_en 0.06272f
+C353 ena_b VDD_WIRE_SW 8.20254f
+C354 ctle_peak2 on0_s1 0.12785f
+C355 cpr atb_ctle_src 0.08335f
+C356 sp_rl5_r0 slr 0.0638f
+C357 wire_ctle_bypass RX_P 0.09734f
+C358 na dtop 0
+C359 na vgr 0
+C360 na wire_ctle_bypass 0
+C361 ena sp_rl5_r0 0.0263f
+C362 ena_b otail 0.41919f
+C363 CTLE_N ctle_peak1 0.25065f
+C364 ena on1 0.18279f
+C365 sp_rl5_r0 fbias 0.08146f
+C366 ena bypb 0.16624f
+C367 lg6_n rl5 0.41971f
+C368 lf_zero0 sp_rl5_r0 0.02541f
+C369 ena lzn0_s0 0.05112f
+C370 sp_rl3_r0 ctle_peak2 0.09897f
+C371 sp_rl6_r1 dv6 0
+C372 lg6_n on5 0.18298f
+C373 lzn1 sp_rl3_r0 0.0448f
+C374 dv2 atb_ctle_pbias 0.14106f
+C375 wire_ctle_bypass atb_ctle_src 0.78925f
+C376 slr nb 0
+C377 vgr atb_ctle_src 0.08335f
+C378 lzn0_s0 fbias 0.06335f
+C379 sp_rl5_r0 lf_zero1 0.03385f
+C380 cpr ctle_en 0.0481f
+C381 lz2a sp 3.45857f
+C382 lf_zero0 lzn0_s0 0.08937f
+C383 lz0b sp_rl5_r0 0
+C384 rl4 fbias 0.06228f
+C385 vref sp_rl6_r1 0.14655f
+C386 lg2_n rl1 0.1085f
+C387 RX_P byp_q 0.39358f
+C388 ctle_peak0 on5 0.01694f
+C389 on5 lg0_n 0.15294f
+C390 CTLE_N VDD_WIRE_SW 22.389f
+C391 sp_rl4_r0 lz2a 0.14767f
+C392 rl3 rl2 0
+C393 lg2_n atb_ctle_pbias 0.59401f
+C394 pref lg1_n 0.09732f
+C395 ena lg3_n_s0 0.2703f
+C396 sp_rl6_r0 VDD_WIRE_SW 0.01497f
+C397 sp_rl6_r1 sp_rl5_r0 63.29f
+C398 lg4_n ena 0.88571f
+C399 n10 on3 0
+C400 ena lf_zero2 0.13842f
+C401 lz0b lzn0_s0 0
+C402 pref lg5_n 0.06938f
+C403 lg4_n fbias 0.945f
+C404 IBIAS atb_ctle_pbias 0.3257f
+C405 wire_ctle_bypass r10 0.00135f
+C406 lf_zero2 fbias 0.05129f
+C407 o10 wire_ctle_bypass 0.1969f
+C408 lg4_n lf_zero0 0.03584f
+C409 ctle_en dtop 0.00383f
+C410 vgr ctle_en 0.0481f
+C411 lg2_n on5_s0 0.12165f
+C412 wire_ctle_bypass ctle_en 6.43837f
+C413 lf_zero0 lf_zero2 0.12189f
+C414 lg3_n rl1 0.39795f
+C415 on2 on6_s1 0.0947f
+C416 byp_q atb_ctle_src 0.15064f
+C417 lg3_n atb_ctle_pbias 0.73122f
+C418 cpr spr 3.60278f
+C419 sp_rl6_r1 nb 0.08587f
+C420 vref nbias 0.00543f
+C421 lf_zero1 lf_zero2 68.03571f
+C422 lz2b lz1a 0.30597f
+C423 lg4_n lz0b 0.07734f
+C424 lz1b lz2a 31.0752f
+C425 lg6_n ena 1.10093f
+C426 IBIAS on5_s0 0
+C427 rl6 sp 0.20129f
+C428 wire_ctle_bypass RX_N 0.09736f
+C429 lg2_n sp 0.2343f
+C430 sp lz0a 0.88609f
+C431 nbias sp_rl5_r0 0.03901f
+C432 ctle_peak0 slr 0.04851f
+C433 lz1a lzn1_s0 0.11894f
+C434 rl6 sp_rl4_r0 0.54224f
+C435 vref ena_b 0.10832f
+C436 lg6_n fbias 0.69442f
+C437 ctle_peak0 ena 0.29033f
+C438 ena lg0_n 8.71766f
+C439 sp_rl4_r0 lg2_n 0.02541f
+C440 lg3_n on5_s0 0.12148f
+C441 lg6_n lf_zero0 0.05336f
+C442 lz1a lg1_n 0
+C443 o10 byp_q 0.01399f
+C444 ena_b sp_rl5_r0 0.08511f
+C445 IBIAS sp 0.8764f
+C446 ctle_peak0 a10 0.62549f
+C447 ctle_peak0 fbias 0.14931f
+C448 fbias lg0_n 57.6122f
+C449 ctle_en byp_q 1.46667f
+C450 wire_ctle_bypass spr 0.06145f
+C451 vgr spr 11.8309f
+C452 lf_zero0 lg0_n 0.0668f
+C453 lzn2 lz2a 4.74632f
+C454 ctle_peak0 lf_zero0 0.04104f
+C455 IBIAS sp_rl4_r0 0.05962f
+C456 ena_b on1 0
+C457 lg2_n lg2_n_s0 0.69536f
+C458 ena_b bypb 0.48142f
+C459 lg5_n lz1a 0
+C460 VDD_WIRE_SW lg0_n_s0 0.00327f
+C461 on4_s0 ctle_peak1 0.05508f
+C462 lg6_n lz0b 0.11213f
+C463 lg2_n on2 0.60524f
+C464 lg3_n sp 0.31187f
+C465 on6 wire_ctle_bypass 0.05929f
+C466 ena_b lzn0_s0 0.11593f
+C467 ctle_peak0 lf_zero1 0.04021f
+C468 lf_zero1 lg0_n 0.03083f
+C469 lz2b atb_ctle_src 3.7253f
+C470 lg3_n sp_rl4_r0 0.03417f
+C471 lz0b lg0_n 0
+C472 RX_N byp_q 0.49728f
+C473 on5 on3 0.15192f
+C474 ena_b rl4 0.08069f
+C475 lg6_n sp_rl6_r1 0.00958f
+C476 sp_rl6_r0 dv6 0
+C477 lg4_n nbias 0.0367f
+C478 ena_b nb 0.48924f
+C479 lz1b lg2_n 0
+C480 lz1b lz0a 0.00416f
+C481 lg3_n lg2_n_s0 0.25939f
+C482 cn sp 32.189f
+C483 ctle_peak0 sp_rl6_r1 0.05167f
+C484 sp_rl6_r1 lg0_n 0.04332f
+C485 lg1_n atb_ctle_src 1.35559f
+C486 byp_bb ctle_peak1 0.028f
+C487 spr byp_q 0
+C488 lg3_n on2 0.16299f
+C489 lg4_n ena_b 0.33902f
+C490 on4_s0 VDD_WIRE_SW 0.02743f
+C491 byp_bb lzn0 0.02304f
+C492 lz1b IBIAS 0.791f
+C493 ena_b lf_zero2 0.10429f
+C494 lg5_n atb_ctle_src 0.83387f
+C495 sp_rl6_r0 sp_rl5_r0 0.1214f
+C496 vgr cpr 0.53815f
+C497 cpr wire_ctle_bypass 0.05128f
+C498 lz2b ctle_en 0.25832f
+C499 lg3_n lz1b 0
+C500 lzn2 lz0a 0
+C501 r10 lg6_n_s0 0
+C502 lg5_n_s0 VDD_WIRE_SW 0.00554f
+C503 lg6_n nbias 1.25251f
+C504 sp_rl3_r0 rl1 0.20327f
+C505 lg1_n r10 0.22086f
+C506 byp_bb VDD_WIRE_SW 5.07995f
+C507 o10 lg1_n 0.29995f
+C508 sp_rl3_r0 atb_ctle_pbias 0.70661f
+C509 ctle_en lg1_n 0.10519f
+C510 IBIAS lzn2 0.21579f
+C511 nbias lg0_n 0.03711f
+C512 lzn1 lz1a 2.29586f
+C513 ctle_peak0 nbias 0.00133f
+C514 ena on3 0.20085f
+C515 ctle_peak2 on2_s0 0.46931f
+C516 lg6_n ena_b 0.23666f
+C517 ctle_peak2 RX_P 0.05531f
+C518 lg5_n r10 0.00466f
+C519 o10 on0_s0 0.13006f
+C520 ctle_en on0_s0 0.01142f
+C521 wire_ctle_bypass dtop 0.08733f
+C522 vgr wire_ctle_bypass 0.05128f
+C523 lzn2_s0 lz2a 0.12295f
+C524 on0 ctle_peak1 0.6949f
+C525 atb_ctle_pbias dv14 0.10568f
+C526 dv15 dv14 0
+C527 ena_b lg0_n 2.62423f
+C528 dv16 VDD_WIRE_SW 0.00603f
+C529 ctle_peak0 ena_b 0.15368f
+C530 lg1_n lg1_n_s0 0.64121f
+C531 CTLE_N lf_zero2 0.33123f
+C532 cpr byp_q 4.61933f
+C533 n10 a10 0.05912f
+C534 rl3 lg2_n 0.0016f
+C535 ctle_peak2 o10_s0 0
+C536 ctle_peak2 atb_ctle_src 0.33268f
+C537 on2 on0_s1 0
+C538 on6 lg6_n_s0 0.69719f
+C539 sp_rl3_r0 sp 16.6443f
+C540 lzn1 atb_ctle_src 1.52148f
+C541 spr lg1_n 0.04764f
+C542 on0 VDD_WIRE_SW 2.82718f
+C543 sp_rl3_r0 sp_rl4_r0 60.6685f
+C544 rl2 VDD_WIRE_SW 2.73421f
+C545 wire_ctle_bypass byp_q 0.31709f
+C546 lg3_n rl3 1.1293f
+C547 lg5_n spr 0.04786f
+C548 on6 lg1_n 0.25106f
+C549 RX_P CTLE_P 4.1446f
+C550 ctle_peak0 CTLE_N 5.16805f
+C551 on0 on6_s0 0.11382f
+C552 on6 lg5_n 0.17539f
+C553 ctle_peak2 r10 0.10934f
+C554 o10 ctle_peak2 1.55796f
+C555 ctle_peak2 ctle_en 0.05601f
+C556 lzn1 ctle_en 0.06856f
+C557 dv4 dv2 0
+C558 dv0 dv2 0
+C559 on4_s0 on1 0.109f
+C560 lg4_n lg0_n_s0 0
+C561 lz1b sp_rl3_r0 0.06702f
+C562 ena on5 0.31303f
+C563 atb_ctle_src CTLE_P 0.82023f
+C564 cpr lg1_n 0.06547f
+C565 RX_N ctle_peak2 0.061f
+C566 on5 fbias 0.12995f
+C567 r10 on4 2.23743f
+C568 cpr lg5_n 0.06547f
+C569 lz2b wire_ctle_bypass 0.22233f
+C570 ctle_en on4 0.05259f
+C571 vref dv16 0.00101f
+C572 spr ctle_peak2 0.04743f
+C573 byp_bb bypb 0.18858f
+C574 sp_rl3_r0 lzn2 0.18677f
+C575 lz2a ctle_peak1 0.54609f
+C576 lg4_n on4_s0 0.12165f
+C577 on6 ctle_peak2 0.29039f
+C578 wire_ctle_bypass lg1_n 0.11156f
+C579 sp_rl6_r1 rl5 0
+C580 lzn0_s0 byp_bb 0.00662f
+C581 ctle_en CTLE_P 7.36808f
+C582 lz2a lzn0 0.33434f
+C583 dv9 spr 0.04484f
+C584 ctle_peak1 on6_s1 0.22087f
+C585 dv13 dv14 0.09843f
+C586 byp_bb rl4 0.00687f
+C587 lg0_n lg0_n_s0 0.56824f
+C588 ctle_peak0 lg0_n_s0 0
+C589 wire_ctle_bypass on0_s0 0
+C590 dv10 VDD_WIRE_SW 0.01028f
+C591 lg4_n lg5_n_s0 0.00959f
+C592 RX_N CTLE_P 5.7649f
+C593 on4 lg4_n_s0 0.63772f
+C594 lg4_n byp_bb 0
+C595 slr fbias 7.84522f
+C596 sp_rl3_r0 rl3 1.0099f
+C597 byp_bb lf_zero2 0.033f
+C598 lz2a VDD_WIRE_SW 8.09838f
+C599 ena fbias 0.07315f
+C600 dv2 ctle_peak1 0
+C601 on0 on1 13.2827f
+C602 RX_P atb_ctle_pbias 0.08833f
+C603 on6 on4 0.92842f
+C604 ctle_en ena_b_s0 0.35449f
+C605 lf_zero0 ena 5.72872f
+C606 VDD_WIRE_SW on6_s1 0.05233f
+C607 na atb_ctle_pbias 0.26605f
+C608 lg1_n byp_q 0
+C609 cpr ctle_peak2 0.03727f
+C610 ctle_peak0 on4_s0 0.0113f
+C611 on4_s0 lg0_n 0.1002f
+C612 lf_zero0 fbias 0.10227f
+C613 byp_q on0_s0 0
+C614 ena lf_zero1 0.16218f
+C615 on5 nbias 0.21147f
+C616 lg2_n ctle_peak1 0.06106f
+C617 dv3 dv2 0.13781f
+C618 lg6_n lg5_n_s0 0.25902f
+C619 lz0b ena 0.01728f
+C620 on6_s0 on6_s1 0.87334f
+C621 lg2_n lzn0 0.14784f
+C622 lzn0 lz0a 1.25089f
+C623 lf_zero1 fbias 0.04327f
+C624 rl1 atb_ctle_src 1.74664f
+C625 sp_rl6_r1 slr 0.07842f
+C626 lz0b fbias 0
+C627 ena_b on5 0.11342f
+C628 dv1 dv2 0.43035f
+C629 lf_zero0 lf_zero1 70.50529f
+C630 sp_rl6_r1 ena 0.04285f
+C631 dv2 VDD_WIRE_SW 0.00211f
+C632 atb_ctle_pbias atb_ctle_src 52.8053f
+C633 lz0b lf_zero0 0.17592f
+C634 lz1a sp 2.93606f
+C635 ctle_peak2 dtop 0
+C636 vgr ctle_peak2 0.03727f
+C637 ctle_peak0 byp_bb 0.03685f
+C638 wire_ctle_bypass ctle_peak2 0.06252f
+C639 byp_bb lg0_n 0
+C640 lg4_n on0 2.60262f
+C641 sp_rl6_r1 fbias 0.09626f
+C642 sp_rl4_r0 lz1a 0.47082f
+C643 lzn1 wire_ctle_bypass 0
+C644 lg3_n ctle_peak1 0.06904f
+C645 sp RX_P 8.78757f
+C646 lz0b lf_zero1 0.00293f
+C647 lz2b lzn1_s0 0.1146f
+C648 sp_rl6_r1 lf_zero0 0.0379f
+C649 rl6 VDD_WIRE_SW 0.90409f
+C650 na sp 0.17789f
+C651 lg2_n VDD_WIRE_SW 6.33854f
+C652 lg3_n lzn0 0.1872f
+C653 VDD_WIRE_SW lz0a 2.04649f
+C654 na sp_rl4_r0 0.02541f
+C655 sp_rl6_r1 lf_zero1 0.04628f
+C656 sp_rl6_r1 lz0b 0
+C657 IBIAS VDD_WIRE_SW 32.3804f
+C658 lg2_n on6_s0 0.12173f
+C659 ctle_en atb_ctle_pbias 0.43622f
+C660 lz2b lg5_n 0
+C661 nbias slr 1.23816f
+C662 on2_s0 on2 0.9447f
+C663 IBIAS otail 0.03049f
+C664 ena nbias 0.81913f
+C665 sp atb_ctle_src 8.17314f
+C666 wire_ctle_bypass on4 0.06032f
+C667 lg3_n VDD_WIRE_SW 7.08059f
+C668 ctle_peak2 byp_q 0.02608f
+C669 lg5_n lg6_n_s0 0
+C670 lz1b lz1a 29.0698f
+C671 sp_rl4_r0 atb_ctle_src 0.56404f
+C672 nbias fbias 0.50279f
+C673 ena_b slr 0.16158f
+C674 on0 lg0_n 0.32641f
+C675 r10 on5_s0 0.02775f
+C676 ctle_peak0 on0 0.93836f
+C677 ena_b ena 44.1538f
+C678 RX_N atb_ctle_pbias 0.09402f
+C679 lg5_n lg1_n 0.02572f
+C680 wire_ctle_bypass CTLE_P 5.26186f
+C681 vgr dv12 0.29009f
+C682 ena_b fbias 88.815f
+C683 lg3_n on6_s0 0.12151f
+C684 on4_s0 on3 0.198f
+C685 cn VDD_WIRE_SW 1.63342f
+C686 ena_b lf_zero0 0.1376f
+C687 lz2a sp_rl5_r0 0.09534f
+C688 r10 sp 0
+C689 dv5 atb_ctle_pbias 0.06093f
+C690 spr atb_ctle_pbias 3.60983f
+C691 lzn2 lz1a 0.80596f
+C692 ctle_en sp 0.92051f
+C693 on4 byp_q 0.04441f
+C694 ena_b lf_zero1 0.09104f
+C695 sp_rl4_r0 ctle_en 0.0481f
+C696 sp_rl6_r1 nbias 0.04253f
+C697 on6_s1 on1 0.0947f
+C698 ena_b lz0b 0
+C699 lz1b atb_ctle_src 1.82923f
+C700 ctle_peak1 on0_s1 0.47884f
+C701 wire_ctle_bypass ena_b_s0 0.0554f
+C702 lz2b ctle_peak2 0.07491f
+C703 byp_q CTLE_P 1.00231f
+C704 sp_rl6_r1 ena_b 0.09683f
+C705 RX_N sp 0.12811f
+C706 r10 on2 0.09185f
+C707 lzn1 lz2b 1.90151f
+C708 o10 on2 0.86182f
+C709 ctle_en on2 0.10564f
+C710 cp atb_ctle_src 32.189f
+C711 sp_rl5_r0 dv2 0
+C712 on6 on5_s0 0.25902f
+C713 CTLE_N fbias 16.8903f
+C714 lg2_n rl0 0.09876f
+C715 lf_zero0 CTLE_N 0.30711f
+C716 lzn1 lzn1_s0 1.00555f
+C717 sp_rl6_r0 fbias 0.11711f
+C718 lg4_n lz2a 0
+C719 sp_rl3_r0 ctle_peak1 0.08305f
+C720 ctle_peak2 lg1_n 0.07657f
+C721 lz2a lf_zero2 0.34908f
+C722 lzn2 atb_ctle_src 3.31329f
+C723 VDD_WIRE_SW on0_s1 2.26631f
+C724 spr sp 0.12263f
+C725 sp_rl3_r0 lzn0 0.00137f
+C726 lg4_n on6_s1 0.12342f
+C727 rl6 sp_rl5_r0 0.00444f
+C728 lg2_n sp_rl5_r0 0.02541f
+C729 lzn1 lg1_n 0
+C730 lz1b ctle_en 0.08149f
+C731 lf_zero1 CTLE_N 0.27919f
+C732 cpr atb_ctle_pbias 1.5783f
+C733 sp_rl4_r0 spr 0.03511f
+C734 ctle_peak2 on0_s0 0.47147f
+C735 IBIAS vref 0.09417f
+C736 lg2_n on1 0.16299f
+C737 on6 sp 0.93723f
+C738 byp_q ena_b_s0 0.08072f
+C739 lzn1 lg5_n 0.0172f
+C740 on6 sp_rl4_r0 0.00289f
+C741 lg3_n rl0 0.63187f
+C742 IBIAS sp_rl5_r0 0.08165f
+C743 ena_b nbias 2.40243f
+C744 lg2_n lzn0_s0 0.05597f
+C745 on3 on0 0.04814f
+C746 o10 on1_s0 0.13779f
+C747 lzn0_s0 lz0a 0.00106f
+C748 sp_rl3_r0 VDD_WIRE_SW 4.75646f
+C749 sp_rl6_r1 sp_rl6_r0 1.20862f
+C750 lg6_n lz2a 0.02328f
+C751 on4_s0 on5 0.07739f
+C752 lzn2 ctle_en 0.2812f
+C753 lg3_n sp_rl5_r0 0.03417f
+C754 lg1_n on4 0.22557f
+C755 rl3 atb_ctle_src 0.95762f
+C756 sp_rl3_r0 otail 0.11138f
+C757 atb_ctle_pbias dtop 0.15821f
+C758 on6 on2 0.20291f
+C759 wire_ctle_bypass atb_ctle_pbias 0.44841f
+C760 vgr atb_ctle_pbias 0.22919f
+C761 lg3_n on1 0.16299f
+C762 ctle_peak0 lz2a 0.7285f
+C763 cp RX_N 3.72329f
+C764 lg5_n on4 0.15123f
+C765 dv14 VDD_WIRE_SW 0.00211f
+C766 lg2_n lg3_n_s0 0
+C767 ctle_peak0 on6_s1 0.18175f
+C768 on5 lg5_n_s0 0.59846f
+C769 on6_s1 lg0_n 0.10119f
+C770 lg4_n lg2_n 0.06976f
+C771 lg3_n lzn0_s0 0.01538f
+C772 cpr sp 0.20405f
+C773 IBIAS nb 0.09717f
+C774 ena lg0_n_s0 0.24848f
+C775 lg4_n lz0a 0.06655f
+C776 lg2_n lf_zero2 0.03174f
+C777 sp_rl4_r0 cpr 0.06218f
+C778 wire_ctle_bypass on5_s0 0
+C779 lg3_n lg3_n_s0 0.74757f
+C780 lg3_n lg4_n 70.5862f
+C781 ena_b CTLE_N 0.29501f
+C782 byp_q atb_ctle_pbias 0.17647f
+C783 ctle_peak0 dv2 0
+C784 lg3_n lf_zero2 0.04051f
+C785 lg6_n rl6 0.46697f
+C786 vgr sp 0.11858f
+C787 wire_ctle_bypass sp 0.8407f
+C788 lg6_n lg2_n 0.03911f
+C789 ena_b sp_rl6_r0 0.10464f
+C790 lg6_n lz0a 23.6554f
+C791 ena on4_s0 0.0871f
+C792 sp_rl4_r0 vgr 0.03814f
+C793 sp_rl4_r0 wire_ctle_bypass 0.05128f
+C794 lg2_n lg0_n 0.03673f
+C795 ctle_peak0 lg2_n 0.08644f
+C796 lz0a lg0_n 0.50918f
+C797 IBIAS lg6_n 0.09336f
+C798 on5 on0 0.17625f
+C799 ena lg5_n_s0 0.4535f
+C800 ctle_peak2 on4 0.26945f
+C801 lzn2_s0 ctle_en 0.01223f
+C802 dv4 atb_ctle_src 0.00813f
+C803 lg3_n lg6_n 0.04949f
+C804 wire_ctle_bypass on2 0.24743f
+C805 IBIAS lg0_n 0.05051f
+C806 on0_s1 on1 0.25902f
+C807 lg5_n_s0 fbias 0.10288f
+C808 ena byp_bb 0.07076f
+C809 sp_rl3_r0 rl0 0.16648f
+C810 pref VDD_WIRE_SW 6.31028f
+C811 sp byp_q 0.10159f
+C812 ctle_peak2 CTLE_P 0.24688f
+C813 ctle_peak0 lg3_n 0.09455f
+C814 lg3_n lg0_n 0.03468f
+C815 vref sp_rl3_r0 0.20835f
+C816 byp_bb fbias 1.25141f
+C817 lz1b wire_ctle_bypass 0.00361f
+C818 pref otail 1.29362f
+C819 lz2b atb_ctle_pbias 0.15528f
+C820 sp_rl4_r0 byp_q 0.02922f
+C821 lf_zero0 byp_bb 0.02773f
+C822 sp_rl3_r0 sp_rl5_r0 0.04772f
+C823 on3 on6_s1 0.0947f
+C824 vref dv14 0.19223f
+C825 lf_zero1 byp_bb 0.02667f
+C826 lg1_n rl1 0.79194f
+C827 lg1_n atb_ctle_pbias 0.33235f
+C828 lz1a lzn0 0.36682f
+C829 ctle_peak1 on2_s0 0.08714f
+C830 vgr dv13 0.01904f
+C831 RX_P ctle_peak1 0.05531f
+C832 lzn2 wire_ctle_bypass 0.23162f
+C833 ena on0 0.16182f
+C834 lg5_n atb_ctle_pbias 0.12316f
+C835 sp_rl3_r0 nb 0.13548f
+C836 lz2b sp 0.73906f
+C837 lg1_n on5_s0 0.12202f
+C838 lz1a VDD_WIRE_SW 4.22613f
+C839 ctle_peak1 o10_s0 0.31708f
+C840 lz2b sp_rl4_r0 0.09992f
+C841 lg2_n on3 0.10682f
+C842 sp_rl3_r0 lf_zero2 0.05676f
+C843 lzn1_s0 sp 0.02757f
+C844 VDD_WIRE_SW on2_s0 2.02489f
+C845 lg6_n_s0 sp 0.14814f
+C846 ctle_peak1 atb_ctle_src 0.334f
+C847 dv4 dv5 0.23792f
+C848 RX_P VDD_WIRE_SW 33.6005f
+C849 sp_rl4_r0 lzn1_s0 0.07429f
+C850 na VDD_WIRE_SW 8.44638f
+C851 lg1_n sp 0.38784f
+C852 lzn0 atb_ctle_src 0.72567f
+C853 sp_rl4_r0 lg6_n_s0 0
+C854 ctle_peak0 on0_s1 0.38572f
+C855 nbias byp_bb 0.02734f
+C856 na otail 2.86254f
+C857 sp_rl4_r0 lg1_n 0.02541f
+C858 dv3 atb_ctle_src 0.10277f
+C859 ena_b lg5_n_s0 0.09095f
+C860 lg5_n sp 0.15736f
+C861 lg3_n on3 0.74628f
+C862 VDD_WIRE_SW o10_s0 2.03173f
+C863 sp_rl4_r0 lg5_n 0.01717f
+C864 ena_b byp_bb 0.23785f
+C865 lg6_n sp_rl3_r0 0
+C866 lg1_n lg2_n_s0 0
+C867 r10 ctle_peak1 0.16491f
+C868 dv1 atb_ctle_src 0.00325f
+C869 lz2b lz1b 0.29216f
+C870 VDD_WIRE_SW atb_ctle_src 0.20195p
+C871 o10 ctle_peak1 0.41518f
+C872 ctle_peak2 a10_s0 0
+C873 lg1_n on2 0.06516f
+C874 ctle_peak2 atb_ctle_pbias 3.4014f
+C875 ctle_en ctle_peak1 0.05482f
+C876 ctle_peak0 sp_rl3_r0 0.10719f
+C877 sp_rl3_r0 lg0_n 0.0451f
+C878 lzn1 atb_ctle_pbias 0.01801f
+C879 lz1b lzn1_s0 0.09829f
+C880 on0_s0 on2 0
+C881 wire_ctle_bypass lzn2_s0 0.13306f
+C882 dv9 atb_ctle_pbias 0.06093f
+C883 RX_N ctle_peak1 0.061f
+C884 ctle_peak2 on5_s0 0.19281f
+C885 lz2b lzn2 6.80743f
+C886 r10 VDD_WIRE_SW 1.90278f
+C887 o10 VDD_WIRE_SW 2.18454f
+C888 lz1b lg5_n 0
+C889 ctle_en VDD_WIRE_SW 3.87996f
+C890 rl6 rl5 0.01253f
+C891 ena_b on0 0.0011f
+C892 CTLE_N byp_bb 1.49014f
+C893 lzn2 lzn1_s0 0.25902f
+C894 spr ctle_peak1 0.03557f
+C895 lg2_n on5 0.19034f
+C896 ctle_peak2 sp 0.47542f
+C897 ena lz2a 0.03508f
+C898 lzn1 sp 1.16066f
+C899 lg1_n_s0 VDD_WIRE_SW 0.00327f
+C900 sp_rl4_r0 ctle_peak2 0.03727f
+C901 dv0 dtop 0.08355f
+C902 ctle_en on6_s0 0.01312f
+C903 pref lg4_n 0.16615f
+C904 dv0 wire_ctle_bypass 0.0089f
+C905 on6 ctle_peak1 0.12421f
+C906 atb_ctle_pbias CTLE_P 0.43195f
+C907 RX_N VDD_WIRE_SW 9.22441f
+C908 atb_ctle_pbias dv12 0.11772f
+C909 ena on6_s1 0.09672f
+C910 dv11 dv10 0.09065f
+C911 lzn1 sp_rl4_r0 0.03227f
+C912 on4 on5_s0 0.27828f
+C913 dv3 dv5 0
+C914 lf_zero0 lz2a 0.35122f
+C915 lz1a sp_rl5_r0 0.35799f
+C916 on3 on0_s1 0
+C917 vref na 0.09641f
+C918 ctle_peak2 on2 0.78575f
+C919 dv5 VDD_WIRE_SW 0.00211f
+C920 spr VDD_WIRE_SW 30.4188f
+C921 lg3_n on5 0.1914f
+C922 lz2a lf_zero1 0.44671f
+C923 na sp_rl5_r0 0.02599f
+C924 lz0b lz2a 0.4228f
+C925 on4 sp 0
+C926 lz1a lzn0_s0 0
+C927 spr otail 0.0014f
+C928 on6 VDD_WIRE_SW 4.43658f
+C929 pref lg6_n 0.14589f
+C930 rl0 atb_ctle_src 2.426f
+C931 cpr ctle_peak1 0.02541f
+C932 sp_rl6_r1 lz2a 0.1303f
+C933 lzn1 lz1b 2.4722f
+C934 vref atb_ctle_src 0.11801f
+C935 sp CTLE_P 0.29095f
+C936 pref lg0_n 0.0979f
+C937 lg2_n ena 0.9815f
+C938 ena lz0a 0.01653f
+C939 on6 on6_s0 0.36996f
+C940 lz2b lzn2_s0 0.11824f
+C941 sp_rl5_r0 atb_ctle_src 0.44636f
+C942 on4 on2 0.14358f
+C943 na nb 1.66496f
+C944 lg4_n lz1a 0
+C945 ctle_peak2 on1_s0 0.47486f
+C946 lg2_n fbias 0.10189f
+C947 fbias lz0a 0.51951f
+C948 IBIAS slr 0.06453f
+C949 lf_zero0 lg2_n 0.06141f
+C950 IBIAS ena 0.35279f
+C951 lzn2 ctle_peak2 0.07096f
+C952 lf_zero0 lz0a 0.42304f
+C953 ctle_peak1 dtop 0
+C954 lf_zero2 RX_P 0.06798f
+C955 cpr VDD_WIRE_SW 2.34058f
+C956 wire_ctle_bypass ctle_peak1 0.06493f
+C957 vgr ctle_peak1 0.02541f
+C958 lzn1 lzn2 25.4464f
+C959 sp_rl6_r1 dv2 0
+C960 IBIAS fbias 0.21454f
+C961 lg2_n lf_zero1 0.02541f
+C962 lg3_n ena 0.87653f
+C963 rl4 atb_ctle_src 0.60802f
+C964 vref ctle_en 0.05823f
+C965 lz0b lg2_n 0.00576f
+C966 IBIAS lf_zero0 0.04509f
+C967 lz0b lz0a 24.9095f
+C968 dv7 dv5 0
+C969 lg3_n fbias 0.09033f
+C970 ctle_en sp_rl5_r0 0.05259f
+C971 r10 on1 0.09029f
+C972 lg6_n lz1a 0.04197f
+C973 rl6 sp_rl6_r1 0.11528f
+C974 o10 on1 0.5839f
+C975 IBIAS lf_zero1 0.05985f
+C976 sp_rl6_r1 lg2_n 0.0379f
+C977 ctle_en on1 0.10791f
+C978 lg3_n lf_zero0 0.07025f
+C979 o10 bypb 0
+C980 atb_ctle_pbias rl1 0
+C981 ctle_en bypb 1.32667f
+C982 lg4_n atb_ctle_src 0.64962f
+C983 dv15 atb_ctle_pbias 0.06093f
+C984 lf_zero2 atb_ctle_src 0.42822f
+C985 on0 lg0_n_s0 0.2556f
+C986 VDD_WIRE_SW dtop 1.18694f
+C987 dv1 dtop 0
+C988 lg3_n lf_zero1 0.03417f
+C989 wire_ctle_bypass VDD_WIRE_SW 6.5622f
+C990 vgr VDD_WIRE_SW 0.51206f
+C991 dv5 dv6 0.28736f
+C992 lg3_n lz0b 0.07125f
+C993 cp CTLE_P 4.38402f
+C994 byp_q ctle_peak1 0.03031f
+C995 IBIAS sp_rl6_r1 5.74474f
+C996 ctle_peak0 on2_s0 0.10761f
+C997 ctle_peak0 RX_P 0.07566f
+C998 lg1_n_s0 on1 0.35354f
+C999 lzn0 byp_q 0.08313f
+C1000 dv13 dv12 0
+C1001 vref spr 1.01627f
+C1002 lg3_n sp_rl6_r1 0.04666f
+C1003 wire_ctle_bypass on6_s0 0.18215f
+C1004 lg4_n r10 0.24163f
+C1005 o10 lg4_n 0.7651f
+C1006 spr sp_rl5_r0 0.03552f
+C1007 lg6_n atb_ctle_src 0.88487f
+C1008 lg4_n ctle_en 0.05936f
+C1009 lg2_n nbias 0.03692f
+C1010 ctle_en lf_zero2 0.00452f
+C1011 ctle_peak0 o10_s0 0.39493f
+C1012 on4_s0 on0 0.12041f
+C1013 on6 sp_rl5_r0 0.00147f
+C1014 sp rl1 0.27482f
+C1015 lg0_n atb_ctle_src 6.14214f
+C1016 byp_q VDD_WIRE_SW 3.5603f
+C1017 lzn2_s0 ctle_peak2 0
+C1018 sp atb_ctle_pbias 57.58f
+C1019 ctle_peak0 atb_ctle_src 0.55083f
+C1020 ena_b lg2_n 0.09101f
+C1021 on6 on1 0.20284f
+C1022 ena_b lz0a 0.69301f
+C1023 IBIAS nbias 0.42673f
+C1024 lg4_n lg1_n_s0 0
+C1025 lzn1 lzn2_s0 0.04624f
+C1026 sp_rl4_r0 atb_ctle_pbias 0.22745f
+C1027 RX_N lf_zero2 0.07367f
+C1028 spr nb 0.22529f
+C1029 lg3_n nbias 0.03671f
+C1030 IBIAS ena_b 0.23417f
+C1031 lz2b ctle_peak1 0.07704f
+C1032 lz2b lzn0 24.6909f
+C1033 vref cpr 0
+C1034 lg4_n lg4_n_s0 0.79897f
+C1035 r10 lg0_n 0.18885f
+C1036 lg4_n spr 0.06976f
+C1037 ctle_peak0 r10 0.10807f
+C1038 o10 lg0_n 0.28099f
+C1039 sp_rl3_r0 slr 0.0797f
+C1040 lg3_n ena_b 0.09079f
+C1041 ctle_peak0 o10 0.54191f
+C1042 ctle_en lg0_n 0.10612f
+C1043 lzn1_s0 lzn0 0.04624f
+C1044 cpr sp_rl5_r0 0.03982f
+C1045 ctle_peak0 ctle_en 0.0481f
+C1046 sp_rl3_r0 ena 0.05622f
+C1047 on6 lg4_n 0.25904f
+C1048 dv0 ctle_peak2 0.0339f
+C1049 lg1_n ctle_peak1 0.06208f
+C1050 lg1_n lzn0 0.06515f
+C1051 sp_rl3_r0 fbias 0.09668f
+C1052 ctle_peak1 on0_s0 0.2904f
+C1053 lz2b VDD_WIRE_SW 8.40125f
+C1054 sp_rl3_r0 lf_zero0 0.09191f
+C1055 on5_s0 on2 0.09713f
+C1056 sp_rl4_r0 sp 1.41949f
+C1057 lg1_n_s0 lg0_n 0
+C1058 on3 on2_s0 0.25902f
+C1059 cn ena_b 3.20025f
+C1060 ctle_peak0 RX_N 0.08135f
+C1061 vref wire_ctle_bypass 0.06141f
+C1062 vref vgr 7.81932f
+C1063 lg5_n lzn0 0.10625f
+C1064 n10 on2_s0 0.71591f
+C1065 lzn1_s0 VDD_WIRE_SW 0.00291f
+C1066 IBIAS CTLE_N 0.27598f
+C1067 lg6_n_s0 VDD_WIRE_SW 0.00574f
+C1068 sp_rl3_r0 lf_zero1 0.097f
+C1069 lg6_n spr 0.09292f
+C1070 wire_ctle_bypass sp_rl5_r0 0.05578f
+C1071 sp_rl3_r0 lz0b 0.00151f
+C1072 vgr sp_rl5_r0 0.03825f
+C1073 lg1_n VDD_WIRE_SW 6.60021f
+C1074 dv13 atb_ctle_pbias 0.11097f
+C1075 lzn2 atb_ctle_pbias 0.1685f
+C1076 spr lg0_n 0.04783f
+C1077 on6 lg6_n 0.92953f
+C1078 wire_ctle_bypass on1 0.24326f
+C1079 ctle_peak0 spr 0.04851f
+C1080 wire_ctle_bypass bypb 0.47818f
+C1081 lg4_n cpr 0.06547f
+C1082 sp_rl3_r0 sp_rl6_r1 0.05767f
+C1083 on3 o10_s0 0.07855f
+C1084 VDD_WIRE_SW on0_s0 2.79471f
+C1085 lg5_n VDD_WIRE_SW 3.44854f
+C1086 on6 lg0_n 0.2002f
+C1087 ctle_peak0 on6 0.1295f
+C1088 lz1b sp 0.48758f
+C1089 lg1_n on6_s0 0.12218f
+C1090 on2 lg2_n_s0 0.45145f
+C1091 lz1b sp_rl4_r0 0.05896f
+C1092 vgr nb 0.00161f
+C1093 cn CTLE_N 4.38402f
+C1094 ctle_peak2 ctle_peak1 0.11463p
+C1095 lg4_n wire_ctle_bypass 0.06255f
+C1096 lg6_n cpr 0.09226f
+C1097 wire_ctle_bypass lf_zero2 0.06161f
+C1098 bypb byp_q 2.08309f
+C1099 on3 r10 0.10048f
+C1100 o10 on3 0.25079f
+C1101 lg2_n lg0_n_s0 0.0016f
+C1102 lzn2 sp 2.33129f
+C1103 ctle_en on3 0.10115f
+C1104 sp_rl3_r0 nbias 0.52157f
+C1105 lzn1 lzn0 24.2613f
+C1106 lzn0_s0 byp_q 0.0145f
+C1107 o10 n10 1.92514f
+C1108 pref slr 0.01699f
+C1109 sp_rl4_r0 lzn2 0.0908f
+C1110 ctle_peak0 cpr 0.03835f
+C1111 cpr lg0_n 0.06547f
+C1112 pref ena 1.38723f
+C1113 byp_q rl4 0.02759f
+C1114 sp_rl3_r0 ena_b 0.14126f
+C1115 on1_s0 on2 0.25902f
+C1116 pref fbias 0.09879f
+C1117 dv1 ctle_peak2 0.08324f
+C1118 ctle_peak2 VDD_WIRE_SW 7.31213f
+C1119 on4 ctle_peak1 0.11253f
+C1120 lg3_n lg0_n_s0 0
+C1121 lzn1 VDD_WIRE_SW 7.57453f
+C1122 lg4_n byp_q 0
+C1123 lf_zero2 byp_q 0.03174f
+C1124 lg2_n on4_s0 0.11744f
+C1125 dv9 VDD_WIRE_SW 0.01021f
+C1126 dv9 dv8 0.43494f
+C1127 ctle_peak0 dtop 0.01339f
+C1128 ctle_peak0 wire_ctle_bypass 6.27664f
+C1129 wire_ctle_bypass lg0_n 0.11249f
+C1130 ctle_peak0 vgr 0.03835f
+C1131 lz2b sp_rl5_r0 0.09992f
+C1132 atb_ctle_src rl5 0.45133f
+C1133 ctle_peak2 on6_s0 0.17503f
+C1134 ctle_peak1 CTLE_P 0.24812f
+C1135 lz1b lzn2 0.25037f
+C1136 rl0 lg1_n 0.11079f
+C1137 sp_rl5_r0 lzn1_s0 0.04691f
+C1138 sp_rl5_r0 lg6_n_s0 0
+C1139 lg2_n lg5_n_s0 0
+C1140 on6 on3 0.20302f
+C1141 sp_rl5_r0 lg1_n 0.02541f
+C1142 on4 VDD_WIRE_SW 2.82254f
+C1143 on0 on6_s1 0.11139f
+C1144 lg2_n byp_bb 0
+C1145 lg3_n on4_s0 0.11727f
+C1146 ena lz1a 0.01791f
+C1147 lg1_n on1 0.47543f
+C1148 byp_bb lz0a 0
+C1149 dv4 atb_ctle_pbias 0.06093f
+C1150 lg5_n sp_rl5_r0 0.00214f
+C1151 dv0 atb_ctle_pbias 0.18681f
+C1152 lg1_n lzn0_s0 0.10493f
+C1153 ctle_peak0 byp_q 0.03568f
+C1154 VDD_WIRE_SW CTLE_P 22.5204f
+C1155 byp_q lg0_n 0
+C1156 na slr 1.98658f
+C1157 on0_s0 on1 0.14142f
+C1158 on4 on6_s0 0.11612f
+C1159 VDD_WIRE_SW dv12 0.00211f
+C1160 lf_zero0 lz1a 0.10679f
+C1161 on5 r10 0.1968f
+C1162 IBIAS byp_bb 0.04725f
+C1163 lg3_n lg5_n_s0 0
+C1164 lz2b lg4_n 0
+C1165 on2_s0 a10 0
+C1166 lg5_n lzn0_s0 0.00113f
+C1167 on5 ctle_en 0.13527f
+C1168 lz2b lf_zero2 0.08295f
+C1169 RX_P fbias 0.69536f
+C1170 lf_zero0 RX_P 0.05531f
+C1171 lz1a lf_zero1 0.54084f
+C1172 lg5_n rl4 0.01283f
+C1173 pref nbias 2.27339f
+C1174 lz0b lz1a 25.2183f
+C1175 dv9 dv7 0
+C1176 slr atb_ctle_src 0.14176f
+C1177 lf_zero1 RX_P 0.05531f
+C1178 lg4_n lg1_n 0.06791f
+C1179 lg1_n lf_zero2 0.03174f
+C1180 ena atb_ctle_src 0.00921f
+C1181 pref ena_b 0.50188f
+C1182 lg2_n on0 0.16194f
+C1183 sp_rl6_r1 lz1a 0.37353f
+C1184 VDD_WIRE_SW ena_b_s0 0.00327f
+C1185 lg4_n lg5_n 60.8713f
+C1186 lg2_n rl2 0.87984f
+C1187 fbias atb_ctle_src 0.64629f
+C1188 lz2b lg6_n 0.01902f
+C1189 vref ctle_peak2 0.04739f
+C1190 lz1b lzn2_s0 0.04629f
+C1191 lf_zero0 atb_ctle_src 0.33824f
+C1192 wire_ctle_bypass on3 3.41264f
+C1193 na sp_rl6_r1 0.03946f
+C1194 ctle_peak0 lz2b 0.14645f
+C1195 lg6_n lg6_n_s0 0.71901f
+C1196 ctle_peak2 sp_rl5_r0 0.04176f
+C1197 lf_zero1 atb_ctle_src 0.34103f
+C1198 ctle_en slr 0.05827f
+C1199 lzn1 sp_rl5_r0 0.03221f
+C1200 ena r10 0.18967f
+C1201 on6 on5 6.36297f
+C1202 lg3_n on0 0.16194f
+C1203 o10 ena 0.31751f
+C1204 ctle_peak2 on1 0.73022f
+C1205 lz0b atb_ctle_src 0.92958f
+C1206 lg6_n lg1_n 0.039f
+C1207 ena ctle_en 0.87005f
+C1208 ctle_peak1 a10_s0 0.08217f
+C1209 lg3_n rl2 0.33058f
+C1210 ctle_peak1 atb_ctle_pbias 0.2119f
+C1211 lzn0 atb_ctle_pbias 0.00767f
+C1212 lg6_n lg5_n 62.06f
+C1213 lg1_n lg0_n 79.3871f
+C1214 sp_rl6_r1 atb_ctle_src 0.65733f
+C1215 ctle_peak0 lg1_n 0.08697f
+C1216 lzn2 lzn2_s0 1.06007f
+C1217 ctle_en fbias 0.20467f
+C1218 lf_zero0 ctle_en 0.0481f
+C1219 ctle_peak0 on0_s0 0.0159f
+C1220 lg5_n lg0_n 0.03103f
+C1221 ena lg1_n_s0 0.26518f
+C1222 dv3 atb_ctle_pbias 0.06134f
+C1223 na nbias 0.03504f
+C1224 on5_s0 ctle_peak1 0.09157f
+C1225 ctle_en lf_zero1 0.05687f
+C1226 rl1 VDD_WIRE_SW 3.44392f
+C1227 on4 on1 0.14159f
+C1228 RX_N fbias 0.71959f
+C1229 VDD_WIRE_SW a10_s0 0.0042f
+C1230 lg4_n ctle_peak2 0.05028f
+C1231 ena_b RX_P 0.45329f
+C1232 atb_ctle_pbias VDD_WIRE_SW 0.22027p
+C1233 dv1 atb_ctle_pbias 0.2328f
+C1234 dv8 atb_ctle_pbias 0.06093f
+C1235 dv15 VDD_WIRE_SW 0.00211f
+C1236 ctle_peak2 lf_zero2 0.0619f
+C1237 na ena_b 4.31316f
+C1238 spr slr 0.77827f
+C1239 lf_zero0 RX_N 0.061f
+C1240 lzn1 lg4_n 0.00607f
+C1241 ena lg4_n_s0 0.27111f
+C1242 ena spr 0.04384f
+C1243 lzn1 lf_zero2 0.0055f
+C1244 sp_rl6_r1 ctle_en 0.06143f
+C1245 sp ctle_peak1 0.4123f
+C1246 RX_N lf_zero1 0.061f
+C1247 sp lzn0 0.57253f
+C1248 spr fbias 0.04768f
+C1249 on6 ena 0.42684f
+C1250 sp_rl4_r0 ctle_peak1 0.02541f
+C1251 on5_s0 VDD_WIRE_SW 0.85101f
+C1252 sp_rl4_r0 lzn0 0
+C1253 on6 fbias 0.14708f
+C1254 ena_b atb_ctle_src 1.66005f
+C1255 on4 lg3_n_s0 0
+C1256 wire_ctle_bypass on5 0.00989f
+C1257 lg4_n on4 1.00956f
+C1258 on0 on0_s1 1.02306f
+C1259 ctle_peak1 on2 0.21796f
+C1260 lzn1 lg6_n 0.05721f
+C1261 CTLE_N RX_P 2.60919f
+C1262 sp VDD_WIRE_SW 0.23011p
+C1263 lz2a lz0a 0.00226f
+C1264 ctle_peak2 lg0_n 0.08733f
+C1265 ctle_peak0 ctle_peak2 0.81515f
+C1266 lg2_n on6_s1 0.11929f
+C1267 sp_rl4_r0 VDD_WIRE_SW 1.59249f
+C1268 otail sp 0.33283f
+C1269 sp_rl6_r1 dv5 0
+C1270 ctle_en nbias 0.22222f
+C1271 sp_rl6_r1 spr 2.41994f
+C1272 bypb ena_b_s0 0.27664f
+C1273 lzn1 lg0_n 0
+C1274 cpr slr 1.82856f
+C1275 lf_zero2 CTLE_P 0.31744f
+C1276 cn w_35160_81080# 0.00495f
+C1277 cpr ena 4.70072f
+C1278 IBIAS lz2a 0.14797f
+C1279 sp_rl4_r0 otail 0.04066f
+C1280 lg1_n on3 0.04779f
+C1281 o10 ena_b 0.66629f
+C1282 dv7 atb_ctle_pbias 0.06093f
+C1283 on6 sp_rl6_r1 0
+C1284 lz1b lzn0 0.32672f
+C1285 ena_b ctle_en 0.83141f
+C1286 VDD_WIRE_SW lg2_n_s0 0.00327f
+C1287 cpr fbias 7.27923f
+C1288 sp_rl3_r0 rl2 0.41819f
+C1289 lg6_n on4 0.3704f
+C1290 on3 on0_s0 0
+C1291 lg3_n lz2a 0
+C1292 VDD_WIRE_SW on2 2.32657f
+C1293 CTLE_N atb_ctle_src 0.87142f
+C1294 cpr w_20600_31292# 0.00347f
+C1295 lg3_n on6_s1 0.11908f
+C1296 on1_s0 ctle_peak1 0.40157f
+C1297 on4 lg0_n 0.19117f
+C1298 ctle_peak0 on4 0.0633f
+C1299 vgr slr 0.18919f
+C1300 dv6 atb_ctle_pbias 0.06093f
+C1301 wire_ctle_bypass slr 0.06145f
+C1302 lzn2 ctle_peak1 0.06435f
+C1303 ena_b RX_N 0.45158f
+C1304 rl0 rl1 0
+C1305 ena wire_ctle_bypass 0.44477f
+C1306 on2 on6_s0 0.09713f
+C1307 lz1b VDD_WIRE_SW 6.37928f
+C1308 lzn2 lzn0 0.00558f
+C1309 spr nbias 0.47263f
+C1310 rl0 atb_ctle_pbias 0.00589f
+C1311 vref dv15 0.03161f
+C1312 lg2_n lz0a 0.40179f
+C1313 vref atb_ctle_pbias 0.34146f
+C1314 ctle_peak0 CTLE_P 0.37782f
+C1315 wire_ctle_bypass fbias 0.20196f
+C1316 on6 nbias 0.67422f
+C1317 sp_rl6_r1 cpr 0.05076f
+C1318 lf_zero0 wire_ctle_bypass 0.05128f
+C1319 cp VDD_WIRE_SW 1.63342f
+C1320 ena_b spr 0.65152f
+C1321 sp_rl5_r0 atb_ctle_pbias 0.2247f
+C1322 ctle_en CTLE_N 0.27129f
+C1323 on1_s0 VDD_WIRE_SW 2.01898f
+C1324 IBIAS lg2_n 0.04509f
+C1325 a10_s0 on1 0.00105f
+C1326 pref byp_bb 0.00182f
+C1327 dv11 vgr 0
+C1328 on6 ena_b 0.1236f
+C1329 wire_ctle_bypass lf_zero1 0.05128f
+C1330 dv13 VDD_WIRE_SW 0.00211f
+C1331 lzn2 VDD_WIRE_SW 12.8325f
+C1332 lg3_n lg2_n 82.2082f
+C1333 lg3_n lz0a 0.12311f
+C1334 ena byp_q 10.6526f
+C1335 RX_N CTLE_N 4.50047f
+C1336 ctle_peak2 on3 1.05853f
+C1337 sp_rl6_r1 vgr 0.09714f
+C1338 sp_rl6_r1 wire_ctle_bypass 0.06461f
+C1339 ctle_peak2 n10 0.86236f
+C1340 rl0 sp 0.33775f
+C1341 on5_s0 on1 0.09713f
+C1342 byp_q fbias 12.0283f
+C1343 lg3_n IBIAS 0.05385f
+C1344 vref sp 0.15924f
+C1345 cpr nbias 0.1943f
+C1346 lf_zero0 byp_q 0.03603f
+C1347 on5 lg1_n 0.19012f
+C1348 lg5_n rl5 0.22584f
+C1349 vref sp_rl4_r0 0.07559f
+C1350 lg4_n atb_ctle_pbias 0.15772f
+C1351 sp_rl5_r0 sp 0.84242f
+C1352 rl3 VDD_WIRE_SW 1.87759f
+C1353 lf_zero2 atb_ctle_pbias 24.1829f
+C1354 lf_zero1 byp_q 0.02541f
+C1355 ena_b cpr 2.7498f
+C1356 on5 lg5_n 0.80304f
+C1357 sp_rl4_r0 sp_rl5_r0 65.91351f
+C1358 lzn2_s0 ctle_peak1 0
+C1359 on3 on4 11.0239f
+C1360 sp_rl3_r0 lz2a 0.19007f
+C1361 lg4_n on5_s0 0.12585f
+C1362 wire_ctle_bypass nbias 0.0872f
+C1363 vgr nbias 0.08836f
+C1364 byp_bb RX_P 0.39174f
+C1365 lz2b ena 0
+C1366 sp nb 0.00723f
+C1367 sp_rl4_r0 rl4 0.28916f
+C1368 on2 on1 16.3757f
+C1369 ena_b dtop 0.20547f
+C1370 ena_b vgr 0.04413f
+C1371 lg6_n atb_ctle_pbias 0.38118f
+C1372 sp_rl4_r0 nb 0.09145f
+C1373 ena_b wire_ctle_bypass 0.4751f
+C1374 ena lzn1_s0 0.04709f
+C1375 rl1 lg0_n 0.00168f
+C1376 ena lg6_n_s0 0.44925f
+C1377 ctle_peak0 a10_s0 0.14649f
+C1378 lg4_n sp 0.08856f
+C1379 atb_ctle_pbias lg0_n 0.43165f
+C1380 lzn2_s0 VDD_WIRE_SW 0.00212f
+C1381 lz1b sp_rl5_r0 0.05893f
+C1382 lz2b lf_zero0 0.07367f
+C1383 sp lf_zero2 0.47503f
+C1384 ctle_peak0 atb_ctle_pbias 0.36115f
+C1385 ena lg1_n 1.1686f
+C1386 lg6_n_s0 fbias 0.10984f
+C1387 dv0 ctle_peak1 0.1067f
+C1388 lg4_n sp_rl4_r0 0.00191f
+C1389 lz2b lf_zero1 0.07161f
+C1390 lf_zero0 lzn1_s0 0.01704f
+C1391 on4_s0 r10 1.19682f
+C1392 lg1_n fbias 0.12828f
+C1393 byp_bb atb_ctle_src 0.09468f
+C1394 ena lg5_n 0.98112f
+C1395 nbias byp_q 0.07151f
+C1396 lz2b lz0b 0.26617f
+C1397 vref dv13 0
+C1398 o10 on4_s0 0.00969f
+C1399 lf_zero1 lzn1_s0 0.11885f
+C1400 on5 ctle_peak2 0.23449f
+C1401 lg4_n lg2_n_s0 0
+C1402 lf_zero0 lg1_n 0.06132f
+C1403 dv3 dv4 0.18819f
+C1404 ctle_peak0 on5_s0 0.0113f
+C1405 on5_s0 lg0_n 0.1044f
+C1406 lz0b lzn1_s0 0.02718f
+C1407 on1_s0 on1 1.01954f
+C1408 lg4_n on2 0.54239f
+C1409 lg5_n fbias 1.04645f
+C1410 lzn2 sp_rl5_r0 0.09104f
+C1411 lz2b sp_rl6_r1 0.16332f
+C1412 sp_rl3_r0 lg2_n 0.03433f
+C1413 lf_zero0 lg5_n 0.03593f
+C1414 ena_b byp_q 12.4222f
+C1415 lg6_n sp 0.55577f
+C1416 lg1_n lf_zero1 0.02541f
+C1417 dv4 VDD_WIRE_SW 0.00211f
+C1418 lg5_n_s0 r10 0.00413f
+C1419 on6 lg0_n_s0 0
+C1420 lz0b lg1_n 0
+C1421 wire_ctle_bypass CTLE_N 7.41445f
+C1422 sp_rl6_r1 lzn1_s0 0.08113f
+C1423 dv0 VDD_WIRE_SW 0.0599f
+C1424 dv1 dv0 0.08885f
+C1425 sp_rl6_r1 lg6_n_s0 0
+C1426 lg6_n sp_rl4_r0 0.15513f
+C1427 ctle_peak0 sp 0.62075f
+C1428 sp lg0_n 0.43371f
+C1429 lz1b lg4_n 0
+C1430 o10 byp_bb 0.01003f
+C1431 IBIAS sp_rl3_r0 0.10946f
+C1432 lz0b lg5_n 0.03953f
+C1433 lz1b lf_zero2 0.00599f
+C1434 sp_rl6_r1 lg1_n 0.0379f
+C1435 ctle_en byp_bb 0.15651f
+C1436 sp_rl4_r0 lg0_n 0.03083f
+C1437 ctle_peak0 sp_rl4_r0 0.03835f
+C1438 on5 on4 8.00789f
+C1439 lg3_n sp_rl3_r0 2.24224f
+C1440 rl2 atb_ctle_src 1.42152f
+C1441 RX_N byp_bb 0.50692f
+C1442 on6 on4_s0 0
+C1443 ctle_peak0 on2 0.2734f
+C1444 on2 lg0_n 0.0299f
+C1445 ctle_peak2 slr 0.04743f
+C1446 CTLE_N byp_q 1.6447f
+C1447 ena ctle_peak2 4.55337f
+C1448 lzn2 lf_zero2 0.29718f
+C1449 lz1b lg6_n 0.02997f
+C1450 nbias lg6_n_s0 0.25902f
+C1451 lzn1 ena 0.18121f
+C1452 ctle_peak2 a10 0.0067f
+C1453 ctle_peak2 fbias 0.18904f
+C1454 spr byp_bb 0
+C1455 nbias lg1_n 0.0368f
+C1456 on0 r10 0.11045f
+C1457 o10 on0 8.66273f
+C1458 lf_zero0 ctle_peak2 67.36671f
+C1459 ctle_en on0 0.11468f
+C1460 ena_b lg6_n_s0 0.09095f
+C1461 lzn1 lf_zero0 0.10766f
+C1462 lg5_n nbias 0.03786f
+C1463 ctle_peak2 lf_zero1 0.02758f
+C1464 ena_b lg1_n 0.09145f
+C1465 spr dv16 0
+C1466 lzn1 lf_zero1 0.26477f
+C1467 dv1 ctle_peak1 0.00913f
+C1468 on3 on5_s0 0.09713f
+C1469 ena on4 0.44834f
+C1470 ctle_peak1 VDD_WIRE_SW 6.45218f
+C1471 ctle_peak0 on1_s0 0.10767f
+C1472 ena_b lg5_n 0.21004f
+C1473 lzn1 lz0b 0.21583f
+C1474 lzn0 VDD_WIRE_SW 4.68698f
+C1475 dv4 dv6 0
+C1476 ctle_peak0 lzn2 0.14048f
+C1477 sp_rl6_r1 ctle_peak2 0.05059f
+C1478 pref lg2_n 0.2242f
+C1479 on4 fbias 0.10369f
+C1480 IBIAS VSS 10.6278f
+C1481 CTLE_N VSS 89.3052f
+C1482 CTLE_P VSS 90.24396f
+C1483 atb_ctle_src VSS 0.15375p
+C1484 VDD_WIRE_SW VSS 1.69397p
+C1485 o10_s0 VSS 0.64207f
+C1486 on2_s0 VSS 0.96143f
+C1487 a10_s0 VSS 11.54624f
+C1488 on1_s0 VSS 0.83051f
+C1489 on0_s1 VSS 0.58259f
+C1490 on0_s0 VSS 7.37698f
+C1491 ena_b_s0 VSS 2.76573f
+C1492 lg4_n_s0 VSS 9.00543f
+C1493 lg3_n_s0 VSS 6.12911f
+C1494 lg2_n_s0 VSS 8.1826f
+C1495 lg1_n_s0 VSS 1.56037f
+C1496 lg0_n_s0 VSS 1.48848f
+C1497 on6_s1 VSS 2.38151f
+C1498 on6_s0 VSS 2.76653f
+C1499 on5_s0 VSS 2.3087f
+C1500 on4_s0 VSS 6.93066f
+C1501 sp_rl6_r0 VSS 2.92275f
+C1502 lg6_n_s0 VSS 1.79259f
+C1503 lg5_n_s0 VSS 4.7204f
+C1504 dv16 VSS 2.28713f
+C1505 dv15 VSS 2.26149f
+C1506 dv14 VSS 2.12227f
+C1507 dv13 VSS 2.17101f
+C1508 dv12 VSS 2.02385f
+C1509 dv11 VSS 2.08754f
+C1510 dv10 VSS 2.10109f
+C1511 dv9 VSS 2.77963f
+C1512 dv8 VSS 2.58606f
+C1513 dv7 VSS 2.55853f
+C1514 dv6 VSS 2.52256f
+C1515 dv5 VSS 2.48709f
+C1516 dv4 VSS 2.45316f
+C1517 dv3 VSS 2.42465f
+C1518 dv2 VSS 2.24544f
+C1519 dv1 VSS 1.87315f
+C1520 dv0 VSS 1.98029f
+C1521 dtop VSS 1.12312f
+C1522 na VSS 30.00146f
+C1523 otail VSS 46.6222f
+C1524 lzn2_s0 VSS 4.8343f
+C1525 lzn1_s0 VSS 2.58819f
+C1526 lzn0_s0 VSS 2.72859f
+C1527 lz1b VSS 0.96592f
+C1528 lz0a VSS 1.11891f
+C1529 rl3 VSS 5.79753f
+C1530 sp_rl3_r0 VSS 10.5018f
+C1531 rl2 VSS 4.60454f
+C1532 rl1 VSS 6.1862f
+C1533 rl0 VSS 7.36457f
+C1534 rl6 VSS 14.08775f
+C1535 sp_rl6_r1 VSS 8.45362f
+C1536 rl5 VSS 3.18199f
+C1537 sp_rl5_r0 VSS 5.83919f
+C1538 rl4 VSS 5.0447f
+C1539 sp_rl4_r0 VSS 5.43962f
+C1540 byp_q VSS 4.26925f
+C1541 spr VSS 17.97455f
+C1542 slr VSS 1.33643f
+C1543 sp VSS 0.10612p
 .ends
 

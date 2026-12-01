@@ -1,26 +1,292 @@
 {
  "block": "ctle",
- "subckt": "pt_ctle",
- "devices": 260,
- "nets": 88,
+ "tag": "ctle",
+ "k_ir": 3.0,
+ "source": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/wired_rx/ctle.spice",
+ "source_sha256": "d420b9a30c94a688b4bae28356b615c2d3f306a6777e81b7ef44a717ccd5c3de",
+ "wrx_flow_sha256": "3865bcc1b8db4961475af39fe57c4134bc0818aae8d56881a514a8714d571071",
+ "netlists_sha256": "bb3abecac11b3ef07b1f7ae2f98e9207f0e66e3ea8c8be3d7953067b9b0d1565",
+ "lay_sha256": "5b4dc6ffeba4f2ef6467d2bd36e8a8a012c8820aab531d79d1aa70df3ae6b315",
+ "devices": 346,
  "drc_errors": 0,
- "drc_details": "",
- "lvs_unique_match": true,
- "lvs_final": "Circuits match uniquely.",
  "size_um": [
-  224.62,
-  594.26
+  203.45,
+  510.88
  ],
- "area_um2": 133482.7,
- "area_ceiling_um2": 200000,
+ "area_um2": 103938.5,
+ "grid": {
+  "columns": 16,
+  "rows": 15
+ },
+ "antenna_diodes": [
+  {
+   "net": "ctle_en",
+   "placed": true,
+   "x": 66.0,
+   "y": 303.892,
+   "top": "metal5",
+   "side": 1.92,
+   "area": 3.6864,
+   "pj": 7.68
+  },
+  {
+   "net": "ctle_peak0",
+   "placed": true,
+   "x": 80.0,
+   "y": 194.687,
+   "top": "metal5",
+   "side": 0.6,
+   "area": 0.36,
+   "pj": 2.4
+  },
+  {
+   "net": "ena_b",
+   "placed": true,
+   "x": 73.348,
+   "y": 68.5,
+   "top": "metal4",
+   "side": 0.6,
+   "area": 0.36,
+   "pj": 2.4
+  },
+  {
+   "net": "ena_b",
+   "placed": true,
+   "x": 85.95,
+   "y": 399.1,
+   "top": "metal4",
+   "side": 0.6,
+   "area": 0.36,
+   "pj": 2.4
+  },
+  {
+   "net": "ena_b",
+   "placed": true,
+   "x": 85.95,
+   "y": 449.66,
+   "top": "metal4",
+   "side": 0.6,
+   "area": 0.36,
+   "pj": 2.4
+  },
+  {
+   "net": "lf_zero0",
+   "placed": true,
+   "x": 83.0,
+   "y": 358.7,
+   "top": "metal5",
+   "side": 1.15,
+   "area": 1.3225,
+   "pj": 4.6
+  },
+  {
+   "net": "lf_zero1",
+   "placed": true,
+   "x": 84.0,
+   "y": 360.9,
+   "top": "metal5",
+   "side": 1.15,
+   "area": 1.3225,
+   "pj": 4.6
+  },
+  {
+   "net": "lf_zero2",
+   "placed": true,
+   "x": 85.0,
+   "y": 363.1,
+   "top": "metal5",
+   "side": 1.15,
+   "area": 1.3225,
+   "pj": 4.6
+  },
+  {
+   "net": "wire_ctle_bypass",
+   "placed": true,
+   "x": 73.0,
+   "y": 295.091,
+   "top": "metal5",
+   "side": 1.58,
+   "area": 2.4964,
+   "pj": 6.32
+  }
+ ],
+ "antenna_unplaced": [],
+ "iso_wells": {
+  "pt_ctle__prim_4": {
+   "area_um2": 28.47,
+   "perim_um": 21.76
+  },
+  "pt_ctle__prim_7": {
+   "area_um2": 89.225,
+   "perim_um": 39.88
+  }
+ },
+ "matched_foreign_metal": [],
+ "row_report": [
+  {
+   "row": 0,
+   "y0": 2.0,
+   "tracks": 26,
+   "slots": 26,
+   "clear": false,
+   "dev_h": 9.16,
+   "w": 202.6,
+   "first": "MN13"
+  },
+  {
+   "row": 1,
+   "y0": 29.1,
+   "tracks": 29,
+   "slots": 29,
+   "clear": false,
+   "dev_h": 6.16,
+   "w": 202.6,
+   "first": "MN30"
+  },
+  {
+   "row": 2,
+   "y0": 58.9,
+   "tracks": 22,
+   "slots": 26,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 150.4,
+   "first": "MP56"
+  },
+  {
+   "row": 3,
+   "y0": 86.0,
+   "tracks": 32,
+   "slots": 34,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 202.6,
+   "first": "MN57"
+  },
+  {
+   "row": 4,
+   "y0": 120.3,
+   "tracks": 9,
+   "slots": 13,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 45.8,
+   "first": "MP71_m1"
+  },
+  {
+   "row": 5,
+   "y0": 145.96,
+   "tracks": 5,
+   "slots": 5,
+   "clear": true,
+   "dev_h": 21.16,
+   "w": 130.0,
+   "first": "MN69"
+  },
+  {
+   "row": 6,
+   "y0": 175.32,
+   "tracks": 18,
+   "slots": 18,
+   "clear": false,
+   "dev_h": 7.16,
+   "w": 101.8,
+   "first": "MN1"
+  },
+  {
+   "row": 7,
+   "y0": 195.22,
+   "tracks": 7,
+   "slots": 7,
+   "clear": false,
+   "dev_h": 83.16,
+   "w": 150.8,
+   "first": "MC1"
+  },
+  {
+   "row": 8,
+   "y0": 280.88,
+   "tracks": 13,
+   "slots": 25,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 202.6,
+   "first": "MP3"
+  },
+  {
+   "row": 9,
+   "y0": 307.08,
+   "tracks": 4,
+   "slots": 18,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 202.6,
+   "first": "MP86_m0"
+  },
+  {
+   "row": 10,
+   "y0": 332.74,
+   "tracks": 14,
+   "slots": 27,
+   "clear": false,
+   "dev_h": 27.16,
+   "w": 200.0,
+   "first": "MP104_m0"
+  },
+  {
+   "row": 11,
+   "y0": 362.4,
+   "tracks": 12,
+   "slots": 14,
+   "clear": false,
+   "dev_h": 10.04,
+   "w": 36.9,
+   "first": "R29"
+  },
+  {
+   "row": 12,
+   "y0": 378.7,
+   "tracks": 7,
+   "slots": 23,
+   "clear": true,
+   "dev_h": 26.16,
+   "w": 194.0,
+   "first": "MP124_m0"
+  },
+  {
+   "row": 13,
+   "y0": 429.26,
+   "tracks": 7,
+   "slots": 23,
+   "clear": true,
+   "dev_h": 26.16,
+   "w": 194.0,
+   "first": "MP125_m0"
+  },
+  {
+   "row": 14,
+   "y0": 479.82,
+   "tracks": 9,
+   "slots": 24,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 157.8,
+   "first": "MN72_m0"
+  }
+ ],
+ "lvs_mag": {
+  "unique": true,
+  "property_errors": false,
+  "final": "Circuits match uniquely."
+ },
  "gds_export": {
   "magic": "8.3.678",
   "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
   "marker_shapes": {
-   "HRES 62/0": 15,
-   "RES_MK 110/5": 30
+   "HRES 62/0": 46,
+   "RES_MK 110/5": 92
   },
-  "ppolyf_u_1k_devices": 15,
+  "ppolyf_u_1k_devices": 46,
   "klayout_drc": {
    "violations": 0,
    "by_rule": {},
@@ -30,14 +296,25 @@
   "hres_ok": true,
   "pass": true
  },
- "klayout_precheck": {
+ "publish_checked": {
   "clean": true,
   "main": 0,
   "antenna": 0
  },
- "grid": {
-  "columns": 16,
-  "rows": 17,
-  "pitch_um": 16.200000000000003
- }
+ "readback": {
+  "gds_sha256": "715f7479dfc253babfc29d73ce1a1e6ad37213d263269faa62eaebe68e9cc40a",
+  "drc_raw": "0",
+  "lvs_unique": true,
+  "lvs_property_errors": false,
+  "lvs_final": "Circuits match uniquely."
+ },
+ "lvs_negative_control": {
+  "change": "one tail instance (2 fingers) w 20 -> 20.5 um in the reference",
+  "unique_match": true,
+  "property_errors": false,
+  "final": "Circuits match uniquely.",
+  "detected": false
+ },
+ "gds_sha256": "715f7479dfc253babfc29d73ce1a1e6ad37213d263269faa62eaebe68e9cc40a",
+ "ext_sha256": "c6c85d80feb564942b0414b6783baf80ce22fe5590484fea12d739f6ed01e84f"
 }

@@ -1,4 +1,4 @@
-"""r12 staging of pt_ctle r5: lay5.py [tag]  -> stage/<tag>/{work,gen,readback,lvsneg}; nothing goes to analog/wired_rx/generated.
+"""v1 staging of pt_ctle r6 (r5 + start-up sink): lay6.py [tag]  -> stage/<tag>/{work,gen,readback,lvsneg}; nothing goes to analog/wired_rx/generated.
 Same steps as r10ctle/lay10.py (generate + Magic DRC + extraction + LVS of the .mag -> fail on unplaced antenna diodes -> GDS
 export -> gds_uniquify.publish_checked (KLayout precheck main + antenna; record next to the staged GDS) -> GDS READ BACK FROM
 DISK: Magic DRC, extraction, netgen LVS (property errors = fail)) plus an LVS negative control (one tail finger W 20 -> 20.5 um
@@ -12,6 +12,12 @@ import wrx_flow as f
 import run_family as rf
 import netlists
 import gds_uniquify
+import os
+f.DIGITAL_IMAGE = os.environ.get('CONV_DIGITAL_IMAGE', 'svalbard/librelane-gf180-guarded:2026.11')   # canary image is gone
+_dk = f.docker
+def _docker(image, workdir, command, **k):     # guarded image: tools under /foss/tools/bin, not on the non-login PATH
+    return _dk(image, workdir, 'export PATH=/foss/tools/bin:$PATH; ' + command, **k)
+f.docker = _docker
 H = Path(__file__).resolve().parent
 tag = sys.argv[1] if len(sys.argv) > 1 else 'ctle'
 K_IR = float(sys.argv[2]) if len(sys.argv) > 2 else 3.0
@@ -45,7 +51,7 @@ opts['trunk_match'] = (('RX_P', 'RX_N'), ('sp', 'atb_ctle_src'), ('CTLE_P', 'CTL
 sub = f.parse_spice(src)
 lay = f.generate_layout(sub, work, columns=rf.COLUMNS.get('ctle'), **opts)
 rep = dict(block='ctle', tag=tag, k_ir=K_IR, source=str(src), source_sha256=sha(src), wrx_flow_sha256=sha(W / 'wrx_flow.py'), netlists_sha256=sha(W / 'netlists.py'),
-           lay5_sha256=sha(__file__), devices=len(sub.devices), drc_errors=lay['drc_count'], size_um=lay['size_um'], area_um2=lay['area_um2'],
+           lay_sha256=sha(__file__), devices=len(sub.devices), drc_errors=lay['drc_count'], size_um=lay['size_um'], area_um2=lay['area_um2'],
            grid=dict(columns=lay['columns'], rows=lay['rows']), antenna_diodes=lay['antenna_diodes'], antenna_unplaced=lay['antenna_unplaced'],
            iso_wells=lay.get('iso_wells'), matched_foreign_metal=lay.get('matched_foreign_metal'), row_report=lay.get('row_report'))
 print('layout', {k: rep[k] for k in ('drc_errors', 'size_um', 'area_um2', 'grid', 'antenna_unplaced')}, flush=True)

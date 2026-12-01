@@ -274,7 +274,8 @@ r5 (WR11-3, 2026-11-20): replica-bias loop.  The tails are no longer a fixed mir
 from IBIAS) drives the tail bias so that a 1/6-scale replica half circuit (7 tail fingers, one input finger with its gate
 at 0.30 VDD, one load strip, one follower finger in its own isolated well, two sink fingers) holds its follower output at
 0.15 VDD (ratio of poly units).  I_tail x R_load and the SL common mode no longer depend on the poly sheet or on IBIAS.
-Loads are 6 x (1 x 3.6 um) = 600 ohm straight to VSS (no enable switch).  ~16 uA divider and ~0.9 mA replica extra.""")
+Loads are 6 x (1 x 3.6 um) = 600 ohm straight to VSS (no enable switch).  ~16 uA divider and ~0.9 mA replica extra.
+r6 (v1): a 10 uA start-up sink on the replica follower output (IBIAS mirror) removes the all-off state of the loop.""")
     c.vdd = 'VDD_WIRE_SW'
     V = 'VDD_WIRE_SW'
     # r3 low-frequency zero bank (IX-13).  Emitted first so the generic placer puts it in the bottom rows: port
@@ -381,6 +382,10 @@ Loads are 6 x (1 x 3.6 um) = 600 ohm straight to VSS (no enable switch).  ~16 uA
     # r5 replica follower (one finger = 1/CTLE_REP of a side, own isolated well) and its sinks
     c.n(V, 'cpr', 'slr', w=3.34, m=3, b='slr')   # 3 x 3.34 um (~1/6 of 60 um): wrx_flow's isolated-well primitive shorts VDD-VSS below 3 fingers (r12 bis/)
     c.n('slr', 'fbias', 'VSS', w=kw, l=kl, m=km // CTLE_REP)
+    # r6 start-up sink (WRX-20 v1): the follower sinks mirror the tail bias, so with the tails off nothing pulls slr down; a
+    # floating slr above vref holds the loop in the all-off state (r5: ctle_en 0 -> 1 with the supply up stays off, power-up
+    # at ss/3.15 V stalls).  ~10 uA from the IBIAS mirror (nbias, off when disabled) keeps slr low until the loop starts.
+    c.n('slr', 'nbias', 'VSS', w=2, l=1)
     for _ in range(km * CTLE_SF_N // 2):   # sink fingers of the two sides alternate in pairs
         for leg in 'PN':
             c.n(f'CTLE_{leg}', 'fbias', 'VSS', w=kw, l=kl, m=2)

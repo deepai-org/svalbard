@@ -48,7 +48,7 @@ ISLANDS = {
   'RAIL_wired_tx':  dict(sw=['isw_wired_tx_a', 'isw_wired_tx_b'], loads={'wiredtx': 60.0, 'pad_wire_tx': 21.0, 'usb_txdrv': 20.0}, design=131.3, allow=33.0),
   'RAIL_wired_cap': dict(sw=['isw_wired_cap'], loads={'wrx_cap': 46.6, 'ptrim': 21.0, 'wordclk_rx': 2.4}, design=72.9, allow=22.8),
   'RAIL_debug':     dict(sw=['isw_debug'], loads={'vco_replica': 11.8, 'clk_obs': 5.1, 'rx_aux_clk': 5.1, 'rx_wtx_ext': 5.1}, design=40.0, allow=15.0),
-  'RAIL_wired_rx':  dict(sw=['isw_wired_rx'], loads={'slicer': 9.8, 'ctle': 5.3, 'detect': 2.4, 'rxselect': 2.0, 'termination': 1.6}, design=30.9, allow=49.5),
+  'RAIL_wired_rx':  dict(sw=['isw_wired_rx'], loads={'slicer': 9.8, 'ctle': 16.3, 'detect': 2.4, 'rxselect': 2.0, 'termination': 1.6}, design=41.9, allow=49.5)   # ctle r6: 8.5-16.4 mA (replica-bias loop),
   'RAIL_pll':       dict(sw=['isw_pll'], loads={'pll_vreg2': 20.9, 'prescale': 2.4, 'prescale_hf': 2.4, 'cdr': 2.0, 'clockmux': 1.6}, design=29.4, allow=60.4)}}
 LP = dict(own=0.7, opin=1.0, all_sides=True)      # landing parameters; _plates retries a failed pin with LEGACY_LP
 LEGACY_LP = dict(own=2.5, opin=3.0, all_sides=False)   # before 2026-11-28: clk_obs / rx_aux_clk plated only with these
@@ -466,9 +466,9 @@ HEAVY = {
         ('lo_obs_q', 'VSS'): 8.0, ('adc_i', 'VSS'): 6.3, ('adc_q', 'VSS'): 6.3, ('bbfilter_i', 'VSS'): 5.3, ('bbfilter_q', 'VSS'): 5.3,
         ('clk_obs', 'VSS'): 5.1, ('rx_aux_clk', 'VSS'): 5.1, ('rx_ref_in', 'VDD'): 4.6, ('rx_ref_in', 'VSS'): 4.6, ('rxmix_i', 'VSS'): 3.1,
         ('rxmix_q', 'VSS'): 3.1, ('prescale', 'VSS'): 2.4, ('prescale_hf', 'VSS'): 2.4, ('prescale_conv', 'VSS'): 2.4, ('dac_i', 'VSS'): 2.3, ('dac_q', 'VSS'): 2.3},      # dac_q VSS back on a plate (v1 item 8)
- 'wired': {('isw_wired_cap', 'VDD'): 72.9, ('isw_wired_tx_a', 'VDD'): 65.7, ('isw_wired_tx_b', 'VDD'): 65.7, ('isw_wired_rx', 'VDD'): 30.9,
+ 'wired': {('isw_wired_cap', 'VDD'): 72.9, ('isw_wired_tx_a', 'VDD'): 65.7, ('isw_wired_tx_b', 'VDD'): 65.7, ('isw_wired_rx', 'VDD'): 41.9,
            ('isw_pll', 'VDD'): 29.4, ('isw_debug', 'VDD'): 40.0, ('wrx_cap', 'VSS'): 46.6, ('wiredtx', 'VSS'): 60.0, ('ptrim', 'VSS'): 21.0,
-           ('usb_txdrv', 'VSS'): 20.0, ('pll_vreg2', 'VSS'): 20.9, ('vco_replica', 'VSS'): 11.8, ('slicer', 'VSS'): 9.8, ('ctle', 'VSS'): 5.3,
+           ('usb_txdrv', 'VSS'): 20.0, ('pll_vreg2', 'VSS'): 20.9, ('vco_replica', 'VSS'): 11.8, ('slicer', 'VSS'): 9.8, ('ctle', 'VSS'): 16.3,
            ('clk_obs', 'VSS'): 5.1, ('rx_aux_clk', 'VSS'): 5.1, ('rx_wtx_ext', 'VSS'): 5.1, ('rx_ref_in', 'VDD'): 4.6, ('rx_ref_in', 'VSS'): 4.6,
            ('detect', 'VSS'): 2.4, ('prescale', 'VSS'): 2.4, ('prescale_hf', 'VSS'): 2.4, ('wordclk_rx', 'VSS'): 2.4,
            ('usb_gndsw', 'VSS'): 17.8}}      # WRX-24 USB HS ground switch (both legs, 17.8 mA; VSS route <= 0.1 ohm)

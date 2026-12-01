@@ -1,18 +1,60 @@
 {
  "block": "rxselect",
- "subckt": "pt_rxselect",
- "devices": 26,
- "nets": 18,
+ "source": "/home/ubuntu/svalbard/projects/programmable_transceiver_platform/analog/wired_rx/rxselect.spice",
+ "source_sha256": "b44b6212ca922273dfa23746bae656feef4484790d8eb2c0a51a0d286093c8a8",
+ "wrx_flow_sha256": "18bf99f06adbeef3db6b76721cadf442d5886e706e2463cab814f351feec9fc2",
+ "netlists_sha256": "b68b98f3b668d61fe4a3b21b573f63c6d5b20b252d1cbb2f0cbf01b846fa2432",
+ "devices": 14,
  "drc_errors": 0,
- "drc_details": "",
- "lvs_unique_match": true,
- "lvs_final": "Circuits match uniquely.",
  "size_um": [
-  63.22,
-  139.84
+  47.62,
+  84.12
  ],
- "area_um2": 8840.7,
- "area_ceiling_um2": 80000,
+ "area_um2": 4005.8,
+ "grid": {
+  "columns": 5,
+  "rows": 3
+ },
+ "antenna_diodes": [],
+ "antenna_unplaced": [],
+ "iso_wells": {},
+ "matched_foreign_metal": [],
+ "row_report": [
+  {
+   "row": 0,
+   "y0": 2.0,
+   "tracks": 7,
+   "slots": 7,
+   "clear": false,
+   "dev_h": 5.16,
+   "w": 49.0,
+   "first": "MN1"
+  },
+  {
+   "row": 1,
+   "y0": 17.16,
+   "tracks": 8,
+   "slots": 8,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 49.0,
+   "first": "MP3"
+  },
+  {
+   "row": 2,
+   "y0": 51.22,
+   "tracks": 8,
+   "slots": 8,
+   "clear": false,
+   "dev_h": 23.16,
+   "w": 43.4,
+   "first": "MN6"
+  }
+ ],
+ "lvs_mag": {
+  "unique": true,
+  "final": "Circuits match uniquely."
+ },
  "gds_export": {
   "magic": "8.3.678",
   "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
@@ -30,9 +72,33 @@
   "hres_ok": true,
   "pass": true
  },
- "grid": {
-  "columns": 6,
-  "rows": 5,
-  "pitch_um": 11.0
- }
+ "uniquify": {
+  "top": "pt_rxselect",
+  "renamed": 0
+ },
+ "klayout_precheck": {
+  "clean": true,
+  "gds_sha256": "8f53c1a73329d399165ad415d8717088901b6eab9094e253eb0f66b3569b8c0b",
+  "work": "/home/ubuntu/svalbard/scratch/wired_rx/r10ctle/stage/rxselect/kl/rxselect",
+  "decks": {
+   "main": {
+    "total": 0,
+    "rules": {},
+    "error": null
+   },
+   "antenna": {
+    "total": 0,
+    "rules": {},
+    "error": null
+   }
+  }
+ },
+ "readback": {
+  "gds_sha256": "8f53c1a73329d399165ad415d8717088901b6eab9094e253eb0f66b3569b8c0b",
+  "drc_raw": "0",
+  "lvs_unique": true,
+  "lvs_final": "Circuits match uniquely."
+ },
+ "gds_sha256": "8f53c1a73329d399165ad415d8717088901b6eab9094e253eb0f66b3569b8c0b",
+ "ext_sha256": "4c51041e18eb81fb16db68287ea971c24548dcbedc1d650c120fec79cd16c9a9"
 }

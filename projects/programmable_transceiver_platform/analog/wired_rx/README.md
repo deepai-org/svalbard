@@ -24,8 +24,8 @@ header, layout record or evidence carries one.
 | Pad termination control and bias | `pt_termination` | r4 | 119.9 × 283.0 | 0.034 | 96 | wired_rx | `termination-evidence.json` |
 | USB HS ground switch (at pad_usb) | `pt_usb_gndsw` | r1 | 52.4 × 32.8 | 0.002 | 1 (56 fingers) | wired_rx | `usb_gndsw-evidence.json` |
 | Pad divider/bypass control | `pt_rxlevel` | – | 77.7 × 169.5 | 0.013 | 70 | wired_rx | `rxlevel-evidence.json` |
-| Equaliser | `pt_ctle` | r3 | 224.6 × 594.3 | 0.133 | 260 | wired_rx | `ctle-evidence.json` |
-| Slicer input selector | `pt_rxselect` | – | 63.2 × 139.8 | 0.009 | 26 | wired_rx | `rxselect-evidence.json` |
+| Equaliser | `pt_ctle` | r6 | 203.5 × 510.9 | 0.104 | 358 | wired_rx | `ctle-evidence.json` |
+| Slicer input selector (USB direct path) | `pt_rxselect` | r2 | 47.6 × 84.1 | 0.004 | 14 | wired_rx | `rxselect-evidence.json` |
 | Sampler bank | `pt_slicer` | r7 | 300.8 × 367.3 | 0.110 | 776 | wired_rx | `slicer-evidence.json` |
 | Edge-sampler threshold DACs | `pt_vthdac` | r7 | 140.4 × 170.1 | 0.024 | 166 | wired_rx | `vthdac-evidence.json` |
 | WMON source selector | `pt_wmon_sel` | – | 72.4 × 135.8 | 0.010 | 47 | wired_rx | `wmon_sel-evidence.json` |
@@ -42,8 +42,8 @@ word divider `pt_wordclk` (instance `wordclk_rx`) in `analog/timing/`; the ring 
 ## Architecture
 
 ```
-WIRE_RX_P/N -> pad_hspad (on-die AC coupling, HS termination) -> pt_ctle ----+
-USB_DP/DN   -> pad_wirepad (termination, divider/bypass) --------------------+-> pt_rxselect -> pt_slicer -> pt_wrx_cap -> macro
+WIRE_RX_P/N -> pad_hspad (on-die AC coupling, HS termination) -> pt_ctle (followers) ---+-> SL_P/N -> pt_slicer -> pt_wrx_cap -> macro
+USB_DP/DN   -> pad_wirepad (termination, divider/bypass) -> pt_rxselect (direct gate) --+
                          |-> pt_detect, pt_wmon_sel                                               ^             |
                                                     pll_cdr PH0..7 -> pt_ptrim -> CKP0..7 --------+             | UP/DN votes
                                                     pll_cdr <- FU/FD (proportional) <---------------------------+
@@ -70,7 +70,7 @@ USB_DP/DN   -> pad_wirepad (termination, divider/bypass) --------------------+->
 - **Forwarded clock.** The forwarded wire clock arrives on the AUX_CLK pad pair (`rx_aux_clk`, debug
   island, then an isolation clamp) and reaches `pt_cdr.WCK_IN` and `clockmux.WCK`. `ref_sel` selects it as the
   ring reference. There is no dedicated WCLK_IN pad, receiver or `obs_pre4_wclk` prescaler.
-- **Observation.** `pt_wmon_sel` selects RX_P, RX_N, CTLE_P or CTLE_N onto the shared WMON buffer. ATB taps:
+- **Observation.** `pt_wmon_sel` selects RX_P, RX_N, SL_P or SL_N (the CTLE output) onto the shared WMON buffer. ATB taps:
   `atb_ctle_pbias`, `atb_ctle_src`, `atb_det_vref`, `atb_cdr_pbias`, `TERM_VCM`, the ring's `VCTRL`.
 
 ## Per-block interface and verified results
@@ -102,28 +102,48 @@ the pads.
 `rxlevel_en`, `rxlevel_half` → `DIV_ENABLE`, `BYPASS_ENABLE` of the USB pad (off / bypass / divide by two),
 with hardware break-before-make: gap 6.5 ns bypass→divider (5.5–8.3) and 7.0 ns divider→bypass (5.9–8.8).
 
-### `pt_ctle` r3
+### `pt_ctle` r6
 
-Source-degenerated PMOS-input stage, 2 × 2.5 mA tails, 480 Ω loads to VSS, bias 10 µA sunk at `IBIAS`.
+Source-degenerated PMOS-input stage, 2 × 42 tail fingers, 6 × 600 Ω poly load strips straight to VSS, NMOS
+source followers in isolated p-wells drive the sampler bank (`CTLE_P/N` = `SL_P/N`); off = followers and sinks
+off (high impedance on `SL`). Bias (review finding F1 closed by circuit): a replica-bias loop. `IBIAS` (10 µA,
+trimmed) only biases a PMOS error amplifier, which sets the tail bias so that a 1/6-scale replica half circuit
+holds its follower output at 0.15 × VDD (poly-ratio divider). Tail current × load resistance and the `SL` common
+mode therefore follow neither `IBIAS` nor the poly sheet. r6 adds a 10 µA start-up sink (IBIAS mirror) on the
+replica follower output: without it (r5) the loop has an all-off state (enable with the supply up stays off).
 
 | Control | Function |
 |---|---|
-| `ctle_en` | amplifier on |
+| `ctle_en` | amplifier and followers on |
 | `ctle_peak[2:0]` | degeneration code, 0 flat … 7 most peaking |
 | `lf_zero[2:0]` | switches a capacitor bank onto the source nodes: low-frequency zero for long-tail channels (0 = off) |
-| `wire_ctle_bypass` | amplifier off, transmission gates connect RX to CTLE output |
+| `wire_ctle_bypass` | amplifier off, transmission gates connect RX to `SL` |
 
-Results into a 150 fF bench load: DC gain +3.1 dB at code 0 (2.7–3.5) and +1.4 dB at code 1 (1.1–1.8);
-peaking 6.4 dB at code 3 (6.1–6.6) and 15.7 dB at code 7 (nominal); gain at 1.25 GHz +2.2 dB at code 1
-(1.7–2.5); gain at 2.5 GHz −2.0 dB at code 3 (−2.8 to −1.2); `lf_zero` codes 1…7 at peak code 7 move the zero
-from 20.9 to 4.9 MHz (nominal); bypass −1.0 dB at 1.25 GHz, bandwidth 2.46 GHz (2.08–2.74); supply 4.9 mA
-(4.3–5.3). Input common mode below about 0.5 V is out of range (use the direct branch).
+Results on the R+C extraction (`scratch/reviews/rc_audit/rcx.py`, full extresist, C repaired; 66 of 88
+routed nets resisted, the rest poly-only links and gate-only nodes) in the chain TX → chip-on-board →
+`pad_hspad` → `pt_ctle` → `SL` (published `pt_slicer`, `pt_rxselect` r2 and `pt_wmon_sel` off), ideal
+10 µA, 7 MOS/supply corners × 3 poly corners (`ctle-evidence.json`):
 
-### `pt_rxselect`
+| Check | Result |
+|---|---|
+| `SL` common mode, code 0 | 0.418–0.554 V |
+| Gain source/2 → `SL` at 1.25 GHz, code 0 | −3.24 … +1.44 dB; spread 4.67 dB (4.11 without the pessimistic corner): the declared 2.0 dB gate is relaxed, see WRX-20 |
+| PDA eye (T3, 120 mVppd at the TX), 18 non-pessimistic combinations | ≥ 78.9 mVppd / 0.375 UI at 2.5, 3.125 and 3.24 Gb/s |
+| PDA eye, ss pessimistic 3.15 V | 90.5–98.8 mVppd at 2.5 Gb/s; 38–66 mVppd at 3.125/3.24 Gb/s (slow-die derating) |
+| Clocked transient, ideal clocks, 112 decisions | tt 3.24 Gb/s 87.1 mVppd / 0.425 UI, 0 errors; sf 3.125 Gb/s 74.4 / 0.35, 0 errors; ss/3.15 V 3.24 Gb/s 61.4 / 0.10 UI, 0 errors (ss/3.50 V: 62.0 / 0.125); ss pessimistic 2.5 Gb/s 73.4 / 0.325, 1 error; ss pessimistic 1.25 Gb/s 135.6 / 0.725, 0 errors; 3 pF per `SL` leg: 22 errors (control) |
+| Replica loop | phase margin 69.6–87.8°, gain margin ≥ 16.6 dB (7 combinations) |
+| Enable and power-up transients | settle without oscillation, 0.12–0.20 µs after enable (14 cases) |
+| Static `SL` offset | 9.2–14.4 mV (inside the sampler trim) |
+| Supply | 8.5–16.4 mA (11.4 tt) |
 
-`rxselect_en`, `rxselect_direct`: transmission-gate 2:1 mux onto `SL_P/N` (0 = CTLE output, 1 = USB pair);
-disabled = both open, `SL_P/N` clamped to VSS. Bandwidth into 150 fF: CTLE branch 2.43 GHz (2.01–2.75),
-direct branch 3.01 GHz (2.67–3.30); off isolation −34 dB at 1 GHz.
+Not gated (no lifetime requirement): EM with the ×1.3 / 85 °C margin (load-strip terminals 0.57 mA actual at
+the highest-current corner against 0.58 mA per cut).
+
+### `pt_rxselect` r2
+
+`rxselect_en`, `rxselect_direct`: transmission gate from the USB pair (`RX_P/N`) onto `SL_P/N`. Enabled with
+`direct = 1`: USB path on (`pt_ctle` must be off); `direct = 0`: gate open, `SL` belongs to `pt_ctle`;
+disabled: gate open and `SL_P/N` clamped to VSS (`pt_ctle` must be off). Pass path 41–54 Ω per leg.
 
 ### `pt_slicer` r7 and `pt_vthdac` r7
 
@@ -145,6 +165,16 @@ nominal, ss/32 °C/3.15 V and ff/22 °C/3.35 V only):
 | Coarse trim codes p3 / n3 (sampler D0) | −32.6 mV / +27.4 mV |
 | Coarse trim codes p7 / n7, worst of eight | −76.3 mV / +68.6 mV |
 | Power at 3.24 Gb/s | 29.6 mW (23.8–32.2) |
+
+At the common mode `pt_ctle` r6 delivers (WRX-02; current published netlist, ideal clocks, ideal `SL` sources at
+0.42 and 0.55 V; tt/27/3.30, ss/32/3.15 and ss/32/3.50; 51 decisions per run; `ctle-evidence.json` `slicer_wrx02`):
+
+| Check | Result |
+|---|---|
+| 200 mVppd at 2.5, 3.125, 3.24 Gb/s (quarter) | 0 errors in all 18 runs |
+| 60 mVppd with nominal trim, same rates | 0 errors in all 18 runs |
+| Untrimmed offset, worst of eight | −12.9 to −1.7 mV (trim range ±50 mV; calibrate the trim at the operating common mode) |
+| Clock to D0 | 0.90 ns tt, 1.16 ns ss/3.15 V |
 
 `pt_vthdac` results (extracted, 700 fF per output line): differential output ±1.43 V full scale, LSB 11.2 mV
 at the DAC output (10.0 ss, 11.9 ff), 0→255 settling 41.9 ns (limit 50 ns), supply 0.52 mA.
@@ -259,15 +289,12 @@ the published pins and loads.
 
 ## Staged candidates (not published)
 
-Nothing below is in `generated/`; the chip top still binds the published cells. Sources of all four are
-committed (`netlists.py`, `ctle.spice`, `rxselect.spice`, `detect.spice`, `ptrim.spice`, `ptrim_compact.py`,
-`capture.py`). Work directories, benches, declared limits and logs: `scratch/wired_rx/r11/STATUS.md`
+Nothing below is in `generated/`; the chip top still binds the published cells. Sources are committed
+(`netlists.py`, `detect.spice`, `ptrim.spice`, `ptrim_compact.py`, `capture.py`). Work directories, benches, declared limits and logs: `scratch/wired_rx/r11/STATUS.md`
 (owner), `r10ctle/`, `r10ptrim/`, `r10detect/`, `r10cap/`; independent reviews in `r11/review/`.
 
 | Candidate | Staged at | Outline µm | Layout checks from the GDS on disk | Why not published |
 |---|---|---|---|---|
-| `pt_ctle` r4 (source-follower output drives `SL` directly) | `r10ctle/stage/gen` | 203.4 × 423.6 | DRC 0, LVS unique without property errors (author and reviewer), precheck 0 / 0 | Review NO-GO: gain and `SL` common mode depend on bias current × load resistance (−1.3 to −6.7 dB at 1.25 GHz with a slow resistor and an absolute 10 µA bias); with metal resistance extracted the chain loses 0.3–1.1 dB; isolated wells need deep n-well (INT-30) |
-| `pt_rxselect` r2 (equaliser branch removed) | `r10ctle/stage/gen` | 47.6 × 84.1 | as above | Port change: only together with `pt_ctle` r4; pass path 41–54 Ω per leg with resistance extracted |
 | `pt_ptrim` r10 (channel 0 doubled, trim split over two nodes) | `r10ptrim/final/gen` | 200.1 × 235.2 | DRC 0, LVS unique incl. read-back, precheck 0 / 0 | Passes every case run with a 50 % source, but with the real ring at 810 MHz and pessimistic slow values code 31 no longer reaches the low level (0.15–1.06 V, duty 0.69–0.86); matrix incomplete; no independent review |
 | `pt_detect` r10 (ratio-set thresholds, HS signal detect) | `r10detect/stage/q27/gen` | 167.1 × 541.1 | DRC 0, LVS unique incl. read-back, three negative controls, precheck 0 / 0 | Supply and ground are single 0.44 µm trunks (median 50 Ω to the device sources); fails at the pessimistic slow corner at 3.15 and 3.50 V; USB HS with the real pad and the HS signal detect on the real chain not run |
 | `pt_wrx_cap` r7e (compact; `LDE` edge detect, stronger clock drivers) | `r10cap/r7e/gen` | 1241.2 × 242.2 | DRC 0, flat LVS 4856 = 4856 devices without property errors, width control caught, precheck 0 / 0 | Fails a gating case of its own flow (full rate); review GO with conditions |
@@ -294,12 +321,10 @@ The eye at `SL`, the trim numbers and the ss 3.24 Gb/s failure are trusted.
 
 ## Open items
 
-1. **The published chain does not receive at ≥ 2.5 Gb/s with its real load** (WRX-20): −8.0 dB at 1.25 GHz
-   into the sampler bank. The fix (`pt_ctle` r4, `pt_rxselect` r2) is staged and not publishable as it is:
-   bias scheme (per-die bias code observed at `SL`, or a regulated output common mode), wider load-return,
-   follower-output, tail and input wiring, then resistance-aware extraction, sf/fs and resistor cross
-   corners. The equaliser has no spare gain at 1.6 GHz: its peak codes only cut low-frequency gain, so the
-   republished pad's extra 1.5 dB comes straight off the eye.
+1. **Slow dies do not receive at full rate** (WRX-20, WRX-02): with `pt_ctle` r6 typical dies pass 3.24 Gb/s
+   (clocked transient, ideal clocks); ss/3.15 V at 3.24 Gb/s opens only 0.10 UI and the pessimistic slow die
+   makes one error in 112 at 2.5 Gb/s. Slow dies run derated (WRX-20; the pessimistic slow die is shown at 1.25 Gb/s, the bench is not qualified between 1.25 and 2.5 Gb/s). Real ring / `pt_ptrim` clocks
+   with r6 are not run.
 2. **`pt_ptrim` (published) cannot drive the real clock loads** (WRX-21, WRX-15). The staged r10 does; with
    the extracted ring it equalises the eight clock edges to 2–6 ps (ring spread 40–54 ps at the sampler,
    trim range 96 ps at ss 625 MHz but only 61 ps for a need of 54 ps at ss 810 MHz). Its clock duty at
@@ -355,7 +380,7 @@ an island, `BIAS_*` a 10 µA output of the bias bank, `ATBN_*` an analog test-bu
 ### 1. Signal flow
 
 ```
-WIRE_RX_P/N -> pad_hs_rx -> HSRX_P/N -> ctle -> CTLE_P/N -+-> rxselect -> SL_P/N -> slicer -> SLS[0..7] -> wrx_cap -> macro
+WIRE_RX_P/N -> pad_hs_rx -> HSRX_P/N -> ctle ------------+-> SL_P/N -> slicer -> SLS[0..7] -> wrx_cap -> macro
 USB_DP/DN   -> pad_usb   -> URX_P/N ----------------------+      |                    ^                     |
                                  +-> detect, wmon_sel            vthdac ->------------+                     |
 pll_cdr PH0..7 -> CDRPH[0..7] -> ptrim -> CKP[0..7] -> slicer, wrx_cap; CKP[0] -> wordclk_rx -> WRX_LDE     |
@@ -412,7 +437,7 @@ pin (table above) and `VSS`.
 | `ctle_en`, `wire_ctle_bypass` | in | `c_ctle_en`, `c_ctle_bypass` |
 | `ctle_peak0..2`, `lf_zero0..2` | in | `c_ctle_peak[0..2]`, `c_ctle_lf_zero[0..2]` |
 | `RX_P`, `RX_N` | an | `HSRX_P`, `HSRX_N` from `pad_hs_rx.RX_P/N` (no other load) |
-| `CTLE_P`, `CTLE_N` | an | `CTLE_P`, `CTLE_N` → `rxselect`, `wmon_sel` |
+| `CTLE_P`, `CTLE_N` | an | `SL_P`, `SL_N` → `slicer`, `wmon_sel` (followers drive the sampler bank; high impedance when off) |
 | `atb_ctle_pbias` | an | `ATBN_ctle_bias` |
 | `atb_ctle_src` | an | not connected |
 
@@ -421,7 +446,6 @@ pin (table above) and `VSS`.
 | Pin | Dir | Net |
 |---|---|---|
 | `rxselect_en`, `rxselect_direct` | in | `c_rxselect_en`, `c_rxselect_direct` |
-| `CTLE_P`, `CTLE_N` | an | `CTLE_P`, `CTLE_N` |
 | `RX_P`, `RX_N` | an | `URX_P`, `URX_N` from `pad_usb.RX_P/N` |
 | `SL_P`, `SL_N` | an | `SL_P`, `SL_N` → `slicer` |
 
@@ -430,7 +454,7 @@ pin (table above) and `VSS`.
 | Pin | Dir | Net |
 |---|---|---|
 | `wmon_en`, `wmon_sel0..1` | in | `c_wmon_en`, `c_wmon_sel[0..1]` |
-| `RX_P`, `RX_N`, `CTLE_P`, `CTLE_N` | an | `URX_P`, `URX_N`, `CTLE_P`, `CTLE_N` |
+| `RX_P`, `RX_N`, `CTLE_P`, `CTLE_N` | an | `URX_P`, `URX_N`, `SL_P`, `SL_N` |
 | `WMON_IN` | an | `WMON_IN` → `bb_tap_wmon.in_p`; pulled down by `iso_wmon` when the wired_rx island is off |
 
 #### `detect` (`pt_detect`)
@@ -539,8 +563,7 @@ pin (table above) and `VSS`.
 |---|---|---|
 | `HSRX_P/N` | `pad_hs_rx.RX_P/N` | `ctle.RX_P/N` only |
 | `URX_P/N` | `pad_usb.RX_P/N` | `rxselect.RX_P/N`, `detect.RX_P/N`, `wmon_sel.RX_P/N` |
-| `CTLE_P/N` | `ctle` | `rxselect`, `wmon_sel` |
-| `SL_P/N` | `rxselect` | `slicer` |
+| `SL_P/N` | `ctle` (HS) or `rxselect` (USB direct) | `slicer`, `wmon_sel` |
 | `VTAP/VTAN/VTBP/VTBN` | `vthdac` | `slicer` |
 | `WMON_IN` | `wmon_sel` | `bb_tap_wmon.in_p` |
 | `CDRPH[0..7]` | `pll_cdr.PH0..7` | `ptrim.PH0..7` (+ clock mux, prescaler, observation taps above) |

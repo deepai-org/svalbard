@@ -175,15 +175,15 @@ inst usb_gndsw pt_usb_gndsw wired_rx      # WRX-24: USB HS ground switch, placed
   TERM_VCM~TERM_VCM TERM_GND_EN=TERM_GND_EN VSS~VSS
 inst rxlevel pt_rxlevel wired_rx
   VDD_WIRE_SW~RAIL_wired_rx VSS~VSS rxlevel_en=c_rxlevel_en rxlevel_half=c_rxlevel_half DIV_ENABLE>DIV_ENABLE BYPASS_ENABLE>BYPASS_ENABLE
-# HS pair -> CTLE only (MW-8); USB pair -> rxselect direct, detect, wmon (analog/wired_rx/README.md "Architecture")
+# HS pair -> CTLE only (MW-8); pt_ctle r5 followers drive SL_P/N directly (rxselect r2 has no CTLE branch); USB pair -> rxselect direct, detect, wmon (analog/wired_rx/README.md "Architecture")
 inst ctle pt_ctle wired_rx
   VDD_WIRE_SW~RAIL_wired_rx VSS~VSS IBIAS~BIAS_ctle ctle_en=c_ctle_en wire_ctle_bypass=c_ctle_bypass ctle_peak{0:2}=c_ctle_peak[\1]
-  lf_zero{0:2}=c_ctle_lf_zero[\1] RX_P~HSRX_P RX_N~HSRX_N CTLE_P~CTLE_P CTLE_N~CTLE_N atb_ctle_pbias~ATBN_ctle_bias atb_ctle_src~-
+  lf_zero{0:2}=c_ctle_lf_zero[\1] RX_P~HSRX_P RX_N~HSRX_N CTLE_P~SL_P CTLE_N~SL_N atb_ctle_pbias~ATBN_ctle_bias atb_ctle_src~-
 inst rxselect pt_rxselect wired_rx
-  VDD_WIRE_SW~RAIL_wired_rx VSS~VSS rxselect_en=c_rxselect_en rxselect_direct=c_rxselect_direct CTLE_P~CTLE_P CTLE_N~CTLE_N
+  VDD_WIRE_SW~RAIL_wired_rx VSS~VSS rxselect_en=c_rxselect_en rxselect_direct=c_rxselect_direct
   RX_P~URX_P RX_N~URX_N SL_P~SL_P SL_N~SL_N
 inst wmon_sel pt_wmon_sel wired_rx
-  VDD_WIRE_SW~RAIL_wired_rx VSS~VSS wmon_en=c_wmon_en wmon_sel{0:1}=c_wmon_sel[\1] RX_P~URX_P RX_N~URX_N CTLE_P~CTLE_P CTLE_N~CTLE_N WMON_IN~WMON_IN
+  VDD_WIRE_SW~RAIL_wired_rx VSS~VSS wmon_en=c_wmon_en wmon_sel{0:1}=c_wmon_sel[\1] RX_P~URX_P RX_N~URX_N CTLE_P~SL_P CTLE_N~SL_N WMON_IN~WMON_IN
 inst detect pt_detect wired_rx
   VDD_WIRE_SW~RAIL_wired_rx VSS~VSS IBIAS~BIAS_detect det_en=c_detect_en det_clk=ct_det_clk RX_P~URX_P RX_N~URX_N TX_P~WIRE_TX_P TX_N~WIRE_TX_N
   det_thr{0:1}=c_detect_thr[\1] det_se{0:1}=c_detect_se[\1] det_src_tx=c_detect_src_tx det_inject=c_detect_inject

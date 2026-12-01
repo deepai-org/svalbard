@@ -120,7 +120,7 @@ if G.get('manifest'):
     for i in man['instances']:
         # bound by the full transform (cell, displacement, rotation, mirror): a mirrored cell that shares its displacement with
         # an unmirrored neighbour of the same cell (pt_wired fpw-32 decap_fix_04 m0 / decap_fix_08 r0 at 2453,1200) collided
-        if i.get('cell'): i['cell'] = REN.get(i['cell'], i['cell']); t_ = db.Trans.from_s(i['trans']); at[(i['cell'], t_.disp.x, t_.disp.y, t_.angle % 360, t_.is_mirror())] = i
+        if i.get('cell'): i['cell'] = REN.get(i['cell'], i['cell']); t_ = db.Trans.from_s(i['trans']); at[(i['cell'], t_.disp.x, t_.disp.y, (t_.angle * 90) % 360, t_.is_mirror())] = i      # Trans.angle is in units of 90 deg
     lay_net = {}      # top net id -> set of (inst, pin label)
     inst_of = {}
     unbound_sc = collections.Counter()

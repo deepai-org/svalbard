@@ -7,9 +7,9 @@ Agreed by both coordinators. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`).
 Each chip runs its core RF or wired paths on its own on-chip circuits, with all macro safety interlocks in hardware (no
 bias or sequencing damage rules left to software), and with its power-delivery and PLL budgets met.
 
-- **`pt_rf`:** transmits and receives on its on-chip LO through the reworked RFR-17 receive chain. The LO's feedback-edge
-  spur is reduced (VDD_LO decap ≥ 1.15 nF passes the pessimistic LO-spur gate) but not to −60 dBc; spur-critical
-  measurements use the external LO.
+- **`pt_rf`:** transmits and receives on its on-chip LO through the reworked RFR-17 receive chain. VDD_LO decap ≥ 1.15 nF
+  passes the pessimistic QVCO supply-pushing spur gate. The `lo_mmd` feedback-edge spur stays above −60 dBc;
+  spur-critical measurements use the external LO.
 - **`pt_wired`:** equalises, terminates and runs USB HS through its own CTLE (WRX-20), `term_buffer` (WTX-12) and USB
   ground switch (WRX-24).
 - **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
@@ -38,17 +38,22 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 v1 must not raise the risk of a dead chip above v0's, and should lower it.
 
 1. **Boot-path check.** A chip-level simulation of power-up, POR, reset release and an SPI register write and read-back,
-   run on each chip's final netlist at ss, tt and ff with the supply untrimmed. The re-hardened macro (item 1) meets
+   run on each chip's layout-extracted netlist of the routed chip at ss, tt and ff with the supply untrimmed, plus
+   post-route macro STA on the boot path. The re-hardened macro (item 1) meets
    timing on the boot path (POR, SPI, reset, register file) without the slow-die supply trim.
 2. **Fallbacks kept.** Every v0 fallback stays intact and is checked in the boot-path and connectivity checks: POR
    strap-selected bypass, external LO input, forwarded `AUX_CLK`, block bypasses, default-off islands with isolation
    clamps, the two analog test buses and the observation pads.
 3. **Always-on changes get a dead-chip review.** Any change to the always-on domain (POR, SPI, pads, the macro and its
-   supply, the core bias, the island switches) gets an independent review against dead-chip failure before it is
-   placed.
-4. **Supply capacitors limited and segmented.** Total MIM and MOS decap area tied across a supply stays within a limit
-   set from the process's defect density. The decap is split into sections so that one oxide short does not take
-   down a whole rail.
+   supply, the core bias, the island switches, always-on decap) gets an independent review against dead-chip failure
+   before it is placed. Owner: coordinator-B.
+4. **An oxide short in decap cannot stop boot.** Sections wired in parallel do not isolate a short, so:
+   - Bulk decap for switched rails (VDD_LO, `RAIL_*`) sits behind the island switches, so a short there cannot block
+     always-on boot.
+   - Decap on the always-on supply stays within an area limit set from GF180's MOS and MIM defect densities. The
+     grid MIM (item 8) is checked against that limit; if it does not fit, the extra capacitance is built from
+     series-ballasted sub-cells (each behind a resistor that limits a shorted sub-cell to tens of mA) within the PDN
+     budget.
 
 ## Rules
 

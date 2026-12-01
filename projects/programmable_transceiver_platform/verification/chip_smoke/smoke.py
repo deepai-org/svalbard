@@ -7,7 +7,7 @@
            (default: the tree this script is in)
 --netlist  top-level netlist; default: KH_CONN=1 integration/signoff/lvs/gen_netlist.py of --tree (the assembly's LVS
            reference). A KLayout-extracted layout netlist with the same instance / pin names also works.
---macro    digital macro Verilog (default scratch/digital-macro-baseline/<chip>/pt_digital_macro.pnl.v, gate level)
+--macro    digital macro Verilog (default integration/macro/<chip>/pt_digital_macro.pnl.v, gate level)
 --mutate   negative control, comma-separated: 'c_port[bit]' unbinds that c_* net at its first consumer pin in a copy
            of the netlist (fresh NC net), 'pad:<PAD net>:<pin>' unbinds a pin of the pad cell on that pad,
            'swap:<inst>:<pinA>:<pinB>' exchanges the nets of two pins of one instance.
@@ -24,8 +24,7 @@ a = ap.parse_args()
 ROOT = os.path.abspath(a.tree or os.path.join(HERE, '../../../..'))
 P = ROOT+'/projects/programmable_transceiver_platform'
 MAIN = os.environ.get('ASM_DATA', '/home/ubuntu/svalbard')      # untracked data (macro netlist, PDK cell models): main checkout
-macro = a.macro or next((d+f'/scratch/digital-macro-baseline/{a.chip}/pt_digital_macro.pnl.v' for d in (ROOT, MAIN)
-                         if os.path.exists(d+f'/scratch/digital-macro-baseline/{a.chip}/pt_digital_macro.pnl.v')), None)
+macro = a.macro or P+f'/integration/macro/{a.chip}/pt_digital_macro.pnl.v'      # tracked macro netlist per chip
 SC = os.environ.get('SMOKE_SC', MAIN+'/scratch/integration/signoff-run/pc/pdk/ciel/gf180mcu/versions/'
                     '792ef67037d74c8c51811eab3ce23cf793491296/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog')
 OUT = os.path.abspath(a.out or f'{ROOT}/scratch/chip_smoke/{a.chip}'+(f'-mut' if a.mutate else ''))

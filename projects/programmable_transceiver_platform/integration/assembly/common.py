@@ -77,8 +77,8 @@ SPECIAL.update({
 })
 # per-chip sources: (chip, master) -> [(gds, cell)]; the digital macro baseline of each chip (DG9-12)
 # the owner's own LEF replaces the label-based abstract (the macro GDS carries labels of internal nets too)
-# MACRO_DIR=<dir under the repo root>/{chip} (default scratch/digital-macro-baseline): a candidate macro for a variant run
-_MD = os.environ.get('MACRO_DIR', 'scratch/digital-macro-baseline/{chip}')
+# MACRO_DIR=<dir under the repo root>/{chip} (default integration/macro/{chip}, tracked): a candidate macro for a variant run
+_MD = os.environ.get('MACRO_DIR', 'projects/programmable_transceiver_platform/integration/macro/{chip}')      # tracked macro per chip (GDS gzipped, unpack_gds.sh)
 CHIP_LEF = {(ch, 'pt_digital_macro'): _MD.format(chip=ch)+'/pt_digital_macro.lef' for ch in ('rf', 'wired')}
 CHIP_SPECIAL = {(ch, 'pt_digital_macro'): [(_MD.format(chip=ch)+'/pt_digital_macro.gds', 'pt_digital_macro')] for ch in ('rf', 'wired')}
 # staged blocks that replace a conn instance's master in the layout before the conn changes (coordinator, 2026-11-20):

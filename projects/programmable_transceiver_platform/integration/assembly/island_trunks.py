@@ -465,7 +465,7 @@ HEAVY = {
         ('pll_vreg2', 'VSS'): 20.9, ('lo_ext', 'VSS'): 13.7, ('vco_replica', 'VSS'): 11.8, ('lo_mmd_qdum', 'VSS'): 10.0, ('lo_obs', 'VSS'): 8.0,
         ('lo_obs_q', 'VSS'): 8.0, ('adc_i', 'VSS'): 6.3, ('adc_q', 'VSS'): 6.3, ('bbfilter_i', 'VSS'): 5.3, ('bbfilter_q', 'VSS'): 5.3,
         ('clk_obs', 'VSS'): 5.1, ('rx_aux_clk', 'VSS'): 5.1, ('rx_ref_in', 'VDD'): 4.6, ('rx_ref_in', 'VSS'): 4.6, ('rxmix_i', 'VSS'): 3.1,
-        ('rxmix_q', 'VSS'): 3.1, ('prescale', 'VSS'): 2.4, ('prescale_hf', 'VSS'): 2.4, ('prescale_conv', 'VSS'): 2.4, ('dac_i', 'VSS'): 2.3, ('dac_q', 'VSS'): 2.3},      # dac_q VSS back on a plate (v1 item 8)
+        ('rxmix_q', 'VSS'): 3.1, ('prescale', 'VSS'): 2.4, ('prescale_hf', 'VSS'): 2.4, ('prescale_conv', 'VSS'): 2.4, ('dac_i', 'VSS'): 2.3},      # dac_q VSS (2.3 mA) stays a router hook: its VSS pin sits in a 0.7 um-pitch pin row (CODE0-9, EN, IBIAS, VDD, OUTP/N), so the pin-approach keep-clear leaves a plate no landing (v1-rf5 dead piece)
  'wired': {('isw_wired_cap', 'VDD'): 72.9, ('isw_wired_tx_a', 'VDD'): 65.7, ('isw_wired_tx_b', 'VDD'): 65.7, ('isw_wired_rx', 'VDD'): 41.9,
            ('isw_pll', 'VDD'): 29.4, ('isw_debug', 'VDD'): 40.0, ('wrx_cap', 'VSS'): 46.6, ('wiredtx', 'VSS'): 60.0, ('ptrim', 'VSS'): 21.0,
            ('usb_txdrv', 'VSS'): 20.0, ('pll_vreg2', 'VSS'): 20.9, ('vco_replica', 'VSS'): 11.8, ('slicer', 'VSS'): 9.8, ('ctle', 'VSS'): 16.3,

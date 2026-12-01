@@ -48,7 +48,7 @@ ISLANDS = {
   'RAIL_wired_tx':  dict(sw=['isw_wired_tx_a', 'isw_wired_tx_b'], loads={'wiredtx': 60.0, 'pad_wire_tx': 21.0, 'usb_txdrv': 20.0}, design=131.3, allow=33.0),
   'RAIL_wired_cap': dict(sw=['isw_wired_cap'], loads={'wrx_cap': 46.6, 'ptrim': 21.0, 'wordclk_rx': 2.4}, design=72.9, allow=22.8),
   'RAIL_debug':     dict(sw=['isw_debug'], loads={'vco_replica': 11.8, 'clk_obs': 5.1, 'rx_aux_clk': 5.1, 'rx_wtx_ext': 5.1}, design=40.0, allow=15.0),
-  'RAIL_wired_rx':  dict(sw=['isw_wired_rx'], loads={'slicer': 9.8, 'ctle': 16.3, 'detect': 2.4, 'rxselect': 2.0, 'termination': 1.6}, design=41.9, allow=49.5)   # ctle r6: 8.5-16.4 mA (replica-bias loop),
+  'RAIL_wired_rx':  dict(sw=['isw_wired_rx'], loads={'slicer': 9.8, 'ctle': 16.3, 'detect': 2.4, 'rxselect': 2.0, 'termination': 1.6}, design=41.9, allow=49.5),   # ctle r6: 8.5-16.4 mA (replica-bias loop),
   'RAIL_pll':       dict(sw=['isw_pll'], loads={'pll_vreg2': 20.9, 'prescale': 2.4, 'prescale_hf': 2.4, 'cdr': 2.0, 'clockmux': 1.6}, design=29.4, allow=60.4)}}
 LP = dict(own=0.7, opin=1.0, all_sides=True)      # landing parameters; _plates retries a failed pin with LEGACY_LP
 LEGACY_LP = dict(own=2.5, opin=3.0, all_sides=False)   # before 2026-11-28: clk_obs / rx_aux_clk plated only with these

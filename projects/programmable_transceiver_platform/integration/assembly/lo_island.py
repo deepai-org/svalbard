@@ -79,6 +79,7 @@ def draw(g, cell):
             if sb.height() < sb.width(): continue
             x0_, x1_ = max(sb.left, eb.left + um(1)), min(sb.right, eb.right - um(1))
             if x1_ - x0_ < um(3): continue
+            xc_ = (x0_ + x1_) // 2; x0_, x1_ = max(x0_, xc_ - um(SLO_W/2)), min(x1_, xc_ + um(SLO_W/2))      # 6 um: a wide strap merged with plates / stubs into > 30 um Metal4 (v1-rf10 MSLOT4.1)
             xtra_sv.insert(db.Box(x0_, eb.bottom - um(3), x1_, eb.top + um(3)))
     stubs.sort(key=lambda b: b.left); chosen = []
     for b in stubs:

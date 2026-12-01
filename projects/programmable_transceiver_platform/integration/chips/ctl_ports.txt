@@ -204,7 +204,7 @@ c_wrx_cap_slipm | 1 | 0 | pt_wrx_ctl slip tag - | wrx.picker.auto+wrx.picker.man
 # ---- wired transmit
 c_wiredtx_ser_en | 1 | 0 | (wiredtx.state == active) & island_on[0] & tx_ring_ready & !debug.wtx_ext | wiredtx.state.state+debug.wtx_ext.enable | WT25; tx_ring_ready = ring enabled for its lock time or the FBCK counter in tolerance (not the LOCK pin); replaces ct_ser_run (MW-15)
 c_wiredtx_ext | 1 | 0 | direct | debug.wtx_ext.enable |
-c_wiredtx_post_pol | 1 | 0 | direct | wiredtx.config.post_polarity | (was: new field wiredtx.config.post_polarity (IX-9))
+c_wiredtx_post_pol | 1 | 0 | wiredtx.config.post_polarity AND c_txpad_req_post (PP-10a) | wiredtx.config.post_polarity | (was: new field wiredtx.config.post_polarity (IX-9))
 c_wiredtx_main_code | 8 | 109 | direct | wiredtx.config.current_code |
 c_wiredtx_post_code | 8 | 0 | direct | wiredtx.config.postcursor_code |
 c_wiredtx_bias_en | 1 | 0 | any c_txpad_req_* & island_on[0] | txpad.config.branch | core_bias EN_wiredtx
@@ -216,7 +216,7 @@ c_txpad_req_main | 1 | 0 | (wiredtx.state == active) & (branch != off) & !idle, 
 c_txpad_req_post | 1 | 0 | req_main & (postcursor_code != 0 or post_polarity) | txpad.config.branch+wiredtx.config.postcursor_code |
 c_txpad_req_detect | 1 | 0 | branch == detect | txpad.config.branch |
 c_txpad_req_term | 1 | 0 | txpad.config.term_request through the pad sequencer (rtl/pt_wtx_ctl.sv) | txpad.config.term_request | (was: new field (no TX termination enable exists))
-c_txpad_term_trim | 4 | 5 | direct | txpad.config.term_trim | pad_txpad TERM_TRIM0..3 (DG9-TERMTRIM); static, change with the termination off
+c_txpad_term_trim | 4 | 0 | txpad.config.term_trim AND txpad.config.term_request (PP-02; field reset 5, pin 0 until the termination is requested) | txpad.config.term_trim | pad_txpad TERM_TRIM0..3 (DG9-TERMTRIM); static, change with the termination off
 c_hsbias_en | 1 | 0 | direct | usbhs.bias.enable |
 c_hsbias_c | 8 | 0 | direct | usbhs.bias.code |
 c_wtxfb_branch | 2 | 0 | direct | txpad.config.branch | fallback control raw latch inputs

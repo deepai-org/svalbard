@@ -276,14 +276,17 @@ module tb_top_modes;
   // negative control: pll island off -> ring, cdr, word clock and the ptrim gate drop; the slicer (wired island) stays
   setf(`F_DEBUG_ISLAND_POWER__PLL, 0); commit(1, "pll island off");
   chk(analog.p_pll_cdr__EN === 0 && analog.p_cdr__cdr_en === 0 && analog.p_wordclk_rx__EN === 0 && wire_rx_ptrim_en === 0 && mux_ps === 3'b000, "pll island off: a pll-island pin is not 0");
-  chk(analog.p_slicer__slicer_en === 1'b1, "pll island off switched the slicer off");
+  // PP-05 (macro batch): the wired switch is enabled only while the pll island is on, and the pll switch stays enabled
+  // while the wired island is still on (wired off before pll)
+  chk(dut.island_en[0] === 1'b0, "PP-05: pll island off left the wired switch enabled");
+  chk(dut.island_en[2] === dut.island_on[0], "PP-05: pll switch not held while the wired island is still on");
   chk((ctl_all & `PT_TB_MASK_G2) === {$bits(ctl_all){1'b0}}, "pll island off: a control port that reaches a pll-island cell is not 0 (TOP-25)");
   setf(`F_DEBUG_ISLAND_POWER__PLL, 1); commit(1, "pll island on");
   // 100BASE-TX raw path controls (IX-9..IX-13)
   setf(`F_SLICER_THRESHOLD__VTH_ENABLE, 1); setf(`F_SLICER_THRESHOLD__VTH_A, 8'hC3); setf(`F_SLICER_THRESHOLD__VSEL_E1, 2); setf(`F_CTLE_CONFIG__LF_ZERO, 6);
   setf(`F_SLICER_CAPTURE__RATE_MODE, 2); setf(`F_WIREDTX_CONFIG__POST_POLARITY, 1); commit(1, "100BASE-TX raw controls");
   chk(analog.p_vthdac__vth_en && vth_a === 8'hC3 && {analog.p_slicer__vsel_e1_1, analog.p_slicer__vsel_e1_0} === 2'd2 &&
-      {analog.p_ctle__lf_zero2, analog.p_ctle__lf_zero1, analog.p_ctle__lf_zero0} === 3'd6 && {analog.p_wrx_cap__B2, analog.p_wrx_cap__B1} === 2'b01 && analog.p_wiredtx__POST_POL,
+      {analog.p_ctle__lf_zero2, analog.p_ctle__lf_zero1, analog.p_ctle__lf_zero0} === 3'd6 && {analog.p_wrx_cap__B2, analog.p_wrx_cap__B1} === 2'b01 && !analog.p_wiredtx__POST_POL,   // PP-10a: polarity only with the POST tap requested (none here)
       "100BASE-TX: threshold DAC / select / LF zero / full rate / post polarity pins");
   force dut.vth_fast = 2'b01; force dut.vth_a = 8'h11; #1;
   chk(vth_a === 8'h11, "IX-11 in-band threshold did not override the register at the DAC pins"); release dut.vth_fast; release dut.vth_a; #1;

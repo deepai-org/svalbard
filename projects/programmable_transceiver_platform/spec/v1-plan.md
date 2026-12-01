@@ -1,19 +1,21 @@
 # v1 release plan (`pt_rf`, `pt_wired`)
 
-Agreed by both coordinators on 2026-12-01. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`). v1 is v0 without its largest
+Agreed by both coordinators. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`). v1 is v0 without its largest
 fixable errata. Each chip ships independently: the first candidate that passes the gates becomes v1, later passes become
-v1.1 and so on, and the latest passing release at the shuttle deadline ships.
+v1.1 and so on.
 
 ## Rules
 
 - Both v1 builds come from clean `main`: the folded v1 branches land on main first, and a release cut carries no
   uncommitted patches in `source.txt`.
-- **Dec 4: outline/pin freeze.** Final outline and pins for every block that changes footprint: RFR-17 `rxmix_i/q` /
-  `bbfilter_i/q`, `pt_usb_gndsw` r1, `pt_pll_vreg2` r2 with its caps, `pt_ctle` (WRX-20), and the `lo_mmd` regulator.
-  Later changes need the floorplan owner's OK. The floorplan reserves the `lo_mmd` regulator slot (~0.75 mm²) now.
-- **Dec 8: Tier 2 cut-off.** A Tier 2 item is in v1 only if by then it is published (DRC / LVS / evidence clean) and
-  placed in a candidate that passes place lint, preroute and the route gate. Otherwise it moves to v2. If the `lo_mmd`
-  regulator misses, its slot becomes VDD_LO / core decap.
+- **Outlines before floorplan.** Every block that changes footprint declares its final outline and pins before the v1
+  floorplan places it: RFR-17 `rxmix_i/q` / `bbfilter_i/q`, `pt_usb_gndsw` r1, `pt_pll_vreg2` r2 with its caps, `pt_ctle`
+  (WRX-20), and the `lo_mmd` regulator. Later changes need the floorplan owner's OK. The floorplan reserves the `lo_mmd`
+  regulator slot (~0.75 mm²) from the start; if the regulator is not ready when a candidate is cut, the slot holds
+  VDD_LO / core decap instead.
+- **Tier 2 enters a candidate only when ready:** published (DRC / LVS / evidence clean) and placed in a build that
+  passes place lint, preroute and the route gate. A candidate never waits for an unready item; it ships what has
+  passed, and the item follows in a later v1.x.
 
 ## Tier 1 (in v1)
 
@@ -26,7 +28,7 @@ v1.1 and so on, and the latest passing release at the shuttle deadline ships.
 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | rc-fix |
 | `pt_wiredtx8` antenna patch | wired | rc-fix |
 
-## Tier 2 (in v1 if it meets the Dec 8 cut-off)
+## Tier 2 (in v1 when ready)
 
 | Item | Chip | Owner |
 | --- | --- | --- |
@@ -39,7 +41,7 @@ v1.1 and so on, and the latest passing release at the shuttle deadline ships.
 
 ## v2 (not in v1)
 
-LO-17 odd-N fix (`lo_mmd` r7) unless it is a drop-in cell that passes by Dec 8; WRX-01 / WRX-19 CDR redesign; WTX-08 /
+LO-17 odd-N fix (`lo_mmd` r7) unless it is a drop-in, pin-compatible cell; WRX-01 / WRX-19 CDR redesign; WTX-08 /
 TIM-13 full-rate slow-die TX eye; RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure; HL-06
 full-rate slow-die host link (unless it fits the round-4 harden at no cost); board, gateware and firmware (MOD-00,
 BRD-02) run in parallel and do not block a release.

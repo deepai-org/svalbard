@@ -114,7 +114,8 @@ def main(argv):
     named += [(Path(p).stem, Path(p)) for p in argv if not p.startswith('--')]
     recs = run([g for _, g in named]) if named else []
     bad = 0
-    for (name, g), rec in zip(named, recs):
+    for rec in recs:      # records carry their own path (run() maps them back); the inner script's order is not the input order
+        name = Path(rec['gds']).stem
         state = 'FAIL' if rec['bare_flat'] else ('WARN' if rec['warn_cells'] else 'PASS')
         bad += state == 'FAIL'
         print(f'{state:4} {name:28} {rec["top"]:28} n+ diodes {rec["diodes"]:4} outside LVPWELL {rec["bare_flat"]:4}'

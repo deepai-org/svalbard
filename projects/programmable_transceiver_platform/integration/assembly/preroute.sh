@@ -146,6 +146,9 @@ NK=$(python3 -c "import json; print(json.load(open('$O/pad_keepout.json'))['viol
 echo "port labels (label_check.py):"; lc -rd out=/o/label_check.json > "$O/label_check.log" 2>&1; NL_=$?; head -1 "$O/label_check.log"
 echo "abstract pins (INT-38, signoff/lvs/abstract_pins.sh):"; SIGNOFF_CHIP=$CHIP bash "$SO/lvs/abstract_pins.sh" "$RUN" "$O/abstract_pins" > "$O/abstract_pins.txt" 2>&1; NA_=$?; tail -3 "$O/abstract_pins.txt"
 NS=0; case " $* " in *only=*|*neg=*) ;; *) [ "${SUPPLIES:-1}" = 0 ] && { echo "supplies: skipped (SUPPLIES=0)"; } || { echo "supplies:"; NS=$(supplies | tee "$O/supplies.txt" | tail -1); sed '$d' "$O/supplies.txt"; } ;; esac
+echo "LVPWELL diodes (INT-37, every block GDS this run read):"; NV=0
+python3 -c "import json; print('\\n'.join(sorted({d['gds'] for d in json.load(open('$RUN/masters.json')).values() if d.get('gds') and not d['gds'].startswith('/foss')})))" > "$O/int37_gds.txt"
+(cd "$DATA" && python3 "$A/../../verification/diode_lvpwell_check.py" $(cat "$O/int37_gds.txt")) > "$O/int37.log" 2>&1 || NV=1; grep -E "^FAIL|^diode_lvpwell_check" "$O/int37.log" | cut -c1-160
 ND=0; bash "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_devices.py > "$O/devices.log" 2>&1 || ND=1; echo "devices: $(tail -1 "$O/devices.log")"      # no empty block cells (2026-11-29)
-echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), abstract pins $([ $NA_ = 0 ] && echo ok || echo FAIL), empty cells $ND, $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
-[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && [ "$NA_" = 0 ] && [ "$ND" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }
+echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), abstract pins $([ $NA_ = 0 ] && echo ok || echo FAIL), empty cells $ND, LVPWELL diodes $([ $NV = 0 ] && echo ok || echo FAIL), $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
+[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && [ "$NA_" = 0 ] && [ "$ND" = 0 ] && [ "$NV" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }

@@ -720,7 +720,7 @@ for net in GRID_NETS:
             a0 = (b.left if horiz else b.bottom)+j*um(22)
             cb = db.Box(a0, b.bottom, min(a0+um(20), b.right), b.top) if horiz else db.Box(b.left, a0, b.right, min(a0+um(20), b.top))
             if not _blkreg.interacting(db.Region(cb)).is_empty(): continue     # no slot over a block: the hook dropped into adc_q's own Metal4 (SEN_A), 2026-11-24
-            if any(cb.contains(db.Point(um(ax), um(ay))) for ax, ay in C.HOOK_SLOT_AVOID.get(CHIP, [])): continue   # common.HOOK_SLOT_AVOID
+            if any(cb.contains(db.Point(um(ax), um(ay))) for ax, ay in (C.HOOK_SLOT_AVOID.get(CHIP, []) if os.environ.get('HOOK_AVOID', '1') == '1' else [])): continue   # common.HOOK_SLOT_AVOID
             if SLOT_CLEAN:
                 # SLOT_CLEAN (default on for pt_wired, fp-wired 2026-11-27): no slot within 3 um of an island bar (the hook's
                 # Via4 lands in the bar: fpw-3 VDD__HK56 / HK62 under the RAIL_wired_tx bar), and no Metal5 slot whose
@@ -916,6 +916,10 @@ for _bd in bars:
     _plr[(_bd['net'], 'Metal5')] = _plr.get((_bd['net'], 'Metal5'), db.Region()) + _bd['region']; _plr[(_bd['net'], 'Metal4')] = _plr.get((_bd['net'], 'Metal4'), db.Region()) + _bd['m4']
 for _rn, _rr in ring.items():      # the core ring of the other net too (plan-rf25i: VSS__HK221 slot against the VDD ring at y 4726)
     for _ln in ('Metal4', 'Metal5'): _plr[(_rn, _ln)] = _plr.get((_rn, _ln), db.Region()) + _rr
+_grid_other = {(n_, l_): metal[(n_, l_)] for (n_, l_) in metal}
+for _rn, _rr in ring.items():
+    for _ln in ('Metal4', 'Metal5'): _grid_other[(_rn, _ln)] = _grid_other.get((_rn, _ln), db.Region()) + _rr
+man['hook_slots_trimmed'] = TRK.slot_trim(slots, _grid_other, GRID_NETS, db, um)      # hook-slot trap fix (island_trunks.slot_trim)
 man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0

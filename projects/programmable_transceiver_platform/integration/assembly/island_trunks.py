@@ -65,6 +65,40 @@ def landing_clear(other, ln, db, um):
     return (other.sized(um(sn+SPACE_MARGIN_HK)) + wide.sized(um(sw+SPACE_MARGIN_HK))).merged()
 
 
+SLOT_MIN = 2.0      # um: smallest hook landing kept after trimming (a 2 x 2 cut via array with enclosure fits)
+
+
+def slot_trim(slots, other, nets, db, um):
+    """Hook-slot trap fix (v1 plan item 10): each hook slot of one net is cut down to the part that is clear of every other
+    net's grid / ring metal - on its own layer by landing_clear (spacing + margin), on the adjacent layer from all pdn metal (own net too: the router treats
+    pdn metal off the slot pin as an obstruction, VSS__HK296 dropped a via onto a VSS Metal4 strap) by 0.5 um, so the
+    router's via down / up from the slot cannot land in another net (fpw / plan-rf hook shorts into pdn: VSS__HK296 over a VDD
+    Metal4 strap, VSS ring-top and lo_vreg south-ring slots). The largest remaining rectangle at least SLOT_MIN on each side
+    becomes the slot; with none left the slot is taken. other: {(net, layer): Region}. Returns (trimmed, dropped)."""
+    adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}; tr = dr = 0
+    keep = {}
+    for net in nets:
+        for ln in ('Metal4', 'Metal5'):
+            same = db.Region(); up = db.Region()
+            for (n_, l_), r_ in other.items():
+                if l_ == adj[ln]: up += r_      # adjacent layer: every pdn net, the hook's own included (pdn metal off the slot pin is an obstruction to the router)
+                elif l_ == ln and n_ != net: same += r_
+            keep[(net, ln)] = (landing_clear(same.merged(), ln, db, um) + up.merged().sized(um(0.5))).merged()
+    for net in nets:
+        for sl in slots.get(net, []):
+            if sl[2]: continue
+            b = db.Region(sl[1]); clear = (b - keep[(net, sl[0])]).merged()
+            if clear.area() == b.area(): continue
+            best = None
+            for poly in clear.each():
+                for tz in poly.decompose_trapezoids(1):
+                    bb = tz.bbox()
+                    if min(bb.width(), bb.height()) >= um(SLOT_MIN) and (best is None or bb.area() > best.area()): best = bb
+            if best is None: sl[2] = True; dr += 1
+            else: sl[1] = best; tr += 1
+    return tr, dr
+
+
 def slot_filter(slots, plr, nets, db, um):
     """hook slots ({net: [[layer, Box, taken], ...]}) of one net that lie within landing_clear of another net's drawn
     plate / bar on their own layer, or over / under one on the adjacent layer, are marked taken (a hook there must cross that
@@ -665,8 +699,6 @@ def reserve(g):
 # + ace41429's final other-net guard only (fpw-26 on bare 5ed8a2b1: VSS plates on RAIL_debug pins; ace41429 whole file:
 # dead_piece_pins 3). Shims for the kl_place calls added after 5ed8a2b1, with that era's behaviour.
 TRUNK_M4 = {}
-if os.environ.get('CHIP') == 'wired':      # pt_rf v0 was built with the real slot_filter
-    def slot_filter(slots, *a, **k): return 0
 def heavy(chip, pads=None): return {}
 # v0: slicer VSS and rx_aux_clk VSS plates are cut by the other-net guard (their VSS pins sit within 0.7 um of their own
 # VDD metal) into a pin fragment joined to no ring (fpw-28 dead_piece_pins); they keep their router hooks instead.

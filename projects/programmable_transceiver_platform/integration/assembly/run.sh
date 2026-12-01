@@ -31,7 +31,8 @@ for S in $STAGES; do
                echo "   unreachable pins: $(wc -l < "$RUN/route/unreachable.txt")"
                "$A/tool.sh" "$CHIP" -c 4 bash -c "SIG_M1=${SIG_M1:-0} NDR=${NDR:-1} HOOK_W=${HOOK_W:-0.56} DRT_ITERS=${DRT_ITERS:-64} openroad -exit /asm/route.tcl" > "$RUN/route/route.log" 2>&1 || true
                grep -E "GRT-0228|ERROR|ROUTE DONE|Number of violations|ANTENNA PASS" "$RUN/route/route.log" | tail -3
-               [ -s "$RUN/route/routed.def" ] || { echo "route wrote no routed.def: stop"; exit 1; } ;;
+               [ -s "$RUN/route/routed.def" ] || { echo "route wrote no routed.def: stop"; exit 1; }
+               python3 "$A/route_gate.py" "$RUN" | tee "$RUN/route/route_gate.txt" | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || { echo "route gate failed: DRT shorts into pdn (ROUTE_GATE=0 overrides)"; [ "${ROUTE_GATE:-1}" = 0 ] || exit 1; } ;;
     stream)    "$A/tool.sh" "$CHIP" -c 2 python3 /asm/kl_stream.py > "$RUN/stream.log" 2>&1; tail -1 "$RUN/stream.log" | cut -c1-400 ;;
     report)    python3 "$A/report.py" "$CHIP" > "$RUN/report.log"; head -30 "$RUN/report.log" ;;
     drc)       "$A/../signoff/drc/run_all.sh" chip/pt_chip_top.gds pt_chip_top chip live 2 ;;

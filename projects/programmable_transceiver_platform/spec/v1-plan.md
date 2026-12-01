@@ -8,12 +8,12 @@ Each chip runs its core RF or wired paths on its own on-chip circuits, with all 
 bias or sequencing damage rules left to software), and with its power-delivery and PLL budgets met.
 
 - **`pt_rf`:** transmits and receives on its on-chip LO through the reworked RFR-17 receive chain. VDD_LO decap is raised
-  from 0.758 to ~1.0 nF, reducing QVCO supply-pushing spurs; any remaining margin to the pessimistic gate is an erratum. The `lo_mmd` feedback-edge spur stays above −60 dBc;
+  from 0.758 to ~0.91 nF, reducing QVCO supply-pushing spurs; any remaining margin to the pessimistic gate is an erratum. The `lo_mmd` feedback-edge spur stays above −60 dBc;
   spur-critical measurements use the external LO.
 - **`pt_wired`:** equalises, terminates and runs USB HS through its own CTLE (WRX-20), `term_buffer` (WTX-12) and USB
   ground switch (WRX-24).
 - **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
-  all core MOS decap connected, VDD_LO decap ~1.0 nF, `pll_vreg2` r2 on `pt_wired` DJ ~6.2 ps (from 26.4 ps in v0; the 5 ps target is an erratum), ring-PLL DN–VCTRL coupling fixed (TIM-39).
+  all core MOS decap connected, VDD_LO decap ~0.91 nF, `pll_vreg2` r2 on `pt_wired` DJ ~6.2 ps (from 26.4 ps in v0; the 5 ps target is an erratum), ring-PLL DN–VCTRL coupling fixed (TIM-39).
 
 v1 is a modest step toward each chip's stated goals with a lower risk of a dead chip (one that will not power up,
 answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met and the release gates passing, per chip.
@@ -29,7 +29,7 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 | 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | analog-blocks |
 | 6 | TIM-38 `pt_pll_vreg2` r2: via bottleneck removed (DJ ~6.2 ps, from 26.4 ps); 480.4 × 504.2 µm | wired | analog-blocks |
 | 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | analog-blocks |
-| 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~1.0 nF in the space beside the QVCO; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
+| 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~0.91 nF in the space beside the QVCO; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
 | 9 | `pt_wiredtx8` antenna patch (verified patched GDS f1bfedf7) | wired | floorplan |
 | 10 | Flow gates: INT-37 LVPWELL diodes, INT-38 abstract-pin guard, `label_check.py`, fill keep-out check, `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
 

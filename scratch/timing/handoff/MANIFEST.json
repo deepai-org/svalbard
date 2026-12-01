@@ -44,17 +44,6 @@
   "gds_sha256_16": "9c0afef16036ae6f",
   "grid": "pins per ASM-12; trunks Metal5 as r6"
  },
- "ctle": {
-  "top": "pt_ctle",
-  "rev": "r5 staged (replica-bias loop) + DCF taps",
-  "size": "203.5 x 510.9",
-  "checks": "main 0 (flow), DCF.1a 0, read-back LVS unique vs ctle.sch.spice, negative control fails",
-  "misses": "ssp 3.125/3.24 Gb/s eye, gain spread 4.7 dB, EM load strips, DC wiring R, current at res_ff (WR12-1); Metal5 12 208 um2",
-  "rows": "WR12-1",
-  "gds": "ctle.gds",
-  "gds_sha256_16": "fd225a0c04bad8ea",
-  "grid": "not grid-aligned (Metal5 used freely): wrx_flow router has no Metal5 keep-out option yet"
- },
  "cdr": {
   "top": "pt_cdr",
   "rev": "published r13 unchanged",

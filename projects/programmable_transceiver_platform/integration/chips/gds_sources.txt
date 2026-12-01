@@ -23,15 +23,12 @@ pt_clk_obs16 | scratch/timing/handoff/clk_obs16.gds | OK | the handoff copy is t
 pt_clockmux | scratch/timing/handoff/clockmux.gds | OK | the handoff copy is the current layout: the published timing/generated/clockmux.gds (5d5d9de0, 2026-11-10, untracked) predates it and lacks its antenna diodes (XOR on COMP / implants / Metal1-3); this copy built v0 (precheck clean), tracked with its MANIFEST entry and INT-37 record (main DRC 0)
 pt_core_bias_rf | scratch/core-bias-rf/routing/pt_core_bias_routed.gds | OK | routed core_bias per chip (scratch/core-bias-rf/routing; record beside it)
 pt_core_bias_wired | scratch/core-bias-wired/routing/pt_core_bias_routed.gds | OK | routed core_bias per chip (scratch/core-bias-wired/routing; record beside it)
-pt_ctle | scratch/timing/handoff/ctle.gds | OPEN | WRX-20 r6 published in wired_rx/generated/ctle.gds; build reads the old timing handoff copy (v1 item 3). Owner: wired-rx / timing
 pt_diff_clk_rx | scratch/timing/handoff/diff_clk_rx.gds | OK | timing handoff copy = published bytes
 pt_digital_macro | projects/programmable_transceiver_platform/integration/macro/rf/pt_digital_macro.gds | OK | digital macro per chip, integration/macro/<chip> (MACRO_DIR default)
 pt_digital_macro | projects/programmable_transceiver_platform/integration/macro/wired/pt_digital_macro.gds | OK | digital macro per chip, integration/macro/<chip> (MACRO_DIR default)
 pt_lc_qvco5 | projects/programmable_transceiver_platform/analog/timing/generated/lcvco/pt_lc_qvco5.gds | OK | QVCO published under generated/lcvco
 pt_lna_deg | projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_deg.gds | OK | passive (inductor), layout only; black-boxed in top LVS
 pt_lna_ind | projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_ind.gds | OK | passive (inductor), layout only; black-boxed in top LVS
-pt_pll_ring | scratch/timing/handoff/pll_ring.gds | OPEN | TIM-39 r9v published (8931cc11); build reads the v0 timing handoff copy (v1 item 7). Owner: timing
-pt_pll_ring_core | scratch/timing/handoff/pll_ring_core.gds | OPEN | published timing/generated/pll_ring_core.gds (2a2b0d89) is untracked and differs from this handoff copy. Owner: timing
 pt_pll_vreg2 | projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds | OK | pt_rf keeps r1 by plan decision (coordinator 2026-12-01); r2 is used on pt_wired
 pt_ptrim | scratch/timing/handoff/ptrim.gds | OK | timing handoff copy = published bytes
 pt_refvcm | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_refvcm.gds.gz | OK | published gzipped (.gds.gz)

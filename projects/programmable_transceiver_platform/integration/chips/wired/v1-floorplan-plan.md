@@ -12,7 +12,7 @@ gate 0, LVS by name without shorts, KLayout DRC + antenna 0.
 | `term_buffer` v1 | 5 (WTX-12) | rc-fix | v0 cell | 207.24 x 479.56 um (+50.4 east), Metal5 pins VDD / VSS / BIAS / ENABLE, OUT / REF point labels on trunks | FROZEN: buffer_compensated_flat sha 4eeffd1a |
 | `pt_wiredtx8` antenna patch | 9 | rc-fix | in v0 (f1bfedf7) | no fold (coordinator 2026-12-01): f1bfedf7 committed as a generated block by infra | in |
 | `pt_ctle` WRX-20 | 3 | analog-blocks (via coordinator) | v0 cell | follower / bias fix | keep current outline until new numbers come |
-| `pt_pll_vreg2` r2 | 6 (TIM-38) | rc-fix | r1 | option 1, 480 x 505; caps not settled | NOT frozen (on hold): reserve 480 x 505, published r1 add1eb9e |
+| `pt_pll_vreg2` r2 | 6 (TIM-38) | rc-fix | r1 | core fix only, r1 outline kept (447.9 x 390.5 or smaller; no separate cap cell) | not frozen: current slot kept, r1 add1eb9e until r2 lands |
 | `pt_pll_ring` TIM-39 | 7 | rc-fix | v0 | internal DN routing, outline / pins expected unchanged | NOT frozen, fix not started: plan on r9v 2e013ad0 (220.77 x 793.53) |
 | digital macro round 5 | 1 | macro | v0 macro | same outline / pins / straps (antenna props only); wired_on_ext bound again (power-good AND in RTL) | round 4 delivered; round 5 is the v1 drop-in |
 

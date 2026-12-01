@@ -124,7 +124,11 @@ def main():
                 mm.append(f'snapshot {e[1]}: X/Z in regfile-driven outputs')
                 continue
             g = {k: int(o[k], 16) for k in keys}
-            w = dict(island_en=m[2], island_on=m[3] & ~8, atb0_sw=m[4], atb1_sw=m[5], atb0_grp=m[14], atb1_grp=m[15],
+            en_m = m[2]
+            if a.chip == 'wired':   # PP-05 macro sequencing: wired switch only with pll on, pll held while wired is on
+                on_m = m[3] & ~8
+                en_m = (en_m & ~0b101) | (en_m & 1 & (on_m >> 2)) | ((((en_m >> 2) | on_m) & 1) << 2)
+            w = dict(island_en=en_m, island_on=m[3] & ~8, atb0_sw=m[4], atb1_sw=m[5], atb0_grp=m[14], atb1_grp=m[15],
                      dbg_obs0_oe=int(m[7][1]), dbg_obs1_oe=int(m[7][3]))
             diff = [k for k in g if g[k] != w[k]]
             if diff:

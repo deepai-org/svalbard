@@ -15,7 +15,8 @@ bias or sequencing damage rules left to software), and with its power-delivery a
 - **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
   core decap ≥ 2.45 nF, VDD_LO decap ≥ 1.15 nF, `pll_vreg2` r2 DJ < 5 ps, ring-PLL DN–VCTRL coupling fixed (TIM-39).
 
-v1 is all items below done and the release gates passing, per chip.
+v1 is a modest step toward each chip's stated goals with a lower risk of a dead chip (one that will not power up,
+answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met and the release gates passing, per chip.
 
 ## Scope
 
@@ -32,6 +33,23 @@ v1 is all items below done and the release gates passing, per chip.
 | 9 | `pt_wiredtx8` antenna patch | wired | rc-fix |
 | 10 | Flow gates: INT-37 LVPWELL diodes, INT-38 abstract-pin guard, `label_check.py`, fill keep-out check, `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
 
+## Dead-chip risk
+
+v1 must not raise the risk of a dead chip above v0's, and should lower it.
+
+1. **Boot-path check.** A chip-level simulation of power-up, POR, reset release and an SPI register write and read-back,
+   run on each chip's final netlist at ss, tt and ff with the supply untrimmed. The re-hardened macro (item 1) meets
+   timing on the boot path (POR, SPI, reset, register file) without the slow-die supply trim.
+2. **Fallbacks kept.** Every v0 fallback stays intact and is checked in the boot-path and connectivity checks: POR
+   strap-selected bypass, external LO input, forwarded `AUX_CLK`, block bypasses, default-off islands with isolation
+   clamps, the two analog test buses and the observation pads.
+3. **Always-on changes get a dead-chip review.** Any change to the always-on domain (POR, SPI, pads, the macro and its
+   supply, the core bias, the island switches) gets an independent review against dead-chip failure before it is
+   placed.
+4. **Supply capacitors limited and segmented.** Total MIM and MOS decap area tied across a supply stays within a limit
+   set from the process's defect density. The decap is split into sections so that one oxide short does not take
+   down a whole rail.
+
 ## Rules
 
 - Both builds come from clean `main`; a release cut carries no uncommitted patches in `source.txt`.
@@ -47,12 +65,13 @@ derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX
 
 ## Release gates (each chip)
 
-1. Official wafer.space precheck 1.8.1 through `integration/release/release.sh`: every check 0.
-2. LVS by name with no shorts; route gate 0 power-grid shorts.
-3. No regression: every check v0 passed still passes, and each v0 erratum is closed with evidence or carried into v1's
+1. The dead-chip rules above are met.
+2. Official wafer.space precheck 1.8.1 through `integration/release/release.sh`: every check 0.
+3. LVS by name with no shorts; route gate 0 power-grid shorts.
+4. No regression: every check v0 passed still passes, and each v0 erratum is closed with evidence or carried into v1's
    `ERRATA.md`.
-4. `ERRATA.md` regenerated from the risk register (mitigated rows drop out); `verify_release.py` passes on the bundle.
-5. Published as a GitHub release tagged `pt_<chip>-v1`.
+5. `ERRATA.md` regenerated from the risk register (mitigated rows drop out); `verify_release.py` passes on the bundle.
+6. Published as a GitHub release tagged `pt_<chip>-v1`.
 
 Ownership: floorplan / assembly and the release cut are coordinator-A's agents. RFR-17 integration, independent review
 of `pt_ctle`, release verification and the notes are coordinator-B's.

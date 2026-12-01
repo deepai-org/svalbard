@@ -55,6 +55,14 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 
 ## Rules
 
+- **No silent drift from the chips' functions.** Every row of `spec/interface-requirements.md` and
+  `spec/performance-requirements.md` stays in force: a requirement is never deleted or weakened to make a check pass.
+  Each release carries a requirements ledger, generated rather than hand-written, with one line per requirement ID:
+  `pass` with evidence for the exact shipped block hash, or `erratum` with its risk-register ID. Each scope
+  simplification is listed as an erratum, not dropped.
+- **Full regression on every candidate.** Every check that has ever passed (block evidence, chip-level checks, v0's
+  gates) is re-run on each candidate, not only the checks for changed blocks. A check that passed before and now fails
+  blocks the release until it is fixed or recorded as an erratum.
 - Both builds come from clean `main`; a release cut carries no uncommitted patches in `source.txt`.
 - Every block that changes footprint (items 2–7) declares its final outline and pins before the floorplan places it;
   later changes need the floorplan owner's OK.
@@ -68,7 +76,7 @@ derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX
 
 ## Release gates (each chip)
 
-1. The dead-chip rules above are met.
+1. The dead-chip rules above are met, and the requirements ledger has no requirement without a `pass` or an `erratum`.
 2. Official wafer.space precheck 1.8.1 through `integration/release/release.sh`: every check 0.
 3. LVS by name with no shorts; route gate 0 power-grid shorts.
 4. No regression: every check v0 passed still passes, and each v0 erratum is closed with evidence or carried into v1's

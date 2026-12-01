@@ -1,0 +1,16 @@
+{
+ "gds": "clk_obs16.gds",
+ "top": "pt_clk_obs16",
+ "gds_sha256": "fcc69e7a142b8b3d635bec25a983c101f7c4501e3a4fc394ef484590a85e6111",
+ "drc": {
+  "main": 0,
+  "source": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt (KLayout main DRC, PDK 792ef67 deck, on these bytes)"
+ },
+ "lvs": {
+  "result": "match",
+  "tool": "KLayout GF180 read-back LVS (scratch/reviews/rc_audit/kllvs.sh)",
+  "reference": "scratch/timing/handoff/clk_obs16.lvs.spice"
+ },
+ "date": "2026-12-01",
+ "note": "block-level DRC + LVS evidence for the build copy (the copy the assembly reads, gds_sources.txt OK)"
+}

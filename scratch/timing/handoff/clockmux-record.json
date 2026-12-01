@@ -1,0 +1,16 @@
+{
+ "gds": "clockmux.gds",
+ "top": "pt_clockmux",
+ "gds_sha256": "69167133531dab6539e9d39b68e2e91129f922eac4a7278d8c6e73789122db95",
+ "drc": {
+  "main": 0,
+  "source": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt (KLayout main DRC, PDK 792ef67 deck, on these bytes)"
+ },
+ "lvs": {
+  "result": "match",
+  "tool": "KLayout GF180 read-back LVS (scratch/reviews/rc_audit/kllvs.sh)",
+  "reference": "scratch/timing/handoff/clockmux.lvs.spice"
+ },
+ "date": "2026-12-01",
+ "note": "block-level DRC + LVS evidence for the build copy (the copy the assembly reads, gds_sources.txt OK)"
+}

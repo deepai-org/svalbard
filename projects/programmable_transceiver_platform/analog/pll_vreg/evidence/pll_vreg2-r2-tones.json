@@ -1,0 +1,185 @@
+{
+ "block": "pt_pll_vreg2",
+ "revision": "r2",
+ "gds_sha256": "5a6cd14d00f757fb9fbac1bc4a1f8ea6212268cbea8b2b9bbb5dc2d043f714d4",
+ "extraction": {
+  "recipe": "diag",
+  "magic_selection": [
+   "extresist threshold 0",
+   "extresist mindelay 0",
+   "extresist minresist 0"
+  ],
+  "fixcap": {
+   "ground_c_before_pf": 13.865,
+   "ground_c_after_pf": 3.151,
+   "ground_c_ref_pf": 3.151,
+   "coupling_pairs_added": 0,
+   "coupling_added_pf": 0.0,
+   "coupling_pairs_without_node": 0,
+   "nets_given_ground_cap": 0
+  },
+  "stats": {
+   "signal_nets": 39,
+   "nets_with_r": 12,
+   "resistors": 62484,
+   "r_total_ohm": 3587296.6,
+   "coupling_pf": 5.462
+  },
+  "coverage_routed": {
+   "nets": 38,
+   "with_r": 12,
+   "without_r": [
+    [
+     43.4,
+     "INP"
+    ],
+    [
+     23.9,
+     "NB"
+    ],
+    [
+     9.9,
+     "RB_16"
+    ],
+    [
+     9.9,
+     "R2_8"
+    ],
+    [
+     9.8,
+     "R2_1"
+    ],
+    [
+     9.6,
+     "RB_1"
+    ],
+    [
+     8.2,
+     "R2_7"
+    ],
+    [
+     8.2,
+     "R2_6"
+    ],
+    [
+     8.1,
+     "RB_9"
+    ],
+    [
+     8.1,
+     "RB_8"
+    ],
+    [
+     8.1,
+     "RB_7"
+    ],
+    [
+     8.1,
+     "RB_6"
+    ],
+    [
+     8.1,
+     "RB_5"
+    ],
+    [
+     8.1,
+     "RB_4"
+    ],
+    [
+     8.1,
+     "RB_3"
+    ],
+    [
+     8.1,
+     "RB_15"
+    ],
+    [
+     8.1,
+     "RB_14"
+    ],
+    [
+     8.1,
+     "RB_13"
+    ],
+    [
+     8.1,
+     "RB_12"
+    ],
+    [
+     8.1,
+     "RB_11"
+    ]
+   ]
+  },
+  "ground_c_check": {
+   "nets": 38,
+   "max_rel_err": 0.0,
+   "worst": [
+    [
+     "VG",
+     0.0
+    ],
+    [
+     "VOUT_TX",
+     0.0
+    ],
+    [
+     "ATB_OUT",
+     0.0
+    ],
+    [
+     "X1",
+     0.0
+    ],
+    [
+     "BYPN_CDR",
+     0.0
+    ]
+   ]
+  },
+  "ports_match_ref": true,
+  "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)"
+ },
+ "bench": "pll_vreg2_ext.py tones:tt:37:77 cdr (real ripple tones on VIN, extracted pt_pll_ring on VOUT_CDR, KLU, tt/27, VIN 3.25 V)",
+ "published_gds_result": {
+  "f0_MHz": 1008.0930480334234,
+  "vout_mean": 2.8293986324114795,
+  "tones": [
+   {
+    "f_MHz": 78.125,
+    "vin_mV": 37.0,
+    "vout_ripple_mV": 3.517316846731882,
+    "psrr_dB": -20.43980463795114,
+    "dev_MHz": 0.9990307199745071,
+    "dj_pk_ps": 3.2563338728365654
+   },
+   {
+    "f_MHz": 156.25,
+    "vin_mV": 77.0,
+    "vout_ripple_mV": 8.951801276197942,
+    "psrr_dB": -18.691605851651005,
+    "dev_MHz": 2.8888737940739535,
+    "dj_pk_ps": 4.708132293586001
+   }
+  ],
+  "dj_pk_ps_sum": 7.964466166422566
+ },
+ "same_layout_other_tone_sets": {
+  "rf nominal 46 mV@78 / 37 mV@156 (v5 build, same extraction stats)": 6.25,
+  "wired nominal 39 / 46": 6.18,
+  "rf 37 / 77 (v5 build)": 8.06
+ },
+ "limit_ps": 5.0,
+ "verdict": "FAIL (accepted by coordinator-A as v1 erratum TIM-38: no cap cell fits pt_rf)",
+ "ideal_cap_probes_on_v5_37_77": {
+  "+140 pF VG +56 pF VOUT_CDR": 4.7,
+  "+280 / +112": 3.27,
+  "+140 VG only": 5.87,
+  "+56 VOUT only": 6.32
+ },
+ "output_path_R_ohm": {
+  "VOUT_CDR_to_pass_sources_median": 3.85,
+  "VIN_to_pass_drains_median": 2.92,
+  "r1_VOUT_CDR": 26
+ }
+}

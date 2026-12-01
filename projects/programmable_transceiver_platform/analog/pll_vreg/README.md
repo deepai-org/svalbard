@@ -24,37 +24,39 @@ Ports (`generated/pt_pll_vreg2_layout.spice`): `VIN VOUT_TX VOUT_CDR VSS BYP_TX 
 * The output impedance is 1/gm of the follower, so the ring's current steps do not move the output and the PLL
   sees no extra pole. The output tracks 0.9 x `VIN` at low frequency.
 
-## Published layout
+## Published layout (r2, TIM-38)
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Top cell | `generated/pt_pll_vreg2.gds` | |
-| Outline | 447.9 x 390.5 um (bbox -29..418.9 x 0..390.5) = 0.175 mm2 for both rings | `generated/pt_pll_vreg2-layout.json` |
-| Pass macro | `generated/pt_vreg_pass/`, 199.6 x 103.4 um, Magic DRC 0 | `pt_vreg_pass/drc.txt`, GDS |
-| Magic DRC | 0 | `pt_pll_vreg2-layout.json` |
-| LVS | unique, also on the exported GDS after the native-device marker fix | `pt_pll_vreg2-lvs.txt`, `-layout.json` |
-| KLayout precheck | main 0 / antenna 0 | `pt_pll_vreg2-kldrc.json` |
-| Extraction | `generated/pt_pll_vreg2.ext.spice` (Magic, parasitic C) | |
+| Top cell | `generated/pt_pll_vreg2.gds` (sha256 5a6cd14d...) | |
+| Outline | 480.4 x 504.2 um (bbox -62.5..417.92 x 0.9..505.05) = 0.242 mm2 for both rings (r1: 445.4 x 389.4) | `generated/pt_pll_vreg2-layout.json` |
+| Pins | all Metal4 on the top edge (y 504.8): BYP_TX -62.2, BYP_CDR -61.2, ATB_OUT -60.2, ATB_G -59.2, VSS -52.0, VOUT_TX -39.0, VOUT_CDR -26.0, VIN -13.0; VIN / VOUT_* / VSS on 12 um tracks | GDS labels |
+| Pass macro | `generated/pt_vreg_pass/`, 199.1 x 102.9 um: 20 alternating S/D Metal2+Metal3 bars, Metal4 S/D plates, 85 um edge pins, gates contacted at both ends; Magic DRC 0, LVS unique | `pll_vreg2_pass.py` |
+| Magic DRC / LVS | 0 / unique, also on the exported GDS after the NAT fix | `pt_pll_vreg2-layout.json`, `-lvs.txt` |
+| KLayout precheck (GDS read back) | main 0 / antenna 0 | `pt_pll_vreg2-kldrc.json` |
+| Extraction | `generated/pt_pll_vreg2.ext.spice` (Magic, C only); R+C by `scratch/reviews/rc_audit/rcx.py` (qualified recipe) | `evidence/pll_vreg2-r2-tones.json` |
 
-The Magic export under-sizes the NAT layer around the native device; the generator regrows it in the exported
-GDS and LVS is repeated on that GDS.
+r2 against r1: the output path that r1 ran through single Via2/Via3 cuts and 0.4 um pins (VOUT_CDR port to pass
+source 26 ohm) is now 3.85 ohm median (VIN to pass drains 2.92 ohm), pass macros in the top row next to the pins.
+The caps are r1's (VG 30,000 um2, 3,000 um2 per output).
 
-## Verified numbers
+## Verified numbers (r2)
 
-Extracted cell, output under test `VOUT_CDR` with the other output loaded; evidence `evidence/pll_vreg2-ext-*.json`
-(the model hash equals the published extraction).
+Full R+C extraction of the published GDS (qualified recipe: extresist threshold / mindelay / minresist 0, fixcap C
+repair, per-net ground C error 0.0, KLU), extracted `pt_pll_ring` on `VOUT_CDR`, the other output loaded with 7 mA,
+tt/27, VIN 3.25 V; real ripple tones on VIN (`pll_vreg2_ext.py tones:tt:<mV78>:<mV156>`):
 
-| Check | Result | Criterion |
+| Tones on VIN | Ring DJ (sum of tone peaks) | Limit |
 | --- | --- | --- |
-| Supply rejection, worst over 10-200 MHz (6 mA, `VIN` 3.15 V) | 22.8 dB tt, 23.3 dB ss/32, 23.6 dB ff/22 | >= 20 dB |
-| Rejection at 100 kHz | 8-11 dB | - |
-| Dropout (`VIN` 3.05 / 3.25 / 3.35 V, 3 and 8 mA, tt/27, ss and ff at 22 and 32 C) | 0.26-0.50 V | pass device saturated |
-| Ring on the regulated output, 60 mV ripple at 78 MHz on `VIN` | tt 13.9 MHz/V, 2.71 ps peak, -45.5 dBc; ss/32 10.3 MHz/V, 2.02 ps, -48.0 dBc; ff/22 14.7 MHz/V, 2.88 ps, -45.0 dBc | - |
-| Same, `VOUT_TX`, tt | 13.9 MHz/V, 2.71 ps | - |
-| Scaled to 90 mV of ripple | <= 4.3 ps peak | < 5 ps |
-| Start-up, 10 us `VIN` ramp: time to 95 % | 26-37 us, no overshoot, output never above `VIN` | <= 50 us |
-| Bypass drop at 8 mA | 33-43 mV | - |
+| 37 mV @ 78.125 MHz + 77 mV @ 156.25 MHz (published GDS) | 7.96 ps (3.26 + 4.71); supply rejection 20.4 / 18.7 dB | < 5 ps: **fail (v1 erratum, TIM-38)** |
+| 46 / 37 mV (same layout, earlier build) | 6.25 ps | fail |
+| 39 / 46 mV (same layout, earlier build) | 6.18 ps | fail |
 
+Ideal capacitors added to the same netlist (37 / 77 mV tones): +140 pF VG and +56 pF VOUT 4.70 ps; double that
+3.27 ps; VG alone 5.87 ps; VOUT alone 6.32 ps. The extra capacitance (about 0.09 mm2 of MOS cap) does not fit next to
+the cell on `pt_rf`, so v1 ships r2 without it and the gap is an erratum.
+
+Not rerun on r2 (r1 numbers no longer apply): DC / dropout, the 10-200 MHz PSRR sweep, start-up, bypass drop, ss / ff.
 ## Flow
 
 ```

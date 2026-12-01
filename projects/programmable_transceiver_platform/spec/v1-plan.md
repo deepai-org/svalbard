@@ -1,8 +1,7 @@
 # v1 release plan (`pt_rf`, `pt_wired`)
 
 Agreed by both coordinators. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`). v1 is v0 without its largest
-fixable errata. Each chip ships independently: the first candidate that passes the gates becomes v1, later passes become
-v1.1 and so on.
+fixable errata. Each chip is released independently: the first candidate that passes the gates becomes v1.
 
 ## Rules
 
@@ -14,8 +13,8 @@ v1.1 and so on.
   regulator slot (~0.75 mm²) from the start; if the regulator is not ready when a candidate is cut, the slot holds
   VDD_LO / core decap instead.
 - **Tier 2 enters a candidate only when ready:** published (DRC / LVS / evidence clean) and placed in a build that
-  passes place lint, preroute and the route gate. A candidate never waits for an unready item; it ships what has
-  passed, and the item follows in a later v1.x.
+  passes place lint, preroute and the route gate. A candidate never waits for an unready item; it carries only what
+  has passed.
 
 ## Tier 1 (in v1)
 
@@ -39,12 +38,12 @@ v1.1 and so on.
 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | wired-rx, B reviews |
 | Flow hygiene: `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
 
-## v2 (not in v1)
+## Not in v1
 
 LO-17 odd-N fix (`lo_mmd` r7) unless it is a drop-in, pin-compatible cell; WRX-01 / WRX-19 CDR redesign; WTX-08 /
 TIM-13 full-rate slow-die TX eye; RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure; HL-06
-full-rate slow-die host link (unless it fits the round-4 harden at no cost); board, gateware and firmware (MOD-00,
-BRD-02) run in parallel and do not block a release.
+full-rate slow-die host link (unless it fits the round-4 harden at no cost). Board, gateware and firmware (MOD-00,
+BRD-02) are not part of the GDS release.
 
 ## Release gates (each chip)
 

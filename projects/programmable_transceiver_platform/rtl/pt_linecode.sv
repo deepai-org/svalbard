@@ -32,14 +32,18 @@ module pt_lc_rx(input wire clk, rst_n, en, input wire [39:0] din, input wire din
     reg [3:0]  off;                 // adopted bit offset 0..9
     // ---- stage 1: window, comma search, barrel shift by the registered offset
     wire [79:0] wn = {din, cur};
-    wire [9:0]  hit_n;
+    // Stage 0 (macro batch round 6, tt wrx cur -> compares -> hit -1.18 ns): the 49 per-position comma matches are
+    // registered first (mt), with the window (w1a) and valid (sA); the hits are the OR of four registered matches one
+    // clock later. Every stage below sees the same data one wire_rx_clk later than before: same stream, same alignment.
+    reg [48:0] mt; reg [48:0] w1a; reg sA;
+    wire [48:0] mt_n;
     genvar k, j;
+    generate for (k = 0; k < 49; k = k + 1) begin : pos
+        assign mt_n[k] = wn[k +: 10] == 10'b0101111100 || wn[k +: 10] == 10'b1010000011;
+    end endgenerate
+    wire [9:0]  hit_n;
     generate for (k = 0; k < 10; k = k + 1) begin : offsets
-        wire [3:0] at;
-        for (j = 0; j < 4; j = j + 1) begin : symbols
-            assign at[j] = wn[k+10*j +: 10] == 10'b0101111100 || wn[k+10*j +: 10] == 10'b1010000011;
-        end
-        assign hit_n[k] = |at;
+        assign hit_n[k] = mt[k] | mt[k+10] | mt[k+20] | mt[k+30];
     end endgenerate
     // Stage 1b (DG9-LC-RX, routed wrx hit -> priority encoder -> compares -> adopt -> cand / off was
     // -3.3 ns): the hits and the raw window (w1 = wn[48:0], all that the shift reads) are registered
@@ -61,17 +65,18 @@ module pt_lc_rx(input wire clk, rst_n, en, input wire [39:0] din, input wire din
     always @* begin hit_off = 4'd0; for (h = 9; h >= 0; h = h - 1) if (hit[h]) hit_off = h[3:0]; end
     reg [39:0] sym; reg s1v, s1ok; reg [3:0] hr; reg hany;
     always @(posedge clk or negedge rst_n)
-        if (!rst_n) begin hit <= 10'd0; s0v <= 1'b0; s1v <= 1'b0; s1ok <= 1'b0; hr <= 4'd0; hany <= 1'b0; end
-        else if (!en_r) begin s0v <= 1'b0; s1v <= 1'b0; hit <= 10'd0; hany <= 1'b0; end
+        if (!rst_n) begin hit <= 10'd0; sA <= 1'b0; s0v <= 1'b0; s1v <= 1'b0; s1ok <= 1'b0; hr <= 4'd0; hany <= 1'b0; end
+        else if (!en_r) begin sA <= 1'b0; s0v <= 1'b0; s1v <= 1'b0; hit <= 10'd0; hany <= 1'b0; end
         else begin
-            s0v <= din_valid; s1v <= s0v; s1ok <= aligned;
-            if (din_valid) hit <= hit_n;
+            sA <= din_valid; s0v <= sA; s1v <= s0v; s1ok <= aligned;
+            if (sA) hit <= hit_n;
             if (s0v) begin hr <= hit_off; hany <= |hit; end
         end
     always @(posedge clk or negedge rst_n)
-        if (!rst_n) begin cur <= 40'd0; w1 <= 49'd0; sym <= 40'd0; end
+        if (!rst_n) begin cur <= 40'd0; w1 <= 49'd0; sym <= 40'd0; mt <= 49'd0; w1a <= 49'd0; end
         else begin
-            if (din_valid) begin cur <= din; w1 <= wn[48:0]; end
+            if (din_valid) begin cur <= din; w1a <= wn[48:0]; mt <= mt_n; end
+            if (sA) w1 <= w1a;
             if (s0v) sym <= sym_n;
         end
     reg [3:0] cand; reg cand_v;

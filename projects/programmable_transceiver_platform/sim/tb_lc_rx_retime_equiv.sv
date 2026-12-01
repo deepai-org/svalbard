@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 // DG9-LC-RX lock-step bench (driven by verification/check_linecode.py): pt_lc_rx (alignment decision one
 // clock later) against sim/reference/pt_lc_rx_ref.sv (the RTL before the change). The new outputs
-// (dout_valid, dout when valid, aligned, code_error) must equal the reference's delayed by exactly one
-// clock, except in the clocks where the enable replica is low (both pipelines are cleared there).
+// (dout_valid, dout when valid, aligned, code_error) must equal the reference's delayed by exactly LAT clocks
+// (2 since the macro-batch round-6 comma-match register; 1 before), except in the clocks where the enable replica is low (both pipelines are cleared there).
 // Stimulus: a K28.5-rich ten-bit stream (both disparities plus a few data codes), random valid gaps,
 // a bit slip of 0..9 bits every 700 quads (realignment while aligned), a single flipped bit before each
 // slip (false / broken commas, code errors), the enable dropped for 10 clocks every 3000.
@@ -16,7 +16,12 @@ module tb_lc_rx_retime_equiv;
 `else
  pt_lc_rx     n(.clk(clk),.rst_n(rst_n),.en(en),.din(din),.din_valid(dv),.dout(d1),.dout_valid(v1),.aligned(a1),.code_error(e1));
 `endif
- reg[39:0]pd;reg pv,pa,pe,pen=0,prev_a=0;reg[3:0]poff;
+ reg[39:0]pd,qd;reg pv,pa,pe,qv,qa,qe,pen=0,qen=0,prev_a=0;reg[3:0]poff;
+`ifdef NEG
+ localparam LAT=1;
+`else
+ localparam LAT=2;
+`endif
  integer cyc=0,err=0,nv=0,nre=0,bits_n=0,slip=0,i;reg[159:0]bs;reg[9:0]cg;
  function [9:0] code(input integer r);
   case(r%6) 0:code=10'b0101111100; 1:code=10'b1010000011; 2:code=10'b1001110100; 3:code=10'b0110001011;
@@ -24,11 +29,12 @@ module tb_lc_rx_retime_equiv;
  endfunction
  always @(posedge clk)begin
   cyc<=cyc+1;
-  if(cyc>2&&n.en_r2&&pen)begin
-   if(v1!==pv||a1!==pa||e1!==pe||(pv&&d1!==pd))begin
-    err=err+1;if(err<6)$display("MISMATCH t=%0d new v%b a%b e%b d%h ref(t-1) v%b a%b e%b d%h",cyc,v1,a1,e1,d1,pv,pa,pe,pd);
+  if(cyc>3&&n.en_r2&&pen&&(LAT==1||qen))begin
+   if(LAT==1?(v1!==pv||a1!==pa||e1!==pe||(pv&&d1!==pd)):(v1!==qv||a1!==qa||e1!==qe||(qv&&d1!==qd)))begin
+    err=err+1;if(err<6)$display("MISMATCH t=%0d new v%b a%b e%b d%h ref(t-%0d)",cyc,v1,a1,e1,d1,LAT);
    end
   end
+  qen<=pen;qd<=pd;qv<=pv;qa<=pa;qe<=pe;
   pen<=n.en_r2;pd<=d0;pv<=v0;pa<=a0;pe<=e0;if(v1)nv=nv+1;
   if(n.off!==poff&&a1&&prev_a)nre=nre+1;poff<=n.off;prev_a<=a1;
  end

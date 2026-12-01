@@ -567,8 +567,13 @@ module pt_host_rate_clock(input wire clk,rst_n,input wire[1:0]rate,
  // releases at gap == 3. Root cause of the miss: dffrnq_1 clk-q 2.5 ns at ss 3.15 V plus three gates and 0.9 ns
  // setup did not fit 6.4 ns (ne -> gap[1] -0.13 ns, -1.42 ns with the E12 droop factor 1.24).
  reg ce;reg[1:0]rate_q;
+ // Round 6 (hword: div[0] drives the clock-mux inputs through a weak buffer, ce path -0.37..-0.82 ns): ce is decoded
+ // from a kept replica of the counter (dr, same next value as div, same clock and reset) that drives only ce.
+ wire[1:0] dr;
+ pt_dff_rep dr0(.clk(clk), .rst_n(rst_n), .d(~dr[0]), .q(dr[0]));
+ pt_dff_rep dr1(.clk(clk), .rst_n(rst_n), .d(dr[1]^dr[0]), .q(dr[1]));
  always @(posedge clk or negedge rst_n)
-  if(!rst_n)begin div<=0;ce<=0;end else begin div<=div+1'b1;ce<=div==2'd2;end
+  if(!rst_n)begin div<=0;ce<=0;end else begin div<=div+1'b1;ce<=dr==2'd2;end
  // Next state without ce, then one kept 2:1 per flop selects it on ce (batch run 1: synthesis folded ce deep into the
  // gap logic, ce -> gap[0] -3.2 ns at ss 3.50 V with the droop factor; now ce reaches only the final kept select).
  reg[1:0]n_rate_q,n_want,n_gap,n_cur,n_cur_n;reg n_ne,n_hold_n;

@@ -13,7 +13,7 @@ bias or sequencing damage rules left to software), and with its power-delivery a
 - **`pt_wired`:** equalises, terminates and runs USB HS through its own CTLE (WRX-20), `term_buffer` (WTX-12) and USB
   ground switch (WRX-24).
 - **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
-  all core MOS decap connected, VDD_LO decap ~1.0 nF, `pll_vreg2` r2 DJ ~6.2 ps (from 26.4 ps in v0; the 5 ps target is an erratum), ring-PLL DN–VCTRL coupling fixed (TIM-39).
+  all core MOS decap connected, VDD_LO decap ~1.0 nF, `pll_vreg2` r2 on `pt_wired` DJ ~6.2 ps (from 26.4 ps in v0; the 5 ps target is an erratum), ring-PLL DN–VCTRL coupling fixed (TIM-39).
 
 v1 is a modest step toward each chip's stated goals with a lower risk of a dead chip (one that will not power up,
 answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met and the release gates passing, per chip.
@@ -27,7 +27,7 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 | 3 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | analog-blocks, B reviews |
 | 4 | WRX-24 USB HS ground switch (`pt_termination` r4 + `pt_usb_gndsw` r1, Ron 2.2 Ω) | wired | wired-rx |
 | 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | analog-blocks |
-| 6 | TIM-38 `pt_pll_vreg2` r2: via bottleneck removed, r1 outline and caps (DJ ~6.2 ps, from 26.4 ps) | both | analog-blocks |
+| 6 | TIM-38 `pt_pll_vreg2` r2: via bottleneck removed (DJ ~6.2 ps, from 26.4 ps); 480.4 × 504.2 µm | wired | analog-blocks |
 | 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | analog-blocks |
 | 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~1.0 nF in the space beside the QVCO; `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
 | 9 | `pt_wiredtx8` antenna patch (verified patched GDS f1bfedf7) | wired | floorplan |
@@ -71,7 +71,7 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 
 ## Not in v1
 
-`dac_q` VSS on a plate (its VSS pin sits in a 0.7 µm-pitch Metal4 pin row, so a plate would need the DAC pins reworked; it stays on its router hook, 2.3 mA, the same as v0); Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
+`pll_vreg2` r2 on `pt_rf` (its larger outline would force moving `isw_pll` and the ATB group cells 1–2 mm; `pt_rf` keeps r1 and TIM-38 stays an erratum there); `dac_q` VSS on a plate (its VSS pin sits in a 0.7 µm-pitch Metal4 pin row, so a plate would need the DAC pins reworked; it stays on its router hook, 2.3 mA, the same as v0); Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
 fallback); WTX-08 / TIM-13 full-rate slow-die TX eye and HL-06 full-rate slow-die host link (slow dies keep the
 derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure. Board, gateware and firmware
 (MOD-00, BRD-02, board rules B52 / B53) are not part of the GDS release.

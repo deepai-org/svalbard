@@ -1227,8 +1227,8 @@
     "analog/timing/generated/pll_ring-evidence.json"
    ],
    "status": "unverified",
-   "basis": "No 275 mVppd 3.0 Gb/s sensitivity run on the bound chain. Real-neighbour chain at 3.24 Gb/s (TIM-30/34, C-only/R+C ring): ss/3.15 V 0/112, eye 92.6 mV, 0.10 UI; ss/3.50 V 100.2 mV, 0.125 UI (input amplitude per bench). R+C ring needs the 3.50 V trim for 750 MHz at ss. Staged CTLE r5 fails pessimistic ss at 3.125/3.24 Gb/s (40.7-68.5 mV, WR12-1). Verify: chain at 275 mVppd, 3.0 Gb/s, ss/3.50 V and pessimistic (sim now).",
-   "primary_fix": "CTLE r6 + 3.0 Gb/s statistical eye at 275 mVppd",
+   "basis": "No 275 mVppd 3.0 Gb/s sensitivity run on the bound chain. Real-neighbour chain at 3.24 Gb/s (TIM-30/34, C-only/R+C ring): ss/3.15 V 0/112, eye 92.6 mV, 0.10 UI; ss/3.50 V 100.2 mV, 0.125 UI (input amplitude per bench). R+C ring needs the 3.50 V trim for 750 MHz at ss. Published CTLE r6 (R+C chain, ideal clocks): tt 3.24 Gb/s 87.1 mV / 0.425 UI with 0 errors; ss/3.15 V 61.4 mV / 0.10 UI; the pessimistic slow die fails at 3.125/3.24 Gb/s (38-66 mV), so slow dies run derated (WRX-20). Verify: chain at 275 mVppd, 3.0 Gb/s, ss/3.50 V and pessimistic (sim now).",
+   "primary_fix": "3.0 Gb/s statistical eye at 275 mVppd on CTLE r6",
    "fallback": [
     "wire_rx_board_retimer",
     "wire_board_phy_bypass",

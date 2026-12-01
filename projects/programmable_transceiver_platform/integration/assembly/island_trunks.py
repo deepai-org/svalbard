@@ -68,13 +68,13 @@ def landing_clear(other, ln, db, um):
 SLOT_MIN = 2.0      # um: smallest hook landing kept after trimming (a 2 x 2 cut via array with enclosure fits)
 
 
-def slot_trim(slots, other, nets, db, um):
+def slot_trim(slots, other, nets, db, um, cuts=None):
     """Hook-slot trap fix (v1 plan item 10): each hook slot of one net is cut down to the part that is clear of every other
     net's grid / ring metal - on its own layer by landing_clear (spacing + margin), on the adjacent layer from all pdn metal (own net too: the router treats
     pdn metal off the slot pin as an obstruction, VSS__HK296 dropped a via onto a VSS Metal4 strap) by 0.5 um, so the
     router's via down / up from the slot cannot land in another net (fpw / plan-rf hook shorts into pdn: VSS__HK296 over a VDD
-    Metal4 strap, VSS ring-top and lo_vreg south-ring slots). The largest remaining rectangle at least SLOT_MIN on each side
-    becomes the slot; with none left the slot is taken. other: {(net, layer): Region}. Returns (trimmed, dropped)."""
+    Metal4 strap, VSS ring-top and lo_vreg south-ring slots). The slot keeps its full width and is shortened to the longest clear stretch along the strap
+    (at least SLOT_MIN); with none left the slot is taken. other: {(net, layer): Region}. Returns (trimmed, dropped)."""
     adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}; tr = dr = 0
     keep = {}
     for net in nets:
@@ -83,19 +83,26 @@ def slot_trim(slots, other, nets, db, um):
             for (n_, l_), r_ in other.items():
                 if l_ == adj[ln]: up += r_      # adjacent layer: every pdn net, the hook's own included (pdn metal off the slot pin is an obstruction to the router)
                 elif l_ == ln and n_ != net: same += r_
-            keep[(net, ln)] = (landing_clear(same.merged(), ln, db, um) + up.merged().sized(um(0.5))).merged()
+            keep[(net, ln)] = (landing_clear(same.merged(), ln, db, um) + up.merged().sized(um(0.5)) + (cuts.sized(um(0.5)) if cuts is not None else db.Region())).merged()      # cuts: the grid's own Via4 (HK73 dropped its via stack into the slot's Via4 array)
     for net in nets:
         for sl in slots.get(net, []):
             if sl[2]: continue
-            b = db.Region(sl[1]); clear = (b - keep[(net, sl[0])]).merged()
-            if clear.area() == b.area(): continue
-            best = None
-            for poly in clear.each():
-                for tz in poly.decompose_trapezoids(1):
-                    bb = tz.bbox()
-                    if min(bb.width(), bb.height()) >= um(SLOT_MIN) and (best is None or bb.area() > best.area()): best = bb
-            if best is None: sl[2] = True; dr += 1
-            else: sl[1] = best; tr += 1
+            cb = sl[1]; hit = (db.Region(cb) & keep[(net, sl[0])]).merged()
+            if hit.is_empty(): continue
+            # shorten only along the strap, never narrow it: a pin edge inside the strap makes the router leave the pin through
+            # the strap's own metal (pdn obstruction: VDD__HK66 short at the trimmed slot's lower edge)
+            horiz = cb.width() >= cb.height()
+            lo, hi = (cb.left, cb.right) if horiz else (cb.bottom, cb.top)
+            blocked = sorted(((q.left, q.right) if horiz else (q.bottom, q.top)) for q in (p_.bbox() for p_ in hit.each()))
+            free, x = [], lo
+            for a_, b_ in blocked:
+                if a_ > x: free.append((x, a_))
+                x = max(x, b_)
+            if x < hi: free.append((x, hi))
+            free = [f for f in free if f[1] - f[0] >= um(SLOT_MIN)]
+            if not free: sl[2] = True; dr += 1; continue
+            f0, f1 = max(free, key=lambda f: f[1] - f[0])
+            sl[1] = db.Box(f0, cb.bottom, f1, cb.top) if horiz else db.Box(cb.left, f0, cb.right, f1); tr += 1
     return tr, dr
 
 

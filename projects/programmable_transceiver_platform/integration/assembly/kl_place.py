@@ -919,7 +919,7 @@ for _rn, _rr in ring.items():      # the core ring of the other net too (plan-rf
 _grid_other = {(n_, l_): metal[(n_, l_)] for (n_, l_) in metal}
 for _rn, _rr in ring.items():
     for _ln in ('Metal4', 'Metal5'): _grid_other[(_rn, _ln)] = _grid_other.get((_rn, _ln), db.Region()) + _rr
-man['hook_slots_trimmed'] = TRK.slot_trim(slots, _grid_other, GRID_NETS, db, um)      # hook-slot trap fix (island_trunks.slot_trim)
+man['hook_slots_trimmed'] = TRK.slot_trim(slots, _grid_other, GRID_NETS, db, um, db.Region(pdn.begin_shapes_rec(VIA['Via4'])).merged())      # hook-slot trap fix (island_trunks.slot_trim)
 man['hook_slots_off_plates'] = TRK.slot_filter(slots, _plr, GRID_NETS, db, um)
 dland = ly.create_cell('pt_direct_land'); top.insert(db.CellInstArray(dland.cell_index(), db.Trans()))   # direct pin landings (own cell: checks can drop it)
 k = 0

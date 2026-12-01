@@ -1,58 +1,77 @@
 # v1 release plan (`pt_rf`, `pt_wired`)
 
-Agreed by both coordinators. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`). v1 is v0 without its largest
-fixable errata. Each chip is released independently: the first candidate that passes the gates becomes v1.
+Agreed by both coordinators. v0 is released (tags `pt_rf-v0`, `pt_wired-v0`).
+
+## Goal
+
+Each chip runs its core RF or wired paths on its own on-chip circuits, with all macro safety interlocks in hardware (no
+bias or sequencing damage rules left to software), and with its power-delivery and PLL budgets met.
+
+- **`pt_rf`:** transmits and receives on its on-chip LO through the reworked RFR-17 receive chain. The LO's feedback-edge
+  spur is reduced (VDD_LO decap ≥ 1.15 nF passes the pessimistic LO-spur gate) but not to −60 dBc; spur-critical
+  measurements use the external LO.
+- **`pt_wired`:** equalises, terminates and runs USB HS through its own CTLE (WRX-20), `term_buffer` (WTX-12) and USB
+  ground switch (WRX-24).
+- **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
+  core decap ≥ 2.45 nF, VDD_LO decap ≥ 1.15 nF, `pll_vreg2` r2 DJ < 5 ps, ring-PLL DN–VCTRL coupling fixed (TIM-39).
+
+v1 is a modest step toward each chip's stated goals with a lower risk of a dead chip (one that will not power up,
+answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met and the release gates passing, per chip.
+
+## Scope
+
+| # | Item | Chip | Owner |
+| --- | --- | --- | --- |
+| 1 | Round-4 macro re-harden: PP-02/04/05/07/08/10a, refvcm always-on, `wired_on_ext` power-good, RFT-07 mute guard, INT-04 ATB leaves, PP-09 `lo_vreg` TRIM/BYP control | both | macro |
+| 2 | RFR-17 reworked `rxmix_i/q`, `bbfilter_i/q` | rf | B |
+| 3 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | wired-rx, B reviews |
+| 4 | WRX-24 USB HS ground switch (`pt_termination` r4 + `pt_usb_gndsw` r1, Ron 2.2 Ω) | wired | wired-rx |
+| 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | rc-fix |
+| 6 | TIM-38 `pt_pll_vreg2` r2 (supply via bottleneck, caps; DJ < 5 ps) | both | rc-fix |
+| 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | rc-fix |
+| 8 | PDN: core MOS decap + grid MIM ≥ 2.45 nF; VDD_LO decap ≥ 1.15 nF using the ~0.75 mm² beside the LO; `dac_q` / `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
+| 9 | `pt_wiredtx8` antenna patch | wired | rc-fix |
+| 10 | Flow gates: INT-37 LVPWELL diodes, INT-38 abstract-pin guard, `label_check.py`, fill keep-out check, `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
+
+## Dead-chip risk
+
+v1 must not raise the risk of a dead chip above v0's, and should lower it.
+
+1. **Boot-path check.** A chip-level simulation of power-up, POR, reset release and an SPI register write and read-back,
+   run on each chip's final netlist at ss, tt and ff with the supply untrimmed. The re-hardened macro (item 1) meets
+   timing on the boot path (POR, SPI, reset, register file) without the slow-die supply trim.
+2. **Fallbacks kept.** Every v0 fallback stays intact and is checked in the boot-path and connectivity checks: POR
+   strap-selected bypass, external LO input, forwarded `AUX_CLK`, block bypasses, default-off islands with isolation
+   clamps, the two analog test buses and the observation pads.
+3. **Always-on changes get a dead-chip review.** Any change to the always-on domain (POR, SPI, pads, the macro and its
+   supply, the core bias, the island switches) gets an independent review against dead-chip failure before it is
+   placed.
+4. **Supply capacitors limited and segmented.** Total MIM and MOS decap area tied across a supply stays within a limit
+   set from the process's defect density. The decap is split into sections so that one oxide short does not take
+   down a whole rail.
 
 ## Rules
 
-- Both v1 builds come from clean `main`: the folded v1 branches land on main first, and a release cut carries no
-  uncommitted patches in `source.txt`.
-- **Outlines before floorplan.** Every block that changes footprint declares its final outline and pins before the v1
-  floorplan places it: RFR-17 `rxmix_i/q` / `bbfilter_i/q`, `pt_usb_gndsw` r1, `pt_pll_vreg2` r2 with its caps, `pt_ctle`
-  (WRX-20), and the `lo_mmd` regulator. Later changes need the floorplan owner's OK. The floorplan reserves the `lo_mmd`
-  regulator slot (~0.75 mm²) from the start; if the regulator is not ready when a candidate is cut, the slot holds
-  VDD_LO / core decap instead.
-- **Tier 2 enters a candidate only when ready:** published (DRC / LVS / evidence clean) and placed in a build that
-  passes place lint, preroute and the route gate. A candidate never waits for an unready item; it carries only what
-  has passed.
-
-## Tier 1 (in v1)
-
-| Item | Chip | Owner |
-| --- | --- | --- |
-| Round-4 macro re-harden: PP-02/04/05/07/08/10a, refvcm always-on, `wired_on_ext` power-good, RFT-07 mute guard, INT-04 ATB leaves, PP-09 `lo_vreg` TRIM/BYP hookups | both | macro |
-| Gates in the flow: INT-37 LVPWELL diodes, INT-38 abstract-pin guard, `label_check.py`, fill keep-out check | both | floorplan |
-| RFR-17 reworked `rxmix_i/q`, `bbfilter_i/q` | rf | B |
-| WRX-24 USB HS ground switch (`pt_termination` r4 + `pt_usb_gndsw` r1, Ron 2.2 Ω) | wired | wired-rx |
-| WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | rc-fix |
-| `pt_wiredtx8` antenna patch | wired | rc-fix |
-
-## Tier 2 (in v1 when ready)
-
-| Item | Chip | Owner |
-| --- | --- | --- |
-| TIM-38 `pt_pll_vreg2` r2 (supply via bottleneck, caps) | both | rc-fix |
-| TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | rc-fix |
-| PDN: core MOS decap to ≥ 2.45 nF, grid MIM, VDD_LO decap to ≥ 1.15 nF, `dac_q` / `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates, connect `decap_fix_04..07`, `prescale_hf` placement | both | floorplan |
-| LO-11 dedicated `lo_mmd` regulator (FB-edge spur to ≤ −60 dBc); v1 keeps `lo_mmd` r6b and the even-N_reg rule | rf | LO agent, B reviews |
-| WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | wired-rx, B reviews |
-| Flow hygiene: `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
+- Both builds come from clean `main`; a release cut carries no uncommitted patches in `source.txt`.
+- Every block that changes footprint (items 2–7) declares its final outline and pins before the floorplan places it;
+  later changes need the floorplan owner's OK.
 
 ## Not in v1
 
-LO-17 odd-N fix (`lo_mmd` r7) unless it is a drop-in, pin-compatible cell; WRX-01 / WRX-19 CDR redesign; WTX-08 /
-TIM-13 full-rate slow-die TX eye; RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure; HL-06
-full-rate slow-die host link (unless it fits the round-4 harden at no cost). Board, gateware and firmware (MOD-00,
-BRD-02) are not part of the GDS release.
+LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
+fallback); WTX-08 / TIM-13 full-rate slow-die TX eye and HL-06 full-rate slow-die host link (slow dies keep the
+derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure. Board, gateware and firmware
+(MOD-00, BRD-02, board rules B52 / B53) are not part of the GDS release.
 
 ## Release gates (each chip)
 
-1. Official wafer.space precheck 1.8.1 through `integration/release/release.sh`: every check 0.
-2. LVS by name with no shorts; route gate 0 power-grid shorts.
-3. No regression: every check v0 passed still passes, and each v0 erratum is closed with evidence or carried into v1's
+1. The dead-chip rules above are met.
+2. Official wafer.space precheck 1.8.1 through `integration/release/release.sh`: every check 0.
+3. LVS by name with no shorts; route gate 0 power-grid shorts.
+4. No regression: every check v0 passed still passes, and each v0 erratum is closed with evidence or carried into v1's
    `ERRATA.md`.
-4. `ERRATA.md` regenerated from the risk register (mitigated rows drop out); `verify_release.py` passes on the bundle.
-5. Published as a GitHub release tagged `pt_<chip>-v1`.
+5. `ERRATA.md` regenerated from the risk register (mitigated rows drop out); `verify_release.py` passes on the bundle.
+6. Published as a GitHub release tagged `pt_<chip>-v1`.
 
 Ownership: floorplan / assembly and the release cut are coordinator-A's agents. RFR-17 integration, independent review
-of the `lo_mmd` regulator and `pt_ctle`, release verification and the notes are coordinator-B's.
+of `pt_ctle`, release verification and the notes are coordinator-B's.

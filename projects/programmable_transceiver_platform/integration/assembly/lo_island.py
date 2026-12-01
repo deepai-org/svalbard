@@ -24,6 +24,7 @@ def region(g):
     ob = man['blocks'][cfg['over']]['bbox']; bk = cfg['block']
     R = db.Region(db.Box(*[um(v) for v in ob])) + db.Region(db.Box(*[um(v) for v in bk]))
     R += db.Region(db.Box(um(bk[0]), um(ob[3]) - 10, um(bk[2]), um(bk[1]) + 10))      # bridge (regulator top to block bottom)
+    for e_ in cfg.get('extra', []): R += db.Region(db.Box(*[um(v) for v in e_]))      # extra pieces beside the LO (own VSS ties)
     return cfg, R.merged()
 
 
@@ -68,6 +69,17 @@ def draw(g, cell):
     # VSS straps: grid VSS Metal4 stubs that end at the island's south edge, every S_PER um, extended through the island
     south = db.Region(db.Box(bb.left, bb.bottom - um(4), bb.right, bb.bottom))
     stubs = [p.bbox() for p in metal[('VSS', 'Metal4')].merged().interacting(south).each() if p.bbox().width() >= um(SVSS_W) - 10]
+    # extra pieces (not touching the main south edge): VSS straps from any grid VSS Metal4 strap ending within 4 um of the
+    # piece, extended through it (a vertical strap above or below the piece)
+    xtra_sv = db.Region()
+    for e_ in cfg.get('extra', []):
+        eb = db.Box(*[um(v) for v in e_]); ring_ = db.Region(eb.enlarged(um(4), um(4))) - db.Region(eb)
+        for p in metal[('VSS', 'Metal4')].merged().interacting(ring_).each():
+            sb = p.bbox()
+            if sb.height() < sb.width(): continue
+            x0_, x1_ = max(sb.left, eb.left + um(1)), min(sb.right, eb.right - um(1))
+            if x1_ - x0_ < um(3): continue
+            xtra_sv.insert(db.Box(x0_, eb.bottom - um(3), x1_, eb.top + um(3)))
     stubs.sort(key=lambda b: b.left); chosen = []
     for b in stubs:
         if not chosen or b.left - chosen[-1].left >= um(S_PER) - um(1): chosen.append(b)
@@ -80,6 +92,7 @@ def draw(g, cell):
     for m in mids: slo.insert(db.Box(m - um(SLO_W/2), bb.bottom, m + um(SLO_W/2), bb.top))
     Rm = R.sized(-um(1.0))
     sv = ((sv & (Rm + db.Region(db.Box(bb.left, bb.bottom - um(3.0), bb.right, bb.bottom + um(2))))) - (keep4 - metal[('VSS', 'Metal4')])).merged()
+    sv = (sv + (xtra_sv - (keep4 - metal[('VSS', 'Metal4')]))).merged()      # extra-piece straps keep their 3 um overhang onto the grid stubs
     slo = ((slo & Rm) - keep4 - sv.sized(um(1.5))).merged()
     sv = db.Region([p for p in sv.each() if p.bbox().height() >= um(30)]); slo = db.Region([p for p in slo.each() if p.bbox().height() >= um(30)])
     # manufacturing grid (5 nm; plan-rf25e: metal4 / fusetop / cap_mk OFFGRID) and minimum widths (MT.1 0.44, M4.1 0.28)

@@ -131,6 +131,22 @@ for n_ in sorted(_drect, key=lambda k_: _drect[k_][1]):
     top_below_ = ('VDD' if nyb_ % 2 else 'VSS') if not DECAP_MX[below_] else 'VSS'
     DECAP_MX[n_] = (top_below_ == 'VDD') and ny_ % 2 == 1
 man['decap_mirrored'] = sorted(k_ for k_, v_ in DECAP_MX.items() if v_)
+# final-LVS gate (coordinator-B rule-3 review): decap cells may abut only where their touching rails are the same net.
+# Edge nets per cell: bottom VSS / top (VDD if ny odd else VSS), swapped by the FS mirror; side by side the rows must share
+# the origin and orientation (rails meet rail to rail)
+def _dedge(n_):
+    r_ = _drect[n_]; ny_ = int((r_[3]-r_[1]) // DB.TILE + 1e-6); top_ = 'VDD' if ny_ % 2 else 'VSS'
+    return (top_, 'VSS') if DECAP_MX.get(n_) else ('VSS', top_)      # (bottom, top)
+man['decap_abut_bad'] = []
+for a_ in _drect:
+    for b_ in _drect:
+        if a_ >= b_: continue
+        p_, q_ = _drect[a_], _drect[b_]
+        xo_ = min(p_[2], q_[2]) - max(p_[0], q_[0]); yo_ = min(p_[3], q_[3]) - max(p_[1], q_[1])
+        if xo_ > 0 and abs(p_[3]-q_[1]) < 0.5 and _dedge(a_)[1] != _dedge(b_)[0]: man['decap_abut_bad'].append([a_, b_, 'stack'])
+        if xo_ > 0 and abs(q_[3]-p_[1]) < 0.5 and _dedge(b_)[1] != _dedge(a_)[0]: man['decap_abut_bad'].append([b_, a_, 'stack'])
+        if yo_ > 0 and (abs(p_[2]-q_[0]) < 0.5 or abs(q_[2]-p_[0]) < 0.5) and (abs(p_[1]-q_[1]) > 0.01 or DECAP_MX.get(a_) != DECAP_MX.get(b_)):
+            man['decap_abut_bad'].append([a_, b_, 'side'])
 for n, b in FP['blocks'].items():
     m = b['master']; r = b['rect']; W, H = r[2]-r[0], r[3]-r[1]
     if n not in inst and m != 'decap':          # ledger booking without a conn instance (future block): kept free of wiring below Metal4
@@ -959,7 +975,7 @@ man['decap_hookup'] = {}; _dbad = []
 _pdn_m4 = db.Region(pdn.begin_shapes_rec(LI['Metal4'])).merged()
 for n_, b_ in man['blocks'].items():
     if b_['kind'] != 'decap_array': continue
-    if '_LO' in globals() and n_ == C.LO_ISLAND.get(CHIP, {}).get('decap'): continue      # hooked onto the VDD_LO island straps below
+    if '_LO' in globals() and n_ in C.LO_ISLAND.get(CHIP, {}).get('decaps', [C.LO_ISLAND.get(CHIP, {}).get('decap')]): continue      # hooked onto the VDD_LO island straps below
     t_ = db.Trans.from_s(b_['trans']); got_ = {}
     for net_, rs_ in DCELLS[b_['cell']][1].items():
         bars_ = db.Region([t_*db.Box(*[um(v) for v in r_]) for l_, r_ in rs_])
@@ -1089,7 +1105,8 @@ for bd in bars:
     if bd.get('lo_island') and C.LO_ISLAND[CHIP].get('expose'):
         # the router reaches the island only at its exposed corner (plan-rf25: pin access on the whole 0.4 mm2 row set ended
         # in 'bad numeric conversion: positive overflow'); the rest of the rows is an obstruction like the grid
-        bd['pin_region'] = (bd['region'] & db.Region(db.Box(*[um(v) for v in C.LO_ISLAND[CHIP]['expose']]))).merged()
+        _ex = C.LO_ISLAND[CHIP]['expose']; _ex = _ex if isinstance(_ex[0], (list, tuple)) else [_ex]
+        bd['pin_region'] = (bd['region'] & db.Region([db.Box(*[um(v) for v in e_]) for e_ in _ex])).merged()
     nsl_ = 0 if bd.get('lo_island') else _slots(barcell, bd['region'])      # island rows are 27 um wide (no slots)
     man['island_bars'].append(dict(slots=nsl_, net=bd['net'], merged_with_cell_metal5=bd['merged'], area_mm2=round(bd['region'].area()/1e12, 4), via4=nv,
                                    bbox=[fu(v) for v in (bd['region'].bbox().left, bd['region'].bbox().bottom, bd['region'].bbox().right, bd['region'].bbox().top)]))
@@ -1118,8 +1135,9 @@ print('drawn straps', man['drawn_straps'])
 LO_STRAPS = LOI.draw(globals(), barcell) if barcell else None
 if LO_STRAPS:
     # the island's decap block: Via3 from its rail bars onto the island straps of the same net (VDD pin = the island net)
-    _cfg = C.LO_ISLAND[CHIP]; n_ = _cfg['decap']
-    if n_ in man['blocks'] and man['blocks'][n_]['kind'] == 'decap_array':
+    _cfg = C.LO_ISLAND[CHIP]
+    for n_ in _cfg.get('decaps', [_cfg['decap']]):
+     if n_ in man['blocks'] and man['blocks'][n_]['kind'] == 'decap_array':
         b_ = man['blocks'][n_]; t_ = db.Trans.from_s(b_['trans']); got_ = {}
         for p_, rs_ in DCELLS[b_['cell']][1].items():
             tgt_ = LO_STRAPS[_cfg['net'] if p_ == 'VDD' else 'VSS']
@@ -1127,7 +1145,7 @@ if LO_STRAPS:
             got_[p_] = via_fill(barcell, VIA['Via3'], land_, inset=0.2, single=True) if not land_.is_empty() else 0
         man['decap_hookup'][n_] = got_
         if min(got_.values()) < 4: man['decap_unhooked'].append([n_, got_])
-    else: man['decap_unhooked'].append([n_, 'island decap block not placed'])
+     else: man['decap_unhooked'].append([n_, 'island decap block not placed'])
     MIM_BOT = (MIM_BOT + _LO['bot']).merged()
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))
 # grid LEF: hook pieces are pins, everything else of the grid is an obstruction

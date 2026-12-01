@@ -29,7 +29,7 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 | 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | analog-blocks |
 | 6 | TIM-38 `pt_pll_vreg2` r2: via bottleneck removed, r1 outline and caps (DJ ~6.2 ps, from 26.4 ps) | both | analog-blocks |
 | 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | analog-blocks |
-| 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~1.0 nF in the space beside the QVCO; `dac_q` / `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
+| 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~1.0 nF in the space beside the QVCO; `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
 | 9 | `pt_wiredtx8` antenna patch (verified patched GDS f1bfedf7) | wired | floorplan |
 | 10 | Flow gates: INT-37 LVPWELL diodes, INT-38 abstract-pin guard, `label_check.py`, fill keep-out check, `route_gate.py` inside `run.sh`, `top_lvs` binding by full transform, hook-slot trap fix | both | floorplan |
 
@@ -71,7 +71,7 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 
 ## Not in v1
 
-Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
+`dac_q` VSS on a plate (its VSS pin sits in a 0.7 µm-pitch Metal4 pin row, so a plate would need the DAC pins reworked; it stays on its router hook, 2.3 mA, the same as v0); Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
 fallback); WTX-08 / TIM-13 full-rate slow-die TX eye and HL-06 full-rate slow-die host link (slow dies keep the
 derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure. Board, gateware and firmware
 (MOD-00, BRD-02, board rules B52 / B53) are not part of the GDS release.

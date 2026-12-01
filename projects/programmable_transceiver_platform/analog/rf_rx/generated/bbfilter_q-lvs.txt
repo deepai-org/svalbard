@@ -65,64 +65,61 @@ Flattening unmatched subcell pt_bbf_bank1 in circuit pt_bbf_s1 (1)(2 instances)
 
 Class pt_bbf_s1 (0):  Merged 275 parallel devices.
 Class pt_bbf_s1 (0):  Merged 34 series devices.
-Class pt_bbf_s1 (1):  Merged 277 parallel devices.
+Class pt_bbf_s1 (1):  Merged 275 parallel devices.
 Class pt_bbf_s1 (1):  Merged 34 series devices.
 Subcircuit summary:
 Circuit 1: pt_bbf_s1                       |Circuit 2: pt_bbf_s1                       
 -------------------------------------------|-------------------------------------------
-pfet_03v3 (219->24)                        |pfet_03v3 (219->24)                        
-nfet_03v3 (135->55)                        |nfet_03v3 (135->55)                        
 ppolyf_u_1k (54->20)                       |ppolyf_u_1k (54->20)                       
+nfet_03v3 (135->55)                        |nfet_03v3 (135->55)                        
+pfet_03v3 (219->24)                        |pfet_03v3 (219->24)                        
 cap_mim_2f0_m4m5_noshield (22)             |cap_mim_2f0_m4m5_noshield (22)             
-diode_nd2ps_03v3 (1)                       |diode_nd2ps_03v3 (3->1)                    
-Number of devices: 122                     |Number of devices: 122                     
+Number of devices: 121                     |Number of devices: 121                     
 Number of nets: 91                         |Number of nets: 91                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
-Netlists match uniquely with property errors.
-diode_nd2ps_03v3:0 vs. pt_bbf_bank1:X15/diode_nd2ps_03v3:ANT_pt_bbf_bank1_0:
- area circuit1: 3.6e-13   circuit2: 1.08e-12   (delta=100%, cutoff=2%)
+Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: pt_bbf_s1                       |Circuit 2: pt_bbf_s1                       
 -------------------------------------------|-------------------------------------------
-in_p                                       |in_p                                       
-in_n                                       |in_n                                       
+dcf2                                       |dcf2                                       
+dcf7                                       |dcf7                                       
+dcf0                                       |dcf0                                       
 dcf6                                       |dcf6                                       
 dcf5                                       |dcf5                                       
 dcf1                                       |dcf1                                       
 dcf4                                       |dcf4                                       
 dcf3                                       |dcf3                                       
-dcf2                                       |dcf2                                       
-dcf0                                       |dcf0                                       
-dcf7                                       |dcf7                                       
 vref                                       |vref                                       
-outn                                       |outn                                       
-outp                                       |outp                                       
-VSS                                        |VSS                                        
-gain0                                      |gain0                                      
 gain2                                      |gain2                                      
 gain1                                      |gain1                                      
-gain4                                      |gain4                                      
+gain0                                      |gain0                                      
 gain3                                      |gain3                                      
+gain4                                      |gain4                                      
 gain5                                      |gain5                                      
+gain1_b                                    |gain1_b                                    
 gain0_b                                    |gain0_b                                    
 gain2_b                                    |gain2_b                                    
-gain1_b                                    |gain1_b                                    
 gain3_b                                    |gain3_b                                    
 gain4_b                                    |gain4_b                                    
 gain5_b                                    |gain5_b                                    
 fc_fine0                                   |fc_fine0                                   
+bw0                                        |bw0                                        
 bw2                                        |bw2                                        
 bw3                                        |bw3                                        
-fc_fine1                                   |fc_fine1                                   
 fc_fine2                                   |fc_fine2                                   
+fc_fine1                                   |fc_fine1                                   
 bw1                                        |bw1                                        
-VDD                                        |VDD                                        
+in_p                                       |in_p                                       
+in_n                                       |in_n                                       
 dcf_sign                                   |dcf_sign                                   
-bw0                                        |bw0                                        
+VDD                                        |VDD                                        
 vbp                                        |vbp                                        
 pd                                         |pd                                         
+VSS                                        |VSS                                        
+outn                                       |outn                                       
+outp                                       |outp                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_bbf_s1 and pt_bbf_s1 are equivalent.
@@ -138,10 +135,10 @@ Class pt_bbf_tta (1):  Merged 4 series devices.
 Subcircuit summary:
 Circuit 1: pt_bbf_tta                      |Circuit 2: pt_bbf_tta                      
 -------------------------------------------|-------------------------------------------
-nfet_03v3 (83->35)                         |nfet_03v3 (83->35)                         
 pfet_03v3 (140->22)                        |pfet_03v3 (140->22)                        
-ppolyf_u_1k (26->22)                       |ppolyf_u_1k (26->22)                       
 cap_mim_2f0_m4m5_noshield (22)             |cap_mim_2f0_m4m5_noshield (22)             
+ppolyf_u_1k (26->22)                       |ppolyf_u_1k (26->22)                       
+nfet_03v3 (83->35)                         |nfet_03v3 (83->35)                         
 Number of devices: 101                     |Number of devices: 101                     
 Number of nets: 69                         |Number of nets: 69                         
 ---------------------------------------------------------------------------------------
@@ -155,31 +152,31 @@ Circuit 1: pt_bbf_tta                      |Circuit 2: pt_bbf_tta
 fb_p                                       |fb_p                                       
 fb_n                                       |fb_n                                       
 vref                                       |vref                                       
+gc                                         |gc                                         
+gc_b                                       |gc_b                                       
+vbp                                        |vbp                                        
+VSS                                        |VSS                                        
 v1_p                                       |v1_p                                       
 v1_n                                       |v1_n                                       
 qt0                                        |qt0                                        
 qt0_b                                      |qt0_b                                      
-qt2                                        |qt2                                        
 qt1                                        |qt1                                        
+qt2                                        |qt2                                        
 qt3                                        |qt3                                        
-qt1_b                                      |qt1_b                                      
 qt3_b                                      |qt3_b                                      
+qt1_b                                      |qt1_b                                      
 qt2_b                                      |qt2_b                                      
 vin_p                                      |vin_p                                      
 vin_n                                      |vin_n                                      
 fc_fine0                                   |fc_fine0                                   
-bw2                                        |bw2                                        
 bw1                                        |bw1                                        
-bw3                                        |bw3                                        
 bw0                                        |bw0                                        
 fc_fine1                                   |fc_fine1                                   
 fc_fine2                                   |fc_fine2                                   
+bw3                                        |bw3                                        
+bw2                                        |bw2                                        
 pd                                         |pd                                         
 VDD                                        |VDD                                        
-VSS                                        |VSS                                        
-gc                                         |gc                                         
-gc_b                                       |gc_b                                       
-vbp                                        |vbp                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_bbf_tta and pt_bbf_tta are equivalent.
@@ -193,9 +190,9 @@ Class pt_bbf_ttb (1):  Merged 4 series devices.
 Subcircuit summary:
 Circuit 1: pt_bbf_ttb                      |Circuit 2: pt_bbf_ttb                      
 -------------------------------------------|-------------------------------------------
-cap_mim_2f0_m4m5_noshield (26)             |cap_mim_2f0_m4m5_noshield (26)             
-pfet_03v3 (104->10)                        |pfet_03v3 (104->10)                        
 nfet_03v3 (65->23)                         |nfet_03v3 (65->23)                         
+pfet_03v3 (104->10)                        |pfet_03v3 (104->10)                        
+cap_mim_2f0_m4m5_noshield (26)             |cap_mim_2f0_m4m5_noshield (26)             
 ppolyf_u_1k (10->6)                        |ppolyf_u_1k (10->6)                        
 Number of devices: 65                      |Number of devices: 65                      
 Number of nets: 47                         |Number of nets: 47                         
@@ -208,21 +205,21 @@ Subcircuit pins:
 Circuit 1: pt_bbf_ttb                      |Circuit 2: pt_bbf_ttb                      
 -------------------------------------------|-------------------------------------------
 vref                                       |vref                                       
-VDD                                        |VDD                                        
 vbp                                        |vbp                                        
-VSS                                        |VSS                                        
-pd                                         |pd                                         
 v2_p                                       |v2_p                                       
 v2_n                                       |v2_n                                       
+VDD                                        |VDD                                        
+pd                                         |pd                                         
+VSS                                        |VSS                                        
 v1_p                                       |v1_p                                       
 v1_n                                       |v1_n                                       
 fc_fine0                                   |fc_fine0                                   
+bw1                                        |bw1                                        
 bw3                                        |bw3                                        
+bw2                                        |bw2                                        
 bw0                                        |bw0                                        
 fc_fine1                                   |fc_fine1                                   
 fc_fine2                                   |fc_fine2                                   
-bw2                                        |bw2                                        
-bw1                                        |bw1                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_bbf_ttb and pt_bbf_ttb are equivalent.
@@ -238,8 +235,8 @@ Class pt_bbf_ttq (1):  Merged 4 series devices.
 Subcircuit summary:
 Circuit 1: pt_bbf_ttq                      |Circuit 2: pt_bbf_ttq                      
 -------------------------------------------|-------------------------------------------
-pfet_03v3 (140->22)                        |pfet_03v3 (140->22)                        
 nfet_03v3 (83->35)                         |nfet_03v3 (83->35)                         
+pfet_03v3 (140->22)                        |pfet_03v3 (140->22)                        
 cap_mim_2f0_m4m5_noshield (22)             |cap_mim_2f0_m4m5_noshield (22)             
 ppolyf_u_1k (26->22)                       |ppolyf_u_1k (26->22)                       
 Number of devices: 101                     |Number of devices: 101                     
@@ -258,28 +255,28 @@ vref                                       |vref
 gc                                         |gc                                         
 gc_b                                       |gc_b                                       
 vbp                                        |vbp                                        
+v1_p                                       |v1_p                                       
+v1_n                                       |v1_n                                       
+VDD                                        |VDD                                        
+pd                                         |pd                                         
+VSS                                        |VSS                                        
 qt0                                        |qt0                                        
 qt0_b                                      |qt0_b                                      
 qt2                                        |qt2                                        
 qt3                                        |qt3                                        
 qt1                                        |qt1                                        
-qt3_b                                      |qt3_b                                      
 qt2_b                                      |qt2_b                                      
+qt3_b                                      |qt3_b                                      
 qt1_b                                      |qt1_b                                      
 vin_p                                      |vin_p                                      
 vin_n                                      |vin_n                                      
 fc_fine0                                   |fc_fine0                                   
-bw2                                        |bw2                                        
 bw1                                        |bw1                                        
 bw3                                        |bw3                                        
+bw2                                        |bw2                                        
 bw0                                        |bw0                                        
 fc_fine1                                   |fc_fine1                                   
 fc_fine2                                   |fc_fine2                                   
-v1_p                                       |v1_p                                       
-v1_n                                       |v1_n                                       
-VSS                                        |VSS                                        
-VDD                                        |VDD                                        
-pd                                         |pd                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_bbf_ttq and pt_bbf_ttq are equivalent.
@@ -299,8 +296,8 @@ Subcircuit summary:
 Circuit 1: pt_bbf_ctl                      |Circuit 2: pt_bbf_ctl                      
 -------------------------------------------|-------------------------------------------
 nfet_03v3 (125->87)                        |nfet_03v3 (125->87)                        
-ppolyf_u_1k (20->2)                        |ppolyf_u_1k (20->2)                        
 pfet_03v3 (104->74)                        |pfet_03v3 (104->74)                        
+ppolyf_u_1k (20->2)                        |ppolyf_u_1k (20->2)                        
 cap_mim_2f0_m4m5_noshield (1)              |cap_mim_2f0_m4m5_noshield (1)              
 Number of devices: 164                     |Number of devices: 164                     
 Number of nets: 100                        |Number of nets: 100                        
@@ -312,49 +309,54 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pt_bbf_ctl                      |Circuit 2: pt_bbf_ctl                      
 -------------------------------------------|-------------------------------------------
-tx_in_p                                    |tx_in_p                                    
-tx_in_n                                    |tx_in_n                                    
-rx_in_p                                    |rx_in_p                                    
-rx_in_n                                    |rx_in_n                                    
-VDD                                        |VDD                                        
-dir_tx                                     |dir_tx                                     
-inj_p                                      |inj_p                                      
-inj_n                                      |inj_n                                      
-island_off                                 |island_off                                 
-s1_p                                       |s1_p                                       
-s1_n                                       |s1_n                                       
-gain4                                      |gain4                                      
 gainc0                                     |gainc0                                     
+gain0                                      |gain0                                      
+gain5                                      |gain5                                      
+qt2                                        |qt2                                        
+gainc1                                     |gainc1                                     
+gain1                                      |gain1                                      
+qt0                                        |qt0                                        
 qt1                                        |qt1                                        
 gain2                                      |gain2                                      
 qt3                                        |qt3                                        
-gain5                                      |gain5                                      
-qt0                                        |qt0                                        
-gain1                                      |gain1                                      
-gainc1                                     |gainc1                                     
+gain4                                      |gain4                                      
 gain3                                      |gain3                                      
-qt2                                        |qt2                                        
-gain0                                      |gain0                                      
-gain4_b                                    |gain4_b                                    
 gainc0_b                                   |gainc0_b                                   
+gain0_b                                    |gain0_b                                    
+gain5_b                                    |gain5_b                                    
+qt2_b                                      |qt2_b                                      
+gainc1_b                                   |gainc1_b                                   
+gain1_b                                    |gain1_b                                    
+qt0_b                                      |qt0_b                                      
 qt1_b                                      |qt1_b                                      
 gain2_b                                    |gain2_b                                    
 qt3_b                                      |qt3_b                                      
-gain5_b                                    |gain5_b                                    
-qt0_b                                      |qt0_b                                      
-gain1_b                                    |gain1_b                                    
-gainc1_b                                   |gainc1_b                                   
+gain4_b                                    |gain4_b                                    
 gain3_b                                    |gain3_b                                    
-qt2_b                                      |qt2_b                                      
-gain0_b                                    |gain0_b                                    
 pd1                                        |pd1                                        
 pd23                                       |pd23                                       
+tx_in_p                                    |tx_in_p                                    
+tx_in_n                                    |tx_in_n                                    
 en                                         |en                                         
 atb_vcm                                    |atb_vcm                                    
 out_rx_n                                   |out_rx_n                                   
 out_rx_p                                   |out_rx_p                                   
 out_tx_n                                   |out_tx_n                                   
 out_tx_p                                   |out_tx_p                                   
+dir_tx                                     |dir_tx                                     
+inj_p                                      |inj_p                                      
+inj_n                                      |inj_n                                      
+island_off                                 |island_off                                 
+s1_p                                       |s1_p                                       
+s1_n                                       |s1_n                                       
+VDD                                        |VDD                                        
+co_p                                       |co_p                                       
+co_n                                       |co_n                                       
+obs_p                                      |obs_p                                      
+obs_n                                      |obs_n                                      
+rx_in_p                                    |rx_in_p                                    
+rx_in_n                                    |rx_in_n                                    
+VSS                                        |VSS                                        
 rx_direct                                  |rx_direct                                  
 byp_s1                                     |byp_s1                                     
 byp_s23                                    |byp_s23                                    
@@ -363,11 +365,6 @@ obs_sel1                                   |obs_sel1
 inj                                        |inj                                        
 ibias                                      |ibias                                      
 atb_vbp                                    |atb_vbp                                    
-VSS                                        |VSS                                        
-co_n                                       |co_n                                       
-co_p                                       |co_p                                       
-obs_p                                      |obs_p                                      
-obs_n                                      |obs_n                                      
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_bbf_ctl and pt_bbf_ctl are equivalent.
@@ -380,8 +377,8 @@ pt_bbf_tta (1)                             |pt_bbf_tta (1)
 pt_bbf_ttb (2)                             |pt_bbf_ttb (2)                             
 pt_bbf_ttq (1)                             |pt_bbf_ttq (1)                             
 pt_bbf_ctl (1)                             |pt_bbf_ctl (1)                             
-diode_nd2ps_03v3 (34)                      |diode_nd2ps_03v3 (34)                      
-Number of devices: 40                      |Number of devices: 40                      
+diode_nd2ps_03v3 (35)                      |diode_nd2ps_03v3 (35)                      
+Number of devices: 41                      |Number of devices: 41                      
 Number of nets: 78                         |Number of nets: 78                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
@@ -407,9 +404,9 @@ qt1                                        |qt1
 qt2                                        |qt2                                        
 qt3                                        |qt3                                        
 VSS                                        |VSS                                        
-bw0                                        |bw0                                        
 atb_vcm                                    |atb_vcm                                    
 atb_vbp                                    |atb_vbp                                    
+bw0                                        |bw0                                        
 bw1                                        |bw1                                        
 bw2                                        |bw2                                        
 bw3                                        |bw3                                        
@@ -449,6 +446,3 @@ Device classes pt_bbfilter_q and pt_bbfilter_q are equivalent.
 
 Final result: Circuits match uniquely.
 .
-
-The following cells had property errors:
- pt_bbf_s1

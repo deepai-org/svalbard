@@ -34,10 +34,12 @@ Standalone (test cell `pad_site_primary`: plate stub + neck stub + VSS strip stu
 netgen LVS, read from the written GDS):
     python3 pad_site_primary.py --output-dir DIR [--n-dn 5 --n-up 5 --neck 33.5 41.5 --vss-strip 0.5 25.5 --opt-json '{...}']
 """
-import argparse, json, shutil, subprocess, sys, hashlib
+import argparse, json, os, shutil, subprocess, sys, hashlib
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PRIM = HERE / 'generated/protection-primitives'
+if not (PRIM / 'diode_nd2ps_06v0.gds').exists() and os.environ.get('SVALBARD_DATA'):
+    PRIM = Path(os.environ['SVALBARD_DATA']) / 'projects/programmable_transceiver_platform/analog/pads/generated/protection-primitives'
 ND, PD = 'diode_nd2ps_06v0', 'diode_pd2nw_06v0'
 M = {1: 34, 2: 36, 3: 42, 4: 46, 5: 81}; V = {1: 35, 2: 38, 3: 40, 4: 41}
 

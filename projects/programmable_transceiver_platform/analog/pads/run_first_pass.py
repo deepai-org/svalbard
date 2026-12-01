@@ -19,8 +19,9 @@ from analog_screen import screen as analog_screen
 
 def lvs(work,left,left_cell,right,right_cell,output):
     # Paths and cell names are produced locally, not shell-interpolated user text.
-    args=['docker','run','--rm','--network','none','--entrypoint','netgen',
+    args=['docker','run','--rm','--cpus','2','-e','OMP_NUM_THREADS=1','--network','none','--entrypoint','/bin/sh',
           '--mount',f'type=bind,src={work},dst=/work','-w','/work',IMAGE,
+          '-c','export PATH=$PATH:/foss/tools/bin; exec netgen "$@"','--',
           '-batch','lvs',f'{left} {left_cell}',f'{right} {right_cell}',
           f'{PDK}/libs.tech/netgen/gf180mcuD_setup.tcl',output]
     result=subprocess.run(args,capture_output=True,text=True,timeout=45)

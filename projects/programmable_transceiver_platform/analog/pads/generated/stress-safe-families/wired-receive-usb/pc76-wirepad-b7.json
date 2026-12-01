@@ -2,30 +2,30 @@
  "row": "PC-76",
  "cell": "pad_wirepad",
  "state": "BASELINE (MANDATE 1: finished-if-imperfect; known misses below)",
- "candidate": "b7 (ESD option A pad-site primaries, low-R HS termination block, PAD trunk fill, 6 V FS pad devices)",
- "build_command": "python3 $P/analog/pads/stress_safe_compact_layout.py wired_receive_usb OUT $P/analog/pads/generated/stress-safe-families/network-gc-d2 usbfix6v2lsm 14 '--esd-a={\"term_poly\": [16, 1.16], \"trim_poly\": [4, 1.2], \"fs_pad_6v\": true, \"site\": {\"n_up_left\": 3}, \"tb\": {\"fs\": {\"bus_w2\": 4}, \"top_pins\": true, \"pad_trunk_fill\": true}}'; top tx_with_primary renamed to pad_wirepad (byte-level)",
+ "candidate": "b8 (b7 + CLAIM-B3 M3/M4 MSLOT.1 slotting on TERM_VCM bar/strap & PL.10 6x-widened FS series resistor [12, 21])",
+ "build_command": "SVALBARD_PAD_IMAGE=svalbard/librelane-gf180-guarded:2026.11 python3 $P/analog/pads/stress_safe_compact_layout.py wired_receive_usb OUT $P/analog/pads/generated/stress-safe-families/network-gc-d2 usbfix6v2lsm 14 '--esd-a={\"term_poly\": [16, 1.16], \"trim_poly\": [4, 1.2], \"fs_poly\": [12, 21], \"fs_pad_6v\": true, \"site\": {\"n_up_left\": 3}, \"tb\": {\"fs\": {\"bus_w2\": 4}, \"top_pins\": true, \"pad_trunk_fill\": true}}'; top tx_with_primary renamed to pad_wirepad + pad_cup.py finalize",
  "rebuild_check": "2026-11-23 rebuild from the generators committed with this publish (layout.py ffe71882, wired_protection_layout_ss.py b2e89345, stress_safe_compact_layout.py 0c0f8b61, pad_site_primary.py 2bca0b81) into esdopt/usb/build/pub7: DRC 0, device LVS match, normalised GDS cea611c5 == candidate b7. Default paths at these shas: reference_clock and wired_receive_usb XOR 0.0 um2 vs their previous published cells (esdopt/ref STATUS L7). pad_hspad / rf-shell default paths through pad_site_primary.py NOT re-checked (rf-shell candidates rebuild with 17.4 um2/site XOR, PC-74 json).",
  "sha256": {
-  "combined.gds": "729c354eb1cdf24ed9356554661cc0826e980ffd3e491168ebaea090f66edb1b",
-  "physical.spice": "fbaf1c32ad06180a71c838406229c5e27636e5092d7787490985cc01b8afe171",
-  "physical-r-typ.spice": "73d0ef6da503b60df767b351a0d477ca82d0c3e07112d88c9f0c744491fc1b97",
-  "physical-r-high.spice": "9a97caa72bfe1535037cd5e3edc579ab2b77cb94b52cb229e8d471098204c3a4",
+  "combined.gds": "5f5a48f76be82a9a6432356599fe231bbaea93a23cd5679326510ea2c29118a7",
+  "physical.spice": "02b0fd76d187a686e5f518ba2e8b70449ef881d92a7d9c0809af64bf0213f5e8",
+  "physical-r-typ.spice": "14de7097a00e5286ae7cead59d9c683b5b0859f2f19214b65e069088db6eefc3",
+  "physical-r-high.spice": "6ae2089e5fa2c61582986bf7c934fd876a97f24f0e074cf4c1ecfba688e233a3",
   "physical-r-typ-rail.spice": "b6405faec37bf93e4db7065d1b75f3954e96cabd706d2184a0700987d80665b4",
   "physical-r-high-rail.spice": "dacd08e9143a61bc3d01bb73b9cf739cb1704b9a566d0343e9fd6bc4919d5c37",
-  "lvs-reference.spice": "156805fce8b20a09b1bbce141c53ecd74dcc381864924c80e7068f6bdc5a0b41",
-  "combined-lvs.txt": "0a2c2bdbe50cb1be1d893f36f3a73a384f319ecda3d5f9342ec87fb322dfb4ba",
-  "placement-layout.json": "fed7987552881f8867ec76466b2180f8f629afebf4c6aff91960e4598662bbf3",
-  "marker-merge.json": "a5cd26dd3c55177393144309d813ba6a7dc06a615b426f026c3244d1c09c7a74",
-  "independent-device-audit.json": "b9735e9f3324bc77f7c544c0d751258b9683d2b30bfdd945a63ee86b09ec6c3f",
-  "layout-screen.json": "fa98d2ab85e573145a51ecfa373ca6ce3a63328c718f032447f16a73eca88758",
-  "model-audit.json": "dd50f618ef8d7832b3f365b80fc05210aaa491d814acef28ae341d181a73bda6",
+  "lvs-reference.spice": "c6141f8e0d33e53dd44b48c57b12e74c1959500d71f45e3c5dbf7873725fa3b1",
+  "combined-lvs.txt": "1d4476a6a2ab7a892fb12a8fed0c6aa9991e45290f358fc987766b9a44629c58",
+  "placement-layout.json": "9d76201d8a345af53b3aee365f31dec0a7c5e54b9618a40fc8fa61f6a44e693d",
+  "marker-merge.json": "a6e4dbdf8696a8c1f23f3370dab123cebb3cbf32fb04124e9b519285d6ba51d2",
+  "independent-device-audit.json": "4edcb140eaa329052c2c3c9107f535405c69a3f89ce2221f7248e2a939032b60",
+  "layout-screen.json": "20382d3fafceb55956f4a5c18c7e418fa29d58fcbc738fcbc871ad98fcf5a10e",
+  "model-audit.json": "3015480b6edaa403e1e0cea739af3af3ec3f23536440615d29f4b8fdad7265a7",
   "lu.json": "ac1e8149a47bdd3fac3145d980788c1c03ef3335459a9eb07673c1edad31fe39",
-  "pad_wirepad-kldrc.json": "9ae04aa355ba7e11c25d06156bd4c3280c463edb96793850d736b4bbfcb27821"
+  "pad_wirepad-kldrc.json": "ad22c76412002f136692ea78a06f052b34a078e0dc758acf16ac17da0b1d4305"
  },
  "bbox_um": [
   2.78,
   0,
-  384.18,
+  393.37,
   1434.72
  ],
  "ports": [
@@ -132,6 +132,29 @@
   "bench": "scratch/pads-core/esdopt/usb/bench/b7*.json"
  },
  "pin_update_2026_11_24": "b7v = b7 + analog/pads/usb_vcm_pin.py: TERM_VCM top-edge pin widened (Metal4 x 195-310 on the edge, merging with the TERM_VCM plate; the old 0.44 um pin keeps its metal but is no longer a pin). EM (85 C ratings, HS-active termination current 9.7 mA): TERM_VCM pin -> termination 0.49 (was 1.97 through the 2.35 um neck), bond -> termination 0.80, trim feeds ~0.57 average with the actual split; scratch/pads-core/esdopt/usb/bench/b7v-hs-em.json. Checks on the published file: KLayout main / antenna 0 (live deck, sha-matched kldrc), rail_site PASS, read-back LVS unique vs lvs-reference.spice, TERM_VCM<->VSS label swap fails. Magic DRC 0 (live precheck config L): the 9 MIMTM.2 of b7 fixed by Metal4 landings at three Via4 cuts. No device / netlist change; models unchanged.",
+ "b8_gates": {
+  "magic_drc": 0,
+  "magic_netgen_lvs": "match (372 devices)",
+  "pad_cup_check": "PASS (band_vias=0, band_islands=0)",
+  "klayout_readback_lvs": "match (368 == 368); negative control (drop 1 ppolyf_s) mismatch (368 vs 367)",
+  "klayout_precheck_drc": "CLEAN (main=0, antenna=0)",
+  "strict_mslot_above_ring_um2": {
+   "M3": 0.0,
+   "M4": 0.0,
+   "M5": 0.0,
+   "b7_negctrl_M3": 9480.96,
+   "b7_negctrl_M4": 38329.16
+  },
+  "fs_series_resistor": "ppolyf_s r_width=12u r_length=21u (L/W=1.75 ~ 12.25 ohm, PL.10 12.0 mA DC >= 10.5 mA RMS)",
+  "esd_hbm_2kv_high": "10/10 PASS: worst MOS 5.648 V nfet_06v0 (P+N), 0 over limit, MIM 5.027 V, site fwd 4.012 mA/um (b7: 5.649 V)",
+  "esd_cdm_2a_high": "10/10 PASS: worst MOS 7.651 V nfet_06v0 (P+N), 0 over limit, MIM 0.973 V, site fwd 6.070 mA/um (b7: 7.658 V)",
+  "esd_hbm_2kv_typ": "10/10 PASS: worst MOS 5.128 V nfet_06v0 (P+N), 0 over limit, MIM 4.522 V, site fwd 3.866 mA/um (b7: 5.129 V)",
+  "esd_cdm_2a_typ": "10/10 PASS: worst MOS 6.892 V nfet_06v0 (P+N), 0 over limit, MIM 0.769 V, site fwd 5.853 mA/um (b7: 6.897 V)",
+  "esd_known_answer_b7": "ka_b7rh (ngspice-47): HBM 5.649 V / CDM 7.658 V (exact 4-digit match to published b7)",
+  "esd_negative_control": "b8rh_nosite (--strip-site): HBM 76.783 V (128 over limit) / CDM 61.682 V (132 over limit) \u2014 FAIL as required",
+  "published_to_data_checkout": true,
+  "not_rerun": "physical-r-*-rail.spice under-rail C variants and USB HS eye/RL remain from b7 (TERM_VCM/FS_R are outside the bond-site rail band)"
+ },
  "pad_cup": "2026-11-28 pad_cup.py publish (integration/assembly, tool/preroute-pads): only the stock Bondpad_5LM stack under each opening (CUP.1a), no Via3/Via4 in the provider-ring rail band (PAD-16); pad_cup check CLEAN, precheck cup_audit clean, KLayout-extracted netlist identical to the pre-fix GDS, shuttle-deck DRC main 0 / antenna 0; 2026-11-28 PAD-17: LVPWELL (0.88 um over COMP, taps within 3 um, never over Nwell) drawn over the n+ diodes outside LVPWELL by pad_cup.diode_lvpwell in the publish step; shuttle-deck DRC main 0 / antenna 0 re-run; KLayout read-back LVS match (pad-lvs-kl.json); LU-01 geometry metric unchanged",
  "publish_command": "python3 $P/analog/pads/pad_publish.py pad_wirepad OUT/combined.gds   (after build_command; pad_cup publish + check, KLayout read-back LVS, records; deterministic: same build -> same sha256)"
 }

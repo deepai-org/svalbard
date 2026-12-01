@@ -33,6 +33,11 @@ LOOP = r'''
  reg [8*64-1:0] line; integer c, a, d, n; reg [15:0] r; reg [7:0] op;
  initial begin
   if ($value$plusargs("ring_half=%f", ring_half)) ;
+  // Cold power-up initialization for event-driven simulation:
+  // (1) pulse por_n low so por_flag latches to 1 (the stub ties por_n=1 continuously);
+  // (2) give serial_reset_n (rst_n && !cs_n) a 1->0 edge so pt_spi.count resets from X to 0.
+  force por_n = 1'b0; #10; release por_n;
+  #10; rst_pad = 1'b1; cs_n = 1'b0; #10; cs_n = 1'b1; rst_pad = 1'b0;
   forever begin
    n = $fgets(line, 32'h8000_0000);
    if (n == 0) $finish;
@@ -97,6 +102,9 @@ class Sim:
         self._cmd(f'L {0 if low else 1} 0 0')
     def wait_us(self, t):
         self._cmd(f'W {max(1, int(round(t)))} 0 0')
+    def wait_analog_us(self, t):
+        """Stub analog blocks do not model ms-scale regulator RC settling; cap RTL wait to 20 us while silicon waits full t."""
+        self.wait_us(min(t, 20))
     def arm(self, delay_ps):
         """FPGA side: set the capture delay and arm a 1024-word capture of D2H (first words after arming)."""
         self._cmd(f'T {int(delay_ps)} 0 0')

@@ -56,11 +56,11 @@ Each chip has its own bond map (`integration/chips/<chip>/bond_map.txt`); the so
 
 - **`pt_rf`.** West: `BB_I_P/N` (70/69, 12/13), `RF_RX_P/N` (68/67, 14/15), `BB_Q_P/N` (66/65, 16/17), `RF_TX_P/N`
   (56/55, 26/27). East: `POR_BYPASS` (22, 58), `REF_IN`/`REF_IN_N` (28/29, 52/51), `AUX_CLK_P/N` (31/32, 49/48).
-- **`pt_wired`.** East: `WIRE_RX_P/N` (20/21, 60/59), `AUX_CLK_P/N` (22/23, 58/57), `USB_DP/DN` (24/25, 56/55),
-  `WIRE_TX_P/N` (28/29, 52/51), `WTX_EXT_P/N` (31/32, 49/48). West: `REF_IN`/`REF_IN_N` (60/59, 22/23), `POR_BYPASS`
-  (62, 20), `TLP_TEST` (66, 16), `WMON` (68, 14).
+- **`pt_wired`.** East: `WIRE_RX_P/N` (20/21, 60/59), `POR_BYPASS` (22, 58), `USB_DP/DN` (24/25, 56/55),
+  `WIRE_TX_P/N` (28/29, 52/51), `WTX_EXT_P/N` (31/32, 49/48). West: `REF_IN`/`REF_IN_N` (60/59, 22/23), `AUX_CLK_P/N`
+  (62/61, 20/21), `TLP_TEST` (66, 16), `WMON` (68, 14).
 
-Free signal sites of each chip are VDD / VSS bonds. The LNA has no pad of its own for ground: it uses die VSS.
+Free signal sites of each chip are extra `pad_xvdd_*` / `pad_xvss_*` bonds routed out on individual signal contacts of the fixed 70-pin connector (not tied to the COB internal rails): **`pt_rf`** `VDD` on contacts `22, 47, 50, 55` and `VSS` on `20, 21, 23, 56, 57, 59, 60` (`fp-plan-code` `eedd3565`); **`pt_wired`** `VDD` on contacts `27, 47, 50` and `VSS` on `12, 13, 15, 17, 26, 57`. The test board MUST tie these per chip (`board-requirements.md` BP-4a, BP-5a). The LNA has no pad of its own for ground: it uses die VSS.
 
 Model chain: pad C → bond wire → finger 0.08 pF → front microstrip → via (0.26–0.49 nH,
 0.1 pF) → back microstrip → land 0.06 pF → connector (0.85–1.22 nH, 0.25 pF) → carrier line.

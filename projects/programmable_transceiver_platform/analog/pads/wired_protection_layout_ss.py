@@ -219,8 +219,9 @@ def generate(work,base,network,origin,pdk=None,route_y_um=None,ground_low_um=Non
         import pad_site_primary as sp
         shutil.copyfile(Path(__file__).with_name('pad_site_primary.py'),work/'pad_site_primary.py')
         for n in (sp.ND,sp.PD):shutil.copyfile(sp.PRIM/f'{n}.gds',work/f'{n}.gds')
-    subprocess.run(['docker','run','--rm','--network','none','--entrypoint','python3','--mount',f'type=bind,src={work},dst=/work',IMAGE,'/work/wired_protection_layout.py','--inside','--output-dir','/work'],check=True)
-    (work/'extract.tcl').write_text('crashbackups stop\ngds read combined.gds\nload tx_with_primary\nselect top cell\nflatten combined_flat\nload combined_flat\nselect top cell\nexpand\ndrc check\ndrc catchup\nputs "COMBINED_DRC [drc list count total]"\nputs [drc listall why]\nextract all\next2spice lvs\next2spice cthresh 0\next2spice\nsave\nquit -noprompt\n')
+    subprocess.run(['docker','run','--rm','--cpus','2','-e','OMP_NUM_THREADS=1','--network','none','--entrypoint','python3','--mount',f'type=bind,src={work},dst=/work',IMAGE,'/work/wired_protection_layout.py','--inside','--output-dir','/work'],check=True)
+    uniq = 'extract unique noports\n' if esd_a is not None else ''   # Magic 8.3.678: ring joins the two sites' DVDD landings at chip level
+    (work/'extract.tcl').write_text('crashbackups stop\ngds read combined.gds\nload tx_with_primary\nselect top cell\nflatten combined_flat\nload combined_flat\nselect top cell\nexpand\ndrc check\ndrc catchup\nputs "COMBINED_DRC [drc list count total]"\nputs [drc listall why]\n'+uniq+'extract all\next2spice lvs\next2spice cthresh 0\next2spice\nsave\nquit -noprompt\n')
     result=magic(work,'extract.tcl')
     if not re.search(r'COMBINED_DRC 0\b',result.stdout):raise ValueError('Combined TX DRC failed')
     from run_first_pass import lvs

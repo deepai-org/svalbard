@@ -85,17 +85,19 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pt_rxmix_q                      |Circuit 2: pt_rxmix_q                      
 -------------------------------------------|-------------------------------------------
+bb_n                                       |bb_n                                       
+bb_p                                       |bb_p                                       
+VSS                                        |VSS                                        
 hib                                        |hib                                        
 island_off                                 |island_off                                 
-bb_p                                       |bb_p                                       
-bb_n                                       |bb_n                                       
-VSS                                        |VSS                                        
+atb_vbp                                    |atb_vbp                                    
+atb_vcm                                    |atb_vcm                                    
 rf_p                                       |rf_p                                       
 rf_n                                       |rf_n                                       
 lo_p                                       |lo_p                                       
 lo_n                                       |lo_n                                       
-ofs4                                       |ofs4                                       
 ofs2                                       |ofs2                                       
+ofs4                                       |ofs4                                       
 ofs1                                       |ofs1                                       
 ofs0                                       |ofs0                                       
 ofs3                                       |ofs3                                       
@@ -103,8 +105,6 @@ VDD                                        |VDD
 en                                         |en                                         
 ibias                                      |ibias                                      
 ofs_sign                                   |ofs_sign                                   
-atb_vbp                                    |atb_vbp                                    
-atb_vcm                                    |atb_vcm                                    
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_rxmix_q and pt_rxmix_q are equivalent.

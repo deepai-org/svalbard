@@ -44,13 +44,70 @@ def trim_choice(s, s_dig=None):
     return 3.50 if slow else 3.20 if fast else 3.30
 
 
-def run(spi, board, chip, f_ref, log=print):
+def die_class(s, s_dig=None):
+    """Classify die speed for DIG-09 slow-die clock/rate rules (bring-up.md section 6a)."""
+    sp = trim_choice(s, s_dig)
+    return 'slow' if sp >= 3.45 else 'fast' if sp <= 3.25 else 'typical'
+
+
+def clock_limits(dclass):
+    """DIG-09 clock/rate limits per die class (bring-up.md section 6a)."""
+    if dclass == 'slow':
+        return dict(
+            pre_trim_host_word_clk_max_mhz=125.0,
+            pre_trim_ref_in_max_mhz=60.0,
+            pre_trim_arm_monitor_on_aosc=False,
+            ref_in_max_mhz=75.0,
+            host_rate_min_code=1,          # div2 max (0=full, 1=div2, 2=div4)
+            wired_word_clk_max_mhz=60.0,
+            wired_line_rate_max_gbps=2.4,
+            ct_wclk_max_mhz=115.0,
+        )
+    return dict(
+        pre_trim_host_word_clk_max_mhz=125.0,
+        pre_trim_ref_in_max_mhz=60.0,
+        pre_trim_arm_monitor_on_aosc=True,
+        ref_in_max_mhz=100.0,
+        host_rate_min_code=0,
+        wired_word_clk_max_mhz=81.0,
+        wired_line_rate_max_gbps=3.24,
+        ct_wclk_max_mhz=160.0,
+    )
+
+
+def check_reset_status(r, board, cold_start=True, log=print):
+    """bring-up.md section 1 & T3: verify RESET_STATUS after power-up (cold_start expects b0 POR=1, b1 rst=1, b2 strap=0;
+    warm/brownout recovery expects b1 rst=1, b2 strap=0), clear b1:0 (W1C 0x0003), pulse RESET_N, and verify b1=1 / b0=0."""
+    rs = r.read(A_RESET)
+    log(f'1 RESET_STATUS 0x{rs:04X} (b0 POR={rs & 1}, b1 rst={(rs >> 1) & 1}, b2 strap={(rs >> 2) & 1})')
+    if (rs >> 2) & 1:
+        raise RuntimeError(f'1 RESET_STATUS 0x{rs:04X}: POR_BYPASS strap bit (b2) unexpectedly high')
+    if cold_start and not (rs & 1):
+        raise RuntimeError(f'1 RESET_STATUS 0x{rs:04X}: POR flag (b0) not set on cold start (check B1/B53 back-feed)')
+    if not (rs & 2):
+        raise RuntimeError(f'1 RESET_STATUS 0x{rs:04X}: reset flag (b1) not set after reset')
+    r.write_reg(A_RESET, 0x0003)
+    board.reset(True); board.wait_us(10); board.reset(False); board.wait_us(10)
+    rs2 = r.read(A_RESET)
+    if (rs2 & 0x3) != 0x2:
+        raise RuntimeError(f'1 RESET_STATUS after RESET_N pulse 0x{rs2:04X} (want b1=1, b0=0; POR stuck if b0=1)')
+    log(f'1 RESET_N-only check ok (RESET_STATUS 0x{rs2:04X})')
+    return rs, rs2
+
+
+def run(spi, board, chip, f_ref, log=print, cold_start=True):
     r, out = Regs(spi, chip), {}
     board.shadow = r.shadow          # later steps continue from the same host shadow
     # 1. power-up and reset (B49, B53): RESET_N low through the ramp, then release
     board.reset(True); board.wait_us(1000); board.reset(False); board.wait_us(10)
-    rs = r.read(A_RESET); out['reset_status'] = rs
-    log(f'1 RESET_STATUS 0x{rs:04X} (b0 POR seen, b2 strap)')
+    if hasattr(board, 'supply_current_ma'):
+        i_rst = board.supply_current_ma()
+        out['reset_current_ma'] = i_rst
+        if not (0.05 <= i_rst <= 1.5):
+            raise RuntimeError(f'1 T1 reset current {i_rst:.3f} mA outside 0.05-1.5 mA pass band (BRU-01)')
+    rs, rs2 = check_reset_status(r, board, cold_start=cold_start, log=log)
+    out['reset_status'] = rs
+    out['reset_status_after_pulse'] = rs2
     # 2. identity (section 2)
     for name, addr, want in (('ID', A_ID, ID), ('ABI', A_ABI, ABI), ('MAP_HASH', A_HASH, HASH)):
         got = r.read(addr)
@@ -63,10 +120,14 @@ def run(spi, board, chip, f_ref, log=print):
     if isl:
         raise RuntimeError(f'2 ISLAND_STATUS 0x{isl:04X} with every island off: back-drive signature')
     log(f'2 ID/ABI/hash ok, chip id {cid}, islands 0, fault {r.read(A_FAULT)}, cfg_err {r.read(A_CFGERR)}')
-    # 3. always-on observation: aosc, REF_IN, counter on aosc
+    # 3. always-on observation: aosc, REF_IN, counter on aosc (with AON-02 0->1 retry if 0 Hz)
     r.set(**{'core.aosc.enable': 1, 'refinput.state.state': 2, 'debug.dbg_obs.sel0': 35})
     r.commit()
-    out['aosc_hz'] = count(r, board, 5, f_ref)
+    aosc_hz = count(r, board, 5, f_ref)
+    if aosc_hz == 0:
+        log('3 aosc read 0 Hz (AON-02 lock state?): toggling core.aosc.enable 0 -> 1')
+        aosc_hz = recover_aosc(r, board, f_ref, log=log)
+    out['aosc_hz'] = aosc_hz
     log(f'3 aosc {out["aosc_hz"]/1e6:.2f} MHz via freq_count_a (ref {f_ref/1e6:g} MHz)')
     # 4. bias (B54): enables, >= 100 us AND >= 256 SCLK, then the reference selects
     r.set(**{'core.biasgen.ena': 1, 'core.refchain.bgap_ena': 1}); r.commit()
@@ -98,8 +159,16 @@ def run(spi, board, chip, f_ref, log=print):
     f_dig = count(r, board, 7, f_ref)
     r.set(**{'debug.replica.dig_ring_enable': 0, 'debug.freq_count_a.source': 0}); r.commit()
     s, sd = f_ring / RING_TT_330, f_dig / DIG_TT_330
-    out.update(ring_hz=f_ring, dig_ring_hz=f_dig, speed_index=s, dig_speed_index=sd, supply_setpoint=trim_choice(s, sd))
-    log(f'6 ring_osc {f_ring/1e6:.1f} MHz (S {s:.3f}), dig_ring {f_dig/1e6:.1f} MHz (S_dig {sd:.3f}) -> supply setpoint {out["supply_setpoint"]:.2f} V')
+    dclass = die_class(s, sd)
+    sp = trim_choice(s, sd)
+    lims = clock_limits(dclass)
+    if hasattr(board, 'set_supply'):
+        board.set_supply(sp)
+    board.die_class = dclass
+    board.clock_limits = lims
+    out.update(ring_hz=f_ring, dig_ring_hz=f_dig, speed_index=s, dig_speed_index=sd,
+               die_class=dclass, supply_setpoint=sp, clock_limits=lims)
+    log(f'6 ring_osc {f_ring/1e6:.1f} MHz (S {s:.3f}), dig_ring {f_dig/1e6:.1f} MHz (S_dig {sd:.3f}) -> {dclass} die, supply setpoint {sp:.2f} V (DIG-09: REF_IN <= {lims["ref_in_max_mhz"]:g} MHz, host rate >= div{(1,2,4)[lims["host_rate_min_code"]]})')
     return out
 
 
@@ -120,6 +189,9 @@ PREFIX = [0x3A5, 0x05A, 0x2D3, 0x12C, 0x369, 0x096, 0x21E, 0x1E1]   # fpga-conne
 def host_link(spi, fpga, chip, log=print, rate=2):
     """bring-up.md section 7: TX-ring host_follow clock (D-HF), div4, slow slew + stagger, then per-step link restarts
     while the FPGA sweeps its capture delay (FPGA-1: the prefix is sent once per link start); returns the window."""
+    lims = getattr(fpga, 'clock_limits', None)
+    if lims and rate < lims['host_rate_min_code']:
+        raise RuntimeError(f'7 DIG-09 slow-die guard: host_link rate code {rate} (div{(1,2,4)[rate]}) exceeds limit div{(1,2,4)[lims["host_rate_min_code"]]}')
     r = Regs(spi, chip)
     r.shadow = getattr(fpga, 'shadow', r.shadow)
     r.set(**{'clockmux.config.ring_ref': 3, 'ring_l.config.modulus': 2, 'ring_l.config.enable': 1,
@@ -171,12 +243,12 @@ MODES = {
             {'lna.bias.lo': 1, 'txmix_i.state.state': 2, 'txmix_q.state.state': 2, 'txsum.state.state': 2,
              'rfdriver.state.state': 2, 'dac_i.state.state': 2, 'dac_q.state.state': 2},
             {'rfdriver.mute.mute': 0, 'dac_i.config.hold_zero': 0, 'dac_q.config.hold_zero': 0}], False),
-        ('on-chip LO synthesizer (analog/timing/README.md (LO integration) LO.4.2)', [
+        ('on-chip LO synthesizer (LO-17 even N_reg=20 / LO-11 clean f_ref, lo_icp=2 for PM>=41 deg, >=10 ms pt_lo_vreg settle)', [
             {'core.refchain.dist_en_rf': 1},
-            {'rfpll.config.lo_mode': 2, 'rfpll.state.state': 2, 'rfpll.config.lo_n': 24, 'rfpll.config.vco_coarse': 9,
-             'rfpll.config.lo_icp': 3, 'rfpll.config.lo_preset': 1},
+            {'rfpll.config.lo_mode': 2, 'rfpll.state.state': 2, 'rfpll.config.lo_n': 20, 'rfpll.config.vco_coarse': 9,
+             'rfpll.config.lo_icp': 2, 'rfpll.config.lo_preset': 1},
             ('reject', {'rfpll.config.lo_n': 10}),                               # lo_n < 16 with the synthesizer active
-            ('wait', 20), {'rfpll.config.lo_preset': 0}], True),
+            ('wait_analog', 10000), {'rfpll.config.lo_preset': 0}], True),       # >=10 ms for pt_lo_vreg (3.73-5.33 ms + VDD_LO decap)
     ],
     'wired': [
         ('wired transmit, serial x4', [
@@ -236,6 +308,11 @@ def mode(spi, board, chip, log=print):
                 r.set(**st); r.commit(); touched.update(st)
             elif st[0] == 'wait':
                 board.wait_us(st[1])
+            elif st[0] == 'wait_analog':
+                if hasattr(board, 'wait_analog_us'):
+                    board.wait_analog_us(st[1])
+                else:
+                    board.wait_us(st[1])
             elif st[0] == 'reject':
                 old = {n: r.get(n) for n in st[1]}
                 r.set(**st[1])
@@ -269,3 +346,47 @@ def h2d_health(spi, chip, log=print):
     if bad:
         raise RuntimeError(f'8 H2D health: {bad} (sticky until reset; rate too high or H2D_CLK not centred)')
     return vals
+
+
+def recover_aosc(r, board, f_ref, log=print):
+    """bring-up.md section 9a(3) / AON-02: toggle core.aosc.enable 0 -> 1 to exit relaxation-oscillator lock state."""
+    r.set(**{'core.aosc.enable': 0}); r.commit()
+    board.wait_us(10)
+    r.set(**{'core.aosc.enable': 1}); r.commit()
+    hz = count(r, board, 5, f_ref)
+    if hz == 0:
+        raise RuntimeError('9a aosc still 0 Hz after enable 0 -> 1 recovery toggle')
+    log(f'9a aosc recovered: {hz/1e6:.2f} MHz')
+    return hz
+
+
+def recover_fault(spi, board, chip, disarm=False, log=print):
+    """bring-up.md section 9a(1): read fault cause, optionally disarm monitor requirements (no-brick rule),
+    and clear monitor fault via clear_fault 1 -> 0."""
+    r = Regs(spi, chip)
+    r.shadow = getattr(board, 'shadow', r.shadow)
+    flt = r.read(A_FAULT)
+    log(f'9a recover_fault: FAULT_STATUS 0x{flt:04X}')
+    if disarm:
+        r.set(**{'monitor.config.require_reference': 0, 'monitor.config.require_input_clock': 0,
+                 'monitor.config.require_rf_lock': 0, 'monitor.config.require_wire_lock': 0,
+                 'monitor.config.required_supply_mask': 0})
+        r.commit()
+    r.set(**{'monitor.reset.clear_fault': 1}); r.commit()
+    board.wait_us(5)
+    r.set(**{'monitor.reset.clear_fault': 0}); r.commit()
+    board.wait_us(5)
+    flt2 = r.read(A_FAULT)
+    if flt2:
+        raise RuntimeError(f'9a FAULT_STATUS 0x{flt2:04X} remained non-zero after clear_fault 1 -> 0')
+    log('9a monitor fault cleared (FAULT_STATUS 0x0000)')
+    return flt
+
+
+def recover_brownout(spi, board, chip, f_ref, log=print):
+    """bring-up.md section 9a(2): full post-brownout recovery (disable external RF_TX feed if supported,
+    pulse RESET_N >= 1 ms, re-run sections 1-6 including 256-SCLK bandgap interlock B54; warm reset does not require POR b0)."""
+    if hasattr(board, 'set_rftx_feed'):
+        board.set_rftx_feed(False)
+    log('9a recover_brownout: re-running full reset + bias (256-SCLK B54) + island + trim bring-up')
+    return run(spi, board, chip, f_ref, log=log, cold_start=False)

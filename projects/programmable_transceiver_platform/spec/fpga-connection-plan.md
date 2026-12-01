@@ -23,9 +23,13 @@ signals below out to the FPGA board connector. Nothing else on the mezzanine goe
 | Observation | `DBG_OBS0`, `DBG_OBS1`, `CLK_OBS` (3) | in | DBG_OBS: any input (2-FF synchronized). CLK_OBS: a clock-capable input (frequency counting) |
 | **Total** | **30** | | All at VCCO = 3.3 V, in ≤ 3 banks (two host groups plus management/observation) |
 
-The FPGA side also needs a few GPIOs that have no chip pin: the PTA (3), the antenna switch B41 (≤ 3), and the
-B6 bus-switch enable and power-good (2). The pin budget is therefore **30 chip + ≈ 8 board ≈ 38 IO**.
-The `POR_BYPASS` strap is a board jumper, not an FPGA pin.
+The test board also needs FPGA GPIOs that have no chip pin (test-board requirement): PTA (3), antenna switch B41 (≤ 3),
+B6 isolation/power-good (2), B17 `RF_TX` choke load-switch enable (1, `pt_rf`), B39 100BASE-TX TX CT enable (1, `pt_wired`),
+B33 T/R switch (1, `pt_rf`), B3 external LO enable / synth SPI (3–4, `pt_rf`), and a shared I2C/SPI board-control bus
+(2–4 pins covering the B2 supply trimmer DAC/digipot, B2a thermal sensor, B56 trim EEPROM, and pre-power COB ID check
+per BP-4a). The realistic pin budget is therefore **30 chip + 14–19 board = 44–49 IO** (still within Nexys Video 68 SE,
+ULX3S 56 GPIO, and DE10-Nano 72 IO when board peripherals share one I2C/SPI bus).
+The `POR_BYPASS` strap is a test-board jumper, not an FPGA pin.
 
 Pin coding facts the FPGA must know:
 - **Plain words on the pins.** The chip's internal XOR prefix exists only for glitch-free DDR launch: each pin is
@@ -54,9 +58,9 @@ FPGA bank on these nets runs at VCCO 3.3 V.
 All three families tolerate 3.3 V on these banks and meet the chip's input thresholds with LVCMOS33. No
 level translator is needed.
 
-Two things in series with the D2H lines need checking:
-- The B6 bus switch (powered-off isolation). Its ≈ 5 Ω and 5–7 pF count against HL-B3's 10 pF.
-- With HL-DIR the north bank would also drive the FPGA, and B6 would have to cover all 22 host lines.
+Two things in series with the D2H lines need checking (test-board requirement):
+- B6 powered-off isolation: standard 3.3 V FET bus switches add ≈ 5 Ω and 5.5–7.5 pF, which exceeds B6a's 3 pF limit and pushes total line load past HL-B3's 10 pF. The preferred test-board solution (B6a) is to power the FPGA's two 3.3 V host-link banks from a load-switched `VCCO_HOST` rail sequenced strictly after die power-good (0 pF series penalty on all 22 host lines), and put powered-off-isolated switches (`I_off`) only on the 8 low-speed management/observation lines.
+- With HL-DIR the north bank would also drive the FPGA, and the sequenced `VCCO_HOST` bank covers all 22 host lines automatically.
 
 ## 3. Can each family run the link? (156.25 MHz DDR, stagger on)
 
@@ -93,7 +97,7 @@ payload is weak. See C1.
 
 ## 4. Pin count against typical boards and connectors
 
-Need: 38 IO at 3.3 V, with the two 11-pin groups each in one bank, plus a return path good enough for
+Need: 44–49 IO at 3.3 V (30 chip + 14–19 test-board control with shared I2C/SPI bus), with the two 11-pin groups each in one bank, plus a return path good enough for
 0.76–2 ns edges. A 0.1" header with one ground per ~18 signals does not provide that return path.
 
 | Board (FPGA) | 3.3 V IO available to a carrier | Count OK | Full-rate OK | Notes *(verify all)* |

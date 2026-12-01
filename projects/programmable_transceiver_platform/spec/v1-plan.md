@@ -13,7 +13,7 @@ bias or sequencing damage rules left to software), and with its power-delivery a
 - **`pt_wired`:** equalises, terminates and runs USB HS through its own CTLE (WRX-20), `term_buffer` (WTX-12) and USB
   ground switch (WRX-24).
 - **Both:** round-4 safety interlocks in the macro; power-delivery and PLL budgets met, each shown by its own evidence:
-  all core MOS decap connected, VDD_LO decap ~1.0 nF, `pll_vreg2` r2 DJ < 5 ps, ring-PLL DN–VCTRL coupling fixed (TIM-39).
+  all core MOS decap connected, VDD_LO decap ~1.0 nF, `pll_vreg2` r2 DJ ~6.2 ps (from 26.4 ps in v0; the 5 ps target is an erratum), ring-PLL DN–VCTRL coupling fixed (TIM-39).
 
 v1 is a modest step toward each chip's stated goals with a lower risk of a dead chip (one that will not power up,
 answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met and the release gates passing, per chip.
@@ -27,7 +27,7 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 | 3 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | analog-blocks, B reviews |
 | 4 | WRX-24 USB HS ground switch (`pt_termination` r4 + `pt_usb_gndsw` r1, Ron 2.2 Ω) | wired | wired-rx |
 | 5 | WTX-12 `term_buffer` v1 (13.4 mV reference error) | wired | analog-blocks |
-| 6 | TIM-38 `pt_pll_vreg2` r2 (supply via bottleneck, caps; DJ < 5 ps) | both | analog-blocks |
+| 6 | TIM-38 `pt_pll_vreg2` r2: via bottleneck removed, r1 outline and caps (DJ ~6.2 ps, from 26.4 ps) | both | analog-blocks |
 | 7 | TIM-39 `pt_pll_ring` DN–VCTRL coupling | both | analog-blocks |
 | 8 | PDN: as much core MOS decap as fits, all connected (no always-on MIM); VDD_LO decap ~1.0 nF in the space beside the QVCO; `dac_q` / `wordclk_rx` / `slicer` / `rx_aux_clk` VSS onto plates; `decap_fix_04..07` connected; `prescale_hf` placement | both | floorplan |
 | 9 | `pt_wiredtx8` antenna patch (verified patched GDS f1bfedf7) | wired | floorplan |

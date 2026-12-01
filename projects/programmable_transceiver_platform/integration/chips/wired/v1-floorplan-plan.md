@@ -8,12 +8,12 @@ gate 0, LVS by name without shorts, KLayout DRC + antenna 0.
 
 | Block | Item | Owner | v0 | v1 change | Status |
 | --- | --- | --- | --- | --- | --- |
-| `pt_termination` r4 + `pt_usb_gndsw` r1 | 4 (WRX-24) | wired-rx | r4 + r1 already placed (usb_gndsw E of pad_usb) | Ron 2.2 ohm release; TERM_VCM drawn strap broken in v0 (pad_usb pins moved) | outline asked |
-| `term_buffer` v1 | 5 (WTX-12) | rc-fix | v0 cell | 207.2 x 479.6 um (+50.4 east), pins moved east | outline given 2026-11-29, confirm final |
-| `pt_wiredtx8` antenna patch | 9 | rc-fix | in v0 (f1bfedf7) | fold into the generator (diodes before dummy fill) | in |
+| `pt_termination` r4 + `pt_usb_gndsw` r1 | 4 (WRX-24) | wired-rx | r4 + r1 already placed (usb_gndsw E of pad_usb) | Ron 2.2 ohm; TERM_VCM drawn strap broken in v0 (pad_usb pins moved); route <= 0.3 ohm pin to pad | FROZEN: termination c19445d7 (119.92 x 283.04), usb_gndsw cf41bc09 (52.40 x 32.80); both already mounted |
+| `term_buffer` v1 | 5 (WTX-12) | rc-fix | v0 cell | 207.24 x 479.56 um (+50.4 east), Metal5 pins VDD / VSS / BIAS / ENABLE, OUT / REF point labels on trunks | FROZEN: buffer_compensated_flat sha 4eeffd1a |
+| `pt_wiredtx8` antenna patch | 9 | rc-fix | in v0 (f1bfedf7) | fold into the generator (diodes before dummy fill); INT-37 LVPWELL step on top | use f1bfedf7 until folded |
 | `pt_ctle` WRX-20 | 3 | analog-blocks | v0 cell | follower / bias fix | outline asked |
-| `pt_pll_vreg2` r2 | 6 (TIM-38) | rc-fix | r1 | east-growing outline, maybe larger caps | outline asked (final) |
-| `pt_pll_ring` TIM-39 | 7 | rc-fix | v0 | DN-VCTRL coupling fix | outline asked |
+| `pt_pll_vreg2` r2 | 6 (TIM-38) | rc-fix | r1 | option 1, 480 x 505; caps not settled | NOT frozen (on hold): reserve 480 x 505, published r1 add1eb9e |
+| `pt_pll_ring` TIM-39 | 7 | rc-fix | v0 | internal DN routing, outline / pins expected unchanged | NOT frozen, fix not started: plan on r9v 2e013ad0 (220.77 x 793.53) |
 | digital macro round 4 | 1 | macro | v0 macro | new abstract | asked |
 
 ## 2. Power delivery (item 8)

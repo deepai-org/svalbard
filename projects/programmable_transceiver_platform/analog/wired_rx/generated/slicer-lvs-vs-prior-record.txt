@@ -1,0 +1,324 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Class pt_slicer (0):  Merged 292 parallel devices.
+Class pt_slicer (1):  Merged 292 parallel devices.
+Subcircuit summary:
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (356->292)                       |nfet_03v3 (356->292)                       
+pfet_03v3 (420->204)                       |pfet_03v3 (420->204)                       
+diode_nd2ps_03v3 (88->76)                  |diode_nd2ps_03v3 (90->78) **Mismatch**     
+Number of devices: 572 **Mismatch**        |Number of devices: 574 **Mismatch**        
+Number of nets: 389                        |Number of nets: 389                        
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+
+---------------------------------------------------------------------------------------
+Net: trim_d1_p2                            |Net: trim_d1_p2                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d1_p1                            |Net: trim_d1_p1                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d1_p0                            |Net: trim_d1_p0                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d0_p2                            |Net: trim_d0_p2                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d0_p1                            |Net: trim_d0_p1                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d0_p0                            |Net: trim_d0_p0                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d3_p2                            |Net: trim_d3_p2                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d3_p1                            |Net: trim_d3_p1                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d3_p0                            |Net: trim_d3_p0                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d1_n1                            |Net: trim_d1_n1                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d1_n2                            |Net: trim_d1_n2                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d1_n0                            |Net: trim_d1_n0                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d0_n1                            |Net: trim_d0_n1                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d0_n2                            |Net: trim_d0_n2                            
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: trim_d0_n0                            |Net: trim_d0_n0                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d3_n1                            |Net: trim_d3_n1                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d3_n2                            |Net: trim_d3_n2                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: trim_d3_n0                            |Net: trim_d3_n0                            
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  diode_nd2ps_03v3/cathode = 1             
+                                           |                                           
+Net: VSS                                   |Net: VSS                                   
+  nfet_03v3/4 = 292                        |  nfet_03v3/4 = 292                        
+  nfet_03v3/(1|3) = 171                    |  nfet_03v3/(1|3) = 171                    
+  diode_nd2ps_03v3/anode = 76              |  diode_nd2ps_03v3/anode = 78              
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+
+---------------------------------------------------------------------------------------
+Instance: diode_nd2ps_03v3:0               |Instance: diode_nd2ps_03v3:0               
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:2               |Instance: diode_nd2ps_03v3:10              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:11              |Instance: diode_nd2ps_03v3:18              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:13              |Instance: diode_nd2ps_03v3:19              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:29              |Instance: diode_nd2ps_03v3:20              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:41              |Instance: diode_nd2ps_03v3:21              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:42              |Instance: diode_nd2ps_03v3:42              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:44              |Instance: diode_nd2ps_03v3:37              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:45              |Instance: diode_nd2ps_03v3:31              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:51              |Instance: diode_nd2ps_03v3:43              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:53              |Instance: diode_nd2ps_03v3:50              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:56              |Instance: diode_nd2ps_03v3:52              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:62              |Instance: diode_nd2ps_03v3:55              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:83              |Instance: diode_nd2ps_03v3:64              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:85              |Instance: diode_nd2ps_03v3:74              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+Instance: diode_nd2ps_03v3:86              |Instance: diode_nd2ps_03v3:86              
+  anode = 539                              |  anode = 541                              
+  cathode = 2                              |  cathode = 2                              
+                                           |                                           
+(no matching instance)                     |Instance: diode_nd2ps_03v3:81              
+                                           |  anode = 541                              
+                                           |  cathode = 2                              
+                                           |                                           
+(no matching instance)                     |Instance: diode_nd2ps_03v3:77              
+                                           |  anode = 541                              
+                                           |  cathode = 2                              
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: pt_slicer                       |Circuit 2: pt_slicer                       
+-------------------------------------------|-------------------------------------------
+trim_d3_n2                                 |trim_d1_p2 **Mismatch**                    
+trim_d3_p2                                 |trim_d1_p1 **Mismatch**                    
+VSS                                        |trim_d1_p0 **Mismatch**                    
+trim_d0_p0                                 |trim_d0_p2 **Mismatch**                    
+trim_d3_p0                                 |trim_d0_p1 **Mismatch**                    
+trim_d0_p2                                 |trim_d0_p0 **Mismatch**                    
+trim_d0_p1                                 |trim_d3_p2 **Mismatch**                    
+trim_d1_p1                                 |trim_d3_p1 **Mismatch**                    
+trim_d1_p2                                 |trim_d3_p0 **Mismatch**                    
+trim_d3_p1                                 |trim_d1_n1 **Mismatch**                    
+trim_d1_p0                                 |trim_d1_n2 **Mismatch**                    
+trim_d1_n0                                 |trim_d1_n0                                 
+trim_d0_n2                                 |trim_d0_n1 **Mismatch**                    
+trim_d0_n1                                 |trim_d0_n2 **Mismatch**                    
+trim_d0_n0                                 |trim_d0_n0                                 
+trim_d1_n1                                 |trim_d3_n1 **Mismatch**                    
+trim_d1_n2                                 |trim_d3_n2 **Mismatch**                    
+trim_d3_n1                                 |trim_d3_n0 **Mismatch**                    
+trim_d3_n0                                 |VSS **Mismatch**                           
+trim_d2_n0                                 |trim_d2_n1 **Mismatch**                    
+trim_d2_n1                                 |trim_d2_n2 **Mismatch**                    
+trim_d2_n2                                 |trim_d2_n0 **Mismatch**                    
+trim_d2_p0                                 |trim_d2_p2 **Mismatch**                    
+trim_d2_p2                                 |trim_d2_p1 **Mismatch**                    
+trim_d2_p1                                 |trim_d2_p0 **Mismatch**                    
+QCK                                        |QCK                                        
+E3                                         |E3                                         
+E0                                         |E1 **Mismatch**                            
+E1                                         |E2 **Mismatch**                            
+E2                                         |E0 **Mismatch**                            
+D1                                         |D3 **Mismatch**                            
+D0                                         |D0                                         
+D3                                         |D1 **Mismatch**                            
+D2                                         |D2                                         
+trim_e3_p1                                 |trim_e3_p1                                 
+trim_e3_p0                                 |trim_e3_p0                                 
+trim_e2_p1                                 |trim_e1_p2 **Mismatch**                    
+trim_e1_p1                                 |trim_e1_p1                                 
+trim_e0_p2                                 |trim_e1_p0 **Mismatch**                    
+trim_e2_p0                                 |trim_e2_p2 **Mismatch**                    
+trim_e2_p2                                 |trim_e2_p1 **Mismatch**                    
+trim_e0_p1                                 |trim_e2_p0 **Mismatch**                    
+trim_e1_p0                                 |trim_e0_p2 **Mismatch**                    
+trim_e1_p2                                 |trim_e0_p1 **Mismatch**                    
+trim_e0_p0                                 |trim_e0_p0                                 
+trim_e3_n0                                 |trim_e3_n0                                 
+trim_e3_n1                                 |trim_e3_n1                                 
+trim_e0_n1                                 |trim_e1_n0 **Mismatch**                    
+trim_e1_n0                                 |trim_e1_n1 **Mismatch**                    
+trim_e2_n2                                 |trim_e1_n2 **Mismatch**                    
+trim_e0_n0                                 |trim_e2_n0 **Mismatch**                    
+trim_e2_n0                                 |trim_e2_n1 **Mismatch**                    
+trim_e0_n2                                 |trim_e2_n2 **Mismatch**                    
+trim_e1_n1                                 |trim_e0_n0 **Mismatch**                    
+trim_e1_n2                                 |trim_e0_n1 **Mismatch**                    
+trim_e2_n1                                 |trim_e0_n2 **Mismatch**                    
+trim_e3_n2                                 |trim_e3_n2                                 
+trim_e3_p2                                 |trim_e3_p2                                 
+vsel_e3_1                                  |vsel_e3_1                                  
+vsel_e2_1                                  |vsel_e0_1 **Mismatch**                     
+vsel_e0_1                                  |vsel_e1_1 **Mismatch**                     
+vsel_e1_1                                  |vsel_e2_1 **Mismatch**                     
+VDD_WIRE_SW                                |VDD_WIRE_SW                                
+SL_N                                       |SL_N                                       
+SL_P                                       |SL_P                                       
+VTBP                                       |VTBP                                       
+VTBN                                       |VTBN                                       
+VTAP                                       |VTAP                                       
+VTAN                                       |VTAN                                       
+slicer_en                                  |slicer_en                                  
+vsel_e1_0                                  |vsel_e0_0 **Mismatch**                     
+vsel_e0_0                                  |vsel_e1_0 **Mismatch**                     
+vsel_e2_0                                  |vsel_e2_0                                  
+vsel_e3_0                                  |vsel_e3_0                                  
+CKP0                                       |CKP0                                       
+CKP1                                       |CKP5 **Mismatch**                          
+CKP7                                       |CKP1 **Mismatch**                          
+CKP5                                       |CKP7 **Mismatch**                          
+CKP3                                       |CKP3                                       
+CKP4                                       |CKP6 **Mismatch**                          
+CKP6                                       |CKP4 **Mismatch**                          
+CKP2                                       |CKP2                                       
+trim_e2_f2                                 |trim_e0_f2 **Mismatch**                    
+trim_e0_f2                                 |trim_e0_f0 **Mismatch**                    
+trim_e0_f0                                 |trim_e0_f1 **Mismatch**                    
+trim_e2_f1                                 |trim_e0_f3 **Mismatch**                    
+trim_e0_f1                                 |trim_e2_f2 **Mismatch**                    
+trim_e1_f3                                 |trim_e2_f0 **Mismatch**                    
+trim_e1_f0                                 |trim_e2_f1 **Mismatch**                    
+trim_e1_f1                                 |trim_e2_f3 **Mismatch**                    
+trim_e2_f0                                 |trim_e1_f2 **Mismatch**                    
+trim_e0_f3                                 |trim_e1_f0 **Mismatch**                    
+trim_e1_f2                                 |trim_e1_f1 **Mismatch**                    
+trim_e2_f3                                 |trim_e1_f3 **Mismatch**                    
+trim_e3_f2                                 |trim_e3_f2                                 
+trim_e3_f1                                 |trim_e3_f0 **Mismatch**                    
+trim_e3_f3                                 |trim_e3_f1 **Mismatch**                    
+trim_e3_f0                                 |trim_e3_f3 **Mismatch**                    
+trim_d2_f3                                 |trim_d2_f2 **Mismatch**                    
+trim_d2_f2                                 |trim_d2_f3 **Mismatch**                    
+trim_d2_f1                                 |trim_d2_f0 **Mismatch**                    
+trim_d2_f0                                 |trim_d2_f1 **Mismatch**                    
+trim_d1_f3                                 |trim_d1_f2 **Mismatch**                    
+trim_d3_f3                                 |trim_d1_f3 **Mismatch**                    
+trim_d0_f0                                 |trim_d1_f0 **Mismatch**                    
+trim_d1_f2                                 |trim_d1_f1 **Mismatch**                    
+trim_d1_f0                                 |trim_d0_f2 **Mismatch**                    
+trim_d3_f2                                 |trim_d0_f3 **Mismatch**                    
+trim_d3_f1                                 |trim_d0_f0 **Mismatch**                    
+trim_d3_f0                                 |trim_d0_f1 **Mismatch**                    
+trim_d0_f2                                 |trim_d3_f2 **Mismatch**                    
+trim_d0_f1                                 |trim_d3_f3 **Mismatch**                    
+trim_d1_f1                                 |trim_d3_f0 **Mismatch**                    
+trim_d0_f3                                 |trim_d3_f1 **Mismatch**                    
+---------------------------------------------------------------------------------------
+Cell pin lists for pt_slicer and pt_slicer altered to match.
+Device classes pt_slicer and pt_slicer are equivalent.
+
+Final result: Top level cell failed pin matching.

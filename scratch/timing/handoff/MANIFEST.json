@@ -17,15 +17,6 @@
   "gds": "clockmux.gds",
   "gds_sha256_16": "b9ae952d0d413378"
  },
- "slicer": {
-  "top": "pt_slicer",
-  "rev": "published + DCF taps",
-  "checks": "main 0, DCF.1a 0; read-back LVS unique vs schematic and vs published layout netlist",
-  "misses": "as published",
-  "gds": "slicer.gds",
-  "gds_sha256_16": "2c96ac2d70fcfe6a",
-  "grid": "not grid-aligned (Metal5 used freely): fixed rows leave no free trunk column (build fails); needs a row re-plan"
- },
  "vco_replica": {
   "top": "pt_vco_replica",
   "rev": "published + DCF taps",

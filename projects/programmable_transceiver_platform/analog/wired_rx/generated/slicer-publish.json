@@ -1,0 +1,22 @@
+{
+ "block": "slicer",
+ "top": "pt_slicer",
+ "gds_sha256": "6119d79091ae47962ebe8a23fc3f3113ebbc21c8fb049303e4cd2b988c65f1e8",
+ "provenance": "the timing handoff copy both chips built (published slicer + DCF taps, then INT-37 LVPWELL step 99869d67: c23fb724), published here via gds_uniquify.publish_checked (XOR vs c23fb724: 0 layers differ). Replaces generated/slicer.gds 92456b10 (fails INT-37: 88 bare diodes) and the record of a3372c15 whose GDS (09d17fa2) exists nowhere on disk.",
+ "handoff_record": {
+  "top": "pt_slicer",
+  "rev": "published + DCF taps",
+  "checks": "main 0, DCF.1a 0; read-back LVS unique vs schematic and vs published layout netlist",
+  "misses": "as published",
+  "gds": "slicer.gds",
+  "gds_sha256_16": "2c96ac2d70fcfe6a",
+  "grid": "not grid-aligned (Metal5 used freely): fixed rows leave no free trunk column (build fails); needs a row re-plan"
+ },
+ "checks": {
+  "klayout_precheck": "main 0 / antenna 0",
+  "int37": "PASS (88 diodes, 0 outside LVPWELL)",
+  "device_netlist": "Magic extraction of these bytes vs the previous slicer.ext.spice (a3372c15): nfet 356 / pfet 420 identical; antenna diodes 88 here vs 90 there (netgen fails on the 2 diode count only, slicer-lvs-vs-prior-record.txt); antenna deck 0 on these bytes",
+  "rc": "rcx.py qualified recipe (slicer.rc.spice)"
+ },
+ "open_items": "no schematic-reference LVS with the antenna diodes for this copy (reference had 90); benches not rerun (diode count only)"
+}

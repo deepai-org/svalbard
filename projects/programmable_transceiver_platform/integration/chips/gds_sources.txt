@@ -32,7 +32,6 @@ pt_lna_ind | projects/programmable_transceiver_platform/analog/rf_rx/generated/l
 pt_pll_vreg2 | projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds | OK | pt_rf keeps r1 by plan decision (coordinator 2026-12-01); r2 is used on pt_wired
 pt_ptrim | scratch/timing/handoff/ptrim.gds | OK | timing handoff copy = published bytes
 pt_refvcm | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_refvcm.gds.gz | OK | published gzipped (.gds.gz)
-pt_slicer | scratch/timing/handoff/slicer.gds | OPEN | published wired_rx/generated/slicer.gds (92456b10, untracked) differs from this handoff copy. Owner: wired-rx / timing
 pt_txpad_bias | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias.gds.gz | OK | the .gds.gz is the published block: its content is byte-identical to pt_txpad_bias.gds (efe6e254, pt_txpad_bias-layout.json); the earlier OPEN compared the compressed file
 pt_vco_replica | scratch/timing/handoff/vco_replica.gds | OK | the handoff copy is the current layout: the published timing/generated/vco_replica.gds (ff00cb7f, 2026-11-10, untracked) has one cell fewer and differs on COMP / PPLUS (283 shapes); this copy carries its own DRC and read-back LVS records (scratch/timing/drc12) and built v0
 pt_wrx_cap | scratch/timing/handoff/wrx_cap_r8.gds | OK | timing handoff r8 copy = published wrx_cap bytes (plus INT-37 LVPWELL)

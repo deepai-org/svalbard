@@ -9,6 +9,7 @@ CHIP=${1:?rf|wired}; shift
 [ -n "$ASM_RUN" ] || { echo "set ASM_RUN to your own run directory (default would be $ROOT/scratch/integration/assembly-$CHIP)"; exit 2; }
 RUN=$ASM_RUN; mkdir -p "$RUN/route"
 STAGES=${*:-abstract floorplan place route stream report}
+bash "$A/../py_compile_check.sh" > /dev/null || { bash "$A/../py_compile_check.sh"; exit 1; }      # fail fast on a syntax error in integration/*.py
 export OMP_NUM_THREADS=1 SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$RUN
 for S in $STAGES; do
   T0=$(date +%s); echo "== $CHIP $S"

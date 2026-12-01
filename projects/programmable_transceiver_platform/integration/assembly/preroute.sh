@@ -123,6 +123,7 @@ print(next(d['inst'] for d in p.get('direct_landings', []) if (d['inst'], d['net
   exit 0
 fi
 
+bash "$A/../py_compile_check.sh" > /dev/null || { bash "$A/../py_compile_check.sh"; echo "PREROUTE FAIL (python syntax)"; exit 1; }
 T0=$(date +%s)
 one chip "$@" || { echo "PREROUTE FAIL (tool)"; exit 1; }
 echo "context markers not accepted (rule, owners):"; NC=$(gate chip | tee "$O/gate.txt" | tail -1); sed '$d' "$O/gate.txt"

@@ -6,6 +6,9 @@ GF180 source repository for the **programmable transceiver**: two chips,
 Start here: [`projects/programmable_transceiver_platform/README.md`](projects/programmable_transceiver_platform/README.md)
 (review state and mandate: `scratch/reviews/MANDATE.md`).
 
+Releases: each chip's ready-to-submit GDS and its known errata are published as GitHub releases tagged
+`pt_<chip>-v<N>` (first: `pt_rf-v0`, `pt_wired-v0`).
+
 ## Repository map
 
 ```text

@@ -22,12 +22,16 @@ top = ly.cell(TOP) if TOP else ly.top_cell()
 um = lambda v: int(round(v / ly.dbu))
 def reg(c, l, d):
     li = ly.find_layer(l, d)
-    return db.Region(c.begin_shapes_rec(li)) if li is not None else db.Region()
+    if li is None: return db.Region()
+    it = c.begin_shapes_rec(li)
+    for g in ('*CDNS*', 'gf180mcu_fd_io__*'): it.unselect_cells(g)      # never over foundry IO cells' diodes
+    return db.Region(it)
 keep = set(top.called_cells()) | {top.cell_index()}
 lvp = ly.layer(204, 0)
 for ci in ly.each_cell_bottom_up():
     if ci not in keep: continue
     c = ly.cell(ci)
+    if 'CDNS' in c.name or c.name.startswith('gf180mcu_fd_io__'): continue      # foundry IO cells stay byte-equal to the PDK (kl_abstract template check)
     comp, npl, pp, mk = reg(c, 22, 0), reg(c, 32, 0), reg(c, 31, 0), reg(c, 115, 5)
     nw, dnw, lw = reg(c, 21, 0), reg(c, 12, 0), reg(c, 204, 0)
     bare = (((comp & npl & mk) - nw - dnw) - lw).merged()

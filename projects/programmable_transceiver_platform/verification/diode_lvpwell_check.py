@@ -12,6 +12,8 @@ DNWELL) and P on an LVPWELL contact; a bare n+ diode in the substrate is invisib
 Per GDS: the top cell is checked FLATTENED (FAIL if any n+ diode lies outside LVPWELL); every subcell is also checked
 on its own subtree and reported as WARN when it is bare there but covered in the flattened top (LVPWELL drawn in a
 parent cell: correct as assembled, fragile if the subcell is reused).
+Foundry IO cells (*CDNS* leaf cells, gf180mcu_fd_io__*) are exempt: their ESD diodes are the foundry's and the cells must match
+the PDK template (kl_abstract checks that); 2804bb03 drew LVPWELL into them and broke the abstract stage.
 Runs KLayout from the analog image (docker), so the host needs no KLayout."""
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -23,9 +25,13 @@ IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305
 INNER = r'''
 import klayout.db as db, json, sys
 L = dict(comp=(22, 0), nplus=(32, 0), mk=(115, 5), nwell=(21, 0), dnwell=(12, 0), lvpwell=(204, 0))
+FOUNDRY = ('*CDNS*', 'gf180mcu_fd_io__*')      # foundry IO cells: their ESD diodes are the foundry's (no LVPWELL), and the cells must stay byte-equal to the PDK
 def region(ly, cell, key):
     li = ly.find_layer(*L[key])
-    return db.Region(cell.begin_shapes_rec(li)) if li is not None else db.Region()
+    if li is None: return db.Region()
+    it = cell.begin_shapes_rec(li)
+    for g in FOUNDRY: it.unselect_cells(g)
+    return db.Region(it)
 def bare(ly, cell):
     nd = (region(ly, cell, 'comp') & region(ly, cell, 'nplus') & region(ly, cell, 'mk')) - region(ly, cell, 'nwell') - region(ly, cell, 'dnwell')
     b = (nd - region(ly, cell, 'lvpwell')).merged()
@@ -38,6 +44,7 @@ for f in sys.argv[1:]:
         rec = dict(gds=f, top=top.name, diodes=n, bare_flat=nb, examples=ex, warn_cells=[])
         for ci in top.called_cells():
             cell = ly.cell(ci)
+            if 'CDNS' in cell.name or cell.name.startswith('gf180mcu_fd_io__'): continue
             c_n, c_b, _ = bare(ly, cell)
             if c_b:
                 rec['warn_cells'].append(dict(cell=cell.name, diodes=c_n, bare=c_b))

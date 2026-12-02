@@ -47,7 +47,8 @@ for S in $STAGES; do
                PS=0; "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_padsup.py > "$RUN/lvs/padsup.log" 2>&1 || PS=$?; tail -1 "$RUN/lvs/padsup.log"
                CC=0; python3 "$A/check_conn.py" "$CHIP" || CC=$?      # the connectivity gate fails the lvs stage (KH-1..3)
                DV=0; "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_devices.py chip/pt_chip_top.gds > "$RUN/lvs/devices.log" 2>&1 || DV=$?; tail -1 "$RUN/lvs/devices.log"      # no empty block cells (decap placeholders, 2026-11-29)
-               [ $PS -eq 0 ] && [ $CC -eq 0 ] && [ $DV -eq 0 ] || exit 1 ;;      # pad supply gate (check_padsup.py) fails it too
+               LS=0; [ -f "$A/../chips/$CHIP/lvs_allowed_shorts.txt" ] && { python3 "$A/lvs_short_gate.py" "$RUN" "$CHIP" || LS=$?; }      # an LVS-by-name short not on the chip's allow list fails the stage (v1w-9)
+               [ $PS -eq 0 ] && [ $CC -eq 0 ] && [ $DV -eq 0 ] && [ $LS -eq 0 ] || exit 1 ;;      # pad supply gate (check_padsup.py) fails it too
     check)     python3 "$A/check_conn.py" "$CHIP" ;;      # connectivity gate (KH-1..3): unwired macro / pad core pins, non-port single-pin nets, unbound LVS instances
     signoff)   "$A/../signoff/signoff.sh" "$CHIP" "$RUN" ${SIGNOFF_ARGS:-} ;;      # every check vs signoff/baseline/<chip>.json; fails the stage on a fail or regression
     fill)      "$A/../signoff/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds      # "rf" = the fill keep-out set (common.NO_OVER blocks), not the chip: used for both chips

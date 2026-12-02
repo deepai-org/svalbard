@@ -1157,14 +1157,28 @@ for st_ in C.DRAWN_STRAPS.get(CHIP, []):
     y0_, y1_ = max(ra_.bottom, rb_.bottom), min(ra_.top, rb_.top)
     if y1_ - y0_ < um(2.0): man['drawn_straps'].append(dict(st_, error='pins do not overlap in y')); continue
     sb_ = db.Box(min(ra_.left, rb_.left), y0_, max(ra_.right, rb_.right), y1_)
-    barcell.shapes(LI['Metal5']).insert(sb_)
-    nv_ = 0
+    # the strap may not touch any block metal but its two pins (v1w-9: the Metal5 strap ran on into pad_usb over its own
+    # Metal5 and joined TERM_VCM to VSS / RAIL_wired_tx / VDD): Metal5 only outside other metal (2.5 um, as blkmetal), and
+    # where a pin is Metal4 a Metal4 bridge from the Metal5 end onto it, itself kept off other Metal4
+    own_ = {ln_: db.Region([b for l, b in A_ + B_ if l == ln_]).sized(um(2.5)) for ln_ in ('Metal4', 'Metal5')}
+    oth_ = {ln_: (blkmetal[ln_] - own_[ln_]).merged() for ln_ in ('Metal4', 'Metal5')}
+    s5_ = (db.Region(sb_) - oth_['Metal5']).merged()
+    s5_ = db.Region([q for q in s5_.each() if not (db.Region(q).sized(um(0.1)) & db.Region([b for l, b in A_])).is_empty()])      # the piece on the first pin (a)
+    barcell.shapes(LI['Metal5']).insert(s5_)
+    nv_ = 0; bad_ = []
     for l_, b_ in B_ + A_:
-        if l_ == 'Metal4':
-            land_ = db.Region(b_) & db.Region(sb_); barcell.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(barcell, VIA['Via4'], land_, inset=0.3)
-    w_ = fu(sb_.height()); L_ = fu(sb_.width()); R_ = 0.070*L_/max(w_, 1e-3) + 4.5/max(nv_, 1)      # Metal5 0.070 ohm/sq (tech LEF max) + the Via4 array (4.5 ohm per cut, in parallel)
+        if l_ != 'Metal4': continue
+        if (db.Region(b_) & s5_).is_empty():      # the Metal5 stops short of this pin: Metal4 bridge across the gap
+            br_ = db.Region(db.Box(min(s5_.bbox().right, b_.left) - um(4), y0_, max(s5_.bbox().right, b_.left) + um(1), y1_)) if b_.left >= s5_.bbox().right else db.Region(db.Box(min(b_.right, s5_.bbox().left) - um(1), y0_, max(b_.right, s5_.bbox().left) + um(4), y1_))
+            if not (br_ & oth_['Metal4']).is_empty(): bad_.append(f'Metal4 bridge to {l_} pin touches other Metal4')
+            barcell.shapes(LI['Metal4']).insert(br_); land_ = br_ & s5_
+        else:
+            land_ = db.Region(b_) & s5_; barcell.shapes(LI['Metal4']).insert(land_)
+        nv_ += via_fill(barcell, VIA['Via4'], land_, inset=0.3)
+    L_ = fu(s5_.bbox().width()); w_ = fu(s5_.bbox().height()); R_ = 0.070*L_/max(w_, 1e-3) + 0.104*5.0/max(w_, 1e-3) + 4.5/max(nv_, 1)      # Metal5 0.070 ohm/sq + a ~5 um Metal4 bridge 0.104 ohm/sq + the Via4 array (4.5 ohm per cut, in parallel)
+    if nv_ == 0: bad_.append('no Via4 between the strap and a Metal4 pin')
     STRAP_DROP.add((ia_, pa_))
-    man['drawn_straps'].append(dict(net=st_['net'], box=[fu(sb_.left), fu(sb_.bottom), fu(sb_.right), fu(sb_.top)], via4=nv_, r_ohm=round(R_, 4), r_max=st_.get('r_max')))
+    man['drawn_straps'].append(dict(net=st_['net'], box=[fu(v) for v in (s5_.bbox().left, s5_.bbox().bottom, s5_.bbox().right, s5_.bbox().top)], via4=nv_, r_ohm=round(R_, 4), r_max=st_.get('r_max'), **({'error': '; '.join(bad_)} if bad_ else {})))
 print('drawn straps', man['drawn_straps'])
 LO_STRAPS = LOI.draw(globals(), barcell) if barcell else None
 if LO_STRAPS:

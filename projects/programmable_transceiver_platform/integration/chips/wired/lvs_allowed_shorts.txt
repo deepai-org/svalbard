@@ -1,0 +1,4 @@
+# LVS by name 'shorted_to' members that are not real shorts (pt_wired v0 / v1w-8 baseline); anything else fails lvs_short_gate.py
+digital\.\?VDD                      # macro-internal unlabelled VDD node (the macro's own supply mesh)
+digital\.\?VSS                      # macro-internal unlabelled VSS node
+pad_wire_tx\.\?D[NP]V[01]\.SUB(\|D[NP]V[01]\.SUB)?   # pad_txpad device substrate terminals on VSS

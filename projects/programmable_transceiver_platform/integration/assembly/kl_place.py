@@ -1161,14 +1161,25 @@ for st_ in C.DRAWN_STRAPS.get(CHIP, []):
     # Metal5 and joined TERM_VCM to VSS / RAIL_wired_tx / VDD): Metal5 only outside other metal (2.5 um, as blkmetal), and
     # where a pin is Metal4 a Metal4 bridge from the Metal5 end onto it, itself kept off other Metal4
     own_ = {ln_: db.Region([b for l, b in A_ + B_ if l == ln_]).sized(um(2.5)) for ln_ in ('Metal4', 'Metal5')}
-    oth_ = {ln_: (blkmetal[ln_] - own_[ln_]).merged() for ln_ in ('Metal4', 'Metal5')}
+    # every placed cell's metal (blkmetal leaves out the provider ring, where pad metal sits), but not the grid / bars
+    def _allm(ln_):
+        r_ = db.Region()
+        for i_ in top.each_inst():
+            if i_.cell.name in ('pt_pdn', 'pt_island_bar', 'pt_direct_land', 'pt_antdiode', 'pt_antdiode_s'): continue
+            bb_ = i_.bbox()
+            if not bb_.overlaps(sb_.enlarged(um(5), um(5))): continue
+            r_ += (db.Region(i_.cell.begin_shapes_rec(LI[ln_])).transformed(i_.trans) & db.Region(sb_.enlarged(um(5), um(5))))
+        return r_.merged().sized(um(0.5))
+    oth_ = {ln_: (_allm(ln_) - own_[ln_]).merged() for ln_ in ('Metal4', 'Metal5')}
     s5_ = (db.Region(sb_) - oth_['Metal5']).merged()
     s5_ = db.Region([q for q in s5_.each() if not (db.Region(q).sized(um(0.1)) & db.Region([b for l, b in A_])).is_empty()])      # the piece on the first pin (a)
     barcell.shapes(LI['Metal5']).insert(s5_)
     nv_ = 0; bad_ = []
-    for l_, b_ in B_ + A_:
+    _hit4 = {pin_: any(l_ == 'Metal4' and not (db.Region(b_) & s5_).is_empty() for l_, b_ in P_) for pin_, P_ in (('a', A_), ('b', B_))}
+    for pin_, l_, b_ in [('b', l, b) for l, b in B_] + [('a', l, b) for l, b in A_]:
         if l_ != 'Metal4': continue
         if (db.Region(b_) & s5_).is_empty():      # the Metal5 stops short of this pin: Metal4 bridge across the gap
+            if _hit4[pin_]: continue                # another Metal4 rect of the same pin already lands under the strap
             br_ = db.Region(db.Box(min(s5_.bbox().right, b_.left) - um(4), y0_, max(s5_.bbox().right, b_.left) + um(1), y1_)) if b_.left >= s5_.bbox().right else db.Region(db.Box(min(b_.right, s5_.bbox().left) - um(1), y0_, max(b_.right, s5_.bbox().left) + um(4), y1_))
             if not (br_ & oth_['Metal4']).is_empty(): bad_.append(f'Metal4 bridge to {l_} pin touches other Metal4')
             barcell.shapes(LI['Metal4']).insert(br_); land_ = br_ & s5_

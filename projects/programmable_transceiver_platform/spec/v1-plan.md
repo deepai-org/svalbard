@@ -22,7 +22,7 @@ answer SPI or boot) than v0. v1 is all items below done, the dead-chip rules met
 
 | # | Item | Chip | Owner |
 | --- | --- | --- | --- |
-| 1 | Round-4 macro re-harden: PP-02/04/05/07/08/10a, refvcm always-on, `wired_on_ext` power-good, RFT-07 mute guard, INT-04 ATB leaves, PP-09 `lo_vreg` TRIM/BYP control on reused lines (no pin change) | both | macro |
+| 1 | Round-4 macro re-harden: PP-02/04/05/07/08/10a, refvcm always-on, `wired_on_ext` power-good, RFT-07 mute guard, INT-04 ATB leaves | both | macro |
 | 2 | RFR-17 reworked `rxmix_i/q`, `bbfilter_i/q` | rf | B |
 | 3 | WRX-20 `pt_ctle` follower/bias fix and slicer common-mode check (WRX-02) | wired | analog-blocks, B reviews |
 | 4 | WRX-24 USB HS ground switch (`pt_termination` r4 + `pt_usb_gndsw` r1, Ron 2.2 Ω) | wired | wired-rx |
@@ -71,7 +71,7 @@ v1 must not raise the risk of a dead chip above v0's, and should lower it.
 
 ## Not in v1
 
-ATB code 10 (CDR VCTRL tap) on `pt_rf` (the only free site for its leaf is ~1 mm from the VCTRL pins; a 1 mm stub on a loop-control node is not worth a debug tap); `slicer` / `rx_aux_clk` / `wordclk_rx` VSS on plates (each VSS pin sits 1.0 µm from a VDD pin, so the plate's 0.7 µm guard leaves no landing without reworking the block pins; they stay on router hooks, 9.8 / 5.1 / 2.4 mA, the same as v0); `pll_vreg2` r2 on `pt_rf` (its larger outline would force moving `isw_pll` and the ATB group cells 1–2 mm; `pt_rf` keeps r1 and TIM-38 stays an erratum there); `dac_q` VSS on a plate (its VSS pin sits in a 0.7 µm-pitch Metal4 pin row, so a plate would need the DAC pins reworked; it stays on its router hook, 2.3 mA, the same as v0); Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
+PP-09 `lo_vreg` TRIM/BYP control on `pt_rf` (they stay hard-tied to the v0 defaults, `BYP=VSS`, `TRIM=VDD`; rebinding them to macro lines needs another chip candidate run, and the v0 tie is the known-safe setting); ATB code 10 (CDR VCTRL tap) on `pt_rf` (the only free site for its leaf is ~1 mm from the VCTRL pins; a 1 mm stub on a loop-control node is not worth a debug tap); `slicer` / `rx_aux_clk` / `wordclk_rx` VSS on plates (each VSS pin sits 1.0 µm from a VDD pin, so the plate's 0.7 µm guard leaves no landing without reworking the block pins; they stay on router hooks, 9.8 / 5.1 / 2.4 mA, the same as v0); `pll_vreg2` r2 on `pt_rf` (its larger outline would force moving `isw_pll` and the ATB group cells 1–2 mm; `pt_rf` keeps r1 and TIM-38 stays an erratum there); `dac_q` VSS on a plate (its VSS pin sits in a 0.7 µm-pitch Metal4 pin row, so a plate would need the DAC pins reworked; it stays on its router hook, 2.3 mA, the same as v0); Always-on grid MIM and a 2.45 nF core decap target; LO-11 dedicated `lo_mmd` regulator (the −60 dBc feedback-edge spur target; external LO covers spur-critical work); LO-17 odd-N fix (`lo_mmd` r7); WRX-01 / WRX-19 CDR redesign (forwarded `AUX_CLK` / FPGA oversampling remain the
 fallback); WTX-08 / TIM-13 full-rate slow-die TX eye and HL-06 full-rate slow-die host link (slow dies keep the
 derated rates); RFR-01 / RFR-16 / RFT-03 / RFT-06 LNA relayout and end-to-end TX closure. Board, gateware and firmware
 (MOD-00, BRD-02, board rules B52 / B53) are not part of the GDS release.

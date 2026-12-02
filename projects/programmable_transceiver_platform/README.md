@@ -9,6 +9,8 @@ port configures each chip; a ten-bit parallel link per direction carries payload
 
 This is a pre-silicon design. Nothing here is demonstrated silicon or protocol compliance.
 
+Planning a release: [`BUILD-TIMES.md`](BUILD-TIMES.md) lists how long each build step takes and how often steps repeat.
+
 ## What the chips do
 
 | Use | Target interfaces | Stays in the FPGA / on the board |

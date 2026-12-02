@@ -352,11 +352,9 @@ module pt_analog_top_stub(
  wire CHAR_RO50_CK;
  wire CHAR_CMLDIV_CK;
  wire TERM_GND_EN;
- wire CTLE_P;
- wire CTLE_N;
- wire ATBN_ctle_bias;
  wire SL_P;
  wire SL_N;
+ wire ATBN_ctle_bias;
  wire ATBN_detect_vref;
  wire [7:0] CKP;
  wire WRX_LDE;

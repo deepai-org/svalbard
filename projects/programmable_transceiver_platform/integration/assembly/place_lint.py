@@ -14,6 +14,9 @@ were lost to diode placement):
   decap_abut        two decap cells abutting with different-net rails at the contact (final-LVS gate, rule-3 review)
   decap_cells       a 'decap' master drawn as an empty placeholder instead of a decap_blk array
   fp_overlaps       floorplan.json overlaps not empty
+  unplaced          a cell the floorplan could not place that is not in place.json either, or a chip.conn block without a
+                    placement (floorplan conn_not_placed), unless the plan file (fp_plan/<chip>_place.json "unused") names it
+                    with a reason (v1w-c1: decap_tile_41 went to the packer, found no room and vanished, -33.5 pF)
   rail_diodes       an island rail (RAIL_*) with more than one diode
   macro_supply      place.log lacks 'macro supply OK'
   unconnectable     place.json unconnectable pins (must be 0)
@@ -42,7 +45,9 @@ def load(run):
     bars = {pn: [tuple(map(float, r.split())) for r in re.findall(r'RECT (\S+ \S+ \S+ \S+)', b)] for pn, b in re.findall(r'PIN (BAR\d+)(.*?)END \1', lef, re.S)}
     for hn, b in re.findall(r'PIN (HK\d+)(.*?)END \1', lef, re.S):
         for r in re.findall(r'RECT (\S+ \S+ \S+ \S+)', b): slots.append(tuple(map(float, r.split())))
-    return dict(man=man, pads=[tuple(f) for v in pads.values() for f in v['footprint']], reserves=[tuple(r) for n, r in fp.get('reserves', {}).items() if n != 'd2h_strip' and not n.startswith(('chan_', 'corridor', 'pocket'))],
+    pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fp_plan', f"{man.get('chip', '')}_place.json")
+    unused = json.load(open(pf)).get('unused', {}) if os.path.exists(pf) else {}
+    return dict(unused=unused, man=man, pads=[tuple(f) for v in pads.values() for f in v['footprint']], reserves=[tuple(r) for n, r in fp.get('reserves', {}).items() if n != 'd2h_strip' and not n.startswith(('chan_', 'corridor', 'pocket'))],
                 fp=fp,
                 obs=obs, slots=slots, log=log, bars=bars)
 
@@ -91,6 +96,8 @@ def lint(D, cover_min):
     res['decap_abut'] = [str(t) for t in man.get('decap_abut_bad', [])]
     res['decap_cells'] = [] if not any(b.get('master') == 'decap' for b in man.get('blocks', {}).values()) or all(b.get('kind') == 'decap_array' for b in man['blocks'].values() if b.get('master') == 'decap') else ['decap master drawn as an empty placeholder']
     res['fp_overlaps'] = [str(t) for t in D['fp'].get('overlaps', [])]
+    res['unplaced'] = sorted({str(u[0]) for u in D['fp'].get('unplaced', []) if u[0] not in man['blocks'] and u[0] not in D.get('unused', {})}
+                             | {str(u if isinstance(u, str) else u[0]) for u in D['fp'].get('conn_not_placed', [])})
     nets = collections.defaultdict(bool)
     for d in man.get('antenna_diodes', []): nets[d['net']] |= bool(d.get('placed'))
     need = len(nets); got = sum(nets.values()); cov = got / need if need else 1.0
@@ -131,6 +138,7 @@ def selftest(run):
         'decap_abut': lambda D: D['man'].setdefault('decap_abut_bad', []).append(['decap_a', 'decap_b', 'stack']),
         'decap_cells': lambda D: D['man']['blocks'].update(decap_neg=dict(master='decap', kind='placeholder')),
         'fp_overlaps': lambda D: D['fp'].setdefault('overlaps', []).append(['a', 'b']),
+        'unplaced': lambda D: D['fp'].setdefault('unplaced', []).append(['decap_neg_unplaced', 'test', 0]),
         'bar_split': lambda D: D.setdefault('bars', {}).setdefault('BAR_TEST', []).extend([(0, 0, 10, 10), (10.05, 0, 20, 10)]),
     }
     if res_: cases['diode_in_reserve'] = lambda D: put(D, (res_[0] + 0.5, res_[1] + 0.5))

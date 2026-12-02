@@ -1,5 +1,5 @@
 {
-  "about": "Hardening configuration of the digital macro for pt_wired (split phase 2, decision D10): overrides of ../config.json; run_digital_hardening.sh with CHIP=wired merges them. One RTL, chip selected by the parameter PT_CHIP. Outline sized from synthesis (synth_area.sh, yosys, ss_032C_3v15 cells, no place and route): cell area 1.299 mm2 = 0.945 x the both-halves build (1.375 mm2), applied to the routed r8d macro (1716 x 1640 = 2.814 mm2 at 79.5 % utilisation): 1676 x 1592.96 um = 2.670 mm2 (narrowed 40 um on 2026-11-21 for the pad_ref / pad_wire_tx gap of 1740 um; DG9-11). The FIRM host-link and clock-root placements are generated for this outline by hio_shift.py at every run. The ports of the other chip's blocks stay on the macro and are tied off at the chip top. Macro batch round 5 (2026-12-01): the resizer and CTS optimise setup at ss 3.50 V (the trimmed slow-die corner, close to the tt / 3.30 V droop gate) instead of ss 3.15 V, where most domains cannot close and repair left fixable paths (ctw aoi222_1, 4.2 ns slew) unsized. Round 7: PnR uses integration/pt_digital_macro_pnr.sdc (ref / wstb / wtx / hword / ctw 5 % tighter); signoff uses the real SDC.",
+  "about": "Hardening configuration of the digital macro for pt_wired (split phase 2, decision D10): overrides of ../config.json; run_digital_hardening.sh with CHIP=wired merges them. One RTL, chip selected by the parameter PT_CHIP. Outline sized from synthesis (synth_area.sh, yosys, ss_032C_3v15 cells, no place and route): cell area 1.299 mm2 = 0.945 x the both-halves build (1.375 mm2), applied to the routed r8d macro (1716 x 1640 = 2.814 mm2 at 79.5 % utilisation): 1676 x 1592.96 um = 2.670 mm2 (narrowed 40 um on 2026-11-21 for the pad_ref / pad_wire_tx gap of 1740 um; DG9-11). The FIRM host-link and clock-root placements are generated for this outline by hio_shift.py at every run. The ports of the other chip's blocks stay on the macro and are tied off at the chip top. Macro batch round 5 (2026-12-01): the resizer and CTS optimise setup at ss 3.50 V (the trimmed slow-die corner, close to the tt / 3.30 V droop gate) instead of ss 3.15 V, where most domains cannot close and repair left fixable paths (ctw aoi222_1, 4.2 ns slew) unsized.",
   "SYNTH_PARAMETERS": [
     "PT_CHIP=2"
   ],
@@ -49,6 +49,5 @@
   "CTS_CORNERS": [
     "max_ss_032C_3v50",
     "min_ff_022C_3v35"
-  ],
-  "PNR_SDC_FILE": "dir::pt_digital_macro_pnr.sdc"
+  ]
 }

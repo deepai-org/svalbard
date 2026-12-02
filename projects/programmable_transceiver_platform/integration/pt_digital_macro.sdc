@@ -752,8 +752,9 @@ foreach {f wr rd} [list *digital.lb_fifo wtx wrx] {
     set m [pt_cells "${f}.mem*"]
     if {[llength $m]} { pt_bound_xing [dict get $clock_periods $rd] -from $m -to [get_clocks $rd] }
 }
-# Checked-word counter (status.pattern.words): wc_lo / wc_hi change at most once per 4096 checked words (their enable is the
-# registered prescaler carry), so the increment and Gray paths out of them have two wrx cycles.
+# Checked-word counter (status.pattern.words): wc_lo / wc_hi change at most once per 4096 checked words. Their enable is wc_pc,
+# a flop that equals &wc_pre (registered prescaler carry, macro round 8), so the wc_pre -> wc_lo path is a single flop, not a
+# 12-bit AND into the increment; the increment and Gray paths out of wc_lo / wc_hi have two wrx cycles (multicycle below).
 set wc_regs [concat [pt_cells *digital.wc_lo*] [pt_cells *digital.wc_hi*]]
 if {[llength $wc_regs]} {
     set_multicycle_path -setup 2 -from $wc_regs

@@ -26,6 +26,14 @@ if [ "$1" = pattern ]; then   # pt_digital-level loopback through the legacy wir
   iverilog -g2012 -I rtl -s tb_digital_prbs -o "$OUT/tb_digital_prbs.vvp" rtl/*.sv sim/tb_digital_prbs.sv
   vvp -n "$OUT/tb_digital_prbs.vvp" | tee "$OUT/tb_digital_prbs.log" | tail -3
   grep -q "^DIGITAL_PRBS_PASS\$" "$OUT/tb_digital_prbs.log"
+  # registered word-counter carry: lock-step against the pre-change RTL (must pass) and its negative control (must fail)
+  iverilog -g2012 -I rtl -DEQUIV -s tb_digital_prbs -o "$OUT/tb_digital_prbs_eq.vvp" rtl/*.sv sim/tb_digital_prbs.sv sim/reference/pt_digital_ref.sv
+  vvp -n "$OUT/tb_digital_prbs_eq.vvp" > "$OUT/tb_digital_prbs_eq.log"; grep "^EQ " "$OUT/tb_digital_prbs_eq.log"
+  grep -q "^EQ PASS" "$OUT/tb_digital_prbs_eq.log" && grep -q "^DIGITAL_PRBS_PASS\$" "$OUT/tb_digital_prbs_eq.log"
+  iverilog -g2012 -I rtl -DEQUIV -DNEG -s tb_digital_prbs -o "$OUT/tb_digital_prbs_neg.vvp" rtl/*.sv sim/tb_digital_prbs.sv sim/reference/pt_digital_ref.sv
+  vvp -n "$OUT/tb_digital_prbs_neg.vvp" > "$OUT/tb_digital_prbs_neg.log"
+  grep -q "^EQ FAIL" "$OUT/tb_digital_prbs_neg.log" || { echo "lock-step negative control did not fail" >&2; exit 1; }
+  echo "lock-step negative control: fails as required"
 fi
 for c in rf wired; do
   iverilog -g2012 -I rtl -s pt_chip -o "$OUT/pt_chip.vvp" integration/chips/$c/generated/pt_chip.sv rtl/*.sv > "$OUT/pt_chip_elab.log" 2>&1 \

@@ -212,16 +212,17 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  // Checked-word counter (veteran audit 4): words taken while the checker is locked, in units of 4096 words, 28 bits,
  // saturating, cleared with the error count. Two 14-bit halves, each Gray-coded at the source (status.pattern.words_lo,
  // status.chip.pattern_words_hi); one count lasts >= 65 us at 62.5 MHz, far slower than the SCLK synchronizers.
- reg[11:0]wc_pre;reg[13:0]wc_lo,wc_hi;reg wc_sat;reg[13:0]wc_lo_g,wc_hi_g;
+ reg[11:0]wc_pre;reg wc_pc;reg[13:0]wc_lo,wc_hi;reg wc_sat;   // wc_pc == &wc_pre at all times (registered carry)
+ reg[13:0]wc_lo_g,wc_hi_g;
  always @(posedge wire_rx_clk or negedge rst_n)
-  if(!rst_n)begin wc_pre<=0;wc_lo<=0;wc_hi<=0;wc_sat<=0;wc_lo_g<=0;wc_hi_g<=0;end
-  else if(chk_clear)begin wc_pre<=0;wc_lo<=0;wc_hi<=0;wc_sat<=0;wc_lo_g<=0;wc_hi_g<=0;end
+  if(!rst_n)begin wc_pre<=0;wc_pc<=0;wc_lo<=0;wc_hi<=0;wc_sat<=0;wc_lo_g<=0;wc_hi_g<=0;end
+  else if(chk_clear)begin wc_pre<=0;wc_pc<=0;wc_lo<=0;wc_hi<=0;wc_sat<=0;wc_lo_g<=0;wc_hi_g<=0;end
   else begin
    if(chk_v&&pattern_locked&&!wc_sat)begin
-    if((&wc_pre)&&(&wc_lo)&&(&wc_hi))wc_sat<=1'b1;   // stop at 2^28 - 1 (no wrap, so the Gray halves never jump)
+    if(wc_pc&&(&wc_lo)&&(&wc_hi))wc_sat<=1'b1;   // stop at 2^28 - 1 (no wrap, so the Gray halves never jump)
     else begin
-     wc_pre<=wc_pre+1'b1;
-     if(&wc_pre)begin wc_lo<=wc_lo+1'b1; if(&wc_lo)wc_hi<=wc_hi+1'b1; end
+     wc_pre<=wc_pre+1'b1; wc_pc<=(wc_pre==12'hFFE);
+     if(wc_pc)begin wc_lo<=wc_lo+1'b1; if(&wc_lo)wc_hi<=wc_hi+1'b1; end
     end
    end
    wc_lo_g<=wc_lo^(wc_lo>>1);wc_hi_g<=wc_hi^(wc_hi>>1);

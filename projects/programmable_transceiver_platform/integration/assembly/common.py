@@ -232,6 +232,9 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 # instance (coordinator 2026-11-28: LO_FB, WIRE_CK allowed; LO_VTDET allowed because DET is an inverter output, driven)
 ANT_SMALL = {'LO_FB': 'lo_mmd', 'WIRE_CK': 'clockmux', 'LO_VTDET': 'lo_vtdet'}
 ANT_SMALL_CHIP = {'wired': {'CDRPH[0]': 'pll_cdr', 'WRX_DW[8]': 'wrx_cap', 'WRX_EW[8]': 'wrx_cap'}}      # per chip, added to ANT_SMALL (pt_rf v0 built without them)      # WRX_DW[8] / WRX_EW[8]: fpw-31 ANT.16_ii_ANT.3 at the macro pins wire_rx_word[8] / wire_rx_edge[8] (their length-rule diode sat at the wrx_cap driver end); CDRPH[0]: v0 pt_wired fpw-30 10 x ANT.16_i_ANT.5 (ratio 452.8, gate 5.6 um2, no diode; min-size diode at each gate end)
+# v1w-6: 4 x ANT.16_ii_ANT.3 on a WRX_DW word line (x 1850, 1.7 mm from wrx_cap to the macro): every wrx_cap -> macro word / edge
+# line gets the min-size diode at its macro pin (the long-net diode sits at the wrx_cap end; v0 fixed only [8])
+for _k in range(20): ANT_SMALL_CHIP['wired'].update({f'WRX_DW[{_k}]': 'wrx_cap', f'WRX_EW[{_k}]': 'wrx_cap'})
 ANT_DIODE_LEN = float(os.environ.get('ANT_DIODE_LEN', '600'))
 # never by the length rule (coordinator 2026-11-27: a diode is a few fF and leaks at hot corners): RF / LO / baseband signal
 # pairs, bias and reference nodes, ATB measurement nets, VCO / loop-filter nodes, CDR phases and forwarded clocks.

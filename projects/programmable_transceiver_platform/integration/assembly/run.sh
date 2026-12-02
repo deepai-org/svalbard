@@ -19,7 +19,18 @@ for S in $STAGES; do
     floorplan) echo "   floorplan: $([ "${PLAN_FP:-1}" = 1 ] && echo "plan fp_plan/${CHIP}_place.json" || echo "packer (PLAN_FP=0)")"; nice -n 10 python3 "$A/floorplan.py" "$CHIP" | grep -v '^pass2' | cut -c1-600 ;;
     place)     "$A/tool.sh" "$CHIP" -c 2 python3 /asm/kl_place.py > "$RUN/place.log" 2>&1; head -2 "$RUN/place.log" | cut -c1-600 ;;
     preroute)  bash "$A/preroute.sh" "$CHIP" ;;      # pre-route in-context DRC windows + supply check (minutes; preroute.sh)
-    lint)      bash "$A/tool.sh" $CHIP python3 /asm/pdn_live.py && bash "$A/tool.sh" $CHIP python3 /asm/check_devices.py && python3 "$A/place_lint.py" "$RUN" ;;      # pre-route placement lint (also the first step of route)
+    lint)      bash "$A/tool.sh" $CHIP python3 /asm/pdn_live.py && bash "$A/tool.sh" $CHIP python3 /asm/check_devices.py && python3 "$A/place_lint.py" "$RUN" && { [ "${PRESHORT:-1}" = 0 ] || bash "$0" "$CHIP" preshort; } ;;
+    preshort)  # placed-GDS short check (coordinator 2026-12-02, after v1w-9): the placed chip without router wiring (unrouted DEF)
+               # through LVS by name; any short not on chips/<chip>/lvs_allowed_shorts.txt fails before routing (signal nets are
+               # open here by design; only shorts count). Output: preroute/ (GDS, manifest), lvs/pre/lvs.json
+               T0=$(date +%s); mkdir -p "$RUN/lvs"
+               bash "$A/tool.sh" $CHIP -c 1 sh -c 'DEF=/run/design.def CHIP_DIR=preroute python3 /asm/kl_stream.py' > "$RUN/preshort.log" 2>&1 || exit 1
+               python3 "$A/../signoff/lvs/gen_netlist.py" "$RUN/lvs/pt_chip_top.ref.spice" --chip "$CHIP" > /dev/null 2>&1 || exit 1
+               python3 "$A/lvs_decap.py" "$RUN/lvs/pt_chip_top.ref.spice" "$RUN/preroute/manifest.json" > /dev/null 2>&1 || true
+               SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$RUN "$A/../signoff/kl.sh" -c 2 lvs/top_lvs.py -rd gds=preroute/pt_chip_top.gds -rd top=pt_chip_top -rd ref=lvs/pt_chip_top.ref.spice -rd chip=$CHIP \
+                 -rd out=lvs/pre -rd manifest=preroute/manifest.json -rd flatten=retained_provider_ring,pt_pdn,pt_direct_land,pt_antdiode,pt_antdiode_s,pt_top_wiring,pt_island_bar,VIA_* >> "$RUN/preshort.log" 2>&1 || true      # opens are expected here; the gate below judges shorts only
+               RC=0; LVSJ=lvs/pre/lvs.json python3 "$A/lvs_short_gate.py" "$RUN" "$CHIP" > "$RUN/lvs/preshort_gate.txt" 2>&1 || RC=$?; cat "$RUN/lvs/preshort_gate.txt" >> "$RUN/preshort.log"; tail -1 "$RUN/lvs/preshort_gate.txt"
+               echo "preshort $(( $(date +%s) - T0 )) s" | tee -a "$RUN/preshort.log"; exit $RC ;;      # pre-route placement lint (also the first step of route)
     route)     python3 "$A/place_lint.py" "$RUN" > "$RUN/place_lint.log" 2>&1 || { tail -12 "$RUN/place_lint.log"; echo "place lint failed: no route (PLACE_LINT=0 overrides)"; [ "${PLACE_LINT:-1}" = 0 ] || exit 1; }
                rm -f "$RUN"/route/{routed.def,groute.def,drt.rpt,congestion.rpt,unreachable.txt}; touch "$RUN/route/unreachable.txt"
                for k in 1 2 3 4 5 6; do      # pin-access passes: every pin without an access point is taken off its net (reported)

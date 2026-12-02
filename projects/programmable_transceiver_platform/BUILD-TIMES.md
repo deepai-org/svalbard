@@ -1,29 +1,47 @@
 # Build times (for planning a release)
 
 Measured on this machine (32 cores, 123 GB) during v1. Most tools run on one thread, so a faster core helps and more
-cores mostly do not, except for running several jobs side by side. Root disk: keep at least ~50 GB free; a full
-disk truncates outputs without an error.
+cores mostly do not, except for running several jobs side by side. Keep at least ~50 GB free on the root disk: when
+it filled during v1, outputs were truncated without an error.
 
 ## One pass of each step
 
-| Step | Time | Notes |
+| Step | Time | Measured on |
 | --- | --- | --- |
-| Chip candidate, all gates (`run.sh`) | ~2.7 h | abstract + place ~20 min, preroute ~15, route ~15, LVS ~15, KLayout DRC ~72, antenna ~18 (pt_rf v1-rf17) |
-| Release (`release.sh`: fill + precheck 1.8.1) | ~3.3 h | fill ~4 min, the rest is precheck |
-| Release check, errata, GitHub release | < 30 min | |
-| Digital macro re-harden (PnR + STA + GLS + DRC/LVS) | ~5–6 h | per round |
-| Analog block fix (sim + layout + block DRC/LVS) | hours to days | depends entirely on the fix |
+| Chip candidate, all gates (`run.sh`) | 2.5–2.7 h | pt_rf v1-rf17, pt_wired v1w-8 / v1w-9 |
+| &nbsp;&nbsp;abstract + place + lint | ~30 min | |
+| &nbsp;&nbsp;preroute, route, stream | ~45 min | |
+| &nbsp;&nbsp;LVS + supply / device checks | ~20 min | |
+| &nbsp;&nbsp;KLayout DRC, antenna in parallel | ~75 min | DRC ~72 min, antenna ~18 min |
+| Boot-path check (dead-chip rule 1: extraction + 9 analog decks) | ~45 min | `verification/bootpath`, v1w-9 |
+| Release (`release.sh`: chip_smoke + fill + precheck 1.8.1) | ~3.3 h | pt_rf v1: chip_smoke ~10 min, fill ~2 min, precheck ~3.2 h |
+| `verify_release.py`, errata, GitHub release | < 15 min | pt_rf v1 |
+| Digital macro round (PnR + STA + GLS + DRC/LVS) | ~5–6 h | rounds 6–8 |
+| Analog block fix (sim + layout + block checks) | hours to days | depends on the fix |
 
-## What a release really costs
+The critical path for one chip with nothing failing is candidate → release → verify: about 6 h. The boot-path check
+runs beside the release.
 
-The steps above repeat. A candidate that fails a gate is fixed and rerun from the start, a macro round can be
-rejected, and a block fix can need several layout passes. In v1, each chip needed 3–4 full candidate runs and the
-macro needed 8 rounds. The number of repeats is the hard part to predict; it grows with how much the scope touches
-the floorplan, the macro and the always-on domain.
+## How often steps repeated in v1
 
-- **Floor (nothing fails, no macro change):** one candidate + release ≈ 6 h per chip; both chips in parallel.
+| | pt_rf | pt_wired |
+| --- | --- | --- |
+| Full candidate builds | 4 (rf14, rf15, rf16p placement-only, rf17) | 7 started (v1w-4/5, c1–c3, v1w-6 to v1w-9); 4 ran to the end |
+| What sent a build round again | split VDD_LO; floating decap rails | missing ATB leaf; dropped decap cell; antenna (twice); TERM_VCM strap |
+| Release runs | 1 | 2 (one stopped for TERM_VCM) |
+| Digital macro rounds | 6 | 8 |
+
+Each failed candidate costs a full 2.5–3 h build. Most failures were found late (LVS, antenna, the v0 diff), so the
+fix landed only after a whole run.
+
+## Planning a release
+
+- **Floor (nothing fails, no macro change):** ~6 h per chip; both chips in parallel.
 - **Small scope (one or two block swaps, no new floorplan work):** ~12–18 h, allowing two candidate loops.
-- **v1-sized scope (macro re-harden, several block reworks, PDN changes):** about 2 days, mostly repeated loops.
+- **v1-sized scope (macro re-harden, several block reworks, PDN changes):** pt_rf took ~1.5 days from the agreed
+  plan to its GitHub release; pt_wired took about half a day more. Most of that was repeated candidate loops, not
+  single steps.
 
-Cheap early checks (block sources, place lint, per-rail decap, unplaced cells) fail in minutes instead of at LVS an
-hour later. Adding one whenever a late gate catches something is the best way to cut repeats.
+Cheap early checks cut loops the most. v1 added block sources, per-rail decap, unplaced cells and drawn-strap
+resistance, which fail in minutes at placement instead of at LVS or antenna hours later. Whenever a late gate catches
+something, add an early check for it.

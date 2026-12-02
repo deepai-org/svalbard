@@ -235,6 +235,7 @@ ANT_SMALL_CHIP = {'wired': {'CDRPH[0]': 'pll_cdr', 'WRX_DW[8]': 'wrx_cap', 'WRX_
 # v1w-6: 4 x ANT.16_ii_ANT.3 on a WRX_DW word line (x 1850, 1.7 mm from wrx_cap to the macro): every wrx_cap -> macro word / edge
 # line gets the min-size diode at its macro pin (the long-net diode sits at the wrx_cap end; v0 fixed only [8])
 for _k in range(20): ANT_SMALL_CHIP['wired'].update({f'WRX_DW[{_k}]': 'wrx_cap', f'WRX_EW[{_k}]': 'wrx_cap'})
+ANT_GATE_BIG = {'wired': {f'WRX_{w}[{_k}]' for w in ('DW', 'EW') for _k in range(20)}}      # these get the 6 x 6 um diode at the macro pin (v1w-7: min-size left 2 x ANT.16_ii_ANT.3)
 ANT_DIODE_LEN = float(os.environ.get('ANT_DIODE_LEN', '600'))
 # never by the length rule (coordinator 2026-11-27: a diode is a few fF and leaks at hot corners): RF / LO / baseband signal
 # pairs, bias and reference nodes, ATB measurement nets, VCO / loop-filter nodes, CDR phases and forwarded clocks.

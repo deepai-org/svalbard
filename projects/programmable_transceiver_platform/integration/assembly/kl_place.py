@@ -1375,7 +1375,10 @@ if AD_NETS:
         # fallback: where no receiver has room, the diode goes by the macro pin (plan-rf6: adc_q / bbfilter_q corners full)
         ends_ += [e for e in NETS[net_]['ends'] if e[0] == 'digital']
         if sm_: ends_ = [e for e in ends_ if e[0] != ANT_SMALL_[net_]]      # gate ends only, every receiver (macro pin included)
-        hw_, hh_ = (1.55, 0.7) if sm_ else (4.1, 3.25)
+        # common.ANT_GATE_BIG: gate ends only (like ANT_SMALL) but the full 6 x 6 um diode (long lines into the macro: the
+        # min-size diode at the pin left ANT.16_ii_ANT.3 on a 1.6 mm WRX_DW line, v1w-7)
+        bg_ = sm_ and net_ in C.ANT_GATE_BIG.get(CHIP, set())
+        hw_, hh_ = (1.55, 0.7) if sm_ and not bg_ else (4.1, 3.25)
         for i_, p_ in ends_:
             if not sm_ and i_ == 'digital' and any(x_['placed'] for x_ in man['antenna_diodes'] if x_['net'] == net_): continue
             # island rails: one diode per rail protects every gate on it; a diode at each load added rail branches into the
@@ -1400,8 +1403,8 @@ if AD_NETS:
                     if (occ & db.Region(b_.enlarged(um(1), um(1)))).is_empty(): spot = b_; break
             if spot is None: man['antenna_diodes'].append(dict(net=net_, pin=f'{i_}.{p_}', placed=False)); continue
             nm_ = f'antd_{len(man["antenna_diodes"])}'
-            top.insert(db.CellInstArray((ds if sm_ else dc).cell_index(), db.Trans(db.Vector(spot.left, spot.bottom))))
-            comps.append((nm_, 'pt_antdiode_s' if sm_ else 'pt_antdiode', fu(spot.left), fu(spot.bottom), 'N'))
+            top.insert(db.CellInstArray((ds if sm_ and not bg_ else dc).cell_index(), db.Trans(db.Vector(spot.left, spot.bottom))))
+            comps.append((nm_, 'pt_antdiode_s' if sm_ and not bg_ else 'pt_antdiode', fu(spot.left), fu(spot.bottom), 'N'))
             NETS[net_]['ends'].append((nm_, 'A')); occ += db.Region(spot.enlarged(um(1.5), um(1.5)))
             man['antenna_diodes'].append(dict(net=net_, pin=f'{i_}.{p_}', placed=True, at=[fu(spot.left), fu(spot.bottom)], size=[fu(spot.width()), fu(spot.height())]))
 

@@ -216,7 +216,7 @@ GRID_STITCH = {'rf': [('VDD', 'Metal4', (2690.0, 1213.6, 3275.0, 1217.6)), ('VSS
 # it west of x ~2218; the plate then ran 516 um east (28 mV). 'over_noover': this ground stitch may use the halo (never the
 # ring outline, block metal, pad openings or pin windows).
 GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5), 'over_noover'), ('VSS', 'Metal4', (2155.3, 2199.3, 2200.0, 2208.5), 'over_noover')]}
-DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'))]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
+DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'), r_max=0.2)]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)

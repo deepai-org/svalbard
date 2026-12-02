@@ -1162,9 +1162,9 @@ for st_ in C.DRAWN_STRAPS.get(CHIP, []):
     for l_, b_ in B_ + A_:
         if l_ == 'Metal4':
             land_ = db.Region(b_) & db.Region(sb_); barcell.shapes(LI['Metal4']).insert(land_); nv_ += via_fill(barcell, VIA['Via4'], land_, inset=0.3)
-    w_ = fu(sb_.height()); L_ = fu(sb_.width()); R_ = 0.04*L_/max(w_, 1e-3)
+    w_ = fu(sb_.height()); L_ = fu(sb_.width()); R_ = 0.070*L_/max(w_, 1e-3) + 4.5/max(nv_, 1)      # Metal5 0.070 ohm/sq (tech LEF max) + the Via4 array (4.5 ohm per cut, in parallel)
     STRAP_DROP.add((ia_, pa_))
-    man['drawn_straps'].append(dict(net=st_['net'], box=[fu(sb_.left), fu(sb_.bottom), fu(sb_.right), fu(sb_.top)], via4=nv_, r_ohm_m5=round(R_, 4)))
+    man['drawn_straps'].append(dict(net=st_['net'], box=[fu(sb_.left), fu(sb_.bottom), fu(sb_.right), fu(sb_.top)], via4=nv_, r_ohm=round(R_, 4), r_max=st_.get('r_max')))
 print('drawn straps', man['drawn_straps'])
 LO_STRAPS = LOI.draw(globals(), barcell) if barcell else None
 if LO_STRAPS:

@@ -10,6 +10,7 @@ were lost to diode placement):
                     (coordinator 2026-11-27: a diode costs channel routing almost nothing)
   grid_touch        place.json grid_touch (VDD / VSS grid metal touching) not empty
   dead_piece_pins   a block VDD / VSS pin on final grid metal joined to no ring (place.json, kl_place final liveness)
+  drawn_straps      a common.DRAWN_STRAPS strap not drawn, or its estimated resistance above its r_max (WRX-24 TERM_VCM <= 0.2 ohm)
   decap_unhooked    a decap array with < 4 Via3 onto live grid Metal4 for VDD or VSS (kl_place decap hookup)
   decap_abut        two decap cells abutting with different-net rails at the contact (final-LVS gate, rule-3 review)
   decap_cells       a 'decap' master drawn as an empty placeholder instead of a decap_blk array
@@ -92,6 +93,11 @@ def lint(D, cover_min):
         groups = collections.Counter(f_(i) for i in range(len(rs)))
         if len(groups) > 1: res['bar_split'].append(f'{pn}: {len(groups)} pieces ({sorted(groups.values(), reverse=True)[:4]} rects)')
     res['dead_piece_pins'] = [str(t) for t in man.get('dead_piece_pins', [])]
+    # drawn straps (common.DRAWN_STRAPS): every strap drawn, and its estimated resistance within its limit (r_max, ohm)
+    # (v1w-8: the TERM_VCM strap was not drawn, pins not overlapping in y, and the router's minimum-width TERM_VCM measured
+    # pad_usb -> usb_gndsw ~66 ohm vs WRX-24's 0.2 ohm)
+    res['drawn_straps'] = [f"{s_.get('net')}: {s_['error']}" for s_ in man.get('drawn_straps', []) if s_.get('error')] + \
+        [f"{s_['net']}: {s_['r_ohm']} ohm > {s_['r_max']}" for s_ in man.get('drawn_straps', []) if s_.get('r_max') is not None and s_.get('r_ohm', 0) > s_['r_max']]
     res['decap_unhooked'] = [str(t) for t in man.get('decap_unhooked', [])]
     res['decap_abut'] = [str(t) for t in man.get('decap_abut_bad', [])]
     res['decap_cells'] = [] if not any(b.get('master') == 'decap' for b in man.get('blocks', {}).values()) or all(b.get('kind') == 'decap_array' for b in man['blocks'].values() if b.get('master') == 'decap') else ['decap master drawn as an empty placeholder']
@@ -139,6 +145,7 @@ def selftest(run):
         'decap_cells': lambda D: D['man']['blocks'].update(decap_neg=dict(master='decap', kind='placeholder')),
         'fp_overlaps': lambda D: D['fp'].setdefault('overlaps', []).append(['a', 'b']),
         'unplaced': lambda D: D['fp'].setdefault('unplaced', []).append(['decap_neg_unplaced', 'test', 0]),
+        'drawn_straps': lambda D: D['man'].setdefault('drawn_straps', []).append(dict(net='TERM_VCM', error='pins do not overlap in y')),
         'bar_split': lambda D: D.setdefault('bars', {}).setdefault('BAR_TEST', []).extend([(0, 0, 10, 10), (10.05, 0, 20, 10)]),
     }
     if res_: cases['diode_in_reserve'] = lambda D: put(D, (res_[0] + 0.5, res_[1] + 0.5))

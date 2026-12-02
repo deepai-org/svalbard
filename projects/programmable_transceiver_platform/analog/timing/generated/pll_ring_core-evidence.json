@@ -29,6 +29,30 @@
    "before": 38.6,
    "after": 7.3
   },
-  "dj": "closed-loop R+C runs at 405 MHz (before / after) pending"
+  "dj": {
+   "bench": "the pll_ring closed-loop deck with the core ports (BAND high), fref 25.3125 MHz x 16 = 405 MHz, tt 27 C, ideal 3.3 V, full R+C of each layout; DJ pk = PH0 TIE pk-pk / 2 over 1.5-4 us; no known answer of its own (deck shared with the pll_ring bench that reproduces the recorded r9v numbers)",
+   "before": {
+    "f_vco_MHz": 405.000676006143,
+    "tie_pkpk_ps": 1024.961280671873,
+    "dj_folded_pkpk_ps": 990.1980593949713,
+    "dj_pk_ps": 512.4806403359365,
+    "vctrl_pp_mV": 138.812857,
+    "vctrl_mean": 1.0117210852746756,
+    "edges": 1013,
+    "solver": "klu"
+   },
+   "after": {
+    "f_vco_MHz": 405.0013378463986,
+    "tie_pkpk_ps": 210.03505815928838,
+    "dj_folded_pkpk_ps": 175.65336463270813,
+    "dj_pk_ps": 105.01752907964419,
+    "vctrl_pp_mV": 32.437149999999804,
+    "vctrl_mean": 1.0115348927203414,
+    "edges": 1013,
+    "solver": "klu"
+   },
+   "limit": "20 ps (WR-PLL-JIT 0.05 UI)",
+   "verdict": "512.5 -> 105.0 ps pk; still over 20 ps: v1 erratum TIM-39"
+  }
  }
 }

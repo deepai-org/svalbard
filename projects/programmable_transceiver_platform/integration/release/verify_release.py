@@ -2,7 +2,8 @@
 """Verify a completed wafer.space shuttle release bundle (release/pt_<chip>/v<N>/).
 
   verify_release.py <release-dir> [--baseline <v0-dir>] [--write-ledger]
-                    [--spec-dir <spec-dir>] [--reg <risk-register.md>] [--allow-dirty-source]
+                    [--spec-dir <spec-dir>] [--reg <risk-register.md>]
+                    [--allow-dirty-source] [--allow-no-chip-smoke]
   verify_release.py --selftest
 
 Checks:
@@ -10,9 +11,11 @@ Checks:
   2. exit_code == 0, precheck.log reports 'Precheck successfully completed',
      summary.json has all steps finished with 0 error/violation metrics,
      and all *.lyrdb.gz reports have 0 <item> entries
-  3. ERRATA.md present, valid 5-column Markdown table, zero unescaped '|' column shifts
-  4. source.txt and command.txt present with required provenance fields
-  5. Requirements ledger (no-drift rule): reads spec/interface-requirements.md,
+  3. chip_smoke-summary.json present (layout mode), pass == true, selftest == true,
+     faults_by_check empty, and gds_sha256 matches source.txt run:chip/pt_chip_top.gds
+  4. ERRATA.md present, valid 5-column Markdown table, zero unescaped '|' column shifts
+  5. source.txt and command.txt present with required provenance fields
+  6. Requirements ledger (no-drift rule): reads spec/interface-requirements.md,
      spec/performance-requirements.json, spec/risk-register.md and spec/tapeout-readiness.json;
      classifies every requirement ID for this chip as:
        - pass    (status == 'meets', evidence files exist, and embedded block GDS hash matches
@@ -21,16 +24,18 @@ Checks:
                   rows if MOD-05 is open, else fails)
        - retired (explicit status == 'retired' with non-empty reason)
      Fails if any requirement has none of the above (or retired without reason).
+     Includes 'chip_smoke (layout) pass|FAIL' in LEDGER.md.
      With --write-ledger, writes <release-dir>/LEDGER.md.
-  6. With --baseline <v0-dir> (no-regression & requirement-set guard):
+  7. With --baseline <v0-dir> (no-regression & requirement-set guard):
      - Requirement-set guard: fails if any requirement ID present in baseline is missing now,
        unless explicitly retired with reason.
      - Regression guard: fails on any pass -> fail / missing check across precheck steps,
+       chip_smoke (v0 baselines without chip_smoke-summary.json treated as not-run),
        requirement pass statuses, and tapeout-readiness.json block checks, unless explicitly
        retired with reason.
      - ERRATA.md accounting: fails if any baseline ERRATA ID vanished while still open in register.
      - Clean-main rule: fails if uncommitted-*.patch exists (unless --allow-dirty-source).
-  7. pt_chip_top.gds (and precheck_out.oas if present) readable by KLayout with top cell pt_chip_top
+  8. pt_chip_top.gds (and precheck_out.oas if present) readable by KLayout with top cell pt_chip_top
 
 Prints 'READY: pt_<chip> <ver> <dir> <sha256>' on pass and exits 0; exits 1 on any failure.
 """
@@ -245,8 +250,74 @@ def map_req_to_errata(req_id: str, pr_row: dict, open_errata_ids: set, reg_entri
     return []
 
 
+def parse_source_run_gds_sha(rel_dir: Path) -> str:
+    """Read 'run:chip/pt_chip_top.gds <sha64>' from source.txt (empty string if absent)."""
+    src_f = rel_dir / 'source.txt'
+    if not src_f.is_file():
+        return ''
+    for ln in src_f.read_text().splitlines():
+        if ln.startswith('run:chip/pt_chip_top.gds '):
+            parts = ln.split()
+            if len(parts) >= 2:
+                return parts[1].strip().lower()
+    return ''
+
+
+def check_chip_smoke(rel_dir: Path, expected_gds_sha: str, required: bool = True):
+    """Validate chip_smoke-summary.json (layout mode). Returns (info_dict, errors_list)."""
+    cs_f = rel_dir / 'chip_smoke-summary.json'
+    if not cs_f.is_file():
+        if required:
+            return dict(present=False, state='FAIL', detail='missing chip_smoke-summary.json'), ['missing chip_smoke-summary.json']
+        return dict(present=False, state='not-run', detail='not run in baseline'), []
+    try:
+        data = json.loads(cs_f.read_text())
+    except Exception as e:
+        msg = f'invalid chip_smoke-summary.json: {e}'
+        return dict(present=True, state='FAIL', detail=msg), [msg]
+
+    errs = []
+    if data.get('pass') is not True:
+        errs.append(f"chip_smoke pass is not true ({data.get('pass')!r})")
+    if data.get('selftest') is not True:
+        errs.append(f"chip_smoke selftest is not true ({data.get('selftest')!r})")
+    mode = data.get('mode')
+    if mode != 'layout':
+        errs.append(f'chip_smoke mode is not "layout" ({mode!r})')
+    faults = data.get('faults_by_check')
+    if not isinstance(faults, dict) or len(faults) != 0:
+        errs.append(f'chip_smoke faults_by_check non-empty: {faults!r}')
+    gsha = str(data.get('gds_sha256') or '').strip().lower()
+    if expected_gds_sha:
+        if gsha != expected_gds_sha:
+            errs.append(
+                f'chip_smoke gds_sha256 mismatch: {gsha[:12] or "missing"} != source.txt run:chip/pt_chip_top.gds {expected_gds_sha[:12]}'
+            )
+    elif len(gsha) != 64:
+        errs.append(f'chip_smoke gds_sha256 missing or invalid ({gsha!r})')
+
+    msha = str(data.get('macro_sha') or '').strip()
+    state = 'pass' if not errs else 'FAIL'
+    if not errs:
+        detail = f'gds={gsha[:12]} macro={msha[:12] or "-"} selftest=pass faults=0'
+    else:
+        detail = '; '.join(errs)
+    info = dict(
+        present=True,
+        state=state,
+        mode=mode,
+        passed=data.get('pass') is True,
+        selftest=data.get('selftest') is True,
+        faults_by_check=faults if isinstance(faults, dict) else {},
+        gds_sha256=gsha,
+        macro_sha=msha,
+        detail=detail,
+    )
+    return info, errs
+
+
 def build_ledger(chip_short: str, spec_dir: Path, rel_dir: Path, errata_ids: set,
-                 reg_entries: dict, shipped_masters: dict):
+                 reg_entries: dict, shipped_masters: dict, chip_smoke_info: dict = None):
     """Build requirements ledger & tapeout-readiness block-check snapshot.
     Returns (ledger_rows, block_checks, ledger_md_text, errors).
     """
@@ -326,6 +397,8 @@ def build_ledger(chip_short: str, spec_dir: Path, rel_dir: Path, errata_ids: set
 
     # Render LEDGER.md
     cnt = {s: sum(r['state'] == s for r in ledger_rows) for s in ('pass', 'erratum', 'retired', 'FAIL')}
+    cs_state = (chip_smoke_info or {}).get('state', 'not-run')
+    cs_detail = ((chip_smoke_info or {}).get('detail') or '').replace('|', '\\|')
     lines = [
         f'# pt_{chip_short} {rel_dir.name}: requirements ledger',
         '',
@@ -333,7 +406,13 @@ def build_ledger(chip_short: str, spec_dir: Path, rel_dir: Path, errata_ids: set
         '`spec/performance-requirements.json`, `spec/risk-register.md`, and `spec/tapeout-readiness.json`.',
         '',
         f"Summary: pass {cnt['pass']}, erratum {cnt['erratum']}, retired {cnt['retired']}, fail {cnt['FAIL']} "
-        f"(total {len(ledger_rows)} requirements; {len(block_checks)} block checks).",
+        f"(total {len(ledger_rows)} requirements; {len(block_checks)} block checks; chip_smoke (layout) {cs_state}).",
+        '',
+        '## Chip-level checks',
+        '',
+        '| Check | State | Detail |',
+        '|---|---|---|',
+        f'| chip_smoke (layout) | {cs_state} | {cs_detail} |',
         '',
         '## Requirements',
         '',
@@ -507,7 +586,8 @@ print('GDSCHK ' + json.dumps({'top': top.name, 'w_um': round(b.width(), 2), 'h_u
 
 def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = None,
                   reg_path: Path = None, write_ledger: bool = False,
-                  allow_dirty_source: bool = False, skip_docker: bool = False):
+                  allow_dirty_source: bool = False, allow_no_chip_smoke: bool = False,
+                  skip_docker: bool = False):
     rel_dir = rel_dir.resolve()
     errs = []
     ver = rel_dir.name
@@ -573,6 +653,11 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
     if not cmd_f.is_file() or not cmd_f.read_text().strip():
         errs.append('missing or empty command.txt')
 
+    # 4b. chip_smoke (layout mode)
+    run_gds_sha = parse_source_run_gds_sha(rel_dir)
+    chip_smoke_info, cs_errs = check_chip_smoke(rel_dir, run_gds_sha, required=not allow_no_chip_smoke)
+    errs.extend(cs_errs)
+
     # 5. Requirements ledger (no-drift rule)
     sdir = spec_dir.resolve() if spec_dir else (DEFAULT_SPEC_DIR if DEFAULT_SPEC_DIR.is_dir() else None)
     rp = reg_path.resolve() if reg_path else ((sdir / 'risk-register.md') if sdir and (sdir / 'risk-register.md').is_file() else None)
@@ -583,7 +668,8 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
     cur_blk_checks = {}
     if sdir and ((sdir / 'performance-requirements.json').is_file() or (sdir / 'interface-requirements.md').is_file()):
         l_rows, cur_blk_checks, l_md, l_errs = build_ledger(
-            chip_short, sdir, rel_dir, errata_ids, reg_entries, shipped_masters
+            chip_short, sdir, rel_dir, errata_ids, reg_entries, shipped_masters,
+            chip_smoke_info=chip_smoke_info,
         )
         errs.extend(l_errs)
         cur_req_states = {r['id']: r['state'] for r in l_rows}
@@ -681,9 +767,18 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
             if blk_regressions:
                 errs.append(f'block check pass->fail/missing regressions: {blk_regressions}')
 
+        # chip_smoke baseline regression check (v0 bundles without chip_smoke-summary.json are 'not-run', not a failure)
+        b_cs_info, _ = check_chip_smoke(bdir, parse_source_run_gds_sha(bdir), required=False)
+        cs_regression = None
+        if b_cs_info['state'] == 'pass' and chip_smoke_info['state'] != 'pass':
+            cs_regression = f"chip_smoke(pass->{chip_smoke_info['state']})"
+            errs.append(f'chip_smoke regression vs baseline: {cs_regression}')
+
         baseline_report = dict(
             baseline=str(bdir),
             baseline_ledger_source=b_src,
+            baseline_chip_smoke=b_cs_info['state'],
+            chip_smoke_regression=cs_regression,
             uncommitted_patches=patches,
             missing_steps=missing_steps,
             dropped_errata_ids=dropped_ids,
@@ -703,7 +798,8 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
             errs.append(str(e))
 
     out = dict(ok=not errs, errors=errs, chip=chip_dir, version=ver, path=str(rel_dir),
-               sha256=got_sha, errata_rows=len(errata_rows), lyrdb_items=lyrdb_counts, gds_info=gds_info)
+               sha256=got_sha, errata_rows=len(errata_rows), lyrdb_items=lyrdb_counts,
+               chip_smoke=chip_smoke_info, gds_info=gds_info)
     if ledger_summary is not None:
         out['ledger'] = ledger_summary
     if baseline_report is not None:
@@ -711,7 +807,8 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
     return out
 
 
-def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, run_dir: Path, steps: list = None):
+def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, run_dir: Path,
+                       steps: list = None, with_chip_smoke: bool = True):
     d.mkdir(parents=True, exist_ok=True)
     (d / 'pt_chip_top.gds').write_bytes(b'dummy-gds-bytes')
     sha = sha256_file(d / 'pt_chip_top.gds')
@@ -727,10 +824,22 @@ def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, run_dir
     with gzip.open(d / '15-klayout-drc-drc.klayout.lyrdb.gz', 'wt') as fh:
         fh.write('<report-database><items></items></report-database>\n')
     (d / 'ERRATA.md').write_text(f'# {chip} {ver}: known errata\n' + '\n'.join(errata_lines) + '\n')
+    run_gds_sha = '1' * 64
     (d / 'source.txt').write_text(
-        f'chip {chip}\ntree /a commit abc\nrun {run_dir}\nprecheck 1.8.1\ndate 2026-11-29T20:00:00Z\n'
+        f'chip {chip}\ntree /a commit abc\nrun {run_dir}\n'
+        f'run:chip/pt_chip_top.gds {run_gds_sha}\nprecheck 1.8.1\ndate 2026-11-29T20:00:00Z\n'
     )
     (d / 'command.txt').write_text(f'release.sh {chip[3:]} {run_dir}\n')
+    if with_chip_smoke:
+        (d / 'chip_smoke-summary.json').write_text(json.dumps({
+            'mode': 'layout',
+            'chip': chip[3:],
+            'pass': True,
+            'selftest': True,
+            'faults_by_check': {},
+            'gds_sha256': run_gds_sha,
+            'macro_sha': '2' * 64,
+        }) + '\n')
 
 
 def selftest():
@@ -770,15 +879,16 @@ def selftest():
 
         v0 = root / 'pt_rf' / 'v0'
         v1 = root / 'pt_rf' / 'v1'
+        # v0 mimics legacy baseline with no chip_smoke-summary.json
         _make_dummy_bundle(v0, 'pt_rf', 'v0', [
             '| 16 | RFT-07 | demanded-mitigation | x | y |',
             '| 12 | RFR-17 | open | x | y |',
-        ], run_dir)
-        # Positive 1: v0 + write LEDGER.md
-        r_v0 = verify_bundle(v0, spec_dir=sdir, write_ledger=True, skip_docker=True)
+        ], run_dir, with_chip_smoke=False)
+        # Positive 1: legacy v0 (allow_no_chip_smoke=True) + write LEDGER.md
+        r_v0 = verify_bundle(v0, spec_dir=sdir, write_ledger=True, allow_no_chip_smoke=True, skip_docker=True)
         assert r_v0['ok'] and (v0 / 'LEDGER.md').is_file() and r_v0['ledger']['pass'] == 2, f'pos v0 failed: {r_v0}'
 
-        # Positive 2: v1 with RFR-17 mitigated & RF-OLD-REQ deliberately retired with reason
+        # Positive 2: v1 with chip_smoke (layout), RFR-17 mitigated & RF-OLD-REQ deliberately retired with reason, vs v0 baseline without chip_smoke
         pr_v1 = {'rows': [
             {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
             {'id': 'RF-TX-POUT', 'chip': 'rf', 'status': 'fails', 'evidence': [], 'basis': 'RFT-07', 'primary_fix': 'fix'},
@@ -787,25 +897,27 @@ def selftest():
         (sdir / 'performance-requirements.json').write_text(json.dumps(pr_v1))
         _make_dummy_bundle(v1, 'pt_rf', 'v1', [
             '| 16 | RFT-07 | demanded-mitigation | x | y |',
-        ], run_dir)
+        ], run_dir, with_chip_smoke=True)
         r_v1 = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, write_ledger=True, skip_docker=True)
         assert r_v1['ok'] and r_v1['ledger']['retired'] == 1, f'pos v1 failed: {r_v1}'
+        assert r_v1['chip_smoke']['state'] == 'pass' and r_v1['baseline_check']['baseline_chip_smoke'] == 'not-run', r_v1
+        assert '| chip_smoke (layout) | pass |' in (v1 / 'LEDGER.md').read_text(), 'missing chip_smoke line in LEDGER.md'
 
         # Neg 1: corrupt GDS byte -> sha256 mismatch
         (v0 / 'pt_chip_top.gds').write_bytes(b'corrupt')
-        r = verify_bundle(v0, spec_dir=sdir, skip_docker=True)
+        r = verify_bundle(v0, spec_dir=sdir, allow_no_chip_smoke=True, skip_docker=True)
         assert not r['ok'] and any('sha256' in e for e in r['errors']), r
         (v0 / 'pt_chip_top.gds').write_bytes(b'dummy-gds-bytes')
 
         # Neg 2: non-zero exit_code
         (v0 / 'exit_code').write_text('1\n')
-        r = verify_bundle(v0, spec_dir=sdir, skip_docker=True)
+        r = verify_bundle(v0, spec_dir=sdir, allow_no_chip_smoke=True, skip_docker=True)
         assert not r['ok'] and any('exit_code' in e for e in r['errors']), r
         (v0 / 'exit_code').write_text('0\n')
 
         # Neg 3: malformed ERRATA row
         (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | RFT-07 | bad | x | y | z |\n')
-        r = verify_bundle(v0, spec_dir=sdir, skip_docker=True)
+        r = verify_bundle(v0, spec_dir=sdir, allow_no_chip_smoke=True, skip_docker=True)
         assert not r['ok'] and any('malformed ERRATA.md' in e for e in r['errors']), r
         (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | RFT-07 | demanded-mitigation | x | y |\n| 12 | RFR-17 | open | x | y |\n')
 
@@ -856,8 +968,38 @@ def selftest():
         (v1 / 'uncommitted-svalbard.patch').write_text('diff\n')
         r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('violation items' in e for e in r['errors']) and any('uncommitted patches' in e for e in r['errors']), r
+        with gzip.open(v1 / '15-klayout-drc-drc.klayout.lyrdb.gz', 'wt') as fh:
+            fh.write('<report-database><items></items></report-database>\n')
+        (v1 / 'uncommitted-svalbard.patch').unlink()
 
-    print('SELFTEST PASS (2 positive + 9 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch)')
+        # Neg 10: chip_smoke-summary.json missing -> FAIL
+        cs_saved = (v1 / 'chip_smoke-summary.json').read_text()
+        (v1 / 'chip_smoke-summary.json').unlink()
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('missing chip_smoke-summary.json' in e for e in r['errors']), r
+
+        # Neg 11: chip_smoke pass=false -> FAIL
+        cs_bad = json.loads(cs_saved)
+        cs_bad['pass'] = False
+        cs_bad['faults_by_check'] = {'spi': 1}
+        (v1 / 'chip_smoke-summary.json').write_text(json.dumps(cs_bad))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('chip_smoke pass is not true' in e for e in r['errors']) and any('faults_by_check' in e for e in r['errors']), r
+
+        # Neg 12: chip_smoke gds_sha256 mismatch -> FAIL
+        cs_sha = json.loads(cs_saved)
+        cs_sha['gds_sha256'] = '9' * 64
+        (v1 / 'chip_smoke-summary.json').write_text(json.dumps(cs_sha))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('chip_smoke gds_sha256 mismatch' in e for e in r['errors']), r
+
+        # Neg 13: baseline chip_smoke pass -> candidate fail regression -> FAIL
+        (v0 / 'chip_smoke-summary.json').write_text(cs_saved)
+        (v1 / 'chip_smoke-summary.json').write_text(json.dumps(cs_bad))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('chip_smoke regression vs baseline' in e for e in r['errors']), r
+
+    print('SELFTEST PASS (2 positive + 13 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression)')
 
 
 def main():
@@ -868,6 +1010,7 @@ def main():
     ap.add_argument('--reg', help='Risk register path (default: <spec-dir>/risk-register.md)')
     ap.add_argument('--write-ledger', action='store_true', help='Write <release_dir>/LEDGER.md')
     ap.add_argument('--allow-dirty-source', action='store_true', help='Allow uncommitted-*.patch with --baseline')
+    ap.add_argument('--allow-no-chip-smoke', action='store_true', help='Allow missing chip_smoke-summary.json (for legacy v0 bundles)')
     ap.add_argument('--selftest', action='store_true', help='Run built-in positive and negative controls')
     args = ap.parse_args()
     if args.selftest:
@@ -882,6 +1025,7 @@ def main():
         reg_path=Path(args.reg) if args.reg else None,
         write_ledger=args.write_ledger,
         allow_dirty_source=args.allow_dirty_source,
+        allow_no_chip_smoke=args.allow_no_chip_smoke,
     )
     print(json.dumps(res, indent=1))
     if res['ok']:

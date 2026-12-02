@@ -246,7 +246,7 @@ for inst, d in pads.items():
     if 'Y' not in d: continue
     ynet = d['Y'][1]
     is_in = not ynet.startswith('NC_')
-    if cell.endswith('in_c'): in_pads += 1; continue
+    if cell.endswith(('in_c', 'in_s')): in_pads += 1; continue   # input-only cells (IE built in)
     if is_in:
         in_pads += 1
         if d['IE'][0] != '1': fault('pad_ie', f'input pad {inst}: IE = {d["IE"][0]} (net {d["IE"][1]}), Y drives {ynet}')

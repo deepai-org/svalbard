@@ -5,6 +5,11 @@
 # GDS and already carries the template's seal ring and the four gf180mcu_ws_ip__* ID cells). This script does not
 # write into the run dir. Steps:
 #   1. copy chip/pt_chip_top.gds (+ manifest.json) into the release work dir
+#   1b. chip power-up smoke test in layout mode (verification/chip_smoke/signoff_hook.sh <chip> <run> <wd>/chip_smoke --layout:
+#      bench wired from the netlist extracted from the run's chip GDS, with its negative control). Every candidate; a FAIL
+#      fails the candidate before fill (failed-<date>/ keeps the chip_smoke results). The bundle always carries
+#      chip_smoke-summary.json (pass, selftest, faults_by_check, gds_sha256 = sha256 of the run's chip/pt_chip_top.gds) and
+#      chip_smoke-{test,selftest}.log for verify_release.
 #   2. fill (signoff/fill/run_fill.sh, keep-out set rf) with the fill scripts of PDK 2fdf40d, the PDK precheck 1.8.1
 #      pins (its Poly2 fill avoids block-prefilled COMP dummy; the 792ef67 scripts gave 309 DCF.5 on fpw-29)
 #   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
@@ -16,10 +21,10 @@
 #      sha256 of the run's chip GDS, routed.def and manifest), command.txt. The precheck's own output (ID filled in,
 #      .oas) is kept as precheck_out.oas for reference.
 #      ERRATA.md from the main checkout's errata.py, notes-<chip>.md and spec/risk-register.md (always current).
-# Exit 0 only if the precheck passes; a failing candidate goes to release/<chip>/failed-<date>/ (no GDS kept).
+# Exit 0 only if chip_smoke and the precheck pass; a failing candidate goes to release/<chip>/failed-<date>/ (no GDS kept).
 # Heavy jobs: fill (2 threads) then precheck (4 threads), one at a time.  Env: RELEASE_DIR (default <repo>/scratch/release).
 set -u -o pipefail
-[ $# -eq 2 ] || { sed -n 2,19p "$0"; exit 2; }
+[ $# -eq 2 ] || { sed -n 2,25p "$0"; exit 2; }
 CHIP=${1#pt_}; RUN=$(realpath "$2")
 case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
 HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
@@ -35,6 +40,15 @@ PCVER="$(cat "$PC_ENV/VERSION" 2>/dev/null || echo unknown) $(grep -o 'PDK_COMMI
 mkdir -p "$REL"; WD=$(mktemp -d "$REL/work-XXXX"); trap 'rm -rf "$WD"' EXIT
 echo "release pt_$CHIP from $RUN, precheck env $PC_ENV ($PCVER), work $WD"
 mkdir -p "$WD/chip"; cp "$G" "$WD/chip/pt_chip_top.gds"; [ -f "$RUN/chip/manifest.json" ] && cp "$RUN/chip/manifest.json" "$WD/chip/"
+SM="$ROOT/projects/programmable_transceiver_platform/verification/chip_smoke/signoff_hook.sh"
+"$SM" "$CHIP" "$RUN" "$WD/chip_smoke" --layout > "$WD/chip_smoke.out" 2>&1; SMRC=$?
+tail -1 "$WD/chip_smoke.out"
+save_smoke() { cp "$WD/chip_smoke/summary.json" "$1/chip_smoke-summary.json" 2>/dev/null || echo '{"pass": false, "error": "no summary"}' > "$1/chip_smoke-summary.json"
+  for l in test selftest; do [ -f "$WD/chip_smoke/$l.log" ] && cp "$WD/chip_smoke/$l.log" "$1/chip_smoke-$l.log"; done; cp "$WD/chip_smoke.out" "$1/chip_smoke.out"; }
+if [ "$SMRC" != 0 ]; then
+  O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$O"; save_smoke "$O"
+  echo "$0 $*" > "$O/command.txt"; echo "CHIP_SMOKE FAILED (layout mode, exit $SMRC): $O"; exit 1
+fi
 SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$WD "$SO/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds > "$WD/fill.out" 2>&1 \
   && [ -f "$WD/fill/rf_filled.gds" ] || { cat "$WD/fill.out"; echo "FILL FAILED"; exit 1; }
 env -u OMP_NUM_THREADS "$SO/precheck/run_precheck.sh" "$WD/fill/rf_filled.gds" pt_chip_top "$WD/precheck" 4 > "$WD/precheck.out" 2>&1
@@ -46,7 +60,7 @@ if [ "$RC" = 0 ]; then
 else
   O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ)
 fi
-mkdir -p "$O"
+mkdir -p "$O"; save_smoke "$O"
 cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/rf_fill.log" "$O/"
 for r in "$WD"/precheck/runs/precheck/*/reports/*.lyrdb; do [ -f "$r" ] && gzip -c "$r" > "$O/$(basename "$(dirname "$(dirname "$r")")")-$(basename "$r").gz"; done   # finding locations
 for T in $(printf '%s\n' "$ROOT" ${SRC_TREE:-} | sort -u); do      # this tree + the run's source tree (SRC_TREE)

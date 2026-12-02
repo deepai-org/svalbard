@@ -26,6 +26,12 @@ module gf180mcu_fd_io__in_c(input wire PU, PD, inout wire PAD, output wire Y, in
  smoke_pad_core c(.CS(1'b1), .SL(1'b0), .IE(1'b1), .OE(1'b0), .PU(PU), .PD(PD), .A(1'b0), .PDRV0(1'b0), .PDRV1(1'b0),
   .DVDD(DVDD), .DVSS(DVSS), .VDD(VDD), .VSS(VSS), .PAD(PAD), .Y(Y));
 endmodule
+// Schmitt input-only cell (RESET_N since v1): at logic level the same as in_c (hysteresis is analog, checked in the
+// dead-chip boot-path decks)
+module gf180mcu_fd_io__in_s(input wire PU, PD, inout wire PAD, output wire Y, inout wire DVDD, DVSS, VDD, VSS);
+ smoke_pad_core c(.CS(1'b1), .SL(1'b0), .IE(1'b1), .OE(1'b0), .PU(PU), .PD(PD), .A(1'b0), .PDRV0(1'b0), .PDRV1(1'b0),
+  .DVDD(DVDD), .DVSS(DVSS), .VDD(VDD), .VSS(VSS), .PAD(PAD), .Y(Y));
+endmodule
 module gf180mcu_fd_io__asig_5p0(inout wire ASIG5V, DVDD, DVSS, VDD, VSS); endmodule
 module gf180mcu_fd_io__dvdd(inout wire DVDD, DVSS, VSS); endmodule
 module gf180mcu_fd_io__dvss(inout wire DVDD, DVSS, VDD); endmodule

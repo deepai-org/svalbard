@@ -12,6 +12,7 @@ ISLAND_BIT = {'wired': 0, 'rf': 1, 'pll': 2, 'conv': 4, 'debug': 5}
 PAYLOAD = {'rf': ('rf', 'conv'), 'wired': ('wired',)}
 
 
+POR_WAIT_US = 50000     # >= 50 ms after the supply ramp before RESET_N release / first SPI (POR 35.1-46.2 ms, BRD-03)
 EXTRA_ATB = ()          # negative control hook: a code with no leaf on this chip must read 'open bus'
 RAIL_CODE = {'debug': 12, 'pll': 9, 'rf': 8, 'conv': 11, 'wired': 7}
 
@@ -29,7 +30,7 @@ def atb_walk(r, board, codes, vdd=3.30, log=print):
             log(f'  ATB1 {c:2d} rejected by the register file (no leaf on pt_{r.chip})  FAIL'); fails.append(c); continue
         r.commit()
         v = board.atb_read(c); ion = r.read(A_ISLAND) & 0x3F
-        ok, lim = atb.judge(c, v, vdd, ion)
+        ok, lim = atb.judge(c, v, vdd, ion, r.chip)
         log(f'  ATB1 {c:2d} = {"open bus" if v is None else f"{v:.4f} V"}  [{lim}] {"ok" if ok else "FAIL"}')
         if not ok: fails.append(c)
     r.set(**{'debug.atb.atb1': 0}); r.commit()
@@ -54,7 +55,7 @@ def clock_limits(dclass):
     """DIG-09 clock/rate limits per die class (bring-up.md section 6a)."""
     if dclass == 'slow':
         return dict(
-            pre_trim_host_word_clk_max_mhz=125.0,
+            pre_trim_host_word_clk_max_mhz=110.0,      # STA rule: 110 MHz untrimmed (BRD-03)
             pre_trim_ref_in_max_mhz=60.0,
             pre_trim_arm_monitor_on_aosc=False,
             ref_in_max_mhz=75.0,
@@ -64,7 +65,7 @@ def clock_limits(dclass):
             ct_wclk_max_mhz=115.0,
         )
     return dict(
-        pre_trim_host_word_clk_max_mhz=125.0,
+        pre_trim_host_word_clk_max_mhz=110.0,      # STA rule: 110 MHz untrimmed (BRD-03)
         pre_trim_ref_in_max_mhz=60.0,
         pre_trim_arm_monitor_on_aosc=True,
         ref_in_max_mhz=100.0,
@@ -99,7 +100,8 @@ def run(spi, board, chip, f_ref, log=print, cold_start=True):
     r, out = Regs(spi, chip), {}
     board.shadow = r.shadow          # later steps continue from the same host shadow
     # 1. power-up and reset (B49, B53): RESET_N low through the ramp, then release
-    board.reset(True); board.wait_us(1000); board.reset(False); board.wait_us(10)
+    # POR releases 35.1-46.2 ms after the ramp (extracted, BRD-03): no SPI before POR_WAIT_US
+    board.reset(True); board.wait_us(POR_WAIT_US); board.reset(False); board.wait_us(10)
     if hasattr(board, 'supply_current_ma'):
         i_rst = board.supply_current_ma()
         out['reset_current_ma'] = i_rst
@@ -260,14 +262,14 @@ MODES = {
         ('wired receive (CDR, CTLE, slicer, capture)', [
             {'core.refchain.dist_en_wire': 1, 'ring_l.config.modulus': 1, 'ring_l.config.enable': 1},
             {'cdr.state.state': 2},
-            {'ctle.state.state': 2, 'slicer.state.state': 2, 'termination.config.hs_enable': 1,
+            {'rxselect.state.state': 2, 'ctle.state.state': 2, 'slicer.state.state': 2, 'termination.config.hs_enable': 1,
              'termination.config.hs_term_enable': 1, 'ctle.config.peak': 5, 'ring_c.config.modulus': 3, 'ring_c.config.kp': 6,
              'slicer.capture.rate_mode': 1},
             ('wait', 100), ('status', 'status.wired.rx_state', None)], True),
         ('wired receive 2.5 Gb/s (quarter rate, capture r8 needs RCS = 1, TIM-35)', [
             {'core.refchain.dist_en_wire': 1, 'ring_l.config.modulus': 1, 'ring_l.config.enable': 1},
             {'cdr.state.state': 2},
-            {'ctle.state.state': 2, 'slicer.state.state': 2, 'termination.config.hs_enable': 1,
+            {'rxselect.state.state': 2, 'ctle.state.state': 2, 'slicer.state.state': 2, 'termination.config.hs_enable': 1,
              'termination.config.hs_term_enable': 1, 'ctle.config.peak': 5, 'ring_c.config.modulus': 3, 'ring_c.config.kp': 6,
              'slicer.capture.rate_mode': 0, 'slicer.capture.rcsel': 1},
             ('wait', 100), ('status', 'status.wired.rx_state', None)], True),

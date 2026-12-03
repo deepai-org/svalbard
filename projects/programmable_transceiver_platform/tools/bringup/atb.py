@@ -14,7 +14,8 @@ R_METER = 10e6
 # code: (name, island bit or None, expected volts as a function of VDD, low, high limit fn, source impedance, basis)
 def _vdd(v): return v
 EXPECT = {
-    55: ('VBG (trimmed)', None, lambda v: 1.200, lambda v: 1.190, lambda v: 1.210, 5e3, 'core_support README: trim to 1.200 V; untrimmed 1.204-1.220'),
+    # read at bring-up step 4, before the VBG trim (BRD-03): judged against the untrimmed spread; VBG_TRIMMED after trimming
+    55: ('VBG (untrimmed)', None, lambda v: 1.212, lambda v: 1.17, lambda v: 1.25, 5e3, 'bring-up.md T7: untrimmed 1.204-1.220 V expected, limit 1.17-1.25 (trimmed: VBG_TRIMMED, T8)'),
     1: ('ROOT_REF', None, lambda v: 0.92, lambda v: 0.80, lambda v: 1.05, 20e3, 'core_support README 0.92 V nominal; +-13 % for Vt spread'),
     2: ('VREF0', None, lambda v: 1.000, lambda v: 0.985, lambda v: 1.015, 20e3, 'pt_bias_vref = 5/6 VBG (1.010 at VBG 1.212)'),
     3: ('VCM master', None, lambda v: v/2, lambda v: 0.495*v, lambda v: 0.505*v, 40e3, 'pt_bias_vref VDD/2 divider'),
@@ -28,6 +29,15 @@ EXPECT = {
     10: ('wired_tx rail', 0, _vdd, lambda v: v-0.05, lambda v: v+0.01, 1.0, 'as above'),
     32: ('REF_VCM (refvcm on)', 2, lambda v: 0.4988*v, lambda v: 0.495*v, lambda v: 0.502*v, 40e3, 'core_support README pt_refvcm 0.4984-0.4992 VDD, 40 kOhm source'),
 }
+VBG_TRIMMED = (1.190, 1.210)      # VBG after the trim to 1.200 V (core_support README)
+# per-chip leaf differences (BRD-03): pt_wired ATB1 code 11 is the slicer threshold VTAP (chips/wired/chip.conn INT-04 F7),
+# not the conv rail (pt_wired has no conv island). VTAP follows the vthdac code (+-1.43 V differential full scale): in range only
+EXPECT_CHIP = {'wired': {11: ('VTAP (slicer threshold A+, pt_vthdac)', 0, lambda v: v/2, lambda v: 0.0, lambda v: v, 20e3,
+                              'analog/wired_rx README pt_vthdac; value follows the DAC code: within the rails only')}}
+
+
+def expect(code, chip=None):
+    return EXPECT_CHIP.get(chip, {}).get(code, EXPECT[code])
 RAIL_OFF_MAX = 0.3      # register-map / debug-controls: switched rail reads < 0.3 V off
 
 
@@ -42,9 +52,9 @@ class AtbSim:
     """Reads what the RTL actually closed (leaf, group, pad switch) and returns the meter voltage of the modelled node;
     None if the switch path is open (a software or RTL fault: the bus floats)."""
     def __init__(self, sim, chip, vdd=3.30):
-        self.sim, self.vdd, self.leaves = sim, vdd, leaves(chip)
+        self.sim, self.vdd, self.leaves, self.chip = sim, vdd, leaves(chip), chip
     def node_volts(self, code, island_on):
-        name, isl, f, lo, hi, rsrc, basis = EXPECT[code]
+        name, isl, f, lo, hi, rsrc, basis = expect(code, self.chip)
         v = f(self.vdd) if (isl is None or island_on >> isl & 1) else 0.0
         return v*R_METER/(R_METER+rsrc+R_BUS)
     def read(self, code):
@@ -54,8 +64,8 @@ class AtbSim:
         return self.node_volts(code, ion)
 
 
-def judge(code, volts, vdd, island_on):
-    name, isl, f, lo, hi, rsrc, basis = EXPECT[code]
+def judge(code, volts, vdd, island_on, chip=None):
+    name, isl, f, lo, hi, rsrc, basis = expect(code, chip)
     if isl is not None and not island_on >> isl & 1:
         return volts is not None and volts < RAIL_OFF_MAX, f'{name} (island off) < {RAIL_OFF_MAX} V'
     return volts is not None and lo(vdd) <= volts <= hi(vdd), f'{name} {lo(vdd):.3f}..{hi(vdd):.3f} V ({basis})'

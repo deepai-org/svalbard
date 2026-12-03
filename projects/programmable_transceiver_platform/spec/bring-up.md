@@ -13,7 +13,8 @@ observation pins, and they must work with every ambitious block dead.
 
 - Supply from the per-die regulator at **3.30 V** (B2), slew ≤ 0.3 V/µs, soft start, no hot-plug (B52).
 - `RESET_N` low (B1 supervisor wire-ANDed with an FPGA GPIO, B49) from before the ramp until the supply has been in
-  window ≥ 1 ms (B49, B53(2)), on every power-up, strap fitted or not.
+  window ≥ 50 ms (B49, B53(2)), on every power-up, strap fitted or not: the on-chip POR releases 35.1-46.2 ms after
+  the ramp (extracted, BRD-03), and no SPI transfer is valid before it (`tools/bringup/sequence.py` `POR_WAIT_US`).
 - SPI idle levels by board resistors: `CS_N` high, `SCLK` low, `MOSI` low; no SCLK edge while `CS_N` is high (B50).
 - No partner drives a custom signal pad above 1 V before the supply is valid: FPGA host pins tristated (B6 bus
   switch on all FPGA-connected pins), `RF_TX` choke load switch OFF (B4/B17), REF_IN oscillator, external LO, link
@@ -24,7 +25,7 @@ observation pins, and they must work with every ambitious block dead.
 ## 1. Power-up and reset
 
 1. Ramp the supply (B52). Record the supply current with `RESET_N` low (tapeout-plan order).
-2. Release `RESET_N` with `CS_N` high and SCLK low (register-map "Commit, reset and CDC").
+2. Wait ≥ 50 ms after the ramp (POR 35.1-46.2 ms), then release `RESET_N` with `CS_N` high and SCLK low (register-map "Commit, reset and CDC").
 3. Read `RESET_STATUS` 0x0D first: b0 = 1 (POR seen), b2 = strap level (0 expected), b4:2 = {POR masked, key
    override, strap} (B51). Write 0x0003 to clear b1:0, pulse `RESET_N`, read again: b1 alone = a RESET_N-only reset.
    b0 stuck at 1 with the strap = POR still asserted.
@@ -194,7 +195,9 @@ Each mode's register sequence is the block owner's; the generic rules are:
   after power-up (B26); RX = LNA → mixers → bbfilter → ADC, calibration in register-map "Per-board calibration
   sequence" steps 2-7; TX = enable the `B17` test-board `RF_TX` choke load switch **only after `rf` island `s_pg_rf_tx = 1`** (`PP-01`), then DAC → bbfilter tx → txmix → txsum → rfdriver with `rfdriver.mute` until the board
   network (B17) is confirmed (disable the `B17` load switch before turning `rf` island off).
-- pt_wired: rings (`ring_l`, `ring_c`), then termination (`termination.config`), CTLE, slicer, capture
+- pt_wired: rings (`ring_l`, `ring_c`), then termination (`termination.config`), CTLE with `rxselect.state` = 2 in the
+  same commit (`rxselect.select.branch` = 0; with `rxselect` off its clamp shorts `SL_P/N`, the CTLE outputs, to VSS:
+  BRD-03, no hardware interlock in v1), slicer, capture
   (`status.wired.rx_*`); TX through the pad interlock (`txpad.config.branch`, `status.wired.tx_state`); USB per
   `analog/wired_tx/README.md` section 4 with B11 amplitude calibration; fallback first (tapeout-plan), e.g. the
   WTX_EXT → WIRE_TX route (`debug.wtx_ext.enable`, verification/check_chip_fallback.py).

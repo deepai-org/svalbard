@@ -58,6 +58,12 @@ def ngspice(work, name, deck, timeout=7200):
     subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     log = (work / f'{name}.log').read_text(errors='replace')
     solver = 'klu' if '.options klu' in deck else 'default'
+    # deck errors are not solver failures (v2 D4: in v1 a missing include sent decks to the slow default solver, ~30 h):
+    # a file ngspice cannot open, or no log at all, stops here with the deck named; no solver fallback
+    DECKERR = ('could not find', "can't open", 'cannot open', 'No such file', 'unable to find definition', 'Could not find include file')
+    bad = [l.strip() for l in log.splitlines() if any(k.lower() in l.lower() for k in DECKERR)]
+    if bad or not log.strip():
+        raise RuntimeError(f'{work}/{name}.spice: deck error, not a solver failure: {bad[:3] or "empty log"}')
     OPFAIL = ('operating point could not be simulated', 'Timestep too small', 'Transient op failed')
     if solver == 'klu' and any(k in log for k in OPFAIL):      # KLU rule: rerun once with the default solver
         (work / f'{name}.klu.log').write_text(log)

@@ -53,7 +53,7 @@ cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/
 cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: no $RUN/signoff/signoff.json (verify_release fails without it)"
   echo "$0 $*" > "$O/command.txt"; echo "CHIP_SMOKE FAILED (layout mode, exit $SMRC): $O"; exit 1
 fi
-SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$WD "$SO/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds > "$WD/fill.out" 2>&1 \
+SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$WD "$SO/fill/run_fill.sh" "$KSET" 2 chip/pt_chip_top.gds > "$WD/fill.out" 2>&1 \
   && [ -f "$WD/fill/${KSET}_filled.gds" ] || { cat "$WD/fill.out"; echo "FILL FAILED"; exit 1; }
 env -u OMP_NUM_THREADS "$SO/precheck/run_precheck.sh" "$WD/fill/${KSET}_filled.gds" pt_chip_top "$WD/precheck" 4 > "$WD/precheck.out" 2>&1
 RC=$(cat "$WD/precheck/exit_code" 2>/dev/null || echo 99)

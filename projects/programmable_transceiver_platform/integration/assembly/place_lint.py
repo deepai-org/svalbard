@@ -27,7 +27,7 @@ Negative control: place_lint.py --selftest <run dir> injects one fault per check
 each to fail."""
 import json, os, re, sys, collections
 
-DW, DH = 8.2, 6.5         # pt_antdiode outline (kl_place)
+DW, DH = 9.42, 7.8        # pt_antdiode outline (kl_place, INT-42)
 
 
 def load(run):

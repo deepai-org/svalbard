@@ -220,13 +220,15 @@ DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)
-ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'BIAS_rfdriver', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_CODEB[2]', 'ADCI_CODEB[3]', 'ADCI_CODEB[4]', 'ADCI_CODEB[5]', 'ADCI_CODEB[6]', 'ADCI_CODEB[7]', 'ADCI_CODEB[8]', 'ADCI_CODEB[9]', 'ADCI_CODEB[10]', 'ADCI_CODEB[11]', 'ADCI_OVL', 'CLK_OBS_DBG', 'AUX_CK', 'HOST_CLK', 'CONV_CLK', 'PLL_TX_FBCK', 'c_lo_mmd_en',
+ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_CODEB[2]', 'ADCI_CODEB[3]', 'ADCI_CODEB[4]', 'ADCI_CODEB[5]', 'ADCI_CODEB[6]', 'ADCI_CODEB[7]', 'ADCI_CODEB[8]', 'ADCI_CODEB[9]', 'ADCI_CODEB[10]', 'ADCI_CODEB[11]', 'ADCI_OVL', 'CLK_OBS_DBG', 'AUX_CK', 'HOST_CLK', 'CONV_CLK', 'PLL_TX_FBCK', 'c_lo_mmd_en',
               # coordinator 2026-11-27: every net that has violated in some run (fnmatch patterns)
-              'ADCI_CODE[[]*', 'ADCI_CODEB[[]*', 'CHAR_RP_SMP', 'atb0_sw[[]*', 'atb1_sw[[]*', 'atb1_en', 'CONV_CLK_C', 'RAIL_pll', 'spi_mosi',
+              'ADCI_CODE[[]*', 'ADCI_CODEB[[]*', 'atb0_sw[[]*', 'atb1_sw[[]*', 'atb1_en', 'CONV_CLK_C', 'RAIL_pll', 'spi_mosi',
               'host_word_clk', 'island_en[[]*', 'c_rfdriver_en',
               # plan-rf4 deck (2026-11-27): core-bias controls (short but gate-tiny), island rails
               'c_bgap_*', 'c_biasgen_*', 'c_refchain_*', 'c_refbuf_*', 'c_pll_cdr_*', 'RAIL_*', 'AUX_PRESENT', 'PLL_CDR_LOCK', 's_pg_*')}
 ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_wired
+# CHAR_RP_SMP and BIAS_rfdriver carry no diode (INT-42, v2): a 36 um2 junction on a characterisation sample node and on a bias
+# node is a leakage / capacitance error; route.tcl's jumper-only antenna repair protects them
 # plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck
 # minimum-size diode (pt_antdiode_s, 0.9 x 0.9 um n+, ~1.2 fF) on excluded clock / status nets, gate ends only: net -> driver
 # instance (coordinator 2026-11-28: LO_FB, WIRE_CK allowed; LO_VTDET allowed because DET is an inverter output, driven)

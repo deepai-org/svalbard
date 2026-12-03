@@ -1349,36 +1349,43 @@ man['antenna_diode_nets'] = sorted(AD_NETS)
 man['antenna_diodes'] = []
 if AD_NETS:
     dc = ly.create_cell('pt_antdiode')
-    L_ = lambda a: ly.layer(a, 0)
+    L_ = lambda a, d=0: ly.layer(a, d)
+    # INT-42 (v2): the PDK diode_nd2ps_03v3 form, so read-back LVS extracts it and its anode is a contacted tap: n+ COMP in
+    # Nplus + DIODE_MK (115/5), the n+ and its p+ substrate tap inside one LVPWELL (204/0, 0.88 um over COMP as the PDK PCell
+    # draws it, all inside the cell outline), the tap contacted to Metal1 (substrate = VSS). The LVPWELL edge is the outline,
+    # so the placement keep-outs (blocks + 3 um) hold for the well too.
     # 6 x 6 um n+ (36 um2, 2026-11-27): with the swapped grid long nets carry more Metal4; the deck counts 2 x diode area
     # (ANT.16 MF 2), so a 2 x 2 diode covered only about 1.7 mm of Metal4 at the 400 ratio
-    dc.shapes(L_(22)).insert(db.Box(um(0.25), um(0.25), um(6.25), um(6.25)))           # COMP 6 x 6
-    dc.shapes(L_(32)).insert(db.Box(0, 0, um(6.5), um(6.5)))                          # Nplus, 0.25 enclosure
-    dc.shapes(L_(22)).insert(db.Box(um(7.3), um(0.25), um(7.9), um(6.25)))            # substrate tap (DF.14_LV: p+ within 20 um of n+)
-    dc.shapes(L_(31)).insert(db.Box(um(7.05), 0, um(8.15), um(6.5)))                   # Pplus
-    for i_ in range(11):
-        for j_ in range(11):
-            x_ = um(0.25+0.36+0.5*i_); y_ = um(0.25+0.36+0.5*j_)
-            dc.shapes(L_(33)).insert(db.Box(x_, y_, x_+um(0.22), y_+um(0.22)))       # contacts 0.22, 0.28 space, 0.36 COMP enclosure
-    dc.shapes(LI['Metal1']).insert(db.Box(um(0.45), um(0.45), um(6.05), um(6.05)))
-    dc.shapes(L_(35)).insert(db.Box(um(3.12), um(3.12), um(3.38), um(3.38)))         # Via1
-    dc.shapes(LI['Metal2']).insert(db.Box(um(2.85), um(2.85), um(3.65), um(3.65)))
+    def _diode(c_, n0, n1, y0, y1, t0, t1, w, h, ncut, m1, v1, m2, tcuts, tm1):
+        c_.shapes(L_(204)).insert(db.Box(0, 0, um(w), um(h)))                                    # LVPWELL = outline
+        c_.shapes(L_(22)).insert(db.Box(um(n0), um(y0), um(n1), um(y1)))                         # n+ COMP
+        c_.shapes(L_(32)).insert(db.Box(um(n0-0.25), um(y0-0.25), um(n1+0.25), um(y1+0.25)))    # Nplus, 0.25 enclosure
+        c_.shapes(L_(115, 5)).insert(db.Box(um(n0-0.25), um(y0-0.25), um(n1+0.25), um(y1+0.25)))  # DIODE_MK
+        c_.shapes(L_(22)).insert(db.Box(um(t0), um(y0), um(t1), um(y1)))                         # p+ tap COMP (anode)
+        c_.shapes(L_(31)).insert(db.Box(um(t0-0.25), um(y0-0.25), um(t1+0.25), um(y1+0.25)))    # Pplus
+        for x_, y_ in ncut: c_.shapes(L_(33)).insert(db.Box(um(x_), um(y_), um(x_+0.22), um(y_+0.22)))
+        for x_, y_ in tcuts: c_.shapes(L_(33)).insert(db.Box(um(x_), um(y_), um(x_+0.22), um(y_+0.22)))
+        c_.shapes(LI['Metal1']).insert(db.Box(*[um(v) for v in m1]))
+        c_.shapes(LI['Metal1']).insert(db.Box(*[um(v) for v in tm1]))                          # tap Metal1 (substrate tie)
+        c_.shapes(L_(35)).insert(db.Box(*[um(v) for v in v1]))
+        c_.shapes(LI['Metal2']).insert(db.Box(*[um(v) for v in m2]))
+    # pt_antdiode 9.42 x 7.80: n+ 0.88..6.88 x 0.90..6.90, tap 7.66..8.54 (0.53 um implant gap as v1), LVPWELL 0.88 over both
+    _diode(dc, 0.88, 6.88, 0.90, 6.90, 7.66, 8.54, 9.42, 7.80,
+           [(0.88+0.36+0.5*i_, 0.90+0.36+0.5*j_) for i_ in range(11) for j_ in range(11)],
+           (1.08, 1.10, 6.68, 6.70), (3.75, 3.77, 4.01, 4.03), (3.48, 3.50, 4.28, 4.30),
+           [(7.99, 1.26+0.5*j_) for j_ in range(11)], (7.88, 1.10, 8.32, 6.70))
     open('/run/lef/pt_antdiode.lef', 'w').write('\n'.join(['MACRO pt_antdiode', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', '  FOREIGN pt_antdiode 0 0 ;',
-        '  SIZE 8.200 BY 6.500 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 36.0 ;', '    PORT',
-        '      LAYER Metal2 ; RECT 2.850 2.850 3.650 3.650 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 8.200 6.500 ;',
+        '  SIZE 9.420 BY 7.800 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 36.0 ;', '    PORT',
+        '      LAYER Metal2 ; RECT 3.480 3.500 4.280 4.300 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 9.420 7.800 ;',
         '  END', 'END pt_antdiode', '']))
-    ds = ly.create_cell('pt_antdiode_s')      # minimum-size n+ diode: 0.9 x 0.9 COMP, one contact, p+ tap
-    ds.shapes(L_(22)).insert(db.Box(um(0.25), um(0.25), um(1.15), um(1.15)))
-    ds.shapes(L_(32)).insert(db.Box(0, 0, um(1.4), um(1.4)))
-    ds.shapes(L_(22)).insert(db.Box(um(2.2), um(0.25), um(2.8), um(1.15)))
-    ds.shapes(L_(31)).insert(db.Box(um(1.95), 0, um(3.05), um(1.4)))
-    ds.shapes(L_(33)).insert(db.Box(um(0.59), um(0.59), um(0.81), um(0.81)))
-    ds.shapes(LI['Metal1']).insert(db.Box(um(0.3), um(0.3), um(1.1), um(1.1)))
-    ds.shapes(L_(35)).insert(db.Box(um(0.57), um(0.57), um(0.83), um(0.83)))
-    ds.shapes(LI['Metal2']).insert(db.Box(um(0.3), um(0.3), um(1.1), um(1.1)))
+    ds = ly.create_cell('pt_antdiode_s')      # minimum-size n+ diode: 0.9 x 0.9 COMP, one contact, contacted p+ tap, LVPWELL
+    # pt_antdiode_s 4.38 x 2.66: n+ 0.88..1.78, tap 2.62..3.50 x 0.88..1.78
+    _diode(ds, 0.88, 1.78, 0.88, 1.78, 2.62, 3.50, 4.38, 2.66,
+           [(1.22, 1.22)], (0.93, 0.93, 1.73, 1.73), (1.20, 1.20, 1.46, 1.46), (0.93, 0.93, 1.73, 1.73),
+           [(2.95, 1.22)], (2.84, 0.93, 3.28, 1.73))
     open('/run/lef/pt_antdiode_s.lef', 'w').write('\n'.join(['MACRO pt_antdiode_s', '  CLASS BLOCK ;', '  ORIGIN 0 0 ;', '  FOREIGN pt_antdiode_s 0 0 ;',
-        '  SIZE 3.100 BY 1.400 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 0.81 ;', '    PORT',
-        '      LAYER Metal2 ; RECT 0.300 0.300 1.100 1.100 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 3.100 1.400 ;',
+        '  SIZE 4.380 BY 2.660 ;', '  SYMMETRY X Y ;', '  PIN A', '    DIRECTION INOUT ;', '    USE SIGNAL ;', '    ANTENNADIFFAREA 0.81 ;', '    PORT',
+        '      LAYER Metal2 ; RECT 0.930 0.930 1.730 1.730 ;', '    END', '  END A', '  OBS', '    LAYER Metal1 ;', '      RECT 0.000 0.000 4.380 2.660 ;',
         '  END', 'END pt_antdiode_s', '']))
     occ = db.Region([db.Box(*[um(v) for v in b_['bbox']]) for b_ in man['blocks'].values()]).merged().sized(um(3))
     occ += db.Region(db.Box(0, 0, um(C.DIE[2]), um(C.DIE[3]))) - db.Region(db.Box(*[um(v) for v in C.CORE]))
@@ -1403,7 +1410,7 @@ if AD_NETS:
         # common.ANT_GATE_BIG: gate ends only (like ANT_SMALL) but the full 6 x 6 um diode (long lines into the macro: the
         # min-size diode at the pin left ANT.16_ii_ANT.3 on a 1.6 mm WRX_DW line, v1w-7)
         bg_ = sm_ and net_ in C.ANT_GATE_BIG.get(CHIP, set())
-        hw_, hh_ = (1.55, 0.7) if sm_ and not bg_ else (4.1, 3.25)
+        hw_, hh_ = (2.19, 1.33) if sm_ and not bg_ else (4.71, 3.9)      # half outline of pt_antdiode_s / pt_antdiode (INT-42 sizes)
         for i_, p_ in ends_:
             if not sm_ and i_ == 'digital' and any(x_['placed'] for x_ in man['antenna_diodes'] if x_['net'] == net_): continue
             # island rails: one diode per rail protects every gate on it; a diode at each load added rail branches into the

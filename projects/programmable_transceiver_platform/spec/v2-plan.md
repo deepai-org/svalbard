@@ -22,7 +22,7 @@ floorplan. Candidates are built only from clean main. No track merges after the 
 | Track | Item | Chip | Gate / cutoff |
 | --- | --- | --- | --- |
 | A | Wide routing on power, RF, HS, LO, ref and clock nets (PDN-18, INT-39): drawn M4/M5 straps for VREG_TX, VREG_CDR, VDD_LO, RF_TX_P/N and RAIL_* heavy branches; wide NDR, no Metal1, ≥ 2 via cuts for the RF_RX/LNA, TX_MAIN/POST, HSRX, LO_I/Q, WIRE_CK, HOST_CLK and VREF_CONV classes. `wmon_sel` re-homed next to `slicer` only if no other block moves. Check why TX_POST_N's HPWL is 2.4× TX_POST_P's. | both | `route_rc_gate.py` after route |
-| B | Fill keep-outs (INT-40): analog blocks and custom pad families get PMNDMY + NDMY; post-fill assertion of 0 dummy polygons in protected boxes | both | go/no-go: density passes on v1-rf17 and v1w-11 by T+2 h, else v3 |
+| B | Fill keep-outs (INT-40): analog blocks and custom pad families get PMNDMY + NDMY; post-fill assertion of 0 dummy polygons in protected boxes | pt_wired only; pt_rf INT-40 → v3 (M1 29.2 / M2 27.4 % < 30 with analog keep-outs) | go/no-go 08:10Z: GO pt_wired (v1w-11 density 0 violations), NO-GO pt_rf |
 | C | Macro bug fixes, pins and outline identical to v1, in this order: USB-04, ISL-05, RFT-08, DIG-11, BRD-03 interlock, DIG-12, CDC-03 / DBG-04 / DIG-13 (with the SDC holes) | both | each fix needs a test that fails on v1 RTL and passes after the fix; RTL freeze and PnR start by T+2.5 h (T+3 h at most); STA shows no new boot-path violation; Rule-3 review plus bootpath on the routed candidate by T+8.5 h, else the v1 macro ships |
 | D1 | INT-42 antenna diode cell: LVPWELL + DIODE_MK + VSS-tapped p+; CHAR_RP_SMP and BIAS_rfdriver use metal jumpers instead of diodes | both | windowed DRC on the new cell before any candidate |
 | D2 | PAD-18 `pad_wirepad` 6 V PULLUP fix | wired | outline and pins identical, pad DRC/LVS/stress check plus chip_smoke, by T+2.5 h, else v3 |
@@ -68,7 +68,7 @@ Identical to `spec/v1-plan.md` (dead-chip rules 1–4, no silent drift, full reg
 changes:
 - The baseline for `verify_release.py` is the v1 release of each chip.
 - `route_rc_gate.py` passes.
-- Track B's post-fill assertion passes.
+- Track B's post-fill assertion passes (pt_wired).
 - Published as a GitHub release tagged `pt_<chip>-v2`.
 
 Ownership: assembly, Tracks A, B and D, and the release cut are coordinator-A's agents. Track C, the Rule-3 review,

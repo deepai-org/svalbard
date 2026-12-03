@@ -10,7 +10,8 @@
 #      fails the candidate before fill (failed-<date>/ keeps the chip_smoke results). The bundle always carries
 #      chip_smoke-summary.json (pass, selftest, faults_by_check, gds_sha256 = sha256 of the run's chip/pt_chip_top.gds) and
 #      chip_smoke-{test,selftest}.log for verify_release.
-#   2. fill (signoff/fill/run_fill.sh, keep-out set rf) with the fill scripts of PDK 2fdf40d, the PDK precheck 1.8.1
+#   2. fill (signoff/fill/run_fill.sh, keep-out set KSET: wired = analog = every keepouts.json row, PMNDMY + DE-legal NDMY
+#      tiles, dummies stripped from the protected boxes, INT-40 assertion of 0 dummy polygons there; rf = v1 set rf) with the fill scripts of PDK 2fdf40d, the PDK precheck 1.8.1
 #      pins (its Poly2 fill avoids block-prefilled COMP dummy; the 792ef67 scripts gave 309 DCF.5 on fpw-29)
 #   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
 #      (default 1.8.1: scratch/integration/signoff-run/pc181 with PC_SHELL=signoff-devshell-181;
@@ -27,6 +28,7 @@ set -u -o pipefail
 [ $# -eq 2 ] || { sed -n 2,25p "$0"; exit 2; }
 CHIP=${1#pt_}; RUN=$(realpath "$2")
 case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
+KSET=rf; [ "$CHIP" = wired ] && KSET=analog      # fill keep-out set (INT-40: pt_rf analog set -> v3, M1/M2 < 30 %)
 HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
 DATA=$(git -C "$ROOT" worktree list --porcelain | head -1 | sed 's/^worktree //')     # main checkout: PDK trees, scratch
 export PC_ENV=${PC_ENV:-$DATA/scratch/integration/signoff-run/pc181} PC_SHELL=${PC_SHELL:-signoff-devshell-181}
@@ -52,8 +54,8 @@ cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: n
   echo "$0 $*" > "$O/command.txt"; echo "CHIP_SMOKE FAILED (layout mode, exit $SMRC): $O"; exit 1
 fi
 SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$WD "$SO/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds > "$WD/fill.out" 2>&1 \
-  && [ -f "$WD/fill/rf_filled.gds" ] || { cat "$WD/fill.out"; echo "FILL FAILED"; exit 1; }
-env -u OMP_NUM_THREADS "$SO/precheck/run_precheck.sh" "$WD/fill/rf_filled.gds" pt_chip_top "$WD/precheck" 4 > "$WD/precheck.out" 2>&1
+  && [ -f "$WD/fill/${KSET}_filled.gds" ] || { cat "$WD/fill.out"; echo "FILL FAILED"; exit 1; }
+env -u OMP_NUM_THREADS "$SO/precheck/run_precheck.sh" "$WD/fill/${KSET}_filled.gds" pt_chip_top "$WD/precheck" 4 > "$WD/precheck.out" 2>&1
 RC=$(cat "$WD/precheck/exit_code" 2>/dev/null || echo 99)
 python3 "$SO/precheck/summarise.py" "$WD/precheck" > "$WD/summary.txt" 2>&1
 grep -q "Precheck successfully completed" "$WD/precheck/precheck.log" || [ "$RC" != 0 ] || RC=98
@@ -65,7 +67,8 @@ fi
 mkdir -p "$O"; save_smoke "$O"
 cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/lvs/chip/lvs.json (verify_release fails without it)"      # INT-41
 cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: no $RUN/signoff/signoff.json (verify_release fails without it)"
-cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/rf_fill.log" "$O/"
+cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/${KSET}_fill.log" "$O/"
+[ "$KSET" = analog ] && cp "$WD/fill/analog_ko.json" "$WD/fill/analog_stripped.assert.json" "$O/"
 for r in "$WD"/precheck/runs/precheck/*/reports/*.lyrdb; do [ -f "$r" ] && gzip -c "$r" > "$O/$(basename "$(dirname "$(dirname "$r")")")-$(basename "$r").gz"; done   # finding locations
 for T in $(printf '%s\n' "$ROOT" ${SRC_TREE:-} | sort -u); do      # this tree + the run's source tree (SRC_TREE)
   n=$(basename "$T"); git -C "$T" diff HEAD > "$O/uncommitted-$n.patch"; [ -s "$O/uncommitted-$n.patch" ] || rm "$O/uncommitted-$n.patch"
@@ -78,7 +81,7 @@ done
   echo "precheck $PCVER"; echo "date $(date -u +%FT%TZ)"; } > "$O/source.txt"
 echo "$0 $*  (PC_ENV=$PC_ENV PC_SHELL=$PC_SHELL PDK_LIVE=$PDK_LIVE)" > "$O/command.txt"
 if [ "$RC" = 0 ]; then
-  mv "$WD/fill/rf_filled.gds" "$O/pt_chip_top.gds"; (cd "$O" && sha256sum pt_chip_top.gds > pt_chip_top.gds.sha256)
+  mv "$WD/fill/${KSET}_filled.gds" "$O/pt_chip_top.gds"; (cd "$O" && sha256sum pt_chip_top.gds > pt_chip_top.gds.sha256)
   [ -f "$WD/precheck/out/pt_chip_top.oas" ] && mv "$WD/precheck/out/pt_chip_top.oas" "$O/precheck_out.oas"
   python3 "$ROOT/projects/programmable_transceiver_platform/integration/release/errata.py" "$CHIP" "v$N" --notes "$ROOT/projects/programmable_transceiver_platform/integration/release/notes-$CHIP.md" \
     --reg "$ROOT/projects/programmable_transceiver_platform/spec/risk-register.md" > "$O/ERRATA.md" || echo "WARNING: errata.py failed; ERRATA.md incomplete"

@@ -11,7 +11,7 @@ The assembly flow calls these as stages (`../assembly/run.sh <chip> drc | lvs | 
 
 ```
 export SIGNOFF_CHIP=rf
-fill/run_fill.sh rf 2 chip/pt_chip_top.gds                     # keep-out set none|must|rf|analog|allblocks -> fill/rf_filled.gds
+fill/run_fill.sh analog 2 chip/pt_chip_top.gds                 # keep-out set none|must|rf|analog|allblocks -> fill/analog_filled.gds (release: wired analog, rf rf)
 drc/run_all.sh chip/pt_chip_top.gds pt_chip_top chip            # density, antenna, main deck (shuttle deck, KLayout 0.30.9)
 python3 drc/locate.py <run>/drc/<tag>/report.lyrdb.gz           # violations per rule and per block (manifest, cell_owner.json)
 python3 lvs/gen_netlist.py <run>/lvs/pt_chip_top.ref.spice --chip $SIGNOFF_CHIP
@@ -51,9 +51,14 @@ known-answer and negative-control test (thirteen injected faults incl. chip_smok
 ## Fill and keep-outs
 
 Fill = the shuttle PDK's `fill_all.rb` (792ef67) on the whole die, then a second COMP pass of the PDK `fill_comp.rb` on 330 um tiles (`fill_wrap.rb`, `-rd comp_seam=0` turns it off): the PDK pass drops cells that straddle its die-centred 400 um tile borders, which left a DCF.1a window on pt_rf plan-rf8b. Keep-outs are top-level marker boxes over instances,
-chosen by `keepouts.json`: PMNDMY (no dummy metal) on sensitive blocks, PMNDMY + IND_MK on inductors (no dummy COMP /
-Poly2, exempt from DCF.1a). Whole-block NDMY is not usable (main-deck DE.3: one NDMY shape <= 15 000 um2; DE.4: 20 um
-between them). Block owners should draw these markers in their own GDS (SO-2); the table is a stop-gap.
+chosen by `keepouts.json` (release set: pt_wired `analog` = every row, INT-40; pt_rf the v1 set `rf`, its INT-40 part is v3): PMNDMY (no dummy metal / Poly2) on the instance
+outline + margin, IND_MK on inductors, and (set analog only) NDMY (no dummy COMP, exempt from DCF.1a). One NDMY per block is illegal
+(main-deck DE.3: no NDMY polygon >= 15 000 um2 with an edge > 80 um; DE.4: 20 um between NDMY), so `keepout.py` cuts
+the NDMY area into 100 x 100 um die-grid tiles with 20 um lanes, keeps 20 um from NDMY the layout already has, and fails
+on any DE.2/3/4 hit. After fill, `strip_fill.py` deletes every fill instance that overlaps a protected box (the lanes'
+dummy COMP and anything else) and counts what is left; `keepouts_check.py --fill-assert` requires 0 (run_fill.sh fails
+otherwise). A 20 um lane is not a DCF.1a window. Block owners should draw these markers in their own GDS (SO-2); the
+table is a stop-gap.
 
 ## LVS
 

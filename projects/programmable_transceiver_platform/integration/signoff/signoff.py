@@ -29,6 +29,7 @@ if '--reason' in args:
 if len(args) != 2 or args[0].replace('pt_', '') not in ('rf', 'wired'):
     sys.exit(__doc__)
 CHIP = args[0].replace('pt_', ''); RUN = os.path.abspath(args[1])
+KSET = 'analog' if CHIP == 'wired' else 'rf'   # release fill keep-out set (INT-40: pt_rf analog set -> v3)
 if UPDATE:
     ALL = True
     if not REASON: sys.exit('--update-baseline needs --reason "<why the baseline moves>"')
@@ -190,17 +191,17 @@ def c_density():
     return dict(gates={}, info={'total (before fill, reported only)': c['total'], 'rules': c['rules']}, src=src + ' drc/chip_density', report_only=True)
 def c_density_filled():
     """post-fill density gate (the shuttle precheck's density step): fill the run's GDS with the shuttle fill (keep-out set
-    rf, as the assembly fill stage), run the PDK density deck on it: any violation fails. Negative control: the same
+    KSET, as release.sh and the assembly fill stage), run the PDK density deck on it: any violation fails. Negative control: the same
     deck on a copy with all fill removed in one 500 um window (fill/unfill_window.py) must report violations."""
-    F = RUN + '/fill/rf_filled.gds'; stamp = RUN + '/fill/rf_filled.src_sha256'; src = 'collected'
+    F = RUN + f'/fill/{KSET}_filled.gds'; stamp = RUN + f'/fill/{KSET}_filled.src_sha256'; src = 'collected'
     cur = lambda: os.path.isfile(F) and os.path.isfile(stamp) and open(stamp).read().strip() == GSHA   # fill made by this check from this GDS
     if not cur():
-        if COLLECT: raise Fail('density_filled: fill/rf_filled.gds missing or not of this GDS (--collect-only)')
-        sh([SO + '/fill/run_fill.sh', 'rf', '2', 'chip/pt_chip_top.gds'], OUT + '/fill.log'); src = 'rerun'
-        if not os.path.isfile(F): raise Fail('density_filled: fill wrote no fill/rf_filled.gds (see signoff/fill.log)')
+        if COLLECT: raise Fail(f'density_filled: fill/{KSET}_filled.gds missing or not of this GDS (--collect-only)')
+        sh([SO + '/fill/run_fill.sh', KSET, '2', 'chip/pt_chip_top.gds'], OUT + '/fill.log'); src = 'rerun'
+        if not os.path.isfile(F): raise Fail(f'density_filled: fill wrote no fill/{KSET}_filled.gds (see signoff/fill.log)')
         open(stamp, 'w').write(GSHA + '\n')
     fsha = sha256(F)
-    s1, c = drc('density', 'chip_filled_density', 'fill/rf_filled.gds', fsha)
+    s1, c = drc('density', 'chip_filled_density', f'fill/{KSET}_filled.gds', fsha)
     nd = RUN + '/drc/chip_filled_density_negctl'
     def nok():
         try: return open(nd + '/src_sha256').read().strip() == fsha and json.load(open(nd + '/counts.json')).get('total') is not None

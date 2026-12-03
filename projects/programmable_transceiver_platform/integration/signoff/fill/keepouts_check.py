@@ -9,12 +9,17 @@ Usage:
   python3 keepouts_check.py                         # check both chips' chip.conn + selftest
   python3 keepouts_check.py --run <assembly_run>    # also check <run>/masters.json or chip/manifest.json
   python3 keepouts_check.py --selftest              # negative-control self-test only
+  python3 keepouts_check.py --fill-assert <f>.assert.json   # INT-40 post-fill: 0 dummy polygons in protected boxes
+
+Every row must be in the release keep-out set (RELEASE_KSET, the set release.sh passes to run_fill.sh) and carry both
+PMNDMY and NDMY (INT-40: a row outside the release set, or PMNDMY alone, leaves the block to dummy COMP).
 """
 import argparse, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 KO_PATH = os.path.join(HERE, "keepouts.json")
+RELEASE_KSET = "analog"
 
 
 def load_keepouts(path=KO_PATH):
@@ -83,11 +88,32 @@ def check_masters(label, masters, rows, exempt, prefixes):
     return len(missing) == 0
 
 
+def check_rows(rows):
+    bad = [f"{m}: not in set {RELEASE_KSET}" for m, r in rows.items() if RELEASE_KSET not in r.get("sets", [])]
+    bad += [f"{m}: layers {r['layers']} lack PMNDMY+NDMY" for m, r in rows.items() if not {"PMNDMY", "NDMY"} <= set(r["layers"])]
+    print(f"[{'FAIL' if bad else 'PASS'}] rows: {len(rows)} keep-out rows in release set '{RELEASE_KSET}' with PMNDMY+NDMY")
+    for b in bad:
+        print(f"  {b}")
+    return not bad
+
+
+def check_fill_assert(path):
+    a = json.load(open(path))
+    ok = a.get("stripped") is True and a.get("boxes", 0) > 0 and a.get("total") == 0
+    print(f"[{'PASS' if ok else 'FAIL'}] fill assert {path}: {a.get('total')} dummy polygons in {a.get('boxes')} protected boxes"
+          f" (stripped {a.get('stripped')}, removed {a.get('removed_instances')} fill instances)")
+    for k, v in sorted(a.get("per_box", {}).items()):
+        print(f"  {k}: {v}")
+    return ok
+
+
 def run_selftest(rows, exempt, prefixes):
     # Negative control (MANDATE 4a): an unknown block must fail
     ok_neg = not check_masters("selftest-negctl (must FAIL)", {"pt_fake_unlisted_block"}, rows, exempt, prefixes)
     ok_pos = check_masters("selftest-posctl (must PASS)", {"pt_lc_qvco5", "pt_wiredtx8", "pt_digital_macro"}, rows, exempt, prefixes)
-    if not (ok_neg and ok_pos):
+    ok_rows = not check_rows({"pt_fake_pm_only": {"layers": ["PMNDMY"], "sets": ["rf"]}})
+    print("  (row negative control above must FAIL)")
+    if not (ok_neg and ok_pos and ok_rows):
         print("SELFTEST FAIL")
         return False
     print("SELFTEST PASS (negative control caught, positive control passed)")
@@ -99,12 +125,18 @@ def main():
     ap.add_argument("--run", action="append", default=[], help="assembly run directory to check")
     ap.add_argument("--selftest", action="store_true", help="run negative/positive self-test only")
     ap.add_argument("--keepouts", default=KO_PATH)
+    ap.add_argument("--fill-assert", action="append", default=[], help="strip_fill.py *.assert.json; requires 0")
     args = ap.parse_args()
 
     rows, exempt, prefixes = load_keepouts(args.keepouts)
     ok = run_selftest(rows, exempt, prefixes)
     if args.selftest:
         sys.exit(0 if ok else 1)
+    if args.fill_assert:
+        ok = all([check_fill_assert(f) for f in args.fill_assert])
+        print("FILL ASSERT", "PASS" if ok else "FAIL")
+        sys.exit(0 if ok else 1)
+    ok &= check_rows(rows)
 
     for chip in ("rf", "wired"):
         m = parse_conn_masters(chip)

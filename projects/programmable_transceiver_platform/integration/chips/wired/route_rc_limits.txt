@@ -1,0 +1,7 @@
+# Route R/C limits (spec/v2-plan.md table; route_rc_gate.py). Every net listed: 0 um Metal1, >= 2 cuts per via, R < limit.
+# <class> <ohm> <net patterns> [mode=branch heavy_ma=..] [long_um=.. long_ohm=..]
+VREG_TX    6    VREG_TX
+VREG_CDR   15   VREG_CDR
+RAIL       5    RAIL_*  mode=branch heavy_ma=5
+TX_HS      25   TX_MAIN_P TX_MAIN_N TX_POST_P TX_POST_N HSRX_P HSRX_N
+CLK_REF    100  WIRE_CK HOST_CLK  long_um=3500 long_ohm=150

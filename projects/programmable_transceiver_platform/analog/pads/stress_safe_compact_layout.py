@@ -105,10 +105,10 @@ if ESD_A and ESD_A.get('fs_pad_6v'):   # --esd-a b6: the 24 pad-side FS high-sid
     def _fs6(*a, **k):
         c = _b6_build(*a, **k); n = 0
         for i, d in enumerate(c.devices):
-            if _re.fullmatch(r'FS_[PN]_PAD_\d+', d.name):
+            if _re.fullmatch(r'(?:FS|PULLUP)_[PN]_PAD_\d+', d.name):      # PAD-18 (v2): the 8 pad-side pull-up PMOS too
                 if d.model != 'pfet_03v3': raise ValueError('fs_pad_6v: ' + d.name)
                 c.devices[i] = dataclasses.replace(d, model='pfet_06v0', l_um=.55); n += 1
-        if n != 48: raise ValueError(f'fs_pad_6v: {n} devices')
+        if n != 56: raise ValueError(f'fs_pad_6v: {n} devices')
         return c
     _wr.build = _fs6
 if ESD_A is not None:

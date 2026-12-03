@@ -20,12 +20,12 @@ X9 FS_N_WELL FS_N_GATE VDD FS_N_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14
 X10 TERM_OR_P_B VCM_LOW_OK TERM_OR_P_S VDD pfet_03v3 ad=2.7808p pd=13.52u as=2.7808p ps=13.52u w=6.32u l=0.28u
 X11 FS_P_WELL FS_P_GATE VDD FS_P_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
 X12 TERM_N_R PAD_N__15 VSS ppolyf_u r_width=16u r_length=1.16u
-X13 PULLUP_N_WELL PULLUP_N_GATE PULLUP_N_OUT__1 PULLUP_N_WELL pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X13 PULLUP_N_WELL PULLUP_N_GATE PULLUP_N_OUT__1 PULLUP_N_WELL pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
 X14 FS_P_BLEED_3 FS_P_BLEED_4 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X15 HS_N_7 HS_N PAD_N__32 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
 X16 FS_N_WELL FS_N_GATE FS_N_OUT__2 FS_N_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
 X17 FS_N_OUT__6 FS_N_GATE FS_N_WELL FS_N_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
-X18 PULLUP_N_WELL PULLUP_N_GATE PULLUP_N_OUT__1 PULLUP_N_WELL pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X18 PULLUP_N_WELL PULLUP_N_GATE PULLUP_N_OUT__1 PULLUP_N_WELL pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
 X19 PULLUP_N_WELL PULLUP_N_BLEED_0 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X20 FS_P_WELL FS_P_GATE VDD FS_P_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
 X21 FS_N_WELL FS_N_GATE FS_N_OUT__8 FS_N_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
@@ -44,7 +44,7 @@ X32 LSM_H_N FS_N_GATE cap_mim_2f0_m4m5_noshield c_width=27.4u c_length=27.4u
 X33 FS_P_OUT__3 FS_P_GATE FS_P_WELL FS_P_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
 X34 TERM_P_R__10 DIFF_ENABLE TERM_N_R__10 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
 X35 FS_N_BLEED_0 FS_N_BLEED_1 VSS ppolyf_u_1k r_width=1u r_length=12.5u
-X36 PULLUP_P_WELL PULLUP_P_GATE PULLUP_P_OUT__1 PULLUP_P_WELL pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X36 PULLUP_P_WELL PULLUP_P_GATE PULLUP_P_OUT__1 PULLUP_P_WELL pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
 X37 TERM_P_R__6 LS_SLOW LSM_L_P VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
 X38 FS_N_WELL FS_N_GATE FS_N_OUT__8 FS_N_WELL pfet_06v0 ad=6.16p pd=28.88u as=3.64p ps=14.52u w=14u l=0.55u
 X39 PULLUP_N_CONTROL_S VDD VSS VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
@@ -113,7 +113,7 @@ X96 HS_P_9 HS_PBIAS VDD VDD pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u 
 X97 TERM_P_R PAD_P__15 VSS ppolyf_u r_width=16u r_length=1.16u
 X98 TERM_P_R__1 TERM_GATE_P TERM_VCM__4 VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
 X99 FS_N_OUT__14 LS_SLOW_B LSM_H_N FS_N_WELL pfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.55u
-X100 PULLUP_P_WELL PULLUP_P_GATE PULLUP_P_OUT__2 PULLUP_P_WELL pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.28u
+X100 PULLUP_P_WELL PULLUP_P_GATE PULLUP_P_OUT__2 PULLUP_P_WELL pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
 X101 FS_P_BLEED_2 FS_P_BLEED_3 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X102 TERM_VCM__5 TERM_GATE_P TERM_P_R__2 VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p ps=20.52u w=20u l=0.7u
 X103 FS_N_WELL FS_N_GATE FS_N_OUT__3 FS_N_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
@@ -143,7 +143,7 @@ D11 PAD_P__up2 DVDD__kP diode_pd2nw_06v0 pj=51.8u area=22.5p
 D12 VSS PULLUP_P diode_nd2ps_03v3 pj=7.16u area=3.2041p
 X121 TERM_GATE_P_BLEED_4 TERM_GATE_P_BLEED_5 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X122 HS_N_6 HS_PBIAS VDD VDD pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
-X123 PULLUP_P_OUT__1 PULLUP_P_GATE PULLUP_P_WELL PULLUP_P_WELL pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X123 PULLUP_P_OUT__1 PULLUP_P_GATE PULLUP_P_WELL PULLUP_P_WELL pfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.55u
 X124 TRIM_N_2_R PAD_N__16 VSS ppolyf_u r_width=16u r_length=1.2u
 X125 HS_P_13 HS_P PAD_P__35 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
 X126 HS_P_8 HS_P PAD_P__21 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
@@ -275,10 +275,10 @@ X241 DIV_LOW_P DIV_ENABLE VSS VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u 
 D23 VSS__aP PAD_P__dn3 diode_nd2ps_06v0 pj=51.8u area=22.5p
 X242 TERM_P_R__9 DIFF_ENABLE TERM_N_R__9 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
 X243 PULLUP_N_GATE PULLUP_N PULLUP_N_CONTROL_S VSS nfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
-X244 PULLUP_N_OUT__2 PULLUP_N_GATE PULLUP_N_WELL PULLUP_N_WELL pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X244 PULLUP_N_OUT__2 PULLUP_N_GATE PULLUP_N_WELL PULLUP_N_WELL pfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.55u
 X245 TERM_OR_N_B TERM_ENABLE VSS VSS nfet_03v3 ad=1.3904p pd=7.2u as=1.3904p ps=7.2u w=3.16u l=0.28u
 X246 HS_P_10 HS_P PAD_P__28 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
-X247 PULLUP_N_OUT__2 PULLUP_N_GATE PULLUP_N_WELL PULLUP_N_WELL pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X247 PULLUP_N_OUT__2 PULLUP_N_GATE PULLUP_N_WELL PULLUP_N_WELL pfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.55u
 X248 FS_N_BLEED_1 FS_N_BLEED_2 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X249 PULLUP_P_WELL PULLUP_P_GATE VDD PULLUP_P_WELL pfet_06v0 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=0.55u
 X250 HS_P_11 HS_PBIAS VDD VDD pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=1u
@@ -363,7 +363,7 @@ X322 TERM_P_R__3 TERM_GATE_P TERM_VCM__6 VSS nfet_06v0 ad=5.2p pd=20.52u as=5.2p
 X323 VDD FS_P_GATE FS_P_WELL FS_P_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
 X324 HS_P_5 HS_P PAD_P__29 VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
 X325 FS_P_WELL FS_P_GATE VDD FS_P_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
-X326 PULLUP_P_OUT__2 PULLUP_P_GATE PULLUP_P_WELL PULLUP_P_WELL pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.28u
+X326 PULLUP_P_OUT__2 PULLUP_P_GATE PULLUP_P_WELL PULLUP_P_WELL pfet_06v0 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=0.55u
 X327 FS_P_WELL FS_P_BLEED_0 VSS ppolyf_u_1k r_width=1u r_length=12.5u
 X328 FS_P_OUT__10 FS_P_GATE FS_P_WELL FS_P_WELL pfet_06v0 ad=3.64p pd=14.52u as=3.64p ps=14.52u w=14u l=0.55u
 D30 VSS TERM_ENABLE diode_nd2ps_03v3 pj=5.2u area=1.69p

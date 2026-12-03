@@ -6,21 +6,21 @@
  "build_command": "SVALBARD_PAD_IMAGE=svalbard/librelane-gf180-guarded:2026.11 python3 $P/analog/pads/stress_safe_compact_layout.py wired_receive_usb OUT $P/analog/pads/generated/stress-safe-families/network-gc-d2 usbfix6v2lsm 14 '--esd-a={\"term_poly\": [16, 1.16], \"trim_poly\": [4, 1.2], \"fs_poly\": [12, 21], \"fs_pad_6v\": true, \"site\": {\"n_up_left\": 3}, \"tb\": {\"fs\": {\"bus_w2\": 4}, \"top_pins\": true, \"pad_trunk_fill\": true}}'; top tx_with_primary renamed to pad_wirepad + pad_cup.py finalize",
  "rebuild_check": "2026-11-23 rebuild from the generators committed with this publish (layout.py ffe71882, wired_protection_layout_ss.py b2e89345, stress_safe_compact_layout.py 0c0f8b61, pad_site_primary.py 2bca0b81) into esdopt/usb/build/pub7: DRC 0, device LVS match, normalised GDS cea611c5 == candidate b7. Default paths at these shas: reference_clock and wired_receive_usb XOR 0.0 um2 vs their previous published cells (esdopt/ref STATUS L7). pad_hspad / rf-shell default paths through pad_site_primary.py NOT re-checked (rf-shell candidates rebuild with 17.4 um2/site XOR, PC-74 json).",
  "sha256": {
-  "combined.gds": "5f5a48f76be82a9a6432356599fe231bbaea93a23cd5679326510ea2c29118a7",
-  "physical.spice": "02b0fd76d187a686e5f518ba2e8b70449ef881d92a7d9c0809af64bf0213f5e8",
-  "physical-r-typ.spice": "14de7097a00e5286ae7cead59d9c683b5b0859f2f19214b65e069088db6eefc3",
-  "physical-r-high.spice": "6ae2089e5fa2c61582986bf7c934fd876a97f24f0e074cf4c1ecfba688e233a3",
-  "physical-r-typ-rail.spice": "b6405faec37bf93e4db7065d1b75f3954e96cabd706d2184a0700987d80665b4",
-  "physical-r-high-rail.spice": "dacd08e9143a61bc3d01bb73b9cf739cb1704b9a566d0343e9fd6bc4919d5c37",
-  "lvs-reference.spice": "c6141f8e0d33e53dd44b48c57b12e74c1959500d71f45e3c5dbf7873725fa3b1",
-  "combined-lvs.txt": "1d4476a6a2ab7a892fb12a8fed0c6aa9991e45290f358fc987766b9a44629c58",
-  "placement-layout.json": "9d76201d8a345af53b3aee365f31dec0a7c5e54b9618a40fc8fa61f6a44e693d",
+  "combined.gds": "897e2920b3efd2526f482dd5de3d8ffd4b32a0e8b28a7dca66b58e157a3c0e10",
+  "physical.spice": "9e898eea8f73691f75237ed2efd3e495b8df7f322b0805dd76f9f71fc9cce61c",
+  "physical-r-typ.spice": "41133c6acf2203bdeaae1cdd44c2cc1fbb49f003100d7433ce0caa6359d16251",
+  "physical-r-high.spice": "a666370871030571157981b5d89963249a74c7c8c4fc35518ed140fbf7c3542e",
+  "physical-r-typ-rail.spice": "a6192f66b664658cea8309edba0b55e95bdd28ec7118feca7f9641c5f010b126",
+  "physical-r-high-rail.spice": "a479f180dd368dfb26405cddfa19d96f68306b4f973bf0527068727cbdbc5375",
+  "lvs-reference.spice": "6bb4081125a3196bd09c15690b070503bf26943c9a1f6263345c349e823385b7",
+  "combined-lvs.txt": "6cc48c8fa6679f7bec4a741bb9edc59468649d09d619aac29341ae13b1e50251",
+  "placement-layout.json": "bfffc5c0cf371ef3ca45ec40243e88ebd73264e0dd5d996c9aa5d6ab47543aa5",
   "marker-merge.json": "a6e4dbdf8696a8c1f23f3370dab123cebb3cbf32fb04124e9b519285d6ba51d2",
-  "independent-device-audit.json": "4edcb140eaa329052c2c3c9107f535405c69a3f89ce2221f7248e2a939032b60",
-  "layout-screen.json": "20382d3fafceb55956f4a5c18c7e418fa29d58fcbc738fcbc871ad98fcf5a10e",
-  "model-audit.json": "3015480b6edaa403e1e0cea739af3af3ec3f23536440615d29f4b8fdad7265a7",
+  "independent-device-audit.json": "311759571fa5a339aa39edb56746c8b52f58babfaf4a5f6a5999b72a6c807e33",
+  "layout-screen.json": "3f327ec2966e60870a0502883ac6868e47d0c2de061e82920a37dd64424fd958",
+  "model-audit.json": "c2a53da1f90ef857afbe25526fe5dd97d51864bade2c2491996d1f40a7e5b036",
   "lu.json": "ac1e8149a47bdd3fac3145d980788c1c03ef3335459a9eb07673c1edad31fe39",
-  "pad_wirepad-kldrc.json": "ad22c76412002f136692ea78a06f052b34a078e0dc758acf16ac17da0b1d4305"
+  "pad_wirepad-kldrc.json": "b0578df61c664fa7350bbc7865386efb1ff0b80f48e2e4a951a35b4336a5eb95"
  },
  "bbox_um": [
   2.78,
@@ -156,5 +156,6 @@
   "not_rerun": "physical-r-*-rail.spice under-rail C variants and USB HS eye/RL remain from b7 (TERM_VCM/FS_R are outside the bond-site rail band)"
  },
  "pad_cup": "2026-11-28 pad_cup.py publish (integration/assembly, tool/preroute-pads): only the stock Bondpad_5LM stack under each opening (CUP.1a), no Via3/Via4 in the provider-ring rail band (PAD-16); pad_cup check CLEAN, precheck cup_audit clean, KLayout-extracted netlist identical to the pre-fix GDS, shuttle-deck DRC main 0 / antenna 0; 2026-11-28 PAD-17: LVPWELL (0.88 um over COMP, taps within 3 um, never over Nwell) drawn over the n+ diodes outside LVPWELL by pad_cup.diode_lvpwell in the publish step; shuttle-deck DRC main 0 / antenna 0 re-run; KLayout read-back LVS match (pad-lvs-kl.json); LU-01 geometry metric unchanged",
- "publish_command": "python3 $P/analog/pads/pad_publish.py pad_wirepad OUT/combined.gds   (after build_command; pad_cup publish + check, KLayout read-back LVS, records; deterministic: same build -> same sha256)"
+ "publish_command": "python3 $P/analog/pads/pad_publish.py pad_wirepad OUT/combined.gds   (after build_command; pad_cup publish + check, KLayout read-back LVS, records; deterministic: same build -> same sha256)",
+ "pad18_v2": "PAD-18 (v2): the 8 pad-side pull-up PMOS PULLUP_[PN]_PAD_0..3 moved to pfet_06v0 L 0.55 um (fs_pad_6v regex (?:FS|PULLUP)_[PN]_PAD_\\d+, n == 56); same build_command; outline and the 147 port labels identical to the v1 cell; XOR confined to the pull-up devices (x 31-140, y 805-1089) and the generator's own LVPWELL around the pad's antenna diodes; physical-r-* models patched for the same 8 devices; pad_oxide_check.py PASS (0 thin-oxide terminals on pad nodes)"
 }

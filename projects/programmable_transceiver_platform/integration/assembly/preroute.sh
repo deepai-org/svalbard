@@ -43,10 +43,10 @@ one() {   # one(tag, extra build -rd args): windows -> DRC -> classify; prints t
   local t1=$(date +%s)
   if grep -q "(0 to check" "$D/build.log"; then echo "all windows cached" > "$D/drc.log"; : > "$D/report.lyrdb"; else
   kl -r /deck/gf180mcu.drc -rd input=/o/$T/win.gds -rd topcell=PREROUTE_WINDOWS -rd report=/o/$T/report.lyrdb \
-     "-rd decks='beol,-antenna,-density,-cup'" -rd variant=gf180mcuD -rd workers=$W -rd threads=$W > "$D/drc.log" 2>&1
+     "-rd decks='${DK:-beol,-antenna,-density,-cup}'" -rd variant=gf180mcuD -rd workers=$W -rd threads=$W > "$D/drc.log" 2>&1
   grep -q "DRC Total Run time" "$D/drc.log" || { echo "$T: DRC did not finish"; tail -5 "$D/drc.log"; return 2; }; fi
   local t2=$(date +%s)
-  kl -r /a/preroute_win.py -rd mode=attr -rd wgds=/o/$T/win.gds -rd inp=/run/placed.gds -rd win=/o/$T/win.json -rd rdb=/o/$T/report.lyrdb -rd res=/o/$T/result.json -rd cache=/c > "$D/attr.log" 2>&1 || { tail -5 "$D/attr.log"; return 2; }
+  kl -r /a/preroute_win.py -rd mode=attr $X -rd wgds=/o/$T/win.gds -rd inp=/run/placed.gds -rd win=/o/$T/win.json -rd rdb=/o/$T/report.lyrdb -rd res=/o/$T/result.json -rd cache=/c > "$D/attr.log" 2>&1 || { tail -5 "$D/attr.log"; return 2; }
   local t3=$(date +%s); rm -f "$D/win.gds"; gzip -f "$D/report.lyrdb"
   echo "$T: windows $((t1-t0)) s ($(grep -o '([0-9]* to check, [0-9]* cached' "$D/build.log" | tr -d '(')), DRC $((t2-t1)) s, classify $((t3-t2)) s; $(grep -m1 '^windows' "$D/attr.log" | sed 's/.*); //')"
 }
@@ -137,10 +137,19 @@ print(next(d['inst'] for d in p.get('direct_landings', []) if (d['inst'], d['net
   exit 0
 fi
 
+drawn() {   # windows around kl_place's own drawn shapes (antenna diode cells: FEOL no block owner signs), ALL layers, full deck
+  DK='all,-antenna,-density,-cup' one drawn drawn=1 margin=${DRAWN_MARGIN:-4} || return 2
+  gate drawn | tee "$O/gate_drawn.txt" | tail -1
+}
+if [ "${1:-}" = drawn ]; then      # preroute.sh <chip> drawn : that step alone (the drawn-shape DRC of INT-41 / INT-42)
+  ND_=$(drawn | tail -1); sed '$d' "$O/gate_drawn.txt"; echo "drawn-shape windows: context markers $ND_"
+  [ "$ND_" = 0 ] && { echo "DRAWN DRC PASS"; exit 0; } || { echo "DRAWN DRC FAIL"; exit 1; }
+fi
 bash "$A/../py_compile_check.sh" > /dev/null || { bash "$A/../py_compile_check.sh"; echo "PREROUTE FAIL (python syntax)"; exit 1; }
 T0=$(date +%s)
 one chip "$@" || { echo "PREROUTE FAIL (tool)"; exit 1; }
 echo "context markers not accepted (rule, owners):"; NC=$(gate chip | tee "$O/gate.txt" | tail -1); sed '$d' "$O/gate.txt"
+echo "antenna diode cells, all layers:"; NDR=$(drawn | tail -1); sed '$d' "$O/gate_drawn.txt"
 echo "pad keep-out (CUP.1a):"; kl -r /a/pad_keepout.py -rd inp=/run/placed.gds -rd out=/o/pad_keepout.json > "$O/pad_keepout.log" 2>&1
 NK=$(python3 -c "import json; print(json.load(open('$O/pad_keepout.json'))['violations'])" 2>/dev/null || echo -1); sed -n '1,8p' "$O/pad_keepout.log"
 echo "port labels (label_check.py):"; lc -rd out=/o/label_check.json > "$O/label_check.log" 2>&1; NL_=$?; head -1 "$O/label_check.log"
@@ -150,5 +159,5 @@ echo "LVPWELL diodes (INT-37, every block GDS this run read):"; NV=0
 python3 -c "import json; print('\\n'.join(sorted({d['gds'] for d in json.load(open('$RUN/masters.json')).values() if d.get('gds') and not d['gds'].startswith('/foss')})))" > "$O/int37_gds.txt"
 (cd "$DATA" && python3 "$A/../../verification/diode_lvpwell_check.py" $(cat "$O/int37_gds.txt")) > "$O/int37.log" 2>&1 || NV=1; grep -E "^FAIL|^diode_lvpwell_check" "$O/int37.log" | cut -c1-160
 ND=0; bash "$A/tool.sh" "$CHIP" -c 1 python3 /asm/check_devices.py > "$O/devices.log" 2>&1 || ND=1; echo "devices: $(tail -1 "$O/devices.log")"      # no empty block cells (2026-11-29)
-echo "chip $CHIP run $(basename "$RUN"): context $NC, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), abstract pins $([ $NA_ = 0 ] && echo ok || echo FAIL), empty cells $ND, LVPWELL diodes $([ $NV = 0 ] && echo ok || echo FAIL), $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
-[ "$NC" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && [ "$NA_" = 0 ] && [ "$ND" = 0 ] && [ "$NV" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }
+echo "chip $CHIP run $(basename "$RUN"): context $NC, drawn-shape context $NDR, unfed $NS, pad keep-out $NK, port labels $([ $NL_ = 0 ] && echo ok || echo FAIL), abstract pins $([ $NA_ = 0 ] && echo ok || echo FAIL), empty cells $ND, LVPWELL diodes $([ $NV = 0 ] && echo ok || echo FAIL), $(( $(date +%s)-T0 )) s" | tee "$O/summary.txt"
+[ "$NC" = 0 ] && [ "$NDR" = 0 ] && [ "$NS" = 0 ] && [ "$NK" = 0 ] && [ "$NL_" = 0 ] && [ "$NA_" = 0 ] && [ "$ND" = 0 ] && [ "$NV" = 0 ] && echo "PREROUTE PASS" || { echo "PREROUTE FAIL"; exit 1; }

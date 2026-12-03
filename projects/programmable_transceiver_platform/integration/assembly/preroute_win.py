@@ -29,6 +29,11 @@ g = globals()
 mode = g.get('mode', 'build'); RES_PATH = g.get('res'); margin = float(g.get('margin', 15)); only = [s for s in g.get('only', '').split(',') if s]
 ly = pya.Layout(); ly.read(inp); top = ly.top_cell(); dbu = ly.dbu
 U = lambda v: int(round(v / dbu))
+# drawn=1 (INT-41 / INT-42, v2): windows around the shapes kl_place draws itself (antenna diodes, island bars, direct
+# landings) with ALL layers kept (FEOL included: the diode cells' COMP / implants / LVPWELL / contacts are signed by no block
+# owner); the window is the drawn shape + margin, overlapping windows merged
+DRAWN = g.get('drawn', '0') == '1'
+DRAWN_CELLS = ('pt_antdiode', 'pt_antdiode_s')      # metal-only drawn shapes (bars, landings, straps) are in the BEOL block windows; full-deck windows over them took > 40 min on v1-rf17
 
 
 def is_ctx(name): return name.startswith(CONTEXT)
@@ -37,6 +42,17 @@ def is_ctx(name): return name.startswith(CONTEXT)
 def windows():
     """[(name, cell, box)] one per top-level non-context instance; names from the GDS (cell name + index)"""
     out = []; seen = collections.Counter()
+    if DRAWN:
+        r = pya.Region()
+        for i in top.each_inst():
+            if i.cell.name.split('$')[0] not in DRAWN_CELLS: continue
+            for li in ly.layer_indexes():
+                for q in pya.Region(i.cell.begin_shapes_rec(li)).transformed(i.cplx_trans).merged().each(): r.insert(q.bbox())
+        r.merge()
+        for k, q in enumerate(r.each()):
+            b = q.bbox(); cn = next((i.cell.name for i in top.each_overlapping_inst(b) if i.cell.name.split('$')[0] in DRAWN_CELLS), 'drawn')
+            out.append((f'{cn}@{b.left*dbu:.1f},{b.bottom*dbu:.1f}', cn, b))
+        return out
     for i in top.each_inst():
         cn = i.cell.name
         if is_ctx(cn) or i.cell.bbox().empty(): continue
@@ -47,7 +63,7 @@ def windows():
 
 
 if mode == 'build':
-    for li in list(ly.layer_indexes()):
+    for li in (list(ly.layer_indexes()) if not DRAWN else []):
         info = ly.get_info(li)
         if (info.layer, info.datatype) not in KEEP: ly.delete_layer(li)
     neg = g.get('neg', ''); negbox = None
@@ -83,11 +99,17 @@ if mode == 'build':
         else: raise SystemExit(f'unknown neg {neg}')
         negbox = [round(v * dbu, 3) for v in (c.x - U(1), c.y - U(1), c.x + U(10), c.y + U(4.2))]
     boxes = [b.enlarged(U(margin), U(margin)) & top.bbox() for _, _, b in W]
+    if DRAWN:      # merge overlapping windows (diodes sit in rows): one window per connected group
+        mr = pya.Region(boxes).merged(); W2, B2 = [], []
+        for q in mr.each():
+            bb = q.bbox(); ws = [w for w, b in zip(W, boxes) if b.overlaps(bb)]
+            W2.append((ws[0][0] + (f'+{len(ws)-1}' if len(ws) > 1 else ''), ws[0][1], bb.enlarged(-U(margin), -U(margin)))); B2.append(bb)
+        W, boxes = W2, B2
     # content key of each window: every top-level instance's kept shapes inside it (cell name, layer, polygons relative to
     # the window corner) plus the deck / margin; a window whose key has a cached result is not checked again
     cache = g.get('cache', ''); DECK = g.get('deckid', '')
     def key(bb):
-        h = hashlib.sha256(f'{DECK}|{margin}|{EDGE}|{bb.width()}x{bb.height()}'.encode())
+        h = hashlib.sha256(f'{DECK}|{margin}|{EDGE}|{DRAWN}|{bb.width()}x{bb.height()}'.encode())
         mv = pya.Vector(-bb.left, -bb.bottom); parts = []
         for i in top.each_inst():
             if not i.bbox().overlaps(bb): continue
@@ -128,7 +150,7 @@ else:
     wj = json.load(open(win)); WA = wj['windows']; WR = [r for r in WA if not r['cached']]; cache = g.get('cache', '')
     for r in WR: r['tile'] = pya.DBox(r['win'][0] + r['shift'][0], r['win'][1] + r['shift'][1], r['win'][2] + r['shift'][0], r['win'][3] + r['shift'][1])
     # instance shape probes on the stripped BEOL layers
-    lis = [li for li in ly.layer_indexes() if (ly.get_info(li).layer, ly.get_info(li).datatype) in KEEP]
+    lis = [li for li in ly.layer_indexes() if DRAWN or (ly.get_info(li).layer, ly.get_info(li).datatype) in KEEP]
     insts = [(i, i.cell.name, i.dbbox()) for i in top.each_inst()]
     RL = {'V2': [(38, 0), (36, 0), (42, 0)], 'V3': [(40, 0), (42, 0), (46, 0)], 'V4': [(41, 0), (46, 0), (81, 0)], 'V5': [(82, 0), (81, 0), (53, 0)],
           'M2': [(36, 0)], 'M3': [(42, 0)], 'M4': [(46, 0)], 'M5': [(81, 0)], 'MT': [(81, 0), (53, 0)], 'MSLOT5': [(81, 0)]}

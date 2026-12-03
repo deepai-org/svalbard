@@ -9,9 +9,11 @@ import json, os, shutil, subprocess, sys, tempfile
 SO = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.abspath(sys.argv[1])
 CHIP = os.environ.get('SIGNOFF_CHIP') or json.load(open(SRC + '/check_conn.json'))['chip']
 KSET = 'analog' if CHIP == 'wired' else 'rf'
-FILES = ['place.log', 'route/route.log', 'route/routed.def', 'check_conn.json', 'lvs/chip/lvs.json', 'lvs/padsup.log',
+FILES = ['place.log', 'place.json', 'route/route.log', 'route/routed.def', 'check_conn.json', 'lvs/chip/lvs.json', 'lvs/padsup.log',
          'shortcheck.json', 'grid_conn.txt', 'lvs/pt_chip_top.ref.spice', 'signoff/chip_smoke/summary.json'] + [f'drc/chip_{d}/{f}' for d in ('main', 'antenna', 'density', 'filled_density') for f in ('counts.json', 'meta.txt')] + \
         [f'fill/{KSET}_filled.src_sha256', 'signoff/cup/cup_audit.json', 'signoff/cup/negctl.json', 'drc/chip_filled_density_negctl/counts.json', 'drc/chip_filled_density_negctl/src_sha256']
+if os.path.isfile(SO + '/lvs/run_top_lvs_bb.sh') and os.path.isfile(SRC + '/signoff/lvs_bb/summary.json'):
+    FILES.append('signoff/lvs_bb/summary.json')
 TMP = tempfile.mkdtemp(prefix='signoff_selftest_')
 def make(name):
     r = f'{TMP}/{name}'; os.makedirs(r + '/chip')
@@ -71,7 +73,10 @@ expect('shortcheck join', lambda r: edit(r, 'shortcheck.json', lambda t: t.repla
 expect('grid VDD/VSS join', gc_join, {'grid_conn': 'fail'})
 expect('chip_smoke fail', lambda r: edit(r, 'signoff/chip_smoke/summary.json', lambda t: t.replace('"pass": true', '"pass": false')), {'chip_smoke': 'fail'})
 expect('chip_smoke conn-only', lambda r: edit(r, 'signoff/chip_smoke/summary.json', lambda t: t.replace('"mode": "layout"', '"mode": "conn"')), {'chip_smoke': 'fail'})
-expect('antenna up', lambda r: drc_up(r, 'antenna', sorted(base['counts']['antenna'])[0], 1), {'antenna': 'regressed'})
+if base['counts']['antenna']:
+    expect('antenna up', lambda r: drc_up(r, 'antenna', sorted(base['counts']['antenna'])[0], 1), {'antenna': 'regressed'})
+else:
+    expect('antenna up', lambda r: drc_up(r, 'antenna', 'ANT.6', 1), {'antenna': 'fail'})
 expect('drc new class', lambda r: drc_up(r, 'main', 'V1.1', 1), {'drc_main': 'fail'})
 expect('drc other gds', lambda r: edit(r, 'drc/chip_main/meta.txt', lambda t: t.replace('sha256=', 'sha256=0')), {'drc_main': 'fail'})
 expect('grid block unfed', lambda r: gc_json(r, lambda d: d['unfed'].append('selftest_block VDD')), {'grid_conn': 'fail'})
@@ -88,7 +93,7 @@ def cup_hit(r):
     p = r + '/signoff/cup/cup_audit.json'; d = json.load(open(p)); d['openings_with_non_stack'] += 1
     d['pads'][0]['non_stack']['COMP'] = dict(area_um2=1.0); json.dump(d, open(p, 'w'))
 expect('cup shape under pad', cup_hit, {'cup': 'fail'})
-expect('cup negctl blind', lambda r: edit(r, 'signoff/cup/negctl.json', lambda t: t.replace('"COMP"', '"XCOMP"', 1)), {'cup': 'fail'})
+expect('cup negctl blind', lambda r: edit(r, 'signoff/cup/negctl.json', lambda t: t.replace('"COMP"', '"XCOMP"')), {'cup': 'fail'})
 # every signoff check must have a must-fail case here, or a stated reason why not
 import re as _re
 EXEMPT = {'check_top': 'reruns from a HEAD export; its own --selftest is a gate of the check',

@@ -1,13 +1,14 @@
 {
  "chip": "pt_rf",
  "provisional": false,
- "source": {"commit": "b1c40f20", "where": "integration/assembly/README.md 'Last verified (committed)' pt_rf"},
- "reason": "coordinator 2026-11-27: main's last verified pt_rf (b1c40f20): DRT 2, main DRC 3 (V1.2a 2, M4.2b 1), antenna 22 (ANT.6 13, ANT.5 7, ANT.12 2; base-rule classes, deck i/ii variants fold onto them); LVS by name and every gate zero-tolerance. Replaces the provisional plan-rf4 baseline, which hid regressions.",
- "date": "2026-11-27",
+ "source": {"release": "pt_rf-v1", "run": "scratch/integration/v1-rf17", "gds_sha256": "4f38ed73"},
+ "reason": "v1 release baseline (v1-rf17, tighter than 2026-11-27 b1c40f20): DRT 2, main DRC 0, antenna 0, lvs_name 0, lvs_bb 0.",
+ "date": "2026-12-03",
  "counts": {
   "drt": {"violations": 2},
   "lvs_name": {"stray layout nets": 0},
-  "antenna": {"ANT.6": 13, "ANT.5": 7, "ANT.12": 2},
-  "drc_main": {"V1.2a": 2, "M4.2b": 1}
+  "antenna": {},
+  "drc_main": {},
+  "lvs_bb": {}
  }
 }

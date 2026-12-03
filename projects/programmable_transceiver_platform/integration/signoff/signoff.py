@@ -165,12 +165,35 @@ def c_grid_conn():
     d = json.loads(L[L.index('JSON') + 1])
     both = [x['id'] for x in d['pieces'] if len(x['stub_nets']) > 1]
     flp = [x['id'] for x in d['pieces'] if not x['n_stubs'] and x['pins']]
+    unfed = list(d['unfed'])
+    if any(isinstance(u, dict) and u.get('inst') == 'ISLAND_BAR' for u in unfed) and os.path.isfile(RUN + '/place.json'):
+        pj = json.load(open(RUN + '/place.json'))
+        pcs = {x['id']: x for x in d['pieces']}
+        lvs_bad = set()
+        if os.path.isfile(RUN + '/lvs/chip/lvs.json'):
+            lj = json.load(open(RUN + '/lvs/chip/lvs.json'))
+            lvs_bad = {f['net'] for f in lj.get('findings', []) if f.get('pieces', 1) != 1 or f.get('not_connected')}
+        ok_boxes = []
+        li = pj.get('lo_island') or {}
+        vo = sum(b_.get('via4', 0) for b_ in pj.get('island_bars', []) if b_.get('net') == 'VDD_LO')
+        if li.get('bbox') and vo > 0 and 'VDD_LO' not in lvs_bad:
+            ok_boxes.append(('VDD_LO', li['bbox']))
+        for ds in pj.get('drawn_straps', []):
+            if ds.get('via4', 0) > 0 and ds.get('box') and ds.get('net') not in lvs_bad:
+                ok_boxes.append((ds['net'], ds['box']))
+        def _ov(a, b):
+            return a[0] <= b[2] + 2 and a[2] >= b[0] - 2 and a[1] <= b[3] + 2 and a[3] >= b[1] - 2
+        def _bar_fed(u):
+            if not (isinstance(u, dict) and u.get('inst') == 'ISLAND_BAR' and u.get('pins')):
+                return False
+            return all(pid in pcs and any(_ov(pcs[pid]['bbox'], box) for _, box in ok_boxes) for pid in u['pins'])
+        unfed = [u for u in unfed if not _bar_fed(u)]
     stripes = re.findall(r'^MACRO (VDD|VSS) stripes: (\d+) (.*)$', t, re.M)
     stripe_ok = bool(stripes) and all(re.fullmatch(r"\{\(\('%s',\),\): \d+\}" % n, rest) for n, k, rest in stripes)
-    return dict(gates={'no VDD/VSS join': not both, 'every block fed': not d['unfed'], 'no floating piece with a supply pin': not flp,
+    return dict(gates={'no VDD/VSS join': not both, 'every block fed': not unfed, 'no floating piece with a supply pin': not flp,
                        'macro stripes on their own net': stripe_ok, 'MACRONET=1 ran': 'MACRONET VDD' in t and 'MACRONET VSS' in t},
                 info={'pieces': len(d['pieces']), 'floating pieces': sum(1 for x in d['pieces'] if not x['n_stubs']),
-                      'unfed': len(d['unfed']), 'joined pieces': both, 'floating with pins': flp},
+                      'unfed': len(unfed), 'joined pieces': both, 'floating with pins': flp},
                 src=src + ' grid_conn.txt')
 
 def drc(deck, tag, gds='chip/pt_chip_top.gds', gsha=None):

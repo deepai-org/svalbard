@@ -375,10 +375,10 @@
   {
    "code": 32,
    "force": "sense_only",
-   "island": "pll",
+   "island": null,
    "kind": "reference",
    "name": "refinput_vcm",
-   "note": "Physical leaf on the refinput receiver input (pt_diff_clk_rx INP, die side of REF_IN). The self-biased ct_rxin legs (40 kohm feedback) set this node's DC level, i.e. the receiver input common mode; the tap is behind the leaf's series isolation."
+   "note": "Physical leaf on the refinput receiver input (pt_diff_clk_rx INP, die side of REF_IN). Moved to always-on core rail (PP-09, DBG-04); available with pll island off."
   },
   {
    "code": 33,
@@ -416,10 +416,14 @@
   {
    "code": 37,
    "force": "sense_only",
-   "island": "pll",
+   "island": null,
    "kind": "reference",
    "name": "vreg_tx",
-   "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated) PP-04: gated by pll (VREG_TX is a pll-island regulator output), not conv."
+   "note": "INT-04 / DBG-04: pt_rf senses VREG_TX (pll-gated); pt_wired leaf37 sits on VCM_MASTER and is gated by conv (absent on pt_wired) so selecting code 37 never closes onto VCM_MASTER.",
+   "sense_island_by_chip": {
+    "rf": "pll",
+    "wired": "conv"
+   }
   },
   {
    "code": 38,
@@ -633,6 +637,7 @@
    ],
    "atb1": [
     7,
+    10,
     23,
     24,
     26,
@@ -1467,9 +1472,7 @@
    "allowed": [
     0,
     1,
-    2,
-    5,
-    6
+    5
    ],
    "atb_bus": null,
    "bits": 3,
@@ -17429,7 +17432,7 @@
  },
  "last_analog": 183,
  "last_debug": 93,
- "map_hash16": 50224,
+ "map_hash16": 2637,
  "obs_status": [
   "island_pgood_wired",
   "island_pgood_rf",
@@ -20739,9 +20742,34 @@
     ],
     [
      "rxlevel.config.path",
+     "ne",
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "cls": "legality",
+   "id": "wired_island_needs_pll",
+   "if_all": [],
+   "if_any": [
+    [
+     "debug.island_power.wired",
      "eq",
      [
-      0
+      1
+     ]
+    ]
+   ],
+   "node": "PP-05 (DIG-11): wired island requires pll island on",
+   "source": "spec/debug-controls.json",
+   "then_all": [
+    [
+     "debug.island_power.pll",
+     "eq",
+     [
+      1
      ]
     ]
    ]

@@ -273,15 +273,20 @@ module tb_top_modes;
   setf(`F_WRX_PICKER__MANUAL_PSEL, 5); commit(1, "manual psel");
   chk(psel === 3'd0, "PSEL moved without a word clock (wire_rx_clk domain register)");
   force dut.wire_rx_clk_c = ref_clk; #2000; chk(psel === 3'd5, "manual PSEL did not reach the capture"); release dut.wire_rx_clk_c;
-  // negative control: pll island off -> ring, cdr, word clock and the ptrim gate drop; the slicer (wired island) stays
-  setf(`F_DEBUG_ISLAND_POWER__PLL, 0); commit(1, "pll island off");
+  // negative control + DIG-11 / PP-05: pll=0 while wired=1 is rejected by commit rule wired_island_needs_pll;
+  // hardware pll pgood loss drops BOTH island_en[0] and island_on[0] (no floating wiredtx8 phase inputs),
+  // and turning wired+pll off cleanly zeroes every pll-island pin (TOP-25).
+  setf(`F_DEBUG_ISLAND_POWER__PLL, 0); commit(0, "DIG-11: pll off with wired on rejected");
+  force s_pg_pll = 1'b0; #10;
+  chk(dut.island_en[0] === 1'b0 && dut.island_on[0] === 1'b0, "DIG-11/PP-05: pll pgood loss drops wired island_en and island_on");
+  chk(analog.p_pll_cdr__EN === 0 && analog.p_cdr__cdr_en === 0 && analog.p_wordclk_rx__EN === 0 && wire_rx_ptrim_en === 0 && mux_ps === 3'b000, "pll pgood off: a pll-island pin is not 0");
+  chk((ctl_all & `PT_TB_MASK_G2) === {$bits(ctl_all){1'b0}}, "pll pgood off: a control port that reaches a pll-island cell is not 0 (TOP-25)");
+  release s_pg_pll; #10;
+  setf(`F_DEBUG_ISLAND_POWER__WIRED, 0); commit(1, "wired + pll islands off");
   chk(analog.p_pll_cdr__EN === 0 && analog.p_cdr__cdr_en === 0 && analog.p_wordclk_rx__EN === 0 && wire_rx_ptrim_en === 0 && mux_ps === 3'b000, "pll island off: a pll-island pin is not 0");
-  // PP-05 (macro batch): the wired switch is enabled only while the pll island is on, and the pll switch stays enabled
-  // while the wired island is still on (wired off before pll)
-  chk(dut.island_en[0] === 1'b0, "PP-05: pll island off left the wired switch enabled");
-  chk(dut.island_en[2] === dut.island_on[0], "PP-05: pll switch not held while the wired island is still on");
+  chk(dut.island_en[0] === 1'b0 && dut.island_en[2] === dut.island_on[0], "PP-05: wired + pll switch off cleanly");
   chk((ctl_all & `PT_TB_MASK_G2) === {$bits(ctl_all){1'b0}}, "pll island off: a control port that reaches a pll-island cell is not 0 (TOP-25)");
-  setf(`F_DEBUG_ISLAND_POWER__PLL, 1); commit(1, "pll island on");
+  setf(`F_DEBUG_ISLAND_POWER__WIRED, 1); setf(`F_DEBUG_ISLAND_POWER__PLL, 1); commit(1, "wired + pll islands on");
   // 100BASE-TX raw path controls (IX-9..IX-13)
   setf(`F_SLICER_THRESHOLD__VTH_ENABLE, 1); setf(`F_SLICER_THRESHOLD__VTH_A, 8'hC3); setf(`F_SLICER_THRESHOLD__VSEL_E1, 2); setf(`F_CTLE_CONFIG__LF_ZERO, 6);
   setf(`F_SLICER_CAPTURE__RATE_MODE, 2); setf(`F_WIREDTX_CONFIG__POST_POLARITY, 1); commit(1, "100BASE-TX raw controls");

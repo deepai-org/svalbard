@@ -197,8 +197,9 @@ module pt_ctl_decode(
  assign c_txmix_sat = f_consolidation_txmix__sat_mode;
  assign c_txsum_en = (f_txsum_state__state == ACTIVE) & on_rf;
  assign c_rfdriver_en = (f_rfdriver_state__state == ACTIVE) & on_rf;
- // One mute gate (MW-21): register (fault-forced to 1 in the register file) OR the transport mute.
- assign c_rfdriver_mute = (f_rfdriver_mute__mute | rf_mute) & on_rf;
+ // One mute gate (MW-21 / RFT-08): register (fault-forced to 1 in the register file) OR transport mute (bypassed in bb_tap TX inject).
+ wire bb_tap_tx_inj = (f_debug_bb_tap__mode == 3'd6) | (f_debug_bb_tap__mode == 3'd7);
+ assign c_rfdriver_mute = (f_rfdriver_mute__mute | (rf_mute & ~bb_tap_tx_inj)) & on_rf;
  assign c_rfdriver_bypass = f_debug_rf_tx_bypass__rfdriver;
  assign c_rfdriver_g = f_rfdriver_gain__code;
  assign c_rfdriver_se = f_rfdriver_gain__single_ended;
@@ -300,8 +301,9 @@ module pt_ctl_decode(
  assign c_ctle_bypass = f_debug_wire_bypass__ctle;
  assign c_ctle_peak = f_ctle_config__peak;
  assign c_ctle_lf_zero = f_ctle_config__lf_zero;
- assign c_rxselect_en = (f_rxselect_state__state == ACTIVE) & on_wired;
- assign c_rxselect_direct = f_rxselect_select__branch;
+ // BRD-03: pt_rxselect clamps SL_P/N to VSS whenever rxselect_en == 0; interlock with c_ctle_en so active CTLE is never shorted.
+ assign c_rxselect_en = ((f_rxselect_state__state == ACTIVE) | c_ctle_en) & on_wired;
+ assign c_rxselect_direct = f_rxselect_select__branch & ~c_ctle_en;
  assign c_detect_en = (f_detect_state__state == ACTIVE) & on_wired;
  assign c_detect_thr = f_detect_config__low_threshold_code;    // analog/wired_rx/README.md Pins section 4
  assign c_detect_se = f_detect_config__high_threshold_code;

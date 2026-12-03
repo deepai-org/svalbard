@@ -62,6 +62,7 @@ module pt_wtx_ctl #(
     input  wire [7:0] cfg_post_code,      // wiredtx.config.postcursor_code
     input  wire       cfg_term_req,       // new field: TX termination request
     input  wire       cfg_stage_tmds,     // consolidation.wiredtx_stage.stage
+    input  wire       cfg_usb_hs,         // USB-04: USB HS TX active (c_usb_hs_en); bypasses txpad MAIN wait and enables IBIAS
     // TX ring
     output wire       c_pll_tx_en, c_pll_tx_n4, c_pll_tx_n8, c_pll_tx_band,
     // serializer
@@ -96,8 +97,8 @@ module pt_wtx_ctl #(
     assign c_wtxfb_stage_tmds = cfg_stage_tmds;
 
     // ------------------------------------------------------------------ synchronizers, 3-sample filter
-    localparam integer NV = 10;
-    wire [NV-1:0] v_in = {txpad_ready, cfg_term_req, d_pnz, d_bdet, d_bser, cfg_idle, fault, island_on_wired, cfg_wtx_ext, d_act};
+    localparam integer NV = 11;
+    wire [NV-1:0] v_in = {cfg_usb_hs, txpad_ready, cfg_term_req, d_pnz, d_bdet, d_bser, cfg_idle, fault, island_on_wired, cfg_wtx_ext, d_act};
     wire [NV-1:0] v_s;
     genvar gi;
     generate for (gi = 0; gi < NV; gi = gi + 1) begin : g_sync
@@ -131,7 +132,7 @@ module pt_wtx_ctl #(
             if (st) f <= v_q3;
         end
     wire f_act = f[0], f_ext = f[1], f_won = f[2], f_fault = f[3], f_idle = f[4], f_bser = f[5], f_bdet = f[6],
-         f_pnz = f[7], f_term = f[8], f_rdy = f[9];
+         f_pnz = f[7], f_term = f[8], f_rdy = f[9], f_usb_hs = f[10];
 
     // ------------------------------------------------------------------ tx_ring_ready
     // (lock_time + 1) * 64 REF cycles after the synchronized ring enable. Split 6 + 8 bits (no long carry chain).
@@ -204,7 +205,9 @@ module pt_wtx_ctl #(
         .command_ready(seq_cmd_ready), .active_request(seq_active), .qualified(seq_qualified),
         .traffic_ready(seq_traffic_ready), .buffer_request(seq_buffer_request), .fault(seq_fault));
     assign st_seq_fault = seq_fault;
-    wire pad_live = seq_traffic_ready && seq_active[0] && committed[0] && !neq_q && !commit_q;
+    wire pad_live = f_usb_hs
+        ? (seq_cmd_ready && !seq_active[0] && !committed[0] && !neq_q && !commit_q && !f_idle)
+        : (seq_traffic_ready && seq_active[0] && committed[0] && !neq_q && !commit_q);
     // DIG-08b: pad_down is registered (active_request -> pad_down -> timer -> off_hit was the worst REF setup path,
     // -1.39 ns at ss 3.15 V). pad_down_q lags by one edge; ANDed with !commit_q (a flop) it cannot be stale in the
     // edge where a new commit starts, which is the only event that turns pad_down off while in PADOFF.
@@ -267,7 +270,7 @@ module pt_wtx_ctl #(
     assign c_txpad_req_post   = (seq_active[1] | (fb_req & d_pnz)) & gate_w;
     assign c_txpad_req_detect = seq_active[3] & gate_w;
     assign c_txpad_req_term   = seq_active[4] & gate_w;
-    assign c_wiredtx_bias_en  = c_txpad_req_main | c_txpad_req_post | c_txpad_req_detect | c_txpad_req_term;
+    assign c_wiredtx_bias_en  = c_txpad_req_main | c_txpad_req_post | c_txpad_req_detect | c_txpad_req_term | (cfg_usb_hs & gate_w);
     assign c_wiredtx_ser_en   = ser_q & island_on_wired & c_pll_tx_en & ~cfg_wtx_ext;
     // WT50 / pt_wiredtx8: SER_EN also gates the eight PH input buffers (NAND2(PH, SER_EN)), whose PH inputs float while
     // the pll island is off, so SER_EN must be 0 then. c_pll_tx_en contains island_on_pll; checked here in simulation

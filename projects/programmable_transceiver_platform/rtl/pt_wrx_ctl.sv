@@ -454,7 +454,7 @@ module pt_wrx_ctl (
             sm_sy <= {sm_sy[0], s_wrx_slm};
             tp_sy <= {tp_sy[1:0], cfg_man_slipp_trig};
             tm_sy <= {tm_sy[1:0], cfg_man_slipm_trig};
-            ms1 <= cfg_man_psel; ms2 <= ms1; ms3 <= ms2; ms_eq <= ms1 == ms2;
+            ms1 <= cfg_man_psel; ms2 <= ms1; ms3 <= ms2; ms_eq <= ms2 == ms3;
             vm1 <= cfg_valid_mode; vm2 <= vm1; vm3 <= vm2;
             if (vm2 == vm3) vm_q <= vm3;
             if (sp_sy[1]) st_slp_seen <= 1'b1;

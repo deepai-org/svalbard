@@ -319,7 +319,9 @@ module pt_digital_macro(
  wire[`PT_ISLAND_W-1:0] island_pgood = {s_pg_debug, s_pg_conv, 1'b0, s_pg_pll, s_pg_rf_rx & s_pg_rf_tx & s_pg_rf_tx_b & s_pg_lod & s_pg_lo,
   s_pg_wired_rx & s_pg_wired_cap & s_pg_wired_tx & s_pg_wired_tx_b} & PG_MASK;
  wire[`PT_ISLAND_W-1:0] island_en_reg, island_on_reg; // register file: switch enable; switch on AND (pgood OR override)
- wire[`PT_ISLAND_W-1:0] ion = island_on_reg & {`PT_ISLAND_W{reset_seen}};
+ wire[`PT_ISLAND_W-1:0] ion_raw = island_on_reg & {`PT_ISLAND_W{reset_seen}};
+ // PP-05 / DIG-11: wired island depends on pll island in hardware (both switch enable and island_on/clamps drop if pll drops).
+ wire[`PT_ISLAND_W-1:0] ion = ON_WIRED ? {ion_raw[`PT_ISLAND_W-1:1], ion_raw[0] & ion_raw[2]} : ion_raw;
  // PP-05 (partial-power review 2026-11-29): pt_wiredtx8's phase inputs float while the pll island is off, so the wired
  // switch is enabled only while the pll island is on (ion[2]), and the pll switch is held enabled while the wired island is
  // still on (island_on[0]): pll on before wired, wired off before pll, in hardware. Other bits unchanged.
@@ -370,8 +372,8 @@ module pt_digital_macro(
  wire ct_wclk_c, rf_tx_clk_c, pll_cdr_lock, pll_tx_lock;
  pt_iso_and #(1, 1) iso_ct_wclk(.a(ct_wclk), .on(island_on[2]), .y(ct_wclk_c));
  pt_iso_and #(1, 1) iso_fc_src_1(.a(fc_src[1]), .on(island_on[2]), .y(fc[1]));
- wire lo_vtdet;   // pt_lo_vtdet DET, lo island = rf enable group (LO-DIG-1)
- pt_iso_and #(1, 0, ON_RF) iso_s_lo_vtdet(.a(s_lo_vtdet), .on(island_on[1]), .y(lo_vtdet));
+ wire lo_vtdet;   // pt_lo_vtdet DET, powered by VDD_LO (c_lo_vreg_en = lo_synth_en; ISL-05)
+ pt_iso_and #(1, 0, ON_RF) iso_s_lo_vtdet(.a(s_lo_vtdet), .on(c_lo_vreg_en), .y(lo_vtdet));
  pt_iso_and #(1, 1, ON_RF) iso_fc_src_5(.a(fc_src[5]), .on(island_on[1]), .y(fc[5]));   // lo_mmd.FB: lo island = rf enable group
  pt_iso_and #(1, 1, ON_RF) iso_rf_tx_clk(.a(rf_tx_clk), .on(island_on[2]), .y(rf_tx_clk_c));
  pt_iso_and #(2) iso_s_pll(.a({s_pll_tx_lock, s_pll_cdr_lock}), .on(island_on[2]), .y({pll_tx_lock, pll_cdr_lock}));
@@ -519,8 +521,9 @@ module pt_digital_macro(
  // while rf_tx_clk is stopped (no TX data exists then). rf_tx_clk, not REF_CLK: in the external-LO modes REF_IN carries the
  // LO and its receiver is off. Enforced in hardware for every register setting (no programmable shortcut).
  wire rfdrv_mute_dec, rfdrv_hold;
+ wire rfdrv_guard_byp = (f_debug_bb_tap__mode == 3'd6) | (f_debug_bb_tap__mode == 3'd7); // RFT-08: bb_tap TX injection
  pt_startup_guard #(.LOG2N(8)) rfdrv_guard(.clk(rf_tx_clk_c), .rst_n(rst_n), .en(c_rfdriver_en), .hold(rfdrv_hold));
- assign c_rfdriver_mute = rfdrv_mute_dec | rfdrv_hold;
+ assign c_rfdriver_mute = rfdrv_mute_dec | (rfdrv_hold & ~rfdrv_guard_byp);
  // CM-1 host-clock bypass outputs (HS_REF, HS_H2D): spare pins per chip, gated with the pll island like the clockmux rail.
  // pt_wired: c_clockmux_cs[1:0] (the converter-clock select is pt_rf only); pt_rf: c_cdr_fup / c_cdr_fdn (the frequency
  // loop is pt_wired only, the cdr's FUP / FDN are tied low on pt_rf). PT_CHIP 3 (benches only) keeps the original pins.
@@ -749,7 +752,7 @@ module pt_digital_macro(
   .cfg_wtx_state(f_wiredtx_state__state), .cfg_branch(f_txpad_config__branch),
   .cfg_idle(f_wiredtx_idle__idle), .cfg_wtx_ext(f_debug_wtx_ext__enable), .cfg_post_pol(f_wiredtx_config__post_polarity),
   .cfg_post_code(f_wiredtx_config__postcursor_code), .cfg_term_req(f_txpad_config__term_request),
-  .cfg_stage_tmds(f_consolidation_wiredtx_stage__stage),
+  .cfg_stage_tmds(f_consolidation_wiredtx_stage__stage), .cfg_usb_hs(c_usb_hs_en),
   .c_pll_tx_en(c_pll_tx_en), .c_pll_tx_n4(c_pll_tx_n4), .c_pll_tx_n8(c_pll_tx_n8), .c_pll_tx_band(c_pll_tx_band),
   .c_wiredtx_ser_en(c_wiredtx_ser_en), .c_wiredtx_bias_en(c_wiredtx_bias_en),
   .c_txpad_req_main(c_txpad_req_main), .c_txpad_req_post(c_txpad_req_post), .c_txpad_req_detect(c_txpad_req_detect), .c_txpad_req_term(c_txpad_req_term),
@@ -872,12 +875,18 @@ module pt_digital_macro(
 endmodule
 `default_nettype wire
 
-// RFT-07 start-up guard: hold = 1 from the rise of en until 2^LOG2N clk cycles later; cleared asynchronously (and
-// restarted) whenever en or rst_n is low, so a stopped clock keeps hold = 1 while en = 1.
+// RFT-07 / RFT-08 start-up guard: hold = 1 from the rise of en until 2^LOG2N clk cycles after 2-FF release sync;
+// cleared asynchronously whenever en or rst_n is low, so a stopped clock keeps hold = 1 while en = 1.
 module pt_startup_guard #(parameter integer LOG2N = 8)(input wire clk, rst_n, en, output wire hold);
+ reg[1:0] rel;
  reg[LOG2N:0] cnt;
- wire arst_n = rst_n & en;
+ wire arst_n;
+ pt_async_gate rst_gate(.a(rst_n), .b(en), .y(arst_n));
  always @(posedge clk or negedge arst_n)
-  if (!arst_n) cnt <= {(LOG2N+1){1'b0}}; else if (!cnt[LOG2N]) cnt <= cnt + 1'b1;
+  if (!arst_n) begin rel <= 2'b00; cnt <= {(LOG2N+1){1'b0}}; end
+  else begin
+   rel <= {rel[0], 1'b1};
+   if (rel[1] && !cnt[LOG2N]) cnt <= cnt + 1'b1;
+  end
  assign hold = en & ~cnt[LOG2N];
 endmodule

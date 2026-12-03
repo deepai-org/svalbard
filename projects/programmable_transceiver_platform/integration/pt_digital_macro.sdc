@@ -462,8 +462,10 @@ if {![info exists RFTX_SKEW]} { set RFTX_SKEW 1.0 }
 create_generated_clock -name rftx_fwd -master_clock rftx -source [get_ports rf_tx_clk] -divide_by 1 -add [get_ports rf_tx_clk_out]
 set_output_delay -max $RFTX_SKEW -clock rftx_fwd -clock_fall [get_ports {rf_tx_sample*}]
 set_output_delay -min [expr {-$RFTX_SKEW}] -clock rftx_fwd -clock_fall [get_ports {rf_tx_sample*}]
-# r6: reference-domain outputs to the analog top: CDR frequency-loop pulses (level pulses of >= 1 reference cycle).
-pt_io ref  $REF_PERIOD  {} {c_cdr_fup c_cdr_fdn}
+# r6 / DIG-13: reference-domain outputs to the analog top: CDR frequency-loop pulses (pt_wired only; on pt_rf these pins carry SCLK-domain CM-1 hs_ext and are constrained in pt_ctl_static below).
+if {$PT_CHIP_NAME ne "rf"} {
+    pt_io ref  $REF_PERIOD  {} {c_cdr_fup c_cdr_fdn}
+}
 # ct_det_clk is the detector's divided CLOCK (det_clk = gated clk / a / a&b of pt_ct_detect_div), not
 # data: no register captures it against ctdet, so it is a generated clock at the port (its duty /
 # pulse width come from the divider registers) instead of a data output delay (AC1_R4: -4.2 ns on
@@ -509,7 +511,10 @@ set pt_ctl_ports [get_ports {c_* island_en* island_on* island_off* atb0_* atb1_*
     dbg_obs0* dbg_obs1* d2h_oe d2h_pdrv* d2h_sl}]
 set pt_ctl_static {}
 foreach p $pt_ctl_ports {
-    if {![regexp {^(c_wrx_cap_psel|c_wrx_cap_slip|c_cdr_fup|c_cdr_fdn)} [get_full_name $p]]} { lappend pt_ctl_static $p }
+    set pn [get_full_name $p]
+    if {[regexp {^(c_wrx_cap_psel|c_wrx_cap_slip)} $pn]} { continue }
+    if {$PT_CHIP_NAME ne "rf" && [regexp {^(c_cdr_fup|c_cdr_fdn)$} $pn]} { continue }
+    lappend pt_ctl_static $p
 }
 set_output_delay [expr {0.2 * $SCLK_PERIOD}] -clock sclk -clock_fall $pt_ctl_static
 foreach c {ref wtx wrx rftx rfrx hcore ctw} {
@@ -519,10 +524,7 @@ foreach c {ref wtx wrx rftx rfrx hcore ctw} {
 # into the analog enables (a >= 50 us hold window), not an SCLK-cycle path.
 # PD8: WIRED_ON from the analog bring-up controller, an asynchronous level ORed into island_on[0].
 set_false_path -from [get_ports wired_on_ext]
-# Macro batch: the SDR forwarded-clock enable host.en_sdr (word_clk domain) samples host.en_d, the synchronized static
-# d2h_enable / mode level (changes only while the link is stopped); not a cycle path.
-set ensdr [pt_cells *host.en_sdr*]; set end_ [pt_cells *host.en_d*]
-if {[llength $ensdr] && [llength $end_]} { set_false_path -from $end_ -to $ensdr }
+# DIG-13: host.en_sdr now passes through pt_sync_bit en_sdr_sync (first stage *.meta* cut in sync_first below); no blanket false path.
 
 # ---------------------------------------------------------------------------------------
 # Host link pins. H2D: FPGA forwards a centre-aligned clock (data changes UI/2 from each clock
@@ -653,7 +655,7 @@ set sync_first [concat \
     [pt_cells {*.meta*}] \
     [pt_cells {*regs.s1*}] [pt_cells {*regs.c1*}] [pt_cells {*regs.pg1*}] [pt_cells {*regs.on1*}] \
     [pt_cells {*regs.f1*}] [pt_cells {*regs.st1_*}] \
-    [pt_cells {*det.den_s\[0\]*}]]   ;# bit 0 only: den_s is a two-stage chain (r7 review F4)
+    [pt_cells {*det.den_s\[0\]*}] [pt_cells {*det.den_f\[0\]*}]]   ;# bit 0 only: den_s / den_f are two-stage chains (r7 review F4, DIG-13)
 # pt_wrx_ctl synchronizer chains al_sy / lk_sy (word -> ref) and fk_sy (ref -> word): ONLY bit 0 is a first stage
 # (independent review of 9211b44, F2: the former patterns *wrx.al_sy* ... also cut the stage-to-stage paths, which
 # then got no hold fixing; a hold failure on al_sy[1] -> al_sy[2] keeps the word domain in reset).
@@ -703,11 +705,13 @@ if {$PT_CHIP_NAME ne "rf" && [llength $wtx_rst_pins] < 4} {
     if {![info exists ::env(PT_SDC_LENIENT)]} { error "wtx reset synchronizer pins not found" }
 }
 if {[llength $wtx_rst_pins]} { set_false_path -to $wtx_rst_pins }
-# RFT-07 rfdriver start-up guard: its counter is cleared asynchronously by the SCLK-domain enable; a late release only
-# lengthens the >= 256 rf_tx_clk hold, so the RN recovery is not timed.
+# RFT-07 / RFT-08 rfdriver start-up guard: cleared asynchronously through rfdrv_guard.rst_gate.ag/Z and released via 2-FF rel[1:0];
+# cnt D is 0 while rel[1] == 0, so the asynchronous reset release RN recovery is cut on rel and cnt.
 set rg_pins {}
-foreach c [pt_cells *rfdrv_guard.cnt*] { foreach pin [get_pins -quiet -of_objects $c -filter "direction == input"] { if {[get_property $pin lib_pin_name] eq "RN"} { lappend rg_pins $pin } } }
+foreach c [concat [pt_cells *rfdrv_guard.cnt*] [pt_cells *rfdrv_guard.rel*]] { foreach pin [get_pins -quiet -of_objects $c -filter "direction == input"] { if {[get_property $pin lib_pin_name] eq "RN"} { lappend rg_pins $pin } } }
 if {[llength $rg_pins]} { set_false_path -to $rg_pins }
+set rg_ag [get_pins -quiet {rfdrv_guard.rst_gate.ag/Z}]
+if {[llength $rg_ag]} { set_false_path -through $rg_ag }
 # W7-GEAR: the gear release synchronizer wgear.grs is cleared asynchronously by run (SCLK-domain decode AND rst_n); the
 # assertion through its RN -> Q arc is asynchronous by design (WSTB is stopped then); its release is timed in wstb.
 set grs_rn {}
@@ -755,10 +759,15 @@ foreach {f wr rd} [list *digital.lb_fifo wtx wrx] {
 # Checked-word counter (status.pattern.words): wc_lo / wc_hi change at most once per 4096 checked words. Their enable is wc_pc,
 # a flop that equals &wc_pre (registered prescaler carry, macro round 8), so the wc_pre -> wc_lo path is a single flop, not a
 # 12-bit AND into the increment; the increment and Gray paths out of wc_lo / wc_hi have two wrx cycles (multicycle below).
-set wc_regs [concat [pt_cells *digital.wc_lo*] [pt_cells *digital.wc_hi*]]
-if {[llength $wc_regs]} {
-    set_multicycle_path -setup 2 -from $wc_regs
-    set_multicycle_path -hold 1 -from $wc_regs
+# DIG-13: scope the 2-cycle multicycle strictly to binary counter/saturation targets (NOT wc_lo_g/wc_hi_g Gray registers, which sample single-cycle).
+set wc_regs {}
+foreach c [concat [pt_cells *digital.wc_lo*] [pt_cells *digital.wc_hi*]] {
+    if {![string match *_g* [get_full_name $c]]} { lappend wc_regs $c }
+}
+set wc_dst [concat $wc_regs [pt_cells *digital.wc_sat*]]
+if {[llength $wc_regs] && [llength $wc_dst]} {
+    set_multicycle_path -setup 2 -from $wc_regs -to $wc_dst
+    set_multicycle_path -hold 1 -from $wc_regs -to $wc_dst
 }
 # DIG-03 turnaround: first stages of the end-of-packet toggle (wrx -> wtx) and mode (sclk -> wtx) synchronizers.
 set ta_first {}
@@ -1079,7 +1088,7 @@ if {[llength $pt_mag] && [llength $pt_loss]} {
 # Clocks whose port is tied off at this chip's top (rf/chip.conn: wire_rx_clk = wire_tx_clk = VSS; wired/chip.conn:
 # rf_rx_clk = rf_tx_clk = VSS): their logic never clocks on the die, so its paths are not timed (r9: the pt_rf
 # worst routed path was egress_wtx, the egress bank on the tied wire_tx_clk).
-set pt_absent_clks [dict get {rf {wtx wrx egress_wtx ingress_wrx} wired {rftx rfrx rfhalf rftx_fwd egress_rftx ingress_rfrx} both {}} $PT_CHIP_NAME]
+set pt_absent_clks [dict get {rf {wtx wstb wrx egress_wtx ingress_wrx} wired {rftx rfrx rfhalf rftx_fwd egress_rftx ingress_rfrx} both {}} $PT_CHIP_NAME]
 foreach c $pt_absent_clks {
     if {[llength [get_clocks -quiet $c]]} { set_false_path -from [get_clocks $c]; set_false_path -to [get_clocks $c] }
 }

@@ -119,11 +119,10 @@ module pt_host_link(
         assign d2h_pin[gl] = hio_z;
 `endif
     end endgenerate
-    // SDR forwarded clock: inverted word clock, enable registered on its rising edge (the AND
-    // output is low then, so it cannot glitch).
-    reg en_sdr;
-    always @(posedge word_clk or negedge rst_n)
-        if (!rst_n) en_sdr <= 1'b0; else en_sdr <= en_d && mode_d != 2'd0;
+    // SDR forwarded clock: inverted word clock, enable synchronized into word_clk (DIG-13; the AND
+    // output is low on rising word_clk, so it cannot glitch).
+    wire en_sdr;
+    pt_sync_bit en_sdr_sync(.clk(word_clk), .rst_n(rst_n), .d(en_d && mode_d != 2'd0), .q(en_sdr));
     reg sdr_sel;   // quasi-static: mode changes only while stopped
     always @(posedge link_clk or negedge dr_n) if (!dr_n) sdr_sel <= 1'b0; else sdr_sel <= mode_d != 2'd0;
     wire hio_cz;

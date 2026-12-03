@@ -147,8 +147,11 @@ module pt_digital #(parameter integer PT_CHIP = 3)(input wire rst_n,ref_clk,
  pt_out_mux1 rf_clk_out(.I0((rfc_r^rfc_f)&island_on[4]),.I1(1'b0),.S(1'b0),.Z(rf_tx_clk_out));
  wire rf_req_core;
  // cleared asynchronously by disable (as the core's valid is, through the RF reservoir reset)
+ // DIG-12: in halfband mode, align mute with pt_interp2x's post-FIR valid (rf_tx_valid_i) while still honoring host mute_sync.
+ wire tx_mute_cmd = stream_rf_mute && rf_tx_valid_core;
+ wire rf_in_mute = cal_busy || (tx_halfband ? (!rf_tx_valid_i || tx_mute_cmd) : stream_rf_mute);
  pt_rf_out_reg rf_out(.clk(rf_tx_clk),.rst_n(rst_n&&enable),.halfband(tx_halfband),.in_sample(rf_tx_sample_i),.in_valid(rf_tx_valid_i),
-  .in_mute(cal_busy||stream_rf_mute),.req_core(rf_req_core),.sample(rf_tx_sample),.valid(rf_tx_valid),.mute(rf_mute),
+  .in_mute(rf_in_mute),.req_core(rf_req_core),.sample(rf_tx_sample),.valid(rf_tx_valid),.mute(rf_mute),
   .request(rf_tx_request));
  // MEMORY v3 is the host-link fallback: with capture or playback selected (stopped-only, ENABLE=0
  // to change) the core leaves the host-link reset (core_rst_n needs the host word clock) and uses

@@ -264,9 +264,11 @@ module pt_monitor #(
     assign mon_dead = mon_dead_q;
     assign cause_mon_clk = mon_lost;
 
+    // CDC-03: any armed requirement that has not qualified (incl. mon_clk stopped) immediately asserts fault and holds ready low.
+    wire any_unq = |(req & ~qual);
     // kept gate: the SDC cuts timing through fault_gate.ag/Z (asynchronous level, see pt_cells.sv pt_async_gate)
-    pt_async_gate fault_gate(.a(arm_any), .b(fault_m | mon_lost), .y(fault));
-    assign ready = arm_any & ready_m & ~mon_lost;
+    pt_async_gate fault_gate(.a(arm_any), .b(fault_m | any_unq | mon_lost), .y(fault));
+    assign ready = arm_any & ready_m & ~any_unq & ~mon_lost;
 endmodule
 `default_nettype wire
 

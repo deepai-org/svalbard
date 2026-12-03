@@ -63,13 +63,15 @@ def gen(work, chip):
     macro = (P/'rtl/pt_digital_macro.sv').read_text()
     clamp = {}; rtlp = ct.rtl_macro_ports(macro)
     here = {'ON_RF': chip == 'rf', 'ON_WIRED': chip == 'wired'}       # third parameter: clamp present on this chip only
-    for present, expr, on in re.findall(r'pt_iso_and #\(\d+(?:,\s*\d+)?(?:,\s*(ON_RF|ON_WIRED))?\) \w+\(\.a\((.*?)\),\s*\.on\(island_on\[(\d)\]\)', macro, re.S):
+    # ISL-05: c_lo_vreg_en is lo_synth_en = (state == ACTIVE) & (lo_mode == 2) & island_on[1] (strictly stronger than island_on[1])
+    for present, expr, on in re.findall(r'pt_iso_and #\(\d+(?:,\s*\d+)?(?:,\s*(ON_RF|ON_WIRED))?\) \w+\(\.a\(([^)]*)\),\s*\.on\((island_on\[\d\]|c_lo_vreg_en)\)', macro):
         if present and not here[present]: continue
+        bit = 1 if on == 'c_lo_vreg_en' else int(re.search(r'\[(\d)\]', on).group(1))
         for name, hi, lo in re.findall(r'([A-Za-z_]\w*)(?:\[(\d+)(?::(\d+))?\])?', expr):
             if name not in rtlp: sys.exit(f'TOP_MODES_CHECK_FAIL: pt_iso_and input {name} is not a macro port (a clamp must be the first gate after the pin)')
             w = rtlp[name][1]
             bits = [None] if w == 1 else range(int(lo if lo else hi), int(hi) + 1) if hi else range(w)
-            for b in bits: clamp[name if b is None else f'{name}[{b}]'] = int(on)
+            for b in bits: clamp[name if b is None else f'{name}[{b}]'] = bit
     bad = []; listed = set()
     for line in (TOP/chip/'generated/macro_clamps.txt').read_text().split('\n'):
         if not line or line.startswith('#'): continue

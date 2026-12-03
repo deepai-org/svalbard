@@ -488,10 +488,10 @@
     {
       "code": 32,
       "name": "refinput_vcm",
-      "island": "pll",
+      "island": null,
       "kind": "reference",
       "force": "sense_only",
-      "note": "Physical leaf on the refinput receiver input (pt_diff_clk_rx INP, die side of REF_IN). The self-biased ct_rxin legs (40 kohm feedback) set this node's DC level, i.e. the receiver input common mode; the tap is behind the leaf's series isolation."
+      "note": "Physical leaf on the refinput receiver input (pt_diff_clk_rx INP, die side of REF_IN). Moved to always-on core rail (PP-09, DBG-04); available with pll island off."
     },
     {
       "code": 33,
@@ -529,10 +529,14 @@
     {
       "code": 37,
       "name": "vreg_tx",
-      "island": "pll",
+      "island": null,
+      "sense_island_by_chip": {
+        "rf": "pll",
+        "wired": "conv"
+      },
       "kind": "reference",
       "force": "sense_only",
-      "note": "INT-04 (2026-11-28): pt_rf VREG_TX via the pll_vreg2 20 k tap (F3, conv-island gated); pt_wired VCM_MASTER, unreachable (conv-gated) PP-04: gated by pll (VREG_TX is a pll-island regulator output), not conv."
+      "note": "INT-04 / DBG-04: pt_rf senses VREG_TX (pll-gated); pt_wired leaf37 sits on VCM_MASTER and is gated by conv (absent on pt_wired) so selecting code 37 never closes onto VCM_MASTER."
     },
     {
       "code": 38,
@@ -948,8 +952,10 @@
             "h2d_direct"
           ],
           "forbidden": [
+            "ref_in",
             "aux_clk",
-            "wclk_in"
+            "wclk_in",
+            "h2d_direct"
           ],
           "meaning": "host-transport clock domain: internal_pll = carrier/wire divided (clocktree), host_follow = pll_ring locked to the FPGA-forwarded H2D_CLK then prescale (P3-3); CM-1 PLL-free bypasses (macro batch 2026-11-28): ref_in = REF_IN receiver straight to HOST_CLK, h2d_direct = the FPGA-forwarded H2D_CLK straight to HOST_CLK (pt_clockmux XMH spare inputs HS_REF / HS_H2D: pt_wired drives them on the unbound c_clockmux_cs[0] / [1] pins, pt_rf on the unbound c_cdr_fup / c_cdr_fdn pins), so a dead ring PLL does not strand the host link"
         }
@@ -2164,8 +2170,27 @@
         ],
         [
           "rxlevel.config.path",
+          "ne",
+          "half"
+        ]
+      ]
+    },
+    {
+      "id": "wired_island_needs_pll",
+      "class": "legality",
+      "node": "PP-05 (DIG-11): wired island requires pll island on",
+      "if_any": [
+        [
+          "debug.island_power.wired",
           "eq",
-          "off"
+          1
+        ]
+      ],
+      "then_all": [
+        [
+          "debug.island_power.pll",
+          "eq",
+          1
         ]
       ]
     },

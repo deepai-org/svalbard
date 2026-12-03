@@ -9,7 +9,7 @@ module tb_pt_wtx_ctl;
     reg island_on_wired = 0, island_on_pll = 0, vreg_tx_ok = 0, fault = 0, fc_tx_in_tol = 0, txpad_ready = 1;
     reg cfg_ring_en = 0; reg [1:0] cfg_ring_n = 0; reg cfg_ring_band = 1; reg [7:0] cfg_ring_lock_time = 8'd3;
     reg [1:0] cfg_ring_ready_sel = 0, cfg_wtx_state = 0, cfg_branch = 0;
-    reg cfg_idle = 1, cfg_wtx_ext = 0, cfg_post_pol = 0; reg [7:0] cfg_post_code = 0; reg cfg_term_req = 0, cfg_stage_tmds = 0;
+    reg cfg_idle = 1, cfg_wtx_ext = 0, cfg_post_pol = 0; reg [7:0] cfg_post_code = 0; reg cfg_term_req = 0, cfg_stage_tmds = 0, cfg_usb_hs = 0;
     wire c_pll_tx_en, c_pll_tx_n4, c_pll_tx_n8, c_pll_tx_band, c_wiredtx_ser_en;   // MODE_H / MODE_F removed (WT50)
     wire c_wiredtx_bias_en, c_txpad_req_main, c_txpad_req_post, c_txpad_req_detect, c_txpad_req_term;
     wire [1:0] c_wtxfb_branch, c_wtxfb_state; wire c_wtxfb_idle, c_wtxfb_stage_tmds;

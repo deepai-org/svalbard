@@ -39,7 +39,8 @@ def expect(F, D, O):
     E['c_txmix_sel_dac'] = f('consolidation.bbfilter.tx_dac_direct'); E['c_txmix_sat'] = f('consolidation.txmix.sat_mode')
     # RFT-07: the start-up guard also holds mute while the driver is enabled and rf_tx_clk has not run 256 cycles
     # (the static decode vectors never clock rf_tx_clk, so an enabled driver reads muted)
-    E['c_rfdriver_mute'] = f('rfdriver.mute.mute') | D['rf_mute'] | E['c_rfdriver_en']; E['c_rfdriver_bypass'] = f('debug.rf_tx_bypass.rfdriver'); E['c_rfdriver_g'] = f('rfdriver.gain.code'); E['c_rfdriver_se'] = f('rfdriver.gain.single_ended')
+    _bb_tx_inj = int(f('debug.bb_tap.mode') in (6, 7))
+    E['c_rfdriver_mute'] = f('rfdriver.mute.mute') | (0 if _bb_tx_inj else (D['rf_mute'] | E['c_rfdriver_en'])); E['c_rfdriver_bypass'] = f('debug.rf_tx_bypass.rfdriver'); E['c_rfdriver_g'] = f('rfdriver.gain.code'); E['c_rfdriver_se'] = f('rfdriver.gain.single_ended')
     # LO
     m = f('rfpll.config.lo_mode'); E['c_lo_ext'] = int(m in (1, 3)); E['c_lo_int'] = int(m in (2, 3)); E['c_lo_cmlsel'] = int(m == 3)
     syn = int(f('rfpll.state.state') == A and m == 2)
@@ -76,7 +77,7 @@ def expect(F, D, O):
     E['c_term_hs_en'] = f('termination.config.hs_enable'); E['c_term_hs_term_en'] = f('termination.config.hs_term_enable'); E['c_term_hs_trim'] = f('termination.config.hs_trim')
     E['c_rxlevel_en'] = int(f('rxlevel.config.path') != 0); E['c_rxlevel_half'] = int(f('rxlevel.config.path') == 2)
     E['c_ctle_en'] = int(f('ctle.state.state') == A); E['c_ctle_bypass'] = f('debug.wire_bypass.ctle'); E['c_ctle_peak'] = f('ctle.config.peak'); E['c_ctle_lf_zero'] = f('ctle.config.lf_zero')
-    E['c_rxselect_en'] = int(f('rxselect.state.state') == A); E['c_rxselect_direct'] = f('rxselect.select.branch')
+    E['c_rxselect_en'] = int(f('rxselect.state.state') == A) | E['c_ctle_en']; E['c_rxselect_direct'] = f('rxselect.select.branch') & (1 - E['c_ctle_en'])
     E['c_detect_en'] = int(f('detect.state.state') == A); E['c_detect_thr'] = f('detect.config.low_threshold_code'); E['c_detect_se'] = f('detect.config.high_threshold_code')
     E['c_detect_src_tx'] = f('consolidation.detect.src_tx'); E['c_detect_inject'] = f('detect.config.test_current_enable')
     E['c_vthdac_en'] = f('slicer.threshold.vth_enable')

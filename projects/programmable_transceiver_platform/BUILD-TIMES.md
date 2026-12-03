@@ -14,7 +14,7 @@ it filled during v1, outputs were truncated without an error.
 | &nbsp;&nbsp;LVS + supply / device checks | ~20 min | |
 | &nbsp;&nbsp;KLayout DRC, antenna in parallel | ~75 min | DRC ~72 min, antenna ~18 min |
 | Boot-path check (dead-chip rule 1: extraction + 9 analog decks) | ~45 min | `verification/bootpath`, v1w-9 |
-| Release (`release.sh`: chip_smoke + fill + precheck 1.8.1) | ~3.3 h | pt_rf v1: chip_smoke ~10 min, fill ~2 min, precheck ~3.2 h |
+| Release (`release.sh`: chip_smoke + fill + precheck 1.8.1) | ~3.3 h | pt_rf v1: chip_smoke ~10 min, fill ~2 min, precheck ~3.2 h; pt_wired v1: 4.1 h total |
 | `verify_release.py`, errata, GitHub release | < 15 min | pt_rf v1 |
 | Digital macro round (PnR + STA + GLS + DRC/LVS) | ~5–6 h | rounds 6–8 |
 | Analog block fix (sim + layout + block checks) | hours to days | depends on the fix |
@@ -26,9 +26,9 @@ runs beside the release.
 
 | | pt_rf | pt_wired |
 | --- | --- | --- |
-| Full candidate builds | 4 (rf14, rf15, rf16p placement-only, rf17) | 7 started (v1w-4/5, c1–c3, v1w-6 to v1w-9); 4 ran to the end |
-| What sent a build round again | split VDD_LO; floating decap rails | missing ATB leaf; dropped decap cell; antenna (twice); TERM_VCM strap |
-| Release runs | 1 | 2 (one stopped for TERM_VCM) |
+| Full candidate builds | 4 (rf14, rf15, rf16p placement-only, rf17) | 10 started (v1w-4/5, c1–c3, v1w-6 to v1w-11); 6 ran to the end |
+| What sent a build round again | split VDD_LO; floating decap rails | missing ATB leaf; dropped decap cell; antenna (twice); TERM_VCM strap (66 Ω, then a VSS short, then a strap lint fail) |
+| Release runs | 1 | 2 (one stopped for TERM_VCM); final run 4.1 h (precheck antenna 1.6 h + DRC 2.3 h) |
 | Digital macro rounds | 6 | 8 |
 
 Each failed candidate costs a full 2.5–3 h build. Most failures were found late (LVS, antenna, the v0 diff), so the
@@ -39,7 +39,7 @@ fix landed only after a whole run.
 - **Floor (nothing fails, no macro change):** ~6 h per chip; both chips in parallel.
 - **Small scope (one or two block swaps, no new floorplan work):** ~12–18 h, allowing two candidate loops.
 - **v1-sized scope (macro re-harden, several block reworks, PDN changes):** pt_rf took ~1.5 days from the agreed
-  plan to its GitHub release; pt_wired took about half a day more. Most of that was repeated candidate loops, not
+  plan to its GitHub release; pt_wired took about one day more (measured: released 2026-12-03, ~1 day after pt_rf). Most of that was repeated candidate loops, not
   single steps.
 
 Cheap early checks cut loops the most. v1 added block sources, per-rail decap, unplaced cells and drawn-strap

@@ -96,7 +96,9 @@ def main():
     # 2. model
     body = [r for r in gl if r[0] in ('S', 'R')]
     model = [('S', 'R0', exp['reset_snapshot'])] + [tuple(e) for e in exp['expect']]
-    skip_reads = {0x03, 0x25, 0x26} | set(exp['status_addrs'])  # incl. status.pll_lock: checked in 4.
+    # 0x0B (FAULT_STATUS) reflects fault | mon_fault (pt_monitor asserts mon_fault immediately when armed with mon_clk=0,
+    # CDC-03, outside the standalone regfile Model); covered by Section 1 lockstep against RTL and Section 4 observability.
+    skip_reads = {0x03, 0x0B, 0x25, 0x26} | set(exp['status_addrs'])  # incl. status.pll_lock: checked in 4.
     mm, n_reads, n_snaps, skipped = [], 0, 0, 0
     for got, e in zip(body, model):
         if e[0] == 'R':
@@ -125,10 +127,11 @@ def main():
                 continue
             g = {k: int(o[k], 16) for k in keys}
             en_m = m[2]
-            if a.chip == 'wired':   # PP-05 macro sequencing: wired switch only with pll on, pll held while wired is on
-                on_m = m[3] & ~8
+            on_m = m[3] & ~8
+            if a.chip == 'wired':   # PP-05 / DIG-11 macro sequencing: wired island_on and island_en both depend on pll
+                on_m = (on_m & ~1) | (on_m & 1 & ((on_m >> 2) & 1))
                 en_m = (en_m & ~0b101) | (en_m & 1 & (on_m >> 2)) | ((((en_m >> 2) | on_m) & 1) << 2)
-            w = dict(island_en=en_m, island_on=m[3] & ~8, atb0_sw=m[4], atb1_sw=m[5], atb0_grp=m[14], atb1_grp=m[15],
+            w = dict(island_en=en_m, island_on=on_m, atb0_sw=m[4], atb1_sw=m[5], atb0_grp=m[14], atb1_grp=m[15],
                      dbg_obs0_oe=int(m[7][1]), dbg_obs1_oe=int(m[7][3]))
             diff = [k for k in g if g[k] != w[k]]
             if diff:

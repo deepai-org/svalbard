@@ -117,7 +117,7 @@ export)
   ;;
 sta)
   rm -rf "$OUT/sta"; mkdir -p "$OUT/sta"
-  dk "$DIGITAL_IMAGE" 4 12g "cd /out/sta && python3 /src/verification/digital_hardening/sta_signoff.py \
+  dk "$DIGITAL_IMAGE" 4 12g "cd /out/sta && PT_STA_JOBS=${PT_STA_JOBS:-4} python3 /src/verification/digital_hardening/sta_signoff.py \
       --run /out/design/runs/$TAG --sdc /src/integration/pt_digital_macro.sdc --out /out/sta > /out/sta/sta.log 2>&1" || true
   tail -n 20 "$OUT/sta/sta.log"
   ;;

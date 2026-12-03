@@ -251,6 +251,7 @@ def run_corner(name, pvt, rc, tcorner, rate, run, sdc, out):
 
 
 def main():
+    from concurrent.futures import ThreadPoolExecutor
     ap = argparse.ArgumentParser()
     ap.add_argument('--run', required=True)
     ap.add_argument('--sdc', required=True)
@@ -261,12 +262,22 @@ def main():
     v = subprocess.run(['sta', '-version'], capture_output=True, text=True).stdout.strip()
     report = dict(tool=f'OpenSTA {v}', corners={})
     only = os.environ.get('PT_STA_CORNERS')   # comma list of corner names (default: all)
-    for name, pvt, rc, tcorner, rate in CORNERS:
-        if only and name not in only.split(','):
-            continue
-        report['corners'][name] = run_corner(name, pvt, rc, tcorner, rate, run, a.sdc, out)
-        c = report['corners'][name]
-        print(name, json.dumps(c['slack']), json.dumps(c['fmax_mhz']), flush=True)
+    selected = [c for c in CORNERS if not only or c[0] in only.split(',')]
+    jobs = max(1, int(os.environ.get('PT_STA_JOBS', '1')))
+    if jobs == 1:
+        results = [(c[0], run_corner(*c, run, a.sdc, out)) for c in selected]
+    else:
+        with ThreadPoolExecutor(max_workers=jobs) as ex:
+            futs = [(c[0], ex.submit(run_corner, *c, run, a.sdc, out)) for c in selected]
+            results = []
+            for name, fut in futs:
+                res = fut.result()
+                print(name, json.dumps(res['slack']), json.dumps(res['fmax_mhz']), flush=True)
+                results.append((name, res))
+    for name, c in results:
+        report['corners'][name] = c
+        if jobs == 1:
+            print(name, json.dumps(c['slack']), json.dumps(c['fmax_mhz']), flush=True)
     (out / 'sta-report.json').write_text(json.dumps(report, indent=1) + '\n')
 
 

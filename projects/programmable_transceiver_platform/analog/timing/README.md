@@ -186,7 +186,7 @@ pk-pk PH0 TIE over 1.5-4 us (reference spur):
 | --- | --- | --- | --- | --- |
 | 480 MHz | 321 ps (C-only) | 83.7 ps | 24.8 mV pp | 20 ps |
 | 625 MHz | 202.8 ps | 45.4 ps | 23.5 mV pp (r9v 140) | 20 ps |
-| 810 MHz | 150 ps (C-only) | running | | 20 ps |
+| 810 MHz | 150 ps (C-only) | 32.7 ps | 24.6 mV pp | 20 ps |
 
 Still over the 20 ps budget (v1 erratum TIM-39); the rest of the kick is coupling into other loop / ring nodes, not
 located. Not rerun on v1: ss / ff, lock-detector, CDR mode (HOLD + `pt_cdr` pump). **Safe test: fail** (87-162 uA with

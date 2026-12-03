@@ -103,7 +103,16 @@
    "edges": 1200,
    "solver": "klu"
   },
-  "fixed_810MHz": "running"
+  "fixed_810MHz": {
+   "f_vco_MHz": 809.9984522335786,
+   "tie_pkpk_ps": 65.33689804449618,
+   "dj_folded_pkpk_ps": 50.41473844490482,
+   "dj_pk_ps": 32.66844902224809,
+   "vctrl_pp_mV": 24.575070000000032,
+   "vctrl_mean": 1.3386663885500658,
+   "edges": 2025,
+   "solver": "klu"
+  }
  },
  "limit": "WR-PLL-JIT 0.05 UI = 20 ps (spec/interface-requirements.md)",
  "verdict": "improved 4.5x at 625 MHz, still over 20 ps: v1 erratum TIM-39"

@@ -263,6 +263,37 @@ def parse_source_run_gds_sha(rel_dir: Path) -> str:
     return ''
 
 
+def check_lvs_signoff(rel_dir: Path, chip_short: str, run_gds_sha: str) -> list:
+    """lvs.json (top LVS by name) and signoff.json of the run the release came from, copied in by release.sh."""
+    errs = []
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'assembly'))
+    import lvs_short_gate as LSG
+    lf, sf = rel_dir / 'lvs.json', rel_dir / 'signoff.json'
+    if not lf.is_file():
+        errs.append('missing lvs.json (top LVS by name of the run)')
+    else:
+        try:
+            probs = LSG.problems(json.loads(lf.read_text()), LSG.allowed(chip_short))
+        except Exception as e:
+            probs = [f'unreadable: {e}']
+        errs.extend(f'lvs.json: {p}' for p in probs)
+    if not sf.is_file():
+        errs.append('missing signoff.json')
+    else:
+        try:
+            sd = json.loads(sf.read_text())
+        except Exception as e:
+            return errs + [f'invalid signoff.json: {e}']
+        if sd.get('pass_') is not True:
+            errs.append('signoff.json pass_ is not true: ' + ', '.join(f"{r.get('check')} {r.get('status')}" for r in sd.get('checks', []) if r.get('status') not in ('pass', 'info', 'absent')))
+        if sd.get('collect_only'):
+            errs.append('signoff.json is --collect-only')
+        if run_gds_sha and str(sd.get('gds_sha256', '')).lower() != run_gds_sha:
+            errs.append(f"signoff.json gds_sha256 {str(sd.get('gds_sha256'))[:12]} != source.txt run:chip/pt_chip_top.gds {run_gds_sha[:12]}")
+    return errs
+
+
+
 def check_chip_smoke(rel_dir: Path, expected_gds_sha: str, required: bool = True):
     """Validate chip_smoke-summary.json (layout mode). Returns (info_dict, errors_list)."""
     cs_f = rel_dir / 'chip_smoke-summary.json'
@@ -658,6 +689,10 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
     chip_smoke_info, cs_errs = check_chip_smoke(rel_dir, run_gds_sha, required=not allow_no_chip_smoke)
     errs.extend(cs_errs)
 
+    # 4c. top LVS by name + signoff of the released run (INT-41): lvs.json judged by assembly/lvs_short_gate.py,
+    #     signoff.json pass_ on the same unfilled GDS sha as source.txt
+    errs.extend(check_lvs_signoff(rel_dir, chip_short, run_gds_sha))
+
     # 5. Requirements ledger (no-drift rule)
     sdir = spec_dir.resolve() if spec_dir else (DEFAULT_SPEC_DIR if DEFAULT_SPEC_DIR.is_dir() else None)
     rp = reg_path.resolve() if reg_path else ((sdir / 'risk-register.md') if sdir and (sdir / 'risk-register.md').is_file() else None)
@@ -830,6 +865,8 @@ def _make_dummy_bundle(d: Path, chip: str, ver: str, errata_lines: list, run_dir
         f'run:chip/pt_chip_top.gds {run_gds_sha}\nprecheck 1.8.1\ndate 2026-11-29T20:00:00Z\n'
     )
     (d / 'command.txt').write_text(f'release.sh {chip[3:]} {run_dir}\n')
+    (d / 'lvs.json').write_text(json.dumps({'by_name': {'match': 1}, 'findings': [], 'layout_nets_on_no_reference_net': []}) + '\n')
+    (d / 'signoff.json').write_text(json.dumps({'pass_': True, 'collect_only': False, 'gds_sha256': run_gds_sha, 'checks': []}) + '\n')
     if with_chip_smoke:
         (d / 'chip_smoke-summary.json').write_text(json.dumps({
             'mode': 'layout',

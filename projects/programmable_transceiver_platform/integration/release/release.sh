@@ -47,6 +47,8 @@ save_smoke() { cp "$WD/chip_smoke/summary.json" "$1/chip_smoke-summary.json" 2>/
   for l in test selftest; do [ -f "$WD/chip_smoke/$l.log" ] && cp "$WD/chip_smoke/$l.log" "$1/chip_smoke-$l.log"; done; cp "$WD/chip_smoke.out" "$1/chip_smoke.out"; }
 if [ "$SMRC" != 0 ]; then
   O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$O"; save_smoke "$O"
+cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/lvs/chip/lvs.json (verify_release fails without it)"      # INT-41
+cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: no $RUN/signoff/signoff.json (verify_release fails without it)"
   echo "$0 $*" > "$O/command.txt"; echo "CHIP_SMOKE FAILED (layout mode, exit $SMRC): $O"; exit 1
 fi
 SIGNOFF_CHIP=$CHIP SIGNOFF_RUN=$WD "$SO/fill/run_fill.sh" rf 2 chip/pt_chip_top.gds > "$WD/fill.out" 2>&1 \
@@ -61,6 +63,8 @@ else
   O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ)
 fi
 mkdir -p "$O"; save_smoke "$O"
+cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/lvs/chip/lvs.json (verify_release fails without it)"      # INT-41
+cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: no $RUN/signoff/signoff.json (verify_release fails without it)"
 cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/rf_fill.log" "$O/"
 for r in "$WD"/precheck/runs/precheck/*/reports/*.lyrdb; do [ -f "$r" ] && gzip -c "$r" > "$O/$(basename "$(dirname "$(dirname "$r")")")-$(basename "$r").gz"; done   # finding locations
 for T in $(printf '%s\n' "$ROOT" ${SRC_TREE:-} | sort -u); do      # this tree + the run's source tree (SRC_TREE)

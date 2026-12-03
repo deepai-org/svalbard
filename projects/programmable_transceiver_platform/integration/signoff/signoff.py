@@ -110,35 +110,21 @@ def c_macro_supply():
     if not m: raise Fail('macro_supply: place.log has no "macro supply" verdict (rerun place)')
     return dict(gates={'macro supply OK': m.group(1) == 'OK'}, info={'verdict': m.group(0)}, src='collected place.log')
 
-# LVS-by-name short classification. Benign: the macro's own unlabelled supply stripe of the same net (digital.?VDD on VDD;
-# PDS-25, not a conn pin), and by name on VSS only the pad_txpad p+ substrate-tap nets drawn without the VSS text (global
-# substrate, no DNWELL; risk PAD-15, device-level LVS 2026-11-28). Anything else, or 12+ joins, is a real short.
-LVS_NAME_BENIGN = {('VSS', 'pad_wire_tx.?DNV0.SUB|DNV1.SUB'), ('VSS', 'pad_wire_tx.?DPV0.SUB|DPV1.SUB')}
-def lvs_real(f):
-    bad = [x for x in f['shorted_to'] if x.split('.', 1)[-1].lstrip('?') != f['net'] and (f['net'], x) not in LVS_NAME_BENIGN]
-    return bool(bad) or len(f['shorted_to']) >= 12
-# negative controls: the benign pins pass on VSS only; on VDD they stay a real short
-assert not lvs_real(dict(net='VSS', shorted_to=['digital.?VSS', 'pad_wire_tx.?DNV0.SUB|DNV1.SUB']))
-assert lvs_real(dict(net='VDD', shorted_to=['pad_wire_tx.?DNV0.SUB|DNV1.SUB']))
-assert lvs_real(dict(net='VSS', shorted_to=['por.?unlabelled']))
+# LVS by name: one rule with the lvs stage (assembly/lvs_short_gate.py, INT-41): every open, split, stray net and every
+# shorted_to / internal member not on chips/<chip>/lvs_allowed_shorts.txt fails. No blanket same-name ('*.VDD') waiver and no
+# count cap: a switched-island VDD joined to core VDD is a short.
+sys.path.insert(0, ASM); import lvs_short_gate as LSG
 
 def c_lvs_name():
-    """LVS by name (top_lvs.py, the lvs stage of run.sh): zero real shorts; other non-match kinds baseline-counted"""
+    """LVS by name (top_lvs.py, the lvs stage of run.sh): zero findings outside the chip's allow list"""
     p = RUN + '/lvs/chip/lvs.json'
     src = need(p, None if COLLECT else lambda: sh([ASM + '/run.sh', CHIP, 'lvs'], OUT + '/lvs_stage.log'), 'lvs_name')
     d = json.load(open(p)); bn = d.get('by_name')
     if bn is None: raise Fail('lvs_name: lvs.json has no by_name section (run without a manifest?)')
-    real = []
-    for f in d.get('findings', []):
-        if 'short' not in f['status']: continue
-        if lvs_real(f): real.append(f['net'])
-    kinds = {k: v for k, v in bn.items() if not k.startswith(('match', 'single-pin'))}
-    kinds = {k: v for k, v in kinds.items() if 'short' not in k}      # shorts: gated on the real ones above
-    kinds['stray layout nets'] = len(d.get('layout_nets_on_no_reference_net', []))
-    return dict(gates={'no real short': not real, 'every ref instance bound': not d.get('instances_in_ref_not_bound')},
-                counts={'lvs_name': kinds},
-                info={'match': bn.get('match', 0), 'real shorts': real, 'same-net macro stripe joins': [f['net'] for f in d.get('findings', [])
-                      if 'short' in f['status'] and f['net'] not in real], 'klayout compare (reported)': d.get('klayout_compare')},
+    if not fresh(p): raise Fail('lvs_name: lvs.json older than the GDS')
+    probs = LSG.problems(d, LSG.allowed(CHIP))
+    return dict(gates={'no open, split, stray or unlisted short (lvs_short_gate)': not probs, 'every ref instance bound': not d.get('instances_in_ref_not_bound')},
+                info={'match': bn.get('match', 0), 'findings': probs, 'klayout compare (reported, INT-41)': d.get('klayout_compare')},
                 src=src + ' lvs/chip/lvs.json')
 
 def c_check_conn():

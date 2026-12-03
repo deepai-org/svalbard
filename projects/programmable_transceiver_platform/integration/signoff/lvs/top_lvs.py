@@ -194,15 +194,15 @@ if G.get('manifest'):
             cnt['match' if n not in partial else 'match on the bound pins (net also goes to unbound instances)'] += 1
         else:
             cnt['+'.join(st)] += 1
-            if len(F) < 400: F.append(dict(net=n, status='+'.join(st), pins=len(mem), pieces=len(ids), not_connected=[f'{a}.{b}' for a, b in missing][:12],
-                                           shorted_to=[f'{a}.{b}' for a, b in foreign][:12], internal=[f'{a}.{b}' for a, b in internal][:12],
+            F.append(dict(net=n, status='+'.join(st), pins=len(mem), pieces=len(ids), not_connected=[f'{a}.{b}' for a, b in missing],      # no caps (INT-41)
+                                           shorted_to=[f'{a}.{b}' for a, b in foreign], internal=[f'{a}.{b}' for a, b in internal], untruncated=True,
                                            pieces_members=sorted(([len(lay_net[i])] + sorted(f'{a}.{b}' for a, b in lay_net[i])[:6] for i in ids), key=lambda v: v[0])[:6] if len(ids) > 1 else []))
     stray = [sorted(f'{a}.{b}' for a, b in mem)[:8] for nid, mem in lay_net.items()
              if not any(x in y for y in refnet.values() for x in mem) and any(not a.startswith('<') for a, b in mem)
              and not all(x in FLOAT_PINS or x[0] in {p_[0] for p_ in FLOAT_PINS} for x in mem)]
     res.update(by_name=dict(cnt), ref_nets=len(full), nets_with_bound_pins=len(refnet), instances_bound=len(bound)-len(skip & set(bound)),
                instances_in_ref_not_bound=sorted(unbound_inst), layout_subcircuits_not_in_manifest=dict(unbound_sc),
-               layout_nets_on_no_reference_net=stray[:40])
+               layout_nets_on_no_reference_net=stray)
     bad = sum(v for k, v in cnt.items() if not k.startswith(('match', 'single-pin'))) + len(stray)
     res['by_name_clean'] = bad == 0
 

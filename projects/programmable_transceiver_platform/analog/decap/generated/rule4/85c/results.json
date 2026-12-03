@@ -1,0 +1,59 @@
+{
+ "what": "PDN-19: pt_decap_tile Rule-4 (one shorted gate oxide, 1 ohm) decks rerun at .temp 85 (decks in 85c/, the .temp 27 decks beside them); supply 3.63 V; current = i(V1)",
+ "image": "sha256:bd7a702b (ngspice, gf180mcuD sm141064)",
+ "worst_85C": {
+  "case": "s_ff_gb_vdd",
+  "i_V1_A_27C": -0.0312931,
+  "i_V1_A_85C": -0.0283846
+ },
+ "cases": {
+  "s_ff_g_vdd": {
+   "i_V1_A_27C": -4.99306e-17,
+   "i_V1_A_85C": -1.21359e-16
+  },
+  "s_ff_g_vss": {
+   "i_V1_A_27C": -0.000194449,
+   "i_V1_A_85C": -0.000177194
+  },
+  "s_ff_gb_vdd": {
+   "i_V1_A_27C": -0.0312931,
+   "i_V1_A_85C": -0.0283846
+  },
+  "s_ff_gb_vss": {
+   "i_V1_A_27C": -4.09227e-19,
+   "i_V1_A_85C": 5.785434e-21
+  },
+  "s_ss_g_vdd": {
+   "i_V1_A_27C": -3.79544e-16,
+   "i_V1_A_85C": 7.360212e-17
+  },
+  "s_ss_g_vss": {
+   "i_V1_A_27C": -0.000143592,
+   "i_V1_A_85C": -0.000130654
+  },
+  "s_ss_gb_vdd": {
+   "i_V1_A_27C": -0.0234647,
+   "i_V1_A_85C": -0.0211734
+  },
+  "s_ss_gb_vss": {
+   "i_V1_A_27C": 2.440163e-19,
+   "i_V1_A_85C": -1.81088e-19
+  },
+  "s_tt_g_vdd": {
+   "i_V1_A_27C": -1.34911e-16,
+   "i_V1_A_85C": 3.59994e-17
+  },
+  "s_tt_g_vss": {
+   "i_V1_A_27C": -0.000168484,
+   "i_V1_A_85C": -0.00015331
+  },
+  "s_tt_gb_vdd": {
+   "i_V1_A_27C": -0.0273693,
+   "i_V1_A_85C": -0.0247588
+  },
+  "s_tt_gb_vss": {
+   "i_V1_A_27C": -2.36157e-19,
+   "i_V1_A_85C": -2.03166e-19
+  }
+ }
+}

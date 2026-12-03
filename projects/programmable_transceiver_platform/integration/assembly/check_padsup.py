@@ -54,7 +54,7 @@ print('grid ids', ref); bad = 0 if set(ref) == {'VDD', 'VSS'} and ref['VDD'] != 
 for pn, v in P['pads'].items():
     m = v['master']; t = db.DCplxTrans(db.Trans.from_s(v['trans']).to_dtype(0.001)) if False else None
     tr = db.Trans.from_s(v['trans']); o = MJ[m].get('origin', [0, 0])
-    for pin, net in (('DVDD', 'VDD'), ('VDD', 'VDD'), ('VSS', 'VSS'), ('DVSS', 'VSS')):
+    for pin, net in (('DVDD', 'VDD'), ('VDD', 'VDD'), ('VSS', 'VSS'), ('DVSS', 'VSS'), ('DVDD_P', 'VDD'), ('DVDD_N', 'VDD')):      # DVDD_P/N: pad_txpad ring landings (PAD-19)
         rs = MJ[m]['pins'].get(pin, [])
         res = set()
         for lnm, r in rs[:6]:

@@ -1,0 +1,37 @@
+{
+  "chip": "rf",
+  "run_dir": "/home/ubuntu/svalbard/scratch/integration/v2-rf-b1",
+  "pass_": false,
+  "seed_defect": {
+    "mode": "gds_drop_ntap",
+    "applied": true,
+    "seeded_cell": "atb_grp"
+  },
+  "counts": {
+    "spice_blocks_scanned": 30,
+    "spice_mos_scanned": 16053,
+    "gds_cells_scanned": 72,
+    "gds_nwell_total": 5287,
+    "gds_nwell_active_total": 4462,
+    "gds_dnwell_total": 2,
+    "gds_lvpwell_total": 561,
+    "gds_pad_cells_checked": 3,
+    "wellmerge_findings": 0,
+    "p0_findings": 1,
+    "errata_findings": 0
+  },
+  "p0_findings": [
+    {
+      "kind": "untapped_active_nwell",
+      "cell": "atb_grp",
+      "count": 1,
+      "sample_um": [
+        -1.5,
+        36.3,
+        57.24,
+        56.6
+      ]
+    }
+  ],
+  "errata_findings": []
+}

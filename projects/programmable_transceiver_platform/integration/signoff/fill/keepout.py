@@ -35,7 +35,8 @@ for i in man['instances']:
     reg.insert(box); n += 1; named.append(i['name']); boxes.append([i['name'], m] + [v/1000 for v in (box.left, box.bottom, box.right, box.top)])
 nd = (nd - ind).merged()        # IND_MK already stops dummy COMP and exempts DCF.1a
 own = db.Region(top.begin_shapes_rec(ly.layer(*LAY['NDMY']))).merged()   # NDMY the blocks/pads already carry
-ex = own.sized(um(GAP))
+own_cd = db.Region(top.begin_shapes_rec(ly.layer(22, 4))).merged()       # pre-existing COMP_dummy (e.g. pt_wiredtx8_dcomp): DCF.11a >= 3.5 um to NDMY
+ex = (own.sized(um(GAP)) | own_cd.sized(um(10)).sized(-um(10)).sized(um(3.6))).merged()
 tiles = db.Region()
 if not nd.is_empty():
     bb = nd.bbox(); p = um(TP); t = um(TP - GAP)
@@ -52,15 +53,19 @@ if not nd.is_empty():
                 return lo, hi
             x0, x1 = span(nb.left, nb.right, cell.left, cell.right); y0, y1 = span(nb.bottom, nb.top, cell.bottom, cell.top)
             tb = db.Box(x0, y0, x1, y1)
-            tiles.insert((db.Region(tb) - ex).sized(-500).sized(500))   # keep DE.4 to the layout's own NDMY
+            r = (db.Region(tb) - ex).sized(-500).sized(500)   # keep DE.4 to layout NDMY & DCF.11a to prefilled COMP_dummy
+            if r.count() > 1:
+                best = max(r.each(), key=lambda p: p.area()); r = db.Region(best)
+            tiles.insert(r)
     for s in tiles.each(): top.shapes(ly.layer(*LAY['NDMY'])).insert(s)
 # DE self-check on the whole NDMY layer (layout's own + tiles), as dummy_exclude.rb evaluates it
 allnd = db.Region(top.begin_shapes_rec(ly.layer(*LAY['NDMY']))).merged()
 de3 = [p for p in allnd.each() if p.area() >= um(1)*um(15000) and any(e.length() > um(80) for e in p.each_edge())]
 de4 = allnd.space_check(um(20)).count()
 de2 = allnd.width_check(um(0.8)).count()
-print(f'NDMY tiles {tiles.count()}, layout NDMY polygons {allnd.count()}: DE.2 {de2} DE.3 {len(de3)} DE.4 {de4}')
-if de2 or de3 or de4: raise SystemExit('NDMY keep-out violates DE.2/DE.3/DE.4')
+dcf11a = own_cd.separation_check(allnd, um(3.5)).count()
+print(f'NDMY tiles {tiles.count()}, layout NDMY polygons {allnd.count()}: DE.2 {de2} DE.3 {len(de3)} DE.4 {de4} DCF.11a {dcf11a}')
+if de2 or de3 or de4 or dcf11a: raise SystemExit('NDMY keep-out violates DE.2/DE.3/DE.4/DCF.11a')
 ly.write('/run/'+out)
 json.dump(dict(kset=kset, instances=named, boxes=boxes, area_mm2=reg.merged().area()*1e-12, ndmy_tiles=tiles.count()),
           open('/run/'+out.replace('.gds', '.json'), 'w'), indent=0)

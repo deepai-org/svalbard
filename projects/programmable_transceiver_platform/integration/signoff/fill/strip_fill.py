@@ -23,6 +23,10 @@ if globals().get('out'):
                 for i in list(c.each_overlapping_inst(bx)):      # arrays run up to ~200 um: keep the elements outside
                     if i.is_regular_array(): i.explode()
                 for i in list(c.each_overlapping_inst(bx)): c.erase(i); removed += 1
+    nd_layer = ly.find_layer(111, 5); cd_layer = ly.find_layer(22, 4)
+    if nd_layer is not None and nd_layer >= 0 and cd_layer is not None and cd_layer >= 0:
+        dcf11a = db.Region(top.begin_shapes_rec(cd_layer)).separation_check(db.Region(top.begin_shapes_rec(nd_layer)), um(3.5)).count()
+        if dcf11a: raise SystemExit(f'strip_fill: DCF.11a violations remain: {dcf11a}')
     ly.write('/run/' + out)
 per = {}; total = 0
 for b in B:

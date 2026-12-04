@@ -87,6 +87,14 @@ docker run --rm --cpus 4 -v signoff_nix:/nix -v $PC:/w -w /w nixos/nix:2.28.3 /n
 git clone --depth 1 https://github.com/wafer-space/gf180mcu-example-layouts.git $PC/ex
 ```
 
+Current gate (v3): **precheck 1.8.2** (tag 2b68a0b, LibreLane 3.1.0.dev8, KLayout 0.30.13, PDK open_pdks 90e033ba:
+`gf180mcu_fd_pv` 2ff7c8a, `gf180mcu_fd_pr` ad8d90a, `gf180mcu_fd_io` 40cdef6), tree `scratch/integration/signoff-run/pc182/`
+(`VERSION`), dev shell `/nix/var/signoff-devshell-182`; built as above with `git clone --depth 1 --branch 1.8.2` of
+wafer-space/gf180mcu-precheck as `precheck/`, `--out-link /nix/var/signoff-devshell-182` and `ciel enable 90e033ba34bd5ee3091c8ea0d61c04c5f038fd74`.
+`run_precheck.sh` / `release.sh` select it by `PC_VER` (default 182; 181 = 1.8.1 / PDK 2fdf40d in `pc181/`, the v2 gate;
+174 = the 1.7.4 tree above). 2fdf40d -> 90e033ba: placed `gf180mcu_fd_io` cells XOR-identical, fill scripts (fd_pr) and
+`dummy_metal.rb` identical; deck changes are Mn.2b (wide-metal spacing, edge-based) and PL.4 (gate extension) false-positive fixes.
+
 The wrapper runs `precheck.py --slot 1x1 --cob --id DEADBEEF --workers 1 --threads N`, pinned to N cores (the density
 and antenna steps ignore the thread count and would take every core otherwise). `PC_EXTRA` passes `--to / --from /
 --skip <step>`. Do not edit the script while a run is going (bash reads it as it runs).

@@ -13,7 +13,7 @@ SRC_TREE=/path/to/assembly/tree \
 Steps executed by `release.sh`:
 1. Copies `chip/pt_chip_top.gds` (+ `manifest.json`) into a temporary work directory.
 2. Runs official dummy fill (`signoff/fill/run_fill.sh rf 2`, PDK `2fdf40d` fill scripts).
-3. Runs official wafer.space precheck (`signoff/precheck/run_precheck.sh`, precheck `1.8.1`).
+3. Runs official wafer.space precheck (`signoff/precheck/run_precheck.sh`, precheck `1.8.2` by default, `PC_VER=181` for 1.8.1).
 4. On pass (`exit_code == 0` and `"Precheck successfully completed"`), writes `scratch/release/pt_<chip>/v<N>/` containing:
    - `pt_chip_top.gds` (filled submission GDS) and `pt_chip_top.gds.sha256`
    - `precheck_out.oas` (precheck output with ID cells filled in)

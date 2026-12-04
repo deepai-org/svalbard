@@ -1,11 +1,12 @@
 #!/bin/bash
-# Live wafer.space precheck (gf180mcu-precheck 1.7.4, KLayout 0.30.12, Magic 8.3.677, LibreLane 3.1.0.dev3,
-# PDK open_pdks 792ef67) on any layout, native aarch64, network off.
+# Live wafer.space precheck on any layout, native aarch64, network off. Version by PC_VER (default 182 = v3 release gate):
+#   182 = gf180mcu-precheck 1.8.2 (2b68a0b, LibreLane 3.1.0.dev8, PDK open_pdks 90e033ba): scratch/.../pc182, signoff-devshell-182
+#   181 = 1.8.1 (493be69, PDK 2fdf40d): scratch/.../pc181, signoff-devshell-181;  174 = 1.7.4 (PDK 792ef67): scratch/.../pc, signoff-devshell
 #   run_precheck.sh <abs gds/oas> <topcell> <workdir> [threads=4]
 # Environment (optional): PC_ID (8 chars, default DEADBEEF), PC_SLOT (1x1), PC_COB (1; 0 = no --cob),
 #   PC_WORKERS (1), PC_EXTRA (extra precheck.py arguments, e.g. "--to KLayout.Density" or "--skip Magic.DRC"),
 #   PC_MEM (28g), PC_CPUSET (cpu list for the container; default 4 consecutive cores chosen at random),
-#   PC_ENV (tree with precheck/ and pdk/), PC_SHELL (dev-shell link under /nix/var: signoff-devshell = 1.7.4, signoff-devshell-181 = 1.8.1).
+#   PC_VER (182|181|174, sets the two below), PC_ENV (tree with precheck/, pdk/, VERSION), PC_SHELL (dev-shell link under /nix/var).
 # The container is pinned to <threads> cores: the density and antenna steps do not pass a thread count to the deck
 # (LibreLane gives the density deck "thr=", which it ignores), so the deck would otherwise take every core.
 # The work directory must not exist or be empty. Result: <workdir>/runs/precheck/ (LibreLane run directory),
@@ -14,7 +15,12 @@
 # Environment build and rebuild: NOTES.md. Machine rule: threads <= 4, one heavy job at a time.
 set -u
 SO=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$SO/../../../../.." && pwd)
-ENVD=${PC_ENV:-$ROOT/scratch/integration/signoff-run/pc}      # precheck/ (1.7.4 tree) and pdk/ (792ef67)
+case "${PC_VER:-182}" in
+  182) E0=pc182; SH0=signoff-devshell-182 ;; 181) E0=pc181; SH0=signoff-devshell-181 ;; 174) E0=pc; SH0=signoff-devshell ;;
+  *) echo "PC_VER must be 182, 181 or 174" >&2; exit 2 ;;
+esac
+ENVD=${PC_ENV:-$ROOT/scratch/integration/signoff-run/$E0}      # precheck/ tree and pdk/ (ciel) of that version
+PC_SHELL=${PC_SHELL:-$SH0}
 VOL=${PC_NIX_VOLUME:-signoff_nix}                             # docker volume holding /nix (dev shell closure)
 IMG=${PC_NIX_IMAGE:-nixos/nix:2.28.3}
 [ $# -ge 3 ] || { sed -n 2,11p "$0"; exit 2; }
@@ -31,7 +37,7 @@ docker run --rm --network none --cpus "$THR" --cpuset-cpus "$CPUSET" --memory "$
   -e HOME=/tmp -e OMP_NUM_THREADS=1 -e PDK_ROOT=/pdk -e PDK=gf180mcuD \
   -v "$VOL":/nix:ro -v "$ENVD/precheck":/precheck:ro -v "$ENVD/pdk":/pdk:ro \
   -v "$IN":/in/"$BN":ro -v "$WD":/wd -w /wd "$IMG" \
-  /nix/var/${PC_SHELL:-signoff-devshell}/entrypoint python3 /precheck/precheck.py \
+  /nix/var/$PC_SHELL/entrypoint python3 /precheck/precheck.py \
     --input /in/"$BN" --top "$TOP" --slot "${PC_SLOT:-1x1}" $COB --id "${PC_ID:-DEADBEEF}" \
     --workers "${PC_WORKERS:-1}" --threads "$THR" --dir /wd --run-tag precheck \
     --output /wd/out/"$TOP".oas ${PC_EXTRA:-} > "$WD/precheck.log" 2>&1

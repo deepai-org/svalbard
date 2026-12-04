@@ -224,7 +224,8 @@ DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('
 ROUTED_STRAPS = {}
 # PDN-13 supply hooks (kl_place): hooks carrying >= hookmc_ma get HOOKMC (2 x 2 cuts); pins >= gridstrap_ma without an
 # EM-clean plate get a grid strap. heavy=True rates pins at max(chips/<chip>/pin_currents.json, island_trunks.HEAVY) (K2);
-HOOK_CFG = {'rf': dict(hookmc_ma=2.0, gridstrap_ma=5.0, heavy=True), 'wired': dict(hookmc_ma=2.0, gridstrap_ma=5.0, heavy=True)}
+# pt_wired v3 ships the s2 build (pin_currents only, HOOKMC from 5 mA; coordinator freeze ruling 2026-12-04).
+HOOK_CFG = {'rf': dict(hookmc_ma=2.0, gridstrap_ma=5.0, heavy=True), 'wired': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False)}
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)

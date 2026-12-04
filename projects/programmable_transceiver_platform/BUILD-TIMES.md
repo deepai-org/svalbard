@@ -45,3 +45,14 @@ fix landed only after a whole run.
 Cheap early checks cut loops the most. v1 added block sources, per-rail decap, unplaced cells and drawn-strap
 resistance, which fail in minutes at placement instead of at LVS or antenna hours later. Whenever a late gate catches
 something, add an early check for it.
+
+## v2 (20 h budget, agreed scope in `spec/v2-plan.md`)
+
+- **pt_rf v2:** published at T+18.2 h; inside the budget.
+- **pt_wired v2:** about T+23.4 h, roughly 3.4 h over. Two things caused it:
+  - Track A (strap/NDR widening) never converged in detailed routing (>17 h, still diverging) and was dropped.
+  - The release precheck caught 159 DCF.11a errors from the new fill keep-outs, which cost one more release run (~4 h).
+- **What saved the schedule:** building candidates from clean main *without* the risky track while it was still being tried. Do this by default: start a "safe" candidate right after the freeze, never behind an unproven track.
+- **Lessons:**
+  - A new routing mechanism needs a quick route trial on a small region before a full chip run. Full-chip detailed routing is the slowest and least predictable step.
+  - Fill and keep-out changes need the official precheck DRC deck (not only density) on a v1 layout before landing.

@@ -14,7 +14,7 @@ The target is an 80% chance of a true release within 20 h of T0, where T0 is whe
 | Chip-killer checks K1–K11 on the shipped v2 GDS; precheck 1.8.2 on the v2 GDS; tracks 1–5 in parallel, each landing on main separately | T0 – T+7 h (checks done by ~T+3 h) |
 | **Hard freeze:** any P0 finding must be fixed by now, or v3 stops and is re-planned; anything else not landed with its evidence becomes, or stays, an erratum | T+7 h |
 | Two candidates per chip in parallel: **safe** (v2 routing + P0 fixes + tracks 1, 2, 4, 5) and **straps** (safe + track 3, only if its go/no-go passed) | T+7 – T+11 h |
-| Release (`release.sh` on precheck 1.8.2, bootpath, `verify_release --baseline v2`, publish) of the passing candidate with more scope | ~4 h, done by ~T+15 h |
+| Release (`release.sh` on precheck 1.8.2, K-check re-run on the final GDS, bootpath, `verify_release --baseline v2`, publish) of the passing candidate with more scope | ~4 h, done by ~T+15 h |
 
 Lessons from v2 applied here:
 - **Safe candidate:** one is always built at the freeze.
@@ -37,7 +37,7 @@ No finding is dropped silently.
 | K3 | **Pad ring vs the board:** GDS pad labels and types match the bond map, the COB carrier netlist and the firmware pin table; every supply pad family has its clamp; only pad metal under openings (wedge bonding); no `03v3` device on any 5 V-capable pad node, scanned on every pad family including `atb_pad` and `ocd_io`. | A |
 | K4 | **Boot path:** full extraction, ngspice POR → reset → SPI write/read-back at ss/tt/ff, POR_BYPASS default pull (INT-34) and RESET_N/SCLK sequencing (PWR-13). Run on the hash-matched unfilled GDS; K10 proves the filled GDS is electrically the same. | B |
 | K5 | **Floating gates and undriven nets:** top-level hierarchical connectivity (0 unbound instances, 0 floating top inputs, enables or ties) plus a scan of every shipped block and pad netlist (0 floating transistor gates). | A |
-| K6 | **Shuttle format:** top cell name, die size vs slot, seal ring, forbidden layers, label layers and origin, against template 1.6.2 / precheck 1.8.2. | A |
+| K6 | **Shuttle format:** top cell name, die size vs slot, seal ring, forbidden layers, label layers and origin, against template 1.6.2 / precheck 1.8.2. Cross-chip mix-up guard: each chip instantiates its own v2 digital macro (rf `7a6ff91a`, wired `77f10d5f`) and its own blocks (rf: `lna`, `rfdriver`, `qvco`; wired: `wiredtx8`, `ctle`, `slicer`), matching the `chip_smoke` CHIP_ID read-back. | A |
 | K7 | **Stale errata:** INT-32/33/34/38, PDN-12 and INT-36/37 are closed only if K1–K5 show them fixed in the v2 GDS, with hash-matched evidence cited; A reviews. | B |
 | K8 | **Well, bulk and latch-up:** no wrong-domain bulk ties (switched-island PMOS NWELL on always-on VDD; 5 V pad `pfet_06v0` NWELL on 3.3 V); no floating or untapped NWELL/DNWELL/LVPWELL islands, including `rfdriver`, `pt_ctle`, `pad_wirepad` and the INT-42 diodes; guard-ring and substrate-tap distance at ESD devices and pads. | B |
 | K9 | **Pad direction, polarity and reset state:** IE/OE/PU/PD/CS on every provider pad (no inverted or tied-off OE on outputs, IE on inputs); safe idle pulls (SPI_CSN high, RESET_N high, POR_BYPASS low, no H2D contention at reset); no P/N swap pad ↔ analog ↔ macro on RF_TX, RF_RX, LO_I/Q, TX_MAIN/POST, HSRX, USB_DP/DN, REF_IN and AUX_CLK; every test, bypass, PA and ATB switch off at reset. | B |
@@ -69,7 +69,8 @@ B also runs an independent `verify_release.py --baseline v2` on both chips befor
 
 ## Release gates (each chip)
 
-1. No open P0 finding from K1–K11; every other finding is an erratum with its reason.
+1. No open P0 finding from K1–K11; every other finding is an erratum with its reason. K1, K2, K3, K5, K6, K8, K9 and K10
+   are re-run on the **final v3 release GDS** before publish (K4 and K11 too if any pad or always-on cell changed).
 2. Official wafer.space precheck 1.8.2 through `release.sh`: every check 0.
 3. LVS by name with no shorts, K1 full-binding LVS clean, route gate 0 power-grid shorts, route R/C ratchet passes.
 4. `verify_release.py --baseline v2` READY with 0 regressions. `ERRATA.md` and the ledger are regenerated from the

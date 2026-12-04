@@ -1,26 +1,28 @@
 # Build times (for planning a release)
 
-Measured on this machine (32 cores, 123 GB) during v1. Most tools run on one thread, so a faster core helps and more
-cores mostly do not, except for running several jobs side by side. Keep at least ~50 GB free on the root disk: when
-it filled during v1, outputs were truncated without an error.
+Measured on this machine (32 cores, 123 GB) across v1–v3. Most tools run on one thread, so a faster core helps and more
+cores mostly do not, except for running several jobs side by side. Keep at least **80–100 GB free** on the root disk
+when running parallel candidates, precheck, and K1–K11 (during v1 the disk filled and truncated outputs silently; during
+v3 parallel runs hit 99 % before deleting superseded worktrees, old `design/runs/`, and raw ngspice waveforms).
 
 ## One pass of each step
 
 | Step | Time | Measured on |
 | --- | --- | --- |
-| Chip candidate, all gates (`run.sh`) | 2.5–2.7 h | pt_rf v1-rf17, pt_wired v1w-8 / v1w-9 |
-| &nbsp;&nbsp;abstract + place + lint | ~30 min | |
-| &nbsp;&nbsp;preroute, route, stream | ~45 min | |
-| &nbsp;&nbsp;LVS + supply / device checks | ~20 min | |
-| &nbsp;&nbsp;KLayout DRC, antenna in parallel | ~75 min | DRC ~72 min, antenna ~18 min |
-| Boot-path check (dead-chip rule 1: extraction + 9 analog decks) | ~45 min | `verification/bootpath`, v1w-9 |
-| Release (`release.sh`: chip_smoke + fill + precheck 1.8.1) | ~3.3 h | pt_rf v1: chip_smoke ~10 min, fill ~2 min, precheck ~3.2 h; pt_wired v1: 4.1 h total |
-| `verify_release.py`, errata, GitHub release | < 15 min | pt_rf v1 |
+| Chip candidate, all gates (`run.sh`) | 2.5–2.9 h | pt_rf v1-rf17, pt_wired v1w-8/9 & v3 s4 |
+| &nbsp;&nbsp;abstract + place + lint | ~30–42 min | v1 ~30 min; v3 s4 ~42 min |
+| &nbsp;&nbsp;preroute, route, stream | ~36–45 min | v1 ~45 min; v3 s4 ~36 min |
+| &nbsp;&nbsp;LVS + supply / device checks | ~18–20 min | v3 s4 LVS ~7 min + checks ~11 min |
+| &nbsp;&nbsp;KLayout DRC, antenna in parallel | ~75 min | DRC ~72 min, antenna ~19 min (`1119 s` on v3 rf s2) |
+| Boot-path check (`verification/bootpath`: OpenRCX + 9 analog decks) | ~6–7 min | v3 `v3rel-rf-s2` (6.5 min), `v3rel-wired-s4` (5.7 min); ~45 min sequentially in v1 |
+| Chip-killer audit suite (`integration/killers/` K1–K11, both chips) | ~1–1.5 h wall (parallel) | v2/v3: K1 `1.3–1.7 min`/chip, K2+K2IR `~10–15 min`/chip, K3 `~2–3 min`/chip, K4 `~8.5 min` (39 decks, 2 workers), K5 `~1 h`/chip, K6/K10 `~1–2 min`/chip, K8 `~15 s`, K9 `<2 s`, K11 `<1 min` |
+| Release (`release.sh`: layout `chip_smoke` + fill + precheck 1.8.2) | ~3.3–4.1 h | v1–v3: layout `chip_smoke` ~18–20 min (extract 8.3 min + 3-cut negctl 7.6 min + sim 2.2 min), fill ~2–5 min, precheck ~3–3.8 h (PC_VER=182 default; v0–v2 used 1.8.1) |
+| `verify_release.py` (`--baseline --write-ledger`), errata, GitHub release | < 15 min | pt_rf / pt_wired v1–v2 |
 | Digital macro round (PnR + STA + GLS + DRC/LVS) | ~5–6 h | rounds 6–8 |
 | Analog block fix (sim + layout + block checks) | hours to days | depends on the fix |
 
 The critical path for one chip with nothing failing is candidate → release → verify: about 6 h. The boot-path check
-runs beside the release.
+and K1–K11 suite run beside the release.
 
 ## How often steps repeated in v1
 
@@ -56,3 +58,16 @@ something, add an early check for it.
 - **Lessons:**
   - A new routing mechanism needs a quick route trial on a small region before a full chip run. Full-chip detailed routing is the slowest and least predictable step.
   - Fill and keep-out changes need the official precheck DRC deck (not only density) on a v1 layout before landing.
+
+## v3 (20 h budget, agreed scope in `spec/v3-plan.md`, `T0 = 2026-12-04T09:29Z`)
+
+- **What ran before Hard Freeze (`T+7 h = 16:29Z`):**
+  - Precheck 1.8.2 (`PC_VER=182`, PDK `90e033ba`) validated on both v2 baselines (`0` violations).
+  - Full K1–K11 chip-killer baseline audit completed across both chips (caught real K2 P0 PDN hooks on `lo_txbuf`/`qvco`/`ctle`, fixed in `s2`/`s4`; caught 13,867 pad-opening dummies in Track 2 dense refill -> Track 2 NO-GO).
+  - Track 4 (`INT-41` explicit 194-row `risk_ids` + fallback removal, 10 K7 ghost-errata closures, `TIM-40` bring-up sequence, `PDN-19` Option a) and Track 5 (`atb_pad` `ESD-08` + `iso_clamp`/`iso_clamp_x4` `PDN-19`, Rule-3 ACKed) landed on `main`.
+  - Track 3 (drawn straps / wider `HOOKMC`) went NO-GO after `HSRX_N` signal shorts and `pt_rf` band misses.
+  - Safe candidates frozen: `pt_rf = s2` (`eff69f7b`, all K2 P0 fixes, v2 `atb_pad`/`iso_clamp_x4`, passes route band), `pt_wired = s4` (`6173243a`, all K2 P0 fixes + native Track 5 cells, LVS `0`, band PASS, XOR `0/0/0`). Final release timestamps to be added once `pt_rf-v3` and `pt_wired-v3` publish.
+- **Lessons:**
+  - **Pin/outline parity is not sufficient for post-route GDS swapping (`copy_tree`):** top-level routing crosses over internal M3/M4 cell geometry, so swapping a redesigned cell into an already-routed chip breaks LVS. Always re-place/re-route natively (e.g., `s4`) and gate with LVS by name, `route_rc_gate`, and per-cell XOR.
+  - **`route_gate.py` checks PDN shorts only**, missing non-PDN signal shorts (`HSRX_N`, caught by LVS by name). Always wait for LVS by name before treating a routed candidate as clean, and extend `route_gate.py` to flag signal shorts in v4.
+  - **Budget disk headroom for parallel runs:** delete raw ngspice decks, superseded worktrees, and intermediate LibreLane `design/runs/` promptly so root stays above `~80 GB` free.

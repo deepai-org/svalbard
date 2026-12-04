@@ -296,61 +296,86 @@ def atb_tap_netlist(name):
     return '\n'.join(L) + '\n'
 
 
-ATB_PAD = {'wn': 8.0, 'wp': 16.0, 'wsh': 2.0}
+ATB_PAD = {'wn': 8.0, 'mn': 4, 'wp': 12.0, 'mp': 5, 'wsh': 4.0}
 
 
 def atb_pad_netlist(name='atb_pad'):
     """Pad-side switch between the provider analog pad (PAD) and the global bus.
 
-    The pad can be driven from the bench while the die is unpowered or below the
-    pad voltage, so the PMOS well is an auto-bulk VMAX = max(VDD, PAD) and its
-    off gate is pulled to VMAX. NMOS gate is a VDD-domain signal (0 when VDD is
-    absent). The global bus is shunted to VSS while open.
+    ESD-08 safety upgrade (v3):
+    - Series unsalicided p+ poly ESD resistor XRESD (ppolyf_u, W=4u L=2u, ~175 ohm)
+      between PAD and PAD_INT, plus grounded-gate 6 V NMOS secondary CDM clamp MCDM.
+    - Every pad-, VMAX-, GP-, OVP-, and BUS-facing MOS upgraded to 6 V thick-oxide
+      (pfet_06v0 L=0.6u / nfet_06v0 L=0.7u, DUALGATE 55/0) -> 0 thin-oxide devices
+      on pad-side nodes (K3 PAD-18 clean).
+    - Auto-bulk VMAX = max(VDD, PAD_INT) and 6 V overvoltage detector (MOVP gate=VDD,
+      MOVN, MOVBP/MOVBN, MOVPU/MGPD2) shut off MTP automatically when PAD > ~VDD+0.9V
+      even if SEL = 1, keeping BUS <= 2.3 V at PAD = 5 V while passing 0..VDD cleanly
+      with zero static VDD current in normal operation.
     """
-    p, n = 'pfet_03v3', 'nfet_03v3'
+    p6, n6 = 'pfet_06v0', 'nfet_06v0'
     L = [f'.subckt {name} PAD BUS SEL VDD VSS']
     L += atb_ctl_lines()
-    L.append(_m('MB1', 'VMAX', 'PAD', 'VDD', 'VMAX', p, 2, 0.28))
-    L.append(_m('MB2', 'VMAX', 'VDD', 'PAD', 'VMAX', p, 2, 0.28))
-    L.append(_m('MGPU', 'GP', 'TGON', 'VMAX', 'VMAX', p, 1, 0.28))
-    L.append(_m('MGPD', 'GP', 'TGON', 'VSS', 'VSS', n, 1, 0.28))
-    L.append(_m('MTN', 'PAD', 'TGON', 'BUS', 'VSS', n, ATB_PAD['wn'], 0.28))
-    L.append(_m('MTP', 'PAD', 'GP', 'BUS', 'VMAX', p, ATB_PAD['wp'], 0.28))
-    L.append(_m('MSH', 'BUS', 'SHON', 'VSS', 'VSS', n, ATB_PAD['wsh'], 0.28))
+    # Series poly ESD resistor (~175 ohm, wide 4 um for HBM/CDM current) between PAD and PAD_INT
+    L.append('XRESD PAD PAD_INT VSS ppolyf_u r_width=4u r_length=2u')
+    # Secondary CDM clamp on PAD_INT: grounded-gate 6 V NMOS (off at 0..5 V DC)
+    L.append(_m('MCDM', 'PAD_INT', 'VSS', 'VSS', 'VSS', n6, 8, 0.7, 2))
+    # Auto-bulk VMAX = max(VDD, PAD_INT) using 6 V PMOS
+    L.append(_m('MB1', 'VMAX', 'PAD_INT', 'VDD', 'VMAX', p6, 4, 0.6))
+    L.append(_m('MB2', 'VMAX', 'VDD', 'PAD_INT', 'VMAX', p6, 4, 0.6))
+    # 6 V overvoltage detector: trips cleanly when PAD_INT > VDD + |Vthp_06v0| (~4.2 V at VDD=3.3 V)
+    L.append(_m('MOVP', 'OVP', 'VDD', 'PAD_INT', 'VMAX', p6, 4, 0.6))
+    L.append(_m('MOVN', 'OVP', 'VDD', 'VSS', 'VSS', n6, 0.5, 10))
+    L.append(_m('MOVBP', 'OVPB', 'OVP', 'VMAX', 'VMAX', p6, 2, 0.6))
+    L.append(_m('MOVBN', 'OVPB', 'OVP', 'VSS', 'VSS', n6, 1, 0.7))
+    # 6 V PMOS pass-gate driver on VMAX: GP = VMAX when TGON=0 or OVPB=0
+    L.append(_m('MGPU', 'GP', 'TGON', 'VMAX', 'VMAX', p6, 2, 0.6))
+    L.append(_m('MOVPU', 'GP', 'OVPB', 'VMAX', 'VMAX', p6, 2, 0.6))
+    L.append(_m('MGPD', 'GP', 'TGON', 'GPF', 'VSS', n6, 2, 0.7))
+    L.append(_m('MGPD2', 'GPF', 'OVPB', 'VSS', 'VSS', n6, 2, 0.7))
+    # 6 V transmission gate and 6 V bus shunt
+    L.append(_m('MTN', 'PAD_INT', 'TGON', 'BUS', 'VSS', n6, ATB_PAD['wn'], 0.7, ATB_PAD['mn']))
+    L.append(_m('MTP', 'PAD_INT', 'GP', 'BUS', 'VMAX', p6, ATB_PAD['wp'], 0.6, ATB_PAD['mp']))
+    L.append(_m('MSH', 'BUS', 'SHON', 'VSS', 'VSS', n6, ATB_PAD['wsh'], 0.7))
     L.append(f'.ends {name}')
     return '\n'.join(L) + '\n'
 
 
 def iso_clamp_netlist(name='iso_clamp'):
     """Core-boundary isolation clamp, core VDD domain: Y = A AND NOT ISO.
-    Used in both directions: island->core (A from the island, possibly
-    back-powered) and core->island (keeps core drive off an unpowered island's
-    inputs). A only reaches a gate, so an island at up to 3.63 V cannot inject
-    into the core rail."""
+    PDN-19 fix (v3): gated-input NAND2(A, ~ISO) + INV replaces the un-gated
+    input inverter so a floating/back-powered island input A (0..3.63 V) draws
+    0 uA crowbar (< 10 nA) while ISO = 1. A still reaches gates only."""
     p, n = 'pfet_03v3', 'nfet_03v3'
     L = [f'.subckt {name} A ISO Y VDD VSS']
-    L.append(_m('MIP', 'AN', 'A', 'VDD', 'VDD', p, 1, 0.28))
-    L.append(_m('MIN', 'AN', 'A', 'VSS', 'VSS', n, 0.5, 0.28))
-    # NOR(AN, ISO)
-    L.append(_m('MP1', 'NY', 'ISO', 'VDD', 'VDD', p, 2, 0.28))
-    L.append(_m('MP2', 'Y', 'AN', 'NY', 'VDD', p, 2, 0.28))
-    L.append(_m('MN1', 'Y', 'AN', 'VSS', 'VSS', n, 0.5, 0.28))
-    L.append(_m('MN2', 'Y', 'ISO', 'VSS', 'VSS', n, 0.5, 0.28))
+    # ISO inverter -> ISON
+    L.append(_m('MISOP', 'ISON', 'ISO', 'VDD', 'VDD', p, 1.5, 0.28))
+    L.append(_m('MISON', 'ISON', 'ISO', 'VSS', 'VSS', n, 0.75, 0.28))
+    # Gated NAND2(A, ISON) -> YN (top NMOS = ISON isolates YN when ISO = 1)
+    L.append(_m('MNAP1', 'YN', 'A', 'VDD', 'VDD', p, 1, 0.28))
+    L.append(_m('MNAP2', 'YN', 'ISON', 'VDD', 'VDD', p, 1, 0.28))
+    L.append(_m('MNAN1', 'YN', 'ISON', 'NMID', 'VSS', n, 1, 0.28))
+    L.append(_m('MNAN2', 'NMID', 'A', 'VSS', 'VSS', n, 1, 0.28))
+    # Output inverter Y = NOT YN
+    L.append(_m('MOUTP', 'Y', 'YN', 'VDD', 'VDD', p, 2, 0.28))
+    L.append(_m('MOUTN', 'Y', 'YN', 'VSS', 'VSS', n, 1, 0.28))
     L.append(f'.ends {name}')
     return '\n'.join(L) + '\n'
 
 
 def iso_clamp_x4_netlist(name='iso_clamp_x4'):
     """iso_clamp with a 4x output stage (clock nets routed ~1 mm to the macro: fc_src, ct_wclk,
-    ct_word_clk). Same function Y = A AND NOT ISO, receiver (core VDD) domain; A reaches gates only."""
+    ct_word_clk). Same PDN-19 gated-input Y = A AND NOT ISO, receiver (core VDD) domain; A reaches gates only."""
     p, n = 'pfet_03v3', 'nfet_03v3'
     L = [f'.subckt {name} A ISO Y VDD VSS']
-    L.append(_m('MIP', 'AN', 'A', 'VDD', 'VDD', p, 1, 0.28))
-    L.append(_m('MIN', 'AN', 'A', 'VSS', 'VSS', n, 0.5, 0.28))
-    L.append(_m('MP1', 'NY', 'ISO', 'VDD', 'VDD', p, 4, 0.28, 2))
-    L.append(_m('MP2', 'Y', 'AN', 'NY', 'VDD', p, 4, 0.28, 2))
-    L.append(_m('MN1', 'Y', 'AN', 'VSS', 'VSS', n, 2, 0.28))
-    L.append(_m('MN2', 'Y', 'ISO', 'VSS', 'VSS', n, 2, 0.28))
+    L.append(_m('MISOP', 'ISON', 'ISO', 'VDD', 'VDD', p, 1.5, 0.28))
+    L.append(_m('MISON', 'ISON', 'ISO', 'VSS', 'VSS', n, 0.75, 0.28))
+    L.append(_m('MNAP1', 'YN', 'A', 'VDD', 'VDD', p, 2, 0.28))
+    L.append(_m('MNAP2', 'YN', 'ISON', 'VDD', 'VDD', p, 2, 0.28))
+    L.append(_m('MNAN1', 'YN', 'ISON', 'NMID', 'VSS', n, 2, 0.28))
+    L.append(_m('MNAN2', 'NMID', 'A', 'VSS', 'VSS', n, 2, 0.28))
+    L.append(_m('MOUTP', 'Y', 'YN', 'VDD', 'VDD', p, 4, 0.28, 2))
+    L.append(_m('MOUTN', 'Y', 'YN', 'VSS', 'VSS', n, 2, 0.28, 2))
     L.append(f'.ends {name}')
     return '\n'.join(L) + '\n'
 

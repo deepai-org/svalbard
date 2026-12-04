@@ -32,6 +32,8 @@ def parse_devices(netlist):
         if not line.startswith('X'):
             continue
         tok = line.split()
+        if len(tok) < 6 or 'fet' not in tok[5]:
+            continue
         p = dict(re.findall(r'\b([wlm])=([\d.]+)', line))
         devs.append({'name': tok[0], 'd': tok[1], 'g': tok[2], 's': tok[3], 'b': tok[4], 'kind': tok[5],
                      'w': float(p['w']), 'l': float(p['l']), 'm': int(p.get('m', 1))})
@@ -115,7 +117,8 @@ class Layout:
 # ---------------------------------------------------------------------------
 
 def mos_geometry(dev):
-    p = dev['l'] + .52
+    hv = dev['kind'].endswith('06v0')
+    p = dev['l'] + (.60 if hv else .52)
     nf = dev['m']
     w = dev['w']
     yoff = max(.70, w / 2 - .8)
@@ -134,14 +137,21 @@ def draw_mos(lay, dev, x0, cy):
     """x0: first contact column. Returns dict of terminal access points."""
     p, nf, w, yoff = mos_geometry(dev)
     pmos = dev['kind'].startswith('pfet')
-    diff, cont = ('pdiff', 'pdc') if pmos else ('ndiff', 'ndc')
+    hv = dev['kind'].endswith('06v0')
+    if hv:
+        diff, cont, fet = ('mvpdiff', 'mvpdc', 'hvpfet') if pmos else ('mvndiff', 'mvndc', 'hvnfet')
+    else:
+        diff, cont, fet = ('pdiff', 'pdc', None) if pmos else ('ndiff', 'ndc', None)
     xs = [x0 + i * p for i in range(nf + 1)]
     gates = [x0 + p / 2 + k * p for k in range(nf)]
     lay.r(diff, xs[0] - .18, cy - w / 2, xs[-1] + .18, cy + w / 2)
     gy = cy - max(yoff + .88, w / 2 + .70)
     half = max(.20, dev['l'] / 2)
+    endcap = .36 if hv else .22
     for gx in gates:
-        lay.r('polysilicon', gx - dev['l'] / 2, gy, gx + dev['l'] / 2, cy + w / 2 + .22)
+        lay.r('polysilicon', gx - dev['l'] / 2, gy, gx + dev['l'] / 2, cy + w / 2 + endcap)
+        if fet:
+            lay.r(fet, gx - dev['l'] / 2, cy - w / 2, gx + dev['l'] / 2, cy + w / 2)
         lay.r('polycontact', gx - .115, gy - .115, gx + .115, gy + .115)
     lay.r('polysilicon', gates[0] - half, gy - .30, gates[-1] + half, gy + .30)
     for x in xs:
@@ -169,7 +179,7 @@ def draw_mos(lay, dev, x0, cy):
     lay.r('metal1', xg - .38, gy - .30, gates[-1] + .35, gy + .30)
     lay.stack(xg, gy, 3)
     return {'d': (xd, dy), 's': (xsrc, sy), 'g': (xg, gy),
-            'bottom': gy - .5, 'top': max(cy + w / 2 + .3, dy + .5), 'left': x0 - 2.4, 'right': xsrc + .6}
+            'bottom': gy - .5, 'top': max(cy + w / 2 + (endcap + .08), dy + .5), 'left': x0 - 2.4, 'right': xsrc + .6}
 
 
 def place_row(lay, devs, x_start, cy, gap=1.2):
@@ -183,9 +193,12 @@ def place_row(lay, devs, x_start, cy, gap=1.2):
     return placed, x
 
 
-def tap_strip(lay, kind, x1, x2, y, net, stack_x, bank):
+def tap_strip(lay, kind, x1, x2, y, net, stack_x, bank, hv=False):
     """Substrate/well tap strip with M1, joined to its net track by one column."""
-    diff, cont = ('nsubdiff', 'nsubdiffcont') if kind == 'n' else ('psubdiff', 'psubdiffcont')
+    if hv:
+        diff, cont = ('mvnsubdiff', 'mvnsubdiffcont') if kind == 'n' else ('mvpsubdiff', 'mvpsubdiffcont')
+    else:
+        diff, cont = ('nsubdiff', 'nsubdiffcont') if kind == 'n' else ('psubdiff', 'psubdiffcont')
     lay.r(diff, x1 - .37, y - .37, x2 + .37, y + .37)
     lay.r(cont, x1 - .30, y - .25, x2 + .30, y + .25)
     lay.r('metal1', min(x1, stack_x) - .40, y - .40, max(x2, stack_x) + .40, y + .40)
@@ -525,8 +538,198 @@ def isw_layout(name, nf):
     return lay, {'array': arr, 'logic_x_max': blk['x_max']}
 
 
+def atb_pad_exact_layout(name='atb_pad'):
+    """Pin- and outline-identical v3 layout for ESD-08 upgraded atb_pad.
+
+    Matches v2 exact bbox (-10.26, -0.5; 96.86, 82.30) and all 5 Metal4 edge pins
+    (BUS y=14.8, SEL y=16.8, VDD y=19.0, VSS y=21.4, PAD y=35.6; x1=-9.78).
+    Zones (clean >= 5 um LV/HV DUALGATE separation):
+      - y = 0..10.5: LV 03v3 NMOS (atb_ctl) on left + XRESD (ppolyf_u W=4u L=2u) on right
+      - y = 12.8..35.6: Bank A (all 5 v2 exact pins + control & PAD_INT tracks)
+      - y = 37.5..52.5: LV 03v3 PMOS (VDD nwell, left) + HV 06v0 PMOS (VMAX nwell, right)
+      - y = 54.0..68.0: Bank B (HV internal + stitched shared tracks)
+      - y = 69.5..82.3: HV 06v0 NMOS row (MCDM, MOVN, MOVBN, MGPD, MGPD2, MTN, MSH) + HV ptap
+      - x = -10.26..-3.0: SEL antenna diode (exact v2 left edge -10.26)
+    """
+    net = design.atb_pad_netlist(name)
+    devs = parse_devices(net)
+    _, ports = ports_of(net)
+    lay = Layout(name)
+
+    bx1, by1, bx2, by2 = -10.26, -0.50, 96.86, 82.30
+
+    nm_lv = [d for d in devs if d['kind'] == 'nfet_03v3']
+    nm_hv = [d for d in devs if d['kind'] == 'nfet_06v0']
+    pm_lv = [d for d in devs if d['kind'] == 'pfet_03v3']
+    pm_hv = [d for d in devs if d['kind'] == 'pfet_06v0']
+
+    # Bank A tracks (exact v2 pin y coordinates preserved!)
+    bank_a = {
+        'NNA': 12.80,
+        'BUS': 14.80,
+        'SEL': 16.80,
+        'VDD': 19.00,
+        'VSS': 21.40,
+        'SA': 23.60,
+        'SD': 25.60,
+        'TGONB': 27.60,
+        'TGON': 29.60,
+        'SHON': 31.60,
+        'PAD_INT': 33.60,
+        'PAD': 35.60,
+    }
+    for n, y in bank_a.items():
+        lay.track_y[('A', n)] = y
+
+    # Bank B tracks (above PMOS, below HV NMOS)
+    bank_b_nets = ['VMAX', 'OVP', 'OVPB', 'GP', 'GPF', 'NNO', 'VDD', 'VSS', 'TGON', 'SHON', 'BUS', 'PAD_INT']
+    yb = 54.00
+    for n in bank_b_nets:
+        wide = n in POWER_NETS
+        yb += 0.10 if wide else 0.0
+        lay.track_y[('B', n)] = round(yb, 3)
+        yb += 1.20 + (0.10 if wide else 0.0)
+
+    def place_row_free(devs_list, x_start, cy, bank_fn, gap=0.5):
+        x = x_start
+        placed = []
+        for dev in devs_list:
+            # Find first x where all 3 terminal M3 columns are conflict-free
+            while True:
+                x0 = x + 2.4
+                p_g, nf_g, w_g, yoff_g = mos_geometry(dev)
+                xs_g = [x0 + i * p_g for i in range(nf_g + 1)]
+                gy_g = cy - max(yoff_g + .88, w_g / 2 + .70)
+                pts = {'d': (x0 - .8, cy + yoff_g), 's': (xs_g[-1] + .8, cy - yoff_g), 'g': (x0 - 1.8, gy_g)}
+                ok = True
+                for t in ('d', 's', 'g'):
+                    nt = dev[t]
+                    bk = bank_fn(nt)
+                    if not lay.col_free(pts[t][0], pts[t][1], lay.track_y[(bk, nt)], nt):
+                        ok = False
+                        break
+                if ok:
+                    break
+                x += 0.30
+            info = draw_mos(lay, dev, x + 2.4, cy)
+            placed.append((dev, info))
+            for t in ('d', 's', 'g'):
+                nt = dev[t]
+                lay.column(info[t][0], info[t][1], nt, bank_fn(nt))
+            x = info['right'] + gap
+        return placed, x
+
+    # 1. Bottom LV NMOS row (y = 0..8)
+    cy_n = 3.00
+    placed_nlv, x_end_nlv = place_row_free(nm_lv, 0.0, cy_n, lambda n: 'A', gap=0.5)
+    top_nlv = max(info['top'] for _, info in placed_nlv)
+    y_ptap_lv = top_nlv + 1.10
+    tap_strip(lay, 'p', 0.5, x_end_nlv - 0.5, y_ptap_lv, 'VSS', -1.0, 'A', hv=False)
+
+    # 2. XRESD (ppolyf_u, W=4.0u, L=2.0u) on bottom right over pwell (x ~ 82..84, y ~ 2.5..6.5)
+    # Horizontal resistor: body x=[rx1, rx2] (length=2.0), y=[ry1, ry2] (width=4.0)
+    rx1, rx2 = 82.00, 84.00
+    ry1, ry2 = 2.50, 6.50
+    yc_r = (ry1 + ry2) / 2.0
+    lay.r('ppolyres', rx1, ry1, rx2, ry2)
+    # Poly endcaps extending 0.70 um each side; PRES.7 requires poly contact at EXACT 0.22 um from rpp edge!
+    lay.r('polysilicon', rx1 - 0.70, ry1, rx1, ry2)
+    lay.r('polysilicon', rx2, ry1, rx2 + 0.70, ry2)
+    # Contact center at rx1 - 0.330 (0.23 um Magic polycontact -> 0.22 um CIF contact at exact rx1 - 0.220..0.440!)
+    x_r_pad = rx1 - 0.330
+    x_r_int = rx2 + 0.330
+    for xc_r, rnet in ((x_r_pad, 'PAD'), (x_r_int, 'PAD_INT')):
+        # 5 poly contacts along W=4.0 um for low contact resistance & high ESD current
+        for ky in (-1.50, -0.75, 0.0, 0.75, 1.50):
+            lay.r('polycontact', xc_r - 0.115, yc_r + ky - 0.115, xc_r + 0.115, yc_r + ky + 0.115)
+        lay.r('metal1', xc_r - 0.30, ry1 + 0.10, xc_r + 0.30, ry2 - 0.10)
+        for vy in (-1.0, 0.0, 1.0):
+            lay.via('via1', xc_r, yc_r + vy)
+            lay.via('via2', xc_r, yc_r + vy)
+        lay.r('metal2', xc_r - 0.30, yc_r - 1.30, xc_r + 0.30, yc_r + 1.30)
+        lay.r('metal3', xc_r - 0.30, yc_r - 1.30, xc_r + 0.30, yc_r + 1.30)
+        lay.column(xc_r, yc_r, rnet, 'A')
+    # Bottom pwell spans exact v2 left/bottom/right (-2.5, -0.5, 96.86) and encloses XRESD with substrate tap
+    tap_strip(lay, 'p', 78.5, 87.5, 9.50, 'VSS', 88.5, 'A', hv=False)
+    lay.r('pwell', -2.50, by1, bx2, 10.90)
+
+    # 3. Middle PMOS row: LV PMOS (VDD well, left) + HV PMOS (VMAX well, right)
+    cy_plv = 43.50
+    placed_plv, x_end_plv = place_row_free(pm_lv, -2.0, cy_plv, lambda n: 'B' if n in ('NNO', 'VDD') else 'A', gap=0.25)
+    top_plv = max(info['top'] for _, info in placed_plv)
+    y_ntap_lv = top_plv + 1.15
+    lay.r('nwell', -2.50, 38.20, x_end_plv + 0.80, y_ntap_lv + 1.10)
+    tap_strip(lay, 'n', -1.5, x_end_plv - 0.5, y_ntap_lv, 'VDD', -2.0, 'B', hv=False)
+
+    # Place HV PMOS in separate VMAX nwell >= 2.0 um right of LV nwell (NW.2b >= 1.7 um)
+    x_phv_start = x_end_plv + 3.80
+    cy_phv = 44.50
+    placed_phv, x_end_phv = place_row_free(pm_hv, x_phv_start, cy_phv, lambda n: 'B', gap=0.25)
+    top_phv = max(info['top'] for _, info in placed_phv)
+    y_ntap_hv = top_phv + 1.15
+    lay.r('nwell', x_phv_start - 0.90, 37.20, x_end_phv + 0.90, y_ntap_hv + 1.10)
+    tap_strip(lay, 'n', x_phv_start + 0.5, x_end_phv - 0.5, y_ntap_hv, 'VMAX', x_end_phv + 0.3, 'B', hv=True)
+
+    # 4. Top HV NMOS row (above Bank B, fits cleanly inside y <= 82.30)
+    cy_nhv = 74.50
+    placed_nhv, x_end_nhv = place_row_free(nm_hv, 0.0, cy_nhv, lambda n: 'B', gap=0.6)
+    top_nhv = max(info['top'] for _, info in placed_nhv)
+    y_ptap_hv = top_nhv + 1.05
+    lay.r('pwell', -2.50, 69.20, max(x_end_nhv + 1.5, bx2), by2)
+    tap_strip(lay, 'p', 0.5, x_end_nhv - 0.5, y_ptap_hv, 'VSS', -1.0, 'B', hv=True)
+
+    # 5. Stitch shared Bank A <-> Bank B nets cleanly at right edge (strictly inside x <= 96.86)
+    stitch_nets = ['VDD', 'VSS', 'TGON', 'SHON', 'BUS', 'PAD_INT']
+    xj = x_end_phv + 1.40
+    for n in stitch_nets:
+        ya = lay.track_y[('A', n)]
+        while not lay.col_free(xj, ya, lay.track_y[('B', n)], n):
+            xj += 0.25
+        lay.column(xj, ya, n, 'B')
+        lay.net_x.setdefault(('A', n), []).append(xj)
+        lay.r('metal4', xj - .38, ya - .38, xj + .38, ya + .38)
+        lay.via('via3', xj, ya)
+        xj += COL_PITCH
+
+    # 6. SEL antenna diode at exact v2 left edge (-10.26)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import antenna_diodes as ad
+    ysel = bank_a['SEL']
+    side = SEL_DIODE_SIDE
+    xd = -7.09   # exact v2 left edge: ad._tap pwell lands at x = -10.260
+    for r_ in ad._stack(xd, ysel, 4, side) + ad._tap(xd, ysel, side, 'W'):
+        lay.r(*r_)
+    lay.diodes = [('SEL', round(side * side, 4), round(4 * side, 4))]
+
+    # 7. Draw M4 tracks: exact v2 port tracks (-9.78 .. 96.84) & uniform 0.76 um internal tracks (0 via3 notch!)
+    port_set = set(ports)
+    for (bank, n), xs in lay.net_x.items():
+        y = lay.track_y[(bank, n)]
+        if bank == 'A' and n in port_set:
+            half = 0.60 if n in POWER_NETS else 0.40
+            lay.r('metal4', -9.78, y - half, max(96.84, max(xs) + 0.38), y + half)
+        else:
+            half = 0.38
+            lay.r('metal4', min(xs) - 0.38, y - half, max(xs) + 0.38, y + half)
+
+    # 8. Exact v2 port labels at (-9.38, y) + internal labels for clean extraction
+    for n in ports:
+        y = bank_a[n]
+        lay.labels.append((n, 'metal4', (-9.68, y - 0.20, -9.08, y + 0.20), True))
+    for n in ('PAD_INT', 'VMAX', 'OVP', 'OVPB', 'GP', 'TGON', 'SHON'):
+        bank = 'A' if ('A', n) in lay.net_x else 'B'
+        if (bank, n) in lay.net_x:
+            xc = min(lay.net_x[(bank, n)])
+            yc = lay.track_y[(bank, n)]
+            lay.labels.append((n, 'metal4', (xc - 0.30, yc - 0.20, xc + 0.30, yc + 0.20), False))
+
+    return lay, {}
+
+
 def atb_layout(name):
-    net = design.atb_pad_netlist(name) if name == 'atb_pad' else design.atb_tap_netlist(name)
+    if name == 'atb_pad':
+        return atb_pad_exact_layout(name)
+    net = design.atb_tap_netlist(name)
     devs = parse_devices(net)
     _, ports = ports_of(net)
     lay = Layout(name)
@@ -568,6 +771,141 @@ def bbox(lay):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+
+# Exact v2 outlines and Metal4 pin rects (die-local = masters.json pin + origin) for pin-identical drop-in (Track 5)
+ISO_EXACT_SPEC = {
+    'iso_clamp': {
+        'bbox': (-2.5, -0.5, 28.78, 28.46),
+        'pins': {
+            'A':   (0.22,  7.65, 25.60,  8.11),
+            'VSS': (-1.38, 8.95, 15.98,  9.71),
+            'Y':   (7.02, 10.55, 27.78, 11.01),
+            'ISO': (11.82, 11.85, 28.78, 12.31),
+            'VDD': (3.62, 23.65, 18.38, 24.41),
+        },
+        'bank_a_y': {'YN': 6.58, 'A': 7.88, 'VSS': 9.33, 'Y': 10.78, 'ISO': 12.08, 'ISON': 13.38},
+        'bank_b_y': {'ISON': 22.63, 'VDD': 24.03, 'ISO': 25.43, 'YN': 26.68, 'A': 28.08},
+    },
+    'iso_clamp_x4': {
+        'bbox': (-2.5, -0.5, 30.38, 30.68),
+        'pins': {
+            'A':   (0.22,  7.87, 25.60,  8.33),
+            'VSS': (-1.38, 9.17, 15.98,  9.93),
+            'Y':   (7.02, 10.77, 29.38, 11.23),
+            'ISO': (11.82, 12.07, 30.38, 12.53),
+            'VDD': (3.62, 25.87, 19.98, 26.63),
+        },
+        'bank_a_y': {'YN': 6.80, 'A': 8.10, 'VSS': 9.55, 'Y': 11.00, 'ISO': 12.30, 'ISON': 13.60},
+        'bank_b_y': {'ISON': 24.85, 'VDD': 26.25, 'ISO': 27.65, 'YN': 28.90, 'A': 30.30},
+    },
+}
+
+
+def iso_clamp_exact_layout(name):
+    """Pin- and outline-identical v3 layout for PDN-19 gated-input iso_clamp / iso_clamp_x4."""
+    spec = ISO_EXACT_SPEC[name]
+    bx1, by1, bx2, by2 = spec['bbox']
+    text = design.ISO_CELLS[name](name)
+    devs = parse_devices(text)
+    _, ports = ports_of(text)
+    lay = Layout(name)
+
+    # Order devices cleanly: MNAN1 & MNAN2 adjacent so NMID joins directly on M2 without a track!
+    n_order = {'XMISON': 0, 'XMNAN1': 1, 'XMNAN2': 2, 'XMOUTN': 3}
+    p_order = {'XMISOP': 0, 'XMNAP1': 1, 'XMNAP2': 2, 'XMOUTP': 3}
+    nm = sorted([d for d in devs if d['kind'].startswith('nfet')], key=lambda d: n_order.get(d['name'], 9))
+    pm = sorted([d for d in devs if d['kind'].startswith('pfet')], key=lambda d: p_order.get(d['name'], 9))
+
+    # Populate fixed track_y for Bank A and Bank B (Y is routed via Bank B right-edge column too)
+    for n, y in spec['bank_a_y'].items():
+        lay.track_y[('A', n)] = y
+    for n, y in spec['bank_b_y'].items():
+        lay.track_y[('B', n)] = y
+    # Add Y in bank B only if needed (MOUTP drain goes straight down to Bank A Y track!)
+    lay.track_y[('B', 'Y')] = spec['bank_a_y']['Y']
+
+    # Compact NMOS row at bottom (y_base = 0.0)
+    cy_n = max(max(mos_geometry(d)[3] + .88, d['w'] / 2 + .7) for d in nm) + 0.8
+    placed_n = []
+    x = 0.0
+    for dev in nm:
+        x0 = x + 2.2
+        info = draw_mos(lay, dev, x0, cy_n)
+        placed_n.append((dev, info))
+        x = info['right'] + 0.60
+    top_n = max(info['top'] for _, info in placed_n)
+    y_ptap = top_n + 0.95
+    tap_strip(lay, 'p', 0.5, x - 0.8, y_ptap, 'VSS', -1.2, 'A')
+    lay.r('pwell', bx1, by1, bx2, y_ptap + 1.1)
+
+    # Route NMOS terminals (skip NMID from M4 tracks: join MNAN1.s -> MNAN2.d directly on M2!)
+    lay.track_y[('A', 'NMID')] = spec['bank_a_y']['YN'] - 1.15
+    for dev, info in placed_n:
+        for term in ('d', 's', 'g'):
+            lay.column(info[term][0], info[term][1], dev[term], 'A')
+
+    # Compact PMOS row above Bank A (y_row_base = bank_a_top + 1.1)
+    y_row_base = max(spec['bank_a_y'].values()) + 1.10
+    cy_p = y_row_base + max(max(mos_geometry(d)[3] + .88, d['w'] / 2 + .7) for d in pm) + 0.45
+    placed_p = []
+    xp = 0.0
+    for dev in pm:
+        x0 = xp + 2.2
+        info = draw_mos(lay, dev, x0, cy_p)
+        placed_p.append((dev, info))
+        xp = info['right'] + 0.60
+    top_p = max(info['top'] for _, info in placed_p)
+    y_ntap = spec['bank_b_y']['ISON'] - 1.35
+    tap_strip(lay, 'n', 0.5, xp - 0.8, y_ntap, 'VDD', -1.2, 'B')
+    lay.r('nwell', -1.5, y_row_base - 0.4, max(xp + 1.2, 23.0), y_ntap + 1.0)
+
+    # Route PMOS terminals: MOUTP drain ('Y') drops cleanly down to Bank A 'Y' track!
+    for dev, info in placed_p:
+        for term in ('d', 's', 'g'):
+            net = dev[term]
+            if net == 'Y':
+                lay.column(info[term][0], info[term][1], 'Y', 'A')
+            else:
+                lay.column(info[term][0], info[term][1], net, 'B')
+
+    # Join shared Bank A <-> Bank B nets (ISON, ISO, YN, A) at right side inside bx2!
+    xj = max(x, xp) + 0.7
+    for net in ('ISON', 'ISO', 'YN', 'A'):
+        ya = lay.track_y[('A', net)]
+        lay.column(xj, ya, net, 'B')
+        lay.net_x.setdefault(('A', net), []).append(xj)
+        lay.r('metal4', xj - .38, ya - .38, xj + .38, ya + .38)
+        lay.via('via3', xj, ya)
+        xj += 1.20
+
+    # Draw M4 tracks: exact v2 pin rects for the 5 ports, minimal spans for internal tracks!
+    for (bank, net), xs in lay.net_x.items():
+        y = lay.track_y[(bank, net)]
+        if net in spec['pins'] and ((bank == 'A' and net != 'VDD') or (bank == 'B' and net == 'VDD')):
+            px1, py1, px2, py2 = spec['pins'][net]
+            # Ensure M4 spans both exact v2 pin rect and all via3 columns
+            x1 = min(px1, min(xs) - .38)
+            x2 = max(px2, max(xs) + .38)
+            lay.r('metal4', x1, py1, x2, py2)
+        else:
+            half = .38 if net in POWER_NETS else .23
+            lay.r('metal4', min(xs) - .38, y - half, max(xs) + .38, y + half)
+
+    # Place port labels in exact canonical .subckt port order (A ISO Y VDD VSS)
+    for net in ports:
+        px1, py1, px2, py2 = spec['pins'][net]
+        xc = px1 + 0.5
+        yc = (py1 + py2) / 2
+        lay.labels.append((net, 'metal4', (xc - .3, yc - .2, xc + .3, yc + .2), True))
+    for net in ('ISON', 'YN'):
+        if ('A', net) in lay.net_x:
+            xc = min(lay.net_x[('A', net)])
+            yc = lay.track_y[('A', net)]
+            lay.labels.append((net, 'metal4', (xc - .3, yc - .2, xc + .3, yc + .2), False))
+
+    return lay, {}
+
+
 def generate(outdir, cells):
     """cells: list of (name, kind, nf or None). Writes <name>.tcl and <name>.spice."""
     outdir = Path(outdir)
@@ -580,10 +918,13 @@ def generate(outdir, cells):
             text = design.isw_netlist(name, nf)
         elif kind == 'logic':
             text = design.ISO_CELLS.get(name, design.iso_clamp_netlist)(name)
-            lay = Layout(name)
-            logic_block(lay, parse_devices(text), 0.0, 0.0)
-            finish_tracks(lay, ports_of(text)[1])
-            meta = {}
+            if name in ISO_EXACT_SPEC:
+                lay, meta = iso_clamp_exact_layout(name)
+            else:
+                lay = Layout(name)
+                logic_block(lay, parse_devices(text), 0.0, 0.0)
+                finish_tracks(lay, ports_of(text)[1])
+                meta = {}
         else:
             lay, meta = atb_layout(name)
             text = design.atb_pad_netlist(name) if name == 'atb_pad' else design.atb_tap_netlist(name)

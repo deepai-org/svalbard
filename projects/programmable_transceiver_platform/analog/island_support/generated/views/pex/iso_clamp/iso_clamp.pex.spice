@@ -1,30 +1,37 @@
-* PEX produced on Sun Nov  8 09:49:38 AM CET 2026 using /foss/tools/sak/sak-pex.sh with m=2 and s=1
+* PEX produced on Fri Dec  4 11:37:29 AM CET 2026 using /foss/tools/sak/sak-pex.sh with m=2 and s=1
 * NGSPICE file created from iso_clamp_pex.ext - technology: gf180mcuD
 
 .subckt iso_clamp_pex A ISO Y VDD VSS
-X0 VDD A AN VDD pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-X1 VSS AN Y VSS nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
-X2 VSS ISO Y VSS nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
-X3 NY AN Y VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X4 VDD ISO NY VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X5 VSS A AN VSS nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
-C0 NY Y 0.69883f
-C1 NY ISO 1.18199f
-C2 AN NY 0.24714f
-C3 A VDD 1.7101f
-C4 VDD Y 0.44762f
-C5 ISO VDD 1.11036f
-C6 A Y 1.38183f
-C7 AN VDD 1.73272f
-C8 A ISO 0.35285f
-C9 ISO Y 3.66499f
-C10 NY VDD 1.9231f
-C11 AN A 4.47828f
-C12 AN Y 1.01536f
-C13 NY A 0.11786f
-C14 AN ISO 0.30166f
-C15 Y VSS 8.73574f
-C16 VDD VSS 18.63421f
-C17 NY VSS 0.57226f
+X0 VSS YN Y VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X1 VSS A a_1548_376# VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X2 VDD ISON YN VDD pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X3 VDD A YN VDD pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X4 a_1548_376# ISON YN VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X5 VDD YN Y VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X6 VSS ISO ISON VSS nfet_03v3 ad=0.33p pd=2.38u as=0.33p ps=2.38u w=0.75u l=0.28u
+X7 VDD ISO ISON VDD pfet_03v3 ad=0.66p pd=3.88u as=0.66p ps=3.88u w=1.5u l=0.28u
+C0 A ISO 0.27797f
+C1 A ISON 0.37132f
+C2 Y a_1548_376# 0.01574f
+C3 VDD Y 0.67987f
+C4 Y ISO 1.21303f
+C5 Y ISON 0.13917f
+C6 YN A 3.96114f
+C7 a_1548_376# ISON 0.10382f
+C8 VDD ISO 2.17056f
+C9 VDD ISON 3.93454f
+C10 ISO ISON 3.17627f
+C11 YN Y 0.87507f
+C12 YN a_1548_376# 0.53846f
+C13 Y A 0.29351f
+C14 A a_1548_376# 0.55452f
+C15 YN VDD 2.8913f
+C16 YN ISO 2.01312f
+C17 YN ISON 1.17956f
+C18 VDD A 1.15035f
+C19 Y VSS 4.79612f
+C20 VDD VSS 28.29865f
+C21 a_1548_376# VSS 3.39704f
+C22 ISON VSS 1.49986f
 .ends
 

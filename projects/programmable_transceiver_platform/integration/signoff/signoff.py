@@ -29,7 +29,7 @@ if '--reason' in args:
 if len(args) != 2 or args[0].replace('pt_', '') not in ('rf', 'wired'):
     sys.exit(__doc__)
 CHIP = args[0].replace('pt_', ''); RUN = os.path.abspath(args[1])
-KSET = 'analog'   # release fill keep-out set, both chips (INT-40)
+KSET = 'analog' if CHIP == 'wired' else 'rf'   # release fill keep-out set (INT-40: pt_rf analog set -> v3)
 if UPDATE:
     ALL = True
     if not REASON: sys.exit('--update-baseline needs --reason "<why the baseline moves>"')

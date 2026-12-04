@@ -6,18 +6,18 @@ GF180 source repository for the **programmable transceiver**: two chips,
 Start here: [`projects/programmable_transceiver_platform/README.md`](projects/programmable_transceiver_platform/README.md)
 (review state and mandate: `scratch/reviews/MANDATE.md`).
 
-Releases: each chip's ready-to-submit GDS and its known errata are published as GitHub releases tagged
-`pt_<chip>-v<N>` (first: `pt_rf-v0`, `pt_wired-v0`).
+Releases: each chip's ready-to-submit GDS, `ERRATA.md`, `LEDGER.md`, and sign-off provenance are published as GitHub releases tagged
+`pt_<chip>-v<N>` (latest published: [`pt_rf-v2`](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v2), [`pt_wired-v2`](https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v2)).
 
 ## Repository map
 
 ```text
-projects/programmable_transceiver_platform/   the two chips: spec, RTL, analog, integration, signoff
+projects/programmable_transceiver_platform/   the two chips: spec, RTL, analog, integration, signoff, killers, release
 ip/blocks/analog/                              reused analog blocks (wireline SerDes, RF) the transceiver builds on
 flows/smoke/                                   tool/container smoke flows
 processes/   env/                              process locks, pinned tool/container inputs
 scripts/                                       shared analog-flow and evidence helpers
-docs/                                          pin plan, layout practice, review images
+docs/                                          pin plan, layout practice, characterization chip note, review images
 scratch/                                       run output, published blocks, reviews
 ```
 

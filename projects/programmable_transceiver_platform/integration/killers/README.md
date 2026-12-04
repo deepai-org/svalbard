@@ -40,3 +40,19 @@ supply polarity of fixed fingers, contacts cited in board-requirements; (C) a ra
 (E) no `*_03v3` MOS D/G/S on a pad node (pad_oxide_check) in every extracted master; (F) every pad-instance pin bound
 consistently in the chip_smoke GDS-extracted top netlist. Negative controls: P/N label swap, bond-map net swap, COMP box
 in an opening, `neg_oxide` 03v3 on PAD. Results: `generated/k3-<chip>-v2.json`.
+
+## K5 floating gates and undriven nets (`k5_floating.py`, with `k5_top.py`, `k5_blocks.py`)
+
+`python3 k5_floating.py <run dir> <outdir> [--blocks-skip=cell,..]` (host python; docker tool image `svalbard/librelane-gf180-guarded:2026.11`, 2 CPUs per job).
+Reads only `chip/pt_chip_top.gds` (the hash-matched unfilled GDS), `chip/manifest.json` (instance name <-> transform),
+`lvs/pt_chip_top.ref.spice` (chip.conn intent) and `lef/` (pin directions for cells not split out, enable-pin location for the
+seeded cut). Writes nothing into the run dir.
+- top (`k5_top.py`): hierarchical Metal1-5/Via1-4 extraction of the GDS, every block cell black-boxed by its own labels, the
+  provider ring opened one level. Fails on UNBOUND / UNKNOWN instances, PIN_OPEN, SPLIT, SINGLE (one-pin non-NC net),
+  UNDRIVEN (every pin on the net is a block input) and FLOAT_INPUT (a block input port with no top-level connection, NC_ nets included).
+  A pin is an input when the block scan finds its port reaching only MOS gates; provider pads / skipped cells use LEF DIRECTION INPUT.
+- blocks (`k5_blocks.py`): every distinct top-level cell is written out of the chip GDS and extracted alone with the PDK KLayout
+  deck (no full-chip flat extraction); MOS gate nets not reaching a source/drain, diode, BJT or port through resistors are FLOAT.
+  A KLayout FLOAT is re-checked with Magic on the same bytes; FLOAT only if both agree, else listed as KLAYOUT_ONLY.
+- negative controls (always run, exit 1 if missed): the top wiring at one chip.conn EN pin is erased in memory and must be
+  reported; a floating-gate MOS seeded into the iso_pd netlist must be FLOAT.

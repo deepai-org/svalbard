@@ -239,7 +239,9 @@ ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_C
               'host_word_clk', 'island_en[[]*', 'c_rfdriver_en',
               # plan-rf4 deck (2026-11-27): core-bias controls (short but gate-tiny), island rails
               'c_bgap_*', 'c_biasgen_*', 'c_refchain_*', 'c_refbuf_*', 'c_pll_cdr_*', 'RAIL_*', 'AUX_PRESENT', 'PLL_CDR_LOCK', 's_pg_*')}
-ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_wired
+ANT_DIODE['wired'] = ANT_DIODE['rf'] + ('c_ptrim_t7[[]*',)        # same names where they exist on pt_wired
+# + c_ptrim_t7 (v3 s4/s5 precheck antenna, ratio 589 > 400 at the ptrim gate): the ANT_TIGHT router jumper did not clear
+# it on s5 (229 um Metal2 to the gate, unchanged), so a diode at the receiver. fnmatch pattern: '[[]' is a literal '['.
 # CHAR_RP_SMP and BIAS_rfdriver carry no diode (INT-42, v2): a 36 um2 junction on a characterisation sample node and on a bias
 # node is a leakage / capacitance error; route.tcl's jumper-only antenna repair protects them
 # plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck

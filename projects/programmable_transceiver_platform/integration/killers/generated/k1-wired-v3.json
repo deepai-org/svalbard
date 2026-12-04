@@ -1,0 +1,259 @@
+{
+  "chip": "wired",
+  "gds": "/run/chip/pt_chip_top.gds",
+  "top": "pt_chip_top",
+  "seed_defect": {
+    "mode": "none",
+    "applied": false
+  },
+  "pass_": true,
+  "extract_s": 102.6,
+  "total_s": 102.8,
+  "counts": {
+    "ref_instances": 295,
+    "manifest_instances": 295,
+    "phys_bound_instances": 295,
+    "l2n_active_bound_instances": 294,
+    "phys_zero_pin_l2n_instances": [
+      "pad_tlp"
+    ],
+    "provider_pad_instances": 60,
+    "provider_pad_pins_verified": 462,
+    "provider_pad_pins_expected": 462,
+    "passive_ring_cells": {
+      "gf180mcu_fd_io__fill10$1": 906,
+      "gf180mcu_fd_io__fill1$1": 58,
+      "gf180mcu_fd_io__fill5$1": 78,
+      "gf180mcu_fd_io__cor$1": 4,
+      "gf180mcu_fd_io__fillnc": 20,
+      "5LM_METAL_RAIL$2": 14
+    },
+    "passive_shuttle_cells": {
+      "sealring": 1,
+      "gf180mcu_ws_ip__marker": 1,
+      "gf180mcu_ws_ip__project_id": 1,
+      "gf180mcu_ws_ip__shuttle_id": 1,
+      "gf180mcu_ws_ip__qrcode_id": 1
+    },
+    "ref_nets_merged_non_nc": 873,
+    "multi_pin_nets_checked": 837,
+    "single_pin_port_nets": 36,
+    "single_pin_non_port_nets": 0,
+    "nc_pins_total": 310,
+    "layout_nets_extracted": 1574,
+    "pins_verified_connected": 2826,
+    "digital_c_total": 570,
+    "digital_c_connected": 409,
+    "digital_c_verified": 409,
+    "digital_c_nc_isolated": 161,
+    "digital_s_total": 35,
+    "digital_s_verified": 35,
+    "digital_vdd_verified": true,
+    "digital_vss_verified": true,
+    "p0_findings": 0,
+    "errata_findings": 4
+  },
+  "dc_joined_ref_nets": [],
+  "single_pin_port_nets": [
+    {
+      "net": "CLK_OBS",
+      "pin": "io_bidir_37.PAD"
+    },
+    {
+      "net": "D2H[0]",
+      "pin": "io_clk_pad.PAD"
+    },
+    {
+      "net": "D2H[1]",
+      "pin": "io_bidir_0.PAD"
+    },
+    {
+      "net": "D2H[2]",
+      "pin": "io_bidir_1.PAD"
+    },
+    {
+      "net": "D2H[3]",
+      "pin": "io_bidir_2.PAD"
+    },
+    {
+      "net": "D2H[4]",
+      "pin": "io_bidir_3.PAD"
+    },
+    {
+      "net": "D2H[5]",
+      "pin": "io_bidir_4.PAD"
+    },
+    {
+      "net": "D2H[6]",
+      "pin": "io_bidir_6.PAD"
+    },
+    {
+      "net": "D2H[7]",
+      "pin": "io_bidir_7.PAD"
+    },
+    {
+      "net": "D2H[8]",
+      "pin": "io_bidir_8.PAD"
+    },
+    {
+      "net": "D2H[9]",
+      "pin": "io_bidir_9.PAD"
+    },
+    {
+      "net": "D2H_CLK",
+      "pin": "io_bidir_5.PAD"
+    },
+    {
+      "net": "DBG_OBS0",
+      "pin": "io_bidir_38.PAD"
+    },
+    {
+      "net": "DBG_OBS1",
+      "pin": "io_bidir_39.PAD"
+    },
+    {
+      "net": "H2D[0]",
+      "pin": "io_bidir_26.PAD"
+    },
+    {
+      "net": "H2D[1]",
+      "pin": "io_bidir_27.PAD"
+    },
+    {
+      "net": "H2D[2]",
+      "pin": "io_bidir_28.PAD"
+    },
+    {
+      "net": "H2D[3]",
+      "pin": "io_bidir_29.PAD"
+    },
+    {
+      "net": "H2D[4]",
+      "pin": "io_bidir_30.PAD"
+    },
+    {
+      "net": "H2D[5]",
+      "pin": "io_bidir_31.PAD"
+    },
+    {
+      "net": "H2D[6]",
+      "pin": "io_bidir_32.PAD"
+    },
+    {
+      "net": "H2D[7]",
+      "pin": "io_bidir_33.PAD"
+    },
+    {
+      "net": "H2D[8]",
+      "pin": "io_bidir_35.PAD"
+    },
+    {
+      "net": "H2D[9]",
+      "pin": "io_bidir_36.PAD"
+    },
+    {
+      "net": "H2D_CLK",
+      "pin": "io_bidir_34.PAD"
+    },
+    {
+      "net": "POR_BYPASS",
+      "pin": "io_bidir_16.PAD"
+    },
+    {
+      "net": "RESET_N",
+      "pin": "io_rst_n_pad.PAD"
+    },
+    {
+      "net": "SPI_CS_N",
+      "pin": "io_bidir_10.PAD"
+    },
+    {
+      "net": "SPI_MISO",
+      "pin": "io_bidir_13.PAD"
+    },
+    {
+      "net": "SPI_MOSI",
+      "pin": "io_bidir_12.PAD"
+    },
+    {
+      "net": "SPI_SCLK",
+      "pin": "io_bidir_11.PAD"
+    },
+    {
+      "net": "TLP_TEST",
+      "pin": "pad_tlp.PAD"
+    },
+    {
+      "net": "USB_DN",
+      "pin": "pad_usb.PAD_N"
+    },
+    {
+      "net": "USB_DP",
+      "pin": "pad_usb.PAD_P"
+    },
+    {
+      "net": "WIRE_RX_N",
+      "pin": "pad_hs_rx.PAD_N"
+    },
+    {
+      "net": "WIRE_RX_P",
+      "pin": "pad_hs_rx.PAD_P"
+    }
+  ],
+  "findings_by_kind": {},
+  "p0_findings": [],
+  "errata_findings": [
+    {
+      "kind": "internal_accepted",
+      "erratum": "PAD-15",
+      "reason": "pad_txpad p+ substrate tap on VSS missing VSS label",
+      "net": [
+        "VSS"
+      ],
+      "pin": "pad_wire_tx.DNV0.SUB|DNV1.SUB",
+      "contact_um": []
+    },
+    {
+      "kind": "internal_accepted",
+      "erratum": "PAD-15",
+      "reason": "pad_txpad p+ substrate tap on VSS missing VSS label",
+      "net": [
+        "VSS"
+      ],
+      "pin": "pad_wire_tx.DPV0.SUB|DPV1.SUB",
+      "contact_um": []
+    },
+    {
+      "kind": "intentional_float_pin",
+      "erratum": "PAD-19",
+      "net": "VDD",
+      "pin": "pad_tlp.VDD",
+      "isolated": true,
+      "reason": "pad_tlp VDD/VSS floating test structure (isolated from rails and grid)"
+    },
+    {
+      "kind": "intentional_float_pin",
+      "erratum": "PAD-19",
+      "net": "VSS",
+      "pin": "pad_tlp.VSS",
+      "isolated": true,
+      "reason": "pad_tlp VDD/VSS floating test structure (isolated from rails and grid)"
+    }
+  ],
+  "run_dir": "/home/ubuntu/svalbard/scratch/integration/v3rel-wired-s4",
+  "gds_sha256": "6173243ae0da0c2234c0069386d9d7b488b765a6cbabf412055d0cf75d894c1c",
+  "ref_matches_run_ref_spice": true,
+  "digital_lef_check": {
+    "lef_signal_pins": 966,
+    "lef_pg_pins": [
+      "VDD",
+      "VSS"
+    ],
+    "ref_signal_pins": 966,
+    "lef_c_pins": 570,
+    "lef_s_pins": 35,
+    "missing_in_ref": [],
+    "extra_in_ref": [],
+    "ok": true
+  }
+}

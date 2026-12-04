@@ -198,7 +198,12 @@ def check_evidence_hashes(ev_paths: list, proj_root: Path, shipped_masters: dict
 
 
 def map_req_to_errata(req_id: str, pr_row: dict, open_errata_ids: set, reg_entries: dict) -> list:
-    """Resolve covering open risk-register IDs for a non-passing requirement."""
+    """Resolve covering open risk-register IDs for a non-passing requirement.
+
+    Requires an explicit open risk-register ID on the requirement row (`risk_ids`, `erratum`,
+    or an explicit risk ID in `basis`/`primary_fix`/`owner`/`requirement`). No domain-prefix
+    or MOD-00 auto-excusal fallback (INT-41).
+    """
     hits = []
     if pr_row:
         # 1. Explicit risk_ids / erratum field on row
@@ -218,37 +223,7 @@ def map_req_to_errata(req_id: str, pr_row: dict, open_errata_ids: set, reg_entri
         for m in RISK_REF_RE.findall(blob):
             if m in open_errata_ids and m not in hits:
                 hits.append(m)
-    if hits:
-        return sorted(set(hits))
-
-    # 3. Domain-prefix fallback to open errata actually present in ERRATA.md
-    u = req_id.upper()
-    prefs = []
-    if u.startswith('HL-'):
-        prefs = ['HL-', 'DIG-', 'PDN-', 'PKG-']
-    elif u.startswith('PWR-'):
-        prefs = ['PWR-', 'PDN-', 'PKG-']
-    elif u.startswith('RF-'):
-        if any(t in u for t in ('TX', 'EVM', 'ACLR', 'MASK', 'HARM', 'PA', 'POUT', 'MOD', 'PSD', 'LO-LEAK')):
-            prefs = ['RFT-', 'LO-', 'CNV-', 'MOD-']
-        elif any(t in u for t in ('LO', 'FREQ', 'PN', 'SPUR', 'PHASE', 'PULL')):
-            prefs = ['LO-', 'TIM-', 'XT-', 'MOD-']
-        else:
-            prefs = ['RFR-', 'RXR-', 'CNV-', 'LO-', 'MOD-']
-    elif u.startswith('WR-'):
-        if 'USB' in u:
-            prefs = ['USB-', 'WRX-', 'DIG-', 'MOD-']
-        elif any(t in u for t in ('TX', 'SWING', 'DEEMPH', 'POST', 'TMDS-TX')):
-            prefs = ['WTX-', 'TIM-', 'PDN-', 'MOD-']
-        else:
-            prefs = ['WRX-', 'TIM-', 'WTX-', 'MOD-']
-    for pref in prefs:
-        cands = sorted(rid for rid in open_errata_ids if rid.startswith(pref))
-        if cands:
-            return cands[:3]
-    if 'MOD-00' in open_errata_ids:
-        return ['MOD-00']
-    return []
+    return sorted(set(hits))
 
 
 def parse_source_run_gds_sha(rel_dir: Path) -> str:
@@ -1057,7 +1032,21 @@ def selftest():
         r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('dropped still-open register IDs' in e and 'INT-98' in e for e in r['errors']), r
 
-    print('SELFTEST PASS (2 positive + 14 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression, unmitigated-errata-drop)')
+        # Neg 15 (INT-41): non-passing requirement WITHOUT explicit risk_id -> FAIL even when MOD-00 & same-prefix RFT-07 are open
+        (v1 / 'ERRATA.md').write_text(
+            '# pt_rf v1: known errata\n'
+            '| 25 | MOD-00 | demanded-mitigation | x | y |\n'
+            '| 16 | RFT-07 | demanded-mitigation | x | y |\n'
+            '| 10 | INT-98 | open | x | y |\n'
+        )
+        pr_unmapped = json.loads(json.dumps(pr_v1))
+        pr_unmapped['rows'][1]['basis'] = 'no risk id here'
+        pr_unmapped['rows'][1].pop('risk_ids', None)
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_unmapped))
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('RF-TX-POUT' in e and 'neither pass nor erratum nor retired' in e for e in r['errors']), r
+
+    print('SELFTEST PASS (2 positive + 15 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression, unmitigated-errata-drop, unmapped-req-no-fallback)')
 
 
 def main():

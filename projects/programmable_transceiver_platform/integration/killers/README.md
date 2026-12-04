@@ -56,3 +56,21 @@ seeded cut). Writes nothing into the run dir.
   A KLayout FLOAT is re-checked with Magic on the same bytes; FLOAT only if both agree, else listed as KLAYOUT_ONLY.
 - negative controls (always run, exit 1 if missed): the top wiring at one chip.conn EN pin is erased in memory and must be
   reported; a floating-gate MOS seeded into the iso_pd netlist must be FLOAT.
+
+## K2 supply continuity, shorts, islands and hook IR: `k2_supply.py`, `k2_hookir.py` (wrapper `k2_run.sh`)
+
+`k2_run.sh <rf|wired> <run dir> <out dir> [all|irall|real|break|short|ir|onecut]` (tool image, 2 cpus, run dir read-only;
+~9 min per pass on the unfilled chip GDS; exit 0 only if the real passes PASS and every seeded defect FAILs).
+`k2_supply.py` extracts Metal1-5 + Via1-4 of `chip/pt_chip_top.gds` (Via4 under FuseTop excluded) and probes every pin at
+its own GDS label (block top-cell label layers; LEF rect only as fallback); GDS instances are matched to their names by
+transform. Only the intent comes from the run (`nets.json` pin -> net, `pads.json` dvdd/dvss sites). Checks: all dvdd Pad
+openings on one net, all dvss on another; every hook pin (VDD__HKn / VSS__HKn) on the pad net; every end of every
+supply-class net (RAIL_*, VREG_*, VDD_LO) on one net; custom pad supply pins on VDD/VSS (or their rail); every RAIL_* is
+neither VDD nor VSS and is fed by an `isw_*` whose VISL is on it and VDD on pad VDD; no extracted net carries two supply
+names. Seeded defects: `break` erases a 1.5-25 um annulus of the top-level wiring/grid around one hook pin (por.vdd3v3),
+`short` draws an M1-M5 stack + Metal5 strap from a RAIL_ pin to a VDD hook pin. Not covered: provider-pad tie pins
+(io_bidir_* IE/PU/... hooks, K9) and antenna-diode ends.
+`k2_hookir.py` (PDN-13): extraction without the `pt_pdn` grid cell; for every hook pin and every `island_trunks.HEAVY` pin
+(full table, no exemptions) counts the piece's joint to the grid (cuts, or same-layer overlap = plate/landing) and gates
+I <= 5.6 mA per cut and joint drop (4.5 ohm/cut) <= 10 mV; a hook with no joint fails. Hook wire resistance is not included
+(a lower bound). Seeded defect `onecut`: the heaviest plated pin reduced to one cut.

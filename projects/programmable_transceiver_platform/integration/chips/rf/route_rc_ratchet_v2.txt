@@ -1,0 +1,31 @@
+# v2 no-regression ratchet (coordinator decision "b-clean", 2026-12-04): one line per protected net, the worse of the
+# v1 and v2 routes (v1-rf17, v2-rf-b1) for R (+0.05 ohm), Metal1 um (+0.1, rounding) and single-cut vias. Gated by run.sh after route_gate.
+# route_rc_limits.txt keeps the v2 plan targets (reported, not gating); widening -> v3 (spec/v2-plan.md).
+# <net> <ohm> <net> [mode=..] m1_max=.. single_max=..   # per-build measurements
+HOST_CLK        1729.98  HOST_CLK  m1_max=82.4 single_max=42   # v1-rf17: 1729.93 ohm 4.5 um M1 41 1cut, v2-rf-b1: 1705.23 ohm 82.3 um M1 42 1cut
+LNA_SRC_N       109.51   LNA_SRC_N  m1_max=0 single_max=4   # v1-rf17: 109.46 ohm 0 um M1 4 1cut, v2-rf-b1: 108.97 ohm 0 um M1 4 1cut
+LNA_SRC_P       260.33   LNA_SRC_P  m1_max=0 single_max=8   # v1-rf17: 260.28 ohm 0 um M1 8 1cut, v2-rf-b1: 218.02 ohm 0 um M1 8 1cut
+LNA_TAIL        222.65   LNA_TAIL  m1_max=0 single_max=10   # v1-rf17: 220.04 ohm 0 um M1 10 1cut, v2-rf-b1: 222.6 ohm 0 um M1 10 1cut
+LNA_TANK_N      76.73    LNA_TANK_N  m1_max=0 single_max=2   # v1-rf17: 76.68 ohm 0 um M1 2 1cut, v2-rf-b1: 75.4 ohm 0 um M1 2 1cut
+LNA_TANK_P      297.45   LNA_TANK_P  m1_max=0 single_max=8   # v1-rf17: 296.32 ohm 0 um M1 8 1cut, v2-rf-b1: 297.4 ohm 0 um M1 8 1cut
+LNA_VTK         351.4    LNA_VTK  m1_max=0 single_max=5   # v1-rf17: 351.35 ohm 0 um M1 5 1cut, v2-rf-b1: 350.99 ohm 0 um M1 5 1cut
+LO_IN           875.03   LO_IN  m1_max=45.5 single_max=48   # v1-rf17: 799.96 ohm 6.2 um M1 35 1cut, v2-rf-b1: 874.98 ohm 45.4 um M1 48 1cut
+LO_IP           925.51   LO_IP  m1_max=492.9 single_max=51   # v1-rf17: 925.46 ohm 492.8 um M1 48 1cut, v2-rf-b1: 803.87 ohm 5.6 um M1 51 1cut
+LO_QN           1022.04  LO_QN  m1_max=472.7 single_max=55   # v1-rf17: 930.69 ohm 406.0 um M1 44 1cut, v2-rf-b1: 1021.99 ohm 472.6 um M1 55 1cut
+LO_QP           1118.11  LO_QP  m1_max=911.8 single_max=54   # v1-rf17: 1118.06 ohm 911.7 um M1 54 1cut, v2-rf-b1: 964.94 ohm 485.0 um M1 43 1cut
+RAIL_conv       973.19   RAIL_conv mode=branch heavy_ma=5 m1_max=778.5 single_max=107   # v1-rf17: 973.14 ohm 778.4 um M1 107 1cut, v2-rf-b1: 450.79 ohm 484.4 um M1 88 1cut
+RAIL_debug      1204.66  RAIL_debug mode=branch heavy_ma=5 m1_max=413.4 single_max=97   # v1-rf17: 1204.61 ohm 413.3 um M1 97 1cut, v2-rf-b1: 1055.3 ohm 146.2 um M1 81 1cut
+RAIL_lo         422.05   RAIL_lo mode=branch heavy_ma=5 m1_max=20.3 single_max=43   # v1-rf17: 346.81 ohm 19.6 um M1 24 1cut, v2-rf-b1: 422.0 ohm 20.2 um M1 43 1cut
+RAIL_lod        301.56   RAIL_lod mode=branch heavy_ma=5 m1_max=64.5 single_max=30   # v1-rf17: 301.51 ohm 64.4 um M1 30 1cut, v2-rf-b1: 254.37 ohm 0 um M1 27 1cut
+RAIL_pll        244.58   RAIL_pll mode=branch heavy_ma=5 m1_max=494.6 single_max=85   # v1-rf17: 244.52 ohm 494.5 um M1 85 1cut, v2-rf-b1: 224.48 ohm 282.8 um M1 81 1cut
+RAIL_rf_rx      286.45   RAIL_rf_rx mode=branch heavy_ma=5 m1_max=256 single_max=45   # v1-rf17: 236.37 ohm 255.9 um M1 31 1cut, v2-rf-b1: 286.4 ohm 113.7 um M1 45 1cut
+RAIL_rf_tx      435.98   RAIL_rf_tx mode=branch heavy_ma=5 m1_max=621.1 single_max=40   # v1-rf17: 435.93 ohm 456.4 um M1 40 1cut, v2-rf-b1: 380.93 ohm 621.0 um M1 34 1cut
+RF_RX_N         385.67   RF_RX_N  m1_max=1.8 single_max=10   # v1-rf17: 376.4 ohm 0 um M1 8 1cut, v2-rf-b1: 385.62 ohm 1.7 um M1 10 1cut
+RF_RX_P         378.37   RF_RX_P  m1_max=1.2 single_max=10   # v1-rf17: 367.44 ohm 0 um M1 6 1cut, v2-rf-b1: 378.32 ohm 1.1 um M1 10 1cut
+RF_TX_N         283.8    RF_TX_N  m1_max=19.7 single_max=22   # v1-rf17: 230.35 ohm 18.5 um M1 16 1cut, v2-rf-b1: 283.75 ohm 19.6 um M1 22 1cut
+RF_TX_P         244.86   RF_TX_P  m1_max=291.9 single_max=8   # v1-rf17: 244.8 ohm 291.8 um M1 8 1cut, v2-rf-b1: 178.99 ohm 0 um M1 6 1cut
+VDD_LO          5.85     VDD_LO mode=branch heavy_ma=5 m1_max=0 single_max=25   # v1-rf17: 5.8 ohm 0 um M1 25 1cut, v2-rf-b1: 5.8 ohm 0 um M1 17 1cut
+VREF_CONV       1435.46  VREF_CONV  m1_max=166.4 single_max=80   # v1-rf17: 1435.41 ohm 166.3 um M1 80 1cut, v2-rf-b1: 1106.4 ohm 0 um M1 50 1cut
+VREG_CDR        419.76   VREG_CDR  m1_max=25.9 single_max=47   # v1-rf17: 385.22 ohm 25.8 um M1 39 1cut, v2-rf-b1: 419.71 ohm 21.3 um M1 47 1cut
+VREG_TX         158.46   VREG_TX  m1_max=163.6 single_max=13   # v1-rf17: 108.5 ohm 15.1 um M1 13 1cut, v2-rf-b1: 158.4 ohm 163.5 um M1 13 1cut
+WIRE_CK         814.97   WIRE_CK  m1_max=40.4 single_max=39   # v1-rf17: 814.92 ohm 40.3 um M1 39 1cut, v2-rf-b1: 771.44 ohm 0 um M1 29 1cut

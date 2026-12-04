@@ -47,7 +47,12 @@ for S in $STAGES; do
                "$A/tool.sh" "$CHIP" -c 4 bash -c "SIG_M1=${SIG_M1:-0} NDR=${NDR:-1} HOOK_W=${HOOK_W:-0.56} DRT_ITERS=${DRT_ITERS:-64} openroad -exit /asm/route.tcl" > "$RUN/route/route.log" 2>&1 || { echo "route rc $?: stop"; exit 1; }
                grep -E "GRT-0228|ERROR|ROUTE DONE|Number of violations|ANTENNA PASS" "$RUN/route/route.log" | tail -3
                [ -s "$RUN/route/routed.def" ] || { echo "route wrote no routed.def: stop"; exit 1; }
-               python3 "$A/route_gate.py" "$RUN" | tee "$RUN/route/route_gate.txt" | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || { echo "route gate failed: DRT shorts into pdn (ROUTE_GATE=0 overrides)"; [ "${ROUTE_GATE:-1}" = 0 ] || exit 1; } ;;
+               python3 "$A/route_gate.py" "$RUN" | tee "$RUN/route/route_gate.txt" | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || { echo "route gate failed: DRT shorts into pdn (ROUTE_GATE=0 overrides)"; [ "${ROUTE_GATE:-1}" = 0 ] || exit 1; }
+               # v2 R/C (PDN-18 / INT-39, spec/v2-plan.md): the plan targets (route_rc_limits.txt) are reported only; the no-regression
+               # ratchet (route_rc_ratchet_v2.txt: per net the worse of the v1 and v2 builds for R, Metal1 and single-cut vias) fails the stage
+               python3 "$A/route_rc_gate.py" "$RUN" "$CHIP" --json "$RUN/route/route_rc_targets.json" > "$RUN/route/route_rc_targets.txt" 2>&1; echo "   v2 targets (report only): $(tail -1 "$RUN/route/route_rc_targets.txt")"
+               python3 "$A/route_rc_gate.py" "$RUN" "$CHIP" --limits route_rc_ratchet_v2.txt --json "$RUN/route/route_rc_gate.json" > "$RUN/route/route_rc_gate.txt" 2>&1; RG=$?; grep -v "^  ok" "$RUN/route/route_rc_gate.txt" | tail -30 | cut -c1-300
+               [ $RG = 0 ] || { echo "route R/C ratchet failed (a protected net is worse than both v1 and v2)"; exit 1; } ;;
     stream)    "$A/tool.sh" "$CHIP" -c 2 python3 /asm/kl_stream.py > "$RUN/stream.log" 2>&1; tail -1 "$RUN/stream.log" | cut -c1-400 ;;
     report)    python3 "$A/report.py" "$CHIP" > "$RUN/report.log"; head -30 "$RUN/report.log" ;;
     drc)       "$A/../signoff/drc/run_all.sh" chip/pt_chip_top.gds pt_chip_top chip live 2 ;;

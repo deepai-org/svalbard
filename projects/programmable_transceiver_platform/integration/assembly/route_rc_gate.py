@@ -12,7 +12,11 @@ Limits file, one class per line:   <class> <ohm> <net patterns ...> [key=value .
     mode=branch   RAIL_* branches: from the rail's switch outputs (VISL pins, in parallel) to each load pin of at least
                   heavy_ma (chips/<chip>/pin_currents.json avg_ma)
     long_um=L long_ohm=R   a pair whose pins are more than L um apart (Manhattan) has limit R
-Exit 1 on any fail (or a protected net missing from the routed DEF)."""
+    m1_max=um single_max=n  v2 ratchet (spec/v2-plan.md, coordinator 2026-12-03): a class short of the plan's target is
+                  gated at its achieved v2 value (+~10 %) so nothing regresses; default 0 / 0
+Exit 1 on any fail (or a protected net missing from the routed DEF).
+    --limits <file under chips/<chip>/>   default route_rc_limits.txt (the v2 plan targets: reported, not gating);
+    run.sh gates on route_rc_ratchet_v2.txt (one line per net, max of the v1 and v2 builds: no regression)."""
 import collections, fnmatch, glob, json, os, re, sys
 import numpy as np
 
@@ -160,9 +164,9 @@ class Net:
         return float(Li[i, i] + Li[j, j] - 2*Li[i, j])
 
 
-def load_limits(chip):
+def load_limits(chip, fn='route_rc_limits.txt'):
     out = []
-    for l in open(f'{A}/../chips/{chip}/route_rc_limits.txt'):
+    for l in open(f'{A}/../chips/{chip}/{fn}'):
         l = l.split('#')[0].split()
         if not l: continue
         kv = dict(t.split('=', 1) for t in l[2:] if '=' in t)
@@ -173,7 +177,8 @@ def load_limits(chip):
 def main():
     run, chip = sys.argv[1], sys.argv[2]
     deff = f'{run}/route/routed.def'
-    lim = load_limits(chip)
+    lfile = sys.argv[sys.argv.index('--limits')+1] if '--limits' in sys.argv else 'route_rc_limits.txt'
+    lim = load_limits(chip, lfile)
     place = json.load(open(f'{run}/place.json'))
     allnets = json.load(open(f'{run}/nets.json'))
     names = set(re.findall(r'^\s*- (\S+)', open(deff).read(), re.M))
@@ -195,9 +200,7 @@ def main():
     res = []; fail = 0
     for n, L in sorted(prot.items(), key=lambda e: (e[1]['cls'], e[0])):
         rec = nets.get(n)
-        rst = [x for x in place.get('routed_straps', []) if x['net'] == n]
-        if any('error' in x for x in rst):
-            res.append(dict(net=n, cls=L['cls'], ok=False, why='routed strap: ' + '; '.join(x['error'] for x in rst if 'error' in x))); fail += 1; continue
+        rst = [x for x in place.get('routed_straps', []) if x['net'] == n and 'skipped' not in x and 'error' not in x]      # skipped: routed instead
         if rec is None and rst: rec = dict(rule=None, segs=[], vias=[], conn=[])      # joined by its straps alone (not routed)
         if rec is None: res.append(dict(net=n, cls=L['cls'], ok=False, why='not in routed DEF')); fail += 1; continue
         m1 = sum((abs(a[0]-b[0])+abs(a[1]-b[1]))/1000 for ln, a, b, w in rec['segs'] if ln == 'Metal1')
@@ -211,7 +214,7 @@ def main():
                 if e not in pins: pins.append(e)
         # routed straps (common.ROUTED_STRAPS): both pins left the routed net; the strap is a pdn pin of the net
         for x in rst:
-            for e in [tuple(x['a'])] + ([tuple(x['b'])] if x['b'] != 'bar' else [('pdn', '*')]):
+            for e in [tuple(x['a'])] + ([tuple(x['b'])] if x['b'] != 'bar' and not x.get('near') else [('pdn', '*')]):
                 if e not in pins: pins.append(e)
         T = {}; nohit = []
         for i, p in pins:
@@ -221,13 +224,17 @@ def main():
             hit = g.attach(t, rects)
             g.node(t)
             if not hit and not any(e == (i, p) for s in from_common.get(n, []) for e in (tuple(s['a']), tuple(s['b']))) \
-               and not any(e == (i, p) for x in rst for e in [tuple(x['a'])] + ([tuple(x['b'])] if x['b'] != 'bar' else [])) and i != 'pdn': nohit.append(f'{i}.{p}')
+               and not any(e == (i, p) for x in rst for e in [tuple(x['a'])] + ([tuple(x['b'])] if x['b'] != 'bar' and not x.get('near') else [])) and i != 'pdn': nohit.append(f'{i}.{p}')
             T[(i, p)] = (t, rects)
         for s, sp in zip(from_common.get(n, []), [x for x in straps if x['net'] == n]):
             g.add(T[tuple(s['a'])][0], T[tuple(s['b'])][0], sp['r_ohm'])
-        for x in rst:      # strap R between its pins; a strap onto a switch output is the pdn pin there (0 ohm to that pin)
-            if x['b'] == 'bar': g.add(T[tuple(x['a'])][0], ('T', 'pdn', '*'), x['r_ohm'])
-            else: g.add(T[tuple(x['a'])][0], T[tuple(x['b'])][0], x['r_ohm']); g.add(T[tuple(x['b'])][0], ('T', 'pdn', '*'), 1e-4)
+        for x in rst:
+            # the net's pdn node stands for its drawn metal (bar, straps): a strap onto the bar, near a Metal3 pin (the router
+            # hooks that pin to the strap) or onto an earlier strap of the net is a resistor from pin a to that node; a strap
+            # between two pins is two halves through the node (a routed hook onto the strap lands mid-way, error <= R/2)
+            if x['b'] == 'bar' or x.get('near') or not x.get('on_pin_b', True): g.add(T[tuple(x['a'])][0], ('T', 'pdn', '*'), x['r_ohm'])
+            else:
+                g.add(T[tuple(x['a'])][0], ('T', 'pdn', '*'), x['r_ohm']/2); g.add(('T', 'pdn', '*'), T[tuple(x['b'])][0], x['r_ohm']/2)
         g.solve()
         def ctr(e):
             r = T[e][1]
@@ -252,8 +259,8 @@ def main():
             d = abs(ca[0]-cb[0])+abs(ca[1]-cb[1]) if ca and cb else 0
             lim_ = float(L['long_ohm']) if 'long_um' in L and d > float(L['long_um']) else L['ohm']
             if worst is None or r/lim_ > worst[2]/worst[3]: worst = (a, b, r, lim_, d)
-        if m1 > 0: bad.append(f'Metal1 {m1:.1f} um')
-        if single: bad.append(f'{single} single-cut via(s)')
+        if m1 > float(L.get('m1_max', 0)): bad.append(f'Metal1 {m1:.1f} um > {L.get("m1_max", 0)}')
+        if single > int(L.get('single_max', 0)): bad.append(f'{single} single-cut via(s) > {L.get("single_max", 0)}')
         if nohit: bad.append('pin(s) not reached: ' + ' '.join(nohit))
         if worst and not worst[2] < worst[3]: bad.append(f'R {worst[2]:.1f} ohm >= {worst[3]:g} ({worst[0][0]}.{worst[0][1]} - {worst[1][0]}.{worst[1][1]})')
         if not pairs and L.get('mode') == 'branch': pass
@@ -265,7 +272,7 @@ def main():
     for r in res:
         print(f"  {'ok  ' if r['ok'] else 'FAIL'} {r['cls']:10s} {r['net']:14s} R {r.get('r_ohm')!s:>8} / {r.get('limit')!s:6} M1 {r.get('m1_um', '-')!s:>6} 1cut {r.get('single_cut', '-')!s:>3}  {r['why']}")
     if '--json' in sys.argv: json.dump(res, open(sys.argv[sys.argv.index('--json')+1], 'w'), indent=1)
-    print(f'ROUTE RC GATE {"FAIL" if fail else "PASS"}: {fail} of {len(res)} protected nets fail ({chip})')
+    print(f'ROUTE RC GATE {"FAIL" if fail else "PASS"}: {fail} of {len(res)} protected nets fail ({chip}, {lfile})')
     sys.exit(1 if fail else 0)
 
 

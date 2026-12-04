@@ -1,0 +1,19 @@
+# v2 no-regression ratchet (coordinator decision "b-clean", 2026-12-04): one line per protected net, the worse of the
+# v1 and v2 routes (v1w-11, v2-wired-b1) for R (+0.05 ohm), Metal1 um (+0.1, rounding) and single-cut vias. Gated by run.sh after route_gate.
+# route_rc_limits.txt keeps the v2 plan targets (reported, not gating); widening -> v3 (spec/v2-plan.md).
+# <net> <ohm> <net> [mode=..] m1_max=.. single_max=..   # per-build measurements
+HOST_CLK        725.75   HOST_CLK  m1_max=3.5 single_max=19   # v1w-11: 707.83 ohm 0 um M1 12 1cut, v2-wired-b1: 725.7 ohm 3.4 um M1 19 1cut
+HSRX_N          468.5    HSRX_N  m1_max=0 single_max=13   # v1w-11: 468.45 ohm 0 um M1 13 1cut, v2-wired-b1: 295.38 ohm 0 um M1 5 1cut
+HSRX_P          439.92   HSRX_P  m1_max=0 single_max=7   # v1w-11: 307.12 ohm 0 um M1 7 1cut, v2-wired-b1: 439.87 ohm 0 um M1 7 1cut
+RAIL_debug      711.84   RAIL_debug mode=branch heavy_ma=5 m1_max=78.5 single_max=81   # v1w-11: 651.26 ohm 78.4 um M1 74 1cut, v2-wired-b1: 711.79 ohm 64.4 um M1 81 1cut
+RAIL_pll        71.83    RAIL_pll mode=branch heavy_ma=5 m1_max=67.9 single_max=75   # v1w-11: 71.78 ohm 67.8 um M1 75 1cut, v2-wired-b1: 57.83 ohm 4.5 um M1 73 1cut
+RAIL_wired_cap  495.34   RAIL_wired_cap mode=branch heavy_ma=5 m1_max=10.7 single_max=53   # v1w-11: 495.29 ohm 10.6 um M1 52 1cut, v2-wired-b1: 494.79 ohm 2.2 um M1 53 1cut
+RAIL_wired_rx   286.86   RAIL_wired_rx mode=branch heavy_ma=5 m1_max=335 single_max=70   # v1w-11: 286.81 ohm 7.8 um M1 70 1cut, v2-wired-b1: 277.14 ohm 334.9 um M1 62 1cut
+RAIL_wired_tx   201.75   RAIL_wired_tx mode=branch heavy_ma=5 m1_max=47.1 single_max=77   # v1w-11: 154.03 ohm 0 um M1 74 1cut, v2-wired-b1: 201.7 ohm 47.0 um M1 77 1cut
+TX_MAIN_N       479.97   TX_MAIN_N  m1_max=42.7 single_max=22   # v1w-11: 479.92 ohm 42.6 um M1 22 1cut, v2-wired-b1: 469.27 ohm 5.6 um M1 22 1cut
+TX_MAIN_P       499.94   TX_MAIN_P  m1_max=43.2 single_max=24   # v1w-11: 499.89 ohm 43.1 um M1 24 1cut, v2-wired-b1: 388.73 ohm 0 um M1 12 1cut
+TX_POST_N       1447.6   TX_POST_N  m1_max=0 single_max=52   # v1w-11: 1447.55 ohm 0 um M1 52 1cut, v2-wired-b1: 485.45 ohm 0 um M1 20 1cut
+TX_POST_P       461.47   TX_POST_P  m1_max=83 single_max=20   # v1w-11: 398.33 ohm 82.9 um M1 16 1cut, v2-wired-b1: 461.42 ohm 2.8 um M1 20 1cut
+VREG_CDR        266.61   VREG_CDR  m1_max=0 single_max=17   # v1w-11: 255.73 ohm 0 um M1 15 1cut, v2-wired-b1: 266.56 ohm 0 um M1 17 1cut
+VREG_TX         247.99   VREG_TX  m1_max=249.3 single_max=17   # v1w-11: 206.91 ohm 146.7 um M1 15 1cut, v2-wired-b1: 247.94 ohm 249.2 um M1 17 1cut
+WIRE_CK         774.9    WIRE_CK  m1_max=62.3 single_max=28   # v1w-11: 741.24 ohm 0 um M1 20 1cut, v2-wired-b1: 774.85 ohm 62.2 um M1 28 1cut

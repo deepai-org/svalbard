@@ -6,7 +6,7 @@
 set -e
 A=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$A/../../../.." && pwd)
 CHIP=${1:?rf|wired}; shift
-KSET=rf; [ "$CHIP" = wired ] && KSET=analog      # release fill keep-out set (INT-40: pt_rf analog set -> v3)
+KSET=analog      # release fill keep-out set, both chips (INT-40)
 [ -n "$ASM_RUN" ] || { echo "set ASM_RUN to your own run directory (default would be $ROOT/scratch/integration/assembly-$CHIP)"; exit 2; }
 RUN=$ASM_RUN; mkdir -p "$RUN/route"
 STAGES=${*:-abstract floorplan place route stream report}
@@ -73,7 +73,7 @@ for S in $STAGES; do
                [ $PS -eq 0 ] && [ $CC -eq 0 ] && [ $DV -eq 0 ] && [ $LS -eq 0 ] && [ $WM -eq 0 ] || exit 1 ;;      # pad supply gate (check_padsup.py) fails it too
     check)     python3 "$A/check_conn.py" "$CHIP" ;;      # connectivity gate (KH-1..3): unwired macro / pad core pins, non-port single-pin nets, unbound LVS instances
     signoff)   "$A/../signoff/signoff.sh" "$CHIP" "$RUN" ${SIGNOFF_ARGS:-} ;;      # every check vs signoff/baseline/<chip>.json; fails the stage on a fail or regression
-    fill)      "$A/../signoff/fill/run_fill.sh" $KSET 2 chip/pt_chip_top.gds      # release fill keep-out set: analog (wired), rf (rf; INT-40 -> v3)
+    fill)      "$A/../signoff/fill/run_fill.sh" $KSET 2 chip/pt_chip_top.gds      # release fill keep-out set analog (INT-40)
                "$A/../signoff/drc/run_drc.sh" fill/${KSET}_filled.gds pt_chip_top density chip_filled_density live 2 ;;
     precheck)  rm -rf "$RUN/precheck"      # the shuttle's own precheck on the filled chip (about 3 h, 4 threads)
                PC=0; env -u OMP_NUM_THREADS "$A/../signoff/precheck/run_precheck.sh" "$RUN/fill/${KSET}_filled.gds" pt_chip_top "$RUN/precheck" 4 > "$RUN/precheck.out" 2>&1 || PC=$?

@@ -1,0 +1,47 @@
+{
+  "chip": "rf",
+  "pass_": false,
+  "seed_defect": {
+    "mode": "swap_diff_pn",
+    "applied": true,
+    "target": "rfdriver.pad_p/pad_n",
+    "detail": "swapped RF_TX_P <-> RF_TX_N"
+  },
+  "counts": {
+    "provider_pads_scanned": 31,
+    "diff_pairs_checked": 10,
+    "diff_endpoints_checked": 36,
+    "island_switches_checked": 8,
+    "atb_switches_checked": 79,
+    "tx_pa_vreg_blocks_checked": 2,
+    "rtl_reset_checks": 8,
+    "chip_smoke_reset_ok": null,
+    "p0_findings": 2,
+    "errata_findings": 0
+  },
+  "p0_findings": [
+    {
+      "kind": "diff_pn_mismatch",
+      "pair": "RF_TX",
+      "inst": "rfdriver",
+      "pin": "pad_p",
+      "side": "P",
+      "got": [
+        "RF_TX_N"
+      ],
+      "expected": "RF_TX_P"
+    },
+    {
+      "kind": "diff_pn_mismatch",
+      "pair": "RF_TX",
+      "inst": "rfdriver",
+      "pin": "pad_n",
+      "side": "N",
+      "got": [
+        "RF_TX_P"
+      ],
+      "expected": "RF_TX_N"
+    }
+  ],
+  "errata_findings": []
+}

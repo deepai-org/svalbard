@@ -100,7 +100,7 @@ def parse_errata_rows(errata_path: Path):
 
 
 def parse_register_entries(reg_text: str) -> dict:
-    """Parse spec/risk-register.md into {norm_id: {'status': str, 'reason': str}}."""
+    """Parse spec/risk-register.md into {norm_id: {'status': str, 'reason': str, 'chip': str}}."""
     out = {}
     for ln in reg_text.splitlines():
         if not ln.startswith('|') or ln.startswith('|---') or ln.startswith('| ID '):
@@ -111,6 +111,7 @@ def parse_register_entries(reg_text: str) -> dict:
         rid = norm_id(raw_cols[0])
         if not ID_RE.match(rid):
             continue
+        chip = raw_cols[2] if raw_cols[2] in ('rf', 'wired', 'both') else 'both'
         status = None
         st_idx = None
         for idx in range(len(raw_cols) - 1, 1, -1):
@@ -120,7 +121,7 @@ def parse_register_entries(reg_text: str) -> dict:
                 break
         if status is not None:
             reason = ' | '.join(raw_cols[st_idx + 1:]).strip()
-            out[rid] = dict(status=status, reason=reason)
+            out[rid] = dict(status=status, reason=reason, chip=chip)
     return out
 
 
@@ -761,6 +762,8 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
                 if dropped_ids and reg_entries:
                     for did in dropped_ids:
                         ent = reg_entries.get(did)
+                        if ent and not req_applies(ent.get('chip', 'both'), chip_short):
+                            continue
                         if ent and ent['status'] in VALID_STATUS:
                             unmitigated_drops.append(f"{did}({ent['status']})")
                         elif ent and ent['status'] == 'retired' and not ent['reason']:
@@ -912,6 +915,8 @@ def selftest():
             '|---|---|---|---|---|---|---|\n'
             '| RFT-07 | 16 | rf | slow die TX power | rf_tx | demanded-mitigation | PA fallback |\n'
             '| RFR-17 | 12 | rf | filter rework | rf_rx | mitigated | reworked |\n'
+            '| INT-99 | 10 | wired | closed on rf, open only on wired | int | open | wired v3 |\n'
+            '| INT-98 | 10 | rf | still open on rf | int | open | rf v3 |\n'
         )
 
         v0 = root / 'pt_rf' / 'v0'
@@ -920,12 +925,15 @@ def selftest():
         _make_dummy_bundle(v0, 'pt_rf', 'v0', [
             '| 16 | RFT-07 | demanded-mitigation | x | y |',
             '| 12 | RFR-17 | open | x | y |',
+            '| 10 | INT-99 | open | x | y |',
+            '| 10 | INT-98 | open | x | y |',
         ], run_dir, with_chip_smoke=False)
         # Positive 1: legacy v0 (allow_no_chip_smoke=True) + write LEDGER.md
         r_v0 = verify_bundle(v0, spec_dir=sdir, write_ledger=True, allow_no_chip_smoke=True, skip_docker=True)
         assert r_v0['ok'] and (v0 / 'LEDGER.md').is_file() and r_v0['ledger']['pass'] == 2, f'pos v0 failed: {r_v0}'
 
-        # Positive 2: v1 with chip_smoke (layout), RFR-17 mitigated & RF-OLD-REQ deliberately retired with reason, vs v0 baseline without chip_smoke
+        # Positive 2: v1 with chip_smoke (layout), RFR-17 mitigated, INT-99 narrowed to wired-only (closed on rf),
+        # & RF-OLD-REQ deliberately retired with reason, vs v0 baseline without chip_smoke
         pr_v1 = {'rows': [
             {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
             {'id': 'RF-TX-POUT', 'chip': 'rf', 'status': 'fails', 'evidence': [], 'basis': 'RFT-07', 'primary_fix': 'fix'},
@@ -934,6 +942,7 @@ def selftest():
         (sdir / 'performance-requirements.json').write_text(json.dumps(pr_v1))
         _make_dummy_bundle(v1, 'pt_rf', 'v1', [
             '| 16 | RFT-07 | demanded-mitigation | x | y |',
+            '| 10 | INT-98 | open | x | y |',
         ], run_dir, with_chip_smoke=True)
         r_v1 = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, write_ledger=True, skip_docker=True)
         assert r_v1['ok'] and r_v1['ledger']['retired'] == 1, f'pos v1 failed: {r_v1}'
@@ -956,7 +965,13 @@ def selftest():
         (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | RFT-07 | bad | x | y | z |\n')
         r = verify_bundle(v0, spec_dir=sdir, allow_no_chip_smoke=True, skip_docker=True)
         assert not r['ok'] and any('malformed ERRATA.md' in e for e in r['errors']), r
-        (v0 / 'ERRATA.md').write_text('# pt_rf v0: known errata\n| 16 | RFT-07 | demanded-mitigation | x | y |\n| 12 | RFR-17 | open | x | y |\n')
+        (v0 / 'ERRATA.md').write_text(
+            '# pt_rf v0: known errata\n'
+            '| 16 | RFT-07 | demanded-mitigation | x | y |\n'
+            '| 12 | RFR-17 | open | x | y |\n'
+            '| 10 | INT-99 | open | x | y |\n'
+            '| 10 | INT-98 | open | x | y |\n'
+        )
 
         # Neg 4: stale evidence hash on a meets row (without MOD-05) -> FAIL
         ev_f.write_text(json.dumps({'block': 'lna', 'gds_sha256': 'deadbeef' + '0' * 56}))
@@ -1035,8 +1050,14 @@ def selftest():
         (v1 / 'chip_smoke-summary.json').write_text(json.dumps(cs_bad))
         r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
         assert not r['ok'] and any('chip_smoke regression vs baseline' in e for e in r['errors']), r
+        (v1 / 'chip_smoke-summary.json').write_text(cs_saved)
 
-    print('SELFTEST PASS (2 positive + 13 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression)')
+        # Neg 14: dropping a still-open erratum that still applies to this chip (INT-98) -> FAIL
+        (v1 / 'ERRATA.md').write_text('# pt_rf v1: known errata\n| 16 | RFT-07 | demanded-mitigation | x | y |\n')
+        r = verify_bundle(v1, baseline_dir=v0, spec_dir=sdir, skip_docker=True)
+        assert not r['ok'] and any('dropped still-open register IDs' in e and 'INT-98' in e for e in r['errors']), r
+
+    print('SELFTEST PASS (2 positive + 14 negative controls: sha256, exit_code, ERRATA, stale-hash, deleted-req, retired-no-reason, req-regression, block-check-regression, lyrdb+dirty-patch, chip_smoke-missing, chip_smoke-fail, chip_smoke-sha-mismatch, chip_smoke-baseline-regression, unmitigated-errata-drop)')
 
 
 def main():

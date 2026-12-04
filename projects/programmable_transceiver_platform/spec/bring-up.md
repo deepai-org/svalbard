@@ -124,7 +124,9 @@ minimum passing supplies):**
    7). S = f_ring / 210.5 MHz (3.3 V devices: analog, CML, rings); S_dig = f_dig / f_dig(tt, 3.30 V) (5 V-device cells:
    the digital macro).
 2. **Slow** if S < 0.91 (ss reads 0.83) **or** S_dig < 0.86 (ss reads 0.72): set the regulator to **3.50 V** (B2:
-   setpoint + 1 % + ripple + overshoot ≤ 3.63 V; [test-board-models.md](test-board-models.md) section 4: 3.563 V worst).
+   setpoint + 1 % + ripple + overshoot ≤ 3.63 V; [test-board-models.md](test-board-models.md) section 4: 3.563 V worst,
+   leaving 67 mV margin for on-die switching overshoot — per `PDN-19`, verify on-die peak overshoot ≤ 67 mV at 3.50 V
+   or use a verified LDO-class B2/B37/B52 supply).
    **Fast** only if S > 1.09 (ff 1.19) **and** S_dig > 1.16 (ff 1.32): set **3.20 V**. Otherwise stay at 3.30 V. The
    two rings disagreeing by more than one class (one slow, one fast) is a finding: record both and report it.
 3. Re-measure at the new setpoint; expected ss 183 MHz (ring_osc) and ~78 MHz (dig_ring) at 3.50 V. Record S,
@@ -160,6 +162,11 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
    `require_input_clock`). Needs no REF_IN. Check: CLK_OBS source 13 (host word clock), DBG_OBS 10 (TX ring lock);
    `pllvreg.config.*_bypass` stays 1 (reset) for bring-up. Alternative: the CDR ring (`ring_c.config.line_pll` = 1,
    `hf_prescale`, `host_clk` = host_follow 5).
+   - **Mandatory `pt_pll_vreg2` bring-up rules (`TIM-40`, verified in `integration/killers/generated/tim40-v2.json`):**
+     `pt_pll_vreg2` shares one gate `VG` regulated only from `VOUT_TX`:
+     1. **`BYP_TX = 1, BYP_CDR = 0` is FORBIDDEN** (drives `VG` off and collapses `VOUT_CDR` by `−1.33..−1.49 V` down to `1.19–1.62 V`; `BYP_TX = 0, BYP_CDR = 1` is safe).
+     2. **Never clear `BYP 1 → 0` while PLLs are loaded** (browns out both rails to `1.08–1.55 V`). To enter regulated mode, clear `BYP_TX = BYP_CDR = 0` **while both ring PLLs are disabled**, wait **`≥ 100 µs`** (`t_recover_50mv ≤ 37 µs`), and then enable the PLLs (`150–205 mV` load step, settles in `13–16 µs`).
+     3. **RX-only mode (`pll_tx` off, `pll_cdr` active) with `BYP = 0` sags `VOUT_CDR` `−479..−751 mV`** (down to `2.00 V` on `pt_rf` / `2.20 V` on `pt_wired`): keep `pll_tx` enabled OR set `BYP_CDR = 1` (with `BYP_TX = 0`).
 2. Rate: `debug.host_link.rate` = div4 (78.125 Mb/s/pin) first (HL-B6); reset value is full rate, so set it before
    `hostio.controls.d2h_enable` = 1. `slew` = 1 (slow, reset), `d2h_stagger` = 1, `drive` reset.
 3. Training: set `hostio.controls.d2h_enable` = 1 first. A **link start is the payload `ENABLE` (0x01 b0) going

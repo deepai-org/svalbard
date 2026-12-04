@@ -1206,6 +1206,109 @@ if LO_STRAPS:
         if min(got_.values()) < 4: man['decap_unhooked'].append([n_, got_])
      else: man['decap_unhooked'].append([n_, 'island decap block not placed'])
     MIM_BOT = (MIM_BOT + _LO['bot']).merged()
+# routed wide straps (v2 PDN-18 / INT-39, common.ROUTED_STRAPS): a minimum-resistance wide Metal4 / Metal5 path from pin a
+# to pin b (or onto the net's own island bar, b='bar') around every other shape drawn so far (strap_route.py), with Via4
+# arrays at layer changes and onto a pin on the other layer. Drawn into the bar cell and exposed as a pin of its net like
+# an island bar: both pins leave the routed net, the net's other pins route to the strap. route_rc_gate.py reads r_ohm.
+import strap_route as SRT
+man['routed_straps'] = []
+# v3 PDN-13 (K2 P0, coordinator 2026-12-04): every supply pin of >= GRIDSTRAP_MA (chips/<chip>/pin_currents.json avg_ma)
+# without an EM-clean plate (plate failed 'no path' / clipped, or never tried) gets a drawn wide Metal4 / Metal5 strap from
+# the pin onto its own grid net nearby (b='grid'); its router hook stays as well (HOOKMC). place_lint fails a pin left without
+# either (plate_fail).
+_HCFG = C.HOOK_CFG.get(CHIP, dict(hookmc_ma=2.0, gridstrap_ma=5.0, heavy=True)); GRIDSTRAP_MA = _HCFG['gridstrap_ma']
+_pcj0 = f'/repo/projects/programmable_transceiver_platform/integration/chips/{CHIP}/pin_currents.json'
+_GS = []; man['heavy_pins'] = {}
+if os.path.exists(_pcj0):
+    _hp = {}
+    for r_ in json.load(open(_pcj0))['rows']:
+        if r_['kind'] == 'supply' and r_['net'] in ('VDD', 'VSS') and not r_['inst'].startswith('pad_') and r_['inst'] not in ('digital', 'host') and r_['inst'] in man['blocks']:
+            k_ = (r_['inst'], r_['pin'], r_['net']); _hp[k_] = max(r_['avg_ma'], _hp.get(k_, 0.0))
+    for (i_, n_), ma_ in (TRK.HEAVY.get(CHIP, {}) if _HCFG['heavy'] else {}).items():      # K2 (k2_hookir) rates pins at island_trunks.HEAVY: the larger of the two
+        if i_ in man['blocks']: k_ = (i_, n_, n_); _hp[k_] = max(ma_, _hp.get(k_, 0.0))
+    for (i_, p_, n_), ma_ in sorted(_hp.items()):
+        if ma_ < GRIDSTRAP_MA: continue
+        pl_ = man.get('grid_plates', {}).get(f'{i_}.{n_}', {})
+        ok_ = bool(pl_) and 'error' not in pl_ and pl_.get('em_ok') is not False
+        man['heavy_pins'][f'{i_}.{p_}'] = dict(net=n_, mA=ma_, plate_ok=ok_)
+        if not ok_: _GS.append(dict(net=n_, a=(i_, p_), b='grid', mA=ma_))
+_STRAPS = list(C.ROUTED_STRAPS.get(CHIP, [])) + _GS
+if _STRAPS and barcell is not None:
+    _ex = (db.Region(top.begin_shapes_rec(VIA['Via4'])) + db.Region(barcell.begin_shapes_rec(VIA['Via4'])) + db.Region(top.begin_shapes_rec(ly.layer(75, 0)))
+           + db.Region(top.begin_shapes_rec(ly.layer(37, 0)))).merged()
+    _ox = {ln_: (db.Region(top.begin_shapes_rec(LI[ln_])) + db.Region(barcell.begin_shapes_rec(LI[ln_])) + _ex).merged() for ln_ in ('Metal4', 'Metal5')}
+    # every other block pin keeps its way up: a Metal1-3 pin + 3 um is a Metal4 obstruction (as the grid's pin windows)
+    _spw = {}; _own = {}
+    for n2_, us2_ in nets.items():
+        for i2_, p2_ in us2_:
+            for l2_, b2_ in pin_shapes_die(i2_, p2_):
+                if l2_ in ('Metal1', 'Metal2', 'Metal3'): _spw.setdefault(n2_, db.Region()).insert(b2_.enlarged(um(3), um(3)))
+    for st_ in _STRAPS:
+        net_ = st_['net']; ia_, pa_ = st_['a']
+        rec_ = dict(net=net_, a=list(st_['a']), b=list(st_['b']) if st_['b'] not in ('bar', 'grid') else st_['b'])
+        if st_['b'] == 'grid': rec_['mA'] = st_['mA']
+        A_ = pin_shapes_die(ia_, pa_)
+        near_ = False
+        if st_['b'] == 'grid':
+            _A0 = db.Region([b_ for l_, b_ in A_]).bbox().enlarged(um(150), um(150))
+            B_ = [(ln_, tz_.bbox()) for ln_ in ('Metal4', 'Metal5') for p_ in (live[net_][ln_] & db.Region(_A0)).merged().each() for tz_ in p_.decompose_trapezoids(1)] if net_ in live else []
+        elif st_['b'] == 'bar':
+            _br = db.Region([p_ for bd_ in bars if bd_['net'] == net_ for p_ in bd_['region'].each()]).merged()
+            B_ = [('Metal5', tz_.bbox()) for p_ in _br.each() for tz_ in p_.decompose_trapezoids(1)]
+        else: B_ = pin_shapes_die(*st_['b'])
+        Breal_ = list(B_)      # real shapes (the obstacles give way to these only)
+        if B_ and st_['b'] != 'bar' and not any(l_ in ('Metal4', 'Metal5') for l_, b_ in B_):
+            # pin b below Metal4 (a pad's Metal3 pin): the strap ends over / beside it (6 um) and pin b stays on the routed net,
+            # which joins it to the strap (a pin of the net on Metal4 and Metal5) with the net's multi-cut NDR
+            near_ = True; rec_['near'] = True
+            B_ = [(l2_, b_.enlarged(um(6), um(6))) for l_, b_ in B_ for l2_ in ('Metal4', 'Metal5')]
+        if not A_ or not B_: man['routed_straps'].append(dict(rec_, skipped='pin missing')); continue
+        # the net's straps drawn so far are a target too (several loads onto one switch output)
+        _ownb = [(ln_, tz_.bbox()) for ln_, r2_ in _own.get(net_, {}).items() for p_ in r2_.each() for tz_ in p_.decompose_trapezoids(1)]
+        B_ = B_ + _ownb
+        obs_ = {ln_: (_ox[ln_] - db.Region([b_ for l_, b_ in A_ + Breal_ + _ownb if l_ == ln_])).merged() for ln_ in ('Metal4', 'Metal5')}
+        obs_['Metal4'] = (obs_['Metal4'] + db.Region([p_ for n2_, r2_ in _spw.items() if n2_ != net_ for p_ in r2_.each()])).merged()
+        r_ = SRT.route(db, um, obs_, A_, B_, st_.get('widths', (20, 14, 10, 6, 4, 2)), die=(0, 0, C.DIE[2], C.DIE[3]), m4_mult=st_.get('m4_mult', 1.0), end_wide=st_['b'] == 'grid')
+        if st_['b'] == 'grid':
+            # a narrow pin (2 um Metal5 next to the other rail's pin): the 1 um raster cannot centre the end square on it, or the
+            # end lands on the other layer with one cut; retry on a 0.5 um raster with 0.5 um narrow gap (> Metal4/5 spacing)
+            def _cuts(rr_):
+                if 'error' in rr_: return 0
+                t_ = ly.create_cell('pt_strap_probe0'); k_ = min([via_fill(t_, VIA['Via4'], l_, inset=0.3, single=True) for l_ in rr_['land']] + [via_fill(t_, VIA['Via4'], db.Region(v_), inset=0.3) for v_ in rr_['vias']] + [99])
+                ly.delete_cell(t_.cell_index()); return k_
+            if _cuts(r_) < 2:
+                r2_ = SRT.route(db, um, obs_, A_, B_, (20, 14, 10, 6, 4, 3, 2), g=0.5, gap_n=0.5, die=(0, 0, C.DIE[2], C.DIE[3]), end_wide=True)
+                if _cuts(r2_) >= 2: r_ = r2_
+        if 'error' not in r_ and st_['b'] not in ('bar', 'grid') and not near_:      # ended on an earlier strap of the net, not on pin b
+            _bp = pin_shapes_die(*st_['b']); rec_['on_pin_b'] = any(b_.overlaps(r_['end_box'][1]) for l_, b_ in _bp)
+        if 'error' in r_: man['routed_straps'].append(dict(rec_, skipped=r_['error'])); print('ROUTED STRAP skipped', net_, r_['error']); continue
+        # Via4 counts first, in a scratch cell: a strap with a < 2-cut layer change or pin landing is not drawn at all (the net
+        # stays routed, and route_rc_gate.py judges it); only clean straps go into the bar cell
+        _tmp = ly.create_cell('pt_strap_probe'); R_ = r_['r_wire']; nv_ = 0; bad_ = []; _lc = []
+        for v_ in r_['vias']:
+            k_ = via_fill(_tmp, VIA['Via4'], db.Region(v_), inset=0.3); nv_ += k_; R_ += 4.5/max(k_, 1); _lc.append(k_)
+            if k_ < 2: bad_.append('layer change with < 2 Via4 cuts')
+        for l_ in r_['land']:
+            k_ = via_fill(_tmp, VIA['Via4'], l_, inset=0.3, single=True); nv_ += k_; R_ += 4.5/max(k_, 1); _lc.append(k_)
+            if k_ < 2: bad_.append('pin landing with < 2 Via4 cuts')
+        ly.delete_cell(_tmp.cell_index())
+        if bad_:
+            man['routed_straps'].append(dict(rec_, skipped='; '.join(sorted(set(bad_))), r_ohm=round(R_, 3))); print('ROUTED STRAP skipped', net_, st_['a'], bad_); continue
+        barcell.shapes(LI['Metal4']).insert(r_['m4']); barcell.shapes(LI['Metal5']).insert(r_['m5'])
+        for v_ in r_['vias']: via_fill(barcell, VIA['Via4'], db.Region(v_), inset=0.3)
+        for l_ in r_['land']: via_fill(barcell, VIA['Via4'], l_, inset=0.3, single=True)
+        for ln_, m_ in (('Metal4', r_['m4']), ('Metal5', r_['m5'])):
+            _ox[ln_] = (_ox[ln_] + m_).merged(); _o2 = _own.setdefault(net_, {}); _o2[ln_] = (_o2.get(ln_, db.Region()) + m_).merged()
+        _ex = (_ex + db.Region(barcell.begin_shapes_rec(VIA['Via4']))).merged()
+        for ln_ in _ox: _ox[ln_] = (_ox[ln_] + _ex).merged()
+        man['routed_straps'].append(dict(rec_, r_ohm=round(R_, 3), r_wire=r_['r_wire'], len_um=r_['len_um'], w_min=r_['w_min'], via4=nv_, ends=r_['ends'],
+                                         ))
+        if st_['b'] == 'grid':
+            man['routed_straps'][-1].update(kind='grid', land_cuts=_lc)
+        elif not r_['m5'].is_empty():
+            bars.append(dict(net=net_, region=r_['m5'], m4=r_['m4'], expose=True, vias=[tuple(st_['a'])] + ([tuple(st_['b'])] if st_['b'] != 'bar' and not near_ else []), strap=True))
+        else: STRAP_DROP.add(tuple(st_['a']))
+    print('routed straps', [(d_['net'], d_['a'], d_.get('r_ohm'), d_.get('w_min'), d_.get('skipped')) for d_ in man['routed_straps']])
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))
 # grid LEF: hook pieces are pins, everything else of the grid is an obstruction
 _snap('after island bars')
@@ -1254,6 +1357,10 @@ for k_, bd in enumerate(bars):
         for poly in r_.merged().each():
             for tz in poly.decompose_trapezoids(1):
                 b = tz.bbox(); Lp.append(f'      LAYER Metal5 ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
+        if bd.get('strap') and nm_ == pn_:      # routed straps: their Metal4 is a pin too (a Metal3 pad pin joins from below)
+            for poly in bd['m4'].merged().each():
+                for tz in poly.decompose_trapezoids(1):
+                    b = tz.bbox(); Lp.append(f'      LAYER Metal4 ; RECT {fu(b.left):.3f} {fu(b.bottom):.3f} {fu(b.right):.3f} {fu(b.top):.3f} ;')
         Lp += ['    END', f'  END {nm_}']
 Lp.append('  OBS')
 for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
@@ -1270,6 +1377,9 @@ for ln in ('Metal2', 'Metal3', 'Metal4', 'Metal5'):
         wide_ = full_.sized(-um(5.0)).sized(um(5.0))
         reg = (reg + wide_.sized(um(0.5))).merged() - _pins_on(ln)
         if ln == 'Metal4' and not MIM_BOT.is_empty(): reg = (reg + MIM_BOT.sized(um(1.2))).merged() - _pins_on(ln)
+        if ln == 'Metal4':
+            for bd in bar_pins.values():
+                if bd.get('strap'): reg -= bd['m4'].sized(um(0.6) if BAR_NOHALO else 0)
         if ln == 'Metal5':
             # exposed bars are pins of their rail net: no wide-metal halo round them (the rail's own wires reached the bar across
             # it: fpw-14 2 x RAIL_wired_cap / pdn Metal5 shorts at BAR1); other nets still see the bar pin itself (deck checks MT.2b)
@@ -1329,9 +1439,18 @@ for net, users in nets.items():
     elif users: man['single_pin_nets'].append(net)
 # hooks of supply pins above PLATE_MIN_MA without an EM-clean plate (coordinator 2026-11-28, third path): router hook with the
 # multi-cut non-default rule HOOKMC (route.tcl: wider wire, 2 x 2 cut vias); checked per pin by hookup.py on the routed DEF
-_HMA = TRK.heavy(CHIP, PADS); _MC = []
+# v3 PDN-13: TRK.heavy() is the v0 shim (empty), so the pin currents come from chips/<chip>/pin_currents.json (avg_ma, as
+# hook_em.py) and island_trunks.HEAVY (K2), the larger: every hook carrying >= HOOKMC_MA (2 mA: one cut drops > 10 mV) gets HOOKMC
+_HMA = dict(TRK.HEAVY.get(CHIP, {})) if _HCFG['heavy'] else {}; _MC = []; HOOKMC_MA = _HCFG['hookmc_ma']      # 2 mA: one 4.5 ohm cut would drop > 10 mV (K2)
+_pcj = f'/repo/projects/programmable_transceiver_platform/integration/chips/{CHIP}/pin_currents.json'
+if os.path.exists(_pcj):
+    for r_ in json.load(open(_pcj))['rows']:
+        if r_['kind'] == 'supply' and r_['net'] in ('VDD', 'VSS') and not r_['inst'].startswith('pad_') and r_['inst'] not in ('digital', 'host'):
+            _HMA[(r_['inst'], r_['net'])] = max(r_['avg_ma'], _HMA.get((r_['inst'], r_['net']), 0.0))
+_nh = collections.Counter((h['inst'], h['net'].split('__')[0]) for h in man['hooks'])
 for h in man['hooks']:
-    if _HMA.get((h['inst'], h['net'].split('__')[0]), 0.0) >= TRK.PLATE_MIN_MA: _MC.append(h['net']); h['mc'] = True
+    k_ = (h['inst'], h['net'].split('__')[0])
+    if _HMA.get(k_, 0.0) / max(_nh[k_], 1) >= HOOKMC_MA: _MC.append(h['net']); h['mc'] = True
     NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
 open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')      # route.tcl: these hook nets get the HOOKMC rule
 
@@ -1400,6 +1519,8 @@ if AD_NETS:
     # climbed from the diode's Metal2 pin through the strap (fpw-2: RAIL_wired_tx diode antd_113 under a VDD strap, VDD short)
     if os.environ.get('ANT_AVOID_GRID', '1') == '1':
         for k_ in [k_ for k_ in metal if k_[1] in ('Metal4', 'Metal5')]: occ += metal[k_].sized(um(0.5))      # 0.5 um: 22 um straps leave 13 um gaps (pt_wired MC/ME/SE)
+        if barcell is not None:      # v3: drawn straps (routed / grid straps) are grid metal too
+            for ln_ in ('Metal4', 'Metal5'): occ += db.Region(barcell.begin_shapes_rec(LI[ln_])).sized(um(0.5))
     ANT_SMALL_ = dict(C.ANT_SMALL, **C.ANT_SMALL_CHIP.get(CHIP, {}))
     for net_ in sorted((AD_NETS | set(ANT_SMALL_)) & set(NETS)):
         sm_ = net_ in ANT_SMALL_

@@ -10,7 +10,11 @@ were lost to diode placement):
                     (coordinator 2026-11-27: a diode costs channel routing almost nothing)
   grid_touch        place.json grid_touch (VDD / VSS grid metal touching) not empty
   dead_piece_pins   a block VDD / VSS pin on final grid metal joined to no ring (place.json, kl_place final liveness)
-  drawn_straps      a common.DRAWN_STRAPS strap not drawn, or its estimated resistance above its r_max (WRX-24 TERM_VCM <= 0.2 ohm)
+  drawn_straps      a common.DRAWN_STRAPS strap not drawn, or its estimated resistance above its r_max (WRX-24 TERM_VCM <= 0.2 ohm);
+                    a common.ROUTED_STRAPS strap (v2 PDN-18 / INT-39) with no path or a < 2-cut Via4 landing
+  plate_fail        v3 PDN-13 (K2 P0): a supply pin of >= 5 mA (place.json heavy_pins) with neither an EM-clean plate nor a
+                    drawn grid strap (b='grid') carrying it: strap width x 20.9 mA/um and every Via4 landing x 5.6 mA/cut
+                    >= the pin current (a plate that failed 'no path' without such a strap fails here)
   decap_unhooked    a decap array with < 4 Via3 onto live grid Metal4 for VDD or VSS (kl_place decap hookup)
   decap_abut        two decap cells abutting with different-net rails at the contact (final-LVS gate, rule-3 review)
   decap_cells       a 'decap' master drawn as an empty placeholder instead of a decap_blk array
@@ -97,7 +101,18 @@ def lint(D, cover_min):
     # (v1w-8: the TERM_VCM strap was not drawn, pins not overlapping in y, and the router's minimum-width TERM_VCM measured
     # pad_usb -> usb_gndsw ~66 ohm vs WRX-24's 0.2 ohm)
     res['drawn_straps'] = [f"{s_.get('net')}: {s_['error']}" for s_ in man.get('drawn_straps', []) if s_.get('error')] + \
-        [f"{s_['net']}: {s_['r_ohm']} ohm > {s_['r_max']}" for s_ in man.get('drawn_straps', []) if s_.get('r_max') is not None and s_.get('r_ohm', 0) > s_['r_max']]
+        [f"{s_['net']}: {s_['r_ohm']} ohm > {s_['r_max']}" for s_ in man.get('drawn_straps', []) if s_.get('r_max') is not None and s_.get('r_ohm', 0) > s_['r_max']] + \
+        [f"routed {s_['net']} {s_['a']}: {s_['error']}" for s_ in man.get('routed_straps', []) if s_.get('error')]
+    _gs = {tuple(x['a']): x for x in man.get('routed_straps', []) if x.get('b') == 'grid'}
+    res['plate_fail'] = []
+    for k_, hp_ in sorted(man.get('heavy_pins', {}).items()):
+        if hp_['plate_ok']: continue
+        x_ = _gs.get(tuple(k_.split('.', 1)))
+        nmc_ = sum(1 for h_ in man.get('hooks', []) if h_.get('mc') and f"{h_['inst']}.{h_['pin']}" == k_)
+        if (x_ is None or 'skipped' in x_ or 'error' in x_) and nmc_ and hp_['mA'] <= nmc_*min(4*5.6, 1.2*20.9): continue      # HOOKMC hooks (1.2 um, 2 x 2 cuts) carry it; checked routed by hook_em / k2_hookir
+        if x_ is None or 'skipped' in x_ or 'error' in x_: res['plate_fail'].append(f"{k_} {hp_['mA']} mA: plate failed, grid strap {'missing' if x_ is None else x_.get('skipped') or x_.get('error')}"); continue
+        cap_ = min([x_['w_min']*20.9] + [5.6*c_ for c_ in x_.get('land_cuts', [])]) + nmc_*min(4*5.6, 1.2*20.9)      # + its HOOKMC hooks in parallel
+        if cap_ < hp_['mA']: res['plate_fail'].append(f"{k_} {hp_['mA']} mA > grid strap capacity {cap_:.1f} mA (w {x_['w_min']} um, cuts {x_.get('land_cuts')})")
     res['decap_unhooked'] = [str(t) for t in man.get('decap_unhooked', [])]
     res['decap_abut'] = [str(t) for t in man.get('decap_abut_bad', [])]
     res['decap_cells'] = [] if not any(b.get('master') == 'decap' for b in man.get('blocks', {}).values()) or all(b.get('kind') == 'decap_array' for b in man['blocks'].values() if b.get('master') == 'decap') else ['decap master drawn as an empty placeholder']
@@ -146,6 +161,7 @@ def selftest(run):
         'fp_overlaps': lambda D: D['fp'].setdefault('overlaps', []).append(['a', 'b']),
         'unplaced': lambda D: D['fp'].setdefault('unplaced', []).append(['decap_neg_unplaced', 'test', 0]),
         'drawn_straps': lambda D: D['man'].setdefault('drawn_straps', []).append(dict(net='TERM_VCM', error='pins do not overlap in y')),
+        'plate_fail': lambda D: D['man'].setdefault('heavy_pins', {}).update({'neg_blk.VSS': dict(net='VSS', mA=60.0, plate_ok=False)}),
         'bar_split': lambda D: D.setdefault('bars', {}).setdefault('BAR_TEST', []).extend([(0, 0, 10, 10), (10.05, 0, 20, 10)]),
     }
     if res_: cases['diode_in_reserve'] = lambda D: put(D, (res_[0] + 0.5, res_[1] + 0.5))

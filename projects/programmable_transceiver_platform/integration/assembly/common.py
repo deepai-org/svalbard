@@ -217,6 +217,14 @@ GRID_STITCH = {'rf': [('VDD', 'Metal4', (2690.0, 1213.6, 3275.0, 1217.6)), ('VSS
 # ring outline, block metal, pad openings or pin windows).
 GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5), 'over_noover'), ('VSS', 'Metal4', (2155.3, 2199.3, 2200.0, 2208.5), 'over_noover')]}
 DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'), r_max=0.2)]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
+# routed wide straps (kl_place + strap_route.py, no router NDR): pin a -> pin b (or b='bar': the net's island bar) on wide
+# Metal4 / Metal5, drawn at placement; a strap with a < 2-cut Via4 layer change or pin landing is not drawn. Empty in v3:
+# the trunk straps (track 3) were a NO-GO at the v3 freeze (rf route-gate short, wired HSRX_N / VSS short); kl_place still
+# draws the PDN-13 grid straps for heavy supply pins through the same code (b='grid').
+ROUTED_STRAPS = {}
+# PDN-13 supply hooks (kl_place): hooks carrying >= hookmc_ma get HOOKMC (2 x 2 cuts); pins >= gridstrap_ma without an
+# EM-clean plate get a grid strap. heavy=True rates pins at max(chips/<chip>/pin_currents.json, island_trunks.HEAVY) (K2);
+HOOK_CFG = {'rf': dict(hookmc_ma=2.0, gridstrap_ma=5.0, heavy=True), 'wired': dict(hookmc_ma=2.0, gridstrap_ma=5.0, heavy=True)}
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)

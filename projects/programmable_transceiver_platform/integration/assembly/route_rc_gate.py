@@ -183,6 +183,7 @@ def main():
     allnets = json.load(open(f'{run}/nets.json'))
     names = set(re.findall(r'^\s*- (\S+)', open(deff).read(), re.M))
     names |= set(allnets)
+    names |= {x['net'] for x in place.get('routed_straps', []) if 'skipped' not in x and 'error' not in x}      # nets joined by straps alone leave the DEF
     # drawn straps: (net, (inst, pin), (inst, pin), r)
     straps = [s for s in place.get('drawn_straps', []) if 'error' not in s]
     from_common = {}

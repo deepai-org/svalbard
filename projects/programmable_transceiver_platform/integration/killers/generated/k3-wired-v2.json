@@ -1,0 +1,223 @@
+{
+ "openings": 74,
+ "probe_pad_openings_unbonded": 0,
+ "sites_bond_map": 74,
+ "sites_type_checked": 74,
+ "pad_legs_checked": 12,
+ "package_channel_pins": 47,
+ "package_channel_supplies": 18,
+ "kicad_die_fingers": 81,
+ "kicad_connector_nets": 65,
+ "pad_masters_extracted": 16,
+ "pad_masters": {
+  "atb_pad": {
+   "mos": 22,
+   "ports": 5,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 1,
+   "oxide_findings": [
+    "M$1 pfet_03v3 terminal on pad node ['PAD']",
+    "M$2 pfet_03v3 terminal on pad node ['PAD']",
+    "M$6 pfet_03v3 terminal on pad node ['PAD']",
+    "M$12 nfet_03v3 terminal on pad node ['PAD']"
+   ],
+   "clamp_w_um": {}
+  },
+  "gf180mcu_fd_io__asig_5p0_1": {
+   "mos": 0,
+   "ports": 3,
+   "pad_ports": [
+    "ASIG5V"
+   ],
+   "pad_nodes": 1,
+   "oxide_findings": [],
+   "clamp_w_um": {}
+  },
+  "gf180mcu_fd_io__bi_24t_1": {
+   "mos": 271,
+   "ports": 14,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 10,
+   "oxide_findings": [],
+   "clamp_w_um": {}
+  },
+  "gf180mcu_fd_io__dvdd_1": {
+   "mos": 124,
+   "ports": 2,
+   "pad_ports": "supply pad (bond terminal = DVDD / DVSS rail, no signal node)",
+   "clamp_w_um": {
+    "nfet_06v0": 4000.0
+   }
+  },
+  "gf180mcu_fd_io__dvss_1": {
+   "mos": 124,
+   "ports": 2,
+   "pad_ports": "supply pad (bond terminal = DVDD / DVSS rail, no signal node)",
+   "clamp_w_um": {
+    "nfet_06v0": 4000.0
+   }
+  },
+  "gf180mcu_fd_io__in_c_1": {
+   "mos": 271,
+   "ports": 25,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 10,
+   "oxide_findings": [],
+   "clamp_w_um": {}
+  },
+  "gf180mcu_fd_io__in_s": {
+   "mos": 271,
+   "ports": 25,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 10,
+   "oxide_findings": [],
+   "clamp_w_um": {}
+  },
+  "neg_oxide": {
+   "mos": 272,
+   "ports": 14,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 10,
+   "oxide_findings": [
+    "M$1 nfet_03v3 terminal on pad node ['PAD']"
+   ],
+   "clamp_w_um": {}
+  },
+  "pad_hspad": {
+   "mos": 404,
+   "ports": 15,
+   "pad_ports": [
+    "PAD_N",
+    "PAD_P"
+   ],
+   "pad_nodes": 52,
+   "oxide_findings": [],
+   "clamp_w_um": {
+    "nfet_06v0": 16006.40000000008
+   }
+  },
+  "pad_refpad": {
+   "mos": 0,
+   "ports": 5,
+   "pad_ports": [
+    "PAD_N",
+    "PAD_P"
+   ],
+   "pad_nodes": 17,
+   "oxide_findings": [],
+   "clamp_w_um": {},
+   "diodes": 26
+  },
+  "pad_rf_pair": {
+   "mos": 348,
+   "ports": 6,
+   "pad_ports": [
+    "PAD_N",
+    "PAD_P"
+   ],
+   "pad_nodes": 2,
+   "oxide_findings": [],
+   "clamp_w_um": {
+    "nfet_06v0": 16006.40000000008
+   }
+  },
+  "pad_single_leg": {
+   "mos": 348,
+   "ports": 5,
+   "pad_ports": [
+    "PAD_P"
+   ],
+   "pad_nodes": 1,
+   "oxide_findings": [],
+   "clamp_w_um": {
+    "nfet_06v0": 16006.40000000008
+   }
+  },
+  "pad_tlp": {
+   "mos": 0,
+   "ports": 3,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 1,
+   "oxide_findings": [],
+   "clamp_w_um": {},
+   "diodes": 8
+  },
+  "pad_txpad": {
+   "mos": 346,
+   "ports": 24,
+   "pad_ports": [
+    "PAD_N",
+    "PAD_P"
+   ],
+   "pad_nodes": 12,
+   "oxide_findings": [],
+   "clamp_w_um": {},
+   "diodes": 26
+  },
+  "pad_wirepad": {
+   "mos": 267,
+   "ports": 27,
+   "pad_ports": [
+    "PAD_N",
+    "PAD_P"
+   ],
+   "pad_nodes": 20,
+   "oxide_findings": [],
+   "clamp_w_um": {},
+   "diodes": 33
+  },
+  "selected_host_output_1": {
+   "mos": 271,
+   "ports": 32,
+   "pad_ports": [
+    "PAD"
+   ],
+   "pad_nodes": 10,
+   "oxide_findings": [],
+   "clamp_w_um": {}
+  }
+ },
+ "neg_oxide_findings": [
+  "M$1 nfet_03v3 terminal on pad node ['PAD']"
+ ],
+ "wedge_openings_unfilled": 74,
+ "wedge_openings_filled": 74,
+ "pad_instances_bound": 70,
+ "pad_pins_checked": 607,
+ "negative_controls": {
+  "label_swap": true,
+  "bond_map_swap": true,
+  "opening_shape": true,
+  "oxide_03v3_on_pad": true
+ },
+ "markers_over_openings": {
+  "111/5": 20,
+  "152/5": 15
+ },
+ "fails": [
+  "E atb_pad: M$1 pfet_03v3 terminal on pad node ['PAD']",
+  "E atb_pad: M$2 pfet_03v3 terminal on pad node ['PAD']",
+  "E atb_pad: M$6 pfet_03v3 terminal on pad node ['PAD']",
+  "E atb_pad: M$12 nfet_03v3 terminal on pad node ['PAD']"
+ ],
+ "notes": [
+  "B supply / ground bonds on COB signal fingers: the TEST BOARD must tie these connector contacts: inputs[11].pad:VSS->contact [12]; inputs[10].pad:VSS->contact [13]; inputs[8].pad:VSS->contact [15]; inputs[6].pad:VSS->contact [17]; inputs[1].pad:VSS->contact [26]; inputs[0].pad:VDD->contact [27]; bidir[17].pad:VSS->contact [57]; bidir[22].pad:VDD->contact [50]; bidir[25].pad:VDD->contact [47]",
+  "B no FPGA firmware pin file (xdc/lpf/pcf/qsf) in the repo: the host pin table is spec/package-channel-*.json only",
+  "C custom pad pad_refpad: no local DVDD-VSS nfet clamp (W 0 um), 26 diodes to the rails (clamped by the ring supply pads)",
+  "C custom pad pad_tlp: no local DVDD-VSS nfet clamp (W 0 um), 8 diodes to the rails (clamped by the ring supply pads)",
+  "C custom pad pad_txpad: no local DVDD-VSS nfet clamp (W 0 um), 26 diodes to the rails (clamped by the ring supply pads)",
+  "C custom pad pad_wirepad: no local DVDD-VSS nfet clamp (W 0 um), 33 diodes to the rails (clamped by the ring supply pads)"
+ ]
+}

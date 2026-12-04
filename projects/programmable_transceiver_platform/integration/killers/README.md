@@ -25,3 +25,18 @@ chip's `pt_digital_macro` geometry signature equals this chip's macro GDS (sha `
 the other's, own blocks present and the other chip's absent, chip_smoke summary = this chip, PASS, this macro's netlist
 sha, no `chip_id` fault. Negative controls (in memory): renamed top, moved origin, Via5 box, one mask pad opening removed,
 other chip's macro, foreign block instance: all must be caught. Results: `generated/k6-<chip>-v2-{filled,unfilled}.json`.
+
+## K3 pad ring vs the board: `k3_padring.py` (wrappers `k3_padext.sh`, `k3_run.sh`)
+
+`k3_padext.sh <chip gds> <ext dir>` (PDK KLayout LVS deck, extraction only, 1 cpu, ~5 min; `NEG_OXIDE=1` adds the seeded
+`neg_oxide` cell) extracts every pad master (provider cells, custom `pad_*` families, `atb_pad`) out of the CHIP GDS. Then
+`k3_run.sh <rf|wired> <unfilled gds> <filled gds|-> <ext dir> <chip_smoke layout dir|-> --neg --out <json>` (tool image,
+1 cpu, < 30 s): (A) the 74 Pad openings, counter-clockwise from clk_pad, vs bond-map sites: side, pad master (supply
+sites dvdd / dvss, provider cell by net, custom family from chip.conn / common.conn), and each two-leg custom pad's
+PAD_P / PAD_N label joined (metal, else poly) to the opening of the bond map's _P / _N net; (B) bond map ==
+`spec/package-channel-<chip>.json` (site, bond pad, contact) == the COB KiCad board (sha-pinned) finger -> 70-pin contact,
+supply polarity of fixed fingers, contacts cited in board-requirements; (C) a rail clamp in every supply pad master;
+(D) wedge bonding: only pad-cell Metal1-5 / Via / Pad shapes under every opening (unfilled and filled; xx/5 markers info);
+(E) no `*_03v3` MOS D/G/S on a pad node (pad_oxide_check) in every extracted master; (F) every pad-instance pin bound
+consistently in the chip_smoke GDS-extracted top netlist. Negative controls: P/N label swap, bond-map net swap, COMP box
+in an opening, `neg_oxide` 03v3 on PAD. Results: `generated/k3-<chip>-v2.json`.

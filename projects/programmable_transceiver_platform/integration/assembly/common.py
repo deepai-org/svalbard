@@ -184,7 +184,10 @@ PIN_GATE_UM2 = 0.4      # gate area per analog block signal pin for the router a
 ANT_TIGHT = {'rf': ('HOST_CLK', 'BIAS_rfdriver', 'c_bbfilter_i_en', 'AUX_CK', 'ADCI_CODEB', 'CONV_CLK', 'CLK_OBS_DBG', 'c_lo_mmd_en', 'ATB1_LOCAL0', 'TXPH', 'ATBN_conv_ibias', 'ATB0', 'ADCI_OVL', 'ADCI_DONE', 'RING_OSC_CK', 'PLL_TX_FBCK',
                   # analog-sensitive nets kept free of diodes (ANT_LEN_EXCLUDE) that the plan-rf4 deck flagged: the router jumps them
                   'rf_rx_clk', 'RF_TX_N', 'RF_TX_P', 'TXLO_QP', 'TXLO_QN', 'TXLO_IP', 'TXLO_IN', 'LO_FB', 'OBS4_wsmp', 'ATB1_LOCAL2',
-                  'ATB1_LOCAL3', 'ATB0_LOCAL1', 'CHAR_MIM_A', 'CHAR_RP_SMP', 'atb1_grp')}
+                  'ATB1_LOCAL3', 'ATB0_LOCAL1', 'CHAR_MIM_A', 'CHAR_RP_SMP', 'atb1_grp'),
+             # v3 wired s4 precheck 1.8.2 antenna: c_ptrim_t7[2] (ptrim gate, 229 um Metal2 jog, ratio 589 > 400, no diode,
+             # HPWL under ANT_DIODE_LEN). Matched on the bus base name (kl_abstract strips [n]), so all c_ptrim_t7 bits.
+             'wired': ('c_ptrim_t7',)}
 # grid slots no hook may take (die um, any slot containing the point): the second antenna pass (route.tcl) re-derives pin
 # access after its jumpers and stops with DRT-1231 on a hook slot squeezed between two crossing signal nets
 # (pt_rf VSS slot 978-998 x 4209.5-4217.5 under ATB1_LOCAL4 / CHAR_RP_DRV, 2026-11-25)

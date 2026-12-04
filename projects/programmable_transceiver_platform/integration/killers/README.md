@@ -74,3 +74,6 @@ names. Seeded defects: `break` erases a 1.5-25 um annulus of the top-level wirin
 (full table, no exemptions) counts the piece's joint to the grid (cuts, or same-layer overlap = plate/landing) and gates
 I <= 5.6 mA per cut and joint drop (4.5 ohm/cut) <= 10 mV; a hook with no joint fails. Hook wire resistance is not included
 (a lower bound). Seeded defect `onecut`: the heaviest plated pin reduced to one cut.
+Results on the v2 unfilled GDS (v2-rf-b1 0f908b3d, v2-wired-b1 242c744c): `generated/k2-<chip>-v2-{real,ir}.json`. Continuity,
+shorts and islands PASS on both chips; break / short / onecut seeded defects caught on both. Hook IR FAIL: rf 13 pins, wired 6
+(single-cut hooks over the cut cap; lo_txbuf VSS 59 mA and ctle VSS 16 mA raised as P0 candidates in pt_comm 2026-12-04).

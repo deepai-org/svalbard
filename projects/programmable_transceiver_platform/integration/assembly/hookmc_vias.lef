@@ -1,0 +1,53 @@
+# HOOKMC multi-cut vias (route.tcl NDR HOOKMC): the PDK techlef ViaN_2X2_* generated vias have 0 um metal enclosure of the
+# cut rows on one axis (Metal3 -0.390..0.390 over cuts to +-0.390), which fails V3.3b / Vn.3b (>= 0.01 um, rf s2 precheck
+# 2026-12-04). These are the same 2 x 2 cuts (0.26 um, 0.26 um apart) with 0.06 um enclosure on every side in both metals.
+VERSION 5.8 ;
+
+VIA HMC_Via1_2X2 DEFAULT
+  LAYER Via1 ;
+    RECT -0.390 -0.390 -0.130 -0.130 ;
+    RECT 0.130 -0.390 0.390 -0.130 ;
+    RECT -0.390 0.130 -0.130 0.390 ;
+    RECT 0.130 0.130 0.390 0.390 ;
+  LAYER Metal1 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+  LAYER Metal2 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+END HMC_Via1_2X2
+
+VIA HMC_Via2_2X2 DEFAULT
+  LAYER Via2 ;
+    RECT -0.390 -0.390 -0.130 -0.130 ;
+    RECT 0.130 -0.390 0.390 -0.130 ;
+    RECT -0.390 0.130 -0.130 0.390 ;
+    RECT 0.130 0.130 0.390 0.390 ;
+  LAYER Metal2 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+  LAYER Metal3 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+END HMC_Via2_2X2
+
+VIA HMC_Via3_2X2 DEFAULT
+  LAYER Via3 ;
+    RECT -0.390 -0.390 -0.130 -0.130 ;
+    RECT 0.130 -0.390 0.390 -0.130 ;
+    RECT -0.390 0.130 -0.130 0.390 ;
+    RECT 0.130 0.130 0.390 0.390 ;
+  LAYER Metal3 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+  LAYER Metal4 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+END HMC_Via3_2X2
+
+VIA HMC_Via4_2X2 DEFAULT
+  LAYER Via4 ;
+    RECT -0.390 -0.390 -0.130 -0.130 ;
+    RECT 0.130 -0.390 0.390 -0.130 ;
+    RECT -0.390 0.130 -0.130 0.390 ;
+    RECT 0.130 0.130 0.390 0.390 ;
+  LAYER Metal4 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+  LAYER Metal5 ;
+    RECT -0.450 -0.450 0.450 0.450 ;
+END HMC_Via4_2X2
+END LIBRARY

@@ -7,6 +7,7 @@ set tlef /pdk/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/techlef/gf180mcu_fd_sc_
 set thr [expr {[info exists ::env(THREADS)] ? $::env(THREADS) : 1}]
 set_thread_count $thr
 read_lef $tlef
+read_lef /asm/hookmc_vias.lef      ;# HOOKMC vias with full enclosure (V3.3b)
 foreach f [lsort [glob /run/lef/*.lef]] { read_lef $f }
 read_def /run/design.def
 make_tracks
@@ -59,7 +60,7 @@ create_ndr -name HOOK -width "Metal2 $hw Metal3 $hw Metal4 $hw Metal5 $hw" -spac
 # multi-cut supply hooks (hookup.py third path): 1.2 um wire on every layer, 2 x 2 cut vias (4.5 / 4 ohm, 22 mA per transition at MANDATE 2)
 set mcw [expr {[info exists ::env(HOOKMC_W)] ? $::env(HOOKMC_W) : 1.2}]
 set mcv {}
-foreach l {Via1_2X2_0_60_10_60 Via2_2X2_0_60_10_60 Via3_2X2_0_60_10_60 Via4_2X2_10_60_10_60} { foreach o {H_H H_V V_H V_V} { lappend mcv ${l}_$o } }
+set mcv {HMC_Via1_2X2 HMC_Via2_2X2 HMC_Via3_2X2 HMC_Via4_2X2}   ;# hookmc_vias.lef: 0.06 um enclosure all round (techlef ViaN_2X2_* have 0 on one axis: V3.3b)
 create_ndr -name HOOKMC -width "Metal2 $mcw Metal3 $mcw Metal4 $mcw Metal5 $mcw" -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
 create_ndr -name LOSH -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.9} -spacing {Metal2 1.2 Metal3 1.2 Metal4 1.2 Metal5 1.2}
 create_ndr -name SPC2 -spacing {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}

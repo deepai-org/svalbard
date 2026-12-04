@@ -12,7 +12,7 @@ DEF = os.environ.get('DEF', '/run/route/routed.def')
 CD = '/run/' + os.environ.get('CHIP_DIR', 'chip')      # CHIP_DIR=preroute: the placed chip without router wiring (lint's preshort check)
 opt = db.LoadLayoutOptions(); cfg = opt.lefdef_config
 cfg.map_file = MAP; cfg.read_lef_with_def = False
-cfg.lef_files = [TLEF]+sorted(glob.glob('/run/lef/*.lef'))
+cfg.lef_files = [TLEF, '/asm/hookmc_vias.lef']+sorted(glob.glob('/run/lef/*.lef'))      # HOOKMC vias (route.tcl)
 cfg.produce_net_names = False; cfg.produce_pin_names = False; cfg.produce_inst_names = False
 cfg.produce_cell_outlines = False; cfg.produce_regions = False; cfg.produce_blockages = False; cfg.produce_obstructions = False
 cfg.produce_labels = False

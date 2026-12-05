@@ -207,6 +207,13 @@ def main():
         m1 = sum((abs(a[0]-b[0])+abs(a[1]-b[1]))/1000 for ln, a, b, w in rec['segs'] if ln == 'Metal1')
         single = sum(1 for k, p, c, nm in rec['vias'] if c < 2)
         g = Net(rec)
+        # v4 Item 0: router may feed through an antenna diode's Metal2 pin rect (entering one side, exiting another without
+        # a DEF wire bridging across the pin). Bridge routed nodes touching the same antd_* pin rect (0.8x0.8 um M2 ~0.09 ohm),
+        # while keeping antd_* excluded from functional endpoint pins below.
+        for i, p in rec['conn']:
+            if i.startswith('antd_'):
+                ar = pin_rects(comps, lef, i, p)
+                if ar: g.attach(('ANTD', i, p), ar, r=0.045)
         pins = [(i, p) for i, p in rec['conn'] if not i.startswith('antd_') and i != 'PIN']
         pins = [('pdn', '*') if i == 'pdn' else (i, p) for i, p in pins]; pins = list(dict.fromkeys(pins))
         # drawn straps take their first pin off the routed net: put it back as a terminal

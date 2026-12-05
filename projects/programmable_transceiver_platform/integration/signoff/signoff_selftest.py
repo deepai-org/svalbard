@@ -8,7 +8,7 @@ baseline set to that run's own counts, and requires: the unchanged copy passes; 
 import json, os, shutil, subprocess, sys, tempfile
 SO = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.abspath(sys.argv[1])
 CHIP = os.environ.get('SIGNOFF_CHIP') or json.load(open(SRC + '/check_conn.json'))['chip']
-KSET = 'analog' if CHIP == 'wired' else 'rf'
+KSET = 'analog'
 FILES = ['place.log', 'place.json', 'route/route.log', 'route/routed.def', 'check_conn.json', 'lvs/chip/lvs.json', 'lvs/padsup.log',
          'shortcheck.json', 'grid_conn.txt', 'lvs/pt_chip_top.ref.spice', 'signoff/chip_smoke/summary.json'] + [f'drc/chip_{d}/{f}' for d in ('main', 'antenna', 'density', 'filled_density') for f in ('counts.json', 'meta.txt')] + \
         [f'fill/{KSET}_filled.src_sha256', 'signoff/cup/cup_audit.json', 'signoff/cup/negctl.json', 'drc/chip_filled_density_negctl/counts.json', 'drc/chip_filled_density_negctl/src_sha256']

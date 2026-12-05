@@ -10,8 +10,8 @@
 #      fails the candidate before fill (failed-<date>/ keeps the chip_smoke results). The bundle always carries
 #      chip_smoke-summary.json (pass, selftest, faults_by_check, gds_sha256 = sha256 of the run's chip/pt_chip_top.gds) and
 #      chip_smoke-{test,selftest}.log for verify_release.
-#   2. fill (signoff/fill/run_fill.sh, keep-out set KSET: wired = analog = every keepouts.json row, PMNDMY + DE-legal NDMY
-#      tiles, dummies stripped from the protected boxes, INT-40 assertion of 0 dummy polygons there; rf = v1 set rf) with the fill scripts of PDK 2fdf40d (byte-identical in 90e033ba: fd_pr ad8d90a both), the PDK precheck 1.8.1
+#   2. fill (signoff/fill/run_fill.sh, keep-out set KSET: analog = every keepouts.json row, PMNDMY + DE-legal NDMY
+#      tiles, dummies stripped from the protected boxes, INT-40 assertion of 0 dummy polygons there; rf also M1/M2 dense refill) with the fill scripts of PDK 2fdf40d (byte-identical in 90e033ba: fd_pr ad8d90a both), the PDK precheck 1.8.1
 #      pins (its Poly2 fill avoids block-prefilled COMP dummy; the 792ef67 scripts gave 309 DCF.5 on fpw-29)
 #   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
 #      by PC_VER (default 182 = precheck 1.8.2 / PDK 90e033ba, the v3 release gate: scratch/integration/signoff-run/pc182,
@@ -28,7 +28,7 @@ set -u -o pipefail
 [ $# -eq 2 ] || { sed -n 2,25p "$0"; exit 2; }
 CHIP=${1#pt_}; RUN=$(realpath "$2")
 case "$CHIP" in rf|wired) ;; *) echo "chip must be rf or wired"; exit 2;; esac
-KSET=rf; [ "$CHIP" = wired ] && KSET=analog      # fill keep-out set (INT-40: pt_rf analog set -> v3, M1/M2 < 30 %)
+KSET=analog      # fill keep-out set, both chips (INT-40; pt_rf adds the M1/M2 dense refill, run_fill.sh)
 HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
 DATA=$(git -C "$ROOT" worktree list --porcelain | head -1 | sed 's/^worktree //')     # main checkout: PDK trees, scratch
 export PC_VER=${PC_VER:-182}

@@ -238,11 +238,14 @@ ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_C
               'ADCI_CODE[[]*', 'ADCI_CODEB[[]*', 'atb0_sw[[]*', 'atb1_sw[[]*', 'atb1_en', 'CONV_CLK_C', 'RAIL_pll', 'spi_mosi',
               'host_word_clk', 'island_en[[]*', 'c_rfdriver_en',
               # plan-rf4 deck (2026-11-27): core-bias controls (short but gate-tiny), island rails
-              'c_bgap_*', 'c_biasgen_*', 'c_refchain_*', 'c_refbuf_*', 'c_pll_cdr_*', 'RAIL_*', 'AUX_PRESENT', 'PLL_CDR_LOCK', 's_pg_*')}
+              'c_bgap_*', 'c_biasgen_*', 'c_refchain_*', 'c_refbuf_*', 'c_pll_cdr_*', 'RAIL_*', 'AUX_PRESENT', 'PLL_CDR_LOCK', 's_pg_*',
+              # v3 rf s4/s6 chip_antenna (coordinator 2026-12-05 00:1x): 10 x ANT.16_i_ANT.6 on BIAS_rfdriver (Metal5 perimeter
+              # 5025, ratio 493.6 > 400 with 4.84 um2 of diode); the jumper-only repair (INT-42 v2 choice) does not clear it
+              'BIAS_rfdriver')}
 ANT_DIODE['wired'] = ANT_DIODE['rf'] + ('c_ptrim_t7[[]*',)        # same names where they exist on pt_wired
 # + c_ptrim_t7 (v3 s4/s5 precheck antenna, ratio 589 > 400 at the ptrim gate): the ANT_TIGHT router jumper did not clear
 # it on s5 (229 um Metal2 to the gate, unchanged), so a diode at the receiver. fnmatch pattern: '[[]' is a literal '['.
-# CHAR_RP_SMP and BIAS_rfdriver carry no diode (INT-42, v2): a 36 um2 junction on a characterisation sample node and on a bias
+# CHAR_RP_SMP carries no diode (INT-42, v2; BIAS_rfdriver got one in v3, see ANT_DIODE['rf']): a 36 um2 junction on a characterisation sample node and on a bias
 # node is a leakage / capacitance error; route.tcl's jumper-only antenna repair protects them
 # plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck
 # minimum-size diode (pt_antdiode_s, 0.9 x 0.9 um n+, ~1.2 fF) on excluded clock / status nets, gate ends only: net -> driver

@@ -76,3 +76,21 @@ B also runs an independent `verify_release.py --baseline v2` on both chips befor
 4. `verify_release.py --baseline v2` READY with 0 regressions. `ERRATA.md` and the ledger are regenerated from the
    risk register.
 5. Published as a GitHub release tagged `pt_<chip>-v3`.
+
+## Outcome (2026-12-05, published `pt_rf-v3` / `pt_wired-v3` at `06d79739`)
+
+Every track ran to its gate; where a gate failed, the plan's own fallback shipped. Nothing was relaxed outside these rows.
+
+| Item | Result |
+| --- | --- |
+| K1–K11 | All run on v2 and re-run on the final GDS; every P0 found was fixed (K2 single-cut hooks, wired `pad_wirepad` stale data, rf SPI coupling, antenna on both chips). Remaining findings are errata (PDN-13 hooks: rf 5 pins incl. `iso_clk_obs.VDD`, ruled survivable by coordinator-A 23:2xZ; wired 2 pins). |
+| Track 1 | Done: both chips pass precheck 1.8.2 with every check 0. |
+| Track 2 | NO-GO by its gate (dense refill put dummies in pad openings, caught by K10); fallback `KSET=rf` shipped, INT-40 stays open on rf. |
+| Track 3, hooks half | Done: multi-cut hooks / drawn plates for all heavy pins (`c22c8f50`, `279e5058`), place lint fails any heavy pin without one. |
+| Track 3, trunk straps | NO-GO by its T+5.5 h gate: rf route gate short (VSS hook into pdn), wired LVS short (HSRX_N to VSS). Fallback v2 routing shipped as planned; PDN-18 stays open, deferred to v4 (code: `scratch/v4/trunk-straps-stash.patch`; t1 trial showed 10–60x lower R on the weak trunks). |
+| Band exception | rf RAIL_lod +33 % vs `route_rc_ratchet_v2` (worst-pair metric, K2 passes); recorded with a bring-up check in PDN-18. |
+| Track 4 | Done (B): K1/K4/K7/K8/K9, INT-41, TIM-40/PDN-19/PAD-19/RFR-18 dispositions in `notes-{rf,wired}.md`. |
+| Track 5 | Done: `atb_pad` and `iso_clamp` ship natively on both chips; ESD-08 closed, PDN-19 crowbar fixed. |
+| S2 widening | Not attempted: its precondition (track 3 passed) was not met. INT-39 stays open, v4. |
+
+v4 carry-overs: trunk straps, an extracted-path R/IR gate (the route R/C metric is an index, not ohms), `route_gate` for non-pdn shorts, `chip_antenna` as a `run.sh` gate, bootpath `gen.py` antenna diodes.

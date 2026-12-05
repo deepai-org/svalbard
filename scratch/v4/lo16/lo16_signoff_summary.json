@@ -1,0 +1,1154 @@
+{
+  "item": "v4 Plan Item 4 (LO-16 pt_lo_txbuf R+C fix)",
+  "worktree": "/home/ubuntu/svalbard-v4b-lo16",
+  "base_commit": "74ff40ba",
+  "gds": "/home/ubuntu/svalbard-v4b-lo16/projects/programmable_transceiver_platform/analog/timing/generated/lo_txbuf.gds",
+  "gds_sha256": "9e71276158367ad9aabc32cd46dc063d1e16a73a8d10ad3ca3ae0436a059194a",
+  "outline_um": [
+    1.5,
+    0.0,
+    163.32,
+    245.26
+  ],
+  "size_um": [
+    161.82,
+    245.26
+  ],
+  "exact_v3_outline_and_pin_parity": true,
+  "gates": {
+    "magic_drc_full": 0,
+    "klayout_drc_main": 0,
+    "klayout_drc_antenna": 0,
+    "netgen_lvs_vs_schematic": "Circuits match uniquely (0 property errors)",
+    "readback_lvs_vs_lvs_spice": "match (216=216 census exact, Netgen unique, 0 prop errors)",
+    "readback_lvs_vs_schematic": "Netgen unique, 0 property errors (216 finger devices merged to 72 schematic devices)",
+    "klayout_lvs_extracted_devices": {
+      "nfet_03v3": 64,
+      "pfet_03v3": 128,
+      "ppolyf_u_1k": 12
+    },
+    "subcells_uniquified": true,
+    "dc_mesh_45mA_mV": {
+      "VDD_max": 19.3,
+      "VDD_avg": 17.32,
+      "VSS_max": 23.24,
+      "VSS_avg": 20.8,
+      "v3_VDD_max": 258.16,
+      "v3_VSS_max": 281.84
+    },
+    "rcx_stats": {
+      "signal_nets": 43,
+      "nets_with_r": 28,
+      "resistors": 13245,
+      "r_total_ohm": 221376.7,
+      "coupling_pf": 0.456
+    },
+    "rcx_fixcap": {
+      "ground_c_before_pf": 1.722,
+      "ground_c_after_pf": 1.211,
+      "ground_c_ref_pf": 1.211,
+      "coupling_pairs_added": 122,
+      "coupling_added_pf": 0.255,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    }
+  },
+  "v3_rc_bench": [
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 22.98,
+      "fi_GHz": 1.8734,
+      "fq_GHz": 0.9808,
+      "per_i_ps": [
+        138.6,
+        1378.2
+      ],
+      "qi_deg": 159.34,
+      "duty_pct": 32.62,
+      "oip_swing": [
+        0.06,
+        3.242
+      ],
+      "oqn_swing": [
+        -0.007,
+        3.291
+      ],
+      "ir_vdd_avg_mV": 132.5,
+      "ir_vdd_pk_mV": 234.3,
+      "worst_vdd": "VDD.t27",
+      "ir_vss_avg_mV": 143.4,
+      "ir_vss_pk_mV": 273.3,
+      "worst_vss": "VSS.t58",
+      "errors": []
+    },
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 24.55,
+      "fi_GHz": 1.68,
+      "fq_GHz": 1.2862,
+      "per_i_ps": [
+        257.7,
+        1309.4
+      ],
+      "qi_deg": 55.87,
+      "duty_pct": 57.06,
+      "oip_swing": [
+        0.053,
+        3.242
+      ],
+      "oqn_swing": [
+        -0.008,
+        3.307
+      ],
+      "ir_vdd_avg_mV": 136.4,
+      "ir_vdd_pk_mV": 240.3,
+      "worst_vdd": "VDD.t41",
+      "ir_vss_avg_mV": 150.5,
+      "ir_vss_pk_mV": 274.3,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    },
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 32.42,
+      "fi_GHz": 2.3734,
+      "fq_GHz": 2.3673,
+      "per_i_ps": [
+        413.6,
+        426.4
+      ],
+      "qi_deg": 73.44,
+      "duty_pct": 64.11,
+      "oip_swing": [
+        0.139,
+        3.216
+      ],
+      "oqn_swing": [
+        0.009,
+        3.25
+      ],
+      "ir_vdd_avg_mV": 180.8,
+      "ir_vdd_pk_mV": 255.7,
+      "worst_vdd": "VDD.t41",
+      "ir_vss_avg_mV": 195.9,
+      "ir_vss_pk_mV": 289.0,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 14.73,
+      "fi_GHz": 2.1475,
+      "fq_GHz": null,
+      "per_i_ps": [
+        362.2,
+        912.3
+      ],
+      "qi_deg": null,
+      "duty_pct": 56.02,
+      "oip_swing": [
+        0.065,
+        3.121
+      ],
+      "oqn_swing": [
+        -0.02,
+        3.135
+      ],
+      "ir_vdd_avg_mV": 87.9,
+      "ir_vdd_pk_mV": 155.5,
+      "worst_vdd": "VDD.t27",
+      "ir_vss_avg_mV": 97.4,
+      "ir_vss_pk_mV": 198.9,
+      "worst_vss": "VSS.t11",
+      "errors": [
+        "Error: measure  rq8  when(WHEN) : out of interval",
+        ".measure tran rq8 when v(zq)=0 rise=8 td=80n failed!"
+      ]
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 14.65,
+      "fi_GHz": 1.8982,
+      "fq_GHz": 0.8662,
+      "per_i_ps": [
+        211.9,
+        1428.4
+      ],
+      "qi_deg": 239.09,
+      "duty_pct": 43.45,
+      "oip_swing": [
+        0.004,
+        3.141
+      ],
+      "oqn_swing": [
+        -0.018,
+        3.161
+      ],
+      "ir_vdd_avg_mV": 87.4,
+      "ir_vdd_pk_mV": 166.8,
+      "worst_vdd": "VDD.t27",
+      "ir_vss_avg_mV": 91.8,
+      "ir_vss_pk_mV": 185.9,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 15.14,
+      "fi_GHz": 1.8602,
+      "fq_GHz": 1.2643,
+      "per_i_ps": [
+        368.2,
+        1373.1
+      ],
+      "qi_deg": 169.27,
+      "duty_pct": 50.22,
+      "oip_swing": [
+        0.043,
+        3.142
+      ],
+      "oqn_swing": [
+        -0.001,
+        3.178
+      ],
+      "ir_vdd_avg_mV": 88.6,
+      "ir_vdd_pk_mV": 170.4,
+      "worst_vdd": "VDD.t27",
+      "ir_vss_avg_mV": 97.7,
+      "ir_vss_pk_mV": 214.6,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 37.14,
+      "fi_GHz": 2.1015,
+      "fq_GHz": 2.103,
+      "per_i_ps": [
+        251.3,
+        938.6
+      ],
+      "qi_deg": 81.13,
+      "duty_pct": 56.02,
+      "oip_swing": [
+        0.103,
+        3.407
+      ],
+      "oqn_swing": [
+        0.045,
+        3.467
+      ],
+      "ir_vdd_avg_mV": 210.4,
+      "ir_vdd_pk_mV": 321.1,
+      "worst_vdd": "VDD.t41",
+      "ir_vss_avg_mV": 231.4,
+      "ir_vss_pk_mV": 374.7,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 44.04,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.17,
+      "duty_pct": 55.88,
+      "oip_swing": [
+        0.294,
+        3.348
+      ],
+      "oqn_swing": [
+        0.076,
+        3.391
+      ],
+      "ir_vdd_avg_mV": 242.5,
+      "ir_vdd_pk_mV": 321.9,
+      "worst_vdd": "VDD.t41",
+      "ir_vss_avg_mV": 259.3,
+      "ir_vss_pk_mV": 364.4,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 43.14,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 88.51,
+      "duty_pct": 53.24,
+      "oip_swing": [
+        0.179,
+        3.342
+      ],
+      "oqn_swing": [
+        0.065,
+        3.401
+      ],
+      "ir_vdd_avg_mV": 238.7,
+      "ir_vdd_pk_mV": 322.8,
+      "worst_vdd": "VDD.t41",
+      "ir_vss_avg_mV": 252.9,
+      "ir_vss_pk_mV": 367.2,
+      "worst_vss": "VSS.t11",
+      "errors": []
+    }
+  ],
+  "final_rc_bench": [
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 37.1,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.2,
+      "duty_pct": 49.99,
+      "oip_swing": [
+        -0.082,
+        3.4
+      ],
+      "oin_swing": [
+        -0.074,
+        3.395
+      ],
+      "oqp_swing": [
+        -0.039,
+        3.346
+      ],
+      "oqn_swing": [
+        -0.056,
+        3.371
+      ],
+      "ir_vdd_avg_mV": 16.9,
+      "ir_vdd_pk_mV": 23.4,
+      "worst_vdd": "VDD.t163",
+      "ir_vss_avg_mV": 19.1,
+      "ir_vss_pk_mV": 35.5,
+      "worst_vss": "VSS.t74",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 36.18,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.2,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.086,
+        3.407
+      ],
+      "oin_swing": [
+        -0.079,
+        3.403
+      ],
+      "oqp_swing": [
+        -0.046,
+        3.356
+      ],
+      "oqn_swing": [
+        -0.062,
+        3.381
+      ],
+      "ir_vdd_avg_mV": 16.6,
+      "ir_vdd_pk_mV": 22.9,
+      "worst_vdd": "VDD.t163",
+      "ir_vss_avg_mV": 18.7,
+      "ir_vss_pk_mV": 35.0,
+      "worst_vss": "VSS.t74",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 35.39,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.24,
+      "duty_pct": 50.01,
+      "oip_swing": [
+        -0.088,
+        3.411
+      ],
+      "oin_swing": [
+        -0.081,
+        3.407
+      ],
+      "oqp_swing": [
+        -0.048,
+        3.36
+      ],
+      "oqn_swing": [
+        -0.064,
+        3.384
+      ],
+      "ir_vdd_avg_mV": 16.3,
+      "ir_vdd_pk_mV": 23.1,
+      "worst_vdd": "VDD.t77",
+      "ir_vss_avg_mV": 18.3,
+      "ir_vss_pk_mV": 34.7,
+      "worst_vss": "VSS.t74",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 28.25,
+      "fi_GHz": 2.3996,
+      "fq_GHz": 2.3991,
+      "per_i_ps": [
+        416.6,
+        416.8
+      ],
+      "per_q_ps": [
+        416.7,
+        416.9
+      ],
+      "qi_deg": 90.66,
+      "duty_pct": 50.29,
+      "oip_swing": [
+        -0.081,
+        3.239
+      ],
+      "oin_swing": [
+        -0.068,
+        3.234
+      ],
+      "oqp_swing": [
+        -0.017,
+        3.163
+      ],
+      "oqn_swing": [
+        -0.037,
+        3.199
+      ],
+      "ir_vdd_avg_mV": 12.4,
+      "ir_vdd_pk_mV": 17.6,
+      "worst_vdd": "VDD.t163",
+      "ir_vss_avg_mV": 14.5,
+      "ir_vss_pk_mV": 26.4,
+      "worst_vss": "VSS.t9",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 28.36,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 89.72,
+      "duty_pct": 49.98,
+      "oip_swing": [
+        -0.096,
+        3.256
+      ],
+      "oin_swing": [
+        -0.084,
+        3.253
+      ],
+      "oqp_swing": [
+        -0.035,
+        3.185
+      ],
+      "oqn_swing": [
+        -0.057,
+        3.217
+      ],
+      "ir_vdd_avg_mV": 12.6,
+      "ir_vdd_pk_mV": 18.1,
+      "worst_vdd": "VDD.t25",
+      "ir_vss_avg_mV": 14.4,
+      "ir_vss_pk_mV": 27.4,
+      "worst_vss": "VSS.t9",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 28.46,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 89.77,
+      "duty_pct": 49.99,
+      "oip_swing": [
+        -0.1,
+        3.263
+      ],
+      "oin_swing": [
+        -0.089,
+        3.261
+      ],
+      "oqp_swing": [
+        -0.041,
+        3.194
+      ],
+      "oqn_swing": [
+        -0.063,
+        3.226
+      ],
+      "ir_vdd_avg_mV": 12.7,
+      "ir_vdd_pk_mV": 18.1,
+      "worst_vdd": "VDD.t25",
+      "ir_vss_avg_mV": 14.5,
+      "ir_vss_pk_mV": 27.7,
+      "worst_vss": "VSS.t14",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 47.78,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.38,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.063,
+        3.58
+      ],
+      "oin_swing": [
+        -0.061,
+        3.578
+      ],
+      "oqp_swing": [
+        -0.039,
+        3.548
+      ],
+      "oqn_swing": [
+        -0.05,
+        3.564
+      ],
+      "ir_vdd_avg_mV": 22.7,
+      "ir_vdd_pk_mV": 29.8,
+      "worst_vdd": "VDD.t77",
+      "ir_vss_avg_mV": 25.6,
+      "ir_vss_pk_mV": 44.2,
+      "worst_vss": "VSS.t74",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 45.74,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.38,
+      "duty_pct": 50.01,
+      "oip_swing": [
+        -0.067,
+        3.586
+      ],
+      "oin_swing": [
+        -0.066,
+        3.585
+      ],
+      "oqp_swing": [
+        -0.044,
+        3.555
+      ],
+      "oqn_swing": [
+        -0.055,
+        3.571
+      ],
+      "ir_vdd_avg_mV": 21.9,
+      "ir_vdd_pk_mV": 29.2,
+      "worst_vdd": "VDD.t77",
+      "ir_vss_avg_mV": 24.8,
+      "ir_vss_pk_mV": 43.5,
+      "worst_vss": "VSS.t33",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 44.13,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.35,
+      "duty_pct": 50.02,
+      "oip_swing": [
+        -0.068,
+        3.589
+      ],
+      "oin_swing": [
+        -0.067,
+        3.588
+      ],
+      "oqp_swing": [
+        -0.046,
+        3.557
+      ],
+      "oqn_swing": [
+        -0.057,
+        3.573
+      ],
+      "ir_vdd_avg_mV": 21.3,
+      "ir_vdd_pk_mV": 28.7,
+      "worst_vdd": "VDD.t77",
+      "ir_vss_avg_mV": 24.1,
+      "ir_vss_pk_mV": 42.8,
+      "worst_vss": "VSS.t33",
+      "n_src_vdd": 128,
+      "n_src_vss": 64,
+      "errors": []
+    }
+  ],
+  "final_conly_bench": [
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 37.34,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.12,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.092,
+        3.419
+      ],
+      "oin_swing": [
+        -0.086,
+        3.412
+      ],
+      "oqp_swing": [
+        -0.065,
+        3.38
+      ],
+      "oqn_swing": [
+        -0.075,
+        3.397
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 36.3,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.09,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.096,
+        3.425
+      ],
+      "oin_swing": [
+        -0.09,
+        3.419
+      ],
+      "oqp_swing": [
+        -0.071,
+        3.388
+      ],
+      "oqn_swing": [
+        -0.08,
+        3.404
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "typical",
+      "temp": 27,
+      "vdd": 3.3,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 35.42,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.12,
+      "duty_pct": 50.01,
+      "oip_swing": [
+        -0.097,
+        3.428
+      ],
+      "oin_swing": [
+        -0.092,
+        3.422
+      ],
+      "oqp_swing": [
+        -0.073,
+        3.391
+      ],
+      "oqn_swing": [
+        -0.082,
+        3.407
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 28.63,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 89.65,
+      "duty_pct": 49.97,
+      "oip_swing": [
+        -0.099,
+        3.266
+      ],
+      "oin_swing": [
+        -0.085,
+        3.256
+      ],
+      "oqp_swing": [
+        -0.046,
+        3.2
+      ],
+      "oqn_swing": [
+        -0.063,
+        3.228
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 28.8,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 89.72,
+      "duty_pct": 49.99,
+      "oip_swing": [
+        -0.109,
+        3.282
+      ],
+      "oin_swing": [
+        -0.096,
+        3.273
+      ],
+      "oqp_swing": [
+        -0.061,
+        3.22
+      ],
+      "oqn_swing": [
+        -0.077,
+        3.246
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "ss",
+      "temp": 32,
+      "vdd": 3.15,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 28.78,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 89.74,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.112,
+        3.288
+      ],
+      "oin_swing": [
+        -0.1,
+        3.279
+      ],
+      "oqp_swing": [
+        -0.066,
+        3.227
+      ],
+      "oqn_swing": [
+        -0.082,
+        3.253
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.1,
+      "solver": "klu",
+      "idd_mA": 47.89,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.19,
+      "duty_pct": 49.99,
+      "oip_swing": [
+        -0.078,
+        3.599
+      ],
+      "oin_swing": [
+        -0.076,
+        3.596
+      ],
+      "oqp_swing": [
+        -0.066,
+        3.58
+      ],
+      "oqn_swing": [
+        -0.071,
+        3.589
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.17,
+      "solver": "klu",
+      "idd_mA": 45.69,
+      "fi_GHz": 2.4,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.21,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.081,
+        3.604
+      ],
+      "oin_swing": [
+        -0.08,
+        3.602
+      ],
+      "oqp_swing": [
+        -0.07,
+        3.586
+      ],
+      "oqn_swing": [
+        -0.075,
+        3.595
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    },
+    {
+      "corner": "ff",
+      "temp": 22,
+      "vdd": 3.5,
+      "amp": 0.25,
+      "solver": "klu",
+      "idd_mA": 43.98,
+      "fi_GHz": 2.4001,
+      "fq_GHz": 2.4001,
+      "per_i_ps": [
+        416.6,
+        416.7
+      ],
+      "per_q_ps": [
+        416.6,
+        416.7
+      ],
+      "qi_deg": 90.17,
+      "duty_pct": 50.0,
+      "oip_swing": [
+        -0.082,
+        3.607
+      ],
+      "oin_swing": [
+        -0.081,
+        3.604
+      ],
+      "oqp_swing": [
+        -0.071,
+        3.588
+      ],
+      "oqn_swing": [
+        -0.076,
+        3.597
+      ],
+      "ir_vdd_avg_mV": 0.0,
+      "ir_vdd_pk_mV": 0.0,
+      "worst_vdd": null,
+      "ir_vss_avg_mV": 0.0,
+      "ir_vss_pk_mV": 0.0,
+      "worst_vss": null,
+      "n_src_vdd": 0,
+      "n_src_vss": 0,
+      "errors": []
+    }
+  ]
+}

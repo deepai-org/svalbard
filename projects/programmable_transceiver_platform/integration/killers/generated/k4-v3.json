@@ -1,16 +1,16 @@
 {
   "provenance": {
     "pt_rf": {
-      "run_dir": "/home/ubuntu/svalbard/scratch/integration/v3rel-rf-s2",
+      "run_dir": "/home/ubuntu/svalbard/scratch/integration/v3rel-rf-s8",
       "hashes": {
         "chip/pt_chip_top.gds": {
-          "actual": "eff69f7b430f20b173c9cc3feb09047ba70d04a90f91b70674f9e5b4bd88c780",
-          "expected": "eff69f7b430f20b173c9cc3feb09047ba70d04a90f91b70674f9e5b4bd88c780",
+          "actual": "0d9d00990d225335d7d373daf7f1779af5fac77036b4dd6668cd2f42763b8d70",
+          "expected": "0d9d00990d225335d7d373daf7f1779af5fac77036b4dd6668cd2f42763b8d70",
           "match": true
         },
         "route/routed.def": {
-          "actual": "76cde8802a5aceabb4348bc4d6c38494ab718d0de4261a9b4c28241f7e4548cf",
-          "expected": "76cde8802a5aceabb4348bc4d6c38494ab718d0de4261a9b4c28241f7e4548cf",
+          "actual": "a10c7e91186782b4b6dd9df7b03a9f13539e5c749a035d4d72f8c02f4141d6b3",
+          "expected": "a10c7e91186782b4b6dd9df7b03a9f13539e5c749a035d4d72f8c02f4141d6b3",
           "match": true
         },
         "chip/manifest.json": {
@@ -25,115 +25,20 @@
         "direct tie bidir[16].pad PU VSS ok",
         "PAD SUPPLY OK"
       ],
-      "existing_bootpath_cases": [
-        "powerup_ff",
-        "powerup_ss",
-        "powerup_tt",
-        "spi_ff",
-        "spi_ff_aggr",
-        "spi_ss",
-        "spi_ss_aggr",
-        "spi_tt",
-        "spi_tt_aggr"
-      ],
-      "existing_bootpath_summary": {
-        "powerup_ff": {
-          "por_release_ms": [
-            35.211
-          ],
-          "por_bypass_max_v": 0.0
-        },
-        "powerup_ss": {
-          "por_release_ms": [
-            46.285
-          ],
-          "por_bypass_max_v": 0.0
-        },
-        "powerup_tt": {
-          "por_release_ms": [
-            41.271
-          ],
-          "por_bypass_max_v": 0.0
-        },
-        "spi_ff": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            2.99,
-            3.2
-          ],
-          "mosi_minmax_v": [
-            -0.053,
-            3.511
-          ]
-        },
-        "spi_ff_aggr": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            2.99,
-            3.2
-          ],
-          "mosi_minmax_v": [
-            -0.558,
-            4.021
-          ]
-        },
-        "spi_ss": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            6.27,
-            6.45
-          ],
-          "mosi_minmax_v": [
-            -0.035,
-            3.209
-          ]
-        },
-        "spi_ss_aggr": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            6.27,
-            6.45
-          ],
-          "mosi_minmax_v": [
-            -0.551,
-            3.702
-          ]
-        },
-        "spi_tt": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            4.61,
-            5.07
-          ],
-          "mosi_minmax_v": [
-            -0.042,
-            3.37
-          ]
-        },
-        "spi_tt_aggr": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            4.6,
-            5.07
-          ],
-          "mosi_minmax_v": [
-            -0.57,
-            3.874
-          ]
-        }
-      }
+      "existing_bootpath_cases": [],
+      "existing_bootpath_summary": {}
     },
     "pt_wired": {
-      "run_dir": "/home/ubuntu/svalbard/scratch/integration/v3rel-wired-s4",
+      "run_dir": "/home/ubuntu/svalbard/scratch/integration/v3rel-wired-s5e",
       "hashes": {
         "chip/pt_chip_top.gds": {
-          "actual": "6173243ae0da0c2234c0069386d9d7b488b765a6cbabf412055d0cf75d894c1c",
-          "expected": "6173243ae0da0c2234c0069386d9d7b488b765a6cbabf412055d0cf75d894c1c",
+          "actual": "5295143371de32f9e5f48897089db0ba9154953a73c97fa353ce8a8799decfce",
+          "expected": "5295143371de32f9e5f48897089db0ba9154953a73c97fa353ce8a8799decfce",
           "match": true
         },
         "route/routed.def": {
-          "actual": "0e2d1f08a83d7c0f8b255633b18b04a9942f84b1094acf0367f9af9769c2dd05",
-          "expected": "0e2d1f08a83d7c0f8b255633b18b04a9942f84b1094acf0367f9af9769c2dd05",
+          "actual": "3e4d52a7d01d8403b80ec6e40911549ba5d367af3edd4aaf02479dde77374df4",
+          "expected": "3e4d52a7d01d8403b80ec6e40911549ba5d367af3edd4aaf02479dde77374df4",
           "match": true
         },
         "chip/manifest.json": {
@@ -143,108 +48,9 @@
         }
       },
       "all_hashes_match": true,
-      "padsup_por_bypass": [
-        "direct tie bidir[16].pad PD VDD ok",
-        "direct tie bidir[16].pad PU VSS ok",
-        "PAD SUPPLY OK"
-      ],
-      "existing_bootpath_cases": [
-        "powerup_ff",
-        "powerup_ss",
-        "powerup_tt",
-        "spi_ff",
-        "spi_ff_aggr",
-        "spi_ss",
-        "spi_ss_aggr",
-        "spi_tt",
-        "spi_tt_aggr"
-      ],
-      "existing_bootpath_summary": {
-        "powerup_ff": {
-          "por_release_ms": [
-            35.211
-          ],
-          "por_bypass_max_v": 0.0
-        },
-        "powerup_ss": {
-          "por_release_ms": [
-            46.285
-          ],
-          "por_bypass_max_v": 0.0
-        },
-        "powerup_tt": {
-          "por_release_ms": [
-            41.271
-          ],
-          "por_bypass_max_v": 0.0
-        },
-        "spi_ff": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            2.68,
-            3.01
-          ],
-          "mosi_minmax_v": [
-            -0.274,
-            3.718
-          ]
-        },
-        "spi_ff_aggr": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            2.68,
-            3.01
-          ],
-          "mosi_minmax_v": [
-            -0.275,
-            3.718
-          ]
-        },
-        "spi_ss": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            5.5,
-            6.13
-          ],
-          "mosi_minmax_v": [
-            -0.233,
-            3.4
-          ]
-        },
-        "spi_ss_aggr": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            5.5,
-            6.13
-          ],
-          "mosi_minmax_v": [
-            -0.233,
-            3.4
-          ]
-        },
-        "spi_tt": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            3.93,
-            4.76
-          ],
-          "mosi_minmax_v": [
-            -0.248,
-            3.568
-          ]
-        },
-        "spi_tt_aggr": {
-          "sclk_edges": 32,
-          "miso_delay_ns": [
-            3.93,
-            4.76
-          ],
-          "mosi_minmax_v": [
-            -0.248,
-            3.568
-          ]
-        }
-      }
+      "padsup_por_bypass": [],
+      "existing_bootpath_cases": [],
+      "existing_bootpath_summary": {}
     }
   },
   "int34_float": {
@@ -253,9 +59,9 @@
       "pass_por_bypass_lt_0p2v": true,
       "pass_por_release": true,
       "pass_rst_and_island": true,
-      "pb_pad_max_v": 0.16536,
-      "pb_macro_pin_max_v": 0.00906,
-      "pb_recv_max_v": 0.02426,
+      "pb_pad_max_v": 0.17138,
+      "pb_macro_pin_max_v": 0.00719,
+      "pb_recv_max_v": 0.02425,
       "por_low_at_1v": true,
       "por_release_ms": [
         35.229
@@ -271,14 +77,14 @@
       "pass_por_bypass_lt_0p2v": true,
       "pass_por_release": true,
       "pass_rst_and_island": true,
-      "pb_pad_max_v": 0.26579,
-      "pb_macro_pin_max_v": 0.01325,
-      "pb_recv_max_v": 0.04289,
+      "pb_pad_max_v": 0.26894,
+      "pb_macro_pin_max_v": 0.0099,
+      "pb_recv_max_v": 0.04233,
       "por_low_at_1v": true,
       "por_release_ms": [
-        46.31
+        46.291
       ],
-      "por_release_after_vdd90_ms": 46.218,
+      "por_release_after_vdd90_ms": 46.199,
       "por_reasserts": 0,
       "rst_n_max_before_60ms_v": 0.0,
       "rst_n_min_after_61ms_v": 3.15,
@@ -289,14 +95,14 @@
       "pass_por_bypass_lt_0p2v": true,
       "pass_por_release": true,
       "pass_rst_and_island": true,
-      "pb_pad_max_v": 0.21626,
-      "pb_macro_pin_max_v": 0.01045,
-      "pb_recv_max_v": 0.02998,
+      "pb_pad_max_v": 0.22434,
+      "pb_macro_pin_max_v": 0.00794,
+      "pb_recv_max_v": 0.02999,
       "por_low_at_1v": true,
       "por_release_ms": [
-        41.277
+        41.276
       ],
-      "por_release_after_vdd90_ms": 41.177,
+      "por_release_after_vdd90_ms": 41.176,
       "por_reasserts": 0,
       "rst_n_max_before_60ms_v": 0.0,
       "rst_n_min_after_61ms_v": 3.3,
@@ -307,8 +113,8 @@
       "pass_por_bypass_lt_0p2v": true,
       "pass_por_release": true,
       "pass_rst_and_island": true,
-      "pb_pad_max_v": 0.1837,
-      "pb_macro_pin_max_v": 0.00746,
+      "pb_pad_max_v": 0.16537,
+      "pb_macro_pin_max_v": 0.00822,
       "pb_recv_max_v": 0.03109,
       "por_low_at_1v": true,
       "por_release_ms": [
@@ -316,7 +122,7 @@
       ],
       "por_release_after_vdd90_ms": 35.116,
       "por_reasserts": 0,
-      "rst_n_max_before_60ms_v": 0.0,
+      "rst_n_max_before_60ms_v": 0.0001,
       "rst_n_min_after_61ms_v": 3.45,
       "island_en_max_v": 0.0
     },
@@ -326,13 +132,13 @@
       "pass_por_release": true,
       "pass_rst_and_island": true,
       "pb_pad_max_v": 0.25059,
-      "pb_macro_pin_max_v": 0.00978,
-      "pb_recv_max_v": 0.05922,
+      "pb_macro_pin_max_v": 0.01148,
+      "pb_recv_max_v": 0.05967,
       "por_low_at_1v": true,
       "por_release_ms": [
-        46.293
+        46.291
       ],
-      "por_release_after_vdd90_ms": 46.2,
+      "por_release_after_vdd90_ms": 46.191,
       "por_reasserts": 0,
       "rst_n_max_before_60ms_v": 0.0001,
       "rst_n_min_after_61ms_v": 3.15,
@@ -344,13 +150,13 @@
       "pass_por_release": true,
       "pass_rst_and_island": true,
       "pb_pad_max_v": 0.19944,
-      "pb_macro_pin_max_v": 0.00712,
+      "pb_macro_pin_max_v": 0.00837,
       "pb_recv_max_v": 0.03909,
       "por_low_at_1v": true,
       "por_release_ms": [
-        41.302
+        41.275
       ],
-      "por_release_after_vdd90_ms": 41.202,
+      "por_release_after_vdd90_ms": 41.175,
       "por_reasserts": 0,
       "rst_n_max_before_60ms_v": 0.0,
       "rst_n_min_after_61ms_v": 3.3,
@@ -426,7 +232,7 @@
     "pt_rf_ss": {
       "pass": true,
       "mode": "normal",
-      "rst_n_max_before_1p1ms_v": 0.0003,
+      "rst_n_max_before_1p1ms_v": 0.0001,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 0.0,
       "island_en_final_v": 0.0,
@@ -435,7 +241,7 @@
     "pt_rf_tt": {
       "pass": true,
       "mode": "normal",
-      "rst_n_max_before_1p1ms_v": 0.0002,
+      "rst_n_max_before_1p1ms_v": 0.0004,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 0.0,
       "island_en_final_v": 0.0,
@@ -444,7 +250,7 @@
     "pt_wired_ff": {
       "pass": true,
       "mode": "normal",
-      "rst_n_max_before_1p1ms_v": 0.0004,
+      "rst_n_max_before_1p1ms_v": 0.0003,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 0.0,
       "island_en_final_v": 0.0,
@@ -453,7 +259,7 @@
     "pt_wired_ss": {
       "pass": true,
       "mode": "normal",
-      "rst_n_max_before_1p1ms_v": 0.0002,
+      "rst_n_max_before_1p1ms_v": 0.0001,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 0.0,
       "island_en_final_v": 0.0,
@@ -482,7 +288,7 @@
     "pt_rf_ss": {
       "pass": true,
       "mode": "hazard",
-      "rst_n_max_before_1p1ms_v": 3.1505,
+      "rst_n_max_before_1p1ms_v": 3.1504,
       "island_en_max_before_1p1ms_v": 3.1667,
       "rst_n_after_1p5ms_v": 3.15,
       "island_en_final_v": 0.0,
@@ -529,7 +335,7 @@
     "pt_rf_ff": {
       "pass": true,
       "mode": "safe_byp",
-      "rst_n_max_before_1p1ms_v": 0.0003,
+      "rst_n_max_before_1p1ms_v": 0.0001,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 3.45,
       "island_en_final_v": 0.0,
@@ -538,7 +344,7 @@
     "pt_rf_ss": {
       "pass": true,
       "mode": "safe_byp",
-      "rst_n_max_before_1p1ms_v": 0.0002,
+      "rst_n_max_before_1p1ms_v": 0.0001,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 3.15,
       "island_en_final_v": 0.0,
@@ -547,7 +353,7 @@
     "pt_rf_tt": {
       "pass": true,
       "mode": "safe_byp",
-      "rst_n_max_before_1p1ms_v": 0.0002,
+      "rst_n_max_before_1p1ms_v": 0.0004,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 3.3,
       "island_en_final_v": 0.0,
@@ -556,7 +362,7 @@
     "pt_wired_ff": {
       "pass": true,
       "mode": "safe_byp",
-      "rst_n_max_before_1p1ms_v": 0.0004,
+      "rst_n_max_before_1p1ms_v": 0.0003,
       "island_en_max_before_1p1ms_v": 0.0,
       "rst_n_after_1p5ms_v": 3.45,
       "island_en_final_v": 0.0,
@@ -729,12 +535,12 @@
       "pass_rst_and_island": true,
       "pb_pad_max_v": 3.27733,
       "pb_macro_pin_max_v": 3.3,
-      "pb_recv_max_v": 3.3,
+      "pb_recv_max_v": 3.30063,
       "por_low_at_1v": true,
       "por_release_ms": [
-        41.286
+        41.275
       ],
-      "por_release_after_vdd90_ms": 41.186,
+      "por_release_after_vdd90_ms": 41.175,
       "por_reasserts": 0,
       "rst_n_max_before_60ms_v": 0.0,
       "rst_n_min_after_61ms_v": 3.3,
@@ -771,8 +577,8 @@
       "pass_por_release": false,
       "pass_rst_and_island": false,
       "pb_pad_max_v": 0.20064,
-      "pb_macro_pin_max_v": 0.00777,
-      "pb_recv_max_v": 0.04509,
+      "pb_macro_pin_max_v": 0.0091,
+      "pb_recv_max_v": 0.04507,
       "por_low_at_1v": true,
       "por_release_ms": [],
       "por_release_after_vdd90_ms": null,
@@ -786,273 +592,273 @@
   "sim_status": {
     "int34_drive_rf_ss": {
       "ok": true,
-      "seconds": 5.72,
+      "seconds": 4.96,
       "kind": "int34_drive",
       "chip": "rf",
       "corner": "ss"
     },
     "int34_float_rf_ss": {
       "ok": true,
-      "seconds": 18.35,
+      "seconds": 24.64,
       "kind": "int34_float",
       "chip": "rf",
       "corner": "ss"
     },
     "pwr13_normal_rf_ss": {
       "ok": true,
-      "seconds": 41.81,
+      "seconds": 45.12,
       "kind": "pwr13_normal",
       "chip": "rf",
       "corner": "ss"
     },
     "pwr13_hazard_rf_ss": {
       "ok": true,
-      "seconds": 39.08,
+      "seconds": 41.37,
       "kind": "pwr13_hazard",
       "chip": "rf",
       "corner": "ss"
     },
     "pwr13_safe_byp_rf_ss": {
       "ok": true,
-      "seconds": 37.09,
+      "seconds": 45.34,
       "kind": "pwr13_safe_byp",
       "chip": "rf",
       "corner": "ss"
     },
     "spi_e2e_rf_ss": {
       "ok": true,
-      "seconds": 28.75,
+      "seconds": 31.73,
       "kind": "spi_e2e",
       "chip": "rf",
       "corner": "ss"
     },
     "int34_drive_rf_tt": {
       "ok": true,
-      "seconds": 3.78,
+      "seconds": 4.03,
       "kind": "int34_drive",
       "chip": "rf",
       "corner": "tt"
     },
     "int34_float_rf_tt": {
       "ok": true,
-      "seconds": 17.94,
+      "seconds": 21.74,
       "kind": "int34_float",
       "chip": "rf",
       "corner": "tt"
     },
     "pwr13_normal_rf_tt": {
       "ok": true,
-      "seconds": 40.2,
+      "seconds": 41.52,
       "kind": "pwr13_normal",
       "chip": "rf",
       "corner": "tt"
     },
     "pwr13_hazard_rf_tt": {
       "ok": true,
-      "seconds": 32.82,
+      "seconds": 31.33,
       "kind": "pwr13_hazard",
       "chip": "rf",
       "corner": "tt"
     },
     "spi_e2e_rf_tt": {
       "ok": true,
-      "seconds": 27.67,
+      "seconds": 30.14,
       "kind": "spi_e2e",
       "chip": "rf",
       "corner": "tt"
     },
     "pwr13_safe_byp_rf_tt": {
       "ok": true,
-      "seconds": 39.96,
+      "seconds": 44.03,
       "kind": "pwr13_safe_byp",
       "chip": "rf",
       "corner": "tt"
     },
     "int34_drive_rf_ff": {
       "ok": true,
-      "seconds": 4.4,
+      "seconds": 4.59,
       "kind": "int34_drive",
       "chip": "rf",
       "corner": "ff"
     },
     "int34_float_rf_ff": {
       "ok": true,
-      "seconds": 18.33,
+      "seconds": 18.62,
       "kind": "int34_float",
       "chip": "rf",
       "corner": "ff"
     },
     "pwr13_normal_rf_ff": {
       "ok": true,
-      "seconds": 26.76,
+      "seconds": 33.36,
       "kind": "pwr13_normal",
       "chip": "rf",
       "corner": "ff"
     },
     "pwr13_hazard_rf_ff": {
       "ok": true,
-      "seconds": 25.76,
+      "seconds": 30.92,
       "kind": "pwr13_hazard",
       "chip": "rf",
       "corner": "ff"
     },
     "pwr13_safe_byp_rf_ff": {
       "ok": true,
-      "seconds": 27.79,
+      "seconds": 33.74,
       "kind": "pwr13_safe_byp",
       "chip": "rf",
       "corner": "ff"
     },
     "spi_e2e_rf_ff": {
       "ok": true,
-      "seconds": 27.14,
+      "seconds": 31.08,
       "kind": "spi_e2e",
       "chip": "rf",
       "corner": "ff"
     },
     "int34_drive_wired_ss": {
       "ok": true,
-      "seconds": 4.64,
+      "seconds": 4.41,
       "kind": "int34_drive",
       "chip": "wired",
       "corner": "ss"
     },
     "int34_float_wired_ss": {
       "ok": true,
-      "seconds": 20.2,
+      "seconds": 21.65,
       "kind": "int34_float",
       "chip": "wired",
       "corner": "ss"
     },
     "pwr13_normal_wired_ss": {
       "ok": true,
-      "seconds": 35.68,
+      "seconds": 42.79,
       "kind": "pwr13_normal",
       "chip": "wired",
       "corner": "ss"
     },
     "pwr13_hazard_wired_ss": {
       "ok": true,
-      "seconds": 35.11,
+      "seconds": 39.01,
       "kind": "pwr13_hazard",
-      "chip": "wired",
-      "corner": "ss"
-    },
-    "spi_e2e_wired_ss": {
-      "ok": true,
-      "seconds": 27.37,
-      "kind": "spi_e2e",
       "chip": "wired",
       "corner": "ss"
     },
     "pwr13_safe_byp_wired_ss": {
       "ok": true,
-      "seconds": 39.1,
+      "seconds": 42.03,
       "kind": "pwr13_safe_byp",
+      "chip": "wired",
+      "corner": "ss"
+    },
+    "spi_e2e_wired_ss": {
+      "ok": true,
+      "seconds": 30.94,
+      "kind": "spi_e2e",
       "chip": "wired",
       "corner": "ss"
     },
     "int34_drive_wired_tt": {
       "ok": true,
-      "seconds": 4.22,
+      "seconds": 5.07,
       "kind": "int34_drive",
       "chip": "wired",
       "corner": "tt"
     },
     "int34_float_wired_tt": {
       "ok": true,
-      "seconds": 17.2,
+      "seconds": 21.13,
       "kind": "int34_float",
       "chip": "wired",
       "corner": "tt"
     },
     "pwr13_normal_wired_tt": {
       "ok": true,
-      "seconds": 34.52,
+      "seconds": 35.13,
       "kind": "pwr13_normal",
       "chip": "wired",
       "corner": "tt"
     },
     "pwr13_hazard_wired_tt": {
       "ok": true,
-      "seconds": 36.6,
+      "seconds": 43.4,
       "kind": "pwr13_hazard",
       "chip": "wired",
       "corner": "tt"
     },
     "pwr13_safe_byp_wired_tt": {
       "ok": true,
-      "seconds": 35.81,
+      "seconds": 37.94,
       "kind": "pwr13_safe_byp",
       "chip": "wired",
       "corner": "tt"
     },
     "spi_e2e_wired_tt": {
       "ok": true,
-      "seconds": 27.09,
+      "seconds": 30.17,
       "kind": "spi_e2e",
       "chip": "wired",
       "corner": "tt"
     },
     "int34_drive_wired_ff": {
       "ok": true,
-      "seconds": 4.26,
+      "seconds": 5.06,
       "kind": "int34_drive",
       "chip": "wired",
       "corner": "ff"
     },
     "int34_float_wired_ff": {
       "ok": true,
-      "seconds": 19.62,
+      "seconds": 22.11,
       "kind": "int34_float",
       "chip": "wired",
       "corner": "ff"
     },
     "pwr13_normal_wired_ff": {
       "ok": true,
-      "seconds": 30.62,
+      "seconds": 33.05,
       "kind": "pwr13_normal",
       "chip": "wired",
       "corner": "ff"
     },
     "pwr13_hazard_wired_ff": {
       "ok": true,
-      "seconds": 29.42,
+      "seconds": 32.79,
       "kind": "pwr13_hazard",
-      "chip": "wired",
-      "corner": "ff"
-    },
-    "pwr13_safe_byp_wired_ff": {
-      "ok": true,
-      "seconds": 30.52,
-      "kind": "pwr13_safe_byp",
       "chip": "wired",
       "corner": "ff"
     },
     "spi_e2e_wired_ff": {
       "ok": true,
-      "seconds": 27.72,
+      "seconds": 30.94,
       "kind": "spi_e2e",
       "chip": "wired",
       "corner": "ff"
     },
-    "neg_int34_open_pd_rf_tt": {
+    "pwr13_safe_byp_wired_ff": {
       "ok": true,
-      "seconds": 16.97,
-      "kind": "neg_int34_open_pd",
-      "chip": "rf",
-      "corner": "tt"
+      "seconds": 34.57,
+      "kind": "pwr13_safe_byp",
+      "chip": "wired",
+      "corner": "ff"
     },
     "neg_por_stuck_wired_tt": {
       "ok": true,
-      "seconds": 20.06,
+      "seconds": 19.24,
       "kind": "neg_por_stuck",
       "chip": "wired",
       "corner": "tt"
     },
+    "neg_int34_open_pd_rf_tt": {
+      "ok": true,
+      "seconds": 20.89,
+      "kind": "neg_int34_open_pd",
+      "chip": "rf",
+      "corner": "tt"
+    },
     "neg_miso_broken_rf_tt": {
       "ok": true,
-      "seconds": 26.66,
+      "seconds": 25.96,
       "kind": "neg_miso_broken",
       "chip": "rf",
       "corner": "tt"

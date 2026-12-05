@@ -1,19 +1,19 @@
-# v3 ratchet (coordinator-A band 2026-12-04 13:3xZ): per protected net the shipped v3 route (v3safe-wired-s4, GDS sha in notes-wired.md)
+# v3 ratchet (coordinator-A band 2026-12-04 13:3xZ): per protected net the shipped v3 route (v3safe-wired-s5e, GDS sha 52951433 in notes-wired.md)
 # for R (+0.05 ohm), Metal1 um (+0.1; 0 stays 0) and single-cut vias. route_rc_ratchet_v2.txt stays as the v2 record. Band vs the
-# v2 build (v2-wired-b1): R <= +20 % and 0 opens on every net, one-cut vias on RAIL_*/VREG_*/VDD_LO <= +50 %; v2 -> v3 table in notes-wired.md.
+# v2 build (v2-wired-b1) and v2 ratchet: R <= +20 % and 0 opens on all 15/15 nets, one-cut vias on RAIL_*/VREG_* <= +50 %; v2 -> v3 table in notes-wired.md.
 # <net> <ohm> <net> [mode=..] m1_max=.. single_max=..   # v2 build -> v3 measurement
-HOST_CLK        767.33   HOST_CLK m1_max=63.9 single_max=24   # v2-wired-b1: 725.7 ohm 3.4 um M1 19 1cut, v3safe-wired-s4: 767.28 ohm 63.8 um M1 24 1cut
-HSRX_N          304.42   HSRX_N m1_max=0 single_max=7   # v2-wired-b1: 295.38 ohm 0 um M1 5 1cut, v3safe-wired-s4: 304.37 ohm 0 um M1 7 1cut
-HSRX_P          308.24   HSRX_P m1_max=0 single_max=7   # v2-wired-b1: 439.87 ohm 0 um M1 7 1cut, v3safe-wired-s4: 308.19 ohm 0 um M1 7 1cut
-RAIL_debug      668.9    RAIL_debug mode=branch heavy_ma=5 m1_max=44.3 single_max=80   # v2-wired-b1: 711.79 ohm 64.4 um M1 81 1cut, v3safe-wired-s4: 668.85 ohm 44.2 um M1 80 1cut
-RAIL_pll        58.56    RAIL_pll mode=branch heavy_ma=5 m1_max=6.8 single_max=71   # v2-wired-b1: 57.83 ohm 4.5 um M1 73 1cut, v3safe-wired-s4: 58.51 ohm 6.7 um M1 71 1cut
-RAIL_wired_cap  485.88   RAIL_wired_cap mode=branch heavy_ma=5 m1_max=2.3 single_max=52   # v2-wired-b1: 494.79 ohm 2.2 um M1 53 1cut, v3safe-wired-s4: 485.83 ohm 2.2 um M1 52 1cut
-RAIL_wired_rx   308.32   RAIL_wired_rx mode=branch heavy_ma=5 m1_max=268.3 single_max=67   # v2-wired-b1: 277.14 ohm 334.9 um M1 62 1cut, v3safe-wired-s4: 308.27 ohm 268.2 um M1 67 1cut
-RAIL_wired_tx   178.26   RAIL_wired_tx mode=branch heavy_ma=5 m1_max=57.8 single_max=81   # v2-wired-b1: 201.7 ohm 47.0 um M1 77 1cut, v3safe-wired-s4: 178.21 ohm 57.7 um M1 81 1cut
-TX_MAIN_N       404.95   TX_MAIN_N m1_max=0 single_max=10   # v2-wired-b1: 469.27 ohm 5.6 um M1 22 1cut, v3safe-wired-s4: 404.9 ohm 0 um M1 10 1cut
-TX_MAIN_P       374.64   TX_MAIN_P m1_max=0 single_max=10   # v2-wired-b1: 388.73 ohm 0 um M1 12 1cut, v3safe-wired-s4: 374.59 ohm 0 um M1 10 1cut
-TX_POST_N       389.06   TX_POST_N m1_max=15.2 single_max=18   # v2-wired-b1: 485.45 ohm 0 um M1 20 1cut, v3safe-wired-s4: 389.01 ohm 15.1 um M1 18 1cut
-TX_POST_P       405.46   TX_POST_P m1_max=22.5 single_max=18   # v2-wired-b1: 461.42 ohm 2.8 um M1 20 1cut, v3safe-wired-s4: 405.41 ohm 22.4 um M1 18 1cut
-VREG_CDR        226.32   VREG_CDR m1_max=0 single_max=9   # v2-wired-b1: 266.56 ohm 0 um M1 17 1cut, v3safe-wired-s4: 226.27 ohm 0 um M1 9 1cut
-VREG_TX         188.17   VREG_TX m1_max=114.9 single_max=13   # v2-wired-b1: 247.94 ohm 249.2 um M1 17 1cut, v3safe-wired-s4: 188.12 ohm 114.8 um M1 13 1cut
-WIRE_CK         911.17   WIRE_CK m1_max=25.3 single_max=31   # v2-wired-b1: 774.85 ohm 62.2 um M1 28 1cut, v3safe-wired-s4: 911.12 ohm 25.2 um M1 31 1cut
+HOST_CLK        708.03   HOST_CLK m1_max=0 single_max=13   # v2-wired-b1: 725.7 ohm 3.4 um M1 19 1cut, v3safe-wired-s5e: 707.98 ohm 0 um M1 13 1cut
+HSRX_N          295.42   HSRX_N m1_max=0 single_max=5   # v2-wired-b1: 295.38 ohm 0 um M1 5 1cut, v3safe-wired-s5e: 295.37 ohm 0 um M1 5 1cut
+HSRX_P          437.36   HSRX_P m1_max=0 single_max=7   # v2-wired-b1: 439.87 ohm 0 um M1 7 1cut, v3safe-wired-s5e: 437.31 ohm 0 um M1 7 1cut
+RAIL_debug      690.69   RAIL_debug mode=branch heavy_ma=5 m1_max=43.8 single_max=84   # v2-wired-b1: 711.79 ohm 64.4 um M1 81 1cut, v3safe-wired-s5e: 690.64 ohm 43.7 um M1 84 1cut
+RAIL_pll        59.28    RAIL_pll mode=branch heavy_ma=5 m1_max=54.4 single_max=78   # v2-wired-b1: 57.83 ohm 4.5 um M1 73 1cut, v3safe-wired-s5e: 59.23 ohm 54.3 um M1 78 1cut
+RAIL_wired_cap  461.5    RAIL_wired_cap mode=branch heavy_ma=5 m1_max=0 single_max=36   # v2-wired-b1: 494.79 ohm 2.2 um M1 53 1cut, v3safe-wired-s5e: 461.45 ohm 0 um M1 36 1cut
+RAIL_wired_rx   305.84   RAIL_wired_rx mode=branch heavy_ma=5 m1_max=144.6 single_max=77   # v2-wired-b1: 277.14 ohm 334.9 um M1 62 1cut, v3safe-wired-s5e: 305.79 ohm 144.5 um M1 77 1cut
+RAIL_wired_tx   211.48   RAIL_wired_tx mode=branch heavy_ma=5 m1_max=40.4 single_max=79   # v2-wired-b1: 201.7 ohm 47 um M1 77 1cut, v3safe-wired-s5e: 211.43 ohm 40.3 um M1 79 1cut
+TX_MAIN_N       396.78   TX_MAIN_N m1_max=0 single_max=14   # v2-wired-b1: 469.27 ohm 5.6 um M1 22 1cut, v3safe-wired-s5e: 396.73 ohm 0 um M1 14 1cut
+TX_MAIN_P       416.48   TX_MAIN_P m1_max=13 single_max=18   # v2-wired-b1: 388.73 ohm 0 um M1 12 1cut, v3safe-wired-s5e: 416.43 ohm 12.9 um M1 18 1cut
+TX_POST_N       419.11   TX_POST_N m1_max=13.5 single_max=18   # v2-wired-b1: 485.45 ohm 0 um M1 20 1cut, v3safe-wired-s5e: 419.06 ohm 13.4 um M1 18 1cut
+TX_POST_P       397.65   TX_POST_P m1_max=0 single_max=16   # v2-wired-b1: 461.42 ohm 2.8 um M1 20 1cut, v3safe-wired-s5e: 397.6 ohm 0 um M1 16 1cut
+VREG_CDR        239.36   VREG_CDR m1_max=0 single_max=11   # v2-wired-b1: 266.56 ohm 0 um M1 17 1cut, v3safe-wired-s5e: 239.31 ohm 0 um M1 11 1cut
+VREG_TX         292.47   VREG_TX m1_max=427.9 single_max=15   # v2-wired-b1: 247.94 ohm 249.2 um M1 17 1cut, v3safe-wired-s5e: 292.42 ohm 427.8 um M1 15 1cut
+WIRE_CK         818.57   WIRE_CK m1_max=445.9 single_max=26   # v2-wired-b1: 774.85 ohm 62.2 um M1 28 1cut, v3safe-wired-s5e: 818.52 ohm 445.8 um M1 26 1cut

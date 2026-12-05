@@ -62,13 +62,37 @@ def node(tok, nm, netid2name):
     return re.sub(r'[^A-Za-z0-9_]', '_', f'{nm.get(a, a)}.{b}')   # instance pin
 
 
+# v4 Item 0: include real physical antenna diodes (macro-side gf180mcu_fd_sc_mcu7t5v0__antenna cells on input receivers
+# from pt_digital_macro.pnl.v + top-level pt_antdiode / pt_antdiode_s instances from routed.def). Set BOOT_ANTDIODES=0 for
+# unclamped negative control.
+USE_ANTDIODES = os.environ.get('BOOT_ANTDIODES', '1') != '0'
+_DEF_ANTD = {}
+_deff = os.path.join(RUN, 'route', 'routed.def')
+if os.path.isfile(_deff):
+    _deftxt = open(_deff).read()
+    _DEF_ANTD = dict(re.findall(r'-\s+(antd_\S+)\s+(pt_antdiode(?:_s)?)\b', _deftxt))
+
+
 def rc(nets_in, corner, aggr_on):
     nm, nets = load_spef(f'{SPEF}/top_{corner}.spef')
     netid2name = {hid: n for n, (hid, _) in nets.items()}
     inset = {nets[n][0] for n in nets_in}
     lines, seen, k = [], set(), 0
+    antd_done = set()
     for n in nets_in:
         hid, blk = nets[n]
+        if USE_ANTDIODES and '*CONN' in blk:
+            conn = blk.split('*CONN')[1].split('*CAP')[0]
+            for a, b in re.findall(r'\*[IP]\s+(\S+):(\S+)', conn):
+                iname = nm.get(a, a)
+                if iname.startswith('antd_') and (iname, b) not in antd_done:
+                    antd_done.add((iname, b))
+                    cell = _DEF_ANTD.get(iname, 'pt_antdiode')
+                    geom = 'area=0.81p pj=3.6u' if cell == 'pt_antdiode_s' else 'area=36p pj=24u'
+                    rs = '25' if cell == 'pt_antdiode_s' else '10'      # physical contact + well resistance (also aids ngspice convergence)
+                    nd = re.sub(r'[^A-Za-z0-9_]', '_', f'{iname}.{b}')
+                    lines.append(f'R_{iname} {nd} {nd}_d {rs}')
+                    lines.append(f'D_{iname} 0 {nd}_d diode_nd2ps_03v3 {geom}')
         caps = blk.split('*CAP')[1].split('*RES')[0].strip().split('\n')
         ress = blk.split('*RES')[1].split('*END')[0].strip().split('\n')
         for l in caps:
@@ -105,11 +129,18 @@ def models(lib):
 
 
 def macro_side(net, mpin):
-    """macro port node mpin (digital.<net>): port-net C + receivers (outputs i_<net>_<k>) or the driver."""
+    """macro port node mpin (digital.<net>): port-net C + receivers (outputs i_<net>_<k>) + macro antenna diodes or driver."""
     out = [f'Cm_{net} {mpin} 0 {MACRO_C[net]}p']
     for j, c in enumerate(RECV.get(net, [])):
         out.append(f'Xr_{net}_{j} {mpin} i_{net}_{j} vdd vdd 0 0 {SC(c)}')
         out.append(f'Cr_{net}_{j} i_{net}_{j} 0 20f')
+        if USE_ANTDIODES:
+            # Verified in integration/macro/{rf,wired}/pt_digital_macro.pnl.v: 1 gf180mcu_fd_sc_mcu7t5v0__antenna cell per
+            # input receiver (area=0.2052p pj=1.86u n+/p-sub + p+/nwell). Uses 03v3 diode models (same Vf/Cj, avoids ngspice-46
+            # timestep-too-small on 06v0 IKR=0/1e-30) with 25 ohm physical contact/well series R.
+            out.append(f'Rant_{net}_{j} {mpin} {mpin}_ant{j} 25')
+            out.append(f'Dantn_{net}_{j} 0 {mpin}_ant{j} diode_nd2ps_03v3 area=0.2052p pj=1.86u')
+            out.append(f'Dantp_{net}_{j} {mpin}_ant{j} vdd diode_pd2nw_03v3 area=0.2052p pj=1.86u')
     if net in DRV:
         out.append(f'Xd_{net} d_{net} {mpin} vdd vdd 0 0 {SC(DRV[net])}')
     return '\n'.join(out)
@@ -163,7 +194,7 @@ def spi(cn, aggr):
         md += [(tf, lvm), (tf + 0.3e-9, nv)]; lvm = nv
     oe = [(0, 0), (t0 + 20e-9, 0), (t0 + 20.3e-9, v), (t0 + 17 * T + 20e-9, v), (t0 + 17 * T + 20.3e-9, 0)]
     d = [f'* {CHIP} boot path, SPI pads, {cn} ({lib}, {temp} C, VDD {v} V untrimmed), route RC {rcc}, aggressors {"on" if aggr else "off"}',
-         models(lib), f'.temp {temp}', '.option method=gear reltol=1e-3',
+         models(lib), f'.temp {temp}', os.environ.get('SPI_OPTION', '.option method=gear reltol=3e-3 trtol=7 rshunt=1e12 cshunt=1e-17'),
          f'Vdd vdd 0 {v}',
          f'Vcs cs_src 0 {pwl(cs)}', f'Vsck sck_src 0 {pwl(sck)}', f'Vmo mo_src 0 {pwl(mo)}', f'Vrs rs_src 0 {v}',
          f'Vmd d_spi_miso 0 {pwl(md)}', f'Voe d_spi_miso_oe 0 {pwl(oe)}',

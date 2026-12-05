@@ -251,6 +251,12 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 # macro) with the SPI inputs as a minimum-pitch bundle (cs_n/sclk 1525 um, sclk/mosi 2209 um parallel at 0.28 um)
 SPC2_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_mosi', 'spi_miso')}
 ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
+# Metal4-only router blockages (die um): WRX_EW[17] (v3 wired s5c/s5d, 5 x ANT.16_ii_ANT.4 ratio 985.4, DIODES_AREA=0)
+# already had its 6 x 6 um diode antd_135 at (1949.75, 2986.57), but OpenROAD hopped onto Metal4 for 3.36 um at
+# (1887.20, 2990.96)-(1887.20, 2994.32) between the Metal3 trunk and antd_135, disconnecting the diode at the Metal3
+# etch stage (WRX_EW[15/16/18/19] all reached their diodes on Metal2/Metal3 with Via3=1). Blocking Metal4 in this
+# 12 um strip (0 Metal4 pins inside) keeps WRX_EW[17] on Metal2/Metal3 to antd_135 without changing placement.
+ROUTE_BLOCKS_M4 = {'wired': [(1830.0, 2986.0, 1956.0, 2998.0)]}
 # CHAR_RP_SMP carries no diode (INT-42, v2; BIAS_rfdriver got one in v3, see ANT_DIODE['rf']): a 36 um2 junction on a characterisation sample node and on a bias
 # node is a leakage / capacitance error; route.tcl's jumper-only antenna repair protects them
 # plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck

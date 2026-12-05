@@ -1614,6 +1614,7 @@ if _pr is not None and _prt is not None:
             _b = _t.bbox(); blk.append(('ring_fill', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))
 blk += [(f'route_block_{i_}', list(r_), ML) for i_, r_ in enumerate(C.ROUTE_BLOCKS.get(CHIP, []))]      # common.ROUTE_BLOCKS
 blk += [(f'route_block_m2_{i_}', list(r_), ['Metal2']) for i_, r_ in enumerate(C.ROUTE_BLOCKS_M2.get(CHIP, []))]      # common.ROUTE_BLOCKS_M2
+blk += [(f'route_block_m4_{i_}', list(r_), ['Metal4']) for i_, r_ in enumerate(C.ROUTE_BLOCKS_M4.get(CHIP, []))]      # common.ROUTE_BLOCKS_M4
 for _p in PAD_OPEN.each():      # pad openings: no router metal or via under them on any layer (CUP.1a)
     for _t in _p.decompose_trapezoids(1):
         _b = _t.bbox(); blk.append(('pad_open', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))

@@ -71,3 +71,37 @@
 | `VREG_CDR` | 419.7 → 307.0 | -26.9 % | -26.9 % (419.76) | 21.3 → 7.8 | 47 → 23 | in band |
 | `VREG_TX` | 158.4 → 108.7 | -31.4 % | -31.4 % (158.46) | 163.5 → 15.1 | 13 → 13 | in band |
 | `WIRE_CK` | 771.4 → 753.7 | -2.3 % | -7.5 % (814.97) | 0 → 0 | 29 → 28 | in band |
+
+Track 3 trunk straps (v3.1 candidate, not yet released): judged against `route_rc_ratchet_v2.txt` with the agreed band (R ≤ +20 %, 0 opens, rail one-cut vias ≤ +50 %); LVS by name 0 findings, check_conn PASS, chip_antenna 0, route gate 0 pdn shorts, 0 DRT shorts. `route_rc_ratchet_v3_1.txt` records this build. HOST_CLK on pt_rf reads R = inf in route_rc_gate on both v3 and v3.1 (gate artefact; LVS by name connects it).
+
+#### `rf` v3 → v3.1 strapped protected-net route comparison (`v3rel-rf-s8` `0d9d0099` → `st2-rf-d` `ec16ae4d`)
+
+| net | R v3 → v3.1 (Ω) | ΔR vs v3 | ΔR vs v2 ratchet limit | Metal1 µm | 1-cut vias | band (v2 ratchet) |
+|---|---|---|---|---|---|---|
+| `HOST_CLK` | inf → inf | n/a | n/a (1729.98) | 119.8 → 37.0 | 52 → 51 | in band (R = inf is the route_rc_gate artefact; LVS by name connects the net) |
+| `LNA_SRC_N` | 107.5 → 108.6 | +1.0 % | -0.8 % (109.51) | 0 → 0 | 4 → 4 | in band |
+| `LNA_SRC_P` | 235.8 → 218.0 | -7.5 % | -16.3 % (260.33) | 1.7 → 0 | 8 → 8 | in band |
+| `LNA_TAIL` | 211.1 → 223.6 | +5.9 % | +0.4 % (222.65) | 0 → 0 | 8 → 10 | in band |
+| `LNA_TANK_N` | 83.0 → 75.0 | -9.7 % | -2.3 % (76.73) | 0 → 0 | 4 → 2 | in band |
+| `LNA_TANK_P` | 318.4 → 330.3 | +3.7 % | +11.0 % (297.45) | 0 → 0 | 8 → 10 | in band |
+| `LNA_VTK` | 354.6 → 373.7 | +5.4 % | +6.3 % (351.4) | 0 → 0 | 5 → 9 | in band |
+| `LO_IN` | 897.4 → 727.2 | -19.0 % | -16.9 % (875.03) | 66.6 → 6.2 | 54 → 27 | in band |
+| `LO_IP` | 948.1 → 853.7 | -10.0 % | -7.8 % (925.51) | 211.7 → 282.8 | 53 → 43 | in band |
+| `LO_QN` | 968.0 → 769.0 | -20.6 % | -24.8 % (1022.04) | 531.4 → 18.5 | 49 → 31 | in band |
+| `LO_QP` | 1151.6 → 1046.1 | -9.2 % | -6.4 % (1118.11) | 874.7 → 992.9 | 64 → 34 | in band |
+| `RAIL_conv` | 864.5 → 690.8 | -20.1 % | -29.0 % (973.19) | 1045.5 → 180.9 | 99 → 90 | in band |
+| `RAIL_debug` | 1181.1 → 1214.4 | +2.8 % | +0.8 % (1204.66) | 381.9 → 415.5 | 92 → 97 | in band |
+| `RAIL_lo` | 411.9 → 12.7 | -96.9 % | -97.0 % (422.05) | 286.7 → 8.4 | 26 → 20 | in band |
+| `RAIL_lod` | 399.6 → 65.7 | -83.6 % | -78.2 % (301.56) | 179.8 → 0 | 45 → 19 | in band |
+| `RAIL_pll` | 191.9 → 3.5 | -98.2 % | -98.6 % (244.58) | 548.2 → 7.8 | 68 → 69 | in band |
+| `RAIL_rf_rx` | 282.0 → 264.9 | -6.0 % | -7.5 % (286.45) | 462.6 → 601.4 | 47 → 44 | in band |
+| `RAIL_rf_tx` | 256.9 → 167.7 | -34.7 % | -61.5 % (435.98) | 96.3 → 159.6 | 35 → 46 | in band |
+| `RF_RX_N` | 374.3 → 390.1 | +4.2 % | +1.1 % (385.67) | 0 → 3.9 | 8 → 10 | in band |
+| `RF_RX_P` | 387.1 → 379.3 | -2.0 % | +0.3 % (378.37) | 0 → 0 | 8 → 8 | in band |
+| `RF_TX_N` | 224.7 → 7.8 | -96.6 % | -97.3 % (283.8) | 18.5 → 0 | 14 → 0 | in band |
+| `RF_TX_P` | 245.3 → 4.4 | -98.2 % | -98.2 % (244.86) | 290.1 → 0 | 8 → 0 | in band |
+| `VDD_LO` | 6.8 → 2.3 | -66.2 % | -60.9 % (5.85) | 0 → 72.2 | 21 → 22 | in band |
+| `VREF_CONV` | 1460.3 → 1214.4 | -16.8 % | -15.4 % (1435.46) | 432.9 → 23.5 | 72 → 58 | in band |
+| `VREG_CDR` | 307.0 → 16.1 | -94.7 % | -96.2 % (419.76) | 7.8 → 0 | 23 → 0 | in band |
+| `VREG_TX` | 108.7 → 6.7 | -93.8 % | -95.8 % (158.46) | 15.1 → 0 | 13 → 0 | in band |
+| `WIRE_CK` | 753.7 → 723.4 | -4.0 % | -11.2 % (814.97) | 0 → 0 | 28 → 20 | in band |

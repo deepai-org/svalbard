@@ -1,0 +1,31 @@
+# v3.1 ratchet (track 3 trunk straps, PDN-18): per protected net the v3.1 build (st2-rf-d, GDS sha256 ec16ae4d0943ce49a6f38b3ece8997fcbaea25b7addfbfada192ccdcdcfe3f91) for R (+0.05 ohm; R = inf: v2 limit kept);
+# Metal1 um (+0.1; 0 stays 0) and single-cut vias from the v3.1 build. Band (coordinator 2026-12-05): v2 ratchet, R <= +20 %, 0 opens,
+# rail one-cut vias <= +50 %. route_rc_ratchet_v3.txt stays the record of shipped v3.
+# <net> <ohm> <net> [mode=..] m1_max=.. single_max=..
+HOST_CLK        1729.98  HOST_CLK m1_max=37.1 single_max=51   # v2 limit 1729.98, st2-rf-d: inf ohm 37.0 um M1 51 1cut
+LNA_SRC_N       108.66   LNA_SRC_N m1_max=0 single_max=4   # v2 limit 109.51, st2-rf-d: 108.6 ohm 0 um M1 4 1cut
+LNA_SRC_P       218.07   LNA_SRC_P m1_max=0 single_max=8   # v2 limit 260.33, st2-rf-d: 218.0 ohm 0 um M1 8 1cut
+LNA_TAIL        223.6    LNA_TAIL m1_max=0 single_max=10   # v2 limit 222.65, st2-rf-d: 223.6 ohm 0 um M1 10 1cut
+LNA_TANK_N      75.03    LNA_TANK_N m1_max=0 single_max=2   # v2 limit 76.73, st2-rf-d: 75.0 ohm 0 um M1 2 1cut
+LNA_TANK_P      330.34   LNA_TANK_P m1_max=0 single_max=10   # v2 limit 297.45, st2-rf-d: 330.3 ohm 0 um M1 10 1cut
+LNA_VTK         373.72   LNA_VTK m1_max=0 single_max=9   # v2 limit 351.4, st2-rf-d: 373.7 ohm 0 um M1 9 1cut
+LO_IN           727.22   LO_IN m1_max=6.3 single_max=27   # v2 limit 875.03, st2-rf-d: 727.2 ohm 6.2 um M1 27 1cut
+LO_IP           853.72   LO_IP m1_max=282.9 single_max=43   # v2 limit 925.51, st2-rf-d: 853.7 ohm 282.8 um M1 43 1cut
+LO_QN           769.0    LO_QN m1_max=18.6 single_max=31   # v2 limit 1022.04, st2-rf-d: 769.0 ohm 18.5 um M1 31 1cut
+LO_QP           1046.12  LO_QP m1_max=993.0 single_max=34   # v2 limit 1118.11, st2-rf-d: 1046.1 ohm 992.9 um M1 34 1cut
+RAIL_conv       690.87   RAIL_conv mode=branch heavy_ma=5 m1_max=181.0 single_max=90   # v2 limit 973.19, st2-rf-d: 690.8 ohm 180.9 um M1 90 1cut
+RAIL_debug      1214.46  RAIL_debug mode=branch heavy_ma=5 m1_max=415.6 single_max=97   # v2 limit 1204.66, st2-rf-d: 1214.4 ohm 415.5 um M1 97 1cut
+RAIL_lo         12.74    RAIL_lo mode=branch heavy_ma=5 m1_max=8.5 single_max=20   # v2 limit 422.05, st2-rf-d: 12.7 ohm 8.4 um M1 20 1cut
+RAIL_lod        65.73    RAIL_lod mode=branch heavy_ma=5 m1_max=0 single_max=19   # v2 limit 301.56, st2-rf-d: 65.7 ohm 0 um M1 19 1cut
+RAIL_pll        3.55     RAIL_pll mode=branch heavy_ma=5 m1_max=7.9 single_max=69   # v2 limit 244.58, st2-rf-d: 3.5 ohm 7.8 um M1 69 1cut
+RAIL_rf_rx      264.99   RAIL_rf_rx mode=branch heavy_ma=5 m1_max=601.5 single_max=44   # v2 limit 286.45, st2-rf-d: 264.9 ohm 601.4 um M1 44 1cut
+RAIL_rf_tx      167.76   RAIL_rf_tx mode=branch heavy_ma=5 m1_max=159.7 single_max=46   # v2 limit 435.98, st2-rf-d: 167.7 ohm 159.6 um M1 46 1cut
+RF_RX_N         390.14   RF_RX_N m1_max=4.0 single_max=10   # v2 limit 385.67, st2-rf-d: 390.1 ohm 3.9 um M1 10 1cut
+RF_RX_P         379.37   RF_RX_P m1_max=0 single_max=8   # v2 limit 378.37, st2-rf-d: 379.3 ohm 0 um M1 8 1cut
+RF_TX_N         7.8      RF_TX_N m1_max=0 single_max=0   # v2 limit 283.8, st2-rf-d: 7.8 ohm 0 um M1 0 1cut
+RF_TX_P         4.46     RF_TX_P m1_max=0 single_max=0   # v2 limit 244.86, st2-rf-d: 4.4 ohm 0 um M1 0 1cut
+VDD_LO          2.34     VDD_LO mode=branch heavy_ma=5 m1_max=72.3 single_max=22   # v2 limit 5.85, st2-rf-d: 2.3 ohm 72.2 um M1 22 1cut
+VREF_CONV       1214.46  VREF_CONV m1_max=23.6 single_max=58   # v2 limit 1435.46, st2-rf-d: 1214.4 ohm 23.5 um M1 58 1cut
+VREG_CDR        16.2     VREG_CDR m1_max=0 single_max=0   # v2 limit 419.76, st2-rf-d: 16.1 ohm 0 um M1 0 1cut
+VREG_TX         6.77     VREG_TX m1_max=0 single_max=0   # v2 limit 158.46, st2-rf-d: 6.7 ohm 0 um M1 0 1cut
+WIRE_CK         723.49   WIRE_CK m1_max=0 single_max=20   # v2 limit 814.97, st2-rf-d: 723.4 ohm 0 um M1 20 1cut

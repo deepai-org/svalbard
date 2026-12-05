@@ -55,3 +55,25 @@
 | `VREG_CDR` | 266.6 → 239.3 | -10.2 % | -10.2 % (266.61) | 0 → 0 | 17 → 11 | in band |
 | `VREG_TX` | 247.9 → 292.4 | +17.9 % | +17.9 % (247.99) | 249.2 → 427.8 | 17 → 15 | in band |
 | `WIRE_CK` | 774.9 → 818.5 | +5.6 % | +5.6 % (774.9) | 62.2 → 445.8 | 28 → 26 | in band |
+
+Track 3 trunk straps (v3.1 candidate, not yet released): judged against `route_rc_ratchet_v2.txt` with the agreed band (R ≤ +20 %, 0 opens, rail one-cut vias ≤ +50 %); LVS by name 0 findings, check_conn PASS, chip_antenna 0, route gate 0 pdn shorts, 0 DRT shorts. `route_rc_ratchet_v3_1.txt` records this build. HOST_CLK on pt_rf reads R = inf in route_rc_gate on both v3 and v3.1 (gate artefact; LVS by name connects it).
+
+#### `wired` v3 → v3.1 strapped protected-net route comparison (`v3rel-wired-s5e` `52951433` → `st2-wired-d` `0db11649`)
+
+| net | R v3 → v3.1 (Ω) | ΔR vs v3 | ΔR vs v2 ratchet limit | Metal1 µm | 1-cut vias | band (v2 ratchet) |
+|---|---|---|---|---|---|---|
+| `HOST_CLK` | 708.0 → 729.8 | +3.1 % | +0.6 % (725.75) | 0 → 58.8 | 13 → 17 | in band |
+| `HSRX_N` | 295.4 → 295.4 | +0.0 % | -37.0 % (468.5) | 0 → 0 | 5 → 5 | in band |
+| `HSRX_P` | 437.3 → 310.9 | -28.9 % | -29.3 % (439.92) | 0 → 0 | 7 → 7 | in band |
+| `RAIL_debug` | 690.6 → 758.1 | +9.8 % | +6.5 % (711.84) | 43.7 → 106.4 | 84 → 89 | in band |
+| `RAIL_pll` | 59.2 → 3.3 | -94.4 % | -95.4 % (71.83) | 54.3 → 84.6 | 78 → 69 | in band |
+| `RAIL_wired_cap` | 461.4 → 18.5 | -96.0 % | -96.3 % (495.34) | 0 → 0 | 36 → 20 | in band |
+| `RAIL_wired_rx` | 305.8 → 267.2 | -12.6 % | -6.9 % (286.86) | 144.5 → 22.4 | 77 → 71 | in band |
+| `RAIL_wired_tx` | 211.4 → 187.2 | -11.5 % | -7.2 % (201.75) | 40.3 → 254.2 | 79 → 97 | in band |
+| `TX_MAIN_N` | 396.7 → 454.4 | +14.5 % | -5.3 % (479.97) | 0 → 84.6 | 14 → 20 | in band |
+| `TX_MAIN_P` | 416.4 → 455.9 | +9.5 % | -8.8 % (499.94) | 12.9 → 342.7 | 18 → 22 | in band |
+| `TX_POST_N` | 419.1 → 382.2 | -8.8 % | -73.6 % (1447.6) | 13.4 → 41.4 | 18 → 14 | in band |
+| `TX_POST_P` | 397.6 → 425.4 | +7.0 % | -7.8 % (461.47) | 0 → 0 | 16 → 18 | in band |
+| `VREG_CDR` | 239.3 → 16.0 | -93.3 % | -94.0 % (266.61) | 0 → 0 | 11 → 0 | in band |
+| `VREG_TX` | 292.4 → 256.8 | -12.2 % | +3.6 % (247.99) | 427.8 → 402.1 | 15 → 9 | in band |
+| `WIRE_CK` | 818.5 → 832.3 | +1.7 % | +7.4 % (774.9) | 445.8 → 91.3 | 26 → 34 | in band |

@@ -1309,6 +1309,32 @@ if _STRAPS and barcell is not None:
             bars.append(dict(net=net_, region=r_['m5'], m4=r_['m4'], expose=True, vias=[tuple(st_['a'])] + ([tuple(st_['b'])] if st_['b'] != 'bar' and not near_ else []), strap=True))
         else: STRAP_DROP.add(tuple(st_['a']))
     print('routed straps', [(d_['net'], d_['a'], d_.get('r_ohm'), d_.get('w_min'), d_.get('skipped')) for d_ in man['routed_straps']])
+    # hooks were given their grid slots before the straps existed: a slot beside another net's strap on its own layer, or
+    # under / over one on the adjacent layer, is the plan-rf25e trap again (v3 t4: VSS__HK231 / HK249 shorted into
+    # RAIL_lo / RAIL_rf_tx straps). Such hooks move to the nearest free slot clear of every strap (TRK.slot_filter rule).
+    _splr = {(n_, ln_): r2_ for n_, d_ in _own.items() for ln_, r2_ in d_.items()}
+    TRK.slot_filter(slots, _splr, GRID_NETS, db, um)      # free slots near a strap: taken out of the pool
+    man['hooks_moved_off_straps'] = []
+    _adj = {'Metal4': 'Metal5', 'Metal5': 'Metal4'}
+    for h_ in man['hooks']:
+        net0_, hn_ = h_['net'].split('__'); ln_, cb_, _n = hook_pins[hn_]
+        bad_ = False
+        for (pn_, pln_), pr_ in _splr.items():
+            if pn_ == net0_: continue
+            if (pln_ == ln_ and not (pr_ & TRK.landing_clear(db.Region(cb_), pln_, db, um)).is_empty()) or (pln_ == _adj.get(ln_) and not (pr_ & db.Region(cb_)).is_empty()):
+                bad_ = True; break
+        if not bad_: continue
+        sh_ = pin_shapes_die(h_['inst'], h_['pin']) or (io_pin_shapes(next(s_ for s_, i_ in iomap.items() if i_ == h_['inst']), h_['pin']) if h_['inst'] in iomap.values() else [])
+        c_ = sh_[0][1].center() if sh_ else cb_.center(); best_ = None
+        for sl_ in slots[net0_]:
+            if sl_[2]: continue
+            b_ = sl_[1]; d_ = max(b_.left-c_.x, c_.x-b_.right, 0)+max(b_.bottom-c_.y, c_.y-b_.top, 0)
+            if best_ is None or d_ < best_[0]: best_ = (d_, sl_)
+        if best_ is None: man['unconnectable'].append(dict(inst=h_['inst'], pin=h_['pin'], net=net0_, why='hook slot under a strap, no free slot')); continue
+        d_, sl_ = best_; sl_[2] = True; hook_pins[hn_] = (sl_[0], sl_[1], net0_)
+        man['hooks_moved_off_straps'].append(dict(net=h_['net'], inst=h_['inst'], pin=h_['pin'], old=h_['piece'], dist_um=round(fu(d_), 1)))
+        h_.update(layer=sl_[0], piece=[fu(sl_[1].left), fu(sl_[1].bottom), fu(sl_[1].right), fu(sl_[1].top)], dist_um=round(fu(d_), 1))
+    print('hooks moved off straps', len(man['hooks_moved_off_straps']), [(m_['net'], m_['inst'], m_['pin']) for m_ in man['hooks_moved_off_straps']][:12])
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))
 # grid LEF: hook pieces are pins, everything else of the grid is an obstruction
 _snap('after island bars')
@@ -1436,6 +1462,8 @@ for net, users in nets.items():
     ends = [e for e in ends if tuple(e) not in STRAP_DROP]       # drawn strap ends (DRAWN_STRAPS) are joined by drawn metal
     ends = sorted(set(ends))
     if len(ends) >= 2: NETS[net] = dict(ends=ends, cls=cls(net))
+    elif users and all(e_[0] == 'pdn' for e_ in ends) and any(s_['net'] == net and 'skipped' not in s_ and 'error' not in s_ for s_ in man.get('routed_straps', [])):
+        man.setdefault('strap_only_nets', []).append(net)      # every end joined by drawn strap metal (LVS by name checks the join)
     elif users: man['single_pin_nets'].append(net)
 # hooks of supply pins above PLATE_MIN_MA without an EM-clean plate (coordinator 2026-11-28, third path): router hook with the
 # multi-cut non-default rule HOOKMC (route.tcl: wider wire, 2 x 2 cut vias); checked per pin by hookup.py on the routed DEF

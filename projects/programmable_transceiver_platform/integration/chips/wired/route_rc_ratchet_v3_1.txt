@@ -1,0 +1,19 @@
+# v3.1 ratchet (track 3 trunk straps, PDN-18): per protected net the v3.1 build (st2-wired-d, GDS sha256 0db1164931fae0e8e0bf04b1b4ae8f337a22f3646d2f4d9465bb88c149c6b59a) for R (+0.05 ohm; R = inf: v2 limit kept);
+# Metal1 um (+0.1; 0 stays 0) and single-cut vias from the v3.1 build. Band (coordinator 2026-12-05): v2 ratchet, R <= +20 %, 0 opens,
+# rail one-cut vias <= +50 %. route_rc_ratchet_v3.txt stays the record of shipped v3.
+# <net> <ohm> <net> [mode=..] m1_max=.. single_max=..
+HOST_CLK        729.82   HOST_CLK m1_max=58.9 single_max=17   # v2 limit 725.75, st2-wired-d: 729.8 ohm 58.8 um M1 17 1cut
+HSRX_N          295.42   HSRX_N m1_max=0 single_max=5   # v2 limit 468.5, st2-wired-d: 295.4 ohm 0 um M1 5 1cut
+HSRX_P          310.99   HSRX_P m1_max=0 single_max=7   # v2 limit 439.92, st2-wired-d: 310.9 ohm 0 um M1 7 1cut
+RAIL_debug      758.11   RAIL_debug mode=branch heavy_ma=5 m1_max=106.5 single_max=89   # v2 limit 711.84, st2-wired-d: 758.1 ohm 106.4 um M1 89 1cut
+RAIL_pll        3.35     RAIL_pll mode=branch heavy_ma=5 m1_max=84.7 single_max=69   # v2 limit 71.83, st2-wired-d: 3.3 ohm 84.6 um M1 69 1cut
+RAIL_wired_cap  18.55    RAIL_wired_cap mode=branch heavy_ma=5 m1_max=0 single_max=20   # v2 limit 495.34, st2-wired-d: 18.5 ohm 0 um M1 20 1cut
+RAIL_wired_rx   267.25   RAIL_wired_rx mode=branch heavy_ma=5 m1_max=22.5 single_max=71   # v2 limit 286.86, st2-wired-d: 267.2 ohm 22.4 um M1 71 1cut
+RAIL_wired_tx   187.2    RAIL_wired_tx mode=branch heavy_ma=5 m1_max=254.3 single_max=97   # v2 limit 201.75, st2-wired-d: 187.2 ohm 254.2 um M1 97 1cut
+TX_MAIN_N       454.48   TX_MAIN_N m1_max=84.7 single_max=20   # v2 limit 479.97, st2-wired-d: 454.4 ohm 84.6 um M1 20 1cut
+TX_MAIN_P       455.91   TX_MAIN_P m1_max=342.8 single_max=22   # v2 limit 499.94, st2-wired-d: 455.9 ohm 342.7 um M1 22 1cut
+TX_POST_N       382.25   TX_POST_N m1_max=41.5 single_max=14   # v2 limit 1447.6, st2-wired-d: 382.2 ohm 41.4 um M1 14 1cut
+TX_POST_P       425.41   TX_POST_P m1_max=0 single_max=18   # v2 limit 461.47, st2-wired-d: 425.4 ohm 0 um M1 18 1cut
+VREG_CDR        16.02    VREG_CDR m1_max=0 single_max=0   # v2 limit 266.61, st2-wired-d: 16.0 ohm 0 um M1 0 1cut
+VREG_TX         256.87   VREG_TX m1_max=402.2 single_max=9   # v2 limit 247.99, st2-wired-d: 256.8 ohm 402.1 um M1 9 1cut
+WIRE_CK         832.32   WIRE_CK m1_max=91.4 single_max=34   # v2 limit 774.9, st2-wired-d: 832.3 ohm 91.3 um M1 34 1cut

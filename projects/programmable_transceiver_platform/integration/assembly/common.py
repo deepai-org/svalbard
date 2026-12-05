@@ -220,11 +220,26 @@ GRID_STITCH = {'rf': [('VDD', 'Metal4', (2690.0, 1213.6, 3275.0, 1217.6)), ('VSS
 # ring outline, block metal, pad openings or pin windows).
 GRID_STITCH_PLAN = {'wired': [('VSS', 'Metal5', (2160.0, 2199.5, 2263.2, 2208.5), 'over_noover'), ('VSS', 'Metal4', (2155.3, 2199.3, 2200.0, 2208.5), 'over_noover')]}
 DRAWN_STRAPS = {'wired': [dict(net='TERM_VCM', a=('usb_gndsw', 'TERM_VCM'), b=('pad_usb', 'TERM_VCM'), r_max=0.2)]}      # WRX-24 (coordinator 2026-11-28): <= 0.2 ohm
-# routed wide straps (kl_place + strap_route.py, no router NDR): pin a -> pin b (or b='bar': the net's island bar) on wide
-# Metal4 / Metal5, drawn at placement; a strap with a < 2-cut Via4 layer change or pin landing is not drawn. Empty in v3:
-# the trunk straps (track 3) were a NO-GO at the v3 freeze (rf route-gate short, wired HSRX_N / VSS short); kl_place still
-# draws the PDN-13 grid straps for heavy supply pins through the same code (b='grid').
-ROUTED_STRAPS = {}
+# routed wide straps (v3 track 3, PDN-18; kl_place + strap_route.py, no router NDR): pin a -> pin b (or b='bar': the net's
+# island bar) on wide Metal4 / Metal5, drawn at placement. A strap whose layer change or pin landing gets < 2 Via4 cuts is
+# not drawn (the net stays routed). route_rc_gate.py checks R against chips/<chip>/route_rc_ratchet_v3_1.txt (no net worse
+# than v2). Heavy rail loads (>= 5 mA, chips/<chip>/pin_currents.json) go to the rail's bar, or to its switch output.
+def _rs(net, loads, b, **kw): return [dict(net=net, a=a, b=b, **kw) for a in loads]
+ROUTED_STRAPS = {      # v3.1 (st2-d): the t4 table less RAIL_conv (its 3.6 mm adc_q strap crossed the LNA: LNA_TANK_N / SRC_N
+    # out of band in st2-b) and less wired RAIL_wired_rx ctle (HSRX_N / VSS__HK261 / c_ctle_en DRT shorts beside it)
+    'rf': (_rs('VREG_TX', [('pll_vreg2', 'VOUT_TX')], ('pll_tx', 'VDD')) + _rs('VREG_CDR', [('pll_vreg2', 'VOUT_CDR')], ('pll_cdr', 'VDD'))
+           + _rs('RF_TX_P', [('rfdriver', 'pad_p')], ('pad_rf_tx', 'PAD_P')) + _rs('RF_TX_N', [('rfdriver', 'pad_n')], ('pad_rf_tx', 'PAD_N'))
+           + _rs('VDD_LO', [('qvco', 'VDD')], 'bar')
+           + _rs('RAIL_rf_tx', [('lo_txbuf', 'VDD'), ('rfdriver', 'VDD')], 'bar')
+           + _rs('RAIL_lod', [('lo_mmd', 'VDD'), ('lo_ext', 'VDD'), ('lo_mmd_qdum', 'VDD'), ('lo_obs', 'VDD'), ('lo_obs_q', 'VDD')], ('isw_lod', 'VISL'))
+           + _rs('RAIL_lo', [('lo_vreg', 'VIN')], ('isw_lo', 'VISL'))
+           + _rs('RAIL_pll', [('pll_vreg2', 'VIN')], ('isw_pll', 'VISL'))),
+    'wired': (_rs('VREG_TX', [('pll_vreg2', 'VOUT_TX')], ('pll_tx', 'VDD')) + _rs('VREG_CDR', [('pll_vreg2', 'VOUT_CDR')], ('pll_cdr', 'VDD'))
+              + _rs('RAIL_wired_cap', [('wrx_cap', 'VDD'), ('ptrim', 'VDD_WIRE_SW')], 'bar')
+              + _rs('RAIL_pll', [('pll_vreg2', 'VIN')], 'bar')),
+}
+_STRAP_OFF = set(filter(None, os.environ.get('STRAP_OFF', '').split(',')))      # trial pruning: STRAP_OFF=NET[,NET:inst] (not in the default build)
+for _k in ROUTED_STRAPS: ROUTED_STRAPS[_k] = [s for s in ROUTED_STRAPS[_k] if s['net'] not in _STRAP_OFF and f"{s['net']}:{s['a'][0]}" not in _STRAP_OFF]
 # PDN-13 supply hooks (kl_place): hooks carrying >= hookmc_ma get HOOKMC (2 x 2 cuts); pins >= gridstrap_ma without an
 # EM-clean plate get a grid strap. heavy=True rates pins at max(chips/<chip>/pin_currents.json, island_trunks.HEAVY) (K2);
 # both chips ship their s2 builds in v3 (pin_currents only, HOOKMC from 5 mA; coordinator freeze ruling 2026-12-04);

@@ -1277,7 +1277,7 @@ if _STRAPS and barcell is not None:
                 t_ = ly.create_cell('pt_strap_probe0'); k_ = min([via_fill(t_, VIA['Via4'], l_, inset=0.3, single=True) for l_ in rr_['land']] + [via_fill(t_, VIA['Via4'], db.Region(v_), inset=0.3) for v_ in rr_['vias']] + [99])
                 ly.delete_cell(t_.cell_index()); return k_
             if _cuts(r_) < 2:
-                r2_ = SRT.route(db, um, obs_, A_, B_, (20, 14, 10, 6, 4, 3, 2), g=0.5, gap_n=0.5, die=(0, 0, C.DIE[2], C.DIE[3]), m4_mult=st_.get('m4_mult', 1.0), end_wide=st_['b'] == 'grid')
+                r2_ = SRT.route(db, um, obs_, A_, B_, (20, 14, 10, 6, 4, 3, 2), g=0.5, gap_n=0.5, die=(0, 0, C.DIE[2], C.DIE[3]), m4_mult=st_.get('m4_mult', 1.0), end_wide=True)      # end_wide as the pre-v4 grid retry: v4a1 wired VREG_CDR (pin-ended) lost its strap with end_wide=False
                 if _cuts(r2_) >= 2: r_ = r2_
         if 'error' not in r_ and st_['b'] not in ('bar', 'grid') and not near_:      # ended on an earlier strap of the net, not on pin b
             _bp = pin_shapes_die(*st_['b']); rec_['on_pin_b'] = any(b_.overlaps(r_['end_box'][1]) for l_, b_ in _bp)
@@ -1333,7 +1333,7 @@ if _STRAPS and barcell is not None:
         if best_ is None: man['unconnectable'].append(dict(inst=h_['inst'], pin=h_['pin'], net=net0_, why='hook slot under a strap, no free slot')); continue
         d_, sl_ = best_; sl_[2] = True; hook_pins[hn_] = (sl_[0], sl_[1], net0_)
         man['hooks_moved_off_straps'].append(dict(net=h_['net'], inst=h_['inst'], pin=h_['pin'], old=h_['piece'], dist_um=round(fu(d_), 1)))
-        h_['mc_force'] = True      # the old slot's direct landing is gone: HOOKMC (2 x 2 cuts) on the new one (v3.1 prescale_conv.VSS)
+        if h_['pin'] == net0_: h_['mc_force'] = True      # a supply pin lost its old slot's direct landing: HOOKMC (2 x 2 cuts) on the new one (v3.1 prescale_conv.VSS); tie hooks carry no current
         h_.update(layer=sl_[0], piece=[fu(sl_[1].left), fu(sl_[1].bottom), fu(sl_[1].right), fu(sl_[1].top)], dist_um=round(fu(d_), 1))
     print('hooks moved off straps', len(man['hooks_moved_off_straps']), [(m_['net'], m_['inst'], m_['pin']) for m_ in man['hooks_moved_off_straps']][:12])
 if barcell: top.insert(db.CellInstArray(barcell.cell_index(), db.Trans()))
@@ -1482,6 +1482,7 @@ for h in man['hooks']:
     if _HMA.get(k_, 0.0) / max(_nh[k_], 1) >= HOOKMC_MA or h.get('mc_force') or k_ in _HCFG.get('mc_pins', ()): _MC.append(h['net']); h['mc'] = True
     NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
 open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')
+open('/run/sigw.txt', 'w').write('\n'.join(n_ for n_ in C.SIGW_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SIGW (INT-39 widening) on these nets
 open('/run/spc2.txt', 'w').write('\n'.join(n_ for n_ in C.SPC2_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SPC2 on these nets      # route.tcl: these hook nets get the HOOKMC rule
 
 # ------------------------------------------------------------------------------------------- top-level antenna diodes

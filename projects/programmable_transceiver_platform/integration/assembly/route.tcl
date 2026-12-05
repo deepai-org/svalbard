@@ -51,6 +51,8 @@ proc assign_classes {} {
   }
   # common.SPC2_NETS (kl_place writes /run/spc2.txt): 2 x spacing on named nets (rf SPI bundle, v3 s8)
   if {$use_ndr && [file exists /run/spc2.txt]} { set fp_ [open /run/spc2.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC2 -net $n_; incr nspc } }; close $fp_ }
+  # common.SIGW_NETS (kl_place writes /run/sigw.txt): INT-39 gentle widening, 2 x width at default spacing (v4 item 6 trial)
+  if {$use_ndr && [file exists /run/sigw.txt]} { set fp_ [open /run/sigw.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SIGW -net $n_; incr nspc } }; close $fp_ }
   puts "NDR WIDE/HOOK $nwide nets, SPC2 $nspc nets"
 }
 # net classes
@@ -66,6 +68,7 @@ set mcv {HMC_Via1_2X2 HMC_Via2_2X2 HMC_Via3_2X2 HMC_Via4_2X2}   ;# hookmc_vias.l
 create_ndr -name HOOKMC -width "Metal2 $mcw Metal3 $mcw Metal4 $mcw Metal5 $mcw" -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
 create_ndr -name LOSH -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.9} -spacing {Metal2 1.2 Metal3 1.2 Metal4 1.2 Metal5 1.2}
 create_ndr -name SPC2 -spacing {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
+create_ndr -name SIGW -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.88} -spacing {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.46}
 set PA {-via_in_pin_bottom_layer Metal2 -via_in_pin_top_layer Metal5}
 if {[info exists ::env(PA_ONLY)]} { assign_classes; pin_access {*}$PA -verbose 0; puts "PA CLEAN"; exit }
 set_global_routing_layer_adjustment $LAYERS [expr {[info exists ::env(GR_ADJ)] ? $::env(GR_ADJ) : 0.15}]   ;# GR_ADJ: capacity held back from the global route (default 0.15)

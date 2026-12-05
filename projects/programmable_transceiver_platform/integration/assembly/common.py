@@ -270,6 +270,8 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 # nets routed with the SPC2 rule (route.tcl: 2 x spacing): rf s7 bootpath saw SPI ringing (spi_cs_n -1.4..+4.7 V at the
 # macro) with the SPI inputs as a minimum-pitch bundle (cs_n/sclk 1525 um, sclk/mosi 2209 um parallel at 0.28 um)
 SPC2_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_mosi', 'spi_miso')}
+# INT-39 gentle widening (route.tcl SIGW: 2 x width, default spacing; v4 item 6 trial). Empty unless the trial passes.
+SIGW_NETS = {}
 ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
 # Metal4-only router blockages (die um): WRX_EW[17] (v3 wired s5c/s5d, 5 x ANT.16_ii_ANT.4 ratio 985.4, DIODES_AREA=0)
 # already had its 6 x 6 um diode antd_135 at (1949.75, 2986.57), but OpenROAD hopped onto Metal4 for 3.36 um at

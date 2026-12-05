@@ -1452,7 +1452,8 @@ for h in man['hooks']:
     k_ = (h['inst'], h['net'].split('__')[0])
     if _HMA.get(k_, 0.0) / max(_nh[k_], 1) >= HOOKMC_MA: _MC.append(h['net']); h['mc'] = True
     NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
-open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')      # route.tcl: these hook nets get the HOOKMC rule
+open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')
+open('/run/spc2.txt', 'w').write('\n'.join(n_ for n_ in C.SPC2_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SPC2 on these nets      # route.tcl: these hook nets get the HOOKMC rule
 
 # ------------------------------------------------------------------------------------------- top-level antenna diodes
 # common.ANT_DIODE nets: a 2 x 2 um n+ / p-substrate diode (COMP 22/0 + Nplus 32/0, 3 x 3 contacts, Metal1, Via1, Metal2 pin) next to

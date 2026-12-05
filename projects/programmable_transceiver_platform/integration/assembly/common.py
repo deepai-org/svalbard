@@ -247,6 +247,9 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 # left its ptrim T7_2 pin (2072, 859.8) on Metal2 and ran 229 um north before Via2. A diode does not help, because it joins on
 # Metal3 and the deck judges the Metal2 stage (s5b), so Metal2 north of the ptrim T7 pins is blocked and the net climbs at
 # once. kl_place keeps antenna diodes out of these rects.
+# nets routed with the SPC2 rule (route.tcl: 2 x spacing): rf s7 bootpath saw SPI ringing (spi_cs_n -1.4..+4.7 V at the
+# macro) with the SPI inputs as a minimum-pitch bundle (cs_n/sclk 1525 um, sclk/mosi 2209 um parallel at 0.28 um)
+SPC2_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_mosi', 'spi_miso')}
 ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
 # CHAR_RP_SMP carries no diode (INT-42, v2; BIAS_rfdriver got one in v3, see ANT_DIODE['rf']): a 36 um2 junction on a characterisation sample node and on a bias
 # node is a leakage / capacitance error; route.tcl's jumper-only antenna repair protects them

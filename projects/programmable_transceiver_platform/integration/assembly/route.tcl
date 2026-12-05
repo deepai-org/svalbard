@@ -49,6 +49,8 @@ proc assign_classes {} {
       if {$use_ndr && [info exists ::env(SPC2)] && ($cls == "clock" || $cls == "hs" || $cls == "rf")} { assign_ndr -ndr SPC2 -net $cur; incr nspc }   ;# off by default: double spacing could not enter the pin windows (TXPH, WIRE_TX)
     }
   }
+  # common.SPC2_NETS (kl_place writes /run/spc2.txt): 2 x spacing on named nets (rf SPI bundle, v3 s8)
+  if {$use_ndr && [file exists /run/spc2.txt]} { set fp_ [open /run/spc2.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC2 -net $n_; incr nspc } }; close $fp_ }
   puts "NDR WIDE/HOOK $nwide nets, SPC2 $nspc nets"
 }
 # net classes

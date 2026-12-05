@@ -242,9 +242,12 @@ ANT_DIODE = {'rf': ('c_bbfilter_i_en', 'ADCI_CODEB[0]', 'ADCI_CODEB[1]', 'ADCI_C
               # v3 rf s4/s6 chip_antenna (coordinator 2026-12-05 00:1x): 10 x ANT.16_i_ANT.6 on BIAS_rfdriver (Metal5 perimeter
               # 5025, ratio 493.6 > 400 with 4.84 um2 of diode); the jumper-only repair (INT-42 v2 choice) does not clear it
               'BIAS_rfdriver')}
-ANT_DIODE['wired'] = ANT_DIODE['rf'] + ('c_ptrim_t7[[]*',)        # same names where they exist on pt_wired
-# + c_ptrim_t7 (v3 s4/s5 precheck antenna, ratio 589 > 400 at the ptrim gate): the ANT_TIGHT router jumper did not clear
-# it on s5 (229 um Metal2 to the gate, unchanged), so a diode at the receiver. fnmatch pattern: '[[]' is a literal '['.
+ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_wired
+# Metal2-only router blockages (die um): c_ptrim_t7[2] (v3 wired s4/s5/s5b, ANT.16_i_ANT.3 ratio 589 at the ptrim gate)
+# left its ptrim T7_2 pin (2072, 859.8) on Metal2 and ran 229 um north before Via2. A diode does not help, because it joins on
+# Metal3 and the deck judges the Metal2 stage (s5b), so Metal2 north of the ptrim T7 pins is blocked and the net climbs at
+# once. kl_place keeps antenna diodes out of these rects.
+ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
 # CHAR_RP_SMP carries no diode (INT-42, v2; BIAS_rfdriver got one in v3, see ANT_DIODE['rf']): a 36 um2 junction on a characterisation sample node and on a bias
 # node is a leakage / capacitance error; route.tcl's jumper-only antenna repair protects them
 # plus every signal net whose pin bounding box (half perimeter) exceeds ANT_DIODE_LEN um: diodes do not depend on luck

@@ -1512,6 +1512,7 @@ if AD_NETS:
     # inside pad_bb_q / pad_rf_tx, Metal2 shorts of the diode routes with the pad cells)
     occ += db.Region([db.Box(*[um(v) for v in r_]) for v_ in PADS['pads'].values() for r_ in v_['footprint']]).sized(um(3))
     occ += PAD_OPEN.sized(um(3))      # no diode under any pad opening (test pads in blocks included)
+    occ += db.Region([db.Box(*[um(v) for v in r_]) for r_ in C.ROUTE_BLOCKS_M2.get(CHIP, [])]).sized(um(2))      # Metal2-only router blockages
     # booked ledger items and floorplan reserves become Metal1-3 blockages in the DEF: no diode there (fpw-3 antd in a booking, Metal2 short)
     occ += db.Region([db.Box(*[um(v) for v in r_]) for n_, r_ in list(booked.items())+list(FP['reserves'].items())
                       if n_ != 'd2h_strip' and not n_.startswith(('chan_', 'corridor', 'pocket'))]).sized(um(2))
@@ -1611,6 +1612,7 @@ if _pr is not None and _prt is not None:
         for _t in _poly.decompose_trapezoids(1):
             _b = _t.bbox(); blk.append(('ring_fill', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))
 blk += [(f'route_block_{i_}', list(r_), ML) for i_, r_ in enumerate(C.ROUTE_BLOCKS.get(CHIP, []))]      # common.ROUTE_BLOCKS
+blk += [(f'route_block_m2_{i_}', list(r_), ['Metal2']) for i_, r_ in enumerate(C.ROUTE_BLOCKS_M2.get(CHIP, []))]      # common.ROUTE_BLOCKS_M2
 for _p in PAD_OPEN.each():      # pad openings: no router metal or via under them on any layer (CUP.1a)
     for _t in _p.decompose_trapezoids(1):
         _b = _t.bbox(); blk.append(('pad_open', (fu(_b.left), fu(_b.bottom), fu(_b.right), fu(_b.top)), ML))

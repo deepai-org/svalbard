@@ -94,3 +94,9 @@ Every track ran to its gate; where a gate failed, the plan's own fallback shippe
 | S2 widening | Not attempted: its precondition (track 3 passed) was not met. INT-39 stays open, v4. |
 
 v4 carry-overs: trunk straps, an extracted-path R/IR gate (the route R/C metric is an index, not ohms), `route_gate` for non-pdn shorts, `chip_antenna` as a `run.sh` gate, bootpath `gen.py` antenna diodes.
+
+**Scope decision (user, 2026-12-05 ~19:20Z):** v3 as published is final; no v3.1 release. The deferrals above (track 3 trunk
+straps / PDN-18, S2 / INT-39, track 2 / INT-40 on rf) are accepted and carried to v4. A strapped build that passes every
+track 3 gate exists on main as `2f0e6d11` (rf `ec16ae4d`, wired `0db11649`; LVS 0, antenna 0, v2 band in, strap rails
+−84 to −98 % R) and is the v4 starting point. Its v3.1 release checks were stopped part-way; known from them: rf K2IR gains
+`prescale_conv.VSS` (strap re-slot dropped the plate; keep the plate in v4).

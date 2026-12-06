@@ -1294,6 +1294,12 @@ if _STRAPS and barcell is not None:
         ly.delete_cell(_tmp.cell_index())
         if bad_:
             man['routed_straps'].append(dict(rec_, skipped='; '.join(sorted(set(bad_))), r_ohm=round(R_, 3))); print('ROUTED STRAP skipped', net_, st_['a'], bad_); continue
+        # v4 (rf-only): close <=0.50 um same-net M5 notches where a 1 um-gridded routed strap meets a
+        # sub-micron-aligned pin (e.g. lo_ext.VDD y=1733.05 vs strap shoulder y=1733.00 -> MT.2a < 0.46 um).
+        _pm5 = db.Region([b_ for l_, b_ in A_ + Breal_ if l_ == 'Metal5'])
+        if CHIP == 'rf' and not r_['m5'].is_empty() and not _pm5.is_empty():
+            _gap = ((r_['m5'] + _pm5).merged().sized(um(0.25)).sized(-um(0.25)) - (r_['m5'] + _pm5) - obs_['Metal5'].sized(um(0.50))).merged()
+            if not _gap.is_empty(): r_['m5'] = (r_['m5'] + _gap).merged()
         barcell.shapes(LI['Metal4']).insert(r_['m4']); barcell.shapes(LI['Metal5']).insert(r_['m5'])
         for v_ in r_['vias']: via_fill(barcell, VIA['Via4'], db.Region(v_), inset=0.3)
         for l_ in r_['land']: via_fill(barcell, VIA['Via4'], l_, inset=0.3, single=True)

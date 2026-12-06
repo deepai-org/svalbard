@@ -181,8 +181,10 @@ def c_grid_conn():
         for ds in pj.get('drawn_straps', []):
             if ds.get('via4', 0) > 0 and ds.get('box') and ds.get('net') not in lvs_bad:
                 ok_boxes.append((ds['net'], ds['box']))
-        blk = pj.get('blocks', {})
-        for rs in pj.get('routed_straps', []):      # v4: pin-to-pin routed straps (regulator VOUT -> block VDD) feed their bar pieces
+        blk = dict(pj.get('blocks', {}))
+        if os.path.isfile(RUN + '/pads.json'):      # v4: pad-ended routed straps (rf RF_TX_P / RF_TX_N -> pad_rf_tx)
+            blk.update(json.load(open(RUN + '/pads.json')).get('pads', {}))
+        for rs in pj.get('routed_straps', []):      # v4: pin-to-pin routed straps (regulator VOUT -> block VDD, driver -> pad) feed their bar pieces
             a_, b_ = rs.get('a'), rs.get('b')
             if not (isinstance(a_, list) and isinstance(b_, list)) or rs.get('via4', 0) <= 0 or rs.get('net') in lvs_bad:
                 continue

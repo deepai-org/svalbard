@@ -230,7 +230,7 @@ ROUTED_STRAPS = {      # v3.1 (st2-d): the t4 table less RAIL_conv (its 3.6 mm a
     'rf': (_rs('VREG_TX', [('pll_vreg2', 'VOUT_TX')], ('pll_tx', 'VDD')) + _rs('VREG_CDR', [('pll_vreg2', 'VOUT_CDR')], ('pll_cdr', 'VDD'))
            + _rs('RF_TX_P', [('rfdriver', 'pad_p')], ('pad_rf_tx', 'PAD_P')) + _rs('RF_TX_N', [('rfdriver', 'pad_n')], ('pad_rf_tx', 'PAD_N'))
            + _rs('VDD_LO', [('qvco', 'VDD')], 'bar')
-           + _rs('RAIL_rf_tx', [('lo_txbuf', 'VDD'), ('rfdriver', 'VDD')], 'bar')
+           + _rs('RAIL_rf_tx', [('lo_txbuf', 'VDD')], 'bar', widths=(8, 6, 4, 2)) + _rs('RAIL_rf_tx', [('rfdriver', 'VDD')], 'bar')
            + _rs('RAIL_lod', [('lo_mmd', 'VDD'), ('lo_ext', 'VDD'), ('lo_mmd_qdum', 'VDD'), ('lo_obs', 'VDD'), ('lo_obs_q', 'VDD')], ('isw_lod', 'VISL'))
            + _rs('RAIL_lo', [('lo_vreg', 'VIN')], ('isw_lo', 'VISL'))
            + _rs('RAIL_pll', [('pll_vreg2', 'VIN')], ('isw_pll', 'VISL'))),

@@ -1233,9 +1233,6 @@ if os.path.exists(_pcj0):
         man['heavy_pins'][f'{i_}.{p_}'] = dict(net=n_, mA=ma_, plate_ok=ok_)
         if not ok_: _GS.append(dict(net=n_, a=(i_, p_), b='grid', mA=ma_))
 _STRAPS = list(C.ROUTED_STRAPS.get(CHIP, [])) + _GS
-if CHIP == 'rf':      # v4 LO-16: lo_txbuf.VSS (71.16 mA grid strap) escapes M4 first so RAIL_rf_tx (lo_txbuf.VDD) does not swallow its corridor
-    _lo_vss = [s_ for s_ in _STRAPS if s_.get('a') == ('lo_txbuf', 'VSS')]
-    _STRAPS = _lo_vss + [s_ for s_ in _STRAPS if s_.get('a') != ('lo_txbuf', 'VSS')]
 if _STRAPS and barcell is not None:
     _ex = (db.Region(top.begin_shapes_rec(VIA['Via4'])) + db.Region(barcell.begin_shapes_rec(VIA['Via4'])) + db.Region(top.begin_shapes_rec(ly.layer(75, 0)))
            + db.Region(top.begin_shapes_rec(ly.layer(37, 0)))).merged()
@@ -1280,7 +1277,7 @@ if _STRAPS and barcell is not None:
                 t_ = ly.create_cell('pt_strap_probe0'); k_ = min([via_fill(t_, VIA['Via4'], l_, inset=0.3, single=True) for l_ in rr_['land']] + [via_fill(t_, VIA['Via4'], db.Region(v_), inset=0.3) for v_ in rr_['vias']] + [99])
                 ly.delete_cell(t_.cell_index()); return k_
             if _cuts(r_) < 2:
-                r2_ = SRT.route(db, um, obs_, A_, B_, (20, 14, 10, 6, 4, 3, 2), g=0.5, gap_n=0.5, die=(0, 0, C.DIE[2], C.DIE[3]), m4_mult=st_.get('m4_mult', 1.0), end_wide=True)      # end_wide as the pre-v4 grid retry: v4a1 wired VREG_CDR (pin-ended) lost its strap with end_wide=False
+                r2_ = SRT.route(db, um, obs_, A_, B_, st_.get('widths', (20, 14, 10, 6, 4, 3, 2)), g=0.5, gap_n=0.5, die=(0, 0, C.DIE[2], C.DIE[3]), m4_mult=st_.get('m4_mult', 1.0), end_wide=True)      # end_wide as the pre-v4 grid retry: v4a1 wired VREG_CDR (pin-ended) lost its strap with end_wide=False
                 if _cuts(r2_) >= 2: r_ = r2_
         if 'error' not in r_ and st_['b'] not in ('bar', 'grid') and not near_:      # ended on an earlier strap of the net, not on pin b
             _bp = pin_shapes_die(*st_['b']); rec_['on_pin_b'] = any(b_.overlaps(r_['end_box'][1]) for l_, b_ in _bp)

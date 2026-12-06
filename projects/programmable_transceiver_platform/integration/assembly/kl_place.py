@@ -1306,7 +1306,19 @@ if _STRAPS and barcell is not None:
         if st_['b'] == 'grid':
             man['routed_straps'][-1].update(kind='grid', land_cuts=_lc)
         elif not r_['m5'].is_empty():
-            bars.append(dict(net=net_, region=r_['m5'], m4=r_['m4'], expose=True, vias=[tuple(st_['a'])] + ([tuple(st_['b'])] if st_['b'] != 'bar' and not near_ else []), strap=True))
+            _v = [tuple(st_['a'])] + ([tuple(st_['b'])] if st_['b'] != 'bar' and not near_ else [])
+            # v4 (rf-only): routed b='bar' straps touching an existing non-split exposed bar of the same net
+            # (e.g. RAIL_rf_tx BAR0 + lo_txbuf/rfdriver straps) merge into that single pt_pdn PIN so OpenROAD
+            # does not see overlapping same-net PIN BAR* shapes on pt_pdn (DRT-0206 checkConnectivity break).
+            _mg = next((b_ for b_ in bars if CHIP == 'rf' and st_['b'] == 'bar' and b_.get('expose') and b_['net'] == net_ and not b_.get('pin_parts')
+                        and (not (b_['region'] & r_['m5'].sized(um(0.05))).is_empty() or not (b_.get('m4', db.Region()) & r_['m4'].sized(um(0.05))).is_empty())), None)
+            if _mg is not None:
+                _mg['region'] = (_mg['region'] + r_['m5']).merged()
+                _mg['m4'] = (_mg.get('m4', db.Region()) + r_['m4']).merged()
+                _mg['vias'] = list(_mg['vias']) + _v
+                _mg['strap'] = True
+            else:
+                bars.append(dict(net=net_, region=r_['m5'], m4=r_['m4'], expose=True, vias=_v, strap=True))
         else: STRAP_DROP.add(tuple(st_['a']))
     print('routed straps', [(d_['net'], d_['a'], d_.get('r_ohm'), d_.get('w_min'), d_.get('skipped')) for d_ in man['routed_straps']])
     # hooks were given their grid slots before the straps existed: a slot beside another net's strap on its own layer, or

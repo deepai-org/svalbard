@@ -181,6 +181,14 @@ def c_grid_conn():
         for ds in pj.get('drawn_straps', []):
             if ds.get('via4', 0) > 0 and ds.get('box') and ds.get('net') not in lvs_bad:
                 ok_boxes.append((ds['net'], ds['box']))
+        blk = pj.get('blocks', {})
+        for rs in pj.get('routed_straps', []):      # v4: pin-to-pin routed straps (regulator VOUT -> block VDD) feed their bar pieces
+            a_, b_ = rs.get('a'), rs.get('b')
+            if not (isinstance(a_, list) and isinstance(b_, list)) or rs.get('via4', 0) <= 0 or rs.get('net') in lvs_bad:
+                continue
+            bb = [blk[i]['bbox'] for i in (a_[0], b_[0]) if i in blk and blk[i].get('bbox')]
+            if len(bb) == 2:
+                ok_boxes.append((rs['net'], [min(x[0] for x in bb), min(x[1] for x in bb), max(x[2] for x in bb), max(x[3] for x in bb)]))
         def _ov(a, b):
             return a[0] <= b[2] + 2 and a[2] >= b[0] - 2 and a[1] <= b[3] + 2 and a[3] >= b[1] - 2
         def _bar_fed(u):

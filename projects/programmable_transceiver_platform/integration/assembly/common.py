@@ -17,9 +17,9 @@ INTEG = os.path.dirname(A) if A != '/asm' else P+'/integration'
 TP = os.path.dirname(INTEG) if A != '/asm' else P      # this tree's project dir (spec/ ...); in the tool image /repo's spec is the data checkout's
 import check_top as ct
 import provider_io as PIO
-# KH_CONN=1 (off by default until both chips route clean): macro c_* ports, provider cells with their ties, the tied macro
+# KH_CONN=1 (default since v4): macro c_* ports, provider cells with their ties, the tied macro
 # inputs hooked, provider cells bound in LVS, connectivity gate (KH-1..3, chips/provider_io.py, check_conn.py)
-KH_CONN = os.environ.get('KH_CONN', '0') == '1'
+KH_CONN = os.environ.get('KH_CONN', '1') == '1'      # default on since v4 (every release build is KH_CONN=1; v4a6-rf lost an hour without it)
 
 DIE = (0.0, 0.0, 3932.0, 5122.0)
 CORE = (452.0, 452.0, 3480.0, 4670.0)        # die-fit core; the provider cells end 376 um from the die edge

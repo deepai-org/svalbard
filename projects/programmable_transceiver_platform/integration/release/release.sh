@@ -39,6 +39,8 @@ export OMP_NUM_THREADS=1
 REL=${RELEASE_DIR:-$DATA/scratch/release}/pt_$CHIP
 G=$RUN/chip/pt_chip_top.gds
 [ -f "$G" ] || { echo "no $G: run the assembly stream stage on the run first"; exit 1; }
+case "$RUN/" in "$ROOT"/*) ;; *) [ "${ALLOW_OTHER_TREE:-0}" = 1 ] || { echo "run $RUN is not under this tree $ROOT: run the release.sh of the tree that built it (v4: the main-checkout release.sh used the wrong fill set); ALLOW_OTHER_TREE=1 overrides"; exit 2; } ;; esac
+[ -f "$RUN/signoff/signoff.json" ] || [ "${ALLOW_ASYNC_SIGNOFF:-0}" = 1 ] || { echo "no $RUN/signoff/signoff.json: run signoff.sh $CHIP --all first (ALLOW_ASYNC_SIGNOFF=1 runs precheck alongside it; verify_release still requires a passing signoff.json)"; exit 2; }
 [ -d "$PC_ENV/precheck" ] || { echo "no precheck environment $PC_ENV"; exit 1; }
 PCVER="$(cat "$PC_ENV/VERSION" 2>/dev/null || echo unknown) $(grep -o 'PDK_COMMIT ?= [0-9a-f]*' "$PC_ENV/precheck/Makefile")"   # VERSION: written when the tree is built
 mkdir -p "$REL"; WD=$(mktemp -d "$REL/work-XXXX"); trap 'rm -rf "$WD"' EXIT

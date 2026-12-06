@@ -39,14 +39,14 @@ for S in $STAGES; do
     route)     python3 "$A/place_lint.py" "$RUN" > "$RUN/place_lint.log" 2>&1 || { tail -12 "$RUN/place_lint.log"; echo "place lint failed: no route (PLACE_LINT=0 overrides)"; [ "${PLACE_LINT:-1}" = 0 ] || exit 1; }
                rm -f "$RUN"/route/{routed.def,groute.def,drt.rpt,congestion.rpt,unreachable.txt}; touch "$RUN/route/unreachable.txt"
                for k in 1 2 3 4 5 6; do      # pin-access passes: every pin without an access point is taken off its net (reported)
-                 "$A/tool.sh" "$CHIP" -c 4 bash -c "SIG_M1=${SIG_M1:-0} PA_ONLY=1 openroad -exit /asm/route.tcl" > "$RUN/route/pa$k.log" 2>&1 || echo "   pin-access pass $k rc $? (judged by PA CLEAN / unreachable pins below)"
+                 "$A/tool.sh" "$CHIP" -c 4 bash -c "SIG_M1=${SIG_M1:-1} PA_ONLY=1 openroad -exit /asm/route.tcl" > "$RUN/route/pa$k.log" 2>&1 || echo "   pin-access pass $k rc $? (judged by PA CLEAN / unreachable pins below)"
                  grep -q "PA CLEAN" "$RUN/route/pa$k.log" && break
                  N0=$(wc -l < "$RUN/route/unreachable.txt")
                  sed -n 's/.*No access point for \([^ ]*\) .*/\1/p' "$RUN/route/pa$k.log" >> "$RUN/route/unreachable.txt"
                  [ "$(wc -l < "$RUN/route/unreachable.txt")" -gt "$N0" ] || { echo "pin access fails without a named pin"; break; }
                done
                echo "   unreachable pins: $(wc -l < "$RUN/route/unreachable.txt")"
-               "$A/tool.sh" "$CHIP" -c 4 bash -c "SIG_M1=${SIG_M1:-0} NDR=${NDR:-1} HOOK_W=${HOOK_W:-0.56} DRT_ITERS=${DRT_ITERS:-64} openroad -exit /asm/route.tcl" > "$RUN/route/route.log" 2>&1 || { echo "route rc $?: stop"; exit 1; }
+               "$A/tool.sh" "$CHIP" -c 4 bash -c "SIG_M1=${SIG_M1:-1} NDR=${NDR:-1} HOOK_W=${HOOK_W:-0.56} DRT_ITERS=${DRT_ITERS:-64} openroad -exit /asm/route.tcl" > "$RUN/route/route.log" 2>&1 || { echo "route rc $?: stop"; exit 1; }
                grep -E "GRT-0228|ERROR|ROUTE DONE|Number of violations|ANTENNA PASS" "$RUN/route/route.log" | tail -3
                [ -s "$RUN/route/routed.def" ] || { echo "route wrote no routed.def: stop"; exit 1; }
                python3 "$A/route_gate.py" "$RUN" | tee "$RUN/route/route_gate.txt" | tail -4; [ "${PIPESTATUS[0]}" = 0 ] || { echo "route gate failed: DRT shorts (ROUTE_GATE=0 overrides)"; [ "${ROUTE_GATE:-1}" = 0 ] || exit 1; }

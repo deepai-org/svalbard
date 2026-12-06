@@ -27,7 +27,7 @@ a = ap.parse_args()
 a.conn = a.conn or f'{P}/integration/chips/{a.chip}/chip.conn'
 inst, ports, _w, err = ct.parse(ct.read_conn(a.conn))
 assert not err, err
-KH = os.environ.get('KH_CONN', '0') == '1'      # physical binding below only with KH_CONN=1 (assembly flow switch)
+KH = os.environ.get('KH_CONN', '1') == '1'      # physical binding with KH_CONN=1 (default since v4, as assembly/common.py)
 if KH: PIO.macro_ctl(inst)
 psites = PIO.sites(inst, ct.load_bond(open(f'{P}/integration/chips/{a.chip}/bond_map.txt').read())) if KH else []
 expanded = {r['inst'] for r in psites}

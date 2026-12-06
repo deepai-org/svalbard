@@ -28,7 +28,7 @@ for a, v, d in cfg.RULES:
         g = P.egap(cfg.VIRTUAL[a], p.rect[v]); ka.append((a, v, d, round(g), g >= d))
 mp = {} if os.environ.get('REAL_MPINS') == '1' else p.assign_macro(cfg.MACRO, pitch=getattr(cfg, 'MPITCH', 2.24), forbid=getattr(cfg, 'MFORBID', None))
 import os
-SIGM1 = os.environ.get('SIG_M1') == '1'
+SIGM1 = os.environ.get('SIG_M1', '1') == '1'      # default on since v4 (run.sh)
 p.grid(sig_m1=SIGM1)
 uH, uV = p.route(lambda n, v: 3.0 if v['cls'] in ('supply', 'lo') else 1.0, iters=5)
 capH = np.maximum(p.capH, 1e-3); capV = np.maximum(p.capV, 1e-3)

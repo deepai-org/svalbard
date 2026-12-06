@@ -11,7 +11,7 @@ read_lef /asm/hookmc_vias.lef      ;# HOOKMC vias with full enclosure (V3.3b)
 foreach f [lsort [glob /run/lef/*.lef]] { read_lef $f }
 read_def /run/design.def
 make_tracks
-# SIG_M1=1 (off by default): top-level signal routing also on Metal1 (KH-2 reroute: about 280 more macro nets)
+# SIG_M1=1 (run.sh default since v4): top-level signal routing also on Metal1 (KH-2 reroute: about 280 more macro nets)
 set LAYERS [expr {[info exists ::env(SIG_M1)] && $::env(SIG_M1) ? "Metal1-Metal5" : "Metal2-Metal5"}]
 set_routing_layers -signal $LAYERS
 # pins the router cannot reach (found by earlier pin-access passes, run.sh): taken off their nets and reported

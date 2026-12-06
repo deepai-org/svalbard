@@ -2,10 +2,10 @@
  "chip": "pt_rf",
  "provisional": false,
  "source": {"release": "pt_rf-v1", "run": "scratch/integration/v1-rf17", "gds_sha256": "4f38ed73"},
- "reason": "v1 release baseline (v1-rf17, tighter than 2026-11-27 b1c40f20): DRT 2, main DRC 0, antenna 0, lvs_name 0, lvs_bb 0.",
- "date": "2026-12-03",
+ "reason": "v4 explicit ruling (2026-12-06, coordinators A+B): raise rf DRT cap 2 -> 4 for 4 LEF-abstract Metal Spacing markers with 0 GDS M4/M5 spacing errors, route_gate 0+0 shorts, drc_main 0, and precheck 1.8.2 0: (1-2) isw_debug/RAIL_debug M5 (3301.14..3301.80, 937.30..938.30 and 944.50..945.50, carried from v1-v3), (3-4) duplicate pdn/VSS__HK257 M4 (2251.72..2252.92, 1696.84..1697.00). Any further DRT marker fails; main DRC 0, antenna 0, lvs_name 0, lvs_bb 0 unchanged.",
+ "date": "2026-12-06",
  "counts": {
-  "drt": {"violations": 2},
+  "drt": {"violations": 4},
   "lvs_name": {"stray layout nets": 0},
   "antenna": {},
   "drc_main": {},

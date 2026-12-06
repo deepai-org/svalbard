@@ -7,7 +7,7 @@ Start here: [`projects/programmable_transceiver_platform/README.md`](projects/pr
 (review state and mandate: `scratch/reviews/MANDATE.md`).
 
 Releases: each chip's ready-to-submit GDS, `ERRATA.md`, `LEDGER.md`, and sign-off provenance are published as GitHub releases tagged
-`pt_<chip>-v<N>` (latest published: [`pt_rf-v3`](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v3), [`pt_wired-v3`](https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v3)).
+`pt_<chip>-v<N>` (latest published: [`pt_rf-v4`](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v4), [`pt_wired-v4`](https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v4)).
 
 ## Repository map
 

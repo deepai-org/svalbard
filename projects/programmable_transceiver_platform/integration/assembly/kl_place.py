@@ -1233,6 +1233,9 @@ if os.path.exists(_pcj0):
         man['heavy_pins'][f'{i_}.{p_}'] = dict(net=n_, mA=ma_, plate_ok=ok_)
         if not ok_: _GS.append(dict(net=n_, a=(i_, p_), b='grid', mA=ma_))
 _STRAPS = list(C.ROUTED_STRAPS.get(CHIP, [])) + _GS
+if CHIP == 'rf':      # v4 LO-16: lo_txbuf.VSS (71.16 mA grid strap) escapes M4 first so RAIL_rf_tx (lo_txbuf.VDD) does not swallow its corridor
+    _lo_vss = [s_ for s_ in _STRAPS if s_.get('a') == ('lo_txbuf', 'VSS')]
+    _STRAPS = _lo_vss + [s_ for s_ in _STRAPS if s_.get('a') != ('lo_txbuf', 'VSS')]
 if _STRAPS and barcell is not None:
     _ex = (db.Region(top.begin_shapes_rec(VIA['Via4'])) + db.Region(barcell.begin_shapes_rec(VIA['Via4'])) + db.Region(top.begin_shapes_rec(ly.layer(75, 0)))
            + db.Region(top.begin_shapes_rec(ly.layer(37, 0)))).merged()

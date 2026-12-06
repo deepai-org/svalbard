@@ -266,8 +266,24 @@ def build_clean(work, uniquify=True):
     ]
 
     # 2. Symmetric Ultra-Low-R Power Mesh + Signal-Free East Power Highway (x=140.8..163.32)
-    m4_vdd = [(207.50, 222.50, 46.00, 160.00)]
-    m4_vss = [(2.05, 6.05, X_MIN, X_MAX), (224.00, 239.00, 46.00, 151.00)]
+    # Pull back ALL internal Metal4/Via4/Metal5 (outside PIN VDD/VSS) in x >= 143.0 to
+    # y <= 233.90 so kl_abstract.py (1.0 um M4/M5 OBS bloat) leaves LEF x >= 144.5,
+    # y >= 235.0 100% open for top-level wide-strap M4/M5 escape under PIN VSS / PIN VDD.
+    # High-density mesh below y=233.90:
+    # - VDD: 19.9 um tall unbroken M4 top feeder (y=214.0..233.9) across x=46..160.0 +
+    #   parallel M1-M3 west of x=130.5 + 5.2 um east M5 col (151.9..157.1) + 6.8 um wide
+    #   interior M5 columns (0.70 um M5 spacing).
+    # - VSS: 9.0 um tall full-width M4+M3+M2+M1 bridge (y=204.0..213.0, x=46..163.32, passing
+    #   cleanly under VDD M5 pin with no Via4 there) PLUS 31.26 um tall M1+M2+M3 east bridge
+    #   (y=214.0..245.26, x=140.8..162.82) PLUS 8.9 um east M5 highway (142.3..151.2 below
+    #   y=217.5, stepping to 144.4..151.2 up to y=233.9 to clear OIN pin at x=143.4).
+    Y_TOP_M45 = 233.90
+    m4_vdd = [(214.00, Y_TOP_M45, 46.00, 160.00)]
+    m4_vss = [
+        (2.05, 6.05, X_MIN, X_MAX),
+        (204.00, 213.00, 46.00, X_MAX),
+        (234.90, 239.50, 46.00, 130.50),
+    ]
     for ln in lanes:
         y0 = ln['y0']
         m4_vss.append((y0 + 5.00, y0 + 11.00, 46.00, X_MAX))
@@ -278,76 +294,87 @@ def build_clean(work, uniquify=True):
     for y1, y2, x1, x2 in m4_vss:
         D.rect('metal4', x1, y1, x2, y2)
 
-    # VDD 4-layer top feeder + top-right 4-layer pin-entry plate + east vertical M3+M2 highway
-    D.rect('metal1', 46.00, 207.50, 160.00, 222.50)
-    D.rect('metal2', 46.00, 207.50, 160.00, 222.50)
-    D.rect('metal3', 46.00, 207.50, 130.50, 222.50)
-    D.rect('metal3', 140.80, 207.50, 160.00, 222.50)
-    D.rect('metal4', 152.00, 207.50, 160.00, 245.26)
-    D.rect('metal1', 152.00, 240.20, 160.00, 245.26)
-    D.rect('metal2', 152.00, 240.20, 160.00, 245.26)
-    D.rect('metal3', 152.00, 240.20, 160.00, 245.26)
-    D.via_array(152.00, 240.20, 160.00, 245.26, 1, 4, pitch=0.80, margin=0.22)
-    # Parallel VDD M3+M2 vertical highway in x=152.0..156.5 (y=10..222.5)
-    D.rect('metal3', 152.00, 10.00, 156.50, 222.50)
-    D.rect('metal2', 152.00, 10.00, 156.50, 222.50)
-    for x1, x2 in [(54.5, 60.0), (70.0, 75.5), (85.5, 91.0), (101.0, 106.5), (116.5, 122.0), (125.0, 130.0), (141.0, 151.0), (152.0, 159.5)]:
-        D.via_array(x1, 207.50, x2, 222.50, 1, 4, pitch=1.30, margin=0.22)
+    # VDD top feeder M1-M3 west of output risers (x=46..130.5) + vertical M3+M2 highway (x=151.9..157.1)
+    D.rect('metal1', 46.00, 214.00, 130.50, Y_TOP_M45)
+    D.rect('metal2', 46.00, 214.00, 130.50, Y_TOP_M45)
+    D.rect('metal3', 46.00, 214.00, 130.50, Y_TOP_M45)
+    D.rect('metal3', 151.90, 10.00, 157.10, 203.00)
+    D.rect('metal2', 151.90, 10.00, 157.10, 203.00)
+    for x1, x2 in [(53.8, 60.6), (69.3, 76.1), (84.8, 91.6), (100.3, 107.1), (115.8, 122.6)]:
+        D.via_array(x1, 214.00, x2, Y_TOP_M45, 1, 4, pitch=1.10, margin=0.22)
     v4_vdd_cuts = 0
-    v4_vdd_cuts += D.via_array(157.82, 207.50, 159.82, 245.26, 4, 5, pitch=0.64, margin=0.22)
-    v4_vdd_cuts += D.via_array(152.00, 207.50, 156.50, 245.26, 4, 5, pitch=0.68, margin=0.22)
+    v4_vdd_cuts += D.via_array(157.82, 214.00, 159.82, Y_TOP_M45, 4, 5, pitch=0.58, margin=0.22)
+    v4_vdd_cuts += D.via_array(151.90, 214.00, 157.10, Y_TOP_M45, 4, 5, pitch=0.64, margin=0.22)
     for y1, y2, mx1, mx2 in m4_vdd[1:]:
-        v4_vdd_cuts += D.via_array(157.82, y1, 159.82, y2, 4, 5, pitch=0.90, margin=0.22)
-        D.via_array(152.00, y1, 156.50, y2, 2, 4, pitch=1.10, margin=0.22)
+        v4_vdd_cuts += D.via_array(157.82, y1, 159.82, y2, 4, 5, pitch=0.64, margin=0.22)
+        D.via_array(151.90, y1, 157.10, y2, 2, 4, pitch=0.95, margin=0.22)
 
-    # VSS 4-layer top feeder + full-height east spine + huge 141..151 riser block + parallel vertical VSS M3+M2 highway (146..151)
-    D.rect('metal1', 46.00, 224.00, 162.82, 239.00)
-    D.rect('metal2', 46.00, 224.00, 162.82, 239.00)
-    D.rect('metal3', 46.00, 224.00, 130.50, 239.00)
-    D.rect('metal3', 140.80, 224.00, 162.82, 239.00)
-    D.rect('metal4', 160.82, 2.05, X_MAX, 245.26)
-    D.rect('metal3', 160.82, 2.05, 162.82, 245.26)
-    D.rect('metal2', 160.82, 2.05, 162.82, 245.26)
-    D.rect('metal1', 160.82, 224.00, 162.82, 245.26)
-    # Parallel VSS M3+M2 vertical highway in x=146.0..151.0 (y=2.05..206.0, below VDD top feeder!)
-    D.rect('metal3', 146.00, 2.05, 151.00, 206.00)
-    D.rect('metal2', 146.00, 2.05, 151.00, 206.00)
+    # VSS full-width 4-layer feeder at y=204.0..213.0 + massive 31.26 um M1-M3 east bridge (214.0..245.26)
+    D.rect('metal1', 46.00, 204.00, 162.82, 213.00)
+    D.rect('metal2', 46.00, 204.00, 162.82, 213.00)
+    D.rect('metal3', 46.00, 204.00, 130.50, 213.00)
+    D.rect('metal3', 140.80, 204.00, 162.82, 213.00)
+    # Massive M1+M2+M3 east bridge from VSS pin (160.82..162.82) to VSS M5/M4 highway (140.8..162.82)
+    D.rect('metal1', 140.80, 213.00, 162.82, 245.26)
+    D.rect('metal2', 140.80, 213.00, 162.82, 245.26)
+    D.rect('metal3', 140.80, 213.00, 162.82, 245.26)
+    # West M1-M3 top VSS tie at y=234.9..239.5
+    D.rect('metal1', 46.00, 234.90, 130.50, 239.50)
+    D.rect('metal2', 46.00, 234.90, 130.50, 239.50)
+    D.rect('metal3', 46.00, 234.90, 130.50, 239.50)
+    # VSS east spine (y <= Y_TOP_M45 = 233.90 on M4/Via4)
+    D.rect('metal4', 160.82, 2.05, X_MAX, Y_TOP_M45)
+    D.rect('metal3', 160.82, 2.05, 162.82, Y_TOP_M45)
+    D.rect('metal2', 160.82, 2.05, 162.82, Y_TOP_M45)
+    # Parallel VSS M3+M2 vertical highway in x=142.3..151.1 (y=2.05..204.0)
+    D.rect('metal3', 142.30, 2.05, 151.10, 204.00)
+    D.rect('metal2', 142.30, 2.05, 151.10, 204.00)
     v4_vss_cuts = 0
-    v4_vss_cuts += D.via_array(160.82, 224.00, 162.82, 245.26, 1, 5, pitch=0.64, margin=0.22)
-    v4_vss_cuts += D.via_array(160.82, 2.05, 162.82, 223.00, 2, 5, pitch=1.20, margin=0.22)
-    D.via_array(141.00, 224.00, 151.00, 239.00, 1, 4, pitch=0.72, margin=0.22)
-    for x1, x2 in [(47.0, 52.5), (62.5, 68.0), (78.0, 83.5), (93.5, 99.0), (109.0, 114.5), (124.5, 130.0)]:
-        D.via_array(x1, 224.00, x2, 239.00, 1, 4, pitch=1.30, margin=0.22)
-    for y1, y2, mx1, mx2 in m4_vss[2:]:
-        D.via_array(146.00, y1, 151.00, y2, 2, 4, pitch=1.10, margin=0.22)
+    v4_vss_cuts += D.via_array(160.82, 204.00, 162.82, Y_TOP_M45, 1, 5, pitch=0.58, margin=0.22)
+    v4_vss_cuts += D.via_array(160.82, 2.05, 162.82, 203.00, 2, 5, pitch=0.90, margin=0.22)
+    D.via_array(141.00, 204.00, 151.10, 213.00, 1, 4, pitch=0.68, margin=0.22)
+    for x1, x2 in [(46.3, 53.1), (61.8, 68.6), (77.3, 84.1), (92.8, 99.6), (108.3, 115.1), (123.8, 130.4)]:
+        D.via_array(x1, 204.00, x2, 213.00, 1, 4, pitch=1.10, margin=0.22)
+        D.via_array(x1, 234.90, x2, 239.50, 1, 4, pitch=1.10, margin=0.22)
+    for y1, y2, mx1, mx2 in m4_vss[3:]:
+        D.via_array(142.30, y1, 151.10, y2, 2, 4, pitch=0.95, margin=0.22)
 
-    # Vertical Metal5 supply columns (do NOT touch east VDD/VSS pins or signal pins!)
+    # Widened Vertical Metal5 supply columns (0.70 um spacing, +25-75% wider; x>=143 stops at 233.90)
     m5_vss_cols = [
-        (47.0, 52.5), (62.5, 68.0), (78.0, 83.5), (93.5, 99.0),
-        (109.0, 114.5), (124.5, 130.0), (146.0, 151.0), (160.82, 162.82),
+        (46.3, 53.1), (61.8, 68.6), (77.3, 84.1), (92.8, 99.6),
+        (108.3, 115.1), (123.8, 130.4), (144.4, 151.2), (160.82, 162.82),
     ]
     m5_vdd_cols = [
-        (54.5, 60.0), (70.0, 75.5), (85.5, 91.0), (101.0, 106.5),
-        (116.5, 122.0), (136.0, 141.5), (152.0, 156.5), (157.82, 159.82),
+        (53.8, 60.6), (69.3, 76.1), (84.8, 91.6), (100.3, 107.1),
+        (115.8, 122.6), (135.2, 141.6), (151.9, 157.1), (157.82, 159.82),
     ]
-    for x1, x2 in m5_vss_cols[:-1]:
-        D.rect('metal5', x1, 2.05, x2, 239.00)
+    for x1, x2 in m5_vss_cols[:-2]:
+        D.rect('metal5', x1, 2.05, x2, 239.50)
+    # East VSS M5 column: 8.9 um wide (142.3..151.2) below OIN pin (y<=217.5), 6.8 um up to 213.0!
+    D.rect('metal5', 142.30, 2.05, 151.20, 213.00)
     for x1, x2 in m5_vdd_cols[:-2]:
-        D.rect('metal5', x1, 10.00, x2, 222.50)
-    D.rect('metal5', 152.00, 10.00, 156.50, 245.26)
+        ytop = 217.50 if x1 >= 135.0 else Y_TOP_M45
+        D.rect('metal5', x1, 10.00, x2, ytop)
+    D.rect('metal5', 151.90, 10.00, 157.10, Y_TOP_M45)
 
     for x1, x2 in m5_vdd_cols[:-2]:
+        ytop = 217.50 if x1 >= 135.0 else Y_TOP_M45
         for y1, y2, mx1, mx2 in m4_vdd:
-            if x1 >= mx1 - 0.01 and x2 <= mx2 + 0.01:
-                p = 0.72 if y1 >= 207.0 else 0.95
-                v4_vdd_cuts += D.via_array(x1, y1, x2, y2, 4, 5, pitch=p, margin=0.22)
+            if x1 >= mx1 - 0.01 and x2 <= mx2 + 0.01 and y1 < ytop - 1.0:
+                p = 0.68 if y1 >= 213.5 else 0.90
+                v4_vdd_cuts += D.via_array(x1, y1, x2, min(y2, ytop), 4, 5, pitch=p, margin=0.22)
     for y1, y2, mx1, mx2 in m4_vdd[1:]:
-        v4_vdd_cuts += D.via_array(152.00, y1, 156.50, y2, 4, 5, pitch=0.95, margin=0.22)
-    for x1, x2 in m5_vss_cols[:-1]:
+        v4_vdd_cuts += D.via_array(151.90, y1, 157.10, y2, 4, 5, pitch=0.80, margin=0.22)
+    for x1, x2 in m5_vss_cols[:-2]:
         for y1, y2, mx1, mx2 in m4_vss:
             if x1 >= mx1 - 0.01 and x2 <= mx2 + 0.01:
-                p = 0.72 if y1 >= 223.0 else 0.95
+                p = 0.68 if y1 >= 203.5 else 0.90
                 v4_vss_cuts += D.via_array(x1, y1, x2, y2, 4, 5, pitch=p, margin=0.22)
+    # East VSS M5 column (142.3..151.2, y=2.05..213.0) Via4 to all m4_vss straps below 213.0
+    for y1, y2, mx1, mx2 in m4_vss:
+        if y2 <= 213.5 and 142.3 >= mx1 - 0.01 and 151.2 <= mx2 + 0.01:
+            p = 0.64 if y1 >= 203.5 else 0.80
+            v4_vss_cuts += D.via_array(142.30, y1, 151.20, y2, 4, 5, pitch=p, margin=0.22)
 
     # 3. Place Devices and Route Each of the 4 Self-Contained Lanes
     cap_m = meta['pt_lo_txbuf__cap_mim_w14_l14']

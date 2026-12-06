@@ -1,0 +1,42 @@
+{
+  "revision": "v12_m4m5_obs_pullback",
+  "reason": "Clear LEF OBS Metal4 and west Metal5 in [144.5..161.82, 235.0..245.26] (GDS x >= 145.0, y >= 233.95) so kl_place.py SRT.route drops Via4 onto Metal4 for 10 um (lo_txbuf.VSS) / 6 um (lo_txbuf.VDD) strap escape, passing place_lint plate_fail.",
+  "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_txbuf.gds",
+  "gds_sha256": "35572e005d26762842fd872dd8badb3a987b5a2582bebaef67e88dd99e52fc76",
+  "outline_um": [1.5, 0.0, 163.32, 245.26],
+  "exact_v3_outline_and_pin_parity": true,
+  "lef_obs_window_144p5_161p82_235_245p26": {
+    "Metal4_empty": true,
+    "Metal5_outside_pins_empty": true
+  },
+  "gates": {
+    "magic_drc_full": 0,
+    "klayout_drc_main": 0,
+    "klayout_drc_antenna": 0,
+    "netgen_lvs_vs_schematic": "Circuits match uniquely (0 property errors)",
+    "readback_lvs_vs_lvs_spice": "match (216=216 census exact, Netgen unique, 0 prop errors)",
+    "readback_lvs_vs_schematic": "Netgen unique, 0 property errors",
+    "via4_cuts": {"VDD": 3437, "VSS": 3862},
+    "dc_mesh_45mA_mV": {
+      "point_feed_y244p01": {"VDD_max": 27.61, "VDD_avg": 25.81, "VSS_max": 30.27, "VSS_avg": 28.20},
+      "below_y233p90_strap_landed": {"VDD_max": 18.35, "VSS_max": 20.95}
+    },
+    "rcx_stats": {
+      "signal_nets": 43,
+      "nets_with_r": 28,
+      "resistors": 16594,
+      "r_total_ohm": 231544.0,
+      "coupling_pf": 0.456,
+      "ground_c_after_pf": 1.515,
+      "ground_c_ref_pf": 1.515,
+      "ground_c_max_rel_err": 0.0
+    }
+  },
+  "rc_bench_v12": [
+    {"corner": "typical", "vdd": 3.30, "amp": 0.10, "feed": "point_y244p01", "fi_GHz": 2.4000, "fq_GHz": 2.4000, "per_i_ps": [416.6, 416.7], "qi_deg": 90.22, "duty_pct": 50.00, "idd_mA": 36.79, "ir_vdd_avg_pk_mV": [23.6, 30.2], "ir_vss_avg_pk_mV": [24.9, 41.1]},
+    {"corner": "ff", "vdd": 3.50, "amp": 0.10, "feed": "point_y244p01", "fi_GHz": 2.4001, "fq_GHz": 2.4001, "per_i_ps": [416.6, 416.7], "qi_deg": 90.35, "duty_pct": 50.00, "idd_mA": 47.36, "ir_vdd_avg_pk_mV": [31.2, 38.5], "ir_vss_avg_pk_mV": [33.1, 51.2]},
+    {"corner": "ss", "vdd": 3.15, "amp": 0.17, "feed": "point_y244p01", "fi_GHz": 2.4000, "fq_GHz": 2.4000, "per_i_ps": [416.6, 416.7], "qi_deg": 89.77, "duty_pct": 49.99, "idd_mA": 28.13},
+    {"corner": "ss", "vdd": 3.15, "amp": 0.10, "feed": "point_y244p01", "fi_GHz": 2.3893, "fq_GHz": 2.4039, "per_i_ps": [396.4, 439.9], "qi_deg": 92.38, "duty_pct": 50.89, "idd_mA": 21.77, "ir_vdd_avg_pk_mV": [14.2, 22.6], "ir_vss_avg_pk_mV": [15.0, 31.5]},
+    {"corner": "ss", "vdd": 3.15, "amp": 0.10, "feed": "chip_strap_y235_245", "fi_GHz": 2.4005, "fq_GHz": 2.3966, "per_i_ps": [416.3, 416.9], "per_q_ps": [417.2, 417.3], "qi_deg": 91.72, "idd_mA": 28.21}
+  ]
+}

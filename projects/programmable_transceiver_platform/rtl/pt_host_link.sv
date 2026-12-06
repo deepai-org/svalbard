@@ -451,9 +451,14 @@ module pt_h2d_gearbox(input wire rst_n, input wire [1:0] mode, input wire h2d_cl
     // rg1, same reset, same SDC crossing bound via the rg1* name), so no compare input carries a fan-out buffer. rg1
     // itself now feeds only rg2. A copy that samples a Gray change one cycle earlier or later than another gives the
     // old pointer (full conservative) or the new one (exact) for that candidate: both are safe.
-    (* keep = 1 *) reg [3:0] rg1c0;
-    (* keep = 1 *) reg [3:0] rg1c1;
-    (* keep = 1 *) reg [3:0] rg1c2;
+    // (pt_rep_dff, kept hierarchy like the entry-enable copies: plain regs were merged by synthesis.)
+    wire [3:0] rg1c0, rg1c1, rg1c2;
+    genvar gr;
+    generate for (gr = 0; gr < 4; gr = gr + 1) begin : rg1c
+        pt_rep_dff c0(.clk(ckb), .rst_n(hr_n), .d(rgray[gr]), .q(rg1c0[gr]));
+        pt_rep_dff c1(.clk(ckb), .rst_n(hr_n), .d(rgray[gr]), .q(rg1c1[gr]));
+        pt_rep_dff c2(.clk(ckb), .rst_n(hr_n), .d(rgray[gr]), .q(rg1c2[gr]));
+    end endgenerate
     wire [3:0] rgx0 = {~rg1c0[3:2], rg1c0[1:0]};
     wire [3:0] rgx1 = {~rg1c1[3:2], rg1c1[1:0]};
     wire [3:0] rgx2 = {~rg1c2[3:2], rg1c2[1:0]};
@@ -474,13 +479,13 @@ module pt_h2d_gearbox(input wire rst_n, input wire [1:0] mode, input wire h2d_cl
     always @(posedge ckb or negedge hr_n)
         if (!hr_n) begin
             phase <= 2'd0; wr_now <= 1'b0;
-            woh <= 8'b00000001; wb <= 4'd0; wg <= 4'd0; wbn <= 4'd1; wgn <= 4'd1; wgnn <= 4'd3; wr_last <= 1'b0; c_wg <= 1'b0; c_wgn <= 1'b0; c_wgnn <= 1'b0; rg1 <= 4'd0; rg1c0 <= 4'd0; rg1c1 <= 4'd0; rg1c2 <= 4'd0; rg2 <= 4'd0; overflow <= 1'b0; full <= 1'b0;
+            woh <= 8'b00000001; wb <= 4'd0; wg <= 4'd0; wbn <= 4'd1; wgn <= 4'd1; wgnn <= 4'd3; wr_last <= 1'b0; c_wg <= 1'b0; c_wgn <= 1'b0; c_wgnn <= 1'b0; rg1 <= 4'd0; rg2 <= 4'd0; overflow <= 1'b0; full <= 1'b0;
         end else begin
             full <= wr_last ? (wr_full ? c_wgnn : c_wgn) : (wr_full ? c_wgn : c_wg);
             wr_last <= wr_now;   // a write happened at the previous edge
             c_wg <= wg == rgx0; c_wgn <= wgn == rgx1; c_wgnn <= wgnn == rgx2;
             phase <= phase + 1'b1;
-            rg1 <= rgray; rg2 <= rg1; rg1c0 <= rgray; rg1c1 <= rgray; rg1c2 <= rgray;
+            rg1 <= rgray; rg2 <= rg1;
             if (done && !any_we && hrun) overflow <= 1'b1;   // a complete quad found no free entry
             wr_now <= next_done && !full;
             if (any_we) begin

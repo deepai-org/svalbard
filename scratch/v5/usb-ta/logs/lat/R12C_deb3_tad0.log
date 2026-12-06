@@ -1,0 +1,40 @@
+CFG2 AMP=400.0 TR=628.0 THR=145.0 PKT=300.0 PPM=20.0 STORM=0.0 RATE_KHZ=480000
+CFG wstb_half=20.8333 det_half=2.0833 wtx_half=10.41667 DEB=3 TAD=0 TA=1 N=24 SEED=11
+ID=0000
+COMMIT islands err=0000 info=0000
+  COMMITSTAT 0103
+  ABI 0003
+COMMIT usb_hs err=0000 info=0000
+  COMMITSTAT 0202
+  ABI 0003
+COMMIT usbdrive_active err=0000 info=0000
+  COMMITSTAT 0303
+  ABI 0003
+SETUP hs_en=1 ser_en=1 det_clk_period_ns=4.166
+T 0 eop=248679218 hsdrv=0 data=245268265 pre=0
+T 1 eop=294796708 hsdrv=0 data=291436409 pre=0
+T 2 eop=340928681 hsdrv=0 data=337562885 pre=0
+T 3 eop=387063141 hsdrv=0 data=383689361 pre=0
+T 4 eop=433267909 hsdrv=434024305 data=429836671 pre=0
+T 5 eop=477147639 hsdrv=0 data=473796411 pre=0
+T 6 eop=523249786 hsdrv=0 data=519902053 pre=0
+T 7 eop=569411202 hsdrv=0 data=566007695 pre=0
+T 8 eop=615588517 hsdrv=0 data=612175839 pre=0
+T 9 eop=661699653 hsdrv=0 data=658343983 pre=0
+T 10 eop=707863748 hsdrv=0 data=704470459 pre=0
+T 11 eop=754016245 hsdrv=0 data=750638603 pre=0
+T 12 eop=800176585 hsdrv=0 data=796785913 pre=0
+T 13 eop=846396201 hsdrv=847183359 data=842933223 pre=0
+T 14 eop=890302344 hsdrv=0 data=886955465 pre=0
+T 15 eop=936466602 hsdrv=0 data=933061107 pre=0
+T 16 eop=982658860 hsdrv=983416885 data=979229251 pre=0
+T 17 eop=1026599518 hsdrv=0 data=1023188991 pre=0
+T 18 eop=1072710719 hsdrv=0 data=1069357135 pre=0
+T 19 eop=1118814443 hsdrv=0 data=1115483611 pre=0
+T 20 eop=1164967136 hsdrv=0 data=1161589253 pre=0
+T 21 eop=1211164564 hsdrv=1211924197 data=1207736563 pre=0
+T 22 eop=1255059288 hsdrv=0 data=1251696303 pre=0
+T 23 eop=1301276170 hsdrv=1302010413 data=1297822779 pre=0
+MISS 94 of 2040 det samples in-packet
+DONE errs=0
+tb_usb_ta.sv:151: $finish called at 1304411170 (1ps)

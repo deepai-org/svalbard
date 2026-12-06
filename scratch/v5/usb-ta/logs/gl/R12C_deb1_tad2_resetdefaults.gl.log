@@ -1,0 +1,22 @@
+CFG2 AMP=400.0 TR=628.0 THR=145.0 PKT=300.0 PPM=20.0 STORM=0.0 RATE_KHZ=480000
+CFG wstb_half=20.8333 det_half=2.0833 wtx_half=10.41667 DEB=1 TAD=2 TA=1 N=6 SEED=24
+ID=5356
+COMMIT islands err=0000 info=0000
+  COMMITSTAT 0103
+  ABI 0003
+COMMIT usb_hs err=0000 info=0000
+  COMMITSTAT 0202
+  ABI 0003
+COMMIT usbdrive_active err=0000 info=0000
+  COMMITSTAT 0303
+  ABI 0003
+SETUP hs_en=1 ser_en=1 det_clk_period_ns=4.166
+T 0 eop=248642498 hsdrv=249310061 data=245268265 pre=0
+T 1 eop=294759467 hsdrv=295394869 data=291415575 pre=0
+T 2 eop=340906640 hsdrv=341563013 data=337521217 pre=0
+T 3 eop=387126747 hsdrv=387814493 data=383668527 pre=0
+T 4 eop=433300254 hsdrv=433982637 data=429899173 pre=0
+T 5 eop=479456874 hsdrv=0 data=476067317 pre=0
+MISS 75 of 516 det samples in-packet
+DONE errs=0
+tb_usb_ta.sv:151: $finish called at 484856874 (1ps)

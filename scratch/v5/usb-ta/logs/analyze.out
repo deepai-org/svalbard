@@ -1,0 +1,102 @@
+SUMMARY {
+ "recommended": "R48I: slicer.capture.rate_mode quarter + CDR at 1.92 Gb/s (wire_rx_clk 48 MHz), det_clk from board AUX 312.5 MHz (debug.clk_select.wire_line=3 aux_clk, clockmux.config.host_prescale=1 (div2), det N=4 -> 39.06 MHz), usb.config.debounce_diff 2, ta_delay 0",
+ "recommended_digital_max_ns": 305.183,
+ "recommended_total_max_ns": {
+  "tt": 324.0,
+  "ss": 327.0,
+  "ss_pess": 327.4
+ },
+ "recommended_margin_ns": {
+  "tt": 76.0,
+  "ss": 73.0,
+  "ss_pess": 72.6
+ },
+ "recommended_false_eop": {
+  "count": 0,
+  "host_signalling_us": 8000.0,
+  "debounce": "1 and 2"
+ },
+ "as_documented_digital_max_ns": 687.746,
+ "as_documented_total_max_ns": {
+  "tt": 706.6,
+  "ss": 709.6,
+  "ss_pess": 709.9
+ },
+ "fpga_full_rate_d2h_plus_h2d_min_ns": 549.062
+}
+KA True NEG {'trials': 24, 'pre_eop_responses': 24, 'detected': True}
+GL R12C_deb1_tad2_resetdefaults eq_rtl True max 687.746 pre 0 nores 1 marg_ss_pess -309.9
+GL R24I_deb0_tad0 eq_rtl True max 366.279 pre 0 nores 0 marg_ss_pess 11.5
+GL neg_gateoff_R48I_deb1_tad0 eq_rtl True max None pre 4 nores 0 marg_ss_pess None
+GL tok_R48I_deb1_tad0 eq_rtl True max 293.989 pre 0 nores 0 marg_ss_pess 83.8
+GL tok_R48I_deb2_tad2 eq_rtl True max 352.433 pre 0 nores 0 marg_ss_pess 25.4
+XL ka_R48I_deb1_tad0_fixed 236.013 284.08 pre 0 nores 0
+XL ka_R48I_deb1_tad7 378.295 439.264 pre 0 nores 0
+XL ka_R48I_deb1_tad7_fixed 381.851 429.918 pre 0 nores 0
+XL neg_gateoff_R48I_deb1_tad0 None None pre 24 nores 0
+XS storm_R48I_deb1_a250tr800_ppm20_s7 0
+XS storm_R48I_deb1_a250tr800_ppm20_s8 0
+XS storm_R48I_deb1_a250tr800_ppm500_s7 0
+XS storm_R48I_deb1_a250tr800_ppm500_s8 0
+XS storm_R48I_deb1_a400_ppm500_s7 0
+XS storm_R48I_deb1_a400_ppm500_s8 0
+XS storm_R48I_deb2_a250tr800_ppm20_s7 0
+XS storm_R48I_deb2_a250tr800_ppm20_s8 0
+XS storm_R48I_deb2_a250tr800_ppm500_s7 0
+XS storm_R48I_deb2_a250tr800_ppm500_s8 0
+XS storm_R48I_deb2_a400_ppm500_s7 0
+XS storm_R48I_deb2_a400_ppm500_s8 0
+XL tok_R48C_deb1_tad0 246.369 278.905 pre 0 nores 1
+XL tok_R48I_deb1_tad0 232.522 282.969 pre 0 nores 0
+XL tok_R48I_deb1_tad2 252.696 327.188 pre 0 nores 0
+XL tok_R48I_deb2_tad0 264.463 304.022 pre 0 nores 0
+XL tok_R48I_deb2_tad2 295.431 348.196 pre 0 nores 0
+FPGA {'div2': {'h2d_stage_min_ns': 525.793, 'h2d_stage_max_ns': 934.139, 'd2h_min_ns': 429.411, 'd2h_max_ns': 828.377, 'n_h': 33, 'n_d': 40, 'locked': True}, 'full': {'h2d_stage_min_ns': 300.179, 'h2d_stage_max_ns': 495.413, 'd2h_min_ns': 248.883, 'd2h_max_ns': 445.499, 'n_h': 33, 'n_d': 40, 'locked': True}}
+R12C  deb=0 tad=0 dig= 472.8.. 553.7 tt= 572.5 ss= 575.5 marg_ss_pess=-175.8 pre=0 nores=2 fe20=140 fe200=176 FAIL
+R12C  deb=0 tad=2 dig= 515.0.. 589.8 tt= 608.7 ss= 611.6 marg_ss_pess=-212.0 pre=0 nores=1 fe20=140 fe200=176 FAIL
+R12C  deb=1 tad=0 dig= 556.2.. 637.0 tt= 655.9 ss= 658.9 marg_ss_pess=-259.2 pre=0 nores=2 fe20=86 fe200=84 FAIL
+R12C  deb=1 tad=2 dig= 598.1.. 673.5 tt= 692.4 ss= 695.4 marg_ss_pess=-295.7 pre=0 nores=3 fe20=86 fe200=84 FAIL
+R12C  deb=2 tad=0 dig= 641.8.. 716.8 tt= 735.6 ss= 738.6 marg_ss_pess=-338.9 pre=0 nores=4 fe20=36 fe200=34 FAIL
+R12C  deb=2 tad=2 dig= 685.9.. 764.8 tt= 783.7 ss= 786.6 marg_ss_pess=-387.0 pre=0 nores=3 fe20=36 fe200=34 FAIL
+R12C  deb=3 tad=0 dig= 734.2.. 787.2 tt= 806.0 ss= 809.0 marg_ss_pess=-409.3 pre=0 nores=19 fe20=16 fe200=18 FAIL
+R12C  deb=3 tad=2 dig= 781.4.. 841.2 tt= 860.0 ss= 863.0 marg_ss_pess=-463.4 pre=0 nores=18 fe20=16 fe200=18 FAIL
+R12I  deb=0 tad=0 dig= 475.0.. 556.2 tt= 575.1 ss= 578.0 marg_ss_pess=-178.4 pre=0 nores=2 fe20=174 fe200=200 FAIL
+R12I  deb=0 tad=2 dig= 379.7.. 598.0 tt= 616.9 ss= 619.8 marg_ss_pess=-220.2 pre=0 nores=0 fe20=174 fe200=200 FAIL
+R12I  deb=1 tad=0 dig= 531.8.. 636.4 tt= 655.3 ss= 658.3 marg_ss_pess=-258.6 pre=0 nores=3 fe20=14 fe200=4 FAIL
+R12I  deb=1 tad=2 dig= 532.8.. 681.7 tt= 700.6 ss= 703.5 marg_ss_pess=-303.9 pre=0 nores=1 fe20=14 fe200=4 FAIL
+R12I  deb=2 tad=0 dig= 669.5.. 720.2 tt= 739.0 ss= 742.0 marg_ss_pess=-342.3 pre=0 nores=10 fe20=0 fe200=0 FAIL
+R12I  deb=2 tad=2 dig= 652.8.. 765.2 tt= 784.0 ss= 787.0 marg_ss_pess=-387.3 pre=0 nores=1 fe20=0 fe200=0 FAIL
+R12I  deb=3 tad=0 dig= 756.4.. 796.8 tt= 815.7 ss= 818.6 marg_ss_pess=-419.0 pre=0 nores=20 fe20=0 fe200=0 FAIL
+R12I  deb=3 tad=2 dig= 781.4.. 841.6 tt= 860.4 ss= 863.4 marg_ss_pess=-463.7 pre=0 nores=17 fe20=0 fe200=0 FAIL
+R24C  deb=0 tad=0 dig= 322.6.. 360.5 tt= 379.4 ss= 382.3 marg_ss_pess=  17.3 pre=0 nores=0 fe20=256 fe200=310 LAT-OK
+R24C  deb=0 tad=2 dig= 324.1.. 402.6 tt= 421.4 ss= 424.4 marg_ss_pess= -24.7 pre=0 nores=0 fe20=256 fe200=310 FAIL
+R24C  deb=1 tad=0 dig= 324.1.. 402.6 tt= 421.4 ss= 424.4 marg_ss_pess= -24.7 pre=0 nores=0 fe20=144 fe200=128 FAIL
+R24C  deb=1 tad=2 dig= 406.3.. 444.6 tt= 463.4 ss= 466.4 marg_ss_pess= -66.8 pre=0 nores=0 fe20=144 fe200=128 FAIL
+R24C  deb=2 tad=0 dig= 406.3.. 444.6 tt= 463.4 ss= 466.4 marg_ss_pess= -66.8 pre=0 nores=0 fe20=78 fe200=74 FAIL
+R24C  deb=2 tad=2 dig= 387.2.. 485.6 tt= 504.5 ss= 507.4 marg_ss_pess=-107.8 pre=0 nores=1 fe20=78 fe200=74 FAIL
+R24C  deb=3 tad=0 dig= 387.2.. 485.6 tt= 504.5 ss= 507.4 marg_ss_pess=-107.8 pre=0 nores=1 fe20=50 fe200=34 FAIL
+R24C  deb=3 tad=2 dig= 447.7.. 527.3 tt= 546.1 ss= 549.1 marg_ss_pess=-149.5 pre=0 nores=2 fe20=50 fe200=34 FAIL
+R24I  deb=0 tad=0 dig= 282.7.. 364.9 tt= 383.8 ss= 386.8 marg_ss_pess=  12.9 pre=0 nores=0 fe20=0 fe200=0 ROBUST
+R24I  deb=0 tad=2 dig= 339.2.. 402.9 tt= 421.7 ss= 424.7 marg_ss_pess= -25.1 pre=0 nores=0 fe20=0 fe200=0 FAIL
+R24I  deb=1 tad=0 dig= 339.2.. 402.9 tt= 421.7 ss= 424.7 marg_ss_pess= -25.1 pre=0 nores=0 fe20=0 fe200=0 FAIL
+R24I  deb=1 tad=2 dig= 379.1.. 444.2 tt= 463.1 ss= 466.1 marg_ss_pess= -66.4 pre=0 nores=0 fe20=0 fe200=0 FAIL
+R24I  deb=2 tad=0 dig= 379.1.. 444.2 tt= 463.1 ss= 466.1 marg_ss_pess= -66.4 pre=0 nores=0 fe20=0 fe200=0 FAIL
+R24I  deb=2 tad=2 dig= 422.5.. 491.6 tt= 510.5 ss= 513.5 marg_ss_pess=-113.8 pre=0 nores=2 fe20=0 fe200=0 FAIL
+R24I  deb=3 tad=0 dig= 424.4.. 475.4 tt= 494.2 ss= 497.2 marg_ss_pess= -97.5 pre=0 nores=4 fe20=0 fe200=0 FAIL
+R24I  deb=3 tad=2 dig= 464.5.. 533.9 tt= 552.8 ss= 555.7 marg_ss_pess=-156.1 pre=0 nores=3 fe20=0 fe200=0 FAIL
+R48C  deb=0 tad=0 dig= 217.2.. 245.9 tt= 264.8 ss= 267.7 marg_ss_pess= 131.9 pre=0 nores=0 fe20=564 fe200=580 LAT-OK
+R48C  deb=0 tad=2 dig= 265.0.. 299.8 tt= 318.7 ss= 321.7 marg_ss_pess=  78.0 pre=0 nores=0 fe20=564 fe200=580 LAT-OK
+R48C  deb=1 tad=0 dig= 243.7.. 272.2 tt= 291.0 ss= 294.0 marg_ss_pess= 105.7 pre=0 nores=0 fe20=254 fe200=252 LAT-OK
+R48C  deb=1 tad=2 dig= 285.7.. 320.7 tt= 339.5 ss= 342.5 marg_ss_pess=  57.1 pre=0 nores=0 fe20=254 fe200=252 LAT-OK
+R48C  deb=2 tad=0 dig= 265.0.. 299.8 tt= 318.7 ss= 321.7 marg_ss_pess=  78.0 pre=0 nores=0 fe20=132 fe200=134 LAT-OK
+R48C  deb=2 tad=2 dig= 299.9.. 329.6 tt= 348.5 ss= 351.4 marg_ss_pess=  48.2 pre=0 nores=0 fe20=132 fe200=134 LAT-OK
+R48C  deb=3 tad=0 dig= 285.7.. 320.7 tt= 339.5 ss= 342.5 marg_ss_pess=  57.1 pre=0 nores=0 fe20=72 fe200=74 LAT-OK
+R48C  deb=3 tad=2 dig= 327.7.. 358.2 tt= 377.1 ss= 380.0 marg_ss_pess=  19.6 pre=0 nores=0 fe20=72 fe200=74 LAT-OK
+R48I  deb=0 tad=0 dig=  14.9.. 262.3 tt= 281.1 ss= 284.1 marg_ss_pess= 115.5 pre=1 nores=0 fe20=606 fe200=588 FAIL
+R48I  deb=0 tad=2 dig=  24.4.. 299.0 tt= 317.8 ss= 320.8 marg_ss_pess=  78.8 pre=0 nores=0 fe20=606 fe200=588 LAT-OK
+R48I  deb=1 tad=0 dig= 236.3.. 285.7 tt= 304.6 ss= 307.6 marg_ss_pess=  92.1 pre=0 nores=0 fe20=0 fe200=0 ROBUST
+R48I  deb=1 tad=2 dig= 264.8.. 324.0 tt= 342.9 ss= 345.8 marg_ss_pess=  53.8 pre=0 nores=0 fe20=0 fe200=0 ROBUST
+R48I  deb=2 tad=0 dig= 261.7.. 305.2 tt= 324.0 ss= 327.0 marg_ss_pess=  72.6 pre=0 nores=0 fe20=0 fe200=0 ROBUST
+R48I  deb=2 tad=2 dig= 295.2.. 344.8 tt= 363.7 ss= 366.7 marg_ss_pess=  33.0 pre=0 nores=0 fe20=0 fe200=0 ROBUST
+R48I  deb=3 tad=0 dig= 264.8.. 324.0 tt= 342.9 ss= 345.8 marg_ss_pess=  53.8 pre=0 nores=0 fe20=0 fe200=0 ROBUST
+R48I  deb=3 tad=2 dig= 315.4.. 369.1 tt= 388.0 ss= 390.9 marg_ss_pess=   8.7 pre=0 nores=0 fe20=0 fe200=0 ROBUST

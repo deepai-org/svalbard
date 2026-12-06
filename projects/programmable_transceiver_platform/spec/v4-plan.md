@@ -46,3 +46,20 @@ under a running build, each agent in its own worktree, kill by PID.
 RFT-07 (risk-accepted, `i13`), RFR-16 (area only), LO-18 (EN pin needs a macro change), TIM-40 silicon VG split (bring-up
 sequence verified in v3), PDN-19 `pt_decap_tile` Metal1 width (footprint churn), digital macro re-hardening (unless item 3
 proves a dead-chip RTL bug), MOD-*, PKG-* / BRD-*, RF NF / IIP3 performance misses, slow-die digital derate.
+
+## Outcome (2026-12-06, `pt_rf-v4` / `pt_wired-v4`)
+
+| Item | Result |
+| --- | --- |
+| 0 Gate hygiene | Done (B): `route_gate` non-PDN shorts, `route_rc_gate` antd fix (HOST_CLK finite), `chip_antenna` in `run.sh`, bootpath diodes. |
+| 1 Safe baseline | Done: strapped rails −94 to −98 % R on both chips, keep-plate, PDN-13 hooks. K2IR rf 1/497 (`iso_clk_obs.VDD`), wired 1/482 (`detect.VSS`), both errata. |
+| 2 INT-40 | Done: rf ships the analog fill keep-out set; K10 0 in pad openings on both chips. |
+| 3 Function sims | WRX-01 DEGRADED (locks from ≥ +0.2 % aim; ss 3.15 V never locked; erratum + bring-up rule). WTX-08 passes tt/ss/ff (tt after a matched-rate rerun; the earlier fail was a bench word slip); swing below PCIe stays an erratum. RFT-06 closed with LO-16 (+1.26 dBm, 45 dB IRR at tt). LO-04 GO with errata (even N_reg; `lo_ext` fallback). |
+| 4 LO-16 | Done: `pt_lo_txbuf` 35572e00 ships on rf. Needed three rf-only assembly fixes after the freeze, each reviewed: strap width cap (`0725228c`), same-net BAR pin merge (`65c09618`), M5 strap-to-pin notch fill (`cba53680`). |
+| 5 INT-04 | Little tap gap left to close; rf ATB codes 10 and 25 stay errata. |
+| 6 INT-39 | Not attempted (condition: both v4a3 routes clean by 01:30Z, not met). Stays open. |
+| Signoff rulings | `grid_conn` accepts routed pin-to-pin and pad-ended straps (`9599e69d`, `cba53680`); rf DRT cap 2 → 4 for 4 named LEF-abstract markers with 0 GDS spacing errors (`e64a1903`). |
+
+Final candidates: pt_wired v4a3 (GDS b09143bf, filled 58c22ad9, precheck 1.8.2 0/0/0/0/0, signoff 15/15, verify_release READY vs v3); pt_rf v4a8 (GDS 51907e38, filled 96068394, precheck 1.8.2 0/0/0/0/0, signoff 15/15, verify_release READY vs v3).
+
+Process lessons for v5 (script changes queued after tagging): build flags as defaults in `run.sh`; `release.sh` refuses a run from another checkout and stops early without `signoff.json`; `lvs_bb` mounts the run's own worktree; the wired TX bench takes its stimulus rate from the ring.

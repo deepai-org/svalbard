@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_rf` v3)
+## Summary for bring-up (`pt_rf` v4)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `PDN-02`, `BRD-03`). With the v2 digital macro (`9651fbd0`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -9,6 +9,12 @@
 - **`ATB0`/`ATB1` debug path note (v3 Track 5 `atb_pad`, `ESD-08` CLOSED on both chips):** `pt_rf` v3 (`v3rel-rf-s8`) ships the redesigned 6 V `atb_pad` (`2e3e49a9`) with a `175 Ω` `ppolyf_u` series ESD resistor (`XRESD`), 6 V CDM clamp, and 6 V OVP/pass-gate devices (`ESD-08` closed in silicon). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1` voltages (series resistance `~175 Ω` + pass-gate Ron).
 - **Bring-up check for `RAIL_lod` (`PDN-18` single named v3 `route_rc` exception):** measure the LO-divider rail drop under load at bring-up (`RAIL_lod` worst-pair segment `399.6 Ω`, `+32.5 %` vs v2 ratchet / `+57.1 %` vs v2 build; K2 continuity + hook IR on all `RAIL_lod` pins pass).
 - **Use the separate, keyed `pt_rf` test board (`BP-4a`).** Never cross-mate a `pt_rf` COB carrier onto a `pt_wired` test board (extra `VDD` contacts `22, 47, 50, 55` and `VSS` contacts `20, 21, 23, 56, 57, 59, 60`). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug) and `B53` powered-off pin isolation.
+
+**v4 changes (`v4a8-rf`, unfilled GDS `51907e38`, filled `96068394`):**
+- **`LO-16` fixed:** `pt_lo_txbuf` `35572e00` (wider supply mesh, multi-cut, frozen outline) ships; closes `RFT-06` (R+C TX end to end with the real LO: `+1.26 dBm`, `45 dB` image rejection at tt).
+- **`INT-40` closed on rf:** fill uses `KSET=analog` with the keep-out minus `Pad` (`9269` dummies stripped, `0` in `64` boxes, `0` in pad openings).
+- **`PDN-18` straps:** strapped rails `−94` to `−98 %` R vs v3; all 27 protected nets within `+20 %` (worst `RAIL_rf_rx` `+12.9 %`); the v3 `RAIL_lod` exception is retired.
+- **Remaining errata:** K2IR `1/497` (`iso_clk_obs.VDD`, no current, survivable); ATB codes 10 and 25 not connected (`INT-04`); even `N_reg` only (`LO-17`, `LO-04`); K4 `spi_mosi` aggressor case undershoots to `−0.43 V` at the pad (within clamp, ACKed).
 
 **v3 changes, chip-killer audits, assembly/power-grid state, and silicon errata:**
 1. **v3 Track 5 native silicon fixes (`f89812cc`, `v3rel-rf-s8`, unfilled GDS `0d9d0099`, per-cell XOR `0/0` vs Track 5 masters, Rule-3 ACKed):**

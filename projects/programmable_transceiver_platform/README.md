@@ -85,10 +85,12 @@ Standing rules are in `scratch/reviews/MANDATE.md`; these are the ones that shap
 
 ## Current status
 
-Pre-silicon. Ready-to-submit layouts exist for both chips (`v0`–`v3` published on GitHub Releases; latest `v3`); each revision replaces the previous one as deficiencies are fixed, and the latest revision at the shuttle deadline ships.
+Pre-silicon. Ready-to-submit layouts exist for both chips (`v0`–`v4` published on GitHub Releases; latest `v4`); each revision replaces the previous one as deficiencies are fixed, and the latest revision at the shuttle deadline ships.
 
 | Release | Source (tag) | Result | Files |
 | --- | --- | --- | --- |
+| `pt_rf` v4 | `pt_rf-v4` | precheck 1.8.2 all `0`; `signoff.sh` 15/15; LVS by name `0`; K1–K11 PASS; `verify_release --baseline v3` `READY` (0 regressions); `LO-16` `lo_txbuf` fix (closes `RFT-06`), `KSET=analog` fill (`INT-40` closed), strapped rails (`PDN-18`) | [GitHub release](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v4) |
+| `pt_wired` v4 | `pt_wired-v4` | same precheck 1.8.2, all `0`; `signoff.sh` 15/15; K1–K11 PASS; `verify_release --baseline v3` `READY`; strapped rails (`PDN-18`), `PDN-13` hooks | [GitHub release](https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v4) |
 | `pt_rf` v2 | `pt_rf-v2` | wafer.space precheck 1.8.1 (PDK fill `2fdf40d`): `0` DRC / antenna / density / zero-area; LVS by name `0`; layout `chip_smoke` PASS; `verify_release` `READY`; v2 digital macro (`9651fbd0`) + reworked `rxmix`/`bbfilter` + `VDD_LO` decap + `INT-42` DRC-clean antenna diodes | [GitHub release](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v2): GDS, OAS, `ERRATA.md`, `LEDGER.md`, provenance, reports |
 | `pt_wired` v2 | `pt_wired-v2` | same precheck 1.8.1, all `0`; LVS by name `0`; layout `chip_smoke` PASS; `verify_release` `READY`; v2 digital macro (`c94567fc`) + `KSET=analog` fill keep-outs (`INT-40` closed) + `pad_wirepad` 6 V pull-ups (`PAD-18` closed) + `WRX-02` closed + `WTX-13` mitigated | [GitHub release](https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v2) |
 | `pt_rf` v3 | `pt_rf-v3` | wafer.space precheck 1.8.2 (PDK `90e033ba`): all `0`; `signoff.sh` 15/15; LVS by name `0`; chip-killer checks K1–K11 PASS; `verify_release --baseline v2` `READY` (0 regressions); `ESD-08` closed, `PDN-19` crowbar fixed, heavy-pin multi-cut hooks; trunk straps deferred to v4 (`PDN-18`) | [GitHub release](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v3) |
@@ -111,7 +113,7 @@ How a release is made: [`integration/release/README.md`](integration/release/REA
 | Observation and bring-up (both) | Per-block observation paths and one bring-up sequence per chip (`>= 50 ms` POR wait, `<= 110 MHz` pre-trim `host_word_clk`, `TIM-40` `pt_pll_vreg2` sequence); reference software runs against the RTL (`BRD-03` closed) | [`spec/observation.md`](spec/observation.md), [`spec/bring-up.md`](spec/bring-up.md), [`tools/bringup/README.md`](tools/bringup/README.md) |
 
 Risks: [`spec/risk-register.md`](spec/risk-register.md) (the only list). Gates before submission:
-[`spec/tapeout-plan.md`](spec/tapeout-plan.md) and [`spec/v3-plan.md`](spec/v3-plan.md).
+[`spec/tapeout-plan.md`](spec/tapeout-plan.md) and [`spec/v4-plan.md`](spec/v4-plan.md).
 
 ## Source of truth
 

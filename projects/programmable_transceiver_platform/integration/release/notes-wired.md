@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_wired` v3)
+## Summary for bring-up (`pt_wired` v4)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `BRD-03`). With the v2 digital macro (`c94567fc`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -7,6 +7,12 @@
 - **`ATB0`/`ATB1` debug path note (v3 Track 5 `atb_pad`, `ESD-08` CLOSED on both chips):** `pt_wired` v3 (`v3rel-wired-s5e`) adds a `175 Ω` `ppolyf_u` series ESD resistor (`XRESD`) + 6 V CDM clamp + 6 V OVP/pass-gate devices inside `atb_pad` (`ESD-08` closed in silicon). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1` voltages (series resistance `~175 Ω` + pass-gate Ron).
 - **Use the separate, keyed `pt_wired` test board (`BP-5a`).** Never cross-mate a `pt_wired` COB carrier onto a `pt_rf` test board (extra `VDD` contacts `27, 47, 50` and `VSS` contacts `12, 13, 15, 17, 26, 57`).
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Keep `B9` open whenever the `wired` island is off to avoid TMDS partner back-feed into `pt_detect` (`WRX-25`, `B53` note 6). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
+
+**v4 changes (`v4a3-wired`, unfilled GDS `b09143bf`, filled `58c22ad9`):**
+- **`PDN-18` straps:** strapped rails `−94` to `−98 %` R vs v3, protected nets within `+20 %`; `PDN-13` hooks added.
+- **`WRX-01` degraded (bring-up rule):** in the extracted CDR closed loop (tt and ss 3.50 V, 2.5 Gb/s) the loop locks and tracks `+300 ppm` only when the FLL hand-over leaves the ring `≥ ~+0.2 %` fast; near zero or negative residual it runs away slow; ss 3.15 V was never seen locked. Aim the FLL hand-over fast and set `cfg_fll_loss != 0`; slow dies run at the `3.50 V` trim with the `2.4 Gb/s` cap.
+- **`WTX-08`:** wired TX passes tt/ss/ff at the matched rate; output swing stays below the PCIe level (erratum).
+- **Remaining errata:** K2IR `1/482` (`detect.VSS`, single cut).
 
 **v3 changes, chip-killer audits, assembly/power-grid state, and silicon errata:**
 1. **v3 Track 5 native silicon fixes (`f89812cc`, `v3rel-wired-s5e`, unfilled GDS `52951433`, per-cell XOR `0/0/0` vs Track 5 masters, Rule-3 ACKed):**

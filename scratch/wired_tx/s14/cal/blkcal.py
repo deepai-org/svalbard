@@ -57,11 +57,12 @@ def measure(tag, corner='ss', temp=32, vdd=3.15, vring=2.69, pess=False, rate=3.
                   top_ext=top_ext, pad_model=pad_model)
     root = C13.RUNS / tag
     w1 = root / 'phase'; w1.mkdir(parents=True, exist_ok=True)
-    n1 = C13.deck(w1, words=[[0] * 40], word_t0=1.0, tstop=2e-9 + 3 * tw, full=False, **common)
+    n1 = C13.deck(w1, words=[[0] * 40], word_t0=1.0, tstop=max(2e-9 + 3 * tw, 20e-9 + 4 * tw), full=False, **common)
     tools.ngspice_host(w1, 'tb.sp', timeout=40000)
     a = tools.read_wrdata(w1 / 'wave.txt', n1)
     ri = S.crossings(a['time'], a['WORD_CLK40'], th=vdd / 2, rising=True); ri = ri[ri > 2e-9]
-    t0w = float(ri[-1]) - (len(ri) - 1) * tw
+    tw, rate_meas, t0w = C13.meas_word_grid(ri, tw, launch=0.25)
+    common = dict(common, rate=rate_meas)
     W = words_for()
     w2 = root / 'data'; w2.mkdir(parents=True, exist_ok=True)
     names = C13.deck(w2, words=W, word_t0=t0w, tstop=t0w + (len(W) + 1) * tw, full=True, **common)

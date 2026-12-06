@@ -3,7 +3,7 @@ usage: python3 wtx08.py '<chain16 json>'   |  python3 wtx08.py cal '<cal16 json>
 import sys, json
 from pathlib import Path
 H = Path(__file__).resolve().parent
-S16 = Path('/home/ubuntu/svalbard/scratch/wired_tx/s16')
+S16 = H.parents[1] / 'wired_tx' / 's16'
 sys.path.insert(0, str(S16))
 import chain16, chain14
 from chain14 import C13

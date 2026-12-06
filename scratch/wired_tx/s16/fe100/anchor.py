@@ -118,11 +118,13 @@ def run(tag, corner='ss', pess=False, vdd=3.15, code=255, post_code=None, pol=1,
                main_code=code, post_code=post_code, post_pol=pol, pad=C13.PADLABEL[pad_model], board=net100.LABEL,
                stream=dict(source='scrambled idle, x^11+x^9+1, MLT-3', start=START, symbols=[int(x) for x in sy]))
     w1 = RUNS / tag / 'phase'; w1.mkdir(parents=True, exist_ok=True)
-    n1 = deck(w1, words=[[0] * 40], word_t0=1.0, tstop=2e-9 + 3 * tw, full=False, **common)
+    n1 = deck(w1, words=[[0] * 40], word_t0=1.0, tstop=max(2e-9 + 3 * tw, 20e-9 + 4 * tw), full=False, **common)
     t0 = time.time(); tools.ngspice_host(w1, 'tb.sp', timeout=40000)
     a = tools.read_wrdata(w1 / 'wave.txt', n1)
     ri = S.crossings(a['time'], a['WORD_CLK40'], th=vdd / 2, rising=True); ri = ri[ri > 2e-9]
-    t0w = float(ri[-1]) - (len(ri) - 1) * tw
+    tw, rate, t0w = C13.meas_word_grid(ri, tw, launch=0.25)
+    common = dict(common, rate=rate)
+    out['stim_rate'] = rate
     for f_ in w1.glob('*'):
         if f_.name != 'tb.sp':
             f_.unlink()

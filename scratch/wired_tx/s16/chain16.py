@@ -19,6 +19,8 @@ from chain14 import C13, tools
 import numpy as np
 
 NET = H / 'net' / 'pt_wiredtx8.fullfix16.rc.spice'
+if not NET.exists():
+    NET = Path('/home/ubuntu/svalbard/scratch/wired_tx/s16/net/pt_wiredtx8.fullfix16.rc.spice')
 ROUTE_NOM = (30.0, 75e-15)
 C13.RUNS = H / 'runs'
 chain14.RES = H / 'results'

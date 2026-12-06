@@ -16,7 +16,10 @@ import sys, json, re, os
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 's12')); sys.path.insert(0, str(HERE.parent / 's12' / 'mux'))
+S12 = HERE.parent / 's12'
+if not S12.exists():
+    S12 = Path('/home/ubuntu/svalbard/scratch/wired_tx/s12')
+sys.path.insert(0, str(S12)); sys.path.insert(0, str(S12 / 'mux'))
 import chain as CH
 from chain import tools, S, I, B, C, B4, R
 import m8 as M8
@@ -24,7 +27,7 @@ import cml_ser
 import wtx_mux8, wtx8_top
 RUNS = HERE / 'runsC'
 FAST = tools.GENERATED / 'fast'
-TUNE = HERE.parent / 's12' / 'tune.json'
+TUNE = S12 / 'tune.json'
 RINGFILE = dict(layout=R.RING, committed=HERE / 'ringver' / 'ring_committed.ext.spice')
 RINGLABEL = dict(layout='layout-11Nov', committed='committed-estimate')
 PADFILE = dict(C=B.PAD, RT=Path('/home/ubuntu/svalbard/scratch/pads-core/txr/models/tx_rt.spice'), RH=Path('/home/ubuntu/svalbard/scratch/pads-core/txr/models/tx_rh.spice'))
@@ -135,6 +138,15 @@ def deck(work, *, corner, temp, vdd, res, pess, ring, words, word_t0, tstop, rat
     return names + ['I']
 
 
+def meas_word_grid(ri, tw_fallback, launch=0.25):
+    """Derive steady-state word period tw, bit rate, and launch origin t0w from phase-pass WORD_CLK40 crossings."""
+    tw = float(np.median(np.diff(ri[1:] if len(ri) >= 3 else ri))) if len(ri) >= 2 else float(tw_fallback)
+    t0w = float(ri[-1]) - (len(ri) - 1) * tw
+    while t0w + launch * tw <= 1e-12:
+        t0w += tw
+    return tw, 40.0 / tw, t0w
+
+
 def run(tag, rate=3.125e9, corner='ss', temp=32, vdd=3.15, vring=2.69, pess=False, ring_pess=None, ring_ver='layout', res=None, n_over=1,
         nwords=None, codes=None, main_code=160, post_code=0, en_post=0, pol=0, idle=0, idle_mode=0, ext=0, dx_rate=None, tap=0,
         mux_ext=None, aux_ext=None, ser_ext=None, bond='pess', kill=None, S_=1.0, probes=(), launch=0.25, supply=None, par=None,
@@ -167,9 +179,9 @@ def run(tag, rate=3.125e9, corner='ss', temp=32, vdd=3.15, vring=2.69, pess=Fals
                ring_pess=ring_pess, ring='ring=' + RINGLABEL[ring_ver], padm=PADLABEL[pad_model], top_ext=top_ext, res=res, codes=codes, main_code=main_code, post_code=post_code, en_post=en_post,
                pol=pol, mux_ext=mux_ext, aux_ext=aux_ext, ser_ext=ser_ext, kill=kill, S=S_, supply=supply, frot=wtx8_top.FROT,
                limits=dict(eye_h_v=CH.EYE_H, eye_w_ui=CH.EYE_W_UI, min_bits=CH.MIN_BITS))
-    # pass 1: when does the word clock rise?
+    # pass 1: when does the word clock rise, and at what actual period does the ring run?
     w1 = RUNS / tag / 'phase'; w1.mkdir(parents=True, exist_ok=True)
-    n1 = deck(w1, words=[[0] * 40], word_t0=1.0, tstop=2e-9 + 3 * tw, full=False, **common)
+    n1 = deck(w1, words=[[0] * 40], word_t0=1.0, tstop=max(2e-9 + 3 * tw, 20e-9 + 4 * tw), full=False, **common)
     tools.ngspice(w1, 'tb.sp')
     if not (w1 / 'wave.txt').exists():
         out.update(ok=False, reason='no waveform (phase pass)'); return _save(out)
@@ -177,7 +189,9 @@ def run(tag, rate=3.125e9, corner='ss', temp=32, vdd=3.15, vring=2.69, pess=Fals
     ri = S.crossings(a['time'], a['WORD_CLK40'], th=vdd / 2, rising=True); ri = ri[ri > 2e-9]
     if len(ri) < 2:
         out.update(ok=False, reason='WORD_CLK40 not running'); return _save(out)
-    t0w = float(ri[-1]) - (len(ri) - 1) * tw
+    tw, rate_meas, t0w = meas_word_grid(ri, tw, launch=launch)
+    out['stim_rate'] = rate_meas
+    common = dict(common, rate=rate_meas)
     w2 = RUNS / tag / 'data'; w2.mkdir(parents=True, exist_ok=True)
     names = deck(w2, words=words, word_t0=t0w, tstop=t0w + (nw + 2) * tw, full=True, **common)
     tools.ngspice(w2, 'tb.sp')

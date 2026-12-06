@@ -446,7 +446,17 @@ module pt_h2d_gearbox(input wire rst_n, input wire [1:0] mode, input wire h2d_cl
     //   need now: (any_we ? wgn : wg) == g(rg2);  wg = wrote_last ? wgn_prev : wg_prev, wgn likewise
     wire wr_full; reg wr_last; reg c_wg, c_wgn, c_wgnn;   // vs g(rg1) last cycle: wg, wgn, wgnn
     pt_rep_dff wr_full_copy(.clk(ckb), .rst_n(hr_n), .d(next_done && !full), .q(wr_full));
-    wire [3:0] rgx = {~rg1[3:2], rg1[1:0]};
+    // v5 HL-06 (h2d, v4 pt_rf -1.71 ns at ss 3.15 V: rg1 -> fan-out buf_1 1.46 ns -> xnor -> nor4 -> c_wgnn): each
+    // candidate compare has its own first-stage copy of the read pointer (rg1c<k>, kept replicas sampling rgray like
+    // rg1, same reset, same SDC crossing bound via the rg1* name), so no compare input carries a fan-out buffer. rg1
+    // itself now feeds only rg2. A copy that samples a Gray change one cycle earlier or later than another gives the
+    // old pointer (full conservative) or the new one (exact) for that candidate: both are safe.
+    (* keep = 1 *) reg [3:0] rg1c0;
+    (* keep = 1 *) reg [3:0] rg1c1;
+    (* keep = 1 *) reg [3:0] rg1c2;
+    wire [3:0] rgx0 = {~rg1c0[3:2], rg1c0[1:0]};
+    wire [3:0] rgx1 = {~rg1c1[3:2], rg1c1[1:0]};
+    wire [3:0] rgx2 = {~rg1c2[3:2], rg1c2[1:0]};
     integer e, k;
     genvar ge;
     generate for (ge = 0; ge < 8; ge = ge + 1) begin : entries
@@ -464,13 +474,13 @@ module pt_h2d_gearbox(input wire rst_n, input wire [1:0] mode, input wire h2d_cl
     always @(posedge ckb or negedge hr_n)
         if (!hr_n) begin
             phase <= 2'd0; wr_now <= 1'b0;
-            woh <= 8'b00000001; wb <= 4'd0; wg <= 4'd0; wbn <= 4'd1; wgn <= 4'd1; wgnn <= 4'd3; wr_last <= 1'b0; c_wg <= 1'b0; c_wgn <= 1'b0; c_wgnn <= 1'b0; rg1 <= 4'd0; rg2 <= 4'd0; overflow <= 1'b0; full <= 1'b0;
+            woh <= 8'b00000001; wb <= 4'd0; wg <= 4'd0; wbn <= 4'd1; wgn <= 4'd1; wgnn <= 4'd3; wr_last <= 1'b0; c_wg <= 1'b0; c_wgn <= 1'b0; c_wgnn <= 1'b0; rg1 <= 4'd0; rg1c0 <= 4'd0; rg1c1 <= 4'd0; rg1c2 <= 4'd0; rg2 <= 4'd0; overflow <= 1'b0; full <= 1'b0;
         end else begin
             full <= wr_last ? (wr_full ? c_wgnn : c_wgn) : (wr_full ? c_wgn : c_wg);
             wr_last <= wr_now;   // a write happened at the previous edge
-            c_wg <= wg == rgx; c_wgn <= wgn == rgx; c_wgnn <= wgnn == rgx;
+            c_wg <= wg == rgx0; c_wgn <= wgn == rgx1; c_wgnn <= wgnn == rgx2;
             phase <= phase + 1'b1;
-            rg1 <= rgray; rg2 <= rg1;
+            rg1 <= rgray; rg2 <= rg1; rg1c0 <= rgray; rg1c1 <= rgray; rg1c2 <= rgray;
             if (done && !any_we && hrun) overflow <= 1'b1;   // a complete quad found no free entry
             wr_now <= next_done && !full;
             if (any_we) begin
@@ -594,18 +604,25 @@ module pt_host_rate_clock(input wire clk,rst_n,input wire[1:0]rate,
   if(!rst_n)begin cur<=0;cur_n<=2'b11;ne<=0;hold_n<=0;gap<=0;want<=0;rate_q<=0;end
   else {rate_q,want,ne,gap,cur,cur_n,hold_n}<=fsm_d;
  wire slow_clk;
+ // v5 HL-06 (DG9-29/30): each clock mux drives only one kept clkbuf_8 placed next to it
+ // (MANUAL_GLOBAL_PLACEMENTS in digital_hardening/config.json), so the mux2_2 no longer drives the
+ // wire to the CTS root (1.4-1.7 ns mux delay at ss 3.15 V in v4). The SDC generated clocks stay on
+ // the mux Z pins and propagate through the buffers.
+ wire out_clk_m,word_clk_m;
 `ifdef SYNTHESIS
  (* keep=1,dont_touch=1 *) gf180mcu_fd_sc_mcu7t5v0__mux2_2 rate_slow_mux(
   .I0(div[0]),.I1(div[1]),.S(cur[1]),.Z(slow_clk));
  (* keep=1,dont_touch=1 *) gf180mcu_fd_sc_mcu7t5v0__mux2_2 rate_clock_mux(
-  .I0(clk),.I1(slow_clk),.S(cur != 2'd0),.Z(out_clk));
+  .I0(clk),.I1(slow_clk),.S(cur != 2'd0),.Z(out_clk_m));
  (* keep=1,dont_touch=1 *) gf180mcu_fd_sc_mcu7t5v0__mux2_2 word_clock_mux(
-  .I0(clk),.I1(div[0]),.S(cur[1]),.Z(word_clk));
+  .I0(clk),.I1(div[0]),.S(cur[1]),.Z(word_clk_m));
 `else
  assign slow_clk=cur[1] ? div[1] : div[0];
- assign out_clk=(cur != 2'd0) ? slow_clk : clk;
- assign word_clk=cur[1] ? div[0] : clk;
+ assign out_clk_m=(cur != 2'd0) ? slow_clk : clk;
+ assign word_clk_m=cur[1] ? div[0] : clk;
 `endif
+ pt_clock_buf rate_clk_buf(.I(out_clk_m),.Z(out_clk));
+ pt_clock_buf word_clk_buf(.I(word_clk_m),.Z(word_clk));
 endmodule
 
 `default_nettype wire

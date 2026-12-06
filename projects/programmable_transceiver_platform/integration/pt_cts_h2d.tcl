@@ -128,10 +128,41 @@ proc pt_h2d_restore {} {
     puts "\[INFO PT-H2D\] H2D capture clock restored: $nflops flops, $moved pins reconnected, $removed CTS buffers removed"
 }
 
+# v5 HL-06 (fc_half2 fix): kept self-toggle dividers (pt_clock_dff, D = ~Q through one inverter). CTS treats the
+# inverter as a sink of the generated clock at Q and feeds it from the END of the tree it builds there (v4 pt_rf
+# fc_half2: Q -> 3 clkbuf_16 -> inverter -> D, 1.8 ns, fc2 -0.12 ns at ss 3.15 V). After CTS the inverter input is
+# put back on the flop's own Q net (one extra load on the root net), so the source-rate loop is clk -> Q -> inv -> D.
+proc pt_toggle_restore {} {
+    set n 0
+    foreach tg {fc_half2 dring_half wgear.t_ff cdiv mon_div} {
+        set f [[ord::get_db_block] findInst $tg.cell]
+        if {$f eq "NULL" || $f eq ""} {
+            foreach i [[ord::get_db_block] getInsts] {
+                if {[string match "*$tg.cell" [string map {\\ {}} [$i getName]]]} { set f $i; break }
+            }
+        }
+        if {$f eq "NULL" || $f eq ""} { continue }
+        set qn [[$f findITerm Q] getNet]
+        set dn [[$f findITerm D] getNet]
+        if {$qn eq "NULL" || $dn eq "NULL"} { continue }
+        set inv ""
+        foreach it [$dn getITerms] {
+            if {[$it isOutputSignal]} { set inv [$it getInst] }
+        }
+        if {$inv eq "" || ![string match *__*inv_* [[$inv getMaster] getName]]} {
+            puts "\[WARNING PT-TOG\] $tg: D is not driven by an inverter, left as built"; continue
+        }
+        set a [$inv findITerm I]
+        if {[pt_h2d_reconnect $a $qn]} { incr n; puts "\[INFO PT-TOG\] $tg: inverter [$inv getName] input moved to Q net [$qn getName]" }
+    }
+    puts "\[INFO PT-TOG\] $n toggle inverters reconnected to their flop Q"
+}
+
 if {[info commands clock_tree_synthesis] ne "" && [info commands pt_orig_clock_tree_synthesis] eq ""} {
     rename clock_tree_synthesis pt_orig_clock_tree_synthesis
     proc clock_tree_synthesis {args} {
         pt_orig_clock_tree_synthesis {*}$args
         pt_h2d_restore
+        pt_toggle_restore
     }
 }

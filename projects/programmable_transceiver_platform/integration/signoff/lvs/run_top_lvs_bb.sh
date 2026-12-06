@@ -9,8 +9,8 @@
 # its location). Exit 0 only if the positive run passes (and, with controls, both controls are detected).
 set -u; SO=$(cd "$(dirname "$0")/.." && pwd); ROOT=$(cd "$SO/../../../.." && pwd)
 A=$(cd "$1" && pwd); O=$(mkdir -p "$2" && cd "$2" && pwd); export SIGNOFF_RUN=$O
-case "$A" in "$ROOT"/*) G=/repo/${A#$ROOT/}/chip/pt_chip_top.gds;; /home/ubuntu/svalbard/*) G=/ext/${A#/home/ubuntu/svalbard/}/chip/pt_chip_top.gds;
-   export KL_EXTRA="-v /home/ubuntu/svalbard:/ext:ro";; *) echo "run dir not mountable"; exit 2;; esac
+# Always mount the assembly run dir read-only at /ext: works from any worktree and with or without ASM_DATA set (v4 Item 0).
+G=/ext/chip/pt_chip_top.gds; export KL_EXTRA="${KL_EXTRA:+$KL_EXTRA }-v $A:/ext:ro"
 cp "$A/chip/manifest.json" "$O/manifest.json"; SHA=$(sha256sum "$A/chip/pt_chip_top.gds" | cut -d' ' -f1)
 if [ -f "$A/lvs/pt_chip_top.ref.spice" ]; then cp "$A/lvs/pt_chip_top.ref.spice" "$O/ref.spice"
 else python3 "$SO/lvs/gen_netlist.py" "$O/ref.spice" --chip "$SIGNOFF_CHIP" || exit 2; fi

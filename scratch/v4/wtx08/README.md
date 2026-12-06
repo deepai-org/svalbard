@@ -27,3 +27,14 @@ Verdict: NOT SHOWN TO WORK at tt. ff/22/3.35 PASSES 3.24 Gb/s (0/360, 0.396 V / 
 ss/3.15 V passes 2.5 and 3.24; ss/3.50 V passes 3.24. Known answer (s14 F_ss324_RT) reproduced within 2.5 mV / 0.016 UI; the
 3 pF negative control fails. Rates ran ~5.5 % slow (ring rc vs tune). Cause of the tt failure open (stale trim codes vs a
 ser8d hop race at fast silicon); reruns V_tt25k / V_tt25z were running at the deadline.
+
+## Matched-rate tt reruns (2026-12-06)
+
+The tt failures (V_tt25 / V_tt324) were a bench word slip: the stimulus rate was 5.5 % off the ring's real tt rate. Rerun with the stimulus matched to the ring:
+
+| Row | Rate | Bits | Errors | Far eye | Pad eye |
+|---|---|---|---|---|---|
+| V_tt25m | 2.364 Gb/s | 400 | 0 | 0.547 V / 0.719 UI | 0.659 V / 0.703 UI |
+| V_tt324m | 3.042 Gb/s | 360 | 0 | 0.344 V / 0.625 UI | 0.572 V / 0.688 UI |
+
+Limits: 0.2 V / 0.45 UI. Both pass. WTX-08 stays open only for swing (0.69–0.73 V pp, below WR-PCIE-TXSWING 800 mVppd).

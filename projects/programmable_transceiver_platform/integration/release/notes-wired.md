@@ -10,7 +10,7 @@
 
 **v5 changes (`v5rel-wired`, GDS shas in `source.txt`):**
 - **`PDN-13` closed on `pt_wired`:** `detect.VSS` gets a narrow multi-cut hook (`HOOKMC_N`, `6153da34`): 1 cut / 10.8 mV → 4 cuts / 2.7 mV, K2IR `0/482`.
-- **`INT-37` `atb_pad` (`e0669d9b`, both chips):** v4 shipped 1 n+ diode in `atb_pad` without LVPWELL; v5 adds the well (no other layer changed).
+- **`INT-37` `atb_pad` (erratum, both chips, as in v4):** 1 n+ diode in `atb_pad` has no LVPWELL. The publish-time LVPWELL fix (`e0669d9b`) shorted ATB0 / `atb0_en` / VDD to VSS in chip LVS and was reverted (`ac3133b9`); the shipped cell is the v4 one.
 - **`WRX-01` (bench, sim only, `850c9d63`):** the v4 closed-loop failures came from the bench phase-detector stand-in (dn1/dn3 legs paired wrongly), not from the RTL or silicon; with the stand-in fixed the tt closed loop runs `0/804` errors. ss 3.15 V lock is still unproven (erratum). The v4 FLL hand-over rule stays as a precaution.
 - **USB 2.0 HS turnaround (`DIG-03`, bench, sim only, `58d9d973`):** HS turnaround meets `327.4 ns` worst case only with quarter-rate capture (`wire_rx_clk 48 MHz`), the detector clock from the board `AUX` `312.5 MHz`, `debounce_diff = 2`, `ta_delay = 0`, and **pre-staged responses** (D2H + H2D ≥ 549 ns). With the reset values it takes `710 ns` and fails. Do not derive the detector clock from the ring (false mid-packet EOPs).
 - **Not fixed in v5 (v4 hardware shipped):** `HL-06` host-link timing (`pt_core` re-harden failed the gate, `scratch/v5/hl06/REPORT.md`; digital macro is still v4 `77f10d5f`); `WTX-08` swing (pad output-stack headroom, needs a pad redesign; `scratch/v5/wtx08/REPORT.md`); `WTX-12` fails at ss 3.15 V (`48.5 mV` vs `16.5 mV`); ATB codes 10/25 (need RTL).

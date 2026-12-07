@@ -95,20 +95,24 @@ MMD_FAST = ['PM.T', 'PM.S', 'PM.H', 'PAP', 'PAN', 'PQP', 'PQN', 'PS.T', 'PS.S', 
 
 
 def _mmd_r6():
-    """r6 (LO-17, 2026-11-29): r6 rows + the supply options of r5 (5 um power tracks, straps every 10 um with Via4 arrays,
-    2-4 escape columns on supply S/D terminals of devices >= 4 um) + tank-rate nets on the first tracks."""
+    """r6 / v5 LO-17 (2026-12-07): r6 rows + r5 supply options (5 um power tracks, straps every 20 um with Via4 arrays,
+    2-4 escape columns on supply S/D terminals of DC CML/tall devices >= 4 um) + tank-rate nets on the first tracks.
+    Preserves exact 0.000 um v4 outline (-0.5, 0.0, 383.76, 479.8) and all 12 pin coordinates via Row-6-private net_space."""
     import math
     import netlist
     from pathlib import Path
     _, devs = netlist.load(Path(__file__).resolve().parent / 'lo_mmd.spice', 'pt_lo_mmd')
     cuts = {}
     for d in devs:
+        if d.name.startswith(('M1I_', 'C2_FM_S1_XN', 'C2_FM_M1_', 'K2_I_', 'K2_C_')):
+            continue
         if d.model.startswith(('nfet', 'pfet')) and len(d.nodes) == 4:
             for t, n in zip(('d', 's'), (d.nodes[0], d.nodes[2])):
                 if n in ('VDD', 'VSS') and d.w >= 4:
                     cuts[(d.name, t)] = min(4, max(2, math.ceil(d.w / 8)))
     n = len(mmd_rows_r6(devs))
-    return dict(rows=mmd_rows_r6, max_row_width=220, over_cell=set(range(n - 1)), **TANK_PAIR,
+    return dict(rows=mmd_rows_r6, max_row_width=220, over_cell=set(range(n - 1)),
+                net_space={'C1.A2.T': 0.36, 'C1.A2.S': 0.36}, **TANK_PAIR,
                 em=dict(pin_cuts=cuts, strap_cuts=True, strap_pitch=20.0, power_width={r: 5.0 for r in range(64)},
                         track_first=MMD_FAST))
 

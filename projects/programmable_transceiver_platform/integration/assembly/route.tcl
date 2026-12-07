@@ -50,11 +50,13 @@ proc assign_classes {} {
       if {$use_ndr && [info exists ::env(SPC2)] && ($cls == "clock" || $cls == "hs" || $cls == "rf")} { assign_ndr -ndr SPC2 -net $cur; incr nspc }   ;# off by default: double spacing could not enter the pin windows (TXPH, WIRE_TX)
     }
   }
-  # common.SPC2_NETS (kl_place writes /run/spc2.txt): 2 x spacing on named nets (rf SPI bundle, v3 s8)
+  # common.SPC2_NETS / SPC3_NETS / SPC4_NETS (kl_place writes /run/spc2.txt, /run/spc3.txt, /run/spc4.txt)
   if {$use_ndr && [file exists /run/spc2.txt]} { set fp_ [open /run/spc2.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC2 -net $n_; incr nspc } }; close $fp_ }
-  # common.SIGW_NETS (kl_place writes /run/sigw.txt): INT-39 gentle widening, 2 x width at default spacing (v4 item 6 trial)
+  if {$use_ndr && [file exists /run/spc3.txt]} { set fp_ [open /run/spc3.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC3 -net $n_; incr nspc } }; close $fp_ }
+  if {$use_ndr && [file exists /run/spc4.txt]} { set fp_ [open /run/spc4.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC4 -net $n_; incr nspc } }; close $fp_ }
+  # common.SIGW_NETS (kl_place writes /run/sigw.txt): INT-39 / v5 item 6d widening on named nets
   if {$use_ndr && [file exists /run/sigw.txt]} { set fp_ [open /run/sigw.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SIGW -net $n_; incr nspc } }; close $fp_ }
-  puts "NDR WIDE/HOOK $nwide nets, SPC2 $nspc nets"
+  puts "NDR WIDE/HOOK $nwide nets, SPC/SIGW $nspc nets"
 }
 # net classes
 if {[file exists /run/hookmc.txt]} { set fp_ [open /run/hookmc.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != ""} { set ::MC($n_) 1 } }; close $fp_ }
@@ -70,9 +72,11 @@ set mcv {HMC_Via1_2X2 HMC_Via2_2X2 HMC_Via3_2X2 HMC_Via4_2X2}   ;# hookmc_vias.l
 create_ndr -name HOOKMC -width "Metal2 $mcw Metal3 $mcw Metal4 $mcw Metal5 $mcw" -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
 # narrow-pin multi-cut hook (v5 item 6a, wired detect.VSS): 0.44 um Metal5 matches pin pitch beside URX_N, 2 x 2 vias at grid joint
 create_ndr -name HOOKMC_N -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.44} -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
-create_ndr -name LOSH -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.9} -spacing {Metal2 1.2 Metal3 1.2 Metal4 1.2 Metal5 1.2}
-create_ndr -name SPC2 -spacing {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
-create_ndr -name SIGW -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.88} -spacing {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.46}
+create_ndr -name LOSH -width {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.9} -spacing {Metal1 1.2 Metal2 1.2 Metal3 1.2 Metal4 1.2 Metal5 1.2}
+create_ndr -name SPC2 -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
+create_ndr -name SPC3 -spacing {Metal1 1.12 Metal2 1.12 Metal3 1.68 Metal4 1.68 Metal5 1.84} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
+create_ndr -name SPC4 -spacing {Metal1 1.40 Metal2 1.40 Metal3 1.96 Metal4 1.96 Metal5 2.00} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
+create_ndr -name SIGW -width {Metal1 0.84 Metal2 0.84 Metal3 1.12 Metal4 1.12 Metal5 1.32} -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -via $mcv
 set PA {-via_in_pin_bottom_layer Metal2 -via_in_pin_top_layer Metal5}
 if {[info exists ::env(PA_ONLY)]} { assign_classes; pin_access {*}$PA -verbose 0; puts "PA CLEAN"; exit }
 set_global_routing_layer_adjustment $LAYERS [expr {[info exists ::env(GR_ADJ)] ? $::env(GR_ADJ) : 0.15}]   ;# GR_ADJ: capacity held back from the global route (default 0.15)

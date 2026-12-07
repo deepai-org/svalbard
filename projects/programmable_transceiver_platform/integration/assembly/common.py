@@ -246,12 +246,17 @@ for _k in ROUTED_STRAPS: ROUTED_STRAPS[_k] = [s for s in ROUTED_STRAPS[_k] if s[
 # 2 mA / heavy=True (s3) closes K2IR on pt_rf but moved RAIL_rf_rx +36 % and VREG_TX one-cut vias past the band.
 # mc_pins (v4 PDN-13 close-out): these hooks get HOOKMC (2 x 2 cuts) whatever their current, without lowering hookmc_ma for
 # every pin (s3 moved the rf band): the remaining K2IR pins of v3.1 (rf lo_vreg 27.5 mA HEAVY, rxmix_i/q 3.1, dac_i 2.3,
-# iso_clk_obs VDD no joint; wired wordclk_rx 2.4 mA). v5 item 6a (wired): mc_narrow_pins uses HOOKMC_N (0.56 um M2-M4 /
-# 0.44 um M5 + 2 x 2 vias + auto-taper + 0.5 um slot inset) so wired detect.VSS (0.44 um M5 pin 0.56 um from URX_N)
-# gets >= 2 cuts with 0 PDN / M5 spacing shorts (v5t-item6-wired: 4 cuts / 0.81 um2 / 41.2 mA / 2.7 mV, K2IR 0/482).
-# kl_place also gives HOOKMC to every hook it re-slots off a strap (v3.1 prescale_conv.VSS lost its 0.39 um2 direct landing: 1 cut, 10.8 mV).
-HOOK_CFG = {'rf': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False, mc_pins={('lo_vreg', 'VSS'), ('rxmix_i', 'VSS'), ('rxmix_q', 'VSS'), ('dac_i', 'VSS'), ('iso_clk_obs', 'VDD')}),
-            'wired': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False, mc_pins={('wordclk_rx', 'VSS')}, mc_narrow_pins={('detect', 'VSS')})}
+# iso_clk_obs VDD no joint; wired wordclk_rx 2.4 mA). v5 item 6a: pin_inset_pins insets the pt_pdn LEF pin by 0.5 um so
+# TritonRoute drops a vertical multi-cut via inside the slot instead of a zero-area M4 edge butt-touch (rf iso_clk_obs.VDD);
+# mc_narrow_pins uses HOOKMC_N (0.56 um M2-M4 / 0.44 um M5 + 2 x 2 vias + auto-taper + 0.5 um slot inset) so wired
+# detect.VSS (0.44 um M5 pin 0.56 um from URX_N) gets >= 2 cuts with 0 PDN / M5 spacing shorts. kl_place also gives HOOKMC
+# to every hook it re-slots off a strap (v3.1 prescale_conv.VSS lost its 0.39 um2 direct landing: 1 cut, 10.8 mV).
+HOOK_CFG = {'rf': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False,
+                       mc_pins={('lo_vreg', 'VSS'), ('rxmix_i', 'VSS'), ('rxmix_q', 'VSS'), ('dac_i', 'VSS'), ('iso_clk_obs', 'VDD')},
+                       pin_inset_pins={('iso_clk_obs', 'VDD')}),
+            'wired': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False,
+                          mc_pins={('wordclk_rx', 'VSS')},
+                          mc_narrow_pins={('detect', 'VSS')})}
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)
@@ -269,11 +274,15 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 # left its ptrim T7_2 pin (2072, 859.8) on Metal2 and ran 229 um north before Via2. A diode does not help, because it joins on
 # Metal3 and the deck judges the Metal2 stage (s5b), so Metal2 north of the ptrim T7 pins is blocked and the net climbs at
 # once. kl_place keeps antenna diodes out of these rects.
-# nets routed with the SPC2 rule (route.tcl: 2 x spacing): rf s7 bootpath saw SPI ringing (spi_cs_n -1.4..+4.7 V at the
-# macro) with the SPI inputs as a minimum-pitch bundle (cs_n/sclk 1525 um, sclk/mosi 2209 um parallel at 0.28 um)
-SPC2_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_mosi', 'spi_miso')}
-# INT-39 gentle widening (route.tcl SIGW: 2 x width, default spacing; v4 item 6 trial). Empty unless the trial passes.
-SIGW_NETS = {}
+# nets routed with the SPC2 / SPC3 / SPC4 spacing rules (route.tcl): rf s7 bootpath saw SPI ringing (spi_cs_n -1.4..+4.7 V at
+# the macro); v4 rf K4 still saw 54.8 fF d2h_pin[6..8]->spi_mosi coupling because SPC2 omitted Metal1 (1.02 mm M1 on spi_mosi).
+# v5 item 6c: SPC3 (M1/M2 1.12, M3/M4 1.68, M5 1.84) on spi_cs_n/sclk/miso (< 1.20 um bi_24t M2 exit clearance) and
+# SPC4 (M1/M2 1.40, M3/M4 1.96, M5 2.00) on spi_mosi (< 1.63 um bi_24t M2 exit clearance) cut d2h_pin coupling with 0 DRT shorts.
+SPC2_NETS = {}
+SPC3_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_miso')}
+SPC4_NETS = {'rf': ('spi_mosi',)}
+# INT-39 / v5 item 6d: widen OpenROAD LO_I/Q routes via SIGW NDR (0.84-1.32 um across M1-M5, 2 x 2 vias, 2 x spacing).
+SIGW_NETS = {'rf': ('LO_IP', 'LO_IN', 'LO_QP', 'LO_QN')}
 ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
 # Metal4-only router blockages (die um): WRX_EW[17] (v3 wired s5c/s5d, 5 x ANT.16_ii_ANT.4 ratio 985.4, DIODES_AREA=0)
 # already had its 6 x 6 um diode antd_135 at (1949.75, 2986.57), but OpenROAD hopped onto Metal4 for 3.36 um at

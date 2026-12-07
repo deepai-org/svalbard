@@ -1509,7 +1509,9 @@ for h in man['hooks']:
 open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')
 open('/run/hookmc_n.txt', 'w').write('\n'.join(_MCN)+'\n')
 open('/run/sigw.txt', 'w').write('\n'.join(n_ for n_ in C.SIGW_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SIGW (INT-39 widening) on these nets
-open('/run/spc2.txt', 'w').write('\n'.join(n_ for n_ in C.SPC2_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SPC2 on these nets      # route.tcl: these hook nets get the HOOKMC rule
+open('/run/spc2.txt', 'w').write('\n'.join(n_ for n_ in C.SPC2_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SPC2 on these nets
+open('/run/spc3.txt', 'w').write('\n'.join(n_ for n_ in getattr(C, 'SPC3_NETS', {}).get(CHIP, ()) if n_ in NETS)+'\n')
+open('/run/spc4.txt', 'w').write('\n'.join(n_ for n_ in getattr(C, 'SPC4_NETS', {}).get(CHIP, ()) if n_ in NETS)+'\n')
 
 # ------------------------------------------------------------------------------------------- top-level antenna diodes
 # common.ANT_DIODE nets: a 2 x 2 um n+ / p-substrate diode (COMP 22/0 + Nplus 32/0, 3 x 3 contacts, Metal1, Via1, Metal2 pin) next to

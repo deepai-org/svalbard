@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_wired` v4)
+## Summary for bring-up (`pt_wired` v5)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `BRD-03`). With the v2 digital macro (`c94567fc`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -8,11 +8,18 @@
 - **Use the separate, keyed `pt_wired` test board (`BP-5a`).** Never cross-mate a `pt_wired` COB carrier onto a `pt_rf` test board (extra `VDD` contacts `27, 47, 50` and `VSS` contacts `12, 13, 15, 17, 26, 57`).
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Keep `B9` open whenever the `wired` island is off to avoid TMDS partner back-feed into `pt_detect` (`WRX-25`, `B53` note 6). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
 
+**v5 changes (`v5rel-wired`, GDS shas in `source.txt`):**
+- **`PDN-13` closed on `pt_wired`:** `detect.VSS` gets a narrow multi-cut hook (`HOOKMC_N`, `6153da34`): 1 cut / 10.8 mV → 4 cuts / 2.7 mV, K2IR `0/482`.
+- **`INT-37` `atb_pad` (`e0669d9b`, both chips):** v4 shipped 1 n+ diode in `atb_pad` without LVPWELL; v5 adds the well (no other layer changed).
+- **`WRX-01` (bench, sim only, `850c9d63`):** the v4 closed-loop failures came from the bench phase-detector stand-in (dn1/dn3 legs paired wrongly), not from the RTL or silicon; with the stand-in fixed the tt closed loop runs `0/804` errors. ss 3.15 V lock is still unproven (erratum). The v4 FLL hand-over rule stays as a precaution.
+- **USB 2.0 HS turnaround (`DIG-03`, bench, sim only, `58d9d973`):** HS turnaround meets `327.4 ns` worst case only with quarter-rate capture (`wire_rx_clk 48 MHz`), the detector clock from the board `AUX` `312.5 MHz`, `debounce_diff = 2`, `ta_delay = 0`, and **pre-staged responses** (D2H + H2D ≥ 549 ns). With the reset values it takes `710 ns` and fails. Do not derive the detector clock from the ring (false mid-packet EOPs).
+- **Not fixed in v5 (v4 hardware shipped):** `HL-06` host-link timing (`pt_core` re-harden failed the gate, `scratch/v5/hl06/REPORT.md`; digital macro is still v4 `77f10d5f`); `WTX-08` swing (pad output-stack headroom, needs a pad redesign; `scratch/v5/wtx08/REPORT.md`); `WTX-12` fails at ss 3.15 V (`48.5 mV` vs `16.5 mV`); ATB codes 10/25 (need RTL).
+
 **v4 changes (`v4a3-wired`, unfilled GDS `b09143bf`, filled `58c22ad9`):**
 - **`PDN-18` straps:** strapped rails `−94` to `−98 %` R vs v3, protected nets within `+20 %`; `PDN-13` hooks added.
 - **`WRX-01` degraded (bring-up rule):** in the extracted CDR closed loop (tt and ss 3.50 V, 2.5 Gb/s) the loop locks and tracks `+300 ppm` only when the FLL hand-over leaves the ring `≥ ~+0.2 %` fast; near zero or negative residual it runs away slow; ss 3.15 V was never seen locked. Aim the FLL hand-over fast and set `cfg_fll_loss != 0`; slow dies run at the `3.50 V` trim with the `2.4 Gb/s` cap.
 - **`WTX-08`:** wired TX passes tt/ss/ff at the matched rate; output swing stays below the PCIe level (erratum).
-- **Remaining errata:** K2IR `1/482` (`detect.VSS`, single cut).
+- **Remaining errata (v4):** K2IR `1/482` (`detect.VSS`, single cut; closed in v5).
 
 **v3 changes, chip-killer audits, assembly/power-grid state, and silicon errata:**
 1. **v3 Track 5 native silicon fixes (`f89812cc`, `v3rel-wired-s5e`, unfilled GDS `52951433`, per-cell XOR `0/0/0` vs Track 5 masters, Rule-3 ACKed):**

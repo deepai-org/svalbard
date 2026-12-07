@@ -29,15 +29,16 @@ import rfstrip as R  # noqa: E402
 ROOT = HERE.parents[4]
 WORK = ROOT / 'scratch' / 'lo' / 'r4_qvco2'
 
-# r5 sizes (qvco_r5.py P0 + layout units)
+# v5 (LO-04 Q=3.5 startup closure, 2026-12-06): boosted gm / reduced IR drop inside exact v4 r9 outline & pin map
 D = dict(
-    nn=24, ncp=8, np=32, wf=5.0,          # fingers per side (pair, coupling, PMOS), finger W
-    tail_f=40, tail_w=20.0,               # tail: per core 2 rows x tail_f/2 ... (total tail_f*tail_w*2 = 1600 um)
-    hdr_f=50, hdr_w=10.0,                 # header PMOS fingers x W per core
-    var_f=17, var_w=10.0, var_l=1.0,      # varactor fingers per side
-    mim=9.0,                              # bank unit MIM side (um); r9 (range fix 2026-11-21): 9.0, was 8.4
-    cfix_mim=8.4,                         # fixed-C cell MIM side (the 16th cell; series pair across P-N)
-    sw_f=5, sw_w=5.0,                     # unit switch fingers x W (+ 2 pull-down fingers)
+    nn=36, ncp=18, np=36,                 # fingers per side (NMOS pair, coupling, PMOS pair)
+    wf=5.0, wf_n=7.5, wf_cp=5.0, wf_p=6.5,  # finger widths (um): NMOS 270u/side, PMOS 234u/side, coupling 90u/side
+    tail_f=41, tail_w=15.5, tail_l=0.5,   # tail: per core 2 rows x 41 x 15.5u / 0.5u (1271u/0.5u vs aux XNB 1.44u/1u)
+    hdr_f=72, hdr_w=16.0,                 # header PMOS fingers x W per core (1152u, ~2.3x v4; halves header drop)
+    var_f=5, var_w=8.0, var_l=1.0,        # varactor fingers per side
+    mim=7.6,                              # bank unit MIM side (um); 15 active cells (cell 7 empty), v4 pitch/centres preserved
+    cfix_mim=8.4,                         # unused in v5 (cell 7 left EMPTY)
+    sw_f=3, sw_w=2.8,                     # unit switch fingers x W (+ 2 pull-down fingers; odd sw_f for symmetric X/Y)
 )
 import os as _os
 D.update(json.loads(_os.environ.get('QVCO_PARAMS', '{}')))   # r9: size variants (bank MIM, varactor) for every sub-command
@@ -84,32 +85,37 @@ def mim_geom(side):
 
 
 # ---------------------------------------------------------------- bank unit cell (local coordinates)
-CELL_H = 10.9                # MIM rings 9.6 tall: >= 1.2 um ring-to-ring (KLayout MIMTM.1)
+CELL_H = 11.5                # v5: exact v4 r9 row pitch (bank_y=134.6 .. bank_top=226.6 -> exact spiral feed parity)
 CHAN = [('B0', 11.7), ('B1', 12.5), ('B2', 13.3), ('B3', 14.1), ('VSS', 14.9)]
+V4_CXP, V4_CXN, V4_W0 = 11.7, 34.595, 34.295   # v4 r9 bank column centres & width (preserves exact tank bus x)
 
 
-def bank_cell(L, x0, y0, bnet, mimname, fixed=False):
+def bank_cell(L, x0, y0, bnet, mimname, fixed=False, empty=False):
     """One unit at (x0, y0) local; MIM_P left, MIM_N right (mirrored).  Returns tank-bus x ranges.
-    fixed: no switch, X and Y joined on M4 (series MIM pair across P-N)."""
+    empty: slot 7 left unpopulated in v5 (reduces off-state bank parasitic C); fixed: series MIM pair across P-N."""
     g = mim_geom(D['mim'])
-    rx = g['ring'][2]                       # ring half-width (5.4)
+    rx = g['ring'][2]
     cy = y0 + CELL_H / 2
-    cxp = x0 + rx
+    cxp = x0 + (V4_CXP - 6.0)
+    cxn = x0 + (V4_CXN - 6.0)
+    if empty:
+        return dict(xp=cxp, xn=cxn, width=V4_W0)
     L.inst(mimname, cxp, cy)
     # switch strip
     sx0 = x0 + 16.0
     nf = D['sw_f']
     cols = ['VSS'] + ['X' if i % 2 == 0 else 'Y' for i in range(nf + 1)] + ['VSS']
     gates = [bnet] * (nf + 2)
-    ys0 = y0 + 2.4
+    sw = D['sw_w']
+    ys0 = y0 + (CELL_H - sw) / 2
+    bw = round((sw - 0.94) / 3.0, 3)  # 0.15 margin each side + 2 x 0.32 gap
+    b1 = (0.15, round(0.15 + bw, 3))
+    b2 = (round(b1[1] + 0.32, 3), round(b1[1] + 0.32 + bw, 3))
+    b3 = (round(b2[1] + 0.32, 3), round(sw - 0.15, 3))
     gs = None
     if not fixed:
-        gs = L.strip(sx0, ys0, D['sw_w'], 0.28, 'n', cols, gates, {'bot': bnet, 'top': bnet},
-                     {'X': (0.2, 1.4), 'Y': (1.8, 3.0), 'VSS': (3.4, 4.6)}, taps='bot', tapnet='VSS')
-        xr = gs['x2']
-    else:
-        xr = sx0 + (nf + 2) * 0.88 + 0.185
-    cxn = xr + 0.55 + rx
+        gs = L.strip(sx0, ys0, sw, 0.28, 'n', cols, gates, {'bot': bnet, 'top': bnet},
+                     {'X': b1, 'Y': b2, 'VSS': b3}, taps='bot', tapnet='VSS')
     L.inst(mimname, cxn, cy, flip=True)
     # MIM_N ring inner edge (flipped): x from cxn - rx
     xn_in = cxn - rx
@@ -139,8 +145,7 @@ def bank_cell(L, x0, y0, bnet, mimname, fixed=False):
     else:
         # fixed cell: join the two bottom plates on M4 at mid height
         L.rect('metal4', xp_in - 0.5, cy - 1.0, xn_in + 0.5, cy + 1.0)
-    width = cxn + rx - x0
-    return dict(xp=cxp, xn=cxn, width=width)
+    return dict(xp=cxp, xn=cxn, width=V4_W0)
 
 
 # ---------------------------------------------------------------- whole RF cell
@@ -149,7 +154,7 @@ def build(tag='', params=None):
     p.update(params or {})
     D.update(p)
     global CELL_H
-    CELL_H = max(10.9, round(D['mim'] + 2.5, 2))     # r9: MIM ring + 1.2 um ring-to-ring (MIMTM.1) for a larger bank cap
+    CELL_H = max(11.5, round(D['mim'] + 2.5, 2))     # v5: lock to 11.5 um (v4 r9 pitch) unless mim > 9.0
     work = WORK / ('rf' + tag)
     if work.exists():
         shutil.rmtree(work)
@@ -181,19 +186,22 @@ def build(tag='', params=None):
 BANK_Y = None
 SPLIT_LABELS = True
 XM = 40.2                                  # strip centre (TS strap)
-OXQ = 160.0                                # core Q mirror origin
+OXQ = 162.4                                # core Q mirror origin (fixed to v4 r9 162.4 for exact 0.000 um parity)
 # side straps (local x, M4 width); tank straps are under the M5 buses
 COLGAP = 1.6                               # MIM ring to ring >= 1.2 um (MIMTM.1)
-STRAPS = {'VSS': (5.3, 1.0), 'VT': (6.6, 0.6), 'TS': (XM + 0.3, 2.0), 'VDDC': (74.6, 1.2), 'VDD': (76.2, 1.4),
-          'CMLSEL': (77.6, 0.6), 'IBIAS': (78.6, 0.6)}
+STRAPS = {'VSS': (5.3, 1.0), 'VT': (6.6, 0.6), 'TS': (XM + 0.3, 2.0), 'VDDC': (75.8, 1.2), 'VDD': (77.4, 1.4),
+          'CMLSEL': (78.8, 0.6), 'IBIAS': (79.8, 0.6)}
 STRAPS0, OXQ0 = dict(STRAPS), OXQ
+# v5 non-crossing internal low-R supply straps (strictly inside pt_lc_qvco_rf active rows, away from tank M3/M4)
+EXTRA_VDDC = [(23.0, 2.6), (59.2, 2.6)]   # P -> H only (eliminates VDDC IR drop)
+EXTRA_TS   = [(23.0, 2.6), (59.2, 2.6)]   # T1 -> N_TS_bus only (eliminates TS IR drop)
+EXTRA_VSS  = [(17.5, 2.0), (64.7, 2.0)]   # T1 -> T2 only, tied to side VSS via M5 bar at y=7..10
 
 
 def size_globals():
-    """r9: a larger bank MIM widens each bank column by 2 x (side - 8.4) um: the outer side straps and the Q-core
-    mirror origin move out by that much (else the column-1 P tank strap overlaps the VDDC strap)."""
+    """v5: lock OXQ=162.4 and side straps to exact v4 r9 positions for 0.000 um pin/outline parity."""
     global OXQ
-    dx = round(2 * (D['mim'] - 8.4), 3) if D['mim'] > 8.4 else 0.0
+    dx = round(2 * (D['mim'] - 9.0), 3) if D['mim'] > 9.0 else 0.0
     for k, (x, w) in STRAPS0.items():
         STRAPS[k] = (x + dx, w) if k in ('VDDC', 'VDD', 'CMLSEL', 'IBIAS') else (x, w)
     OXQ = OXQ0 + 2 * dx
@@ -231,7 +239,7 @@ def rows_paint(L, core, rows, bus, bank_y, out):
     other = 'Q' if core == 'I' else 'I'
     P, N, OP, ON = core + 'P', core + 'N', other + 'P', other + 'N'
     TS, VDDC = 'TS' + core, 'VDDC' + core
-    hb = 3.0
+    hb_m4 = 1.0
     tank = {P: bus[P], N: bus[N]}
     def tank_hooks(g, nets):
         for net in nets:
@@ -240,22 +248,32 @@ def rows_paint(L, core, rows, bus, bank_y, out):
             rects += [v[1:] for v in g.get('bars', {}).values() if v[0] == net]
             for rr in rects:
                 for x in tank[net]:
-                    hook(L, rr, x, 2 * hb - 0.4)
+                    hook(L, rr, x, 2 * hb_m4)
     st = {k: v for k, v in STRAPS.items()}
     def centred(n, pitch):
         return XM - n * pitch / 2
-    # ---- tails (two rows, L = 1)
-    nt = D['tail_f']
+    # ---- tails (two rows, L = tail_l)
+    nt, tl, tw = D['tail_f'], D['tail_l'], D['tail_w']
+    tpitch = 2 * R.CG + tl
+    t2_top_tap = 0.0
     for key in ('T1', 'T2'):
         y0 = rows[key] + 2.4
         cols = ['VSS' if i % 2 == 0 else TS for i in range(nt + 1)]
-        g = L.strip(centred(nt, 1.6), y0, D['tail_w'], 1.0, 'n', cols, ['IBIAS'] * nt, {'bot': 'IBIAS', 'top': 'IBIAS'},
-                    {TS: (1.0, 9.0), 'VSS': (11.0, 19.0)}, taps='both', tapnet='VSS')
+        g = L.strip(centred(nt, tpitch), y0, tw, tl, 'n', cols, ['IBIAS'] * nt, {'bot': 'IBIAS', 'top': 'IBIAS'},
+                    {TS: (0.6, tw / 2 - 0.5), 'VSS': (tw / 2 + 0.5, tw - 0.6)}, taps='both', tapnet='VSS')
         hook(L, g['buses'][TS], *st['TS'])
+        for ex, ew in EXTRA_TS:
+            hook(L, g['buses'][TS], ex, ew)
         hook(L, g['buses']['VSS'], *st['VSS'])
+        for ex, ew in EXTRA_VSS:
+            hook(L, g['buses']['VSS'], ex, ew)
         for k in ('bot', 'top'):
             hook(L, g['bars'][k][1:], *st['IBIAS'])
             tap_hook(L, g['taps'][k], *st['VSS'])
+            for ex, ew in EXTRA_VSS:
+                tap_hook(L, g['taps'][k], ex, ew)
+        if key == 'T2':
+            t2_top_tap = g['taps']['top'][4]
     # ---- NMOS cross pair
     n = 2 * D['nn']
     unit_c, unit_g = ['TS', 'P', 'TS', 'N'], ['N', 'N', 'P', 'P']
@@ -264,10 +282,14 @@ def rows_paint(L, core, rows, bus, bank_y, out):
     cols = [mp[c] for c in unit_c * rep] + [TS]
     gates = [mp[c] for c in unit_g * rep]
     y0 = rows['N'] + 2.4
-    g = L.strip(centred(n, 0.88), y0, D['wf'], 0.28, 'n', cols, gates, {'bot': N, 'top': P},
-                {P: (0.2, 1.4), TS: (1.8, 3.0), N: (3.4, 4.6)}, taps='both', tapnet='VSS')
+    wn = D.get('wf_n', D['wf'])
+    g = L.strip(centred(n, 0.88), y0, wn, 0.28, 'n', cols, gates, {'bot': N, 'top': P},
+                {P: (0.2, 1.4), TS: (2.0, wn - 2.0), N: (wn - 1.4, wn - 0.2)}, taps='both', tapnet='VSS')
     tank_hooks(g, (P, N))
     hook(L, g['buses'][TS], *st['TS'])
+    for ex, ew in EXTRA_TS:
+        hook(L, g['buses'][TS], ex, ew)
+    n_ts_top = g['buses'][TS][3]
     for k in ('bot', 'top'):
         tap_hook(L, g['taps'][k], *st['VSS'])
     # ---- coupling: own strip in row CA (core I) / CB (core Q); gate bars to the other core's straps
@@ -280,17 +302,18 @@ def rows_paint(L, core, rows, bus, bank_y, out):
     cols = [mpc[c] for c in unit_c * rep] + [TS]
     gates = [mpc[c] for c in ['GN', 'GN', 'GP', 'GP'] * rep]
     y0 = rows['CA' if core == 'I' else 'CB'] + 2.4
-    g = L.strip(centred(n, 0.88), y0, D['wf'], 0.28, 'n', cols, gates, {'bot': gpd, 'top': gnd},
+    wcp = D.get('wf_cp', D['wf'])
+    g = L.strip(centred(n, 0.88), y0, wcp, 0.28, 'n', cols, gates, {'bot': gpd, 'top': gnd},
                 {P: (0.2, 1.4), TS: (1.8, 3.0), N: (3.4, 4.6)}, taps='both', tapnet='VSS')
     tank_hooks(g, (P, N))
     hook(L, g['buses'][TS], *st['TS'])
     for k in ('bot', 'top'):
         tap_hook(L, g['taps'][k], *st['VSS'])
-    other_x = {OP: [OXQ - x for x in bus[P]], ON: [OXQ - x for x in bus[N]]}   # mirror: other core's P/N straps   # other core's straps, local x
+    other_x = {OP: [OXQ - x for x in bus[P]], ON: [OXQ - x for x in bus[N]]}   # mirror: other core's P/N straps
     for k in ('bot', 'top'):
         net = g['bars'][k][0]
         x = min(other_x[net])                       # nearest (inner) strap of the other core
-        hook(L, g['bars'][k][1:], x, 2 * hb - 0.4)
+        hook(L, g['bars'][k][1:], x, 2 * hb_m4)
     # ---- PMOS cross pair (nwell = VDDC)
     n = 2 * D['np']
     rep = n // 4
@@ -298,19 +321,30 @@ def rows_paint(L, core, rows, bus, bank_y, out):
     cols = [mpp[c] for c in unit_c * rep] + [VDDC]
     gates = [mpp[c] for c in unit_g * rep]
     y0 = rows['P'] + 3.2
-    g = L.strip(centred(n, 0.88), y0, D['wf'], 0.28, 'p', cols, gates, {'bot': N, 'top': P},
-                {P: (0.2, 1.4), VDDC: (1.8, 3.0), N: (3.4, 4.6)}, taps='both', tapnet=VDDC)
+    wp = D.get('wf_p', D['wf'])
+    g = L.strip(centred(n, 0.88), y0, wp, 0.28, 'p', cols, gates, {'bot': N, 'top': P},
+                {P: (0.2, 1.4), VDDC: (1.9, wp - 1.9), N: (wp - 1.4, wp - 0.2)}, taps='both', tapnet=VDDC)
     tank_hooks(g, (P, N))
     hook(L, g['buses'][VDDC], *st['VDDC'])
+    for ex, ew in EXTRA_VDDC:
+        hook(L, g['buses'][VDDC], ex, ew)
+    p_vddc_bot = g['buses'][VDDC][1]
     for k in ('bot', 'top'):
         tap_hook(L, g['taps'][k], *st['VDDC'])
+        if k == 'top':
+            for ex, ew in EXTRA_VDDC:
+                tap_hook(L, g['taps'][k], ex, ew)
     # ---- header PMOS (nwell = VDD): VDDC <- VDD, gate CMLSEL (active-high off)
     n = D['hdr_f']
     cols = [VDDC if i % 2 == 0 else 'VDD' for i in range(n + 1)]
     y0 = rows['H'] + 3.2
-    g = L.strip(centred(n, 0.88), y0, D['hdr_w'], 0.28, 'p', cols, ['CMLSEL'] * n, {'bot': 'CMLSEL', 'top': 'CMLSEL'},
-                {VDDC: (0.4, 4.6), 'VDD': (5.4, 9.6)}, taps='both', tapnet='VDD')
+    hw = D['hdr_w']
+    g = L.strip(centred(n, 0.88), y0, hw, 0.28, 'p', cols, ['CMLSEL'] * n, {'bot': 'CMLSEL', 'top': 'CMLSEL'},
+                {VDDC: (0.4, hw / 2 - 0.4), 'VDD': (hw / 2 + 0.4, hw - 0.4)}, taps='both', tapnet='VDD')
     hook(L, g['buses'][VDDC], *st['VDDC'])
+    for ex, ew in EXTRA_VDDC:
+        hook(L, g['buses'][VDDC], ex, ew)
+    h_vddc_top = g['buses'][VDDC][3]
     hook(L, g['buses']['VDD'], *st['VDD'])
     for k in ('bot', 'top'):
         hook(L, g['bars'][k][1:], *st['CMLSEL'])
@@ -320,15 +354,33 @@ def rows_paint(L, core, rows, bus, bank_y, out):
     cols = ['VTUNE'] * (n + 1)
     gates = [P if i % 2 == 0 else N for i in range(n)]
     y0 = rows['V'] + 1.6
-    g = L.strip(centred(n, 1.6), y0, D['var_w'], D['var_l'], 'v', cols, gates, {'bot': N, 'top': P},
-                {'VTUNE': (4.4, 5.6)})
+    vw = D['var_w']
+    g = L.strip(centred(n, 1.6), y0, vw, D['var_l'], 'v', cols, gates, {'bot': N, 'top': P},
+                {'VTUNE': (vw / 2 - 0.6, vw / 2 + 0.6)})
     tank_hooks(g, (P, N))
     hook(L, g['buses']['VTUNE'], *st['VT'])
     # ---- side straps (M4), from the aux gap (y = -2) to their top row
-    tops = {'VSS': rows['CB'] + 11.0, 'VT': rows['V'] + 9.0, 'TS': rows['CB'] + 9.0, 'VDDC': rows['H'] + 13.0,
-            'VDD': rows['H'] + 16.0, 'CMLSEL': rows['H'] + 16.0, 'IBIAS': rows['T2'] + 26.0}
+    tops = {'VSS': rows['CB'] + 11.0, 'VT': rows['V'] + 9.0, 'TS': rows['CB'] + 9.0,
+            'VDDC': rows['H'] + hw / 2 + 3.5, 'VDD': rows['H'] + hw + 5.5,
+            'CMLSEL': rows['H'] + hw + 5.5, 'IBIAS': rows['T2'] + tw + 4.5}
     for k, (x, w) in st.items():
         L.rect('metal4', x - w / 2, -2.0, x + w / 2, tops[k])
+    # Parallel M5 directly over side VDD strap (zero tank crossing, halves VDD resistance)
+    vx, vw_ = st['VDD']
+    L.rect('metal5', vx - vw_ / 2, -1.0, vx + vw_ / 2, tops['VDD'])
+    L.varea(4, vx - vw_ / 2 + 0.1, -0.8, vx + vw_ / 2 - 0.1, tops['VDD'] - 0.2)
+    # Non-crossing internal M4 straps for TS, VDDC, VSS (strictly inside active rows)
+    for ex, ew in EXTRA_TS:
+        L.rect('metal4', ex - ew / 2, 0.0, ex + ew / 2, n_ts_top + 0.2)
+    for ex, ew in EXTRA_VDDC:
+        L.rect('metal4', ex - ew / 2, p_vddc_bot - 0.2, ex + ew / 2, h_vddc_top + 0.2)
+    for ex, ew in EXTRA_VSS:
+        L.rect('metal4', ex - ew / 2, 0.0, ex + ew / 2, t2_top_tap + 0.2)
+    vss_xs = [st['VSS'][0]] + [ex for ex, _ in EXTRA_VSS]
+    L.rect('metal5', min(vss_xs) - 0.5, 7.0, max(vss_xs) + 1.0, 10.0)
+    for ex, ew in EXTRA_VSS:
+        L.varea(4, ex - ew / 2 + 0.1, 7.1, ex + ew / 2 - 0.1, 9.9)
+    L.varea(4, st['VSS'][0] - st['VSS'][1] / 2 + 0.1, 7.1, st['VSS'][0] + st['VSS'][1] / 2 - 0.1, 9.9)
     # VSS: the bank VSS line (M3, edge) runs down on the VSS strap; join at the top of the VSS strap
     via3_on(L, st['VSS'][0], st['VSS'][1], tops['VSS'] - 1.0, tops['VSS'])
     lab = {'VSS': 'VSS', 'VT': 'VTUNE', 'TS': TS, 'VDDC': VDDC, 'VDD': 'VDD', 'CMLSEL': 'CMLSEL', 'IBIAS': 'IBIAS'}
@@ -351,41 +403,36 @@ def core_layout(L, core):
     OP, ON = other + 'P', other + 'N'
     TS, VDDC = 'TS' + core, 'VDDC' + core
     out = {}
-    # ---- row y positions (bottom -> top)
-    y = 0.0
+    # ---- row y positions (bottom -> top); total locked to bank_y = 134.6 um for exact v4 r9 spiral parity
     rows = {}
-    def take(h):
-        nonlocal y
-        y0 = y
-        y += h
-        return y0
-    # strip heights: W + 2 * (BAR_OFF + 0.18 + 0.37) + taps (0.95 + 0.3) per side
-    tail_h = D['tail_w'] + 2 * (0.7 + 0.5) + 2 * 1.4
-    rows['T1'] = take(tail_h + 0.8)
-    rows['T2'] = take(tail_h + 0.8)
-    std = D['wf'] + 2 * 1.2 + 2 * 1.4 + 0.8
-    rows['N'] = take(std)
-    rows['CA'] = take(std)
-    rows['CB'] = take(std)
-    rows['P'] = take(std + 1.6)
-    rows['H'] = take(D['hdr_w'] + 2 * 1.2 + 2 * 1.4 + 2.4)
-    rows['V'] = take(D['var_w'] + 2 * 1.2 + 2.4 + 4.6)
-    bank_y = take(0.0)
-    # ---- bank
-    cells = []
-    bits = [0] + [1] * 2 + [2] * 4 + [3] * 8          # 15 band units, bit k -> 2^k cells
-    order = []                                         # interleave bits over the 16 positions (bit 3 spread)
-    pos = list(range(16))
-    assign = {0: 'B3', 1: 'B2', 2: 'B3', 3: 'B1', 4: 'B3', 5: 'B2', 6: 'B3', 7: 'VSS',
+    h_t = D['tail_w'] + 6.0
+    h_n = D.get('wf_n', D['wf']) + 6.0
+    h_cp = D.get('wf_cp', D['wf']) + 6.0
+    h_p = D.get('wf_p', D['wf']) + 7.6
+    h_h = D['hdr_w'] + 7.6
+    h_v = D['var_w'] + 9.4
+    sum_h = 2 * h_t + h_n + 2 * h_cp + h_p + h_h + h_v
+    assert sum_h <= 134.601, f"sum_h={sum_h} > 134.6"
+    y = 0.0
+    rows['T1'] = y; y += h_t
+    rows['T2'] = y; y += h_t + round(134.6 - sum_h, 3)
+    rows['N'] = y; y += h_n
+    rows['CA'] = y; y += h_cp
+    rows['CB'] = y; y += h_cp
+    rows['P'] = y; y += h_p
+    rows['H'] = y; y += h_h
+    rows['V'] = y; y += h_v
+    bank_y = round(y, 3)
+    # ---- bank (15 active units, slot 7 left EMPTY in v5 to reduce off-state capacitance)
+    assign = {0: 'B3', 1: 'B2', 2: 'B3', 3: 'B1', 4: 'B3', 5: 'B2', 6: 'B3', 7: 'EMPTY',
               8: 'B3', 9: 'B2', 10: 'B3', 11: 'B0', 12: 'B3', 13: 'B2', 14: 'B3', 15: 'B1'}
-    col_x = [6.0, None]
     xs = {}
     for i in range(16):
         col, r = divmod(i, 8)
         bn = assign[i]
         yb = bank_y + r * CELL_H
         if col == 0:
-            c = bank_cell(L, 6.0, yb, bn, 'mimu', fixed=(bn == 'FIX'))
+            c = bank_cell(L, 6.0, yb, bn, 'mimu', fixed=(bn == 'FIX'), empty=(bn == 'EMPTY'))
             xs.setdefault(0, c)
         else:
             # column 1 mirrored: local mirror about its own centre -> paint with a temporary flip of sx
@@ -394,23 +441,30 @@ def core_layout(L, core):
             sx0, ox0 = L.sx, L.ox
             L.ox = ox0 + sx0 * (x1 + w0)          # column-1 origin at its right edge, painted mirrored
             L.sx = -sx0
-            c = bank_cell(L, 0.0, yb, bn, 'mimu', fixed=(bn == 'FIX'))
+            c = bank_cell(L, 0.0, yb, bn, 'mimu', fixed=(bn == 'FIX'), empty=(bn == 'EMPTY'))
             L.sx, L.ox = sx0, ox0
             xs.setdefault(1, dict(xp=x1 + w0 - c['xp'], xn=x1 + w0 - c['xn'], width=c['width']))
-    bank_top = bank_y + 8 * CELL_H
+    bank_top = round(bank_y + 8 * CELL_H, 3)
     # ---- tank buses (M5) over the MIM columns, local x
     hb = 3.4
+    hb_m4 = 1.0
     cont = mim_geom(D['mim'])['contact']
     off = (cont[0] + cont[2]) / 2                      # contact-region centre offset from the cap origin (P side)
-    bus = {P: [xs[0]['xp'] + off, xs[1]['xp'] - off], N: [xs[0]['xn'] - off, xs[1]['xn'] + off]}
+    bus = {P: [round(xs[0]['xp'] + off, 4), round(xs[1]['xp'] - off, 4)],
+           N: [round(xs[0]['xn'] - off, 4), round(xs[1]['xn'] + off, 4)]}
     ylo = rows['N'] - 0.5
     ptop, njoin = bank_top + 2.0, (bank_top + 3.0, bank_top + 11.0)
     for net, xl in bus.items():
         for x in xl:
-            L.rect('metal5', x - hb, ylo, x + hb, ptop if net == P else njoin[1])
-            # M4 strap under the bus in the row region (below the bank)
-            L.rect('metal4', x - hb + 0.4, ylo, x + hb - 0.4, bank_y - 1.0)
-            L.varea(4, x - hb + 0.6, ylo + 0.2, x + hb - 0.6, bank_y - 1.2)
+            L.rect('metal5', x - hb, bank_y - 1.0, x + hb, ptop if net == P else njoin[1])
+            L.rect('metal5', x - 1.3, ylo, x + 1.3, bank_y)
+            # M4 strap under the bus in N..P and V (omit over header H to cut tank-to-VDDC/VDD parasitic C)
+            m4_p_top = rows['H'] - 0.5
+            m4_v_bot = rows['V'] + 0.2
+            L.rect('metal4', x - hb_m4, ylo, x + hb_m4, m4_p_top)
+            L.varea(4, x - hb_m4 + 0.1, ylo + 0.2, x + hb_m4 - 0.1, m4_p_top - 0.2)
+            L.rect('metal4', x - hb_m4, m4_v_bot, x + hb_m4, bank_y - 1.0)
+            L.varea(4, x - hb_m4 + 0.1, m4_v_bot + 0.2, x + hb_m4 - 0.1, bank_y - 1.2)
     out['bus'] = bus
     # P join (M4 under the N buses, >= 1.2 um above the top MIM rings) and N join (M5) above the bank
     xa, xb = min(bus[P]), max(bus[P])
@@ -449,29 +503,32 @@ def ref_netlist(cell='pt_lc_qvco_rf', split=True):
     """LVS reference of the RF cell (both cores), written from the same parameters as the painter."""
     lines = [f'* {cell}: LVS reference generated by qvco_rf_layout.py']
     sfx = lambda c: ('_' + c) if split else ''
-    ports = set()
     k = 0
     def dev(s):
         nonlocal k
         k += 1
         lines.append(f'X{k} ' + s)
-    assign = {0: 'B3', 1: 'B2', 2: 'B3', 3: 'B1', 4: 'B3', 5: 'B2', 6: 'B3', 7: 'VSS',
+    assign = {0: 'B3', 1: 'B2', 2: 'B3', 3: 'B1', 4: 'B3', 5: 'B2', 6: 'B3', 7: 'EMPTY',
               8: 'B3', 9: 'B2', 10: 'B3', 11: 'B0', 12: 'B3', 13: 'B2', 14: 'B3', 15: 'B1'}
+    wn = D.get('wf_n', D['wf'])
+    wcp = D.get('wf_cp', D['wf'])
+    wp = D.get('wf_p', D['wf'])
+    tl = D.get('tail_l', 1.0)
     for c, o in (('I', 'Q'), ('Q', 'I')):
         P, N, OP, ON, TS, VC = c + 'P', c + 'N', o + 'P', o + 'N', 'TS' + c, 'VDDC' + c
         VSS, VDD, IB, CS, VT = 'VSS', 'VDD' + sfx(c), 'IBIAS' + sfx(c), 'CMLSEL' + sfx(c), 'VTUNE' + sfx(c)
         for _ in range(2 * D['tail_f']):
-            dev(f"{TS} {IB} {VSS} {VSS} nfet_03v3 w={D['tail_w']}u l=1u")
+            dev(f"{TS} {IB} {VSS} {VSS} nfet_03v3 w={D['tail_w']}u l={tl}u")
         for _ in range(D['nn']):
-            dev(f"{P} {N} {TS} {VSS} nfet_03v3 w={D['wf']}u l=0.28u")
-            dev(f"{N} {P} {TS} {VSS} nfet_03v3 w={D['wf']}u l=0.28u")
+            dev(f"{P} {N} {TS} {VSS} nfet_03v3 w={wn}u l=0.28u")
+            dev(f"{N} {P} {TS} {VSS} nfet_03v3 w={wn}u l=0.28u")
         gpd, gnd = (ON, OP) if c == 'I' else (OP, ON)
         for _ in range(D['ncp']):
-            dev(f"{P} {gpd} {TS} {VSS} nfet_03v3 w={D['wf']}u l=0.28u")
-            dev(f"{N} {gnd} {TS} {VSS} nfet_03v3 w={D['wf']}u l=0.28u")
+            dev(f"{P} {gpd} {TS} {VSS} nfet_03v3 w={wcp}u l=0.28u")
+            dev(f"{N} {gnd} {TS} {VSS} nfet_03v3 w={wcp}u l=0.28u")
         for _ in range(D['np']):
-            dev(f"{P} {N} {VC} {VC} pfet_03v3 w={D['wf']}u l=0.28u")
-            dev(f"{N} {P} {VC} {VC} pfet_03v3 w={D['wf']}u l=0.28u")
+            dev(f"{P} {N} {VC} {VC} pfet_03v3 w={wp}u l=0.28u")
+            dev(f"{N} {P} {VC} {VC} pfet_03v3 w={wp}u l=0.28u")
         for _ in range(D['hdr_f']):
             dev(f"{VC} {CS} {VDD} {VDD} pfet_03v3 w={D['hdr_w']}u l=0.28u")
         for _ in range(D['var_f']):
@@ -479,6 +536,8 @@ def ref_netlist(cell='pt_lc_qvco_rf', split=True):
             dev(f"{N} {VT} cap_nmos_03v3_b c_width={D['var_w']}u c_length={D['var_l']}u")
         for i in range(16):
             bn = assign[i]
+            if bn == 'EMPTY':
+                continue
             x, y = f'X{c}{i}', f'Y{c}{i}'
             m = D['mim']
             if bn == 'FIX':
@@ -806,6 +865,8 @@ def asm(coretag='2', tag=''):
     # r7 (SG-5): top-level port labels = the core's port labels, same place and port index
     L.ox, L.sx = 0.0, 1
     for net, layer, x, y, port in core_ports(cw / f'{TOP}.mag'):
+        # v5: paint 0.2x0.2 um patch inside existing pin metal so Magic 8.3.678 binds top port labels to metal3/metal4
+        L.rect(layer, x - 0.1, y - 0.1, x + 0.1, y + 0.1)
         L.label(net, layer, x, y, port)
     (work / 'layout.tcl').write_text(R.magic_script(ASM, L.cmds))
     le.docker_magic(work, 'layout.tcl')
@@ -974,14 +1035,13 @@ def schematic():
     ren = {'B0': 'BAND0', 'B1': 'BAND1', 'B2': 'BAND2', 'B3': 'BAND3', 'IBIAS': 'TAILG'}
     body = [' '.join(ren.get(x, x) for x in ln.split()) for ln in body]
     txt = f"""* SPDX-License-Identifier: Apache-2.0
-* pt_lc_qvco5: autonomous RF LO quadrature LC VCO, r5 (LO owner, 2026-11-11).  GENERATED by
+* pt_lc_qvco5: autonomous RF LO quadrature LC VCO, v5 (LO-04 Q=3.5 startup closure, 2026-12-06).  GENERATED by
 * lcvco/qvco_rf_layout.py schematic -- edit the generator, not this file.
-* r5 vs r3 (qvco.spice): sized against the pessimistic tank (ss/32/3.15, L+10 % low Q, +3 ohm per MIM/varactor
-* branch, +15 % parasitic C, explicit gate R) on the EXTRACTED hand-placed RF layout; NMOS pair 24x5 um, PMOS
-* 32x5 um, coupling 8x5 um per side, tail 12 mA per core (r6; 1600/1 vs 1.44/1 reference, was 8 mA), no fixed MIM, band bank of
-* 15 unit cells (8.4 um MIM pair + 5x5 um switch + 2 pull-downs) per core, bit k = 2^k cells, one always-off
-* dummy cell; varactor 17 x 10/1 um fingers per side; PMOS header per core on CMLSEL (1 = core off, LO11 external
-* LO through the passive tank) with a weak bleed; ATB: VTUNE tap (20 k + TG) and a 1/64 tail replica current.
+* v5 vs v4 r9: drop-in 0.000 um outline/pin/keepout-parity core boost for Q=3.5 startup margin >= 2.5x under
+* regulated VDD_LO (BYP=0, 2.756-2.765 V) across tt & ss/3.50V (PF85) and +/-15% L; NMOS pair 36x7.5/0.28 um,
+* PMOS pair 36x6.5/0.28 um, coupling pair 18x5.0/0.28 um per side, tail 2x41x15.5/0.5 um per core (vs untouched
+* aux XNB 1.44/1.0 um), PMOS header 72x16.0/0.28 um per core, 15 active bank cells (7.6 um MIM pair + 3x2.8/0.28 um
+* switch + 2 pull-downs, slot 7 empty), varactor 5x8.0/1.0 um per side, internal non-crossing VDDC/TS/VSS straps.
 * r6 (2026-11-12): tail gates on TAILG = IBIAS diode through {RFLT_N} x {RFLT_L} kohm ppolyf + {CFLT_N} x {CFLT_S}x{CFLT_S} um n-well MOS cap
 * (bias-flicker filter, pole ~1 kHz; TAILG within 0.5 % in 1.0 ms at ss -> EN-to-ready 1.5 ms).  Ports unchanged.
 .subckt pt_lc_qvco5 {' '.join(TOP_PORTS)}

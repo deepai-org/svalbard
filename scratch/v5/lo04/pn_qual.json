@@ -1,0 +1,60 @@
+{
+  "qualified": true,
+  "validation": {
+    "W": {
+      "case": "W",
+      "oscillates": true,
+      "f": 2398858678.070183,
+      "amp": 0.849742155,
+      "amp_drift": -0.00022337246526269515,
+      "wall_s": 59.5,
+      "L1M_meas": -105.00976286588845,
+      "L1M_expected": -105.78063234085622,
+      "err_db": 0.7708694749677676,
+      "bins": 11,
+      "pass": true
+    },
+    "DEAD": {
+      "case": "DEAD",
+      "oscillates": false,
+      "f": null,
+      "amp": 0.00265904888,
+      "amp_drift": null,
+      "wall_s": 27.3,
+      "pass": false
+    },
+    "NOISEOFF": {
+      "case": "NOISEOFF",
+      "oscillates": true,
+      "f": 2398855918.762247,
+      "amp": 0.847888075,
+      "amp_drift": -1.1794010462293282e-09,
+      "wall_s": 59.5,
+      "L1M_meas": -222.76022111459912,
+      "L1M_expected": -105.76165961007105,
+      "err_db": -116.99856150452807,
+      "bins": 11,
+      "pass": false
+    },
+    "F": {
+      "case": "F",
+      "oscillates": true,
+      "kv_qs_hz_v": -23962578.428902626,
+      "kv_analytic_hz_v": -24000000.0,
+      "err_db": 0.6605408166423168,
+      "L_meas_2MHz": -81.44083158053482,
+      "wall_s": 63.3,
+      "pass": true
+    },
+    "CTLOPEN": {
+      "case": "CTLOPEN",
+      "oscillates": true,
+      "kv_qs_hz_v": -23962578.428902626,
+      "kv_analytic_hz_v": -24000000.0,
+      "err_db": -120.68794186310535,
+      "L_meas_2MHz": -211.57395384570182,
+      "wall_s": 64.8,
+      "pass": false
+    }
+  }
+}

@@ -69,7 +69,7 @@ Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k
 Cell pin lists are equivalent.
 Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
 Flattening unmatched subcell pt_lc_qvco_rf in circuit pt_lc_qvco5_core (0)(1 instance)
-Flattening unmatched subcell mimu in circuit pt_lc_qvco5_core (0)(64 instances)
+Flattening unmatched subcell mimu in circuit pt_lc_qvco5_core (0)(60 instances)
 Flattening unmatched subcell pt_lc_qvco_aux in circuit pt_lc_qvco5_core (0)(1 instance)
 Flattening unmatched subcell p_nfet_03v3_w6_l0p28 in circuit pt_lc_qvco5_core (0)(5 instances)
 Flattening unmatched subcell p_cap_nmos_03v3_b_w24_l24 in circuit pt_lc_qvco5_core (0)(12 instances)
@@ -90,21 +90,21 @@ Flattening unmatched subcell p_ppolyf_u_1k_w1_l100 in circuit pt_lc_qvco5_core (
 Flattening unmatched subcell p_nfet_03v3_w1p44_l1 in circuit pt_lc_qvco5_core (0)(1 instance)
 Flattening unmatched subcell p_nfet_03v3_w2_l0p28 in circuit pt_lc_qvco5_core (0)(1 instance)
 
-Class pt_lc_qvco5_core (0):  Merged 709 parallel devices.
+Class pt_lc_qvco5_core (0):  Merged 745 parallel devices.
 Class pt_lc_qvco5_core (0):  Merged 39 series devices.
-Class pt_lc_qvco5_core (1):  Merged 709 parallel devices.
+Class pt_lc_qvco5_core (1):  Merged 745 parallel devices.
 Class pt_lc_qvco5_core (1):  Merged 39 series devices.
 Subcircuit summary:
 Circuit 1: pt_lc_qvco5_core                |Circuit 2: pt_lc_qvco5_core                
 -------------------------------------------|-------------------------------------------
-cap_mim_2f0_m4m5_noshield (68)             |cap_mim_2f0_m4m5_noshield (68)             
-nfet_03v3 (532->126)                       |nfet_03v3 (532->126)                       
-cap_nmos_03v3_b (80->5)                    |cap_nmos_03v3_b (80->5)                    
-pfet_03v3 (240->18)                        |pfet_03v3 (240->18)                        
+cap_mim_2f0_m4m5_noshield (64)             |cap_mim_2f0_m4m5_noshield (64)             
+pfet_03v3 (300->18)                        |pfet_03v3 (300->18)                        
+nfet_03v3 (550->120)                       |nfet_03v3 (550->120)                       
+cap_nmos_03v3_b (32->5)                    |cap_nmos_03v3_b (32->5)                    
 ppolyf_u_1k (45->6)                        |ppolyf_u_1k (45->6)                        
 diode_nd2ps_03v3 (9->3)                    |diode_nd2ps_03v3 (9->3)                    
-Number of devices: 226                     |Number of devices: 226                     
-Number of nets: 105                        |Number of nets: 105                        
+Number of devices: 216                     |Number of devices: 216                     
+Number of nets: 101                        |Number of nets: 101                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -118,11 +118,11 @@ ATB_ITAIL                                  |ATB_ITAIL
 VDDB                                       |VDDB                                       
 PRE                                        |PRE                                        
 ATB_VTUNE                                  |ATB_VTUNE                                  
-BAND3                                      |BAND3                                      
 IN                                         |IN                                         
 QN                                         |QN                                         
 QP                                         |QP                                         
 IP                                         |IP                                         
+BAND3                                      |BAND3                                      
 BAND2                                      |BAND2                                      
 BAND1                                      |BAND1                                      
 CMLSEL                                     |CMLSEL                                     

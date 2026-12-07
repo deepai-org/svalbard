@@ -1,883 +1,909 @@
 * NGSPICE file created from pt_lc_qvco5_core.ext - technology: gf180mcuD
 
-.subckt mimu m4_n1020_n900# m4_n1140_n1020#
-X0 m4_n1020_n900# m4_n1140_n1020# cap_mim_2f0_m4m5_noshield c_width=9u c_length=9u
+.subckt mimu m4_n1000_n880# m4_n880_n760#
+X0 m4_n880_n760# m4_n1000_n880# cap_mim_2f0_m4m5_noshield c_width=7.6u c_length=7.6u
 .ends
 
 .subckt pt_lc_qvco_rf VSS VTUNE_I TSI VDDCI VDD_I CMLSEL_I IBIAS_I B0_I B1_I B2_I
 + B3_I IP IN VTUNE_Q TSQ VDDCQ VDD_Q CMLSEL_Q IBIAS_Q B0_Q B1_Q B2_Q B3_Q QP QN
-Xmimu_60 QP a_20558_41200# mimu
-Xmimu_50 QP a_20558_29700# mimu
-Xmimu_61 QN a_20734_41200# mimu
-Xmimu_0 IP a_4516_27400# mimu
-Xmimu_1 IN a_4692_27400# mimu
-Xmimu_40 QP a_27140_36600# mimu
-Xmimu_51 QN a_20734_29700# mimu
-Xmimu_62 QP a_20558_43500# mimu
-Xmimu_2 IP a_4516_29700# mimu
-Xmimu_30 IP a_11098_43500# mimu
-Xmimu_41 QN a_26964_36600# mimu
-Xmimu_52 QP a_20558_32000# mimu
-Xmimu_63 QN a_20734_43500# mimu
-Xmimu_3 IN a_4692_29700# mimu
-Xmimu_10 IP a_4516_38900# mimu
-Xmimu_20 IP a_11098_32000# mimu
-Xmimu_21 IN a_10922_32000# mimu
-Xmimu_31 IN a_10922_43500# mimu
-Xmimu_32 QP a_27140_27400# mimu
-Xmimu_42 QP a_27140_38900# mimu
-Xmimu_43 QN a_26964_38900# mimu
-Xmimu_53 QN a_20734_32000# mimu
-Xmimu_54 QP a_20558_34300# mimu
-Xmimu_4 IP a_4516_32000# mimu
-Xmimu_11 IN a_4692_38900# mimu
-Xmimu_22 IP a_11098_34300# mimu
-Xmimu_33 QN a_26964_27400# mimu
-Xmimu_44 QP a_27140_41200# mimu
-Xmimu_55 QN a_20734_34300# mimu
-Xmimu_5 IN a_4692_32000# mimu
-Xmimu_12 IP a_4516_41200# mimu
-Xmimu_23 IN a_10922_34300# mimu
-Xmimu_34 QP a_27140_29700# mimu
-Xmimu_45 QN a_26964_41200# mimu
-Xmimu_56 QP a_20558_36600# mimu
-Xmimu_6 IP a_4516_34300# mimu
-Xmimu_13 IN a_4692_41200# mimu
-Xmimu_24 IP a_11098_36600# mimu
-Xmimu_35 QN a_26964_29700# mimu
-Xmimu_46 QP a_27140_43500# mimu
-Xmimu_57 QN a_20734_36600# mimu
-Xmimu_7 IN a_4692_34300# mimu
-Xmimu_14 IP a_4516_43500# mimu
-Xmimu_25 IN a_10922_36600# mimu
-Xmimu_36 QP a_27140_32000# mimu
-Xmimu_47 QN a_26964_43500# mimu
-Xmimu_58 QP a_20558_38900# mimu
-Xmimu_8 IP a_4516_36600# mimu
-Xmimu_15 IN a_4692_43500# mimu
-Xmimu_26 IP a_11098_38900# mimu
-Xmimu_37 QN a_26964_32000# mimu
-Xmimu_48 QP a_20558_27400# mimu
-Xmimu_59 QN a_20734_38900# mimu
-Xmimu_9 IN a_4692_36600# mimu
-Xmimu_16 IP a_11098_27400# mimu
-Xmimu_27 IN a_10922_38900# mimu
-Xmimu_38 QP a_27140_34300# mimu
-Xmimu_49 QN a_20734_27400# mimu
-Xmimu_17 IN a_10922_27400# mimu
-Xmimu_28 IP a_11098_41200# mimu
-Xmimu_39 QN a_26964_34300# mimu
-Xmimu_18 IP a_11098_29700# mimu
-Xmimu_19 IN a_10922_29700# mimu
-Xmimu_29 IN a_10922_41200# mimu
-X0 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X1 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X2 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X3 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X4 a_26964_32000# B3_Q a_27140_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X5 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X6 a_20558_41200# B3_Q a_20734_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X7 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X8 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X9 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X10 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X11 a_26964_34300# B1_Q a_27140_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X12 a_20558_43500# B1_Q a_20734_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X13 a_26964_36600# B3_Q a_27140_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X14 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X15 a_27140_41200# B3_Q a_26964_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X16 a_26964_38900# B2_Q a_27140_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X17 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X18 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X19 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X20 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X21 VSS B3_I a_11098_41200# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X22 a_4692_32000# B3_I a_4516_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X23 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=9.7p pd=40.97u as=6p ps=20.6u w=20u l=1u
-X24 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X25 a_27140_43500# VSS a_26964_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X26 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X27 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X28 VSS B1_I a_11098_43500# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X29 a_4692_34300# B1_I a_4516_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X30 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X31 a_4692_36600# B3_I a_4516_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X32 a_4692_38900# B2_I a_4516_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X33 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X34 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X35 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X36 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X37 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X38 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X39 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X40 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X41 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X42 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X43 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X44 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X45 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X46 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X47 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X48 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X49 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X50 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X51 a_4516_41200# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X52 VSS B3_Q a_20734_41200# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X53 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X54 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X55 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X56 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X57 a_4516_43500# VSS VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X58 VSS B1_Q a_20734_43500# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X59 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X60 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X61 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X62 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X63 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X64 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X65 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X66 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X67 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X68 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X69 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X70 a_11098_27400# B3_I a_10922_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X71 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X72 a_11098_29700# B2_I a_10922_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X73 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X74 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X75 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X76 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X77 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X78 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X79 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X80 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X81 a_20558_41200# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X82 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X83 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X84 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X85 a_20558_43500# B1_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X86 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X87 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X88 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X89 a_27140_41200# B3_Q a_26964_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X90 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X91 a_10922_41200# B3_I a_11098_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X92 a_10922_43500# B1_I a_11098_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X93 a_27140_43500# VSS a_26964_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X94 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X95 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X96 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X97 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X98 a_4516_41200# B3_I a_4692_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X99 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X100 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X101 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X102 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X103 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X104 a_4516_43500# VSS a_4692_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X105 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.85p pd=20.97u as=3p ps=10.6u w=10u l=0.28u
-X106 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X107 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X108 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X109 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X110 a_20734_27400# B3_Q a_20558_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X111 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X112 a_20734_29700# B2_Q a_20558_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X113 a_4516_27400# B3_I a_4692_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X114 a_4692_32000# B3_I a_4516_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X115 a_4516_29700# B2_I a_4692_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X116 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X117 a_4692_34300# B1_I a_4516_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X118 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X119 a_4692_36600# B3_I a_4516_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X120 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X121 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X122 a_4692_38900# B2_I a_4516_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X123 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X124 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X125 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X126 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X127 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X128 a_20558_41200# B3_Q a_20734_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X129 a_20558_43500# B1_Q a_20734_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X130 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X131 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X132 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X133 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X134 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X135 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X136 a_26964_27400# B3_Q a_27140_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X137 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X138 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X139 a_11098_27400# B3_I a_10922_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X140 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X141 a_11098_29700# B2_I a_10922_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X142 a_26964_29700# B2_Q a_27140_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X143 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X144 a_10922_32000# B3_I a_11098_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X145 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X146 a_10922_34300# B0_I a_11098_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X147 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X148 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X149 a_10922_36600# B3_I a_11098_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X150 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X151 a_10922_38900# B2_I a_11098_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X152 VSS B3_I a_4692_27400# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X153 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X154 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X155 VSS B2_I a_4692_29700# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X156 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=9.7p ps=40.97u w=20u l=1u
-X157 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X158 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X159 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X160 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X161 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X162 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X163 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X164 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X165 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X166 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X167 a_26964_32000# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X168 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X169 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X170 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X171 a_26964_34300# B1_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X172 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X173 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X174 a_26964_36600# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X175 a_20734_27400# B3_Q a_20558_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X176 a_20734_29700# B2_Q a_20558_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X177 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X178 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X179 a_26964_38900# B2_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X180 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X181 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X182 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X183 a_4692_32000# B3_I a_4516_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X184 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X185 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X186 a_4692_34300# B1_I a_4516_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X187 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X188 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X189 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X190 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X191 a_4692_36600# B3_I a_4516_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X192 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X193 a_4692_38900# B2_I a_4516_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X194 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X195 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X196 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X197 VDDCI IP IN VDDCI pfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X198 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=4.85p ps=20.97u w=10u l=0.28u
-X199 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X200 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X201 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X202 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X203 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X204 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X205 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X206 TSQ QP QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X207 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X208 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X209 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X210 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X211 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X212 a_27140_32000# B3_Q a_26964_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X213 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X214 a_27140_34300# B1_Q a_26964_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X215 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X216 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X217 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X218 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X219 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X220 a_27140_36600# B3_Q a_26964_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X221 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X222 a_27140_38900# B2_Q a_26964_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X223 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X224 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X225 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X226 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X227 a_11098_41200# B3_I a_10922_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X228 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X229 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X230 a_11098_43500# B1_I a_10922_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X231 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X232 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X233 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X234 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X235 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X236 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X237 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X238 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X239 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X240 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X241 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X242 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X243 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X244 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X245 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X246 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X247 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X248 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X249 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X250 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X251 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X252 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X253 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X254 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X255 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X256 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X257 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X258 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X259 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X260 a_20734_41200# B3_Q a_20558_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X261 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X262 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X263 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X264 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X265 a_20734_43500# B1_Q a_20558_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X266 a_4516_41200# B3_I a_4692_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X267 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X268 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X269 a_4516_43500# VSS a_4692_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X270 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X271 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X272 a_20734_27400# B3_Q a_20558_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X273 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X274 a_20734_29700# B2_Q a_20558_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X275 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X276 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X277 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X278 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X279 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X280 a_11098_27400# B3_I a_10922_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X281 VSS B3_Q a_27140_27400# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X282 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X283 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X284 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X285 VSS B2_Q a_27140_29700# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X286 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X287 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X288 a_11098_29700# B2_I a_10922_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X289 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X290 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X291 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X292 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X293 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=9.7p pd=40.97u as=6p ps=20.6u w=20u l=1u
-X294 TSQ QN QP VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X295 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X296 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X297 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X298 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X299 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X300 a_26964_41200# B3_Q a_27140_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X301 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X302 a_11098_41200# B3_I a_10922_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X303 a_11098_43500# B1_I a_10922_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X304 a_26964_43500# VSS a_27140_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X305 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X306 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X307 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X308 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X309 a_10922_32000# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X310 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X311 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X312 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X313 VSS B3_I a_4692_41200# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X314 VSS VSS a_4692_43500# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X315 a_10922_34300# B0_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X316 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X317 a_10922_36600# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X318 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X319 a_10922_38900# B2_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X320 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X321 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X322 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X323 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X324 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X325 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X326 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X327 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X328 a_20734_41200# B3_Q a_20558_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X329 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X330 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X331 a_20734_43500# B1_Q a_20558_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X332 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X333 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X334 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X335 a_20558_32000# B3_Q a_20734_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X336 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X337 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X338 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X339 a_20558_34300# B0_Q a_20734_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X340 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X341 a_26964_27400# B3_Q a_27140_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X342 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X343 a_20558_36600# B3_Q a_20734_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X344 a_26964_29700# B2_Q a_27140_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X345 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X346 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X347 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X348 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X349 a_20558_38900# B2_Q a_20734_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X350 a_27140_32000# B3_Q a_26964_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X351 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X352 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X353 a_27140_34300# B1_Q a_26964_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X354 VSS B3_I a_11098_32000# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X355 VSS B0_I a_11098_34300# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X356 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X357 a_27140_36600# B3_Q a_26964_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X358 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X359 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X360 a_27140_38900# B2_Q a_26964_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X361 VSS B3_I a_11098_36600# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X362 a_4692_27400# B3_I a_4516_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X363 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X364 VSS B2_I a_11098_38900# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X365 a_4692_29700# B2_I a_4516_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X366 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X367 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X368 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X369 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X370 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X371 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X372 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X373 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=4.85p ps=20.97u w=10u l=0.28u
-X374 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X375 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X376 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X377 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X378 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X379 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X380 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X381 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X382 a_4516_32000# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X383 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X384 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X385 VSS B3_Q a_20734_32000# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X386 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X387 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X388 a_4516_34300# B1_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X389 VSS B0_Q a_20734_34300# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X390 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X391 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X392 a_4516_36600# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X393 VSS B3_Q a_20734_36600# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X394 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X395 TSQ QN QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X396 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X397 a_4516_38900# B2_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X398 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X399 VSS B2_Q a_20734_38900# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X400 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X401 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X402 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X403 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X404 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X405 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X406 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X407 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X408 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X409 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X410 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X411 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X412 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X413 a_20558_32000# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X414 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X415 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X416 a_20558_34300# B0_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X417 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X418 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X419 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X420 a_20558_36600# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X421 a_20558_38900# B2_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X422 a_10922_32000# B3_I a_11098_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X423 a_27140_32000# B3_Q a_26964_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X424 a_20734_41200# B3_Q a_20558_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X425 a_27140_34300# B1_Q a_26964_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X426 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X427 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X428 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X429 a_20734_43500# B1_Q a_20558_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X430 a_10922_34300# B0_I a_11098_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X431 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X432 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X433 a_10922_36600# B3_I a_11098_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X434 a_27140_36600# B3_Q a_26964_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X435 a_10922_38900# B2_I a_11098_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X436 a_27140_38900# B2_Q a_26964_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X437 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X438 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X439 a_11098_41200# B3_I a_10922_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X440 VSS B3_Q a_27140_41200# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X441 a_4516_32000# B3_I a_4692_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X442 VSS VSS a_27140_43500# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X443 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X444 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X445 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X446 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X447 a_11098_43500# B1_I a_10922_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X448 a_4516_34300# B1_I a_4692_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X449 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X450 a_4516_36600# B3_I a_4692_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X451 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X452 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X453 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X454 a_4516_38900# B2_I a_4692_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X455 TSI IN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X456 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X457 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X458 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X459 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X460 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X461 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X462 a_4692_27400# B3_I a_4516_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X463 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X464 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X465 a_4692_29700# B2_I a_4516_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X466 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X467 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X468 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X469 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X470 a_20558_32000# B3_Q a_20734_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X471 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X472 a_20558_34300# B0_Q a_20734_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X473 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X474 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X475 a_20558_36600# B3_Q a_20734_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X476 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X477 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X478 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X479 a_20558_38900# B2_Q a_20734_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X480 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X481 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X482 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X483 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X484 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X485 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X486 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X487 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X488 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X489 a_10922_27400# B3_I a_11098_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X490 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X491 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X492 a_10922_29700# B2_I a_11098_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X493 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X494 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X495 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X496 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X497 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X498 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X499 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X500 a_26964_41200# B3_Q a_27140_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X501 a_26964_43500# VSS a_27140_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X502 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X503 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X504 a_26964_27400# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X505 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X506 TSI IP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X507 a_4692_41200# B3_I a_4516_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X508 a_26964_29700# B2_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X509 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X510 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X511 a_4692_43500# VSS a_4516_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X512 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X513 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X514 a_4692_27400# B3_I a_4516_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X515 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X516 a_4692_29700# B2_I a_4516_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X517 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X518 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X519 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X520 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X521 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X522 TSI IP IN VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X523 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X524 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X525 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X526 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X527 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X528 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X529 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X530 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X531 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X532 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X533 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X534 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X535 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X536 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X537 a_27140_27400# B3_Q a_26964_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X538 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X539 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X540 a_27140_29700# B2_Q a_26964_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X541 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X542 a_11098_32000# B3_I a_10922_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X543 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X544 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X545 VSS IBIAS_I TSI VSS nfet_03v3 ad=9.7p pd=40.97u as=6p ps=20.6u w=20u l=1u
-X546 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X547 a_11098_34300# B0_I a_10922_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X548 a_11098_36600# B3_I a_10922_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X549 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X550 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X551 a_11098_38900# B2_I a_10922_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X552 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X553 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X554 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X555 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X556 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X557 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X558 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X559 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X560 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X561 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X562 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X563 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X564 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X565 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=9.7p ps=40.97u w=20u l=1u
-X566 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X567 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X568 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X569 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X570 IN IP VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X571 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X572 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X573 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X574 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X575 a_20734_32000# B3_Q a_20558_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X576 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X577 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X578 a_20734_34300# B0_Q a_20558_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X579 a_4516_32000# B3_I a_4692_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X580 a_20734_36600# B3_Q a_20558_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X581 a_4516_34300# B1_I a_4692_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X582 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X583 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X584 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X585 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X586 a_20734_38900# B2_Q a_20558_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X587 a_4516_36600# B3_I a_4692_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X588 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X589 a_4692_41200# B3_I a_4516_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X590 a_4516_38900# B2_I a_4692_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X591 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X592 TSI QP IN VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X593 a_4692_43500# VSS a_4516_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X594 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X595 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X596 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X597 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X598 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X599 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X600 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X601 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X602 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X603 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X604 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X605 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X606 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X607 VSS IBIAS_I TSI VSS nfet_03v3 ad=9.7p pd=40.97u as=6p ps=20.6u w=20u l=1u
-X608 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X609 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X610 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X611 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X612 a_11098_32000# B3_I a_10922_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X613 a_26964_32000# B3_Q a_27140_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X614 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X615 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X616 a_26964_34300# B1_Q a_27140_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X617 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X618 a_11098_34300# B0_I a_10922_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X619 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X620 a_11098_36600# B3_I a_10922_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X621 a_26964_36600# B3_Q a_27140_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X622 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X623 a_11098_38900# B2_I a_10922_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X624 a_26964_38900# B2_Q a_27140_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X625 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X626 a_10922_41200# B3_I a_11098_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X627 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X628 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X629 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X630 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X631 a_10922_43500# B1_I a_11098_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X632 VSS B3_I a_4692_32000# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X633 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X634 VSS B1_I a_4692_34300# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X635 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X636 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X637 a_10922_27400# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X638 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X639 VSS B3_I a_4692_36600# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X640 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X641 VSS B2_I a_4692_38900# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X642 a_10922_29700# B2_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X643 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X644 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X645 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X646 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X647 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X648 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X649 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X650 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X651 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X652 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X653 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X654 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X655 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X656 a_20734_32000# B3_Q a_20558_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X657 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X658 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X659 a_26964_41200# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X660 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X661 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X662 a_26964_43500# VSS VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X663 a_20734_34300# B0_Q a_20558_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X664 a_20734_36600# B3_Q a_20558_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X665 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X666 a_20734_38900# B2_Q a_20558_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X667 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X668 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X669 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X670 a_4692_41200# B3_I a_4516_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X671 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X672 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X673 a_4692_43500# VSS a_4516_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X674 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X675 a_20558_27400# B3_Q a_20734_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X676 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X677 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X678 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X679 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.85p pd=20.97u as=3p ps=10.6u w=10u l=0.28u
-X680 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=9.7p ps=40.97u w=20u l=1u
-X681 a_20558_29700# B2_Q a_20734_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X682 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X683 a_27140_27400# B3_Q a_26964_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X684 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X685 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X686 VSS B3_I a_11098_27400# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X687 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X688 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X689 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X690 a_27140_29700# B2_Q a_26964_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X691 VSS B2_I a_11098_29700# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X692 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X693 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X694 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X695 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X696 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X697 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X698 a_27140_41200# B3_Q a_26964_41200# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X699 QN VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X700 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X701 IP VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X702 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X703 a_27140_43500# VSS a_26964_43500# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X704 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X705 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X706 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X707 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X708 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X709 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X710 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X711 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X712 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X713 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X714 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X715 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X716 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X717 a_4516_27400# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X718 VSS B3_Q a_20734_27400# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X719 QN QP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X720 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X721 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X722 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X723 a_4516_29700# B2_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X724 VSS B2_Q a_20734_29700# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X725 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X726 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X727 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X728 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X729 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X730 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X731 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X732 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X733 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X734 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X735 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X736 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X737 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X738 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X739 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X740 IP IN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X741 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X742 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X743 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X744 IP IN VDDCI VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X745 a_20558_27400# B3_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X746 a_20734_32000# B3_Q a_20558_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X747 a_20558_29700# B2_Q VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X748 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X749 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X750 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X751 a_20734_34300# B0_Q a_20558_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X752 a_27140_27400# B3_Q a_26964_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X753 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X754 a_20734_36600# B3_Q a_20558_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X755 a_10922_27400# B3_I a_11098_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X756 QP QN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X757 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X758 a_10922_29700# B2_I a_11098_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X759 a_27140_29700# B2_Q a_26964_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X760 a_20734_38900# B2_Q a_20558_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X761 a_11098_32000# B3_I a_10922_32000# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X762 VSS B3_Q a_27140_32000# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X763 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X764 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X765 a_11098_34300# B0_I a_10922_34300# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X766 VSS B1_Q a_27140_34300# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X767 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X768 VSS B3_Q a_27140_36600# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X769 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X770 a_11098_36600# B3_I a_10922_36600# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X771 a_4516_27400# B3_I a_4692_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X772 a_11098_38900# B2_I a_10922_38900# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X773 VSS B2_Q a_27140_38900# VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X774 a_4516_29700# B2_I a_4692_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X775 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X776 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X777 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X778 VDDCQ QN QP VDDCQ pfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X779 TSQ IP QP VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
-X780 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X781 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X782 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X783 VDDCI IN IP VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X784 a_20558_27400# B3_Q a_20734_27400# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X785 a_10922_41200# B3_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X786 a_20558_29700# B2_Q a_20734_29700# VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X787 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X788 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X789 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X790 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X791 a_10922_43500# B1_I VSS VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
-X792 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X793 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X794 QP VTUNE_Q cap_nmos_03v3_b c_width=10u c_length=1u
-X795 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X796 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X797 TSI IBIAS_I VSS VSS nfet_03v3 ad=6p pd=20.6u as=9.7p ps=40.97u w=20u l=1u
-X798 IN IP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X799 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X800 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X801 VSS IBIAS_I TSI VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X802 VDDCI IP IN VDDCI pfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
-X803 IN VTUNE_I cap_nmos_03v3_b c_width=10u c_length=1u
-X804 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X805 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
-X806 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=6p pd=20.6u as=6p ps=20.6u w=20u l=1u
-X807 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=3p pd=10.6u as=3p ps=10.6u w=10u l=0.28u
+Xmimu_50 a_20558_34690# QP mimu
+Xmimu_0 a_4516_27790# IP mimu
+Xmimu_1 a_4692_27790# IN mimu
+Xmimu_40 a_27492_39290# QP mimu
+Xmimu_51 a_20734_34690# QN mimu
+Xmimu_2 a_4516_30090# IP mimu
+Xmimu_30 a_27492_27790# QP mimu
+Xmimu_41 a_27316_39290# QN mimu
+Xmimu_52 a_20558_36990# QP mimu
+Xmimu_3 a_4692_30090# IN mimu
+Xmimu_10 a_4516_39290# IP mimu
+Xmimu_20 a_11450_34690# IP mimu
+Xmimu_21 a_11274_34690# IN mimu
+Xmimu_31 a_27316_27790# QN mimu
+Xmimu_32 a_27492_30090# QP mimu
+Xmimu_42 a_27492_41590# QP mimu
+Xmimu_43 a_27316_41590# QN mimu
+Xmimu_53 a_20734_36990# QN mimu
+Xmimu_54 a_20558_39290# QP mimu
+Xmimu_4 a_4516_32390# IP mimu
+Xmimu_11 a_4692_39290# IN mimu
+Xmimu_22 a_11450_36990# IP mimu
+Xmimu_33 a_27316_30090# QN mimu
+Xmimu_44 a_20558_27790# QP mimu
+Xmimu_55 a_20734_39290# QN mimu
+Xmimu_5 a_4692_32390# IN mimu
+Xmimu_12 a_4516_41590# IP mimu
+Xmimu_23 a_11274_36990# IN mimu
+Xmimu_34 a_27492_32390# QP mimu
+Xmimu_45 a_20734_27790# QN mimu
+Xmimu_56 a_20558_41590# QP mimu
+Xmimu_6 a_4516_34690# IP mimu
+Xmimu_13 a_4692_41590# IN mimu
+Xmimu_24 a_11450_39290# IP mimu
+Xmimu_35 a_27316_32390# QN mimu
+Xmimu_46 a_20558_30090# QP mimu
+Xmimu_57 a_20734_41590# QN mimu
+Xmimu_7 a_4692_34690# IN mimu
+Xmimu_14 a_11450_27790# IP mimu
+Xmimu_25 a_11274_39290# IN mimu
+Xmimu_36 a_27492_34690# QP mimu
+Xmimu_47 a_20734_30090# QN mimu
+Xmimu_58 a_20558_43890# QP mimu
+Xmimu_8 a_4516_36990# IP mimu
+Xmimu_15 a_11274_27790# IN mimu
+Xmimu_26 a_11450_41590# IP mimu
+Xmimu_37 a_27316_34690# QN mimu
+Xmimu_48 a_20558_32390# QP mimu
+Xmimu_59 a_20734_43890# QN mimu
+Xmimu_9 a_4692_36990# IN mimu
+Xmimu_16 a_11450_30090# IP mimu
+Xmimu_27 a_11274_41590# IN mimu
+Xmimu_38 a_27492_36990# QP mimu
+Xmimu_49 a_20734_32390# QN mimu
+Xmimu_17 a_11274_30090# IN mimu
+Xmimu_28 a_11450_43890# IP mimu
+Xmimu_39 a_27316_36990# QN mimu
+Xmimu_18 a_11450_32390# IP mimu
+Xmimu_19 a_11274_32390# IN mimu
+Xmimu_29 a_11274_43890# IN mimu
+X0 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X1 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X2 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X3 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X4 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X5 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X6 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X7 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X8 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X9 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X10 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X11 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X12 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X13 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X14 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X15 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X16 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X17 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X18 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X19 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X20 a_4516_30090# B2_I a_4692_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X21 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X22 QP VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X23 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X24 a_4516_32390# B3_I a_4692_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X25 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X26 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X27 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X28 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X29 a_4516_34690# B1_I a_4692_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X30 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X31 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X32 a_4516_36990# B3_I a_4692_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X33 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X34 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X35 a_4692_41590# B3_I a_4516_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X36 a_11450_39290# B2_I a_11274_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X37 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X38 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X39 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X40 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X41 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X42 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X43 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X44 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X45 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X46 TSQ IP QP VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
+X47 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X48 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X49 a_27316_30090# B2_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X50 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X51 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X52 a_27316_32390# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X53 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X54 a_27316_34690# B1_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X55 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X56 a_27316_36990# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X57 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X58 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X59 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X60 IP VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X61 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=7.76p ps=32.97u w=16u l=0.28u
+X62 a_11274_41590# B3_I a_11450_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X63 a_11274_43890# B1_I a_11450_43890# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X64 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X65 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X66 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X67 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X68 a_4516_39290# B2_I a_4692_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X69 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X70 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X71 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X72 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X73 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X74 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X75 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X76 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X77 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X78 QP VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X79 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X80 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X81 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X82 a_20734_30090# B2_Q a_20558_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X83 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X84 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X85 a_20734_32390# B3_Q a_20558_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X86 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X87 a_20734_34690# B0_Q a_20558_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X88 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X89 a_20734_36990# B3_Q a_20558_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X90 TSI IP IN VSS nfet_03v3 ad=3.6375p pd=15.97u as=2.25p ps=8.1u w=7.5u l=0.28u
+X91 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X92 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X93 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X94 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X95 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X96 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X97 a_4692_41590# B3_I a_4516_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X98 a_27316_39290# B2_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X99 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X100 IN VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X101 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X102 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X103 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X104 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X105 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X106 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X107 a_20558_27790# B3_Q a_20734_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X108 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X109 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X110 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X111 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X112 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X113 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X114 a_27492_27790# B3_Q a_27316_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X115 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X116 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X117 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X118 VSS B3_I a_11450_27790# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X119 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X120 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X121 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X122 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X123 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X124 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X125 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X126 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X127 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X128 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X129 QN VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X130 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X131 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X132 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X133 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X134 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X135 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X136 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X137 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X138 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X139 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X140 a_20734_39290# B2_Q a_20558_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X141 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X142 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X143 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X144 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X145 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X146 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X147 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X148 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=3.1525p ps=13.97u w=6.5u l=0.28u
+X149 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X150 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X151 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X152 a_4516_27790# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X153 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X154 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X155 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X156 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X157 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X158 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X159 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X160 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X161 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X162 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X163 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X164 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X165 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X166 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X167 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X168 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X169 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X170 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X171 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X172 a_20734_30090# B2_Q a_20558_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X173 a_20558_27790# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X174 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X175 a_20734_32390# B3_Q a_20558_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X176 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X177 a_20734_34690# B0_Q a_20558_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X178 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X179 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X180 a_20734_36990# B3_Q a_20558_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X181 a_11274_27790# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X182 a_27492_27790# B3_Q a_27316_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X183 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X184 a_11450_30090# B2_I a_11274_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X185 VSS B2_Q a_27492_30090# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X186 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X187 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X188 a_11450_32390# B3_I a_11274_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X189 VSS B3_Q a_27492_32390# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X190 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X191 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X192 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X193 a_11450_34690# B0_I a_11274_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X194 VSS B1_Q a_27492_34690# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X195 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X196 VSS B3_Q a_27492_36990# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X197 a_11450_36990# B3_I a_11274_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X198 VSS B3_I a_4692_27790# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X199 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X200 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X201 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X202 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X203 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X204 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X205 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X206 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X207 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=3.6375p ps=15.97u w=7.5u l=0.28u
+X208 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X209 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X210 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X211 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=7.5175p pd=31.97u as=4.65p ps=16.1u w=15.5u l=0.5u
+X212 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X213 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X214 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X215 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X216 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X217 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X218 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X219 TSQ IP QP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X220 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X221 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X222 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X223 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X224 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X225 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X226 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X227 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X228 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X229 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X230 TSI QN IP VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X231 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X232 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=7.76p pd=32.97u as=4.8p ps=16.6u w=16u l=0.28u
+X233 VSS B3_Q a_20734_27790# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X234 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X235 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X236 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X237 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X238 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X239 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X240 a_20734_39290# B2_Q a_20558_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X241 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X242 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X243 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X244 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X245 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X246 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X247 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X248 a_11450_39290# B2_I a_11274_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X249 VSS B2_Q a_27492_39290# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X250 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X251 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X252 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X253 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X254 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X255 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X256 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X257 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X258 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X259 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X260 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X261 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=7.5175p ps=31.97u w=15.5u l=0.5u
+X262 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X263 a_27316_30090# B2_Q a_27492_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X264 IN VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X265 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X266 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X267 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X268 a_27316_32390# B3_Q a_27492_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X269 a_20558_41590# B3_Q a_20734_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X270 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X271 a_27316_34690# B1_Q a_27492_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X272 a_20558_43890# B1_Q a_20734_43890# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X273 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X274 a_27316_36990# B3_Q a_27492_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X275 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X276 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X277 a_27492_41590# B3_Q a_27316_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X278 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X279 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X280 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X281 VSS B3_I a_11450_41590# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X282 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X283 VSS B1_I a_11450_43890# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X284 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X285 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X286 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X287 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X288 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X289 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X290 QN VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X291 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X292 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X293 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X294 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X295 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X296 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X297 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X298 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X299 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X300 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X301 IP VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X302 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X303 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X304 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X305 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X306 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X307 a_4516_41590# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X308 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X309 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X310 VDDCI IP IN VDDCI pfet_03v3 ad=3.1525p pd=13.97u as=1.95p ps=7.1u w=6.5u l=0.28u
+X311 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X312 a_27316_39290# B2_Q a_27492_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X313 TSI IBIAS_I VSS VSS nfet_03v3 ad=7.5175p pd=31.97u as=4.65p ps=16.1u w=15.5u l=0.5u
+X314 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X315 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X316 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X317 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X318 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X319 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X320 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X321 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X322 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X323 a_11450_27790# B3_I a_11274_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X324 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X325 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X326 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X327 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X328 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X329 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X330 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X331 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X332 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X333 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X334 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X335 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=7.76p pd=32.97u as=4.8p ps=16.6u w=16u l=0.28u
+X336 a_20558_41590# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X337 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X338 a_20558_43890# B1_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X339 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X340 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X341 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X342 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X343 a_11274_41590# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X344 a_27492_41590# B3_Q a_27316_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X345 QN VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X346 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X347 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X348 a_11274_43890# B1_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X349 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X350 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X351 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X352 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X353 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X354 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X355 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X356 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X357 VSS B3_I a_4692_41590# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X358 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X359 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X360 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X361 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X362 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X363 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X364 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X365 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X366 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X367 a_4692_30090# B2_I a_4516_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X368 a_4516_27790# B3_I a_4692_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X369 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X370 a_4692_32390# B3_I a_4516_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X371 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X372 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X373 a_4692_34690# B1_I a_4516_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X374 IP VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X375 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X376 a_4692_36990# B3_I a_4516_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X377 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X378 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X379 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X380 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X381 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X382 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X383 VSS B3_Q a_20734_41590# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X384 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X385 VSS B1_Q a_20734_43890# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X386 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X387 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X388 TSQ QN QP VSS nfet_03v3 ad=3.6375p pd=15.97u as=2.25p ps=8.1u w=7.5u l=0.28u
+X389 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X390 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X391 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X392 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X393 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X394 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X395 a_27316_27790# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X396 a_11274_30090# B2_I a_11450_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X397 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X398 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X399 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X400 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X401 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X402 a_11274_32390# B3_I a_11450_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X403 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X404 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X405 a_11274_34690# B0_I a_11450_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X406 a_11274_36990# B3_I a_11450_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X407 TSQ IN QN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X408 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X409 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X410 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X411 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X412 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X413 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X414 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X415 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X416 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X417 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X418 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X419 a_4692_39290# B2_I a_4516_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X420 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X421 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X422 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X423 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X424 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X425 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X426 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X427 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X428 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X429 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X430 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X431 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X432 VDDCQ QN QP VDDCQ pfet_03v3 ad=3.1525p pd=13.97u as=1.95p ps=7.1u w=6.5u l=0.28u
+X433 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X434 IP VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X435 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X436 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X437 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X438 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X439 a_20734_27790# B3_Q a_20558_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X440 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X441 a_4692_30090# B2_I a_4516_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X442 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X443 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X444 a_4692_32390# B3_I a_4516_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X445 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X446 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X447 a_4692_34690# B1_I a_4516_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X448 a_4692_36990# B3_I a_4516_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X449 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X450 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X451 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X452 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X453 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X454 a_11274_39290# B2_I a_11450_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X455 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X456 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X457 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X458 QP VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X459 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X460 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X461 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X462 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X463 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X464 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X465 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X466 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X467 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X468 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X469 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X470 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X471 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X472 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X473 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X474 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X475 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X476 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X477 a_11450_41590# B3_I a_11274_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X478 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X479 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X480 a_11450_43890# B1_I a_11274_43890# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X481 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X482 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X483 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X484 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X485 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
+X486 a_4692_39290# B2_I a_4516_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X487 QP VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X488 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X489 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X490 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X491 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X492 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X493 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X494 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X495 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X496 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X497 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X498 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X499 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X500 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X501 VDDCI IP IN VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X502 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X503 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X504 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X505 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X506 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X507 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X508 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X509 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X510 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X511 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X512 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X513 a_4516_41590# B3_I a_4692_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X514 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X515 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X516 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X517 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X518 a_20734_27790# B3_Q a_20558_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X519 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=7.5175p pd=31.97u as=4.65p ps=16.1u w=15.5u l=0.5u
+X520 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X521 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X522 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X523 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X524 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X525 a_11450_27790# B3_I a_11274_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X526 VSS B3_Q a_27492_27790# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X527 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X528 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X529 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X530 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X531 VDDCQ QN QP VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X532 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X533 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X534 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X535 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X536 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X537 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X538 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X539 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X540 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X541 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X542 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X543 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X544 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X545 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X546 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X547 a_27316_41590# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X548 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X549 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X550 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X551 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X552 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X553 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X554 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X555 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X556 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X557 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X558 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X559 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X560 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X561 IP QN TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X562 IN VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X563 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X564 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X565 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X566 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X567 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=7.5175p ps=31.97u w=15.5u l=0.5u
+X568 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X569 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X570 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X571 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X572 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X573 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X574 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X575 a_20734_41590# B3_Q a_20558_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X576 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X577 a_20734_43890# B1_Q a_20558_43890# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X578 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X579 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=7.76p ps=32.97u w=16u l=0.28u
+X580 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X581 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X582 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X583 a_20558_30090# B2_Q a_20734_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X584 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X585 VDDCI CMLSEL_I VDD_I VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X586 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X587 a_20558_32390# B3_Q a_20734_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X588 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X589 a_20558_34690# B0_Q a_20734_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X590 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X591 a_27492_30090# B2_Q a_27316_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X592 a_27316_27790# B3_Q a_27492_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X593 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X594 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X595 a_20558_36990# B3_Q a_20734_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X596 VSS B2_I a_11450_30090# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X597 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X598 a_27492_32390# B3_Q a_27316_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X599 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X600 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X601 a_27492_34690# B1_Q a_27316_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X602 VSS B3_I a_11450_32390# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X603 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X604 QP VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X605 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=2.425p ps=10.97u w=5u l=0.28u
+X606 a_27492_36990# B3_Q a_27316_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X607 VSS B0_I a_11450_34690# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X608 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X609 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X610 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X611 VSS B3_I a_11450_36990# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X612 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X613 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X614 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X615 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X616 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X617 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X618 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X619 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X620 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X621 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X622 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X623 IN VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X624 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X625 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X626 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X627 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X628 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X629 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X630 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X631 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X632 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X633 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X634 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X635 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X636 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X637 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X638 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X639 a_4516_30090# B2_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X640 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X641 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X642 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X643 a_4516_32390# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X644 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X645 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X646 a_4516_34690# B1_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X647 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X648 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X649 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X650 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X651 a_20558_39290# B2_Q a_20734_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X652 a_4516_36990# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X653 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X654 QN VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X655 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X656 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X657 a_27492_39290# B2_Q a_27316_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X658 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X659 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X660 VSS B2_I a_11450_39290# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X661 TSI IBIAS_I VSS VSS nfet_03v3 ad=7.5175p pd=31.97u as=4.65p ps=16.1u w=15.5u l=0.5u
+X662 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X663 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X664 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X665 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X666 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X667 a_20558_30090# B2_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X668 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X669 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X670 a_20558_32390# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X671 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X672 a_20558_34690# B0_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X673 QN IN TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X674 a_27492_30090# B2_Q a_27316_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X675 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X676 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X677 a_20558_36990# B3_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X678 a_11274_30090# B2_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X679 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X680 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X681 a_11274_32390# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X682 a_27492_32390# B3_Q a_27316_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X683 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X684 a_20734_41590# B3_Q a_20558_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X685 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=3.1525p ps=13.97u w=6.5u l=0.28u
+X686 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X687 a_20734_43890# B1_Q a_20558_43890# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X688 a_11274_34690# B0_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X689 a_27492_34690# B1_Q a_27316_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X690 a_11274_36990# B3_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X691 a_27492_36990# B3_Q a_27316_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X692 VSS B2_I a_4692_30090# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X693 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X694 VDDCI IN IP VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X695 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X696 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X697 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X698 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X699 a_11450_41590# B3_I a_11274_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X700 VSS B3_Q a_27492_41590# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X701 VSS B3_I a_4692_32390# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X702 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X703 a_11450_43890# B1_I a_11274_43890# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X704 VSS B1_I a_4692_34690# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X705 IN VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X706 a_4516_39290# B2_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X707 VSS B3_I a_4692_36990# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X708 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X709 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X710 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X711 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X712 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X713 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X714 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X715 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X716 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X717 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X718 a_4692_27790# B3_I a_4516_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X719 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X720 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X721 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X722 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X723 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X724 VSS B2_Q a_20734_30090# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X725 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X726 VSS B3_Q a_20734_32390# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X727 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X728 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X729 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X730 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X731 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X732 VSS B0_Q a_20734_34690# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X733 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X734 a_20558_39290# B2_Q VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X735 VSS B3_Q a_20734_36990# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X736 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X737 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X738 IP IN VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X739 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X740 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X741 a_27492_39290# B2_Q a_27316_39290# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X742 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X743 a_11274_39290# B2_I VSS VSS nfet_03v3 ad=0.84p pd=3.4u as=1.358p ps=6.57u w=2.8u l=0.28u
+X744 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X745 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X746 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X747 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X748 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X749 QP QN VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X750 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=7.5175p ps=31.97u w=15.5u l=0.5u
+X751 IP VTUNE_I cap_nmos_03v3_b c_width=8u c_length=1u
+X752 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X753 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X754 VSS B2_I a_4692_39290# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X755 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X756 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X757 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X758 a_11274_27790# B3_I a_11450_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X759 IP IN TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X760 QP IP TSQ VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X761 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X762 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X763 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X764 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X765 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X766 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X767 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X768 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X769 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X770 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X771 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X772 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X773 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X774 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X775 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X776 a_27316_41590# B3_Q a_27492_41590# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X777 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X778 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X779 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X780 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X781 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X782 VSS B2_Q a_20734_39290# VSS nfet_03v3 ad=1.358p pd=6.57u as=0.84p ps=3.4u w=2.8u l=0.28u
+X783 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X784 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X785 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X786 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X787 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X788 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X789 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X790 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X791 a_4692_27790# B3_I a_4516_27790# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X792 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X793 VSS IBIAS_Q TSQ VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X794 IN QP TSI VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X795 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X796 TSQ QP QN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X797 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X798 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X799 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X800 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X801 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X802 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X803 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X804 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X805 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X806 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X807 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X808 TSQ IBIAS_Q VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X809 TSI QP IN VSS nfet_03v3 ad=1.5p pd=5.6u as=1.5p ps=5.6u w=5u l=0.28u
+X810 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X811 QN QP TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=3.6375p ps=15.97u w=7.5u l=0.28u
+X812 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X813 a_11450_30090# B2_I a_11274_30090# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X814 QN VTUNE_Q cap_nmos_03v3_b c_width=8u c_length=1u
+X815 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X816 a_11450_32390# B3_I a_11274_32390# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X817 VDD_I CMLSEL_I VDDCI VDD_I pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X818 VDDCQ QP QN VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X819 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X820 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X821 IN IP TSI VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X822 TSI IN IP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X823 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X824 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X825 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X826 a_11450_34690# B0_I a_11274_34690# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X827 QN QP VDDCQ VDDCQ pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X828 VSS IBIAS_I TSI VSS nfet_03v3 ad=4.65p pd=16.1u as=4.65p ps=16.1u w=15.5u l=0.5u
+X829 QP QN TSQ VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X830 a_11450_36990# B3_I a_11274_36990# VSS nfet_03v3 ad=0.84p pd=3.4u as=0.84p ps=3.4u w=2.8u l=0.28u
+X831 VDDCQ CMLSEL_Q VDD_Q VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X832 TSQ QN QP VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X833 TSI QP IN VSS nfet_03v3 ad=2.425p pd=10.97u as=1.5p ps=5.6u w=5u l=0.28u
+X834 TSI IP IN VSS nfet_03v3 ad=2.25p pd=8.1u as=2.25p ps=8.1u w=7.5u l=0.28u
+X835 VDD_Q CMLSEL_Q VDDCQ VDD_Q pfet_03v3 ad=4.8p pd=16.6u as=4.8p ps=16.6u w=16u l=0.28u
+X836 IN IP VDDCI VDDCI pfet_03v3 ad=1.95p pd=7.1u as=1.95p ps=7.1u w=6.5u l=0.28u
+X837 TSI IBIAS_I VSS VSS nfet_03v3 ad=4.65p pd=16.1u as=7.5175p ps=31.97u w=15.5u l=0.5u
 .ends
 
 .subckt p_nfet_03v3_w6_l0p28 a_n254_n892# a_28_n600# a_n36_n756# a_n116_n600#

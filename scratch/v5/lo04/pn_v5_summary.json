@@ -1,0 +1,202 @@
+{
+  "bench_qualified": true,
+  "white_pn": [
+    {
+      "case": "TT_b4_Q84",
+      "corner": "tt",
+      "vq": 2.765,
+      "band": 4,
+      "vt": 1.4,
+      "qt": null,
+      "ls_scale": 1.0,
+      "q_loaded": 6.5,
+      "vg_tail": 0.99909,
+      "gm_tail_ms": 78.69,
+      "g_side_ms": 8.08,
+      "oscillates": true,
+      "f_hz": 2787981793.782377,
+      "amp_diff_peak_v": 2.37796732,
+      "amp_drift": 3.6627921362689967e-05,
+      "L1M_white_dbc_hz": -128.07,
+      "bins": 3,
+      "bias_corr_db": 1.0,
+      "wall_s": 1448.0
+    },
+    {
+      "case": "TT_b4_Q35",
+      "corner": "tt",
+      "vq": 2.765,
+      "band": 4,
+      "vt": 1.4,
+      "qt": 3.5,
+      "ls_scale": 1.0,
+      "q_loaded": 3.1,
+      "vg_tail": 0.99909,
+      "gm_tail_ms": 78.69,
+      "g_side_ms": 16.93,
+      "oscillates": true,
+      "f_hz": 2735528043.3624234,
+      "amp_diff_peak_v": 1.94694097,
+      "amp_drift": 7.201040101415599e-06,
+      "L1M_white_dbc_hz": -125.11,
+      "bins": 3,
+      "bias_corr_db": 1.0,
+      "wall_s": 1450.6
+    },
+    {
+      "case": "SS_b4_Q35",
+      "corner": "ss",
+      "vq": 2.756,
+      "band": 4,
+      "vt": 1.4,
+      "qt": 3.5,
+      "ls_scale": 1.0,
+      "q_loaded": 3.1,
+      "vg_tail": 1.12045,
+      "gm_tail_ms": 43.27,
+      "g_side_ms": 16.93,
+      "oscillates": true,
+      "f_hz": 2680978834.2333474,
+      "amp_diff_peak_v": 1.8810638,
+      "amp_drift": 0.0001253386514588014,
+      "L1M_white_dbc_hz": -126.16,
+      "bins": 3,
+      "bias_corr_db": 1.0,
+      "wall_s": 1459.5
+    },
+    {
+      "case": "SS_PF85_b12_Q35",
+      "corner": "ss",
+      "vq": 2.756,
+      "band": 12,
+      "vt": 1.4,
+      "qt": 3.5,
+      "ls_scale": 0.85,
+      "q_loaded": 3.07,
+      "vg_tail": 1.12045,
+      "gm_tail_ms": 43.27,
+      "g_side_ms": 20.12,
+      "oscillates": true,
+      "f_hz": 2549288504.1873236,
+      "amp_diff_peak_v": 1.48659166,
+      "amp_drift": 0.0006010594731843984,
+      "L1M_white_dbc_hz": -123.45,
+      "bins": 3,
+      "bias_corr_db": 1.0,
+      "wall_s": 1441.7
+    }
+  ],
+  "flicker": {
+    "TT_b4_Q84": {
+      "Kg_MHz_V": -34.1,
+      "sv_tailg_100k_v2hz": 8.65045214545801e-18,
+      "sv_tailown_100k_v2hz": 1.0875212839156736e-17,
+      "L_flicker_100k_dbc_hz": -117.86,
+      "f3_corner_khz": 10.5
+    },
+    "TT_b4_Q35": {
+      "Kg_MHz_V": -34.1,
+      "sv_tailg_100k_v2hz": 8.65045214545801e-18,
+      "sv_tailown_100k_v2hz": 1.0875212839156736e-17,
+      "L_flicker_100k_dbc_hz": -117.86,
+      "f3_corner_khz": 5.3
+    },
+    "SS_b4_Q35": {
+      "Kg_MHz_V": -10.63,
+      "sv_tailg_100k_v2hz": 8.858905706466133e-18,
+      "sv_tailown_100k_v2hz": 1.6822272473123175e-17,
+      "L_flicker_100k_dbc_hz": -127.09,
+      "f3_corner_khz": 0.8
+    },
+    "SS_PF85_b12_Q35": {
+      "Kg_MHz_V": -10.63,
+      "sv_tailg_100k_v2hz": 8.858905706466133e-18,
+      "sv_tailown_100k_v2hz": 1.6822272473123175e-17,
+      "L_flicker_100k_dbc_hz": -127.09,
+      "f3_corner_khz": 0.4
+    }
+  },
+  "pll_closed_loop": {
+    "TT_b4_Q84": {
+      "L1M_white_dbc_hz": -128.07,
+      "L_flicker_100k_dbc_hz": -117.85651100295041,
+      "f3_corner_khz": 10.5,
+      "worst_jitter_ps": 0.7691,
+      "worst_phase_noise_deg_rms": 0.678,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "TT_b4_Q84_plus3dB": {
+      "L1M_white_dbc_hz": -125.07,
+      "L_flicker_100k_dbc_hz": -114.85651100295041,
+      "f3_corner_khz": 10.5,
+      "worst_jitter_ps": 0.775,
+      "worst_phase_noise_deg_rms": 0.684,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "TT_b4_Q35": {
+      "L1M_white_dbc_hz": -125.11,
+      "L_flicker_100k_dbc_hz": -117.85651100295041,
+      "f3_corner_khz": 5.3,
+      "worst_jitter_ps": 0.7747,
+      "worst_phase_noise_deg_rms": 0.683,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "TT_b4_Q35_plus3dB": {
+      "L1M_white_dbc_hz": -122.11,
+      "L_flicker_100k_dbc_hz": -114.85651100295041,
+      "f3_corner_khz": 5.3,
+      "worst_jitter_ps": 0.786,
+      "worst_phase_noise_deg_rms": 0.693,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "SS_b4_Q35": {
+      "L1M_white_dbc_hz": -126.16,
+      "L_flicker_100k_dbc_hz": -127.09289235575064,
+      "f3_corner_khz": 0.8,
+      "worst_jitter_ps": 0.7721,
+      "worst_phase_noise_deg_rms": 0.681,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "SS_b4_Q35_plus3dB": {
+      "L1M_white_dbc_hz": -123.16,
+      "L_flicker_100k_dbc_hz": -124.09289235575064,
+      "f3_corner_khz": 0.8,
+      "worst_jitter_ps": 0.7809,
+      "worst_phase_noise_deg_rms": 0.689,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "SS_PF85_b12_Q35": {
+      "L1M_white_dbc_hz": -123.45,
+      "L_flicker_100k_dbc_hz": -127.09289235575064,
+      "f3_corner_khz": 0.4,
+      "worst_jitter_ps": 0.7797,
+      "worst_phase_noise_deg_rms": 0.688,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    },
+    "SS_PF85_b12_Q35_plus3dB": {
+      "L1M_white_dbc_hz": -120.45,
+      "L_flicker_100k_dbc_hz": -124.09289235575064,
+      "f3_corner_khz": 0.4,
+      "worst_jitter_ps": 0.7959,
+      "worst_phase_noise_deg_rms": 0.702,
+      "worst_pm_deg": 41.2,
+      "mask_fail_points": 0,
+      "pass_lt_1p5_deg_rms": true
+    }
+  },
+  "all_nominal_pass": true
+}

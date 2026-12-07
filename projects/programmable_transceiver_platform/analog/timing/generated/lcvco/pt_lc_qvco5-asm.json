@@ -122,7 +122,6 @@
  "readback_lvs": {
   "unique_match": true,
   "property_errors": false,
-  "summary": "Final result: Circuits match uniquely.\n.",
   "log": "lvs.txt",
   "port_shorts_found_by_magic": [
    [
@@ -134,13 +133,19 @@
     "QP"
    ]
   ],
-  "core_ref": "/home/ubuntu/svalbard/scratch/lo/r4_qvco2/topr9/ref.spice",
+  "core_ref": "/home/ubuntu/svalbard-v5b-qvco/scratch/v5/lo04/final_build/top_v5/ref.spice",
   "core_lvs": {
    "unique_match": true,
    "property_errors": false,
-   "summary": "Final result: Circuits match uniquely.\n.",
    "log": "lvs_core.txt"
   },
-  "note": "reference = the core LVS netlist (top<n>/ref.spice: qvco5.spice core + antenna diodes), not qvco5.spice itself"
+  "note": "reference = the core LVS netlist (ref.spice: qvco5.spice core + antenna diodes), not qvco5.spice itself"
+ },
+ "gds_sha256": "68b92149da1e5555efc51ace64222148edf72c06c49cb75cec23ec114dd8c08c",
+ "klayout_precheck": {
+  "main": 0,
+  "antenna": 0,
+  "clean": true,
+  "klayout": "KLayout 0.30.9"
  }
 }

@@ -93,7 +93,7 @@ def parse_def(deff, want):
             x = px if x == '*' else int(x); y = py if y == '*' else int(y); P.append((x, y)); px, py = x, y
         r_ = nets[cur]['rule']; w = DEFW[ln] if (taper or not r_) else ndr.get(r_, {}).get(ln, DEFW[ln])
         for a, b in zip(P, P[1:]): nets[cur]['segs'].append((ln, a, b, w))
-        v = re.search(r'\)\s+(Via(\d)\S*)', rest)
+        v = re.search(r'\)\s+((?:HMC_)?Via(\d)\S*)', rest)
         if v and P: nets[cur]['vias'].append((int(v.group(2)), P[-1], via_cuts(v.group(1)), v.group(1)))
     return comps, nets
 

@@ -246,10 +246,12 @@ for _k in ROUTED_STRAPS: ROUTED_STRAPS[_k] = [s for s in ROUTED_STRAPS[_k] if s[
 # 2 mA / heavy=True (s3) closes K2IR on pt_rf but moved RAIL_rf_rx +36 % and VREG_TX one-cut vias past the band.
 # mc_pins (v4 PDN-13 close-out): these hooks get HOOKMC (2 x 2 cuts) whatever their current, without lowering hookmc_ma for
 # every pin (s3 moved the rf band): the remaining K2IR pins of v3.1 (rf lo_vreg 27.5 mA HEAVY, rxmix_i/q 3.1, dac_i 2.3,
-# iso_clk_obs VDD no joint; wired wordclk_rx 2.4 mA; wired detect.VSS stays a PDN-13 erratum: its mc hook shorted into pdn on v4a2, coordinator 2026-12-06). kl_place also gives HOOKMC to every hook it re-slots off a
-# strap (v3.1 prescale_conv.VSS lost its 0.39 um2 direct landing: 1 cut, 10.8 mV).
+# iso_clk_obs VDD no joint; wired wordclk_rx 2.4 mA). v5 item 6a (wired): mc_narrow_pins uses HOOKMC_N (0.56 um M2-M4 /
+# 0.44 um M5 + 2 x 2 vias + auto-taper + 0.5 um slot inset) so wired detect.VSS (0.44 um M5 pin 0.56 um from URX_N)
+# gets >= 2 cuts with 0 PDN / M5 spacing shorts (v5t-item6-wired: 4 cuts / 0.81 um2 / 41.2 mA / 2.7 mV, K2IR 0/482).
+# kl_place also gives HOOKMC to every hook it re-slots off a strap (v3.1 prescale_conv.VSS lost its 0.39 um2 direct landing: 1 cut, 10.8 mV).
 HOOK_CFG = {'rf': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False, mc_pins={('lo_vreg', 'VSS'), ('rxmix_i', 'VSS'), ('rxmix_q', 'VSS'), ('dac_i', 'VSS'), ('iso_clk_obs', 'VDD')}),
-            'wired': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False, mc_pins={('wordclk_rx', 'VSS')})}
+            'wired': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False, mc_pins={('wordclk_rx', 'VSS')}, mc_narrow_pins={('detect', 'VSS')})}
 PAD_HOOK = {'wired': {('pad_wire_tx', 'TMDS_BIAS'), ('pad_wire_tx', 'TMDS_P'), ('pad_wire_tx', 'TMDS_N')}}    # functional VSS ties (TMDS branch removed; coordinator 2026-11-27)
 PAD_DIRECT_TIE = {'rf': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}, 'wired': {('io_bidir_16', 'PD'), ('io_bidir_16', 'PU')}}
 # nets that get top-level antenna diodes at their receivers (kl_place, pt_antdiode)

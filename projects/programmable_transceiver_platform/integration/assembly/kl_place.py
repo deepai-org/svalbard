@@ -1376,8 +1376,13 @@ _v4k = _v4o.sized(um(0.6)); pin_sh = {}; man['hook_pins_carved'] = 0
 def _carve(reg_):
     r_ = (reg_ - _v4k).merged().sized(-um(0.5)).sized(um(0.5)) & reg_      # opening: no piece narrower than 1 um (plan-rf16
     return r_ if not r_.is_empty() else reg_                               # HK339: 0.2 / 0.3 um slivers, no access point)
+_hn_inst = {h_['net'].split('__')[1]: (h_['inst'], h_['net'].split('__')[0]) for h_ in man['hooks']}
+_inset_pins = set(_HCFG.get('pin_inset_pins', ())) | set(_HCFG.get('mc_narrow_pins', ()))
 for hn, (ln, cb, net) in hook_pins.items():
-    sh_ = {ln: _carve(db.Region(cb))}
+    _reg0 = db.Region(cb)
+    if _hn_inst.get(hn) in _inset_pins and min(cb.width(), cb.height()) >= um(3.0):
+        _reg0 = _reg0.sized(-um(0.5))
+    sh_ = {ln: _carve(_reg0)}
     if hn in dual4: sh_['Metal4'] = _carve(dual4[hn])
     if any((sh_[l_] ^ (db.Region(cb) if l_ == ln else dual4[hn])).area() > 0 for l_ in sh_): man['hook_pins_carved'] += 1
     pin_sh[hn] = sh_
@@ -1495,11 +1500,14 @@ if os.path.exists(_pcj):
         if r_['kind'] == 'supply' and r_['net'] in ('VDD', 'VSS') and not r_['inst'].startswith('pad_') and r_['inst'] not in ('digital', 'host'):
             _HMA[(r_['inst'], r_['net'])] = max(r_['avg_ma'], _HMA.get((r_['inst'], r_['net']), 0.0))
 _nh = collections.Counter((h['inst'], h['net'].split('__')[0]) for h in man['hooks'])
+_MCN = []
 for h in man['hooks']:
     k_ = (h['inst'], h['net'].split('__')[0])
-    if _HMA.get(k_, 0.0) / max(_nh[k_], 1) >= HOOKMC_MA or h.get('mc_force') or k_ in _HCFG.get('mc_pins', ()): _MC.append(h['net']); h['mc'] = True
+    if k_ in _HCFG.get('mc_narrow_pins', ()): _MCN.append(h['net']); h['mc'] = True; h['mc_narrow'] = True
+    elif _HMA.get(k_, 0.0) / max(_nh[k_], 1) >= HOOKMC_MA or h.get('mc_force') or k_ in _HCFG.get('mc_pins', ()): _MC.append(h['net']); h['mc'] = True
     NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
 open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')
+open('/run/hookmc_n.txt', 'w').write('\n'.join(_MCN)+'\n')
 open('/run/sigw.txt', 'w').write('\n'.join(n_ for n_ in C.SIGW_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SIGW (INT-39 widening) on these nets
 open('/run/spc2.txt', 'w').write('\n'.join(n_ for n_ in C.SPC2_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SPC2 on these nets      # route.tcl: these hook nets get the HOOKMC rule
 

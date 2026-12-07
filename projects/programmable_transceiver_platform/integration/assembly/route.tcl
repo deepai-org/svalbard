@@ -38,6 +38,7 @@ proc assign_classes {} {
       set net [get_nets -quiet $cur]
       if {$net == ""} { continue }
       if {$use_ndr && $cls == "supply"} { assign_ndr -ndr WIDE -net $cur; incr nwide }
+      if {$use_ndr && $cls == "hook" && [info exists ::MCN($cur)]} { assign_ndr -ndr HOOKMC_N -net $cur; incr nwide; continue }
       if {$use_ndr && $cls == "hook" && [info exists ::MC($cur)]} { assign_ndr -ndr HOOKMC -net $cur; [[ord::get_db_block] findNet $cur] setAutoTaper 0; incr nwide; continue }
       if {$use_ndr && $cls == "hook"} {
         assign_ndr -ndr HOOK -net $cur; incr nwide
@@ -57,6 +58,7 @@ proc assign_classes {} {
 }
 # net classes
 if {[file exists /run/hookmc.txt]} { set fp_ [open /run/hookmc.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != ""} { set ::MC($n_) 1 } }; close $fp_ }
+if {[file exists /run/hookmc_n.txt]} { set fp_ [open /run/hookmc_n.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != ""} { set ::MCN($n_) 1 } }; close $fp_ }
 set fp [open /run/nets.json r]; set txt [read $fp]; close $fp
 create_ndr -name WIDE -width {Metal2 1.0 Metal3 1.0 Metal4 1.0 Metal5 1.0} -spacing {Metal2 0.6 Metal3 0.6 Metal4 0.6 Metal5 0.9}   ;# 3 um could not enter the switch VISL pins
 set hw [expr {[info exists ::env(HOOK_W)] ? $::env(HOOK_W) : 1.2}]
@@ -66,6 +68,8 @@ set mcw [expr {[info exists ::env(HOOKMC_W)] ? $::env(HOOKMC_W) : 1.2}]
 set mcv {}
 set mcv {HMC_Via1_2X2 HMC_Via2_2X2 HMC_Via3_2X2 HMC_Via4_2X2}   ;# hookmc_vias.lef: 0.06 um enclosure all round (techlef ViaN_2X2_* have 0 on one axis: V3.3b)
 create_ndr -name HOOKMC -width "Metal2 $mcw Metal3 $mcw Metal4 $mcw Metal5 $mcw" -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
+# narrow-pin multi-cut hook (v5 item 6a, wired detect.VSS): 0.44 um Metal5 matches pin pitch beside URX_N, 2 x 2 vias at grid joint
+create_ndr -name HOOKMC_N -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.44} -spacing {Metal2 0.3 Metal3 0.3 Metal4 0.3 Metal5 0.6} -via $mcv
 create_ndr -name LOSH -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.9} -spacing {Metal2 1.2 Metal3 1.2 Metal4 1.2 Metal5 1.2}
 create_ndr -name SPC2 -spacing {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
 create_ndr -name SIGW -width {Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.88} -spacing {Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.46}

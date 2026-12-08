@@ -1,0 +1,143 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard-v5rel/projects/programmable_transceiver_platform/analog/wired_rx/generated/ctle.gds",
+ "gds_sha256": "8bddf16d205a75d182e9c9bc978a33ad794910b5424c5ec7a1b9d6bd9deaea2a",
+ "top": "pt_ctle",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 9.698,
+  "ground_c_after_pf": 2.848,
+  "ground_c_ref_pf": 2.848,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 3,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 114,
+  "nets_with_r": 89,
+  "resistors": 4108,
+  "r_total_ohm": 4944633.0,
+  "coupling_pf": 3.672
+ },
+ "coverage_routed": {
+  "nets": 88,
+  "with_r": 66,
+  "without_r": [
+   [
+    10.5,
+    "sp_rl3_r0"
+   ],
+   [
+    8.6,
+    "vref"
+   ],
+   [
+    8.5,
+    "sp_rl6_r1"
+   ],
+   [
+    5.8,
+    "sp_rl5_r0"
+   ],
+   [
+    5.4,
+    "sp_rl4_r0"
+   ],
+   [
+    5.3,
+    "vgr"
+   ],
+   [
+    2.9,
+    "sp_rl6_r0"
+   ],
+   [
+    2.8,
+    "dv9"
+   ],
+   [
+    2.6,
+    "dv8"
+   ],
+   [
+    2.6,
+    "dv7"
+   ],
+   [
+    2.5,
+    "dv6"
+   ],
+   [
+    2.5,
+    "dv5"
+   ],
+   [
+    2.5,
+    "dv4"
+   ],
+   [
+    2.4,
+    "dv3"
+   ],
+   [
+    2.3,
+    "dv16"
+   ],
+   [
+    2.3,
+    "dv15"
+   ],
+   [
+    2.2,
+    "dv2"
+   ],
+   [
+    2.2,
+    "dv13"
+   ],
+   [
+    2.1,
+    "dv14"
+   ],
+   [
+    2.1,
+    "dv11"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 108,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "lg0_n_s0",
+    0.0
+   ],
+   [
+    "lg1_n_s0",
+    0.0
+   ],
+   [
+    "lg5_n_s0",
+    0.0
+   ],
+   [
+    "on5_s0",
+    0.0
+   ],
+   [
+    "lg4_n_s0",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

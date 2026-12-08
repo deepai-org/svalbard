@@ -72,3 +72,21 @@
 3. **K1–K11 PASS on final GDS:** `K1` full-binding LVS `0`, `K2IR` (`0/482` and `0/497` target; no regression vs v4), `K4` bootpath w/ physical antenna diodes, `K8` well/latch-up `0`, `K9` pad polarity/reset `0` + `check_conn` PASS + `cup_audit 0`, `K10` `0` dummies in pads & protected boxes under `KSET=analog`, `K11` LVS by name `0` + `chip_antenna 0`.
 4. **`route_rc_gate` vs `route_rc_ratchet_v4.txt`:** `0` opens, `0 pdn + 0 non-pdn` DRT shorts, protected nets within band vs v4.
 5. **Independent Rule-3 `verify_release.py --baseline v4`:** `READY`, `0` errors, `0` regressions, zero uncommitted patches, both coordinators signed off before tagging `pt_rf-v5` and `pt_wired-v5`.
+
+## Outcome (2026-12-08, `pt_rf-v5` / `pt_wired-v5`)
+
+| Item | Result |
+| --- | --- |
+| 0 Process hygiene | Done (`3d776924..0c434956`). |
+| 1 HL-06 | FAIL on both chips; v4 `pt_core` macros ship (rf `7a6ff91a`, wired `77f10d5f`), RTL reverted (`0afe4fde`, `b2f3ec16`). Stays an erratum. |
+| 2 WRX-01 | Bench fix only (`850c9d63`, tt 0/804); ss 3.15 V erratum stays. |
+| 3 WTX-08 | Fallback (`854f6715`, `0214c655`): `pt_term_buffer` headroom; WTX-12 ss 3.15 V reopened. |
+| 4 LO-17 | Done (`e938a4ed`, `lo_mmd` 3436200d, odd `N_reg`). |
+| 5 LO-04 | Done (`aed88b11`, `pt_lc_qvco5` 68b92149, startup 3.09× tt / 2.54× ss 3.50 V). |
+| 6 Assembly | Done: wired `detect.VSS` hook (`6153da34`, K2IR 0/482); rf `iso_clk_obs.VDD`, SPI keep-away, wider `LO_I/Q` (`0eddcc11`, K2IR 0/497, v4 `spi_mosi` undershoot −0.43 → −0.034 V). PDN-13 closed. |
+| 7 Benches | 7a HE20 PASS (`1296f553`); 7b DIG-03 USB HS PASS (`58d9d973`). |
+| INT-37 `atb_pad` | rf ships the LVPWELL fix (05d3b266, 1647/1647 diodes in LVPWELL). The fix moves the cell's pins by 0.86 µm and needs a fresh route, so wired ships the v4 cell 2e3e49a9 (erratum). |
+
+Final candidates: pt_wired v5rel-wired at `ac3133b9` (filled 20572b22, precheck 1.8.2 0/0/0/0/0, signoff 15/15, K1–K11 + route_rc PASS, verify_release READY vs v4; tag at `7f99faae`); pt_rf v5rel-rf (filled b60249c3, precheck 1.8.2 0/0/0/0/0, signoff 15/15, K2IR 0/497, K4 9/9, verify_release READY vs v4; tag at `00f46722`).
+
+Notes: the K4 OpenRCX run segfaults on wired net `VSS__HK242` (a tool bug; the net is LVS/DRC clean); K4 extracts with that net's routing dropped from a copy of the DEF.

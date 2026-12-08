@@ -13,7 +13,21 @@ read_def /run/design.def
 make_tracks
 # SIG_M1=1 (run.sh default since v4): top-level signal routing also on Metal1 (KH-2 reroute: about 280 more macro nets)
 set LAYERS [expr {[info exists ::env(SIG_M1)] && $::env(SIG_M1) ? "Metal1-Metal5" : "Metal2-Metal5"}]
-set_routing_layers -signal $LAYERS
+# v6 INT-39 / R1 preemption (rf-only so frozen pt_wired routing stays bit-identical): keep wide SIGW / SIGW_LNA nets off Metal1
+if {[info exists ::env(CHIP)] && $::env(CHIP) eq "rf"} {
+  set_routing_layers -signal $LAYERS -clock Metal2-Metal5
+  foreach fn_ {/run/sigw.txt /run/sigw_lna.txt} {
+    if {[file exists $fn_]} {
+      set fp_ [open $fn_ r]
+      foreach n_ [split [read $fp_] "\n"] {
+        if {$n_ != "" && [get_nets -quiet $n_] != ""} { [[ord::get_db_block] findNet $n_] setSigType CLOCK }
+      }
+      close $fp_
+    }
+  }
+} else {
+  set_routing_layers -signal $LAYERS
+}
 # pins the router cannot reach (found by earlier pin-access passes, run.sh): taken off their nets and reported
 set nun 0
 if {[file exists /run/route/unreachable.txt]} {
@@ -54,8 +68,9 @@ proc assign_classes {} {
   if {$use_ndr && [file exists /run/spc2.txt]} { set fp_ [open /run/spc2.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC2 -net $n_; incr nspc } }; close $fp_ }
   if {$use_ndr && [file exists /run/spc3.txt]} { set fp_ [open /run/spc3.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC3 -net $n_; incr nspc } }; close $fp_ }
   if {$use_ndr && [file exists /run/spc4.txt]} { set fp_ [open /run/spc4.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SPC4 -net $n_; incr nspc } }; close $fp_ }
-  # common.SIGW_NETS (kl_place writes /run/sigw.txt): INT-39 / v5 item 6d widening on named nets
+  # common.SIGW_NETS / SIGW_LNA_NETS (kl_place writes /run/sigw.txt, /run/sigw_lna.txt): INT-39 / v6 LNA DC+RF widening
   if {$use_ndr && [file exists /run/sigw.txt]} { set fp_ [open /run/sigw.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SIGW -net $n_; incr nspc } }; close $fp_ }
+  if {$use_ndr && [file exists /run/sigw_lna.txt]} { set fp_ [open /run/sigw_lna.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SIGW_LNA -net $n_; incr nspc } }; close $fp_ }
   puts "NDR WIDE/HOOK $nwide nets, SPC/SIGW $nspc nets"
 }
 # net classes
@@ -77,6 +92,7 @@ create_ndr -name SPC2 -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 
 create_ndr -name SPC3 -spacing {Metal1 1.12 Metal2 1.12 Metal3 1.68 Metal4 1.68 Metal5 1.84} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
 create_ndr -name SPC4 -spacing {Metal1 1.40 Metal2 1.40 Metal3 1.96 Metal4 1.96 Metal5 2.00} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
 create_ndr -name SIGW -width {Metal1 0.84 Metal2 0.84 Metal3 1.12 Metal4 1.12 Metal5 1.32} -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -via $mcv
+create_ndr -name SIGW_LNA -width {Metal1 1.12 Metal2 1.12 Metal3 2.24 Metal4 2.24 Metal5 2.64} -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -via $mcv
 set PA {-via_in_pin_bottom_layer Metal2 -via_in_pin_top_layer Metal5}
 if {[info exists ::env(PA_ONLY)]} { assign_classes; pin_access {*}$PA -verbose 0; puts "PA CLEAN"; exit }
 set_global_routing_layer_adjustment $LAYERS [expr {[info exists ::env(GR_ADJ)] ? $::env(GR_ADJ) : 0.15}]   ;# GR_ADJ: capacity held back from the global route (default 0.15)

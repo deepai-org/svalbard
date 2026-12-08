@@ -1509,6 +1509,7 @@ for h in man['hooks']:
 open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')
 open('/run/hookmc_n.txt', 'w').write('\n'.join(_MCN)+'\n')
 open('/run/sigw.txt', 'w').write('\n'.join(n_ for n_ in C.SIGW_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SIGW (INT-39 widening) on these nets
+open('/run/sigw_lna.txt', 'w').write('\n'.join(n_ for n_ in getattr(C, 'SIGW_LNA_NETS', {}).get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SIGW_LNA (extra-wide LNA DC+RF nets)
 open('/run/spc2.txt', 'w').write('\n'.join(n_ for n_ in C.SPC2_NETS.get(CHIP, ()) if n_ in NETS)+'\n')      # route.tcl: SPC2 on these nets
 open('/run/spc3.txt', 'w').write('\n'.join(n_ for n_ in getattr(C, 'SPC3_NETS', {}).get(CHIP, ()) if n_ in NETS)+'\n')
 open('/run/spc4.txt', 'w').write('\n'.join(n_ for n_ in getattr(C, 'SPC4_NETS', {}).get(CHIP, ()) if n_ in NETS)+'\n')

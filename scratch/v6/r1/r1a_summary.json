@@ -1,0 +1,1975 @@
+{
+  "vreg": {
+    "tt_3p30_en1": {
+      "tag": "vreg_tt_3p30_en1",
+      "ckey": "tt_3p30",
+      "en": 1,
+      "i_load_mA": 22.0,
+      "solver": "sparse",
+      "wall_s": 71.2,
+      "rc": 0,
+      "status": "PASS",
+      "vin_avg_V": 3.0026,
+      "vout_avg_V": 2.6016,
+      "vdd_qvco_avg_V": 2.5506,
+      "vdd_qvco_ripple_mVpp": 26.349,
+      "idd_mA": 22.276
+    },
+    "tt_3p30_en0": {
+      "tag": "vreg_tt_3p30_en0",
+      "ckey": "tt_3p30",
+      "en": 0,
+      "i_load_mA": 22.0,
+      "solver": "sparse",
+      "wall_s": 735.7,
+      "rc": 0,
+      "status": "PASS_NEGCTL",
+      "vin_avg_V": 3.2997,
+      "vout_avg_V": 0.2168,
+      "vdd_qvco_avg_V": 0.2167,
+      "vdd_qvco_ripple_mVpp": 0.0,
+      "idd_mA": 0.023
+    },
+    "ss_3p50_en1": {
+      "tag": "vreg_ss_3p50_en1",
+      "ckey": "ss_3p50",
+      "en": 1,
+      "i_load_mA": 22.0,
+      "solver": "sparse",
+      "wall_s": 80.5,
+      "rc": 0,
+      "status": "PASS",
+      "vin_avg_V": 3.2027,
+      "vout_avg_V": 2.5855,
+      "vdd_qvco_avg_V": 2.5346,
+      "vdd_qvco_ripple_mVpp": 26.137,
+      "idd_mA": 22.272
+    },
+    "ss_3p50_en0": {
+      "tag": "vreg_ss_3p50_en0",
+      "ckey": "ss_3p50",
+      "en": 0,
+      "i_load_mA": 22.0,
+      "solver": "sparse",
+      "wall_s": 71.7,
+      "rc": 0,
+      "status": "PASS_NEGCTL",
+      "vin_avg_V": 3.4999,
+      "vout_avg_V": 0.0667,
+      "vdd_qvco_avg_V": 0.0667,
+      "vdd_qvco_ripple_mVpp": 0.0,
+      "idd_mA": 0.007
+    }
+  },
+  "qvco": {
+    "tt_3p30_q35": {
+      "tag": "qvco_tt_3p30_q35",
+      "ckey": "tt_3p30",
+      "vdd_lo_V": 2.5506,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 8.5792,
+        "q_eff": 3.5
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 1,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 0.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 449.9,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "PASS",
+      "f_osc_GHz": 2.5029,
+      "qvco_i": {
+        "diff_fund_vpk_V": 1.4844,
+        "diff_vpp_V": 2.94,
+        "cm_V": 1.1068,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 1.5278,
+        "diff_vpp_V": 2.988,
+        "cm_V": 1.0371,
+        "phase_deg": 104.11
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 0.9512,
+        "diff_vpp_V": 1.8779,
+        "cm_V": 1.1076,
+        "phase_deg": -40.9
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.6635,
+        "diff_vpp_V": 1.3191,
+        "cm_V": 1.1065,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.5041,
+        "diff_vpp_V": 1.0066,
+        "cm_V": 1.0368,
+        "phase_deg": 92.32
+      },
+      "i_qvco_mA": 29.15
+    },
+    "tt_3p30_q35_coreir": {
+      "tag": "qvco_tt_3p30_q35_coreir",
+      "ckey": "tt_3p30",
+      "vdd_lo_V": 2.5506,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 8.5792,
+        "q_eff": 3.5
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 1,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 19.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 526.7,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "DEAD",
+      "f_osc_GHz": 2.5035,
+      "qvco_i": {
+        "diff_fund_vpk_V": 0.911,
+        "diff_vpp_V": 1.8209,
+        "cm_V": 1.0695,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 0.9494,
+        "diff_vpp_V": 1.8842,
+        "cm_V": 1.0442,
+        "phase_deg": 107.1
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 0.584,
+        "diff_vpp_V": 1.1691,
+        "cm_V": 1.07,
+        "phase_deg": -41.22
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.4152,
+        "diff_vpp_V": 0.8294,
+        "cm_V": 1.0694,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.3139,
+        "diff_vpp_V": 0.6276,
+        "cm_V": 1.044,
+        "phase_deg": 94.61
+      },
+      "i_qvco_mA": 15.48
+    },
+    "tt_3p30_qnom": {
+      "tag": "qvco_tt_3p30_qnom",
+      "ckey": "tt_3p30",
+      "vdd_lo_V": 2.5506,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 4.163,
+        "q_eff": 7.801
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 1,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 0.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 489.3,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "PASS",
+      "f_osc_GHz": 2.5387,
+      "qvco_i": {
+        "diff_fund_vpk_V": 1.8202,
+        "diff_vpp_V": 3.5928,
+        "cm_V": 1.1201,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 1.8604,
+        "diff_vpp_V": 3.6346,
+        "cm_V": 1.06,
+        "phase_deg": 100.43
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 1.1599,
+        "diff_vpp_V": 2.2841,
+        "cm_V": 1.1215,
+        "phase_deg": -41.05
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.798,
+        "diff_vpp_V": 1.5869,
+        "cm_V": 1.1195,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.6006,
+        "diff_vpp_V": 1.1995,
+        "cm_V": 1.0597,
+        "phase_deg": 88.55
+      },
+      "i_qvco_mA": 27.86
+    },
+    "tt_3p30_negctl_en0": {
+      "tag": "qvco_tt_3p30_negctl_en0",
+      "ckey": "tt_3p30",
+      "vdd_lo_V": 2.5506,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 8.5792,
+        "q_eff": 3.5
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 0,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 0.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 61.1,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "f_osc_GHz": null,
+      "qvco_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.3049,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.3051,
+        "phase_deg": null
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.3049,
+        "phase_deg": null
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.3049,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.3051,
+        "phase_deg": null
+      },
+      "i_qvco_mA": 0.0
+    },
+    "ss_3p50_q35": {
+      "tag": "qvco_ss_3p50_q35",
+      "ckey": "ss_3p50",
+      "vdd_lo_V": 2.5346,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 8.5792,
+        "q_eff": 3.5
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 1,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 0.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 410.9,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "MARGINAL",
+      "f_osc_GHz": 2.4494,
+      "qvco_i": {
+        "diff_fund_vpk_V": 1.274,
+        "diff_vpp_V": 2.5377,
+        "cm_V": 1.0262,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 1.3225,
+        "diff_vpp_V": 2.611,
+        "cm_V": 0.9831,
+        "phase_deg": 106.54
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 0.825,
+        "diff_vpp_V": 1.6413,
+        "cm_V": 1.0258,
+        "phase_deg": -40.71
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.5935,
+        "diff_vpp_V": 1.1802,
+        "cm_V": 1.0265,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.4478,
+        "diff_vpp_V": 0.8942,
+        "cm_V": 0.9834,
+        "phase_deg": 93.96
+      },
+      "i_qvco_mA": 23.73
+    },
+    "ss_3p50_q35_coreir": {
+      "tag": "qvco_ss_3p50_q35_coreir",
+      "ckey": "ss_3p50",
+      "vdd_lo_V": 2.5346,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 8.5792,
+        "q_eff": 3.5
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 1,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 19.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 443.2,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "MARGINAL",
+      "f_osc_GHz": 2.4327,
+      "qvco_i": {
+        "diff_fund_vpk_V": 0.4763,
+        "diff_vpp_V": 0.9574,
+        "cm_V": 1.08,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 0.5623,
+        "diff_vpp_V": 1.1291,
+        "cm_V": 1.0545,
+        "phase_deg": 105.21
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 0.3084,
+        "diff_vpp_V": 0.6194,
+        "cm_V": 1.0803,
+        "phase_deg": -40.64
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.2225,
+        "diff_vpp_V": 0.4455,
+        "cm_V": 1.0799,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.1902,
+        "diff_vpp_V": 0.3806,
+        "cm_V": 1.0545,
+        "phase_deg": 92.49
+      },
+      "i_qvco_mA": 10.33
+    },
+    "ss_3p50_negctl_en0": {
+      "tag": "qvco_ss_3p50_negctl_en0",
+      "ckey": "ss_3p50",
+      "vdd_lo_V": 2.5346,
+      "spiral": {
+        "ls_nh": 2.4751,
+        "rs_ohm": 8.5792,
+        "q_eff": 3.5
+      },
+      "band": 6,
+      "vtune_V": 1.4,
+      "en": 0,
+      "use_top_loi_rc": true,
+      "core_ir_ohm": 0.0,
+      "r_ch_out_ohm": 65.0,
+      "lod_ripple": false,
+      "solver": "sparse",
+      "wall_s": 55.3,
+      "rc": 0,
+      "spef_nets": {
+        "LOI_IP": {
+          "spef_ctot_fF": 223.71,
+          "r_scale": 1.0,
+          "r_sum_ohm": 619.77,
+          "pins": [
+            "lo_ext:LOI_IP",
+            "lo_mmd:LP",
+            "lo_obs:LP",
+            "qvco:IP"
+          ]
+        },
+        "LOI_IN": {
+          "spef_ctot_fF": 219.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 740.09,
+          "pins": [
+            "lo_ext:LOI_IN",
+            "lo_mmd:LN",
+            "lo_obs:LN",
+            "qvco:IN"
+          ]
+        },
+        "LOI_QP": {
+          "spef_ctot_fF": 338.92,
+          "r_scale": 1.0,
+          "r_sum_ohm": 827.17,
+          "pins": [
+            "lo_ext:LOI_QP",
+            "lo_mmd_qdum:LP",
+            "lo_obs_q:LP",
+            "qvco:QP"
+          ]
+        },
+        "LOI_QN": {
+          "spef_ctot_fF": 270.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 730.96,
+          "pins": [
+            "lo_ext:LOI_QN",
+            "lo_mmd_qdum:LN",
+            "lo_obs_q:LN",
+            "qvco:QN"
+          ]
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "f_osc_GHz": null,
+      "qvco_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.1921,
+        "phase_deg": null
+      },
+      "qvco_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.1922,
+        "phase_deg": null
+      },
+      "lo_mmd_in": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.1921,
+        "phase_deg": null
+      },
+      "lo_ext_in_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.1921,
+        "phase_deg": null
+      },
+      "lo_ext_in_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "cm_V": 2.1922,
+        "phase_deg": null
+      },
+      "i_qvco_mA": 0.0
+    }
+  },
+  "mmd": {
+    "tt_3p30_n17": {
+      "tag": "mmd_tt_3p30_n17",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "n_reg": 17,
+      "n_set": 34,
+      "en": 1,
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 154.1,
+      "rc": 0,
+      "status": "PASS",
+      "n_rises": 4,
+      "n_meas": 33.9922,
+      "max_n1_dev": 0.0231,
+      "periods_cyc": [
+        33.977,
+        34.009,
+        33.99
+      ],
+      "fb_min_V": 0.015,
+      "fb_max_V": 3.068,
+      "vdd_mmd_avg_V": 3.091,
+      "idd_mA": 22.57
+    },
+    "tt_3p30_lo11_ripple": {
+      "tag": "mmd_tt_3p30_lo11_ripple",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "n_reg": 17,
+      "n_set": 34,
+      "en": 1,
+      "lod_ripple": true,
+      "solver": "klu",
+      "wall_s": 155.6,
+      "rc": 0,
+      "status": "PASS",
+      "n_rises": 4,
+      "n_meas": 33.9771,
+      "max_n1_dev": 0.1736,
+      "periods_cyc": [
+        33.876,
+        34.174,
+        33.882
+      ],
+      "fb_min_V": 0.014,
+      "fb_max_V": 3.103,
+      "vdd_mmd_avg_V": 3.091,
+      "idd_mA": 22.59
+    },
+    "tt_3p30_negctl_en0": {
+      "tag": "mmd_tt_3p30_negctl_en0",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "n_reg": 17,
+      "n_set": 34,
+      "en": 0,
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 42.6,
+      "rc": 0,
+      "status": "PASS_NEGCTL",
+      "n_rises": 0,
+      "n_meas": null,
+      "max_n1_dev": null,
+      "periods_cyc": [],
+      "fb_min_V": 0.0,
+      "fb_max_V": 0.0,
+      "vdd_mmd_avg_V": 3.3,
+      "idd_mA": 0.0
+    },
+    "ss_3p50_n17": {
+      "tag": "mmd_ss_3p50_n17",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "n_reg": 17,
+      "n_set": 34,
+      "en": 1,
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 156.1,
+      "rc": 0,
+      "status": "PASS",
+      "n_rises": 3,
+      "n_meas": 34.0002,
+      "max_n1_dev": 0.0339,
+      "periods_cyc": [
+        34.034,
+        33.966
+      ],
+      "fb_min_V": 0.011,
+      "fb_max_V": 3.299,
+      "vdd_mmd_avg_V": 3.314,
+      "idd_mA": 20.16
+    },
+    "ss_3p50_lo11_ripple": {
+      "tag": "mmd_ss_3p50_lo11_ripple",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "n_reg": 17,
+      "n_set": 34,
+      "en": 1,
+      "lod_ripple": true,
+      "solver": "klu",
+      "wall_s": 155.6,
+      "rc": 0,
+      "status": "PASS",
+      "n_rises": 3,
+      "n_meas": 33.9891,
+      "max_n1_dev": 0.2234,
+      "periods_cyc": [
+        34.202,
+        33.777
+      ],
+      "fb_min_V": 0.011,
+      "fb_max_V": 3.335,
+      "vdd_mmd_avg_V": 3.314,
+      "idd_mA": 20.18
+    },
+    "ss_3p50_negctl_en0": {
+      "tag": "mmd_ss_3p50_negctl_en0",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "n_reg": 17,
+      "n_set": 34,
+      "en": 0,
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 39.2,
+      "rc": 0,
+      "status": "PASS_NEGCTL",
+      "n_rises": 0,
+      "n_meas": null,
+      "max_n1_dev": null,
+      "periods_cyc": [],
+      "fb_min_V": 0.0,
+      "fb_max_V": 0.0,
+      "vdd_mmd_avg_V": 3.5,
+      "idd_mA": 0.0
+    }
+  },
+  "lodrv": {
+    "tt_3p30_spef_max": {
+      "tag": "drv_tt_3p30_spef_max",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "en": 1,
+      "spef_mode": "top_max",
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 166.0,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2385.52,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2327.24,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2518.86,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2533.52,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "DEAD",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.574,
+        "diff_vpp_V": 1.1372,
+        "se_vpp_V": 0.5885,
+        "cm_V": 2.6448,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.2881,
+        "diff_vpp_V": 0.5847,
+        "se_vpp_V": 0.2992,
+        "cm_V": 2.6447,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.2216,
+        "diff_vpp_V": 0.4532,
+        "se_vpp_V": 0.2305,
+        "cm_V": 2.7434,
+        "phase_deg": 86.44
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.0164,
+        "diff_vpp_V": 0.0338,
+        "se_vpp_V": 0.0366,
+        "cm_V": 2.6443,
+        "phase_deg": 146.54
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0863,
+        "diff_vpp_V": 1.0522,
+        "se_vpp_V": 3.2615,
+        "cm_V": 1.1547,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.1475,
+        "diff_vpp_V": 3.224,
+        "se_vpp_V": 3.3698,
+        "cm_V": 1.5441,
+        "phase_deg": -93.91
+      },
+      "i_lo_ext_mA": 8.93,
+      "i_lo_txbuf_mA": 17.75
+    },
+    "tt_3p30_sigw_corr": {
+      "tag": "drv_tt_3p30_sigw_corr",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "en": 1,
+      "spef_mode": "sigw_corr",
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 175.9,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 0.21793212074136406,
+          "r_sum_ohm": 519.88,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 0.20353783696875502,
+          "r_sum_ohm": 473.68,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 0.20871480032073148,
+          "r_sum_ohm": 525.72,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 0.2104114777382104,
+          "r_sum_ohm": 533.08,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "MARGINAL",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.4458,
+        "diff_vpp_V": 0.8856,
+        "se_vpp_V": 0.4598,
+        "cm_V": 2.6441,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.3447,
+        "diff_vpp_V": 0.6927,
+        "se_vpp_V": 0.3588,
+        "cm_V": 2.644,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.2775,
+        "diff_vpp_V": 0.5668,
+        "se_vpp_V": 0.29,
+        "cm_V": 2.7431,
+        "phase_deg": 89.86
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.129,
+        "diff_vpp_V": 0.2606,
+        "se_vpp_V": 0.1401,
+        "cm_V": 2.6434,
+        "phase_deg": -104.64
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.4386,
+        "diff_vpp_V": 3.079,
+        "se_vpp_V": 3.2732,
+        "cm_V": 2.1036,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.4313,
+        "diff_vpp_V": 5.8579,
+        "se_vpp_V": 3.3731,
+        "cm_V": 2.1023,
+        "phase_deg": 42.4
+      },
+      "i_lo_ext_mA": 8.95,
+      "i_lo_txbuf_mA": 19.93
+    },
+    "tt_3p30_lo11_ripple": {
+      "tag": "drv_tt_3p30_lo11_ripple",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "en": 1,
+      "spef_mode": "sigw_corr",
+      "lod_ripple": true,
+      "solver": "klu",
+      "wall_s": 173.9,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 0.21793212074136406,
+          "r_sum_ohm": 519.88,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 0.20353783696875502,
+          "r_sum_ohm": 473.68,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 0.20871480032073148,
+          "r_sum_ohm": 525.72,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 0.2104114777382104,
+          "r_sum_ohm": 533.08,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "DEAD",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.4455,
+        "diff_vpp_V": 0.8862,
+        "se_vpp_V": 0.5026,
+        "cm_V": 2.618,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.3446,
+        "diff_vpp_V": 0.6932,
+        "se_vpp_V": 0.4011,
+        "cm_V": 2.6195,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.2776,
+        "diff_vpp_V": 0.5653,
+        "se_vpp_V": 0.3332,
+        "cm_V": 2.7192,
+        "phase_deg": 89.82
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.1304,
+        "diff_vpp_V": 0.2635,
+        "se_vpp_V": 0.1807,
+        "cm_V": 2.6255,
+        "phase_deg": -103.79
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0159,
+        "diff_vpp_V": 2.166,
+        "se_vpp_V": 3.1873,
+        "cm_V": 0.3679,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.1168,
+        "diff_vpp_V": 3.1418,
+        "se_vpp_V": 1.803,
+        "cm_V": 0.208,
+        "phase_deg": -30.44
+      },
+      "i_lo_ext_mA": 8.73,
+      "i_lo_txbuf_mA": 11.19
+    },
+    "tt_3p30_negctl_en0": {
+      "tag": "drv_tt_3p30_negctl_en0",
+      "ckey": "tt_3p30",
+      "f_osc_GHz": 2.5029,
+      "en": 0,
+      "spef_mode": "sigw_corr",
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 129.3,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 0.21793212074136406,
+          "r_sum_ohm": 519.88,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 0.20353783696875502,
+          "r_sum_ohm": 473.68,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 0.20871480032073148,
+          "r_sum_ohm": 525.72,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 0.2104114777382104,
+          "r_sum_ohm": 533.08,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "se_vpp_V": 0.0021,
+        "cm_V": 0.0005,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0001,
+        "se_vpp_V": 0.0025,
+        "cm_V": 0.0005,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0032,
+        "se_vpp_V": 0.0043,
+        "cm_V": 0.0015,
+        "phase_deg": 137.83
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0006,
+        "se_vpp_V": 0.0064,
+        "cm_V": 0.0002,
+        "phase_deg": null
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0006,
+        "se_vpp_V": 0.0529,
+        "cm_V": 3.1827,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0598,
+        "se_vpp_V": 0.0536,
+        "cm_V": 3.1829,
+        "phase_deg": -170.53
+      },
+      "i_lo_ext_mA": 0.0,
+      "i_lo_txbuf_mA": 16.07
+    },
+    "ss_3p50_spef_max": {
+      "tag": "drv_ss_3p50_spef_max",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "en": 1,
+      "spef_mode": "top_max",
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 156.7,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2385.52,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2327.24,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2518.86,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2533.52,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "DEAD",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.3965,
+        "diff_vpp_V": 0.7851,
+        "se_vpp_V": 0.4116,
+        "cm_V": 3.0234,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.1966,
+        "diff_vpp_V": 0.3979,
+        "se_vpp_V": 0.2043,
+        "cm_V": 3.0236,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.1491,
+        "diff_vpp_V": 0.3071,
+        "se_vpp_V": 0.1562,
+        "cm_V": 3.1018,
+        "phase_deg": 88.48
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.0116,
+        "diff_vpp_V": 0.0239,
+        "se_vpp_V": 0.0235,
+        "cm_V": 3.0246,
+        "phase_deg": 148.38
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0569,
+        "diff_vpp_V": 1.0391,
+        "se_vpp_V": 3.4275,
+        "cm_V": 0.778,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.2863,
+        "diff_vpp_V": 3.4646,
+        "se_vpp_V": 3.5389,
+        "cm_V": 1.1339,
+        "phase_deg": 45.91
+      },
+      "i_lo_ext_mA": 5.79,
+      "i_lo_txbuf_mA": 13.34
+    },
+    "ss_3p50_sigw_corr": {
+      "tag": "drv_ss_3p50_sigw_corr",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "en": 1,
+      "spef_mode": "sigw_corr",
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 157.5,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 0.21793212074136406,
+          "r_sum_ohm": 519.88,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 0.20353783696875502,
+          "r_sum_ohm": 473.68,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 0.20871480032073148,
+          "r_sum_ohm": 525.72,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 0.2104114777382104,
+          "r_sum_ohm": 533.08,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "DEAD",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.3043,
+        "diff_vpp_V": 0.6033,
+        "se_vpp_V": 0.3164,
+        "cm_V": 3.0227,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.2353,
+        "diff_vpp_V": 0.4722,
+        "se_vpp_V": 0.2452,
+        "cm_V": 3.0227,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.1866,
+        "diff_vpp_V": 0.3758,
+        "se_vpp_V": 0.1922,
+        "cm_V": 3.1018,
+        "phase_deg": 91.53
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.0895,
+        "diff_vpp_V": 0.1805,
+        "se_vpp_V": 0.0915,
+        "cm_V": 3.0225,
+        "phase_deg": -104.03
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0001,
+        "diff_vpp_V": 0.0005,
+        "se_vpp_V": 0.0185,
+        "cm_V": 3.3942,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.0007,
+        "diff_vpp_V": 0.0016,
+        "se_vpp_V": 0.0196,
+        "cm_V": 3.3943,
+        "phase_deg": 107.84
+      },
+      "i_lo_ext_mA": 5.79,
+      "i_lo_txbuf_mA": 14.48
+    },
+    "ss_3p50_lo11_ripple": {
+      "tag": "drv_ss_3p50_lo11_ripple",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "en": 1,
+      "spef_mode": "sigw_corr",
+      "lod_ripple": true,
+      "solver": "klu",
+      "wall_s": 158.1,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 0.21793212074136406,
+          "r_sum_ohm": 519.88,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 0.20353783696875502,
+          "r_sum_ohm": 473.68,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 0.20871480032073148,
+          "r_sum_ohm": 525.72,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 0.2104114777382104,
+          "r_sum_ohm": 533.08,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "DEAD",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.3037,
+        "diff_vpp_V": 0.6037,
+        "se_vpp_V": 0.3617,
+        "cm_V": 2.9969,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.2348,
+        "diff_vpp_V": 0.4724,
+        "se_vpp_V": 0.291,
+        "cm_V": 2.9982,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.1862,
+        "diff_vpp_V": 0.3785,
+        "se_vpp_V": 0.2367,
+        "cm_V": 3.0768,
+        "phase_deg": 91.41
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.0904,
+        "diff_vpp_V": 0.1825,
+        "se_vpp_V": 0.1408,
+        "cm_V": 3.0037,
+        "phase_deg": -103.46
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.5273,
+        "se_vpp_V": 0.9101,
+        "cm_V": 0.0103,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.0014,
+        "diff_vpp_V": 2.6585,
+        "se_vpp_V": 2.3617,
+        "cm_V": 0.0813,
+        "phase_deg": -137.86
+      },
+      "i_lo_ext_mA": 5.6,
+      "i_lo_txbuf_mA": 9.3
+    },
+    "ss_3p50_negctl_en0": {
+      "tag": "drv_ss_3p50_negctl_en0",
+      "ckey": "ss_3p50",
+      "f_osc_GHz": 2.4494,
+      "en": 0,
+      "spef_mode": "sigw_corr",
+      "lod_ripple": false,
+      "solver": "klu",
+      "wall_s": 131.4,
+      "rc": 0,
+      "spef_nets": {
+        "LO_IP": {
+          "spef_ctot_fF": 622.78,
+          "r_scale": 0.21793212074136406,
+          "r_sum_ohm": 519.88,
+          "pins": [
+            "lo_ext:LO_IP",
+            "lo_txbuf:IP",
+            "rxmix_i:lo_p"
+          ]
+        },
+        "LO_IN": {
+          "spef_ctot_fF": 639.74,
+          "r_scale": 0.20353783696875502,
+          "r_sum_ohm": 473.68,
+          "pins": [
+            "lo_ext:LO_IN",
+            "lo_txbuf:IN",
+            "rxmix_i:lo_n"
+          ]
+        },
+        "LO_QP": {
+          "spef_ctot_fF": 618.04,
+          "r_scale": 0.20871480032073148,
+          "r_sum_ohm": 525.72,
+          "pins": [
+            "lo_ext:LO_QP",
+            "lo_txbuf:QP",
+            "rxmix_q:lo_p"
+          ]
+        },
+        "LO_QN": {
+          "spef_ctot_fF": 601.27,
+          "r_scale": 0.2104114777382104,
+          "r_sum_ohm": 533.08,
+          "pins": [
+            "lo_ext:LO_QN",
+            "lo_txbuf:QN",
+            "rxmix_q:lo_n"
+          ]
+        },
+        "TXLO_IP": {
+          "spef_ctot_fF": 6.82,
+          "r_scale": 1.0,
+          "r_sum_ohm": 53.15,
+          "pins": [
+            "lo_txbuf:OIP",
+            "txmix_i:lo_p"
+          ]
+        },
+        "TXLO_IN": {
+          "spef_ctot_fF": 4.98,
+          "r_scale": 1.0,
+          "r_sum_ohm": 35.23,
+          "pins": [
+            "lo_txbuf:OIN",
+            "txmix_i:lo_n"
+          ]
+        },
+        "TXLO_QP": {
+          "spef_ctot_fF": 120.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 273.51,
+          "pins": [
+            "lo_txbuf:OQP",
+            "txmix_q:lo_p"
+          ]
+        },
+        "TXLO_QN": {
+          "spef_ctot_fF": 126.93,
+          "r_scale": 1.0,
+          "r_sum_ohm": 311.14,
+          "pins": [
+            "lo_txbuf:OQN",
+            "txmix_q:lo_n"
+          ]
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "lo_ext_out_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "se_vpp_V": 0.0009,
+        "cm_V": 0.0,
+        "phase_deg": null
+      },
+      "rxmix_lo_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "se_vpp_V": 0.001,
+        "cm_V": -0.0,
+        "phase_deg": null
+      },
+      "rxmix_lo_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0001,
+        "se_vpp_V": 0.0016,
+        "cm_V": 0.0006,
+        "phase_deg": null
+      },
+      "txbuf_in_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0,
+        "se_vpp_V": 0.0016,
+        "cm_V": -0.0002,
+        "phase_deg": null
+      },
+      "txmix_lo_i": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0002,
+        "se_vpp_V": 0.0182,
+        "cm_V": 3.3902,
+        "phase_deg": null
+      },
+      "txmix_lo_q": {
+        "diff_fund_vpk_V": 0.0,
+        "diff_vpp_V": 0.0003,
+        "se_vpp_V": 0.0169,
+        "cm_V": 3.3903,
+        "phase_deg": 74.23
+      },
+      "i_lo_ext_mA": 0.0,
+      "i_lo_txbuf_mA": 15.03
+    }
+  }
+}

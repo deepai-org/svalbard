@@ -283,9 +283,20 @@ SPC3_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_miso')}
 SPC4_NETS = {'rf': ('spi_mosi',)}
 # INT-39: widen OpenROAD high-speed / RF / LO / clock routes via SIGW NDR (0.84-1.32 um across M1-M5, 2 x 2 vias, 2 x spacing).
 SIGW_NETS = {
-    'rf': ('LO_IP', 'LO_IN', 'LO_QP', 'LO_QN'),
+    'rf': ('LO_IP', 'LO_IN', 'LO_QP', 'LO_QN',
+           'RF_RX_P', 'RF_RX_N',
+           'RFA_I_P', 'RFA_I_N',
+           'LOI_IP', 'LOI_IN', 'LOI_QP', 'LOI_QN',
+           'TXLO_QP', 'TXLO_QN',
+           'TXS_P', 'TXS_N', 'TXQ_P', 'TXQ_N',
+           'HOST_CLK', 'WIRE_CK', 'REF_IN', 'REF_IN_N', 'VREF_CONV'),
     # 'wired': none in v6. The 6b87d1c9 wired set made the v6rel-wired route fail its gate (DRT short TXPH[3]
     # into wiredtx, HSRX_P to VSS__HK261 spacing); the trial without it was clean and is what first-light verified.
+}
+# v6 R1c preemption: extra-wide SIGW_LNA NDR (2.24-2.64 um M3-M5 + 2 x 2 vias, default auto-taper for clean OpenRCX)
+# on wide-pin (>= 4.5 um) LNA DC+RF inductor nets whose v5 0.28 um routing (83-370 ohm) collapsed LNA tank DC bias into triode (0.44 / 0.81 V).
+SIGW_LNA_NETS = {
+    'rf': ('LNA_VTK', 'LNA_TANK_P', 'LNA_TANK_N', 'LNA_SRC_P', 'LNA_SRC_N', 'LNA_TAIL'),
 }
 ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
 # Metal4-only router blockages (die um): WRX_EW[17] (v3 wired s5c/s5d, 5 x ANT.16_ii_ANT.4 ratio 985.4, DIODES_AREA=0)

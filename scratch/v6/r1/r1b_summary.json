@@ -1,0 +1,1439 @@
+{
+  "stage1_bb": {
+    "tt_3p30_i_active": {
+      "tag": "s1_bb_i_tt_3p30_c320_hz0",
+      "ckey": "tt_3p30",
+      "ch": "i",
+      "code": 320,
+      "hold_zero": 0,
+      "solver": "klu",
+      "wall_s": 476.0,
+      "rc": 0,
+      "spef_nets": {
+        "DACI_P": {
+          "spef_ctot_fF": 1174.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2724.97,
+          "pins": [
+            "bbfilter_i:tx_in_p",
+            "dac_i:OUTP",
+            "txmix_i:dac_p"
+          ]
+        },
+        "DACI_N": {
+          "spef_ctot_fF": 1368.45,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2941.62,
+          "pins": [
+            "bbfilter_i:tx_in_n",
+            "dac_i:OUTN",
+            "txmix_i:dac_n"
+          ]
+        },
+        "BBI_TX_P": {
+          "spef_ctot_fF": 1244.11,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2281.13,
+          "pins": [
+            "bbfilter_i:out_tx_p",
+            "txmix_i:bb_p"
+          ]
+        },
+        "BBI_TX_N": {
+          "spef_ctot_fF": 1221.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2465.02,
+          "pins": [
+            "bbfilter_i:out_tx_n",
+            "txmix_i:bb_n"
+          ]
+        }
+      },
+      "status": "PASS",
+      "nodes": {
+        "dac_out": {
+          "vp_V": 1.9611,
+          "vn_V": 1.3492,
+          "vcm_V": 1.6551,
+          "vdiff_V": 0.6119
+        },
+        "bbf_in": {
+          "vp_V": 1.933,
+          "vn_V": 1.3743,
+          "vcm_V": 1.6537,
+          "vdiff_V": 0.5587
+        },
+        "bbf_out": {
+          "vp_V": 1.9156,
+          "vn_V": 1.3812,
+          "vcm_V": 1.6484,
+          "vdiff_V": 0.5343
+        },
+        "txmix_in": {
+          "vp_V": 1.9151,
+          "vn_V": 1.3819,
+          "vcm_V": 1.6485,
+          "vdiff_V": 0.5332
+        }
+      },
+      "idd_mA": 8.94
+    },
+    "tt_3p30_i_negctl_hz": {
+      "tag": "s1_bb_i_tt_3p30_c320_hz1",
+      "ckey": "tt_3p30",
+      "ch": "i",
+      "code": 320,
+      "hold_zero": 1,
+      "solver": "klu",
+      "wall_s": 438.8,
+      "rc": 0,
+      "spef_nets": {
+        "DACI_P": {
+          "spef_ctot_fF": 1174.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2724.97,
+          "pins": [
+            "bbfilter_i:tx_in_p",
+            "dac_i:OUTP",
+            "txmix_i:dac_p"
+          ]
+        },
+        "DACI_N": {
+          "spef_ctot_fF": 1368.45,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2941.62,
+          "pins": [
+            "bbfilter_i:tx_in_n",
+            "dac_i:OUTN",
+            "txmix_i:dac_n"
+          ]
+        },
+        "BBI_TX_P": {
+          "spef_ctot_fF": 1244.11,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2281.13,
+          "pins": [
+            "bbfilter_i:out_tx_p",
+            "txmix_i:bb_p"
+          ]
+        },
+        "BBI_TX_N": {
+          "spef_ctot_fF": 1221.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2465.02,
+          "pins": [
+            "bbfilter_i:out_tx_n",
+            "txmix_i:bb_n"
+          ]
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "nodes": {
+        "dac_out": {
+          "vp_V": 1.6589,
+          "vn_V": 1.653,
+          "vcm_V": 1.6559,
+          "vdiff_V": 0.0059
+        },
+        "bbf_in": {
+          "vp_V": 1.6554,
+          "vn_V": 1.6504,
+          "vcm_V": 1.6529,
+          "vdiff_V": 0.0051
+        },
+        "bbf_out": {
+          "vp_V": 1.6406,
+          "vn_V": 1.6351,
+          "vcm_V": 1.6379,
+          "vdiff_V": 0.0055
+        },
+        "txmix_in": {
+          "vp_V": 1.6407,
+          "vn_V": 1.6351,
+          "vcm_V": 1.6379,
+          "vdiff_V": 0.0056
+        }
+      },
+      "idd_mA": 8.9
+    },
+    "tt_3p30_q_zero": {
+      "tag": "s1_bb_q_tt_3p30_c0_hz0",
+      "ckey": "tt_3p30",
+      "ch": "q",
+      "code": 0,
+      "hold_zero": 0,
+      "solver": "klu",
+      "wall_s": 457.7,
+      "rc": 0,
+      "spef_nets": {
+        "DACQ_P": {
+          "spef_ctot_fF": 942.72,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2400.75,
+          "pins": [
+            "bbfilter_q:tx_in_p",
+            "dac_q:OUTP",
+            "txmix_q:dac_p"
+          ]
+        },
+        "DACQ_N": {
+          "spef_ctot_fF": 804.07,
+          "r_scale": 1.0,
+          "r_sum_ohm": 1828.23,
+          "pins": [
+            "bbfilter_q:tx_in_n",
+            "dac_q:OUTN",
+            "txmix_q:dac_n"
+          ]
+        },
+        "BBQ_TX_P": {
+          "spef_ctot_fF": 691.0,
+          "r_scale": 1.0,
+          "r_sum_ohm": 1538.83,
+          "pins": [
+            "bbfilter_q:out_tx_p",
+            "txmix_q:bb_p"
+          ]
+        },
+        "BBQ_TX_N": {
+          "spef_ctot_fF": 870.55,
+          "r_scale": 1.0,
+          "r_sum_ohm": 1550.68,
+          "pins": [
+            "bbfilter_q:out_tx_n",
+            "txmix_q:bb_n"
+          ]
+        }
+      },
+      "status": "PASS",
+      "nodes": {
+        "dac_out": {
+          "vp_V": 1.659,
+          "vn_V": 1.6529,
+          "vcm_V": 1.6559,
+          "vdiff_V": 0.0061
+        },
+        "bbf_in": {
+          "vp_V": 1.6558,
+          "vn_V": 1.6512,
+          "vcm_V": 1.6535,
+          "vdiff_V": 0.0046
+        },
+        "bbf_out": {
+          "vp_V": 1.6406,
+          "vn_V": 1.6353,
+          "vcm_V": 1.6379,
+          "vdiff_V": 0.0053
+        },
+        "txmix_in": {
+          "vp_V": 1.6406,
+          "vn_V": 1.6353,
+          "vcm_V": 1.6379,
+          "vdiff_V": 0.0053
+        }
+      },
+      "idd_mA": 8.9
+    },
+    "ss_3p50_i_active": {
+      "tag": "s1_bb_i_ss_3p50_c320_hz0",
+      "ckey": "ss_3p50",
+      "ch": "i",
+      "code": 320,
+      "hold_zero": 0,
+      "solver": "klu",
+      "wall_s": 504.0,
+      "rc": 0,
+      "spef_nets": {
+        "DACI_P": {
+          "spef_ctot_fF": 1174.04,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2724.97,
+          "pins": [
+            "bbfilter_i:tx_in_p",
+            "dac_i:OUTP",
+            "txmix_i:dac_p"
+          ]
+        },
+        "DACI_N": {
+          "spef_ctot_fF": 1368.45,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2941.62,
+          "pins": [
+            "bbfilter_i:tx_in_n",
+            "dac_i:OUTN",
+            "txmix_i:dac_n"
+          ]
+        },
+        "BBI_TX_P": {
+          "spef_ctot_fF": 1244.11,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2281.13,
+          "pins": [
+            "bbfilter_i:out_tx_p",
+            "txmix_i:bb_p"
+          ]
+        },
+        "BBI_TX_N": {
+          "spef_ctot_fF": 1221.27,
+          "r_scale": 1.0,
+          "r_sum_ohm": 2465.02,
+          "pins": [
+            "bbfilter_i:out_tx_n",
+            "txmix_i:bb_n"
+          ]
+        }
+      },
+      "status": "PASS",
+      "nodes": {
+        "dac_out": {
+          "vp_V": 2.1146,
+          "vn_V": 1.3937,
+          "vcm_V": 1.7541,
+          "vdiff_V": 0.7209
+        },
+        "bbf_in": {
+          "vp_V": 2.0865,
+          "vn_V": 1.4191,
+          "vcm_V": 1.7528,
+          "vdiff_V": 0.6674
+        },
+        "bbf_out": {
+          "vp_V": 2.061,
+          "vn_V": 1.4226,
+          "vcm_V": 1.7418,
+          "vdiff_V": 0.6384
+        },
+        "txmix_in": {
+          "vp_V": 2.0605,
+          "vn_V": 1.4233,
+          "vcm_V": 1.7419,
+          "vdiff_V": 0.6372
+        }
+      },
+      "idd_mA": 8.72
+    }
+  },
+  "stage2_rf": {
+    "tt_3p30_ideal_toprc": {
+      "tag": "s2_rf_tt_3p30_ideal_toprc",
+      "ckey": "tt_3p30",
+      "f_lo_GHz": 2.5029,
+      "lo_mode_str": "clean_cmos",
+      "lo_off": false,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": false,
+      "solver": "sparse",
+      "wall_s": 124.8,
+      "rc": 0,
+      "spef_nets": {},
+      "pout_dBm": -3.305,
+      "load_vpk_V": 0.21614,
+      "h2_dBc": -31.34,
+      "h3_dBc": -34.53,
+      "idd_rfdriver_mA": 49.58,
+      "idd_txsum_mA": 1.94,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.7602,
+          "vn_dc_V": 2.763,
+          "vcm_V": 2.7616,
+          "vdiff_dc_V": -0.0028,
+          "rf_vpk_V": 0.16503
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.7852,
+          "vn_dc_V": 2.793,
+          "vcm_V": 2.7891,
+          "vdiff_dc_V": -0.0078,
+          "rf_vpk_V": 0.12932
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.7852,
+          "vn_dc_V": 2.793,
+          "vcm_V": 2.7891,
+          "vdiff_dc_V": -0.0078,
+          "rf_vpk_V": 0.12932
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.0553,
+          "vn_dc_V": 3.1906,
+          "vcm_V": 3.123,
+          "vdiff_dc_V": -0.1353,
+          "rf_vpk_V": 0.38492
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.0554,
+          "vn_dc_V": 3.1907,
+          "vcm_V": 3.123,
+          "vdiff_dc_V": -0.1353,
+          "rf_vpk_V": 0.38492
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.1262,
+          "vn_dc_V": -0.0073,
+          "vcm_V": -0.0667,
+          "vdiff_dc_V": -0.119,
+          "rf_vpk_V": 0.21614
+        }
+      },
+      "status": "PASS"
+    },
+    "tt_3p30_rtxb0_lo": {
+      "tag": "s2_rf_tt_3p30_rtxb0_lo",
+      "ckey": "tt_3p30",
+      "f_lo_GHz": 2.5029,
+      "lo_mode_str": "r1a_sin",
+      "lo_off": false,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "klu",
+      "wall_s": 59.3,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -9.788,
+      "load_vpk_V": 0.10248,
+      "h2_dBc": -32.51,
+      "h3_dBc": -38.32,
+      "idd_rfdriver_mA": 51.97,
+      "idd_txsum_mA": 2.0,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.7044,
+          "vn_dc_V": 2.6995,
+          "vcm_V": 2.7019,
+          "vdiff_dc_V": 0.005,
+          "rf_vpk_V": 0.22031
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.7745,
+          "vn_dc_V": 2.7746,
+          "vcm_V": 2.7745,
+          "vdiff_dc_V": -0.0001,
+          "rf_vpk_V": 0.10538
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.7746,
+          "vn_dc_V": 2.7742,
+          "vcm_V": 2.7744,
+          "vdiff_dc_V": 0.0005,
+          "rf_vpk_V": 0.06436
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.0593,
+          "vn_dc_V": 3.0295,
+          "vcm_V": 3.0444,
+          "vdiff_dc_V": 0.0298,
+          "rf_vpk_V": 0.21297
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.1311,
+          "vn_dc_V": 3.1441,
+          "vcm_V": 3.1376,
+          "vdiff_dc_V": -0.013,
+          "rf_vpk_V": 0.19577
+        },
+        "balun_load_50": {
+          "vp_dc_V": 0.0161,
+          "vn_dc_V": 0.0009,
+          "vcm_V": 0.0085,
+          "vdiff_dc_V": 0.0152,
+          "rf_vpk_V": 0.10248
+        }
+      },
+      "status": "PASS"
+    },
+    "tt_3p30_v5lo": {
+      "tag": "s2_rf_tt_3p30_v5lo",
+      "ckey": "tt_3p30",
+      "f_lo_GHz": 2.5029,
+      "lo_mode_str": "r1a_sin",
+      "lo_off": false,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "klu",
+      "wall_s": 62.5,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -14.364,
+      "load_vpk_V": 0.0605,
+      "h2_dBc": -30.25,
+      "h3_dBc": -34.09,
+      "idd_rfdriver_mA": 52.16,
+      "idd_txsum_mA": 1.94,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.7234,
+          "vn_dc_V": 2.7181,
+          "vcm_V": 2.7208,
+          "vdiff_dc_V": 0.0053,
+          "rf_vpk_V": 0.12982
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.7895,
+          "vn_dc_V": 2.7894,
+          "vcm_V": 2.7894,
+          "vdiff_dc_V": 0.0,
+          "rf_vpk_V": 0.06201
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.7895,
+          "vn_dc_V": 2.7893,
+          "vcm_V": 2.7894,
+          "vdiff_dc_V": 0.0003,
+          "rf_vpk_V": 0.038
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.057,
+          "vn_dc_V": 3.0263,
+          "vcm_V": 3.0416,
+          "vdiff_dc_V": 0.0307,
+          "rf_vpk_V": 0.12743
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.1302,
+          "vn_dc_V": 3.1393,
+          "vcm_V": 3.1347,
+          "vdiff_dc_V": -0.0092,
+          "rf_vpk_V": 0.11682
+        },
+        "balun_load_50": {
+          "vp_dc_V": 0.0266,
+          "vn_dc_V": 0.0015,
+          "vcm_V": 0.014,
+          "vdiff_dc_V": 0.025,
+          "rf_vpk_V": 0.0605
+        }
+      },
+      "status": "DEAD"
+    },
+    "tt_3p30_cleanlo": {
+      "tag": "s2_rf_tt_3p30_cleanlo",
+      "ckey": "tt_3p30",
+      "f_lo_GHz": 2.5029,
+      "lo_mode_str": "clean_cmos",
+      "lo_off": false,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "sparse",
+      "wall_s": 131.4,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -9.611,
+      "load_vpk_V": 0.10458,
+      "h2_dBc": -23.63,
+      "h3_dBc": -27.18,
+      "idd_rfdriver_mA": 49.68,
+      "idd_txsum_mA": 1.94,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.7233,
+          "vn_dc_V": 2.7246,
+          "vcm_V": 2.724,
+          "vdiff_dc_V": -0.0013,
+          "rf_vpk_V": 0.20293
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.7866,
+          "vn_dc_V": 2.7929,
+          "vcm_V": 2.7897,
+          "vdiff_dc_V": -0.0062,
+          "rf_vpk_V": 0.09731
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.7861,
+          "vn_dc_V": 2.7925,
+          "vcm_V": 2.7893,
+          "vdiff_dc_V": -0.0064,
+          "rf_vpk_V": 0.05837
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 2.9916,
+          "vn_dc_V": 3.1696,
+          "vcm_V": 3.0806,
+          "vdiff_dc_V": -0.178,
+          "rf_vpk_V": 0.18805
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.0732,
+          "vn_dc_V": 3.2521,
+          "vcm_V": 3.1626,
+          "vdiff_dc_V": -0.1789,
+          "rf_vpk_V": 0.17586
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.2179,
+          "vn_dc_V": -0.0125,
+          "vcm_V": -0.1152,
+          "vdiff_dc_V": -0.2054,
+          "rf_vpk_V": 0.10458
+        }
+      },
+      "status": "PASS"
+    },
+    "tt_3p30_negctl_lo_off": {
+      "tag": "s2_rf_tt_3p30_negctl_lo_off",
+      "ckey": "tt_3p30",
+      "f_lo_GHz": 2.5029,
+      "lo_mode_str": "off",
+      "lo_off": true,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "sparse",
+      "wall_s": 58.5,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -168.37,
+      "load_vpk_V": 0.0,
+      "h2_dBc": -10.9,
+      "h3_dBc": -16.16,
+      "idd_rfdriver_mA": 52.31,
+      "idd_txsum_mA": 0.0,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 3.2999,
+          "vn_dc_V": 3.2999,
+          "vcm_V": 3.2999,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.0
+        },
+        "txsum_out": {
+          "vp_dc_V": 3.2999,
+          "vn_dc_V": 3.2999,
+          "vcm_V": 3.2999,
+          "vdiff_dc_V": 0.0,
+          "rf_vpk_V": 0.0
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 3.2999,
+          "vn_dc_V": 3.2999,
+          "vcm_V": 3.2999,
+          "vdiff_dc_V": 0.0,
+          "rf_vpk_V": 0.0
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.0471,
+          "vn_dc_V": 3.0313,
+          "vcm_V": 3.0392,
+          "vdiff_dc_V": 0.0158,
+          "rf_vpk_V": 0.0
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.1207,
+          "vn_dc_V": 3.144,
+          "vcm_V": 3.1324,
+          "vdiff_dc_V": -0.0232,
+          "rf_vpk_V": 0.0
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.0,
+          "vn_dc_V": -0.0,
+          "vcm_V": -0.0,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.0
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "drop_dB": 158.76
+    },
+    "tt_3p30_negctl_mute": {
+      "tag": "s2_rf_tt_3p30_negctl_mute",
+      "ckey": "tt_3p30",
+      "f_lo_GHz": 2.5029,
+      "lo_mode_str": "clean_cmos",
+      "lo_off": false,
+      "drv_mute": true,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "sparse",
+      "wall_s": 119.1,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -44.453,
+      "load_vpk_V": 0.00189,
+      "h2_dBc": -45.17,
+      "h3_dBc": -62.67,
+      "idd_rfdriver_mA": 20.49,
+      "idd_txsum_mA": 1.94,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.7229,
+          "vn_dc_V": 2.7242,
+          "vcm_V": 2.7236,
+          "vdiff_dc_V": -0.0013,
+          "rf_vpk_V": 0.2026
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.7862,
+          "vn_dc_V": 2.7925,
+          "vcm_V": 2.7893,
+          "vdiff_dc_V": -0.0063,
+          "rf_vpk_V": 0.09711
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.7857,
+          "vn_dc_V": 2.7919,
+          "vcm_V": 2.7888,
+          "vdiff_dc_V": -0.0062,
+          "rf_vpk_V": 0.05857
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.2999,
+          "vn_dc_V": 3.2999,
+          "vcm_V": 3.2999,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.00386
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.2999,
+          "vn_dc_V": 3.2999,
+          "vcm_V": 3.2999,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.00353
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.0,
+          "vn_dc_V": -0.0,
+          "vcm_V": -0.0,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.00189
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "drop_dB": 34.84
+    },
+    "ss_3p50_v5lo": {
+      "tag": "s2_rf_ss_3p50_v5lo",
+      "ckey": "ss_3p50",
+      "f_lo_GHz": 2.4494,
+      "lo_mode_str": "r1a_sin",
+      "lo_off": false,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "timeout",
+      "wall_s": 300.0,
+      "rc": -1,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "status": "SIM_FAIL",
+      "log_tail": "Command '['nice', '-n', '10', 'docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '--memory', '12g', '--user', '1000:1000', '-e', 'HOME=/tmp', '-e', 'OMP_NUM_THREADS=1', '--entrypoint', '/bin/bash', '-v', '/home/ubuntu/svalbard-v6b-r1/scratch/v6/r1/r1b/s2_rf_ss_3p50_v5lo:/work', '-w', '/work', 'docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3', '-c', '/foss/tools/bin/ngspice -b rf.sp > rf.log 2>&1']' timed out after 300 seconds"
+    },
+    "ss_3p50_cleanlo": {
+      "tag": "s2_rf_ss_3p50_cleanlo",
+      "ckey": "ss_3p50",
+      "f_lo_GHz": 2.4494,
+      "lo_mode_str": "clean_cmos",
+      "lo_off": false,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "klu",
+      "wall_s": 58.0,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -13.205,
+      "load_vpk_V": 0.06914,
+      "h2_dBc": -19.57,
+      "h3_dBc": -23.0,
+      "idd_rfdriver_mA": 48.36,
+      "idd_txsum_mA": 1.93,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.8509,
+          "vn_dc_V": 2.8505,
+          "vcm_V": 2.8507,
+          "vdiff_dc_V": 0.0004,
+          "rf_vpk_V": 0.22335
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.918,
+          "vn_dc_V": 2.9234,
+          "vcm_V": 2.9207,
+          "vdiff_dc_V": -0.0054,
+          "rf_vpk_V": 0.10622
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.9176,
+          "vn_dc_V": 2.9236,
+          "vcm_V": 2.9206,
+          "vdiff_dc_V": -0.0059,
+          "rf_vpk_V": 0.06401
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.1741,
+          "vn_dc_V": 3.3667,
+          "vcm_V": 3.2704,
+          "vdiff_dc_V": -0.1926,
+          "rf_vpk_V": 0.13563
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.2479,
+          "vn_dc_V": 3.4501,
+          "vcm_V": 3.349,
+          "vdiff_dc_V": -0.2021,
+          "rf_vpk_V": 0.12769
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.2679,
+          "vn_dc_V": -0.0154,
+          "vcm_V": -0.1416,
+          "vdiff_dc_V": -0.2525,
+          "rf_vpk_V": 0.06914
+        }
+      },
+      "status": "DEAD"
+    },
+    "ss_3p50_negctl_lo_off": {
+      "tag": "s2_rf_ss_3p50_negctl_lo_off",
+      "ckey": "ss_3p50",
+      "f_lo_GHz": 2.4494,
+      "lo_mode_str": "off",
+      "lo_off": true,
+      "drv_mute": false,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "sparse",
+      "wall_s": 72.6,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -162.637,
+      "load_vpk_V": 0.0,
+      "h2_dBc": -7.13,
+      "h3_dBc": -10.86,
+      "idd_rfdriver_mA": 50.4,
+      "idd_txsum_mA": 0.0,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 3.4999,
+          "vn_dc_V": 3.4999,
+          "vcm_V": 3.4999,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.0
+        },
+        "txsum_out": {
+          "vp_dc_V": 3.4999,
+          "vn_dc_V": 3.4999,
+          "vcm_V": 3.4999,
+          "vdiff_dc_V": 0.0,
+          "rf_vpk_V": 0.0
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 3.4999,
+          "vn_dc_V": 3.4999,
+          "vcm_V": 3.4999,
+          "vdiff_dc_V": 0.0,
+          "rf_vpk_V": 0.0
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.2642,
+          "vn_dc_V": 3.2522,
+          "vcm_V": 3.2582,
+          "vdiff_dc_V": 0.012,
+          "rf_vpk_V": 0.0
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.3339,
+          "vn_dc_V": 3.3574,
+          "vcm_V": 3.3456,
+          "vdiff_dc_V": -0.0235,
+          "rf_vpk_V": 0.0
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.0,
+          "vn_dc_V": -0.0,
+          "vcm_V": -0.0,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.0
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "drop_dB": 149.43
+    },
+    "ss_3p50_negctl_mute": {
+      "tag": "s2_rf_ss_3p50_negctl_mute",
+      "ckey": "ss_3p50",
+      "f_lo_GHz": 2.4494,
+      "lo_mode_str": "clean_cmos",
+      "lo_off": false,
+      "drv_mute": true,
+      "drv_en": 1,
+      "gain": 15,
+      "sat": 0,
+      "use_top_rc": true,
+      "solver": "sparse",
+      "wall_s": 87.0,
+      "rc": 0,
+      "spef_nets": {
+        "TXI_P": {
+          "spef_ctot_fF": 43.75,
+          "r_scale": 1.0,
+          "r_sum_ohm": 81.23,
+          "pins": [
+            "txmix_i:out_p",
+            "txsum:i_p"
+          ]
+        },
+        "TXI_N": {
+          "spef_ctot_fF": 39.85,
+          "r_scale": 1.0,
+          "r_sum_ohm": 80.75,
+          "pins": [
+            "txmix_i:out_n",
+            "txsum:i_n"
+          ]
+        },
+        "TXQ_P": {
+          "spef_ctot_fF": 166.25,
+          "r_scale": 1.0,
+          "r_sum_ohm": 400.85,
+          "pins": [
+            "txmix_q:out_p",
+            "txsum:q_p"
+          ]
+        },
+        "TXQ_N": {
+          "spef_ctot_fF": 170.03,
+          "r_scale": 1.0,
+          "r_sum_ohm": 293.03,
+          "pins": [
+            "txmix_q:out_n",
+            "txsum:q_n"
+          ]
+        },
+        "TXS_P": {
+          "spef_ctot_fF": 42.09,
+          "r_scale": 1.0,
+          "r_sum_ohm": 119.38,
+          "pins": [
+            "rfdriver:in_p",
+            "txsum:out_p"
+          ]
+        },
+        "TXS_N": {
+          "spef_ctot_fF": 145.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 403.09,
+          "pins": [
+            "rfdriver:in_n",
+            "txsum:out_n"
+          ]
+        }
+      },
+      "pout_dBm": -45.056,
+      "load_vpk_V": 0.00177,
+      "h2_dBc": -50.63,
+      "h3_dBc": -55.32,
+      "idd_rfdriver_mA": 20.52,
+      "idd_txsum_mA": 1.93,
+      "boundary": {
+        "txmix_i_out": {
+          "vp_dc_V": 2.8503,
+          "vn_dc_V": 2.8504,
+          "vcm_V": 2.8503,
+          "vdiff_dc_V": -0.0001,
+          "rf_vpk_V": 0.22312
+        },
+        "txsum_out": {
+          "vp_dc_V": 2.9174,
+          "vn_dc_V": 2.9233,
+          "vcm_V": 2.9203,
+          "vdiff_dc_V": -0.0059,
+          "rf_vpk_V": 0.10604
+        },
+        "rfdriver_in": {
+          "vp_dc_V": 2.9167,
+          "vn_dc_V": 2.9228,
+          "vcm_V": 2.9198,
+          "vdiff_dc_V": -0.0061,
+          "rf_vpk_V": 0.06425
+        },
+        "rfdriver_pad": {
+          "vp_dc_V": 3.4998,
+          "vn_dc_V": 3.4999,
+          "vcm_V": 3.4998,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.00358
+        },
+        "pad_rftx": {
+          "vp_dc_V": 3.4999,
+          "vn_dc_V": 3.4999,
+          "vcm_V": 3.4999,
+          "vdiff_dc_V": -0.0,
+          "rf_vpk_V": 0.00326
+        },
+        "balun_load_50": {
+          "vp_dc_V": -0.0001,
+          "vn_dc_V": -0.0,
+          "vcm_V": -0.0,
+          "vdiff_dc_V": -0.0001,
+          "rf_vpk_V": 0.00177
+        }
+      },
+      "status": "PASS_NEGCTL",
+      "drop_dB": 31.85
+    }
+  },
+  "lo_mode": "sigw_corr"
+}

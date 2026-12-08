@@ -1,0 +1,2224 @@
+{
+  "stage1_rx_rf": {
+    "tt_3p30_v5_exact": {
+      "tag": "rx_rf_tt_3p30_v5_exact",
+      "ckey": "tt_3p30",
+      "rc_mode": "v5_exact",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.5029,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 207.7,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 1.0,
+          "r_sum_ohm": 567.75,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 1.0,
+          "r_sum_ohm": 576.82,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 1.0,
+          "r_sum_ohm": 329.66,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 1.0,
+          "r_sum_ohm": 161.13,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 1.0,
+          "r_sum_ohm": 308.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 1.0,
+          "r_sum_ohm": 445.72,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.47,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 1.0,
+          "r_sum_ohm": 608.09,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -14.828,
+      "rxmix_gain_q_dB": -11.897,
+      "bbi_if_vpk_mV": 0.9123,
+      "bbq_if_vpk_mV": 1.2785,
+      "iq_gain_mismatch_dB": 2.932,
+      "iq_phase_deg": 170.0,
+      "iq_phase_err_deg": 80.0,
+      "irr_dB": 1.44,
+      "idd_mA": 15.82,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.3853,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 7.371
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.839
+        },
+        "lna_vtk_V": 3.2052,
+        "lna_tank": {
+          "vp_dc_V": 0.4406,
+          "vn_dc_V": 0.8091,
+          "vcm_V": 0.6249,
+          "vdiff_dc_V": -0.3684,
+          "vdiff_pp_mV": 0.067
+        },
+        "lna_src": {
+          "vp_dc_V": 0.3915,
+          "vn_dc_V": 0.6187,
+          "vcm_V": 0.5051,
+          "vdiff_dc_V": -0.2272,
+          "vdiff_pp_mV": 0.064
+        },
+        "lna_tail_V": 0.2038,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.6144,
+          "vn_dc_V": 1.6144,
+          "vcm_V": 1.6144,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.523
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.6043,
+          "vn_dc_V": 1.6235,
+          "vcm_V": 1.6139,
+          "vdiff_dc_V": -0.0192,
+          "vdiff_pp_mV": 2.844
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.5993,
+          "vn_dc_V": 1.6285,
+          "vcm_V": 1.6139,
+          "vdiff_dc_V": -0.0292,
+          "vdiff_pp_mV": 4.03
+        }
+      },
+      "status": "DEAD"
+    },
+    "tt_3p30_lna_wires_fixed": {
+      "tag": "rx_rf_tt_3p30_lna_wires_fixed",
+      "ckey": "tt_3p30",
+      "rc_mode": "lna_wires_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.5029,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 222.5,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 1.0,
+          "r_sum_ohm": 567.75,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 1.0,
+          "r_sum_ohm": 576.82,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.02,
+          "r_sum_ohm": 6.59,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.02,
+          "r_sum_ohm": 3.22,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.02,
+          "r_sum_ohm": 6.17,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.02,
+          "r_sum_ohm": 8.91,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.02,
+          "r_sum_ohm": 2.11,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.02,
+          "r_sum_ohm": 12.16,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -18.024,
+      "rxmix_gain_q_dB": -12.819,
+      "bbi_if_vpk_mV": 0.6314,
+      "bbq_if_vpk_mV": 1.1497,
+      "iq_gain_mismatch_dB": 5.205,
+      "iq_phase_deg": 128.22,
+      "iq_phase_err_deg": 38.22,
+      "irr_dB": 6.93,
+      "idd_mA": 24.31,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 7.369
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.831
+        },
+        "lna_vtk_V": 3.0634,
+        "lna_tank": {
+          "vp_dc_V": 2.8535,
+          "vn_dc_V": 2.9238,
+          "vcm_V": 2.8886,
+          "vdiff_dc_V": -0.0703,
+          "vdiff_pp_mV": 0.372
+        },
+        "lna_src": {
+          "vp_dc_V": 0.7865,
+          "vn_dc_V": 0.7494,
+          "vcm_V": 0.7679,
+          "vdiff_dc_V": 0.0371,
+          "vdiff_pp_mV": 0.061
+        },
+        "lna_tail_V": 0.7064,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.614,
+          "vn_dc_V": 1.614,
+          "vcm_V": 1.614,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.633
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.604,
+          "vn_dc_V": 1.6231,
+          "vcm_V": 1.6136,
+          "vdiff_dc_V": -0.0191,
+          "vdiff_pp_mV": 2.448
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.599,
+          "vn_dc_V": 1.6281,
+          "vcm_V": 1.6136,
+          "vdiff_dc_V": -0.0291,
+          "vdiff_pp_mV": 3.939
+        }
+      },
+      "status": "DEAD"
+    },
+    "tt_3p30_int39_fixed": {
+      "tag": "rx_rf_tt_3p30_int39_fixed",
+      "ckey": "tt_3p30",
+      "rc_mode": "int39_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.5029,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 210.7,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.19,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.42,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.025,
+          "r_sum_ohm": 8.24,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.025,
+          "r_sum_ohm": 4.03,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.025,
+          "r_sum_ohm": 7.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.025,
+          "r_sum_ohm": 11.14,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.025,
+          "r_sum_ohm": 2.64,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.025,
+          "r_sum_ohm": 15.2,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -10.043,
+      "rxmix_gain_q_dB": -11.394,
+      "bbi_if_vpk_mV": 1.5826,
+      "bbq_if_vpk_mV": 1.3548,
+      "iq_gain_mismatch_dB": -1.35,
+      "iq_phase_deg": 1.56,
+      "iq_phase_err_deg": -88.44,
+      "irr_dB": 0.23,
+      "idd_mA": 24.23,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 4.651
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 4.113
+        },
+        "lna_vtk_V": 3.0647,
+        "lna_tank": {
+          "vp_dc_V": 2.8133,
+          "vn_dc_V": 2.8985,
+          "vcm_V": 2.8559,
+          "vdiff_dc_V": -0.0851,
+          "vdiff_pp_mV": 1.408
+        },
+        "lna_src": {
+          "vp_dc_V": 0.7908,
+          "vn_dc_V": 0.7478,
+          "vcm_V": 0.7693,
+          "vdiff_dc_V": 0.0431,
+          "vdiff_pp_mV": 0.326
+        },
+        "lna_tail_V": 0.6969,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.614,
+          "vn_dc_V": 1.614,
+          "vcm_V": 1.614,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 1.045
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.6042,
+          "vn_dc_V": 1.623,
+          "vcm_V": 1.6136,
+          "vdiff_dc_V": -0.0188,
+          "vdiff_pp_mV": 3.314
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.5992,
+          "vn_dc_V": 1.628,
+          "vcm_V": 1.6136,
+          "vdiff_dc_V": -0.0288,
+          "vdiff_pp_mV": 4.323
+        }
+      },
+      "status": "DEAD"
+    },
+    "tt_3p30_negctl_lo_off": {
+      "tag": "rx_rf_tt_3p30_negctl_lo_off",
+      "ckey": "tt_3p30",
+      "rc_mode": "int39_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.5029,
+      "f_if_MHz": 12.5,
+      "lo_off": true,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 183.2,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.19,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.42,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.025,
+          "r_sum_ohm": 8.24,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.025,
+          "r_sum_ohm": 4.03,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.025,
+          "r_sum_ohm": 7.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.025,
+          "r_sum_ohm": 11.14,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.025,
+          "r_sum_ohm": 2.64,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.025,
+          "r_sum_ohm": 15.2,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -28.608,
+      "rxmix_gain_q_dB": -28.665,
+      "bbi_if_vpk_mV": 0.1867,
+      "bbq_if_vpk_mV": 0.1855,
+      "iq_gain_mismatch_dB": -0.057,
+      "iq_phase_deg": -0.1,
+      "iq_phase_err_deg": -89.9,
+      "irr_dB": 0.01,
+      "idd_mA": 24.23,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.65
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.3852,
+          "vn_dc_V": 0.3852,
+          "vcm_V": 0.3852,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.107
+        },
+        "lna_vtk_V": 3.0647,
+        "lna_tank": {
+          "vp_dc_V": 2.8133,
+          "vn_dc_V": 2.8985,
+          "vcm_V": 2.8559,
+          "vdiff_dc_V": -0.0851,
+          "vdiff_pp_mV": 1.465
+        },
+        "lna_src": {
+          "vp_dc_V": 0.7908,
+          "vn_dc_V": 0.7478,
+          "vcm_V": 0.7693,
+          "vdiff_dc_V": 0.0431,
+          "vdiff_pp_mV": 0.322
+        },
+        "lna_tail_V": 0.6969,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 0.0445,
+          "vn_dc_V": 0.0445,
+          "vcm_V": 0.0445,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.913
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.6133,
+          "vn_dc_V": 1.6139,
+          "vcm_V": 1.6136,
+          "vdiff_dc_V": -0.0005,
+          "vdiff_pp_mV": 0.404
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.6133,
+          "vn_dc_V": 1.6139,
+          "vcm_V": 1.6136,
+          "vdiff_dc_V": -0.0005,
+          "vdiff_pp_mV": 0.403
+        }
+      },
+      "status": "FAIL_NEGCTL",
+      "drop_dB": 18.57
+    },
+    "tt_3p30_negctl_lna_off": {
+      "tag": "rx_rf_tt_3p30_negctl_lna_off",
+      "ckey": "tt_3p30",
+      "rc_mode": "int39_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.5029,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 0,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 222.1,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.19,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.42,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.025,
+          "r_sum_ohm": 8.24,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.025,
+          "r_sum_ohm": 4.03,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.025,
+          "r_sum_ohm": 7.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.025,
+          "r_sum_ohm": 11.14,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.025,
+          "r_sum_ohm": 2.64,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.025,
+          "r_sum_ohm": 15.2,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -15.796,
+      "rxmix_gain_q_dB": -12.23,
+      "bbi_if_vpk_mV": 0.8161,
+      "bbq_if_vpk_mV": 1.2304,
+      "iq_gain_mismatch_dB": 3.566,
+      "iq_phase_deg": 164.6,
+      "iq_phase_err_deg": 74.6,
+      "irr_dB": 2.17,
+      "idd_mA": 9.39,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.3851,
+          "vn_dc_V": 0.3851,
+          "vcm_V": 0.3851,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 4.607
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.3851,
+          "vn_dc_V": 0.3851,
+          "vcm_V": 0.3851,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 4.081
+        },
+        "lna_vtk_V": 3.3,
+        "lna_tank": {
+          "vp_dc_V": 3.3,
+          "vn_dc_V": 3.3,
+          "vcm_V": 3.3,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.113
+        },
+        "lna_src": {
+          "vp_dc_V": 0.0166,
+          "vn_dc_V": 0.0166,
+          "vcm_V": 0.0166,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.055
+        },
+        "lna_tail_V": 0.0166,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.6146,
+          "vn_dc_V": 1.6146,
+          "vcm_V": 1.6146,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.534
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.6045,
+          "vn_dc_V": 1.6237,
+          "vcm_V": 1.6141,
+          "vdiff_dc_V": -0.0192,
+          "vdiff_pp_mV": 2.789
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.5996,
+          "vn_dc_V": 1.6286,
+          "vcm_V": 1.6141,
+          "vdiff_dc_V": -0.029,
+          "vdiff_pp_mV": 3.894
+        }
+      },
+      "status": "FAIL_NEGCTL",
+      "drop_dB": 5.75
+    },
+    "ss_3p50_v5_exact": {
+      "tag": "rx_rf_ss_3p50_v5_exact",
+      "ckey": "ss_3p50",
+      "rc_mode": "v5_exact",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.4494,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 175.6,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 1.0,
+          "r_sum_ohm": 567.75,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 1.0,
+          "r_sum_ohm": 576.82,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 1.0,
+          "r_sum_ohm": 329.66,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 1.0,
+          "r_sum_ohm": 161.13,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 1.0,
+          "r_sum_ohm": 308.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 1.0,
+          "r_sum_ohm": 445.72,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.47,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 1.0,
+          "r_sum_ohm": 608.09,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -21.82,
+      "rxmix_gain_q_dB": -27.148,
+      "bbi_if_vpk_mV": 0.4079,
+      "bbq_if_vpk_mV": 0.2209,
+      "iq_gain_mismatch_dB": -5.328,
+      "iq_phase_deg": 177.53,
+      "iq_phase_err_deg": 87.53,
+      "irr_dB": 0.31,
+      "idd_mA": 16.03,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.4116,
+          "vn_dc_V": 0.4116,
+          "vcm_V": 0.4116,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 6.7
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.4116,
+          "vn_dc_V": 0.4116,
+          "vcm_V": 0.4116,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.75
+        },
+        "lna_vtk_V": 3.3938,
+        "lna_tank": {
+          "vp_dc_V": 0.4799,
+          "vn_dc_V": 0.8698,
+          "vcm_V": 0.6749,
+          "vdiff_dc_V": -0.3898,
+          "vdiff_pp_mV": 0.044
+        },
+        "lna_src": {
+          "vp_dc_V": 0.4273,
+          "vn_dc_V": 0.6697,
+          "vcm_V": 0.5485,
+          "vdiff_dc_V": -0.2424,
+          "vdiff_pp_mV": 0.05
+        },
+        "lna_tail_V": 0.2256,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.7142,
+          "vn_dc_V": 1.7142,
+          "vcm_V": 1.7142,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.243
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.6926,
+          "vn_dc_V": 1.7347,
+          "vcm_V": 1.7137,
+          "vdiff_dc_V": -0.0421,
+          "vdiff_pp_mV": 1.258
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.6888,
+          "vn_dc_V": 1.7385,
+          "vcm_V": 1.7137,
+          "vdiff_dc_V": -0.0497,
+          "vdiff_pp_mV": 0.683
+        }
+      },
+      "status": "DEAD"
+    },
+    "ss_3p50_int39_fixed": {
+      "tag": "rx_rf_ss_3p50_int39_fixed",
+      "ckey": "ss_3p50",
+      "rc_mode": "int39_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.4494,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 160.8,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.19,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.42,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.025,
+          "r_sum_ohm": 8.24,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.025,
+          "r_sum_ohm": 4.03,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.025,
+          "r_sum_ohm": 7.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.025,
+          "r_sum_ohm": 11.14,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.025,
+          "r_sum_ohm": 2.64,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.025,
+          "r_sum_ohm": 15.2,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -31.337,
+      "rxmix_gain_q_dB": -24.046,
+      "bbi_if_vpk_mV": 0.1364,
+      "bbq_if_vpk_mV": 0.3157,
+      "iq_gain_mismatch_dB": 7.292,
+      "iq_phase_deg": 34.75,
+      "iq_phase_err_deg": -55.25,
+      "irr_dB": 3.84,
+      "idd_mA": 24.61,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.4086,
+          "vn_dc_V": 0.4086,
+          "vcm_V": 0.4086,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.589
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.4086,
+          "vn_dc_V": 0.4086,
+          "vcm_V": 0.4086,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.079
+        },
+        "lna_vtk_V": 3.2402,
+        "lna_tank": {
+          "vp_dc_V": 2.9798,
+          "vn_dc_V": 3.0685,
+          "vcm_V": 3.0242,
+          "vdiff_dc_V": -0.0888,
+          "vdiff_pp_mV": 1.146
+        },
+        "lna_src": {
+          "vp_dc_V": 0.9089,
+          "vn_dc_V": 0.8637,
+          "vcm_V": 0.8863,
+          "vdiff_dc_V": 0.0452,
+          "vdiff_pp_mV": 0.294
+        },
+        "lna_tail_V": 0.8112,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.7144,
+          "vn_dc_V": 1.7144,
+          "vcm_V": 1.7144,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.566
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.693,
+          "vn_dc_V": 1.7348,
+          "vcm_V": 1.7139,
+          "vdiff_dc_V": -0.0419,
+          "vdiff_pp_mV": 0.965
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.6892,
+          "vn_dc_V": 1.7386,
+          "vcm_V": 1.7139,
+          "vdiff_dc_V": -0.0494,
+          "vdiff_pp_mV": 0.843
+        }
+      },
+      "status": "DEAD"
+    },
+    "ss_3p50_negctl_lo_off": {
+      "tag": "rx_rf_ss_3p50_negctl_lo_off",
+      "ckey": "ss_3p50",
+      "rc_mode": "int39_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.4494,
+      "f_if_MHz": 12.5,
+      "lo_off": true,
+      "lna_en": 1,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 168.9,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.19,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.42,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.025,
+          "r_sum_ohm": 8.24,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.025,
+          "r_sum_ohm": 4.03,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.025,
+          "r_sum_ohm": 7.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.025,
+          "r_sum_ohm": 11.14,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.025,
+          "r_sum_ohm": 2.64,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.025,
+          "r_sum_ohm": 15.2,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -35.404,
+      "rxmix_gain_q_dB": -35.462,
+      "bbi_if_vpk_mV": 0.0854,
+      "bbq_if_vpk_mV": 0.0848,
+      "iq_gain_mismatch_dB": -0.057,
+      "iq_phase_deg": -0.09,
+      "iq_phase_err_deg": -89.91,
+      "irr_dB": 0.01,
+      "idd_mA": 24.61,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.4086,
+          "vn_dc_V": 0.4086,
+          "vcm_V": 0.4086,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.59
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.4086,
+          "vn_dc_V": 0.4086,
+          "vcm_V": 0.4086,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.08
+        },
+        "lna_vtk_V": 3.2402,
+        "lna_tank": {
+          "vp_dc_V": 2.9797,
+          "vn_dc_V": 3.0685,
+          "vcm_V": 3.0241,
+          "vdiff_dc_V": -0.0888,
+          "vdiff_pp_mV": 1.262
+        },
+        "lna_src": {
+          "vp_dc_V": 0.909,
+          "vn_dc_V": 0.8637,
+          "vcm_V": 0.8864,
+          "vdiff_dc_V": 0.0452,
+          "vdiff_pp_mV": 0.293
+        },
+        "lna_tail_V": 0.8112,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 0.0156,
+          "vn_dc_V": 0.0156,
+          "vcm_V": 0.0156,
+          "vdiff_dc_V": 0.0,
+          "vdiff_pp_mV": 0.804
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.7134,
+          "vn_dc_V": 1.714,
+          "vcm_V": 1.7137,
+          "vdiff_dc_V": -0.0005,
+          "vdiff_pp_mV": 0.187
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.7134,
+          "vn_dc_V": 1.714,
+          "vcm_V": 1.7137,
+          "vdiff_dc_V": -0.0005,
+          "vdiff_pp_mV": 0.186
+        }
+      },
+      "status": "FAIL_NEGCTL",
+      "drop_dB": 4.07
+    },
+    "ss_3p50_negctl_lna_off": {
+      "tag": "rx_rf_ss_3p50_negctl_lna_off",
+      "ckey": "ss_3p50",
+      "rc_mode": "int39_fixed",
+      "p_dbm": -45.0,
+      "f_lo_GHz": 2.4494,
+      "f_if_MHz": 12.5,
+      "lo_off": false,
+      "lna_en": 0,
+      "l_bond_nH": 2.0,
+      "solver": "klu",
+      "wall_s": 212.4,
+      "rc": 0,
+      "spef_nets": {
+        "RF_RX_P": {
+          "spef_ctot_fF": 203.62,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.19,
+          "pins": [
+            "lna:rf_in_p",
+            "pad_rf_rx:PAD_P"
+          ]
+        },
+        "RF_RX_N": {
+          "spef_ctot_fF": 247.47,
+          "r_scale": 0.025,
+          "r_sum_ohm": 14.42,
+          "pins": [
+            "lna:rf_in_n",
+            "pad_rf_rx:PAD_N"
+          ]
+        },
+        "LNA_SRC_P": {
+          "spef_ctot_fF": 126.26,
+          "r_scale": 0.025,
+          "r_sum_ohm": 8.24,
+          "pins": [
+            "lna:src_p",
+            "lna_deg_p:A"
+          ]
+        },
+        "LNA_SRC_N": {
+          "spef_ctot_fF": 72.9,
+          "r_scale": 0.025,
+          "r_sum_ohm": 4.03,
+          "pins": [
+            "lna:src_n",
+            "lna_deg_n:A"
+          ]
+        },
+        "LNA_TAIL": {
+          "spef_ctot_fF": 148.44,
+          "r_scale": 0.025,
+          "r_sum_ohm": 7.72,
+          "pins": [
+            "lna:tail",
+            "lna_deg_n:B",
+            "lna_deg_p:B"
+          ]
+        },
+        "LNA_TANK_P": {
+          "spef_ctot_fF": 133.89,
+          "r_scale": 0.025,
+          "r_sum_ohm": 11.14,
+          "pins": [
+            "lna:tank_p",
+            "lna_ind_p:B"
+          ]
+        },
+        "LNA_TANK_N": {
+          "spef_ctot_fF": 97.14,
+          "r_scale": 0.025,
+          "r_sum_ohm": 2.64,
+          "pins": [
+            "lna:tank_n",
+            "lna_ind_n:B"
+          ]
+        },
+        "LNA_VTK": {
+          "spef_ctot_fF": 176.68,
+          "r_scale": 0.025,
+          "r_sum_ohm": 15.2,
+          "pins": [
+            "lna:vtk",
+            "lna_ind_n:A",
+            "lna_ind_p:A"
+          ]
+        },
+        "RFA_I_P": {
+          "spef_ctot_fF": 52.94,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.03,
+          "pins": [
+            "lna:rf_out_p",
+            "rxmix_i:rf_p"
+          ]
+        },
+        "RFA_I_N": {
+          "spef_ctot_fF": 55.17,
+          "r_scale": 1.0,
+          "r_sum_ohm": 151.51,
+          "pins": [
+            "lna:rf_out_n",
+            "rxmix_i:rf_n"
+          ]
+        },
+        "RFA_Q_P": {
+          "spef_ctot_fF": 13.4,
+          "r_scale": 1.0,
+          "r_sum_ohm": 44.27,
+          "pins": [
+            "lna:rf_outq_p",
+            "rxmix_q:rf_p"
+          ]
+        },
+        "RFA_Q_N": {
+          "spef_ctot_fF": 13.24,
+          "r_scale": 1.0,
+          "r_sum_ohm": 47.44,
+          "pins": [
+            "lna:rf_outq_n",
+            "rxmix_q:rf_n"
+          ]
+        },
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "BBQ_RX_P": {
+          "spef_ctot_fF": 43.8,
+          "r_scale": 1.0,
+          "r_sum_ohm": 141.07,
+          "pins": [
+            "bbfilter_q:rx_in_p",
+            "rxmix_q:bb_p"
+          ]
+        },
+        "BBQ_RX_N": {
+          "spef_ctot_fF": 34.23,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.23,
+          "pins": [
+            "bbfilter_q:rx_in_n",
+            "rxmix_q:bb_n"
+          ]
+        }
+      },
+      "rxmix_gain_i_dB": -22.977,
+      "rxmix_gain_q_dB": -26.276,
+      "bbi_if_vpk_mV": 0.357,
+      "bbq_if_vpk_mV": 0.2442,
+      "iq_gain_mismatch_dB": -3.3,
+      "iq_phase_deg": 174.89,
+      "iq_phase_err_deg": 84.89,
+      "irr_dB": 0.72,
+      "idd_mA": 9.3,
+      "boundary": {
+        "pad_rf_rx": {
+          "vp_dc_V": 0.4084,
+          "vn_dc_V": 0.4084,
+          "vcm_V": 0.4084,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.559
+        },
+        "lna_rf_in": {
+          "vp_dc_V": 0.4084,
+          "vn_dc_V": 0.4084,
+          "vcm_V": 0.4084,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 4.051
+        },
+        "lna_vtk_V": 3.5,
+        "lna_tank": {
+          "vp_dc_V": 3.5,
+          "vn_dc_V": 3.5,
+          "vcm_V": 3.5,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.065
+        },
+        "lna_src": {
+          "vp_dc_V": 0.0033,
+          "vn_dc_V": 0.0033,
+          "vcm_V": 0.0033,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.051
+        },
+        "lna_tail_V": 0.0033,
+        "rxmix_i_rf_in": {
+          "vp_dc_V": 1.7146,
+          "vn_dc_V": 1.7146,
+          "vcm_V": 1.7146,
+          "vdiff_dc_V": -0.0,
+          "vdiff_pp_mV": 0.245
+        },
+        "bbfilter_i_rx_in": {
+          "vp_dc_V": 1.693,
+          "vn_dc_V": 1.7351,
+          "vcm_V": 1.714,
+          "vdiff_dc_V": -0.042,
+          "vdiff_pp_mV": 1.147
+        },
+        "bbfilter_q_rx_in": {
+          "vp_dc_V": 1.6893,
+          "vn_dc_V": 1.7388,
+          "vcm_V": 1.714,
+          "vdiff_dc_V": -0.0495,
+          "vdiff_pp_mV": 0.759
+        }
+      },
+      "status": "FAIL_NEGCTL",
+      "drop_dB": -8.36
+    }
+  },
+  "stage2_rx_bbf": {
+    "tt_3p30": {
+      "tag": "rx_bbf_tt_3p30",
+      "ckey": "tt_3p30",
+      "vcm_in_V": 1.6136,
+      "vdiff_in_pk_V": 0.02,
+      "f_if_MHz": 5.0,
+      "solver": "klu",
+      "wall_s": 8.5,
+      "rc": 0,
+      "spef_nets": {
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "ADCI_P": {
+          "spef_ctot_fF": 101.3,
+          "r_scale": 1.0,
+          "r_sum_ohm": 269.34,
+          "pins": [
+            "adc_i:INP",
+            "bbfilter_i:out_rx_p"
+          ]
+        },
+        "ADCI_N": {
+          "spef_ctot_fF": 94.76,
+          "r_scale": 1.0,
+          "r_sum_ohm": 253.02,
+          "pins": [
+            "adc_i:INN",
+            "bbfilter_i:out_rx_n"
+          ]
+        }
+      },
+      "status": "PASS",
+      "bbf_gain_dB": -0.142,
+      "adc_in_vcm_V": 1.5987,
+      "adc_cm_in_range": true,
+      "idd_mA": 4.8,
+      "boundary": {
+        "bbf_rx_in": {
+          "vp_dc_V": 1.6135,
+          "vn_dc_V": 1.6135,
+          "vcm_V": 1.6135,
+          "vdiff_dc_V": -0.0,
+          "if_vpk_mV": 19.9156
+        },
+        "bbf_rx_out": {
+          "vp_dc_V": 1.5988,
+          "vn_dc_V": 1.5986,
+          "vcm_V": 1.5987,
+          "vdiff_dc_V": 0.0002,
+          "if_vpk_mV": 19.6756
+        },
+        "adc_i_in": {
+          "vp_dc_V": 1.5988,
+          "vn_dc_V": 1.5986,
+          "vcm_V": 1.5987,
+          "vdiff_dc_V": 0.0002,
+          "if_vpk_mV": 19.6749
+        }
+      }
+    },
+    "ss_3p50": {
+      "tag": "rx_bbf_ss_3p50",
+      "ckey": "ss_3p50",
+      "vcm_in_V": 1.7139,
+      "vdiff_in_pk_V": 0.02,
+      "f_if_MHz": 5.0,
+      "solver": "klu",
+      "wall_s": 9.5,
+      "rc": 0,
+      "spef_nets": {
+        "BBI_RX_P": {
+          "spef_ctot_fF": 52.5,
+          "r_scale": 1.0,
+          "r_sum_ohm": 121.45,
+          "pins": [
+            "bbfilter_i:rx_in_p",
+            "rxmix_i:bb_p"
+          ]
+        },
+        "BBI_RX_N": {
+          "spef_ctot_fF": 36.52,
+          "r_scale": 1.0,
+          "r_sum_ohm": 105.95,
+          "pins": [
+            "bbfilter_i:rx_in_n",
+            "rxmix_i:bb_n"
+          ]
+        },
+        "ADCI_P": {
+          "spef_ctot_fF": 101.3,
+          "r_scale": 1.0,
+          "r_sum_ohm": 269.34,
+          "pins": [
+            "adc_i:INP",
+            "bbfilter_i:out_rx_p"
+          ]
+        },
+        "ADCI_N": {
+          "spef_ctot_fF": 94.76,
+          "r_scale": 1.0,
+          "r_sum_ohm": 253.02,
+          "pins": [
+            "adc_i:INN",
+            "bbfilter_i:out_rx_n"
+          ]
+        }
+      },
+      "status": "PASS",
+      "bbf_gain_dB": -0.081,
+      "adc_in_vcm_V": 1.6944,
+      "adc_cm_in_range": true,
+      "idd_mA": 4.8,
+      "boundary": {
+        "bbf_rx_in": {
+          "vp_dc_V": 1.7138,
+          "vn_dc_V": 1.7138,
+          "vcm_V": 1.7138,
+          "vdiff_dc_V": -0.0,
+          "if_vpk_mV": 19.928
+        },
+        "bbf_rx_out": {
+          "vp_dc_V": 1.6945,
+          "vn_dc_V": 1.6943,
+          "vcm_V": 1.6944,
+          "vdiff_dc_V": 0.0002,
+          "if_vpk_mV": 19.8139
+        },
+        "adc_i_in": {
+          "vp_dc_V": 1.6945,
+          "vn_dc_V": 1.6943,
+          "vcm_V": 1.6944,
+          "vdiff_dc_V": 0.0002,
+          "if_vpk_mV": 19.8135
+        }
+      }
+    }
+  },
+  "stage3_adc": {
+    "tt_3p30_adc_toggle": {
+      "tag": "adc_tt_3p30_toggle",
+      "ckey": "tt_3p30",
+      "vcm_in_V": 1.5987,
+      "diffs_V": [
+        -0.4,
+        -0.15,
+        0.0,
+        0.15,
+        0.4
+      ],
+      "solver": "timeout",
+      "wall_s": 600.0,
+      "rc": -1,
+      "status": "SIM_FAIL",
+      "log_tail": "Command '['nice', '-n', '10', 'docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '--memory', '12g', '--user', '1000:1000', '-e', 'HOME=/tmp', '-e', 'OMP_NUM_THREADS=1', '--entrypoint', '/bin/bash', '-v', '/home/ubuntu/svalbard-v6b-r1/scratch/v6/r1/r1c/adc_tt_3p30_toggle:/work', '-w', '/work', 'docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3', '-c', '/foss/tools/bin/ngspice -b adc.sp > adc.log 2>&1']' timed out after 600 seconds"
+    },
+    "ss_3p50_adc_toggle": {
+      "tag": "adc_ss_3p50_toggle",
+      "ckey": "ss_3p50",
+      "vcm_in_V": 1.6944,
+      "diffs_V": [
+        -0.4,
+        -0.15,
+        0.0,
+        0.15,
+        0.4
+      ],
+      "solver": "timeout",
+      "wall_s": 600.0,
+      "rc": -1,
+      "status": "SIM_FAIL",
+      "log_tail": "Command '['nice', '-n', '10', 'docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '--memory', '12g', '--user', '1000:1000', '-e', 'HOME=/tmp', '-e', 'OMP_NUM_THREADS=1', '--entrypoint', '/bin/bash', '-v', '/home/ubuntu/svalbard-v6b-r1/scratch/v6/r1/r1c/adc_ss_3p50_toggle:/work', '-w', '/work', 'docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3', '-c', '/foss/tools/bin/ngspice -b adc.sp > adc.log 2>&1']' timed out after 600 seconds"
+    }
+  },
+  "lo_mode": "sigw_corr"
+}

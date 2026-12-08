@@ -143,6 +143,39 @@
   }
  },
  "loop": {
+  "FL_ss350_txtt": {
+   "case": "FL_ss350_txtt",
+   "pass": true,
+   "bit_errors": 0,
+   "bits_checked": 2092,
+   "min_bits": 2000,
+   "f_prevote_err_ppm": 584.7922066832823,
+   "f_end_err_ppm": -44.75574916973368,
+   "sample_phase_pkpk_ui": 0.22039409736999005,
+   "sample_phase_rms_ui": 0.048289479815501815,
+   "up_activity": 0.012144630791461178,
+   "dn_activity": 1.076020682770191,
+   "vctrl_end": 1.3225608,
+   "holdp_min_after": 3.43204171,
+   "vstart": 1.3320849701492536,
+   "samplers": "beh",
+   "fl": {
+    "fe": "FE_ss350_txtt",
+    "key": "ss350_2g4"
+   },
+   "sha256": {
+    "pll_ring.ext.spice": "sha256:512031ac5f6d70586dd2481aba4d5648a37181f2baa15da9612c728cc301cd5a",
+    "cdr.rcfix.spice": "sha256:94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+    "ptrim.ext.spice": "sha256:b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796"
+   },
+   "rail_v": 3.5,
+   "vreg_v": 3.02,
+   "corner": "ss",
+   "line_rate_bps": 2400720000.0,
+   "runtime_s": 4104,
+   "error": null,
+   "fe_case": "FE_ss350_txtt"
+  },
   "FL_tt": {
    "case": "FL_tt",
    "pass": true,
@@ -208,6 +241,40 @@
    "runtime_s": 4373,
    "error": null,
    "fe_case": "FE_ctleoff_tt"
+  },
+  "NEG_swap_tt": {
+   "case": "NEG_swap_tt",
+   "pass": false,
+   "bit_errors": 2092,
+   "bits_checked": 2092,
+   "min_bits": 2000,
+   "f_prevote_err_ppm": -0.5919575524204745,
+   "f_end_err_ppm": -62.89164957640203,
+   "sample_phase_pkpk_ui": 0.23882093242673363,
+   "sample_phase_rms_ui": 0.06489963430718072,
+   "up_activity": 0.008321175797829518,
+   "dn_activity": 0.9512070393512714,
+   "vctrl_end": 1.12217677,
+   "holdp_min_after": 3.24906439,
+   "vstart": 1.1427135393992163,
+   "samplers": "beh",
+   "fl": {
+    "fe": "FE_tt",
+    "key": "tt_2g4",
+    "neg": "swap"
+   },
+   "sha256": {
+    "pll_ring.ext.spice": "sha256:512031ac5f6d70586dd2481aba4d5648a37181f2baa15da9612c728cc301cd5a",
+    "cdr.rcfix.spice": "sha256:94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+    "ptrim.ext.spice": "sha256:b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796"
+   },
+   "rail_v": 3.3,
+   "vreg_v": 2.95,
+   "corner": "typical",
+   "line_rate_bps": 2400720000.0,
+   "runtime_s": 4666,
+   "error": null,
+   "fe_case": "FE_tt"
   }
  }
 }

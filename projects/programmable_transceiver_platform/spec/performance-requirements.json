@@ -2104,14 +2104,15 @@
         "analog/timing/README.md"
       ],
       "status": "unverified",
-      "basis": "Integer-N LO (f_LO = 2 N f_ref): accuracy equals the board reference (B3); no chip contribution once locked. Verify on the board with the chosen reference.",
+      "basis": "Integer-N LO (f_LO = 2 N f_ref): accuracy equals the board reference (B3); no chip contribution once locked (LO-04/LO-17 closed in v5; LO-12 floating band-bank MIM drift remains open until silicon/board check).",
       "primary_fix": "Board XO/synth accuracy",
       "fallback": [
         "B3"
       ],
       "risk_ids": [
         "LO-04",
-        "LO-17"
+        "LO-17",
+        "LO-12"
       ]
     },
     {

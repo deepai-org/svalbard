@@ -1,0 +1,15 @@
+{
+ "block": "pt_usb_txdrv",
+ "gds": "projects/programmable_transceiver_platform/analog/wired_tx/generated/usbdrv.gds",
+ "gds_sha256": "0a9aaf5f97e39224f4445da66c72888b5307ba1047a3f9aac92d4ca5e9076161",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs usbdrv.ext.spice, named by the evidence)",
+  "sim": "projects/programmable_transceiver_platform/analog/wired_tx/generated/usbdrv-evidence.json"
+ },
+ "note": "",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

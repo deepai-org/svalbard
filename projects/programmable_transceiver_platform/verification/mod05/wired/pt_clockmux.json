@@ -1,0 +1,15 @@
+{
+ "block": "pt_clockmux",
+ "gds": "scratch/timing/handoff/clockmux.gds",
+ "gds_sha256": "69167133531dab6539e9d39b68e2e91129f922eac4a7278d8c6e73789122db95",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "scratch/timing/handoff/clockmux-record.json (main 0)",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl + scratch/v6/mod05-wired/lvs/nodiode (unique with diodes stripped)",
+  "sim": "projects/programmable_transceiver_platform/analog/timing/generated/clockmux-evidence.json"
+ },
+ "note": "evidenced clockmux.ext.spice (ee5c48e4) + 25 ASM-10 port antenna diodes (VSS anode, reverse biased) + LVPWELL (XOR vs pre-INT37 b9ae952d: only 204/0). Transistors identical.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

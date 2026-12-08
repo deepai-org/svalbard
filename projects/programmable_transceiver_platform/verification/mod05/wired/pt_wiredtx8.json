@@ -1,0 +1,15 @@
+{
+ "block": "pt_wiredtx8",
+ "gds": "projects/programmable_transceiver_platform/analog/wired_tx/generated/fast/pt_wiredtx8.gds",
+ "gds_sha256": "d5005e37eccebf9c1dd63b927ab1154f8076f0bcf962d71149aeb71c5a361482",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt (main 0)",
+  "lvs": "scratch/reviews/rc_audit/results/int37/wiredtx8-netgen-readback-lvs.txt",
+  "sim": "scratch/v4/wtx08/wtx08-v4sim.json"
+ },
+ "note": "R+C sim of the shipped d5005e37 with real ring and pad (known answer + negative control). Alive (ss/ff pass); tt 2.5/3.24 Gb/s errors = WTX-08 erratum. XOR vs pre-INT37 f1bfedf7: only 204/0.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,59 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * obs_pre4 alive bench on obs_pre4.ext.spice (read-back lvs of shipped b4bd98f4 matches it, scratch/evidence-audit/lvs-results.jsonl)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+ck                                           0
+en                                         3.3
+x1.xs1/qb                              1.01072
+x1.xs1/q                               3.04572
+x1.xs2/enb                         5.42705e-09
+x1.xs1/y                                   3.3
+x1.xs1/ck                          1.50841e-09
+x1.xs1/x                               3.04572
+x1.xs2/qb                             0.211836
+x1.xs2/q                                   3.3
+x1.xs2/y                               2.01786
+x1.xs2/x                              0.111224
+out                                        3.3
+ven#branch                                   0
+vck#branch                                   0
+vdd#branch                        -0.000283954
+
+ Reference value :  3.68250e-09 Reference value :  8.94250e-09 Reference value :  1.41875e-08 Reference value :  1.94075e-08 Reference value :  2.46725e-08 Reference value :  2.99725e-08 Reference value :  3.51525e-08 Reference value :  4.04275e-08 Reference value :  4.57075e-08 Reference value :  5.09225e-08 Reference value :  5.61725e-08 Reference value :  6.14325e-08 Reference value :  6.66775e-08 Reference value :  7.19425e-08 Reference value :  7.71725e-08 Reference value :  8.24025e-08 Reference value :  8.76375e-08 Reference value :  9.29225e-08 Reference value :  9.81675e-08
+No. of Data Rows : 20605
+
+  Measurements for Transient Analysis
+
+per                 =  3.20000e-08 targ=  5.49520e-08 trig=  2.29520e-08
+vmax                =  3.35487e+00 at=  8.28225e-08
+vmin                =  -3.26450e-02 at=  6.28025e-08
+
+
+Total analysis time (seconds) = 1.20168
+
+Total elapsed time (seconds) = 1.251 
+
+Total DRAM available = 126498.609 MB.
+DRAM currently available = 43361.859 MB.
+Maximum ngspice program size =   54.863 MB.
+Current ngspice program size =   18.941 MB.
+
+Shared ngspice pages =   10.734 MB.
+Text (code) pages =    5.516 MB.
+Stack = 0 bytes.
+Library pages =   32.340 MB.
+

@@ -1,0 +1,124 @@
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Class pt_detect (0):  Merged 52 parallel devices.
+Class pt_detect (0):  Merged 65 series devices.
+Class pt_detect (1):  Merged 52 parallel devices.
+Class pt_detect (1):  Merged 65 series devices.
+Subcircuit summary:
+Circuit 1: pt_detect                       |Circuit 2: pt_detect                       
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k (84->19)                       |ppolyf_u_1k (84->19)                       
+pfet_03v3 (160->132)                       |pfet_03v3 (160->132)                       
+pfet_06v0 (42->28)                         |pfet_06v0 (42->28)                         
+nfet_03v3 (128)                            |nfet_03v3 (128)                            
+nfet_06v0 (10->8)                          |nfet_06v0 (10->8)                          
+diode_nd2ps_03v3 (15->7)                   |diode_nd2ps_03v3 (15->7)                   
+Number of devices: 322                     |Number of devices: 322                     
+Number of nets: 169                        |Number of nets: 169                        
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pt_detect                       |Circuit 2: pt_detect                       
+-------------------------------------------|-------------------------------------------
+IBIAS                                      |IBIAS                                      
+det_src_tx                                 |det_src_tx                                 
+det_se0                                    |det_se0                                    
+det_thr0                                   |det_thr0                                   
+det_thr1                                   |det_thr1                                   
+det_se1                                    |det_se1                                    
+RX_N                                       |RX_N                                       
+RX_P                                       |RX_P                                       
+det_inject                                 |det_inject                                 
+TX_N                                       |TX_N                                       
+TX_P                                       |TX_P                                       
+atb_det_vref                               |atb_det_vref                               
+SE_N                                       |SE_N                                       
+SE_P                                       |SE_P                                       
+DIFF_POS                                   |DIFF_POS                                   
+DIFF_NEG                                   |DIFF_NEG                                   
+det_en                                     |det_en                                     
+VDD_WIRE_SW                                |VDD_WIRE_SW                                
+det_clk                                    |det_clk                                    
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pt_detect and pt_detect are equivalent.
+
+Final result: Circuits match uniquely.
+.

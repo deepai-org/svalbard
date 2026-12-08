@@ -1,0 +1,15 @@
+{
+ "block": "pt_aosc",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/aosc.gds",
+ "gds_sha256": "62f0a72cbbd53f214ea707e9b16d7f55b1721607e5eba0d7da6f7c00e8188a3f",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs aosc.ext.spice, which the evidence names)",
+  "sim": "projects/programmable_transceiver_platform/analog/timing/generated/aosc-evidence.json"
+ },
+ "note": "",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

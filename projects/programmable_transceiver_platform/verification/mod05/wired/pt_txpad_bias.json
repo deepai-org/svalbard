@@ -1,0 +1,15 @@
+{
+ "block": "pt_txpad_bias",
+ "gds": "projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias.gds.gz",
+ "gds_sha256": "5f2f353f02b1a67e721d72e44d268ee0f19582d7258aa40283871df948b4456e",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias-kldrc.json",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs pt_txpad_bias.ext.spice)",
+  "sim": "projects/programmable_transceiver_platform/analog/core_support/evidence/core_support_evidence.json"
+ },
+ "note": "evidence and ext committed together (cdb70974).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

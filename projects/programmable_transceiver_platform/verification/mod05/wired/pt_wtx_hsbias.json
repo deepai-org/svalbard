@@ -1,0 +1,15 @@
+{
+ "block": "pt_wtx_hsbias",
+ "gds": "projects/programmable_transceiver_platform/analog/wired_tx/generated/hsbias.gds",
+ "gds_sha256": "b52edcb9e58774c23f230f0391f4a4c816ffca72c4f7435d82344ce162fddb1e",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl (clean)",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs hsbias.ext.spice)",
+  "sim": "scratch/v6/mod05-wired/bench/hsbias/sweep.json"
+ },
+ "note": "old evidence named gds 13abd98e; rerun of sim_hsbias.sweep on the shipped-matched extraction: monotonic at tt/ss/ff, full scale 0.580/0.709/0.506 V (tt identical to the record 0.5796), EN=0 -> HS_PBIAS = VDD, 1.6e-10 A (negative control).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

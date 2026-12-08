@@ -1,0 +1,36 @@
+{
+ "name": "pt_clockmux",
+ "gds": "/home/ubuntu/svalbard-v5rel/scratch/timing/handoff/clockmux.gds",
+ "top": "pt_clockmux",
+ "ref": "/home/ubuntu/svalbard-v6a-audit/projects/programmable_transceiver_platform/analog/timing/generated/clockmux.ext.spice",
+ "refcell": "pt_clockmux",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+ "gds_sha256": "69167133531dab6539e9d39b68e2e91129f922eac4a7278d8c6e73789122db95",
+ "gds_mtime": "2026-12-07T04:41",
+ "magic_rc": 0,
+ "magic_s": 0.7,
+ "devices_ref": 150,
+ "devices_rb": 175,
+ "census_match": false,
+ "census_exact_match": false,
+ "census_diff": {
+  "diode_nd2ps_03v3 ": [
+   0,
+   25.0
+  ]
+ },
+ "census_diff_n": 1,
+ "models": {
+  "diode_nd2ps_03v3": 25,
+  "nfet_03v3": 75,
+  "pfet_03v3": 75
+ },
+ "netgen_rc": 0,
+ "netgen_s": 0.2,
+ "netgen_final": "Final result: Top level cell failed pin matching.",
+ "netgen_unique": false,
+ "netgen_property_error": false,
+ "netgen_prop_lines": 0,
+ "status": "mismatch",
+ "what": "netgen: Final result: Top level cell failed pin matching.; census differs"
+}

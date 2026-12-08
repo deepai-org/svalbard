@@ -1,0 +1,19 @@
+* wtx8_casbias alive bench on wtx8_casbias.ext.spice (read-back LVS of shipped 23d28176 matches it uniquely)
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.include wtx8_casbias.ext.spice
+.temp 27
+VDD vdd 0 3.3
+VEN en 0 3.3
+RL cas 0 1G
+X1 en cas vdd 0 wtx8_casbias
+.control
+op
+echo EN1 cascode=$&v(cas) ivdd=$&i(VDD)
+alter VEN dc=0
+op
+echo EN0 cascode=$&v(cas) ivdd=$&i(VDD)
+.endc
+.end

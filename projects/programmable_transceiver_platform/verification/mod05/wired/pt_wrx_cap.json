@@ -1,0 +1,15 @@
+{
+ "block": "pt_wrx_cap",
+ "gds": "scratch/timing/handoff/wrx_cap_r8.gds",
+ "gds_sha256": "ed0d16983e0a5c6a5e817aee0d9c77e8dca80a7300f318e03efbab6caceffb52",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match, 5182 devices vs wrx_cap.ext.spice)",
+  "sim": "projects/programmable_transceiver_platform/analog/wired_rx/generated/wrx_cap-evidence.json"
+ },
+ "note": "evidence on 9c0afef1; XOR: only 204/0 LVPWELL (21 polys). Evidence lists full-rate ss misses (TIM-35 erratum), unchanged.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

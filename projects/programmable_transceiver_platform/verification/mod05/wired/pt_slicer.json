@@ -1,0 +1,15 @@
+{
+ "block": "pt_slicer",
+ "gds": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer.gds",
+ "gds_sha256": "6119d79091ae47962ebe8a23fc3f3113ebbc21c8fb049303e4cd2b988c65f1e8",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer-kldrc.json",
+  "lvs": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer-publish.json (unique vs slicer.spice + 88 antenna diodes, negative control)",
+  "sim": "projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer-evidence.json"
+ },
+ "note": "transistors identical to the benched cell; differences are antenna diodes, DCF taps, LVPWELL (slicer-publish.json).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

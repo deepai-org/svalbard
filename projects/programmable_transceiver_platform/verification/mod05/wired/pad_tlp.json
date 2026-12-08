@@ -1,0 +1,15 @@
+{
+ "block": "pad_tlp",
+ "gds": "projects/programmable_transceiver_platform/analog/pads/generated/tlp-site/pad_tlp_flat.gds",
+ "gds_sha256": "0dc009e3e9306846e411557f48102bda1fb0342e470b6378d8493627337098f9",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/pads/generated/tlp-site/pad_tlp-kldrc.json",
+  "lvs": "projects/programmable_transceiver_platform/analog/pads/generated/tlp-site/pad-lvs-kl.json",
+  "sim": "none (passive ESD test site)"
+ },
+ "note": "TLP characterisation site: diodes/clamp only, no circuit function beyond LVS; DRC+LVS on the shipped sha.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,113 @@
+* pt_core_bias_wired distribution alive bench (magic extraction of shipped pt_core_bias_routed.gds 5901ab63); bandgap/biasgen off, 10 uA forced into ROOT_REF
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.include cbw.spice
+.temp 27
+.option gmin=1e-12 itl1=500
+VDDS VDD 0 3.3
+VSSS VSS 0 0
+IREF VDD ROOT_REF 10u
+VC_core_biasgen_bandgap_sink2_0 C_core_biasgen_bandgap_sink2_0 0 0
+VC_core_biasgen_bandgap_sink2_1 C_core_biasgen_bandgap_sink2_1 0 0
+VC_core_biasgen_bandgap_sink1_0 C_core_biasgen_bandgap_sink1_0 0 0
+VRAIL_debug RAIL_debug 0 3.3
+RTRK_DEBUG TRK_DEBUG 0 1G
+VBIAS_bb_tap_wmon BIAS_bb_tap_wmon 0 1.0
+RVREF0 VREF0 0 1G
+RVCM VCM 0 1G
+VC_core_biasgen_ena C_core_biasgen_ena 0 0
+RVBG VBG 0 1G
+VC_core_biasgen_ref_sel_vbg C_core_biasgen_ref_sel_vbg 0 0
+RIDAC1 IDAC1 0 1G
+VC_core_biasgen_idac2_source_4 C_core_biasgen_idac2_source_4 0 0
+VC_core_biasgen_idac2_source_3 C_core_biasgen_idac2_source_3 0 0
+VC_core_biasgen_idac2_source_2 C_core_biasgen_idac2_source_2 0 0
+VC_core_biasgen_idac2_source_1 C_core_biasgen_idac2_source_1 0 0
+VC_core_biasgen_idac2_source_0 C_core_biasgen_idac2_source_0 0 0
+VC_core_biasgen_idac1_source_0 C_core_biasgen_idac1_source_0 0 0
+VC_core_biasgen_idac1_source_1 C_core_biasgen_idac1_source_1 0 0
+VC_core_biasgen_idac1_source_2 C_core_biasgen_idac1_source_2 0 0
+VC_core_biasgen_idac1_source_3 C_core_biasgen_idac1_source_3 0 0
+VC_core_biasgen_idac1_source_4 C_core_biasgen_idac1_source_4 0 0
+VC_core_biasgen_voltgen_source_4 C_core_biasgen_voltgen_source_4 0 0
+VC_core_biasgen_voltgen_source_3 C_core_biasgen_voltgen_source_3 0 0
+VC_core_biasgen_voltgen_source_2 C_core_biasgen_voltgen_source_2 0 0
+VC_core_biasgen_voltgen_source_1 C_core_biasgen_voltgen_source_1 0 0
+VC_core_biasgen_voltgen_source_0 C_core_biasgen_voltgen_source_0 0 0
+RVGEN_SOURCE VGEN_SOURCE 0 1G
+VC_core_biasgen_ref_sel_coarse C_core_biasgen_ref_sel_coarse 0 0
+VC_core_biasgen_bandgap_sink1_1 C_core_biasgen_bandgap_sink1_1 0 0
+VC_core_biasgen_bandgap_sink1_2 C_core_biasgen_bandgap_sink1_2 0 0
+VC_core_biasgen_voltgen_sink1_0 C_core_biasgen_voltgen_sink1_0 0 0
+VC_core_biasgen_voltgen_sink1_1 C_core_biasgen_voltgen_sink1_1 0 0
+VC_core_biasgen_voltgen_sink1_2 C_core_biasgen_voltgen_sink1_2 0 0
+VC_core_biasgen_voltgen_sink2_0 C_core_biasgen_voltgen_sink2_0 0 0
+VC_core_biasgen_voltgen_sink2_1 C_core_biasgen_voltgen_sink2_1 0 0
+VC_core_biasgen_voltgen_sink2_2 C_core_biasgen_voltgen_sink2_2 0 0
+RVGEN_SINK2 VGEN_SINK2 0 1G
+RVGEN_SINK1 VGEN_SINK1 0 1G
+VC_core_refchain_bgap_trim_15 C_core_refchain_bgap_trim_15 0 0
+VC_core_refchain_bgap_trim_14 C_core_refchain_bgap_trim_14 0 0
+VC_core_refchain_bgap_trim_13 C_core_refchain_bgap_trim_13 0 0
+VC_core_refchain_bgap_trim_12 C_core_refchain_bgap_trim_12 0 0
+VC_core_refchain_bgap_trim_11 C_core_refchain_bgap_trim_11 0 0
+VC_core_refchain_bgap_trim_10 C_core_refchain_bgap_trim_10 0 0
+VC_core_refchain_bgap_trim_9 C_core_refchain_bgap_trim_9 0 0
+VC_core_refchain_bgap_trim_8 C_core_refchain_bgap_trim_8 0 0
+VC_core_refchain_bgap_trim_7 C_core_refchain_bgap_trim_7 0 0
+VC_core_refchain_bgap_trim_6 C_core_refchain_bgap_trim_6 0 0
+VC_core_refchain_bgap_trim_5 C_core_refchain_bgap_trim_5 0 0
+VC_core_refchain_bgap_trim_4 C_core_refchain_bgap_trim_4 0 0
+VC_core_refchain_bgap_trim_3 C_core_refchain_bgap_trim_3 0 0
+VC_core_refchain_bgap_trim_2 C_core_refchain_bgap_trim_2 0 0
+VC_core_refchain_bgap_trim_1 C_core_refchain_bgap_trim_1 0 0
+VC_core_refchain_bgap_trim_0 C_core_refchain_bgap_trim_0 0 0
+VC_core_refchain_bgap_ena C_core_refchain_bgap_ena 0 0
+VRAIL_pll RAIL_pll 0 3.3
+RTRK_PLL TRK_PLL 0 1G
+VBIAS_pll_ring_tx BIAS_pll_ring_tx 0 1.0
+VBIAS_pll_ring_rx BIAS_pll_ring_rx 0 1.0
+VBIAS_cdr BIAS_cdr 0 1.0
+VRAIL_wired_rx RAIL_wired_rx 0 3.3
+RTRK_WIRED_RX TRK_WIRED_RX 0 1G
+VBIAS_ctle BIAS_ctle 0 1.0
+VBIAS_detect BIAS_detect 0 1.0
+VRAIL_wired_tx RAIL_wired_tx 0 3.3
+RTRK_WIRED_TX TRK_WIRED_TX 0 1G
+VBIAS_wiredtx BIAS_wiredtx 0 1.0
+VBIAS_hsbias BIAS_hsbias 0 1.0
+VBIAS_txpad_det BIAS_txpad_det 0 1.0
+VC_core_biasgen_ref_sel_fine C_core_biasgen_ref_sel_fine 0 0
+VC_core_refchain_dist_en_pll C_core_refchain_dist_en_pll 0 3.3
+VON_pll ON_pll 0 3.3
+VEN_pll_ring_tx EN_pll_ring_tx 0 0
+VEN_pll_ring_rx EN_pll_ring_rx 0 0
+VEN_cdr EN_cdr 0 0
+VC_core_refchain_dist_en_wire C_core_refchain_dist_en_wire 0 3.3
+VON_wired ON_wired 0 3.3
+VEN_ctle EN_ctle 0 0
+VEN_detect EN_detect 0 0
+VEN_wiredtx EN_wiredtx 0 0
+VEN_hsbias EN_hsbias 0 0
+VEN_txpad_det EN_txpad_det 0 0
+VC_core_refchain_dist_en_debug C_core_refchain_dist_en_debug 0 0
+VON_debug ON_debug 0 0
+VEN_bb_tap_wmon EN_bb_tap_wmon 0 0
+X1 C_core_biasgen_bandgap_sink2_0 C_core_biasgen_bandgap_sink2_1 C_core_biasgen_bandgap_sink1_0 RAIL_debug TRK_DEBUG BIAS_bb_tap_wmon VREF0 VCM C_core_biasgen_ena VDD VBG C_core_biasgen_ref_sel_vbg VSS IDAC1 C_core_biasgen_idac2_source_4 C_core_biasgen_idac2_source_3 C_core_biasgen_idac2_source_2 C_core_biasgen_idac2_source_1 C_core_biasgen_idac2_source_0 ROOT_REF C_core_biasgen_idac1_source_0 C_core_biasgen_idac1_source_1 C_core_biasgen_idac1_source_2 C_core_biasgen_idac1_source_3 C_core_biasgen_idac1_source_4 C_core_biasgen_voltgen_source_4 C_core_biasgen_voltgen_source_3 C_core_biasgen_voltgen_source_2 C_core_biasgen_voltgen_source_1 C_core_biasgen_voltgen_source_0 VGEN_SOURCE C_core_biasgen_ref_sel_coarse C_core_biasgen_bandgap_sink1_1 C_core_biasgen_bandgap_sink1_2 C_core_biasgen_voltgen_sink1_0 C_core_biasgen_voltgen_sink1_1 C_core_biasgen_voltgen_sink1_2 C_core_biasgen_voltgen_sink2_0 C_core_biasgen_voltgen_sink2_1 C_core_biasgen_voltgen_sink2_2 VGEN_SINK2 VGEN_SINK1 C_core_refchain_bgap_trim_15 C_core_refchain_bgap_trim_14 C_core_refchain_bgap_trim_13 C_core_refchain_bgap_trim_12 C_core_refchain_bgap_trim_11 C_core_refchain_bgap_trim_10 C_core_refchain_bgap_trim_9 C_core_refchain_bgap_trim_8 C_core_refchain_bgap_trim_7 C_core_refchain_bgap_trim_6 C_core_refchain_bgap_trim_5 C_core_refchain_bgap_trim_4 C_core_refchain_bgap_trim_3 C_core_refchain_bgap_trim_2 C_core_refchain_bgap_trim_1 C_core_refchain_bgap_trim_0 C_core_refchain_bgap_ena RAIL_pll TRK_PLL BIAS_pll_ring_tx BIAS_pll_ring_rx BIAS_cdr RAIL_wired_rx TRK_WIRED_RX BIAS_ctle BIAS_detect RAIL_wired_tx TRK_WIRED_TX BIAS_wiredtx BIAS_hsbias BIAS_txpad_det C_core_biasgen_ref_sel_fine C_core_refchain_dist_en_pll ON_pll EN_pll_ring_tx EN_pll_ring_rx EN_cdr C_core_refchain_dist_en_wire ON_wired EN_ctle EN_detect EN_wiredtx EN_hsbias EN_txpad_det C_core_refchain_dist_en_debug ON_debug EN_bb_tap_wmon pt_core_bias_wired
+.control
+op
+echo cdr $&i(VBIAS_cdr)
+echo ctle $&i(VBIAS_ctle)
+echo detect $&i(VBIAS_detect)
+echo wiredtx $&i(VBIAS_wiredtx)
+echo hsbias $&i(VBIAS_hsbias)
+echo pll_ring_rx $&i(VBIAS_pll_ring_rx)
+echo ROOT_REF $&v(ROOT_REF)
+echo TRK_WIRED_RX $&v(TRK_WIRED_RX)
+echo TRK_PLL $&v(TRK_PLL)
+.endc
+.end

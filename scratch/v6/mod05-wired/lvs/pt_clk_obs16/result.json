@@ -1,0 +1,36 @@
+{
+ "name": "pt_clk_obs16",
+ "gds": "/home/ubuntu/svalbard-v5rel/scratch/timing/handoff/clk_obs16.gds",
+ "top": "pt_clk_obs16",
+ "ref": "/home/ubuntu/svalbard-v6a-audit/projects/programmable_transceiver_platform/analog/timing/generated/clk_obs16.ext.spice",
+ "refcell": "pt_clk_obs16",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+ "gds_sha256": "fcc69e7a142b8b3d635bec25a983c101f7c4501e3a4fc394ef484590a85e6111",
+ "gds_mtime": "2026-12-07T04:41",
+ "magic_rc": 0,
+ "magic_s": 4.8,
+ "devices_ref": 505,
+ "devices_rb": 508,
+ "census_match": false,
+ "census_exact_match": false,
+ "census_diff": {
+  "diode_nd2ps_03v3 ": [
+   28.0,
+   31.0
+  ]
+ },
+ "census_diff_n": 1,
+ "models": {
+  "diode_nd2ps_03v3": 31,
+  "nfet_03v3": 243,
+  "pfet_03v3": 234
+ },
+ "netgen_rc": 0,
+ "netgen_s": 0.2,
+ "netgen_final": "Final result: Top level cell failed pin matching.",
+ "netgen_unique": false,
+ "netgen_property_error": false,
+ "netgen_prop_lines": 0,
+ "status": "mismatch",
+ "what": "netgen: Final result: Top level cell failed pin matching.; census differs"
+}

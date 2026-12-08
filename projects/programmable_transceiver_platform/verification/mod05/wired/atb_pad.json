@@ -1,0 +1,15 @@
+{
+ "block": "atb_pad",
+ "gds": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/atb_pad.gds",
+ "gds_sha256": "2e3e49a995e665850f55c4fb8d7a227d228f3f61b7ad41256fbf716b072a3be9",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/atb_pad-kldrc.json",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match vs views/pex/atb_pad)",
+  "sim": "scratch/v6/mod05-wired/bench/atb_casbias/atb_pad.log"
+ },
+ "note": "SEL=1: BUS 1.18 V; SEL=0: 16 nV. NOTE v5 shipped the bare atb_pad 2e3e49a9 without the INT-37 LVPWELL (main now holds 05d3b266, LVPWELL-only XOR per scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

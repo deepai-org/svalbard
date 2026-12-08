@@ -1,0 +1,15 @@
+{
+ "block": "pt_bb_tap",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/bb_tap.gds",
+ "gds_sha256": "d963c97ed393dd4615eded2f9bcf4154cbae743276a995e66cc8d5017498c97a",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match vs bb_tap.ext.spice; vs schematic bb_tap.spice f3e39c8c: same devices + 4 VSS-anode antenna diodes)",
+  "sim": "projects/programmable_transceiver_platform/analog/rf_rx/generated/bb_tap-evidence.json"
+ },
+ "note": "evidence simulated schematic f3e39c8c and extraction a001bfd8 (gain equal); shipped differs from the schematic only by 4 antenna diodes on control inputs. XOR vs pre-INT37 c07f6304: only 204/0.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,50 @@
+* tx_interlock alive bench: shipped attached_tx_interlock == this netlist (read-back LVS unique, 88 devices)
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.include interlock.spice
+.temp 27
+VDD vdd 0 3.3
+VM m 0 0
+VP p 0 0
+VT t 0 0
+VD d 0 0
+VR rt 0 0
+VRS rs 0 0
+VQ q 0 3.3
+VS s 0 3.3
+X1 vdd 0 m p t d rt rs q s cf vl em ep et ed er tx_mode_interlock_flat_physical
+.control
+define pr()
+echo
+end
+op
+echo IDLE cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VM dc=3.3
+op
+echo MAIN cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VP dc=3.3
+op
+echo MAIN+POST cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VT dc=3.3
+op
+echo MAIN+POST+TMDS(conflict) cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VT dc=0
+alter VS dc=0
+op
+echo NEG_supply_ok=0 cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VS dc=3.3
+alter VRS dc=3.3
+op
+echo NEG_reset=1 cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VRS dc=0
+alter VQ dc=0
+op
+echo NEG_qualified=0 cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+alter VQ dc=3.3
+alter VM dc=0
+alter VP dc=0
+alter VR dc=3.3
+op
+echo TERM cf=$&v(cf) vl=$&v(vl) em=$&v(em) ep=$&v(ep) et=$&v(et) ed=$&v(ed) er=$&v(er)
+.endc
+.end

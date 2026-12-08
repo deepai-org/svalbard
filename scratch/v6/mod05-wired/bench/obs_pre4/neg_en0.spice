@@ -1,0 +1,16 @@
+* obs_pre4 alive bench on obs_pre4.ext.spice (read-back LVS of shipped b4bd98f4 matches it, scratch/evidence-audit/lvs-results.jsonl)
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.include obs_pre4.ext.spice
+.temp 27
+.param vth=1.65
+VDD vdd 0 3.3
+VCK ck 0 pulse(0 3.3 0 0.05n 0.05n 0.95n 2n)
+VEN en 0 0
+X1 ck en out vdd 0 pt_obs_pre4
+CL out 0 50f
+.tran 5p 100n
+.measure tran per trig v(out) val={vth} td=20n rise=1 targ v(out) val={vth} td=20n rise=5
+.measure tran vmax max v(out) from=20n to=100n
+.measure tran vmin min v(out) from=20n to=100n
+.end

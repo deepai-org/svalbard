@@ -1,0 +1,15 @@
+{
+ "block": "term_buffer",
+ "gds": "projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/buffer_compensated_flat.gds",
+ "gds_sha256": "4eeffd1a3dbbcd803e54e1f4f4e4fa16e0477b9674b88ec5eae90bbf8a07cc31",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/attached_tx_buffer_compact2-kldrc.json",
+  "lvs": "scratch/reviews/rc_audit/results/term_buffer/tbv-rcx.json",
+  "sim": "scratch/v5/wtx08/REPORT.md (Gate 3, R+C 4eeffd1a, tbuf/)"
+ },
+ "note": "function bench on shipped bytes (known answer tt REF 1.65 V MAIN 3.45 mV). Known erratum WTX-12: ss 3.15 V MAIN+POST 48.5 mV vs 16.5 mV limit.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,15 @@
+{
+ "block": "pt_clk_obs16",
+ "gds": "scratch/timing/handoff/clk_obs16.gds",
+ "gds_sha256": "fcc69e7a142b8b3d635bec25a983c101f7c4501e3a4fc394ef484590a85e6111",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "scratch/timing/handoff/clk_obs16-record.json (main 0)",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl + scratch/v6/mod05-wired/lvs/nodiode (clk_obs16.ext.spice + 3 extra VSS port diodes; unique with diodes stripped)",
+  "sim": "scratch/v6/mod05-wired/bench/clk_obs16/*.log"
+ },
+ "note": "no function record existed. New ngspice bench on clk_obs16.ext.spice, tt 27 C 3.3 V, 5 pF: IN5 100 MHz /2 -> 20.0 ns period, IN9 /2 -> 54 ns (select works), /8 toggles full rail; negative: EN=0 -> OUT tristate 1.64 V no edges; IN0 (off) -> no edges. XOR vs pre-INT37 2f547894: only 204/0.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

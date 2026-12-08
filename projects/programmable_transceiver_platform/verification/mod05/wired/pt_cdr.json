@@ -1,0 +1,15 @@
+{
+ "block": "pt_cdr",
+ "gds": "scratch/timing/handoff/cdr.gds",
+ "gds_sha256": "c196e0ba85828933d0cf22fb708928f2e3dce45255575e0a3cb9e0ac663dad6e",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt (main 0)",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match, 502 devices vs cdr.ext.spice)",
+  "sim": "projects/programmable_transceiver_platform/analog/wired_rx/generated/cdr-evidence.json"
+ },
+ "note": "evidence on 2f03773b; XOR shipped vs 2f03773b: only 204/0 LVPWELL (7 polys), INT-37 diode_lvpwell_fix. Evidence status notes closed loop with the ring not done (WRX-01 open item).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

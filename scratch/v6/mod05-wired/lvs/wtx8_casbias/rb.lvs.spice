@@ -1,0 +1,110 @@
+* NGSPICE file created from wtx8_casbias.ext - technology: gf180mcuD
+
+.subckt wtx8_casbias__prim_0 a_n254_n392# a_28_n100# a_n36_n256# a_n116_n100#
+X0 a_28_n100# a_n36_n256# a_n116_n100# a_n254_n392# nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+.ends
+
+.subckt wtx8_casbias__prim_3 a_70_n100# a_n302_n392# a_n158_n100# a_n70_n260#
+X0 a_70_n100# a_n70_n260# a_n158_n100# a_n302_n392# nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.7u
+.ends
+
+.subckt wtx8_casbias__prim_12 a_600_n600# w_n864_n924# a_n688_n600# a_n600_n760#
+X0 a_600_n600# a_n600_n760# a_n688_n600# w_n864_n924# pfet_06v0 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=6u
+.ends
+
+.subckt wtx8_casbias__prim_6 a_100_n200# w_n350_n516# a_n188_n200# a_n100_n360#
+X0 a_100_n200# a_n100_n360# a_n188_n200# w_n350_n516# pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+.ends
+
+.subckt wtx8_casbias__prim_2 a_n36_n356# a_n116_n200# a_n254_n492# a_28_n200#
+X0 a_28_n200# a_n36_n356# a_n116_n200# a_n254_n492# nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+.ends
+
+.subckt wtx8_casbias__prim_1 a_n326_n392# a_n188_n100# a_n100_n260# a_100_n100#
+X0 a_100_n100# a_n100_n260# a_n188_n100# a_n326_n392# nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+.ends
+
+.subckt wtx8_casbias__prim_5 w_n278_n516# a_n36_n356# a_n116_n200# a_28_n200#
+X0 a_28_n200# a_n36_n356# a_n116_n200# w_n278_n516# pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+.ends
+
+.subckt wtx8_casbias__prim_10 a_n55_n1160# w_n319_n1324# a_55_n1000# a_n143_n1000#
+X0 a_55_n1000# a_n55_n1160# a_n143_n1000# w_n319_n1324# pfet_06v0 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.55u
+.ends
+
+.subckt wtx8_casbias__prim_7 a_28_n400# a_n36_n556# w_n278_n716# a_n116_n400#
+X0 a_28_n400# a_n36_n556# a_n116_n400# w_n278_n716# pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+.ends
+
+.subckt wtx8_casbias__prim_9 w_n319_n424# a_n55_n260# a_55_n100# a_n143_n100#
+X0 a_55_n100# a_n55_n260# a_n143_n100# w_n319_n424# pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.55u
+.ends
+
+.subckt wtx8_casbias__prim_8 a_55_n50# w_n319_n374# a_n55_n210# a_n143_n50#
+X0 a_55_n50# a_n55_n210# a_n143_n50# w_n319_n374# pfet_06v0 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.55u
+.ends
+
+.subckt wtx8_casbias__prim_4 a_n1470_n1630# a_n1702_n1762# a_n1558_n1470# a_1470_n1470#
+X0 a_1470_n1470# a_n1470_n1630# a_n1558_n1470# a_n1702_n1762# nfet_06v0 ad=6.468p pd=30.28u as=6.468p ps=30.28u w=14.7u l=14.7u
+.ends
+
+.subckt wtx8_casbias__prim_11 a_n55_n660# a_55_n500# a_n143_n500# w_n319_n824#
+X0 a_55_n500# a_n55_n660# a_n143_n500# w_n319_n824# pfet_06v0 ad=2.2p pd=10.88u as=2.2p ps=10.88u w=5u l=0.55u
+.ends
+
+.subckt wtx8_casbias CB_EN CASCODE VDD VSS
+XXBA1n_0 VSS PAB PA VSS wtx8_casbias__prim_0
+XXML1_0 SG VSS VSS ENB wtx8_casbias__prim_3
+XXCF1_0 F1 F1 F1 CKA wtx8_casbias__prim_12
+XXR4p_0 R4 VDD VDD R3 wtx8_casbias__prim_6
+XXR1p_0 R1 VDD VDD R0 wtx8_casbias__prim_6
+XXBB2n_0 PBB VSS VSS CKB wtx8_casbias__prim_2
+XXR0na_0 VSS R0m EN R0 wtx8_casbias__prim_1
+XXPApa_0 VDD ENB PAm PA wtx8_casbias__prim_5
+XXR4n_0 VSS VSS R3 R4 wtx8_casbias__prim_1
+XXR1n_0 VSS VSS R0 R1 wtx8_casbias__prim_1
+XXPBna_0 VSS PB ENB VSS wtx8_casbias__prim_0
+XXMN2_0 F2 VSS VDD F1 wtx8_casbias__prim_3
+XXMR_1 VDD CASCODE VDD CASCODE wtx8_casbias__prim_10
+XXMR_0 VDD CASCODE VDD CASCODE wtx8_casbias__prim_10
+XXR0pb_0 R0 VDD VDD R4 wtx8_casbias__prim_6
+XXMR_2 VDD CASCODE VDD CASCODE wtx8_casbias__prim_10
+XXMR_3 VDD CASCODE VDD CASCODE wtx8_casbias__prim_10
+XXBA2p_0 CKA PAB VDD VDD wtx8_casbias__prim_7
+XXMR_4 VDD CASCODE VDD CASCODE wtx8_casbias__prim_10
+XXPBpb_0 VDD R4 VDD PBm wtx8_casbias__prim_5
+XXBA2n_0 PAB VSS VSS CKA wtx8_casbias__prim_2
+XXMP1_0 CASCODE F2 F1 CASCODE wtx8_casbias__prim_9
+XXR2p_0 R2 VDD VDD R1 wtx8_casbias__prim_6
+XXMLP2_0 SGB CASCODE SG CASCODE wtx8_casbias__prim_8
+XXCO_0 CASCODE VSS VSS VSS wtx8_casbias__prim_4
+XXI0p_0 VDD CB_EN VDD ENB wtx8_casbias__prim_5
+XXCO_1 CASCODE VSS VSS VSS wtx8_casbias__prim_4
+XXPAna_0 VSS PA ENB VSS wtx8_casbias__prim_0
+XXR2n_0 VSS VSS R1 R2 wtx8_casbias__prim_1
+XXML2_0 SGB VSS VSS EN wtx8_casbias__prim_3
+XXCF2_0 F2 F2 F2 CKB wtx8_casbias__prim_12
+XXR0nb_0 VSS VSS R4 R0m wtx8_casbias__prim_1
+XXI0n_0 VSS ENB CB_EN VSS wtx8_casbias__prim_0
+XXBB1p_0 VDD PB VDD PBB wtx8_casbias__prim_5
+XXPApb_0 VDD R3 VDD PAm wtx8_casbias__prim_5
+XXPBnb_0 VSS PB R4 VSS wtx8_casbias__prim_0
+XXMS_0 SG VDD CASCODE CASCODE wtx8_casbias__prim_11
+XXMS_1 SG VDD CASCODE CASCODE wtx8_casbias__prim_11
+XXMS_2 SG VDD CASCODE CASCODE wtx8_casbias__prim_11
+XXBB1n_0 VSS PBB PB VSS wtx8_casbias__prim_0
+XXMN1_0 F1 VSS VDD F2 wtx8_casbias__prim_3
+XXMS_3 SG VDD CASCODE CASCODE wtx8_casbias__prim_11
+XXR3p_0 R3 VDD VDD R2 wtx8_casbias__prim_6
+XXR0pa_0 R0 VDD VDD EN wtx8_casbias__prim_6
+XXI1p_0 VDD ENB VDD EN wtx8_casbias__prim_5
+XXR3n_0 VSS VSS R2 R3 wtx8_casbias__prim_1
+XXMP2_0 CASCODE F1 F2 CASCODE wtx8_casbias__prim_9
+XXPBpa_0 VDD ENB PBm PB wtx8_casbias__prim_5
+XXI1n_0 VSS EN ENB VSS wtx8_casbias__prim_0
+XXBA1p_0 VDD PA VDD PAB wtx8_casbias__prim_5
+XXPAnb_0 VSS PA R3 VSS wtx8_casbias__prim_0
+XXMLP1_0 SG CASCODE SGB CASCODE wtx8_casbias__prim_8
+XXBB2p_0 CKB PBB VDD VDD wtx8_casbias__prim_7
+.ends
+

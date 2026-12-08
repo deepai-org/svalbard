@@ -1,0 +1,15 @@
+{
+ "block": "tx_steer",
+ "gds": "projects/programmable_transceiver_platform/analog/pads/generated/steering-buffer-compact/tx_steering_buffer_flat.gds",
+ "gds_sha256": "e445a676000da2d64aac697b6ff0004a3092d70122ad1216f8c820b8abee79bf",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl (clean)",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs steering-buffer-compact/physical.spice)",
+  "sim": "projects/programmable_transceiver_platform/analog/pads/generated/steering-buffer-compact/equivalence.json"
+ },
+ "note": "equivalence bench simulates physical.spice, which the shipped GDS LVS-matches; tpd 600 ps tt.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,327 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+Flattening unmatched subcell pt_clockmux__ct_mux4 in circuit pt_clockmux (0)(5 instances)
+Flattening unmatched subcell ct_mux4 in circuit pt_clockmux (1)(5 instances)
+
+Class pt_clockmux (0):  Merged 14 parallel devices.
+Class pt_clockmux (1):  Merged 14 parallel devices.
+Subcircuit summary:
+Circuit 1: pt_clockmux                     |Circuit 2: pt_clockmux                     
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (75->66)                         |pfet_03v3 (75->66)                         
+nfet_03v3 (75->70)                         |nfet_03v3 (75->70)                         
+diode_nd2ps_03v3 (25)                      |(no matching element)                      
+Number of devices: 161 **Mismatch**        |Number of devices: 136 **Mismatch**        
+Number of nets: 97                         |Number of nets: 97                         
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: pt_clockmux                     |Circuit 2: pt_clockmux                     
+
+---------------------------------------------------------------------------------------
+Net: H2D                                   |Net: H2D                                   
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: WSI                                   |Net: WSI                                   
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: PLLW                                  |Net: PLLW                                  
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: CONV_INT                              |Net: CONV_INT                              
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: HOST_INT                              |Net: HOST_INT                              
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: PS_REF                                |Net: PS_REF                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: SS_INT                                |Net: SS_INT                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: WS_PLL                                |Net: WS_PLL                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: CS_INT                                |Net: CS_INT                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: HS_INT                                |Net: HS_INT                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: PS_AUX                                |Net: PS_AUX                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: SS_REF                                |Net: SS_REF                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: PS_H2D                                |Net: PS_H2D                                
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: SS_WCK                                |Net: SS_WCK                                
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: WS_REF                                |Net: WS_REF                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: CS_REF                                |Net: CS_REF                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: WS_AUX                                |Net: WS_AUX                                
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: CS_AUX                                |Net: CS_AUX                                
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: HS_HF                                 |Net: HS_HF                                 
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: WS_WCK                                |Net: WS_WCK                                
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: CS_HF                                 |Net: CS_HF                                 
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: WCK                                   |Net: WCK                                   
+  pfet_03v3/2 = 2                          |  pfet_03v3/2 = 2                          
+  nfet_03v3/2 = 2                          |  nfet_03v3/2 = 2                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: HF                                    |Net: HF                                    
+  pfet_03v3/2 = 2                          |  pfet_03v3/2 = 2                          
+  nfet_03v3/2 = 2                          |  nfet_03v3/2 = 2                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: REF                                   |Net: REF                                   
+  nfet_03v3/2 = 4                          |  nfet_03v3/2 = 4                          
+  pfet_03v3/2 = 4                          |  pfet_03v3/2 = 4                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: AUX                                   |Net: AUX                                   
+  nfet_03v3/2 = 3                          |  nfet_03v3/2 = 3                          
+  pfet_03v3/2 = 3                          |  pfet_03v3/2 = 3                          
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: VSS                                   |Net: VSS                                   
+  nfet_03v3/4 = 70                         |  nfet_03v3/4 = 70                         
+  nfet_03v3/(1|3) = 35                     |  nfet_03v3/(1|3) = 35                     
+  pfet_03v3/2 = 4                          |  pfet_03v3/2 = 4                          
+  nfet_03v3/2 = 8                          |  nfet_03v3/2 = 8                          
+  diode_nd2ps_03v3/anode = 25              |                                           
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: pt_clockmux                     |Circuit 2: pt_clockmux                     
+
+---------------------------------------------------------------------------------------
+Instance: diode_nd2ps_03v3:0               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:1               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 7                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:2               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:3               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:4               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:5               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:6               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:7               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:8               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:9               |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 5                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:10              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:11              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:12              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:13              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:14              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:15              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:16              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 9                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:17              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:18              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:19              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:20              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:21              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:22              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 5                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:23              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:24              |(no matching instance)                     
+  anode = 142                              |                                           
+  cathode = 3                              |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: pt_clockmux                     |Circuit 2: pt_clockmux                     
+-------------------------------------------|-------------------------------------------
+REF                                        |H2D **Mismatch**                           
+AUX                                        |WSI **Mismatch**                           
+H2D                                        |PLLW **Mismatch**                          
+WSI                                        |CONV_INT **Mismatch**                      
+PLLW                                       |HOST_INT **Mismatch**                      
+CONV_INT                                   |PS_REF **Mismatch**                        
+HOST_INT                                   |SS_INT **Mismatch**                        
+PS_REF                                     |WS_PLL **Mismatch**                        
+SS_INT                                     |CS_INT **Mismatch**                        
+WS_PLL                                     |HS_INT **Mismatch**                        
+CS_INT                                     |PS_AUX **Mismatch**                        
+HS_INT                                     |SS_REF **Mismatch**                        
+PS_AUX                                     |PS_H2D **Mismatch**                        
+SS_REF                                     |SS_WCK **Mismatch**                        
+PS_H2D                                     |WS_REF **Mismatch**                        
+SS_WCK                                     |CS_REF **Mismatch**                        
+WS_REF                                     |WS_AUX **Mismatch**                        
+CS_REF                                     |CS_AUX **Mismatch**                        
+WS_AUX                                     |HS_HF **Mismatch**                         
+CS_AUX                                     |WS_WCK **Mismatch**                        
+HS_HF                                      |CS_HF **Mismatch**                         
+WS_WCK                                     |WCK **Mismatch**                           
+CS_HF                                      |HF **Mismatch**                            
+VSS                                        |REF **Mismatch**                           
+WCK                                        |AUX **Mismatch**                           
+HF                                         |VSS **Mismatch**                           
+WSMP                                       |WSMP                                       
+PREF                                       |PREF                                       
+CONV_CLK                                   |CONV_CLK                                   
+WIRE                                       |WIRE                                       
+HOST_CLK                                   |HOST_CLK                                   
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for pt_clockmux and pt_clockmux altered to match.
+Device classes pt_clockmux and pt_clockmux are equivalent.
+
+Final result: Top level cell failed pin matching.

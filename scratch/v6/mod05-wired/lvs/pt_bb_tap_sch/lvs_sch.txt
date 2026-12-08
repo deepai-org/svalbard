@@ -1,0 +1,235 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
+Circuit 1 cell cap_mim_2f0_m4m5_noshield and Circuit 2 cell cap_mim_2f0_m4m5_noshield are black boxes.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_mim_2f0_m4m5_noshield is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0_m4m5_noshield       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_mim_2f0_m4m5_noshield and cap_mim_2f0_m4m5_noshield are equivalent.
+Flattening unmatched subcell pt_bb_tap__pt_rfrx_nor2 in circuit pt_bb_tap (0)(1 instance)
+Flattening unmatched subcell pt_bb_tap__pt_rfrx_inv in circuit pt_bb_tap (0)(4 instances)
+Flattening unmatched subcell pt_rfrx_inv in circuit pt_bb_tap (1)(4 instances)
+Flattening unmatched subcell pt_rfrx_nor2 in circuit pt_bb_tap (1)(1 instance)
+
+Class pt_bb_tap (0):  Merged 110 parallel devices.
+Class pt_bb_tap (0):  Merged 4 series devices.
+Class pt_bb_tap (1):  Merged 110 parallel devices.
+Class pt_bb_tap (1):  Merged 4 series devices.
+Subcircuit summary:
+Circuit 1: pt_bb_tap                       |Circuit 2: pt_bb_tap                       
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (22->8)                          |pfet_03v3 (22->8)                          
+nfet_03v3 (84->16)                         |nfet_03v3 (84->16)                         
+diode_nd2ps_03v3 (4)                       |(no matching element)                      
+nfet_06v0 (32->4)                          |nfet_06v0 (32->4)                          
+ppolyf_u_1k (9->5)                         |ppolyf_u_1k (9->5)                         
+cap_mim_2f0_m4m5_noshield (4)              |cap_mim_2f0_m4m5_noshield (4)              
+Number of devices: 41 **Mismatch**         |Number of devices: 37 **Mismatch**         
+Number of nets: 27                         |Number of nets: 27                         
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: pt_bb_tap                       |Circuit 2: pt_bb_tap                       
+
+---------------------------------------------------------------------------------------
+Net: island_off                            |Net: in_p                                  
+  diode_nd2ps_03v3/cathode = 1             |  nfet_03v3/2 = 1                          
+  nfet_03v3/2 = 2                          |                                           
+                                           |                                           
+Net: obs_en                                |Net: in_n                                  
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  pfet_03v3/2 = 1                          |                                           
+  diode_nd2ps_03v3/cathode = 1             |                                           
+                                           |                                           
+Net: VSS                                   |Net: VSS                                   
+  nfet_03v3/(1|3) = 14                     |  nfet_03v3/(1|3) = 14                     
+  nfet_03v3/4 = 16                         |  nfet_03v3/4 = 16                         
+  ppolyf_u_1k/3 = 5                        |  ppolyf_u_1k/3 = 5                        
+  nfet_06v0/4 = 4                          |  nfet_06v0/4 = 4                          
+  diode_nd2ps_03v3/anode = 4               |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: sf_n                                  |Net: sf_n                                  
+  nfet_03v3/(1|3) = 4                      |  nfet_03v3/(1|3) = 4                      
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: sf_p                                  |Net: sf_p                                  
+  nfet_03v3/(1|3) = 4                      |  nfet_03v3/(1|3) = 4                      
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: dr_n                                  |Net: dr_n                                  
+  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 1                      
+  pfet_03v3/(1|3) = 1                      |  pfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: in_n                                  |Net: dr_p                                  
+  nfet_03v3/2 = 1                          |  pfet_03v3/(1|3) = 1                      
+  diode_nd2ps_03v3/cathode = 1             |  nfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: a_15010_26096#                        |Net: island_off                            
+  pfet_03v3/(1|3) = 1                      |  nfet_03v3/2 = 2                          
+  nfet_03v3/(1|3) = 1                      |                                           
+                                           |                                           
+Net: in_p                                  |Net: obs_en                                
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  diode_nd2ps_03v3/cathode = 1             |  pfet_03v3/2 = 1                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: VDD                                   |Net: VDD                                   
+  pfet_03v3/(1|3) = 7                      |  pfet_03v3/(1|3) = 7                      
+  pfet_03v3/4 = 8                          |  pfet_03v3/4 = 8                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: obs_enb                               |Net: obs_enb                               
+  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 1                      
+  pfet_03v3/(1|3) = 1                      |  pfet_03v3/(1|3) = 1                      
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: pt_bb_tap                       |Circuit 2: pt_bb_tap                       
+
+---------------------------------------------------------------------------------------
+Instance: diode_nd2ps_03v3:0               |(no matching instance)                     
+  anode = 43                               |                                           
+  cathode = 2                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:2               |(no matching instance)                     
+  anode = 43                               |                                           
+  cathode = 2                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:1               |(no matching instance)                     
+  anode = 43                               |                                           
+  cathode = 3                              |                                           
+                                           |                                           
+Instance: diode_nd2ps_03v3:3               |(no matching instance)                     
+  anode = 43                               |                                           
+  cathode = 3                              |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: nfet_03v3:101                    |Instance: nfet_03v3:MN78                   
+  (1,3) = (43,5)                           |  (1,3) = (39,5)                           
+  2 = 3                                    |  2 = 2                                    
+  4 = 43                                   |  4 = 39                                   
+                                           |                                           
+Instance: nfet_03v3:82                     |Instance: nfet_03v3:MN40                   
+  (1,3) = (43,5)                           |  (1,3) = (39,5)                           
+  2 = 3                                    |  2 = 2                                    
+  4 = 43                                   |  4 = 39                                   
+                                           |                                           
+Instance: nfet_03v3:5                      |Instance: nfet_03v3:MN41                   
+  (1,3) = (5,2)                            |  (1,3) = (5,2)                            
+  2 = 2                                    |  2 = 1                                    
+  4 = 43                                   |  4 = 39                                   
+                                           |                                           
+Instance: nfet_03v3:0                      |Instance: nfet_03v3:MN3                    
+  (1,3) = (5,2)                            |  (1,3) = (5,2)                            
+  2 = 2                                    |  2 = 1                                    
+  4 = 43                                   |  4 = 39                                   
+                                           |                                           
+Instance: pt_bb_tap__pt_rfrx_inv:XX1/nfet_ |Instance: pt_rfrx_inv:X1/nfet_03v3:MN1     
+  (1,3) = (43,4)                           |  (1,3) = (39,4)                           
+  2 = 3                                    |  2 = 2                                    
+  4 = 43                                   |  4 = 39                                   
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: pt_bb_tap__pt_rfrx_inv:XX1/pfet_ |Instance: pt_rfrx_inv:X1/pfet_03v3:MP1     
+  (1,3) = (15,4)                           |  (1,3) = (15,4)                           
+  2 = 3                                    |  2 = 2                                    
+  4 = 15                                   |  4 = 15                                   
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: pt_bb_tap                       |Circuit 2: pt_bb_tap                       
+-------------------------------------------|-------------------------------------------
+VSS                                        |in_p **Mismatch**                          
+obs_en                                     |in_n **Mismatch**                          
+island_off                                 |VSS **Mismatch**                           
+inj_p                                      |inj_p                                      
+inj_n                                      |inj_n                                      
+ibias                                      |ibias                                      
+atb_nbias                                  |atb_nbias                                  
+in_p                                       |(no pin, node is dr_n)                     
+in_n                                       |(no pin, node is dr_p)                     
+VDD                                        |VDD                                        
+inj_en                                     |inj_en                                     
+pad_n                                      |pad_n                                      
+pad_p                                      |pad_p                                      
+(no pin, node is dr_n)                     |obs_en                                     
+(no pin, node is dr_n)                     |island_off                                 
+---------------------------------------------------------------------------------------
+Cell pin lists for pt_bb_tap and pt_bb_tap altered to match.
+Device classes pt_bb_tap and pt_bb_tap are equivalent.
+
+Final result: Top level cell failed pin matching.

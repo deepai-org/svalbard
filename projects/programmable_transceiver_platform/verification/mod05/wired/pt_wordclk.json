@@ -1,0 +1,15 @@
+{
+ "block": "pt_wordclk",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/wordclk.gds",
+ "gds_sha256": "12a77fa491fd7552596d0c23f66a5f1347b882ef68354d2e8babfcc94b42b98b",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs wordclk.ext.spice, named by the evidence)",
+  "sim": "projects/programmable_transceiver_platform/analog/timing/generated/wordclk-evidence.json"
+ },
+ "note": "",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

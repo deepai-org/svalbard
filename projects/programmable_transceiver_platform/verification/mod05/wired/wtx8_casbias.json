@@ -1,0 +1,15 @@
+{
+ "block": "wtx8_casbias",
+ "gds": "projects/programmable_transceiver_platform/analog/wired_tx/generated/wtx8_casbias.gds",
+ "gds_sha256": "23d2817648e8f2998b5c952df996ab58279bb5185bfd4c4736e2473caa0ed2bf",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/wired_tx/generated/wtx8_casbias-record.json (main 0, antenna 0)",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match vs wtx8_casbias.ext.spice, 53 devices)",
+  "sim": "scratch/v6/mod05-wired/bench/atb_casbias/casbias.log"
+ },
+ "note": "CB_EN=1: CASCODE 2.92 V, 434 uA; CB_EN=0: CASCODE 3.30 V (off), 3 nA.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

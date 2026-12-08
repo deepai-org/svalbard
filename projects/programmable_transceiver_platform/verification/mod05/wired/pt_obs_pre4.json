@@ -1,0 +1,15 @@
+{
+ "block": "pt_obs_pre4",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/obs_pre4.gds",
+ "gds_sha256": "b4bd98f448b3e2e9d2484c321690626e116b3b816c72ecda99cb5f554e3fb884",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl (clean)",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs obs_pre4.ext.spice)",
+  "sim": "scratch/v6/mod05-wired/bench/obs_pre4/"
+ },
+ "note": "tt 27 C: 500 MHz in -> 8.0 ns out period (/4), full rail; EN=0 -> no edges.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,15 @@
+* NGSPICE file created from iso_clamp_x4.ext - technology: gf180mcuD
+
+.subckt iso_clamp_x4 A ISO Y VDD VSS
+X0 VDD YN Y VDD pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=0.28u
+X1 VSS YN Y VSS nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X2 VDD ISO ISON VDD pfet_03v3 ad=0.66p pd=3.88u as=0.66p ps=3.88u w=1.5u l=0.28u
+X3 VSS ISO ISON VSS nfet_03v3 ad=0.33p pd=2.38u as=0.33p ps=2.38u w=0.75u l=0.28u
+X4 VSS A a_1548_300# VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X5 VDD ISON YN VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X6 VDD A YN VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X7 Y YN VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X8 a_1548_300# ISON YN VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X9 Y YN VDD VDD pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=0.28u
+.ends
+

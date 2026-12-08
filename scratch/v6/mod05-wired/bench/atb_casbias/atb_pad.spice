@@ -1,0 +1,21 @@
+* atb_pad alive bench on atb_pad.pex.spice (read-back LVS of the shipped GDS matches it uniquely)
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.include atb_pad.pex.spice
+.temp 27
+VDD vdd 0 3.3
+VN nsrc 0 1.2
+RN nsrc node 1k
+RB bus 0 100k
+VSEL sel 0 3.3
+X1 node bus sel vdd 0 atb_pad_pex
+.control
+op
+echo SEL1 bus=$&v(bus) node=$&v(node)
+alter VSEL dc=0
+op
+echo SEL0 bus=$&v(bus) node=$&v(node)
+.endc
+.end

@@ -1,0 +1,44 @@
+* NGSPICE file created from atb_pad.ext - technology: gf180mcuD
+
+.subckt atb_pad PAD BUS SEL VDD VSS
+X0 VSS OVP OVPB VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X1 a_6640_14700# TGON GP VSS nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X2 PAD_INT TGON BUS VSS nfet_06v0 ad=2.4p pd=8.6u as=2.4p ps=8.6u w=8u l=0.7u
+X3 VSS SEL SHON VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X4 VMAX OVPB GP VMAX pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.6u
+X5 VSS VSS PAD_INT VSS nfet_06v0 ad=2.4p pd=8.6u as=3.84p ps=16.96u w=8u l=0.7u
+X6 VDD SEL a_644_8616# VDD pfet_03v3 ad=0.3696p pd=2.56u as=0.3696p ps=2.56u w=0.84u l=2u
+X7 a_6182_8500# a_1958_8616# SHON VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X8 VDD a_1958_8616# a_3272_8600# VDD pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X9 PAD_INT TGON BUS VSS nfet_06v0 ad=3.84p pd=16.96u as=2.4p ps=8.6u w=8u l=0.7u
+X10 VSS SEL a_644_8616# VSS nfet_03v3 ad=0.1848p pd=1.72u as=0.1848p ps=1.72u w=0.42u l=2u
+X11 PAD PAD_INT VSS ppolyf_u r_width=4u r_length=2u
+X12 VSS SHON BUS VSS nfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=0.7u
+X13 VDD PAD_INT VMAX VMAX pfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=0.6u
+X14 PAD_INT GP BUS VMAX pfet_06v0 ad=3.6p pd=12.6u as=3.6p ps=12.6u w=12u l=0.6u
+X15 VDD a_3272_8600# TGON VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+D0 VSS SEL diode_nd2ps_03v3 pj=14u area=12.25p
+X16 VDD SEL a_6182_8500# VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X17 a_8280_500# SEL a_3272_8600# VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X18 BUS TGON PAD_INT VSS nfet_06v0 ad=2.4p pd=8.6u as=3.84p ps=16.96u w=8u l=0.7u
+X19 VDD SEL a_3272_8600# VDD pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X20 VSS a_644_8616# a_1958_8616# VSS nfet_03v3 ad=0.1848p pd=1.72u as=0.1848p ps=1.72u w=0.42u l=2u
+X21 BUS TGON PAD_INT VSS nfet_06v0 ad=2.4p pd=8.6u as=2.4p ps=8.6u w=8u l=0.7u
+X22 VMAX OVP OVPB VMAX pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.6u
+X23 BUS GP PAD_INT VMAX pfet_06v0 ad=3.6p pd=12.6u as=5.76p ps=24.96u w=12u l=0.6u
+X24 PAD_INT VDD VMAX VMAX pfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=0.6u
+X25 VSS a_1958_8616# SHON VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X26 VSS a_1958_8616# a_8280_500# VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X27 VSS OVPB a_6640_14700# VSS nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X28 PAD_INT GP BUS VMAX pfet_06v0 ad=3.6p pd=12.6u as=3.6p ps=12.6u w=12u l=0.6u
+X29 VSS VDD SEL VSS nfet_03v3 ad=0.1848p pd=1.72u as=0.1848p ps=1.72u w=0.42u l=20u
+X30 BUS GP PAD_INT VMAX pfet_06v0 ad=5.76p pd=24.96u as=3.6p ps=12.6u w=12u l=0.6u
+X31 VSS a_3272_8600# TGON VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X32 PAD_INT VSS VSS VSS nfet_06v0 ad=3.84p pd=16.96u as=2.4p ps=8.6u w=8u l=0.7u
+X33 VMAX TGON GP VMAX pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.6u
+X34 BUS GP PAD_INT VMAX pfet_06v0 ad=3.6p pd=12.6u as=3.6p ps=12.6u w=12u l=0.6u
+X35 VSS VDD OVP VSS nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=10u
+X36 VDD a_644_8616# a_1958_8616# VDD pfet_03v3 ad=0.3696p pd=2.56u as=0.3696p ps=2.56u w=0.84u l=2u
+X37 PAD_INT VDD OVP VMAX pfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=0.6u
+.ends
+

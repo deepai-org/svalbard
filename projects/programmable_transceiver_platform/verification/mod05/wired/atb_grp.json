@@ -1,0 +1,15 @@
+{
+ "block": "atb_grp",
+ "gds": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/atb_grp.gds",
+ "gds_sha256": "b3bced7a61cf6d88a8bb395590a6330b16c1bcd5c89e20022dca556e6da06067",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/batch.txt (main 0, antenna 0)",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match vs views/pex/atb_grp)",
+  "sim": "scratch/v6/mod05-wired/bench/atb_casbias/atb_grp.log"
+ },
+ "note": "SEL=1: BUS 1.18 V from NODE 1.2 V via 1k/100k; SEL=0: BUS 0.4 uV.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

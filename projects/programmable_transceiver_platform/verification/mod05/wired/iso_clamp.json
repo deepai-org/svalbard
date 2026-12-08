@@ -1,0 +1,15 @@
+{
+ "block": "iso_clamp",
+ "gds": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/iso_clamp.gds",
+ "gds_sha256": "0bdd7231e1bb50944383a27f90aed8deecb00de75a0232199f1e3242c1f6cadc",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/iso_clamp-kldrc.json",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match vs iso-family/iso_clamp.pex.spice)",
+  "sim": "projects/programmable_transceiver_platform/analog/island_support/generated/iso-family/iso-sims.json"
+ },
+ "note": "iso-sims (delay/hold/LO load) on the pex the shipped GDS matches.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

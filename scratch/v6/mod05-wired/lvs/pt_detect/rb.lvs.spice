@@ -1,0 +1,445 @@
+* NGSPICE file created from pt_detect.ext - technology: gf180mcuD
+
+.subckt pt_detect VDD_WIRE_SW VSS IBIAS det_en det_clk RX_P RX_N TX_P TX_N det_thr0
++ det_thr1 det_se0 det_se1 det_src_tx det_inject DIFF_POS DIFF_NEG SE_P SE_N atb_det_vref
+X0 VT2 VT1 VSS ppolyf_u_1k r_width=1u r_length=2.45u
+X1 csp_ckn det_clk VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X2 csp_ckn det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X3 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X4 TXDS1_P TXDS2_P TXDS1_P TXDS2_P pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X5 sg3 sg3_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X6 inj_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=10.56p pd=48.88u as=10.56p ps=48.88u w=24u l=1u
+X7 sg1_b_s0 det_se0 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X8 cdn_1pa cdn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X9 cdn_3ob cdn_2oa VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X10 LS_P_VCMS_r7 LS_P_VCMS_r8 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X11 cdn_2oa cdn_3ob VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X12 VT3 VT3_VT2_r0 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X13 TX_P_TXS_P_r2 TX_P_TXS_P_r3 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X14 VDD_WIRE_SW VSE VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=0.29084n ps=1.40736m w=20u l=5u
+X15 LS_N_VCMS_r4 LS_N_VCMS_r5 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X16 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X17 cdp_x cdp_ckn VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X18 TXDS2_N TXDS3_N TXDS2_N TXDS3_N pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X19 TXS_P tx DP_P VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
+X20 VB3 tg3_b VREFN VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X21 VB2 tg2_b VREFN VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X22 sg2_b e0b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X23 TXDF5_P VSS TXDF5_P VSS pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X24 TXDF0_P TXDF1_P TXDF0_P TXDF1_P pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+D0 VSS enb diode_nd2ps_03v3 pj=2.76u area=0.4761p
+X25 cdn_3ob cdn_2oa cdn_4pb VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X26 cdn_2oa cdn_3ob cdn_1pa VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X27 cdp_q cdp_qb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X28 cdp_ckn_s0 det_clk VSS VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+D1 VSS det_src_tx diode_nd2ps_03v3 pj=2.4u area=0.36p
+X29 atb_det_vref_lad_bot_r0 lad_bot VSS ppolyf_u_1k r_width=2u r_length=5u
+X30 cdp_3ob cdp_2oa cdp_4pb VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+D2 VSS enb diode_nd2ps_03v3 pj=2.64u area=0.4356p
+X31 B1 atb_det_vref VSS ppolyf_u_1k r_width=2u r_length=1.25u
+X32 TXDF3_P TXDF4_P TXDF3_P TXDF4_P pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X33 cdp_3ob cdp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X34 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X35 oa1 oa1 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X36 tx_b det_src_tx VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X37 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X38 cdn_x cdn_ckn VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X39 va_VSS_r2 va_VSS_r3 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X40 DIFF_POS enb DIFF_POS_s0 VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X41 cdp_4pb LS_N cdp_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X42 B3_S0_r0 S0 VSS ppolyf_u_1k r_width=2u r_length=3.7u
+X43 im og va VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X44 VB1 tg1_b VREFN VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X45 VCMM tg0 VREFN VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X46 VT3 tg3 VTHP VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X47 VT2 tg2 VTHP VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X48 VT1 tg1 VTHP VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X49 cdn_4pb VTHP cdn_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X50 cdn_1pa VREFN cdn_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X51 cdn_4pb LS_P cdn_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X52 TX_N_TXS_N_r2 TX_N_TXS_N_r3 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X53 LS_N_VCMS_r1 LS_N_VCMS_r2 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X54 TXDF5_N VSS TXDF5_N VSS pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X55 LS_P_VCMS_r13 LS_P_VCMS_r14 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X56 va_VSS_r4 va_VSS_r5 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X57 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X58 sg0 sg0_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X59 B3 sg1_b VSE VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X60 RX_N ln_b DP_N VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X61 VB2_VB3_r1 VB2_VB3_r2 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X62 TXDF0_N TXDF1_N TXDF0_N TXDF1_N pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X63 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X64 TXS_P TXDS0_P TXS_P TXDS0_P pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X65 sg2_b_s0 e0b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X66 TXDF1_N TXDF2_N TXDF1_N TXDF2_N pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X67 bt dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X68 lad_bot enq VSS VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
+X69 og enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X70 VT3_VT2_r2 VT2 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X71 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X72 cdn_ckn det_en cdn_ckn_s0 VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X73 cdn_ckn_s0 det_clk VSS VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X74 sg3_b det_se0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X75 tg3_b det_thr0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X76 tg2_b t0b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X77 lad_top_S2_r2 S2 VSS ppolyf_u_1k r_width=2u r_length=6.5u
+X78 TXDF4_P TXDF5_P TXDF4_P TXDF5_P pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X79 TXF_P TXDF0_P TXF_P TXDF0_P pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X80 VCMM VCMM bt VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X81 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X82 cdn_ckn det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X83 cdn_ckn det_clk VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X84 inm inm VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X85 TXDS5_P VSS TXDS5_P VSS pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X86 atb_det_vref atb_det_vref_lad_bot_r0 VSS ppolyf_u_1k r_width=2u r_length=5u
+X87 TXS_N VSS VSS VSS nfet_06v0 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.7u
+X88 cdp_1pa cdp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X89 t0b det_thr0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X90 VSS VCMM VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0.10032n ps=0.54312m w=10u l=4u
+X91 ot dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X92 t0b det_thr0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X93 cdp_ckn det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X94 dpb enq VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X95 VB1 tg1 VREFN VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X96 enb det_en VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X97 TXDF2_P TXDF3_P TXDF2_P TXDF3_P pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X98 SE_N csn_qb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X99 SE_N enb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X100 ln ln_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X101 RX_P ln DP_P VSS nfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+X102 TXDF4_N TXDF5_N TXDF4_N TXDF5_N pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X103 cdp_qb cdp_q VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X104 cdp_4pb cdp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X105 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X106 csn_1pa DP_N csn_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X107 LS_N_VCMS_r14 VCMS VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X108 tg0 tg0_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X109 LS_P_VCMS_r5 LS_P_VCMS_r6 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X110 TXDF5_P VSS TXDF5_P VSS pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X111 SE_N enb SE_N_s0 VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X112 ln_b det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+D3 VSS enb diode_nd2ps_03v3 pj=2.4u area=0.36p
+X113 lad_top enb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.28u
+X114 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X115 tg3 tg3_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X116 tg2 tg2_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X117 tg1_b t1b tg1_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X118 tg1 tg1_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X119 DP_P enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X120 B3 B3_S0_r0 VSS ppolyf_u_1k r_width=2u r_length=3.7u
+X121 tg0_b t1b tg0_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X122 TX_P_TXF_P_r0 TXF_P VSS ppolyf_u_1k r_width=2u r_length=6u
+X123 LS_P_VCMS_r2 LS_P_VCMS_r3 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X124 VB2_VB3_r0 VB2_VB3_r1 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X125 TX_N TX_N_TXS_N_r0 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X126 inj inj_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+D4 VSS det_se0 diode_nd2ps_03v3 pj=5.64u area=1.9881p
+X127 LS_N_VCMS_r9 LS_N_VCMS_r10 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X128 LS_N LS_N_VCMS_r0 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X129 S1 sg2_b VSE VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X130 dnb enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X131 sg0_b e1b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X132 sg1 sg1_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X133 LS_N_VCMS_r10 LS_N_VCMS_r11 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X134 dnb enq IBIAS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X135 TXF_N TXDF0_N TXF_N TXDF0_N pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X136 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X137 csn_qb csn_q VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X138 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X139 enb det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X140 tx_b det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X141 csn_qb csn_3ob VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X142 t1b det_thr1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X143 VB3 inm VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X144 TXDS2_P TXDS3_P TXDS2_P TXDS3_P pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X145 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X146 tg3_b_s0 det_thr0 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X147 tg2_b_s0 t0b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X148 sg1_b e1b sg1_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X149 TX_P_TXS_P_r5 TXS_P VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X150 inj_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=10.56p pd=48.88u as=10.56p ps=48.88u w=24u l=1u
+X151 LS_P_VCMS_r8 LS_P_VCMS_r9 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X152 VT3_VT2_r0 VT3_VT2_r1 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X153 csn_qb csn_q csn_qb_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X154 LS_N_VCMS_r5 LS_N_VCMS_r6 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X155 csn_qb_s0 csn_3ob VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X156 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X157 TX_N_TXS_N_r3 TX_N_TXS_N_r4 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X158 TXDS3_N TXDS4_N TXDS3_N TXDS4_N pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X159 enq enb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X160 im im VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X161 sg2_b det_se1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X162 sg3 sg3_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X163 VCMM tg0_b VTHP VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X164 TX_N_TXS_N_r1 TX_N_TXS_N_r2 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X165 SE_N_s0 csn_qb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X166 TXDF0_P TXDF1_P TXDF0_P TXDF1_P pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X167 ln ln_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X168 SE_P enb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X169 SE_P csp_qb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X170 cdp_2oa cdp_3ob VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X171 cdp_ckn det_en cdp_ckn_s0 VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X172 sg3_b det_se1 sg3_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X173 TXDF1_P TXDF2_P TXDF1_P TXDF2_P pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X174 csp_1pa DP_P csp_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X175 VB2_VB3_r2 VB3 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X176 inj_b det_inject inj_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X177 inj_b_s0 det_en VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X178 SE_P enb SE_P_s0 VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X179 cdp_qb_s0 cdp_3ob VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X180 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X181 TXS_N TXDS0_N TXS_N TXDS0_N pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X182 t1b det_thr1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X183 srcb det_src_tx VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X184 TXDF3_P TXDF4_P TXDF3_P TXDF4_P pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X185 inj_b det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X186 inj_b det_inject VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X187 dpb dnb VSS VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X188 tx tx_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X189 dnb dnb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X190 ln_b_s0 det_en VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X191 csn_q csn_2oa VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X192 csn_q csn_qb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X193 va va_VSS_r0 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X194 og va ot VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X195 TXDF3_N TXDF4_N TXDF3_N TXDF4_N pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X196 csn_3ob csn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X197 e1b det_se1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X198 DIFF_POS cdp_qb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X199 tg1_b t1b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X200 LS_N_VCMS_r12 LS_N_VCMS_r13 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X201 tg0_b t1b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X202 TX_P_TXS_P_r1 TX_P_TXS_P_r2 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X203 enq enb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X204 S1 B3 VSS ppolyf_u_1k r_width=2u r_length=4.6u
+X205 B2 B1 VSS ppolyf_u_1k r_width=2u r_length=1.25u
+X206 dpb dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X207 e0b det_se0 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X208 csn_q_s0 csn_2oa VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X209 csn_q csn_qb csn_q_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X210 TXF_N VSS VSS VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
+X211 TXDF5_N VSS TXDF5_N VSS pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X212 cdp_q_s0 cdp_2oa VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X213 csp_qb csp_q VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+D5 VSS det_se0 diode_nd2ps_03v3 pj=2.4u area=0.36p
+X214 cdp_1pa VREFN cdp_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X215 csp_qb csp_3ob VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X216 sg0_b_s0 e0b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X217 LS_P_VCMS_r10 LS_P_VCMS_r11 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X218 LS_P_VCMS_r0 LS_P_VCMS_r1 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X219 LS_N_VCMS_r7 LS_N_VCMS_r8 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X220 tx_b_s0 det_en VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X221 VCMM bd VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X222 va_VSS_r5 va_VSS_r6 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X223 TXDS3_P TXDS4_P TXDS3_P TXDS4_P pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X224 cdp_qb cdp_3ob VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X225 csp_qb csp_q csp_qb_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X226 VT3 im VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X227 csp_qb_s0 csp_3ob VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+D6 VSS enb diode_nd2ps_03v3 pj=2.4u area=0.36p
+X228 S2 sg3_b VSE VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X229 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+D7 VSS enb diode_nd2ps_03v3 pj=3.2u area=0.64p
+X230 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X231 sg1_b e1b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X232 sg2 sg2_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X233 VCMM tg0_b VREFN VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X234 VT2 tg2_b VTHP VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X235 VT1 tg1_b VTHP VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X236 LS_P_VCMS_r4 LS_P_VCMS_r5 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X237 VCMM VB1 VSS ppolyf_u_1k r_width=1u r_length=2.45u
+X238 TXDF1_N TXDF2_N TXDF1_N TXDF2_N pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X239 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X240 SE_P_s0 csp_qb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X241 lad_top_S2_r0 lad_top_S2_r1 VSS ppolyf_u_1k r_width=2u r_length=6.5u
+X242 TXDS0_P TXDS1_P TXDS0_P TXDS1_P pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X243 csn_4pb csn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X244 csn_2oa csn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X245 csn_2oa csn_3ob VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X246 csn_3ob csn_2oa VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X247 csn_1pa csn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X248 VB3 tg3 VREFN VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X249 VB2 tg2 VREFN VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X250 TX_N_TXF_N_r0 TXF_N VSS ppolyf_u_1k r_width=2u r_length=6u
+X251 sg2_b det_se1 sg2_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X252 VB1 VB2 VSS ppolyf_u_1k r_width=1u r_length=2.45u
+X253 TXDF2_N TXDF3_N TXDF2_N TXDF3_N pfet_06v0 ad=8.8p pd=40.88u as=35.2p ps=0.16352m w=20u l=0.7u
+X254 bd VCMS bt VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X255 sg0_b e1b sg0_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X256 LS_N_VCMS_r3 LS_N_VCMS_r4 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X257 TX_P_TXS_P_r0 TX_P_TXS_P_r1 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X258 e0b det_se0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X259 TXS_P VSS VSS VSS nfet_06v0 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.7u
+X260 TXDS1_N TXDS2_N TXDS1_N TXDS2_N pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X261 sg3_b det_se1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X262 VDD_WIRE_SW VTHP VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=5u
+X263 TXDF4_P TXDF5_P TXDF4_P TXDF5_P pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X264 TXF_P TXDF0_P TXF_P TXDF0_P pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+D8 VSS enq diode_nd2ps_03v3 pj=3.4u area=0.7225p
+X265 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X266 TXF_P VSS VSS VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
+X267 cdp_q cdp_2oa VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X268 TXS_N tx DP_N VSS nfet_06v0 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.7u
+X269 TXDS5_N VSS TXDS5_N VSS pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X270 csp_q csp_qb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X271 csp_q csp_2oa VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X272 csp_3ob csp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X273 e1b det_se1 VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X274 lad_top_S2_r1 lad_top_S2_r2 VSS ppolyf_u_1k r_width=2u r_length=6.5u
+X275 oa1 atb_det_vref ot VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X276 VDD_WIRE_SW VREFN VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=5u
+X277 cdp_2oa cdp_3ob cdp_1pa VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X278 TX_P_TXS_P_r4 TX_P_TXS_P_r5 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X279 csp_q csp_qb csp_q_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X280 csp_q_s0 csp_2oa VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X281 lad_top lad_top_S2_r0 VSS ppolyf_u_1k r_width=2u r_length=6.5u
+X282 VCMM tg0 VTHP VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X283 inm enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X284 TXDF2_P TXDF3_P TXDF2_P TXDF3_P pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+D9 VSS det_thr1 diode_nd2ps_03v3 pj=5.6u area=1.96p
+D10 VSS det_thr1 diode_nd2ps_03v3 pj=2.4u area=0.36p
+X285 DIFF_NEG enb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X286 DIFF_NEG cdn_qb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X287 TXDF4_N TXDF5_N TXDF4_N TXDF5_N pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X288 cdn_qb cdn_q VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X289 cdp_2oa cdp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X290 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X291 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X292 og oa1 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X293 TXF_P inj inj_P VSS nfet_06v0 ad=17.6p pd=80.88u as=17.6p ps=80.88u w=40u l=0.7u
+X294 LS_P_VCMS_r6 LS_P_VCMS_r7 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X295 csn_x csn_ckn VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X296 cdn_1pa LS_N cdn_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X297 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X298 RX_P ln_b DP_P VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X299 ln_b srcb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X300 DIFF_NEG enb DIFF_NEG_s0 VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X301 DIFF_NEG_s0 cdn_qb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X302 va_VSS_r1 va_VSS_r2 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X303 DIFF_POS_s0 cdp_qb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X304 TXF_N inj inj_N VSS nfet_06v0 ad=17.6p pd=80.88u as=17.6p ps=80.88u w=40u l=0.7u
+X305 csn_2oa csn_3ob csn_1pa VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X306 csn_3ob csn_2oa csn_4pb VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X307 csn_4pb VSE csn_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X308 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X309 S0 sg0_b VSE VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X310 B3 sg1 VSE VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X311 sg3_b_s0 det_se0 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X312 RX_N ln DP_N VSS nfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+X313 sg0 sg0_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X314 csp_2oa csp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X315 csp_4pb csp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X316 csp_3ob csp_2oa VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X317 TX_N_TXS_N_r5 TXS_N VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X318 csp_1pa csp_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X319 csp_2oa csp_3ob VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X320 LS_P_VCMS_r3 LS_P_VCMS_r4 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X321 VT1 VCMM VSS ppolyf_u_1k r_width=1u r_length=2.45u
+X322 LS_N_VCMS_r0 LS_N_VCMS_r1 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X323 LS_P_VCMS_r12 LS_P_VCMS_r13 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X324 TXDF2_N TXDF3_N TXDF2_N TXDF3_N pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X325 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X326 tg3 tg3_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X327 tg2 tg2_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X328 tg1 tg1_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X329 LS_N_VCMS_r11 LS_N_VCMS_r12 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X330 tg1_b det_thr0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X331 tg0_b t0b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X332 TXDF0_N TXDF1_N TXDF0_N TXDF1_N pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X333 TX_P TX_P_TXS_P_r0 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X334 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X335 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X336 TX_N TX_N_TXF_N_r0 VSS ppolyf_u_1k r_width=2u r_length=6u
+X337 cdn_q cdn_qb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X338 cdn_q cdn_2oa VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X339 S2 S2_S1_r0 VSS ppolyf_u_1k r_width=2u r_length=6u
+X340 tg3_b det_thr1 tg3_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X341 tg2_b det_thr1 tg2_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X342 sg2 sg2_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X343 S2 sg3 VSE VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+D11 VSS det_thr0 diode_nd2ps_03v3 pj=6.12u area=2.3409p
+X344 csn_ckn_s0 det_clk VSS VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X345 csn_ckn det_en csn_ckn_s0 VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X346 LS_P LS_P_VCMS_r0 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X347 LS_P_VCMS_r9 LS_P_VCMS_r10 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X348 VT3_VT2_r1 VT3_VT2_r2 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X349 LS_P dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X350 LS_N_VCMS_r6 LS_N_VCMS_r7 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X351 VSS og VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=0 ps=0 w=4u l=4u
+X352 cdn_qb cdn_3ob VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X353 TXDS4_N TXDS5_N TXDS4_N TXDS5_N pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X354 cdn_qb cdn_q cdn_qb_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X355 cdn_qb_s0 cdn_3ob VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X356 sg1_b det_se0 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X357 csn_ckn det_clk VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X358 csn_ckn det_en VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X359 TXDF1_P TXDF2_P TXDF1_P TXDF2_P pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+D12 VSS det_se1 diode_nd2ps_03v3 pj=2.4u area=0.36p
+X360 TX_P_TXS_P_r3 TX_P_TXS_P_r4 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X361 TXDS4_P TXDS5_P TXDS4_P TXDS5_P pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X362 TX_N_TXS_N_r0 TX_N_TXS_N_r1 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X363 cdp_1pa LS_P cdp_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X364 cdp_3ob cdp_2oa VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X365 bd bd VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X366 im enq VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X367 csp_x csp_ckn VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=7.04p pd=32.88u as=7.04p ps=32.88u w=16u l=0.28u
+X368 va_VSS_r3 va_VSS_r4 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X369 DP_N enb VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X370 inm im VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X371 cdp_qb cdp_q cdp_qb_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X372 cdp_ckn det_clk VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X373 TXDS0_N TXDS1_N TXDS0_N TXDS1_N pfet_06v0 ad=4.4p pd=20.88u as=8.8p ps=41.76u w=10u l=0.7u
+X374 S0 sg0 VSE VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X375 tg0 tg0_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X376 VT3 tg3_b VTHP VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X377 csp_2oa csp_3ob csp_1pa VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X378 csp_3ob csp_2oa csp_4pb VDD_WIRE_SW pfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X379 csp_4pb VSE csp_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X380 LS_N_VCMS_r2 LS_N_VCMS_r3 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X381 ln_b srcb ln_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X382 LS_P_VCMS_r14 VCMS VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X383 va_VSS_r0 va_VSS_r1 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X384 TXF_P VSS VSS VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
+X385 TXDF3_N TXDF4_N TXDF3_N TXDF4_N pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+X386 DIFF_POS enb VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X387 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X388 TX_N_TXS_N_r4 TX_N_TXS_N_r5 VSS ppolyf_u_1k r_width=2u r_length=5.71u
+X389 cdn_3ob cdn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X390 cdn_2oa cdn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X391 LS_N_VCMS_r13 LS_N_VCMS_r14 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X392 cdn_4pb cdn_ckn VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X393 srcb det_src_tx VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X394 tx tx_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+D13 VSS det_se1 diode_nd2ps_03v3 pj=5.64u area=1.9881p
+D14 VSS det_src_tx diode_nd2ps_03v3 pj=4.4u area=1.21p
+X395 TXF_N VSS VSS VSS nfet_06v0 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.7u
+X396 cdp_q cdp_qb cdp_q_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X397 cdp_4pb VTHP cdp_x VDD_WIRE_SW pfet_03v3 ad=5.28p pd=24.88u as=5.28p ps=24.88u w=12u l=0.28u
+X398 cdn_q cdn_qb cdn_q_s0 VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X399 cdn_q_s0 cdn_2oa VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X400 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X401 sg1 sg1_b VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X402 S1 sg2 VSE VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X403 tg1_b_s0 det_thr0 VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X404 tg0_b_s0 t0b VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X405 LS_P_VCMS_r11 LS_P_VCMS_r12 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X406 LS_P_VCMS_r1 LS_P_VCMS_r2 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X407 VB2 VB2_VB3_r0 VSS ppolyf_u_1k r_width=1u r_length=4.98u
+X408 S2_S1_r0 S1 VSS ppolyf_u_1k r_width=2u r_length=6u
+X409 LS_N dpb VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1u
+X410 LS_N_VCMS_r8 LS_N_VCMS_r9 VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X411 S0 B2 VSS ppolyf_u_1k r_width=2u r_length=3.5u
+X412 tx_b det_src_tx tx_b_s0 VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X413 csp_ckn_s0 det_clk VSS VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X414 csp_ckn det_en csp_ckn_s0 VSS nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
+X415 va_VSS_r6 VSS VSS ppolyf_u_1k r_width=1u r_length=6.25u
+X416 TX_P TX_P_TXF_P_r0 VSS ppolyf_u_1k r_width=2u r_length=6u
+X417 VSS DP_N LS_N LS_N pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X418 tg3_b det_thr1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X419 tg2_b det_thr1 VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X420 VSS DP_P LS_P LS_P pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.5u
+X421 sg0_b e0b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X422 inj inj_b VDD_WIRE_SW VDD_WIRE_SW pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X423 TXF_N TXDF0_N TXF_N TXDF0_N pfet_06v0 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.7u
+.ends
+

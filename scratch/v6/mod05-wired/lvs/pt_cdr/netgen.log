@@ -1,0 +1,136 @@
+Netgen 1.5.323 compiled on Mon Jul 27 09:06:03 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file rb.lvs.spice for rb.lvs.spice pt_cdr
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit ppolyf_u_1k
+Creating placeholder cell definition.
+Reading netlist file ref.spice for ref.spice pt_cdr
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit ppolyf_u_1k
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+Model ppolyf_u_1k pin 1 == 2
+No property par1 found for device ppolyf_u_1k
+No property pm found for device ppolyf_u_1k
+No property par found for device ppolyf_u_1k
+No property r found for device ppolyf_u_1k
+Model ppolyf_u_1k pin 1 == 2
+No property par1 found for device ppolyf_u_1k
+No property pm found for device ppolyf_u_1k
+No property par found for device ppolyf_u_1k
+No property r found for device ppolyf_u_1k
+Model nfet_03v3 pin 1 == 3
+No property par1 found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model nfet_03v3 pin 1 == 3
+No property par1 found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par1 found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par1 found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+No property par1 found for device diode_nd2ps_03v3
+No property par1 found for device diode_nd2ps_03v3
+Comparison output logged to file lvs.txt
+Logging to file "lvs.txt" enabled
+Circuit pfet_03v3 contains no devices.
+Circuit nfet_03v3 contains no devices.
+Circuit ppolyf_u_1k contains no devices.
+
+Contents of circuit 1:  Circuit: 'pt_cdr'
+Circuit pt_cdr contains 502 device instances.
+  Class: diode_nd2ps_03v3      instances:  14
+  Class: nfet_03v3             instances: 108
+  Class: ppolyf_u_1k           instances:   2
+  Class: pfet_03v3             instances: 378
+Circuit contains 174 nets.
+Contents of circuit 2:  Circuit: 'pt_cdr'
+Circuit pt_cdr contains 502 device instances.
+  Class: diode_nd2ps_03v3      instances:  14
+  Class: nfet_03v3             instances: 108
+  Class: ppolyf_u_1k           instances:   2
+  Class: pfet_03v3             instances: 378
+Circuit contains 174 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'pt_cdr'
+Circuit pt_cdr contains 315 device instances.
+  Class: diode_nd2ps_03v3      instances:  14
+  Class: nfet_03v3             instances: 108
+  Class: ppolyf_u_1k           instances:   2
+  Class: pfet_03v3             instances: 191
+Circuit contains 174 nets.
+Contents of circuit 2:  Circuit: 'pt_cdr'
+Circuit pt_cdr contains 315 device instances.
+  Class: diode_nd2ps_03v3      instances:  14
+  Class: nfet_03v3             instances: 108
+  Class: ppolyf_u_1k           instances:   2
+  Class: pfet_03v3             instances: 191
+Circuit contains 174 nets.
+
+Circuit 1 contains 315 devices, Circuit 2 contains 315 devices.
+Circuit 1 contains 174 nets,    Circuit 2 contains 174 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "lvs.txt" disabled
+LVS Done.

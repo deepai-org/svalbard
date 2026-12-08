@@ -1,0 +1,15 @@
+{
+ "block": "pt_core_bias_wired",
+ "gds": "scratch/core-bias-wired/routing/pt_core_bias_routed.gds",
+ "gds_sha256": "5901ab637fc46f615373791b22799414e211475cd1283eaac2c260e0ca9aaf71",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "scratch/core-bias-wired/routing/pt_core_bias_routed-record.json (main 0, antenna 0)",
+  "lvs": "chip-level v5rel-wired signoff (DRC 0, LVS-by-name 0; integration/release/notes-wired.md)",
+  "sim": "scratch/v6/mod05-wired/bench/core_bias_wired/"
+ },
+ "note": "Magic extraction of shipped bytes; 10 uA into ROOT_REF, dist_en/ON/EN high: BIAS_cdr and BIAS_ctle 10.11 uA, others 2 pA; EN low -> 2 pA; dist_en low -> 2.75 nA and trunk moves 1.98 -> 2.70 V. Bandgap/biasgen not exercised (ena 0; covered by core_support evidence).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

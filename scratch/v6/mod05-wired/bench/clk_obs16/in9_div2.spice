@@ -1,0 +1,28 @@
+* clk_obs16 alive bench on the shipped extraction (read-back LVS of shipped fcc69e7a = this netlist + 3 VSS port diodes)
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.include clk_obs16.ext.spice
+.temp 27
+.option method=gear reltol=1e-3
+.param vth=1.65
+VDD vdd 0 3.3
+V5 in5 0 pulse(0 3.3 0 0.1n 0.1n 4.9n 10n)
+V9 in9 0 pulse(0 3.3 0 0.1n 0.1n 13.4n 27n)
+VEN en 0 3.3
+VS3 s3 0 3.3
+VS2 s2 0 0
+VS1 s1 0 0
+VS0 s0 0 3.3
+VN2 n2 0 0
+VN1 n1 0 0
+VN0 n0 0 3.3
+X1 0 0 0 0 0 in5 0 0 0 in9 0 0 0 0 0 0 0 0 s0 s1 s2 s3 n0 n1 n2 en out vdd 0 pt_clk_obs16
+CL out 0 5p
+.tran 20p 400n
+.measure tran per trig v(out) val={vth} td=100n rise=1 targ v(out) val={vth} td=100n rise=5
+.measure tran vmax max v(out) from=100n to=400n
+.measure tran vmin min v(out) from=100n to=400n
+.end

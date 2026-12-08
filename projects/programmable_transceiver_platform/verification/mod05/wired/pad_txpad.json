@@ -1,0 +1,15 @@
+{
+ "block": "pad_txpad",
+ "gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-transmit/combined.gds",
+ "gds_sha256": "2fb2bc554d4d7c7c0e715c8681952ded607b59ba824d83e2add7da33d2a7528a",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-transmit/pad_txpad-kldrc.json",
+  "lvs": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-transmit/pad-lvs-kl.json",
+  "sim": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/wired-transmit/pc72-txpad-a16.json"
+ },
+ "note": "PC-72 (termination, pad C, leakage, CDM) on the shipped sha; EM B100 miss recorded there.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

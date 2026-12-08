@@ -1,0 +1,15 @@
+{
+ "block": "atb_leaf_s",
+ "gds": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/atb_leaf_s.gds",
+ "gds_sha256": "d4ac27a2982ead1f69b2b406011f4f6f7fc4e2a443e48aeb753647405f142b84",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/batch.txt",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match vs views/pex/atb_leaf_s)",
+  "sim": "scratch/v6/mod05-wired/bench/atb_casbias/atb_leaf_s.log"
+ },
+ "note": "SEL=1: BUS 1.10 V; SEL=0: 0.3 uV.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

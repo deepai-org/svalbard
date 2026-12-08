@@ -1,0 +1,117 @@
+Netgen 1.5.323 compiled on Mon Jul 27 09:06:03 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file rb.lvs.spice for rb.lvs.spice pt_clk_obs16
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+Reading netlist file ref.spice for ref.spice pt_clk_obs16
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+Model nfet_03v3 pin 1 == 3
+No property par1 found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model nfet_03v3 pin 1 == 3
+No property par1 found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par1 found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par1 found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+No property par1 found for device diode_nd2ps_03v3
+No property par1 found for device diode_nd2ps_03v3
+Comparison output logged to file lvs.txt
+Logging to file "lvs.txt" enabled
+Circuit pfet_03v3 contains no devices.
+Circuit nfet_03v3 contains no devices.
+
+Contents of circuit 1:  Circuit: 'pt_clk_obs16'
+Circuit pt_clk_obs16 contains 508 device instances.
+  Class: diode_nd2ps_03v3      instances:  31
+  Class: nfet_03v3             instances: 243
+  Class: pfet_03v3             instances: 234
+Circuit contains 253 nets.
+Contents of circuit 2:  Circuit: 'pt_clk_obs16'
+Circuit pt_clk_obs16 contains 505 device instances.
+  Class: diode_nd2ps_03v3      instances:  28
+  Class: nfet_03v3             instances: 243
+  Class: pfet_03v3             instances: 234
+Circuit contains 253 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'pt_clk_obs16'
+Circuit pt_clk_obs16 contains 494 device instances.
+  Class: diode_nd2ps_03v3      instances:  30
+  Class: nfet_03v3             instances: 239
+  Class: pfet_03v3             instances: 225
+Circuit contains 253 nets.
+Contents of circuit 2:  Circuit: 'pt_clk_obs16'
+Circuit pt_clk_obs16 contains 491 device instances.
+  Class: diode_nd2ps_03v3      instances:  27
+  Class: nfet_03v3             instances: 239
+  Class: pfet_03v3             instances: 225
+Circuit contains 253 nets.
+
+Circuit 1 contains 494 devices, Circuit 2 contains 491 devices. *** MISMATCH ***
+Circuit 1 contains 253 nets,    Circuit 2 contains 253 nets.
+
+
+Final result: 
+Top level cell failed pin matching.
+
+Logging to file "lvs.txt" disabled
+LVS Done.

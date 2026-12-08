@@ -1,0 +1,15 @@
+{
+ "block": "pt_prescale",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/prescale.gds",
+ "gds_sha256": "c4b0a142c4e5ffebfb1271834a2f5d7367e697998f437419eb3462ed6398cba5",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/evidence-audit/drc-results.jsonl",
+  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs prescale.ext.spice, named by the evidence)",
+  "sim": "projects/programmable_transceiver_platform/analog/timing/generated/prescale-evidence.json"
+ },
+ "note": "",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

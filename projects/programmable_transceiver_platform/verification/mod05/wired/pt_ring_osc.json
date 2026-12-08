@@ -1,0 +1,15 @@
+{
+ "block": "pt_ring_osc",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/ring_osc.gds",
+ "gds_sha256": "9904bb1b7f5d04d0fe1bacf50cee6e8f0d6aa2e05724d91217332d627cab9dff",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/ring_osc-kldrc.json (56ccbc65) + scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match, 55 devices vs ring_osc.ext.spice 9041e3b1)",
+  "sim": "projects/programmable_transceiver_platform/analog/timing/generated/ring_osc-benchpass.json + scratch/v6/mod05-wired/bench/ring_osc/"
+ },
+ "note": "benchpass decks ran ring_osc.ext.spice 9041e3b1 = shipped extraction; rerun here reproduces exactly (nom 19.00 ns/5 periods, ss32/3.15 24.26, ff22/3.35 15.71 ns); negative EN=0: no oscillation. XOR vs 56ccbc65: only 204/0 (1 poly).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

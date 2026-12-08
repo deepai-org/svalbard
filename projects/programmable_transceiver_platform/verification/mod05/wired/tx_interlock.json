@@ -1,0 +1,15 @@
+{
+ "block": "tx_interlock",
+ "gds": "projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds",
+ "gds_sha256": "a2fe7114dd4d1187edc372e25b2154ef1ab4879f4764811f3ac3a1bb86d01c36",
+ "verdict": "NONE->NEW",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt (packaging-assembly, foundry cells exempt)",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (attached_tx_interlock in shipped packaging-assembly vs tx_mode_interlock_flat_physical from wired-transmit-lifecycle.spice: unique, 88 devices)",
+  "sim": "scratch/v6/mod05-wired/bench/tx_interlock/tt.log"
+ },
+ "note": "DC truth table on the extracted netlist: MAIN -> EN_MAIN, MAIN+POST -> both, +TMDS -> CONFLICT=1 and all EN 0, TERM -> EN_TERM; negatives SUPPLY_OK=0 / RESET=1 / QUALIFIED=0 -> all EN 0, VALID 0.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

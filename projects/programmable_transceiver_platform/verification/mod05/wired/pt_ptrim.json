@@ -1,0 +1,15 @@
+{
+ "block": "pt_ptrim",
+ "gds": "scratch/timing/handoff/ptrim.gds",
+ "gds_sha256": "6a758708225d748908fc0f41838a8300a1f29801627707ba34d61c38756c8d45",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/wired_rx/r12/ptrim/finalc/verify_dcf.json (main 0, antenna 0)",
+  "lvs": "scratch/wired_rx/r12/ptrim/finalc/verify_dcf.json (read-back unique, negative controls fail)",
+  "sim": "projects/programmable_transceiver_platform/analog/wired_rx/generated/ptrim-layout.json (publish_2026_11_24)"
+ },
+ "note": "record ties 6a758708 to ptrim.rc.spice and the TIM-30/34 chain result (3.24 Gb/s ss/3.50 V 0/112). MANIFEST: full 28-point matrix on r12c not run.",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

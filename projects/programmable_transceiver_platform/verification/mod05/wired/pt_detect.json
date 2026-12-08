@@ -1,0 +1,15 @@
+{
+ "block": "pt_detect",
+ "gds": "projects/programmable_transceiver_platform/analog/wired_rx/generated/detect.gds",
+ "gds_sha256": "3a2fd19eff099dfec36fd204818d2b359c6b86675aaff29cfbfcdd310486a179",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "scratch/reviews/rc_audit/results/int37/publish-2026-12-01.txt",
+  "lvs": "scratch/v6/mod05-wired/lvs/summary.jsonl (match, 439 devices vs detect.ext.spice)",
+  "sim": "projects/programmable_transceiver_platform/analog/wired_rx/generated/detect-evidence.json"
+ },
+ "note": "evidence on c468072e; XOR: only 204/0 LVPWELL (14 polys).",
+ "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "date": "2026-12-08",
+ "pass": true
+}

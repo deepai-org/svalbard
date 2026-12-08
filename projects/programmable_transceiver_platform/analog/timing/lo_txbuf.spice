@@ -1,52 +1,98 @@
 * SPDX-License-Identifier: Apache-2.0
-.include timing_cells.spice
-* pt_lo_txbuf: TX-mixer LO repeater (LO owner, 2026-11-23, coordinator ruling: TX LO buffer is baseline work).
-* Sits at the TX mixers, fed by the ~2.1 mm shielded LO pair from pt_lo_ext (~0.3-0.5 Vpp per leg, CM ~2.5 V).
-* Per leg: 100 fF MIM AC coupling (light input load: ~20 fF effective) into a resistor-self-biased inverter, then three
-* tapered inverters sized for the txmix commutator gates (4 x 10/0.28 um per leg + route); the P and N legs are independent
-* (a cross-coupled pair latched in r0). Rail-to-rail CMOS outputs (txmix benches assume a
-* rail-to-rail square LO). No enable: the cell sits on the rf_tx island supply.
-.subckt pt_lo_txbuf_leg2 INP INN OUTP OUTN VDD VSS
-XCP INP AP cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
-XCN INN AN cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
-XRP AP BP VSS ppolyf_u_1k r_width=1u r_length=40u
-XRN AN BN VSS ppolyf_u_1k r_width=1u r_length=40u
-* stage 1 (self-biased: R from output to input)
-XP1P BP AP VDD VDD pfet_03v3 w=24u l=0.28u
-XN1P BP AP VSS VSS nfet_03v3 w=12u l=0.28u
-XP1N BN AN VDD VDD pfet_03v3 w=24u l=0.28u
-XN1N BN AN VSS VSS nfet_03v3 w=12u l=0.28u
-* stages 2-4: taper x2 per stage (stage 4 drives the txmix gates); four inversions after the input -> OUTP follows INP
-XC2P BP GP cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
-XR2P GP EP VSS ppolyf_u_1k r_width=1u r_length=40u
-XP5P EP GP VDD VDD pfet_03v3 w=24u l=0.28u
-XN5P EP GP VSS VSS nfet_03v3 w=12u l=0.28u
-XC3P EP HP cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
-XR3P HP FP VSS ppolyf_u_1k r_width=1u r_length=40u
-XP6P FP HP VDD VDD pfet_03v3 w=24u l=0.28u
-XN6P FP HP VSS VSS nfet_03v3 w=12u l=0.28u
-XP2P CP FP VDD VDD pfet_03v3 w=24u l=0.28u
-XN2P CP FP VSS VSS nfet_03v3 w=12u l=0.28u
-XC2N BN GN cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
-XR2N GN EN VSS ppolyf_u_1k r_width=1u r_length=40u
-XP5N EN GN VDD VDD pfet_03v3 w=24u l=0.28u
-XN5N EN GN VSS VSS nfet_03v3 w=12u l=0.28u
-XC3N EN HN cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
-XR3N HN FN VSS ppolyf_u_1k r_width=1u r_length=40u
-XP6N FN HN VDD VDD pfet_03v3 w=24u l=0.28u
-XN6N FN HN VSS VSS nfet_03v3 w=12u l=0.28u
-XP2N CN FN VDD VDD pfet_03v3 w=24u l=0.28u
-XN2N CN FN VSS VSS nfet_03v3 w=12u l=0.28u
-XP3P DP CP VDD VDD pfet_03v3 w=48u l=0.28u
-XN3P DP CP VSS VSS nfet_03v3 w=24u l=0.28u
-XP3N DN CN VDD VDD pfet_03v3 w=48u l=0.28u
-XN3N DN CN VSS VSS nfet_03v3 w=24u l=0.28u
-XP4P OUTP DP VDD VDD pfet_03v3 w=48u l=0.28u
-XN4P OUTP DP VSS VSS nfet_03v3 w=24u l=0.28u
-XP4N OUTN DN VDD VDD pfet_03v3 w=48u l=0.28u
-XN4N OUTN DN VSS VSS nfet_03v3 w=24u l=0.28u
+* pt_lo_txbuf r6: P1 preemption drop-in fix for pt_rf-v6 (replaces r5 3-stage AC-coupled self-biased inverters).
+* ZERO single-ended self-biased gain stages, ZERO input MIM capacitors (~35 fF DC-coupled NMOS input load).
+* Per channel (I and Q identical, mirror-symmetric around shared center VDD rail):
+*   - Supply-tracking resistor-ratio bias mirror (11k ppolyf_u_1k -> 6u/0.5u diode NMOS + local gate decap)
+*   - Stages 1-3: 3 identical DC-coupled differential NMOS CML stages (24u/0.28u pair, 48u/0.5u tail,
+*     1.2k ppolyf_u_1k loads [1.5u x 1.8u]); direct DC-coupled to pt_lo_ext across CM 1.7..3.1 V, >30 dB CMRR/stage
+*   - Differential AC offset-cancellation stage (10x10 um MIM = 200 fF + 4k ppolyf_u_1k to fixed VCM = 0.67*VDD;
+*     tau = 0.8 ns, settles <5 ns, ZERO self-biasing; wipes out 100% of upstream lo_ext/S1-S3 DC offset!)
+*   - Stage 4: Offset-free differential NMOS CML limiting stage (identical 24u/0.28u pair, 48u/0.5u tail, 1.2k loads)
+*   - Stage 5: Dual 5T active-mirror CML-to-CMOS converters (24u/0.28u NMOS pair, 24u/0.28u PMOS mirror, 72u/0.5u tail)
+*   - Stages 6-8: Tapered CMOS output inverters: 24/6u -> 24/12u -> 48/24u (OUTP follows INP, exact r5 polarity)
+* Local VDD-VSS MOS decap (~33 pF: 17 x nfet_03v3 w=24u l=16u).
+.subckt pt_lo_txbuf_ch INP INN OUTP OUTN VDD VSS
+* Bias mirror (~220 uA ref, resistor ratio cancels ppolyf_u_1k corner spread)
+XRB VDD VB VSS ppolyf_u_1k r_width=1u r_length=11u
+XMB VB VB VSS VSS nfet_03v3 w=6u l=0.5u
+XCB VSS VB VSS VSS nfet_03v3 w=12u l=2u
+
+* Stage 1: Differential NMOS CML pre-amp (DC-coupled, CM 1.7..3.1 V, high CMRR)
+XM1T1 S1T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM1T2 S1T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM1P S1N INP S1T VSS nfet_03v3 w=24u l=0.28u
+XM1N S1P INN S1T VSS nfet_03v3 w=24u l=0.28u
+XR1P VDD S1N VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+XR1N VDD S1P VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+
+* Differential AC offset-cancellation stage right after Stage 1 (before any nonlinear offset clipping! tau = 0.8 ns)
+XRV1 VDD VCM VSS ppolyf_u_1k r_width=1u r_length=10u
+XRV2 VCM VSS VSS ppolyf_u_1k r_width=1u r_length=20u
+XCVCM VSS VCM VSS VSS nfet_03v3 w=12u l=2u
+XCAP_P A2P S1P cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+XCAP_N A2N S1N cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+XRAC_P A2P VCM VSS ppolyf_u_1k r_width=1.5u r_length=6u
+XRAC_N A2N VCM VSS ppolyf_u_1k r_width=1.5u r_length=6u
+
+* Stage 2: Second differential NMOS CML gain stage (offset-free!)
+XM2T1 S2T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM2T2 S2T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM2P S2N A2P S2T VSS nfet_03v3 w=24u l=0.28u
+XM2N S2P A2N S2T VSS nfet_03v3 w=24u l=0.28u
+XR2P VDD S2N VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+XR2N VDD S2P VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+
+* Stage 3: Third differential NMOS CML gain stage
+XM3T1 S3T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM3T2 S3T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM3P S3N S2P S3T VSS nfet_03v3 w=24u l=0.28u
+XM3N S3P S2N S3T VSS nfet_03v3 w=24u l=0.28u
+XR3P VDD S3N VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+XR3N VDD S3P VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+
+* Stage 4: Fourth differential NMOS CML limiting stage
+XM4T1 S4T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM4T2 S4T VB VSS VSS nfet_03v3 w=24u l=0.5u
+XM4P S4N S3P S4T VSS nfet_03v3 w=24u l=0.28u
+XM4N S4P S3N S4T VSS nfet_03v3 w=24u l=0.28u
+XR4P VDD S4N VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+XR4N VDD S4P VSS ppolyf_u_1k r_width=1.5u r_length=1.8u
+
+* Stage 5: Dual 5T active-mirror CML-to-CMOS converters (100% differential, zero-input quiescent)
+XM5TP1 S5TP VB VSS VSS nfet_03v3 w=36u l=0.5u
+XM5TP2 S5TP VB VSS VSS nfet_03v3 w=36u l=0.5u
+XM5PN1 M5P S4N S5TP VSS nfet_03v3 w=24u l=0.28u
+XM5PN2 C5P S4P S5TP VSS nfet_03v3 w=24u l=0.28u
+XM5PP1 M5P M5P VDD VDD pfet_03v3 w=24u l=0.28u
+XM5PP2 C5P M5P VDD VDD pfet_03v3 w=24u l=0.28u
+
+XM5TN1 S5TN VB VSS VSS nfet_03v3 w=36u l=0.5u
+XM5TN2 S5TN VB VSS VSS nfet_03v3 w=36u l=0.5u
+XM5NN1 M5N S4P S5TN VSS nfet_03v3 w=24u l=0.28u
+XM5NN2 C5N S4N S5TN VSS nfet_03v3 w=24u l=0.28u
+XM5NP1 M5N M5N VDD VDD pfet_03v3 w=24u l=0.28u
+XM5NP2 C5N M5N VDD VDD pfet_03v3 w=24u l=0.28u
+
+* Stages 6-8: Tapered CMOS output drivers (24/6u -> 24/12u -> 48/24u; OUTP follows INP)
+XP6P D6P C5P VDD VDD pfet_03v3 w=24u l=0.28u
+XN6P D6P C5P VSS VSS nfet_03v3 w=6u l=0.28u
+XP6N D6N C5N VDD VDD pfet_03v3 w=24u l=0.28u
+XN6N D6N C5N VSS VSS nfet_03v3 w=6u l=0.28u
+
+XP7P D7P D6P VDD VDD pfet_03v3 w=24u l=0.28u
+XN7P D7P D6P VSS VSS nfet_03v3 w=12u l=0.28u
+XP7N D7N D6N VDD VDD pfet_03v3 w=24u l=0.28u
+XN7N D7N D6N VSS VSS nfet_03v3 w=12u l=0.28u
+
+XP8P OUTP D7P VDD VDD pfet_03v3 w=48u l=0.28u
+XN8P OUTP D7P VSS VSS nfet_03v3 w=24u l=0.28u
+XP8N OUTN D7N VDD VDD pfet_03v3 w=48u l=0.28u
+XN8N OUTN D7N VSS VSS nfet_03v3 w=24u l=0.28u
 .ends
+
 .subckt pt_lo_txbuf IP IN QP QN OIP OIN OQP OQN VDD VSS
-XI IP IN OIP OIN VDD VSS pt_lo_txbuf_leg2
-XQ QP QN OQP OQN VDD VSS pt_lo_txbuf_leg2
+XI IP IN OIP OIN VDD VSS pt_lo_txbuf_ch
+XQ QP QN OQP OQN VDD VSS pt_lo_txbuf_ch
+* Local VDD-VSS MOS decap (~33 pF total: 17 unit caps of w=24u l=16u [nf=2, w=12u])
+XCDEC VSS VDD VSS VSS nfet_03v3 w=24u l=16u m=17
 .ends

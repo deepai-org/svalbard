@@ -1,37 +1,51 @@
 * NGSPICE file created from pt_lo_txbuf.ext - technology: gf180mcuD
 
-.subckt pt_lo_txbuf__nfet_03v3_w24_l0p28 a_n494_n892# a_n276_n756# a_n356_n600# a_n212_n600#
+.subckt pt_lo_txbuf__mim10 m4_n1120_n1000# m4_n1240_n1120#
+X0 m4_n1120_n1000# m4_n1240_n1120# cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+.ends
+
+.subckt pt_lo_txbuf__ndec a_n3252_n1360# a_n3478_n1492#
+X0 a_n3478_n1492# a_n3252_n1360# a_n3478_n1492# a_n3478_n1492# nfet_03v3 ad=5.28p pd=24.88u as=16.8p ps=74.8u w=12u l=16u
+X1 a_n3478_n1492# a_n3252_n1360# a_n3478_n1492# a_n3478_n1492# nfet_03v3 ad=3.12p pd=12.52u as=0 ps=0 w=12u l=16u
+.ends
+
+.subckt pt_lo_txbuf__r10k a_n100_1000# a_n100_n1122# a_n312_n1334#
+X0 a_n100_1000# a_n100_n1122# a_n312_n1334# ppolyf_u_1k r_width=1u r_length=10u
+.ends
+
+.subckt pt_lo_txbuf__ncb a_n678_n892# a_n452_n760#
+X0 a_n678_n892# a_n452_n760# a_n678_n892# a_n678_n892# nfet_03v3 ad=1.56p pd=6.52u as=8.4p ps=38.8u w=6u l=2u
+X1 a_n678_n892# a_n452_n760# a_n678_n892# a_n678_n892# nfet_03v3 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=2u
+.ends
+
+.subckt pt_lo_txbuf__n24 a_n494_n892# a_n276_n756# a_n356_n600# a_n212_n600#
 X0 a_n212_n600# a_n276_n756# a_n356_n600# a_n494_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
 X1 a_n356_n600# a_n276_n756# a_n212_n600# a_n494_n892# nfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.28u
 X2 a_n212_n600# a_n276_n756# a_n356_n600# a_n494_n892# nfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.28u
 X3 a_n356_n600# a_n276_n756# a_n212_n600# a_n494_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
 .ends
 
-.subckt pt_lo_txbuf__cap_mim_w14_l14_c m4_n1520_n1400# m4_n1640_n1520#
-X0 m4_n1520_n1400# m4_n1640_n1520# cap_mim_2f0_m4m5_noshield c_width=14u c_length=14u
+.subckt pt_lo_txbuf__nt24 a_n256_n600# a_n356_n760# a_n582_n892# a_n444_n600#
+X0 a_n256_n600# a_n356_n760# a_n444_n600# a_n582_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.5u
+X1 a_n444_n600# a_n356_n760# a_n256_n600# a_n582_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.5u
+X2 a_n256_n600# a_n356_n760# a_n444_n600# a_n582_n892# nfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.5u
+X3 a_n444_n600# a_n356_n760# a_n256_n600# a_n582_n892# nfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.5u
 .ends
 
-.subckt pt_lo_txbuf__cap_mim_w14_l14 m3_n228_1795# m4_1410_n1533#
-Xpt_lo_txbuf__cap_mim_w14_l14_c_0 m3_n228_1795# m4_1410_n1533# pt_lo_txbuf__cap_mim_w14_l14_c
+.subckt pt_lo_txbuf__r20k a_n100_2000# a_n100_n2122# a_n312_n2334#
+X0 a_n100_2000# a_n100_n2122# a_n312_n2334# ppolyf_u_1k r_width=1u r_length=20u
 .ends
 
-.subckt pt_lo_txbuf__pfet_03v3_w24_l0p28 a_n276_n756# a_n356_n600# w_n518_n916# a_n212_n600#
-X0 a_n212_n600# a_n276_n756# a_n356_n600# w_n518_n916# pfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
-X1 a_n356_n600# a_n276_n756# a_n212_n600# w_n518_n916# pfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.28u
-X2 a_n212_n600# a_n276_n756# a_n356_n600# w_n518_n916# pfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.28u
-X3 a_n356_n600# a_n276_n756# a_n212_n600# w_n518_n916# pfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
+.subckt pt_lo_txbuf__nt36 a_n786_n892# a_n460_n600# a_n648_n600# a_n560_n760#
+X0 a_n648_n600# a_n560_n760# a_n460_n600# a_n786_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.5u
+X1 a_n460_n600# a_n560_n760# a_n648_n600# a_n786_n892# nfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.5u
+X2 a_n460_n600# a_n560_n760# a_n648_n600# a_n786_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.5u
+X3 a_n648_n600# a_n560_n760# a_n460_n600# a_n786_n892# nfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.5u
+X4 a_n648_n600# a_n560_n760# a_n460_n600# a_n786_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.5u
+X5 a_n460_n600# a_n560_n760# a_n648_n600# a_n786_n892# nfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.5u
 .ends
 
-.subckt pt_lo_txbuf__nfet_03v3_w12_l0p28 a_n334_n892# a_n116_n756# a_n196_n600# a_n52_n600#
-X0 a_n196_n600# a_n116_n756# a_n52_n600# a_n334_n892# nfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.28u
-X1 a_n52_n600# a_n116_n756# a_n196_n600# a_n334_n892# nfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.28u
-.ends
-
-.subckt pt_lo_txbuf__ppolyf_u_1k_w1_l40 a_n100_n4122# a_n312_n4334# a_n100_4000#
-X0 a_n100_4000# a_n100_n4122# a_n312_n4334# ppolyf_u_1k r_width=1u r_length=40u
-.ends
-
-.subckt pt_lo_txbuf__pfet_03v3_w48_l0p28 a_n532_n600# a_n596_n756# a_n676_n600# w_n838_n916#
+.subckt pt_lo_txbuf__p48 a_n532_n600# a_n596_n756# a_n676_n600# w_n838_n916#
 X0 a_n532_n600# a_n596_n756# a_n676_n600# w_n838_n916# pfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.28u
 X1 a_n676_n600# a_n596_n756# a_n532_n600# w_n838_n916# pfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
 X2 a_n532_n600# a_n596_n756# a_n676_n600# w_n838_n916# pfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
@@ -42,78 +56,171 @@ X6 a_n676_n600# a_n596_n756# a_n532_n600# w_n838_n916# pfet_03v3 ad=1.56p pd=6.5
 X7 a_n676_n600# a_n596_n756# a_n532_n600# w_n838_n916# pfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.28u
 .ends
 
+.subckt pt_lo_txbuf__r1p2k a_n362_n514# a_n150_180# a_n150_n302#
+X0 a_n150_180# a_n150_n302# a_n362_n514# ppolyf_u_1k r_width=1.5u r_length=1.8u
+.ends
+
+.subckt pt_lo_txbuf__p24 a_n276_n756# a_n356_n600# w_n518_n916# a_n212_n600#
+X0 a_n212_n600# a_n276_n756# a_n356_n600# w_n518_n916# pfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
+X1 a_n356_n600# a_n276_n756# a_n212_n600# w_n518_n916# pfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.28u
+X2 a_n212_n600# a_n276_n756# a_n356_n600# w_n518_n916# pfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.28u
+X3 a_n356_n600# a_n276_n756# a_n212_n600# w_n518_n916# pfet_03v3 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=0.28u
+.ends
+
+.subckt pt_lo_txbuf__r11k a_n312_n1434# a_n100_1100# a_n100_n1222#
+X0 a_n100_1100# a_n100_n1222# a_n312_n1434# ppolyf_u_1k r_width=1u r_length=11u
+.ends
+
+.subckt pt_lo_txbuf__n12 a_n334_n892# a_n116_n756# a_n196_n600# a_n52_n600#
+X0 a_n196_n600# a_n116_n756# a_n52_n600# a_n334_n892# nfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=0.28u
+X1 a_n52_n600# a_n116_n756# a_n196_n600# a_n334_n892# nfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=0.28u
+.ends
+
+.subckt pt_lo_txbuf__n6 a_n254_n892# a_28_n600# a_n36_n756# a_n116_n600#
+X0 a_28_n600# a_n36_n756# a_n116_n600# a_n254_n892# nfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.28u
+.ends
+
+.subckt pt_lo_txbuf__r4k a_n150_600# a_n150_n722# a_n362_n934#
+X0 a_n150_600# a_n150_n722# a_n362_n934# ppolyf_u_1k r_width=1.5u r_length=6u
+.ends
+
+.subckt pt_lo_txbuf__nb6 a_n276_n892# a_n138_n600# a_n50_n760# a_50_n600#
+X0 a_50_n600# a_n50_n760# a_n138_n600# a_n276_n892# nfet_03v3 ad=2.64p pd=12.88u as=2.64p ps=12.88u w=6u l=0.5u
+.ends
+
 .subckt pt_lo_txbuf IP IN QP QN OIP OIN OQP OQN VDD VSS
-XXI_N3N VSS m2_19400_36220# VSS m2_21940_36160# pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXI_C2N m1_9562_32276# m1_10562_40448# pt_lo_txbuf__cap_mim_w14_l14
-XXI_P2P m1_11562_2876# VDD VDD m2_19400_6820# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_N5P VSS m1_10562_11048# VSS m1_10562_2876# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXI_P1P m1_9562_11048# VDD VDD m1_9562_2876# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_N2N VSS m1_11562_32276# VSS m2_19400_36220# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXI_N4P VSS m2_21940_6760# VSS OIP pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXI_RP m1_9562_2876# VSS m1_9562_11048# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_C3P m1_10562_2876# m1_11562_11048# pt_lo_txbuf__cap_mim_w14_l14
-XXI_N1N VSS m1_9562_40448# VSS m1_9562_32276# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXI_N3P VSS m2_19400_6820# VSS m2_21940_6760# pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXI_N2P VSS m1_11562_2876# VSS m2_19400_6820# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXI_C2P m1_9562_2876# m1_10562_11048# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_CN QN m1_9562_30648# pt_lo_txbuf__cap_mim_w14_l14
-XXI_N1P VSS m1_9562_11048# VSS m1_9562_2876# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_CP QP m1_9562_20848# pt_lo_txbuf__cap_mim_w14_l14
-XXI_CN IN m1_9562_40448# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_P6N m1_11562_30648# VDD VDD m1_11562_22476# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_R3N m1_11562_22476# VSS m1_11562_30648# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXQ_R2N m1_10562_22476# VSS m1_10562_30648# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXQ_P4N OQN m2_21940_26360# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXQ_P5N m1_10562_30648# VDD VDD m1_10562_22476# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_P6P m1_11562_20848# VDD VDD m1_11562_12676# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_R3P m1_11562_12676# VSS m1_11562_20848# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXQ_P3N m2_21940_26360# m2_19400_26420# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXQ_P5P m1_10562_20848# VDD VDD m1_10562_12676# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_R2P m1_10562_12676# VSS m1_10562_20848# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_CP IP m1_9562_11048# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_P2N m1_11562_22476# VDD VDD m2_19400_26420# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_N6N VSS m1_11562_30648# VSS m1_11562_22476# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_N5N VSS m1_10562_30648# VSS m1_10562_22476# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_P4P OQP m2_21940_16560# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXQ_N4N VSS m2_21940_26360# VSS OQN pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXQ_P1N m1_9562_30648# VDD VDD m1_9562_22476# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_P3P m2_21940_16560# m2_19400_16620# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXQ_N6P VSS m1_11562_20848# VSS m1_11562_12676# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_N3N VSS m2_19400_26420# VSS m2_21940_26360# pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXQ_C3N m1_10562_22476# m1_11562_30648# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_P2P m1_11562_12676# VDD VDD m2_19400_16620# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_N5P VSS m1_10562_20848# VSS m1_10562_12676# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_N2N VSS m1_11562_22476# VSS m2_19400_26420# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_C2N m1_9562_22476# m1_10562_30648# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_N4P VSS m2_21940_16560# VSS OQP pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXQ_P1P m1_9562_20848# VDD VDD m1_9562_12676# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXQ_N1N VSS m1_9562_30648# VSS m1_9562_22476# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_N3P VSS m2_19400_16620# VSS m2_21940_16560# pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXQ_C3P m1_10562_12676# m1_11562_20848# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_C2P m1_9562_12676# m1_10562_20848# pt_lo_txbuf__cap_mim_w14_l14
-XXQ_N2P VSS m1_11562_12676# VSS m2_19400_16620# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_N1P VSS m1_9562_20848# VSS m1_9562_12676# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXQ_RN m1_9562_22476# VSS m1_9562_30648# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXQ_RP m1_9562_12676# VSS m1_9562_20848# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_P6N m1_11562_40448# VDD VDD m1_11562_32276# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_R3N m1_11562_32276# VSS m1_11562_40448# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_P5N m1_10562_40448# VDD VDD m1_10562_32276# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_R2N m1_10562_32276# VSS m1_10562_40448# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_P4N OIN m2_21940_36160# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXI_P6P m1_11562_11048# VDD VDD m1_11562_2876# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_R3P m1_11562_2876# VSS m1_11562_11048# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_P3N m2_21940_36160# m2_19400_36220# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXI_N6N VSS m1_11562_40448# VSS m1_11562_32276# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXI_P5P m1_10562_11048# VDD VDD m1_10562_2876# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_R2P m1_10562_2876# VSS m1_10562_11048# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_P2N m1_11562_32276# VDD VDD m2_19400_36220# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_N5N VSS m1_10562_40448# VSS m1_10562_32276# pt_lo_txbuf__nfet_03v3_w12_l0p28
-XXI_P4P OIP m2_21940_6760# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXI_P1N m1_9562_40448# VDD VDD m1_9562_32276# pt_lo_txbuf__pfet_03v3_w24_l0p28
-XXI_N4N VSS m2_21940_36160# VSS OIN pt_lo_txbuf__nfet_03v3_w24_l0p28
-XXI_RN m1_9562_32276# VSS m1_9562_40448# pt_lo_txbuf__ppolyf_u_1k_w1_l40
-XXI_C3N m1_10562_32276# m1_11562_40448# pt_lo_txbuf__cap_mim_w14_l14
-XXI_P3P m2_21940_6760# m2_19400_6820# VDD VDD pt_lo_txbuf__pfet_03v3_w48_l0p28
-XXI_N6P VSS m1_11562_11048# VSS m1_11562_2876# pt_lo_txbuf__nfet_03v3_w12_l0p28
+XXQ_CAP_N m1_12962_27576# m1_11362_27996# pt_lo_txbuf__mim10
+XXCDEC_1 VDD VSS pt_lo_txbuf__ndec
+XXCDEC_2 VDD VSS pt_lo_txbuf__ndec
+XXI_RV1 VDD m1_10122_7076# VSS pt_lo_txbuf__r10k
+XXI_CB VSS m1_9322_6976# pt_lo_txbuf__ncb
+XXQ_CAP_P m1_12962_37376# m1_11362_37796# pt_lo_txbuf__mim10
+XXQ_M4N VSS m1_15942_27996# m2_17540_24120# m1_17402_27996# pt_lo_txbuf__n24
+XXI_M4T1 m2_17540_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXCDEC_3 VDD VSS pt_lo_txbuf__ndec
+XXI_RV2 m1_10122_7076# VSS VSS pt_lo_txbuf__r20k
+XXQ_M3N VSS m1_14482_37796# m2_16080_24120# m1_15942_37796# pt_lo_txbuf__n24
+XXI_M4T2 m2_17540_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXCDEC_4 VDD VSS pt_lo_txbuf__ndec
+XXQ_M4P VSS m1_15942_37796# m2_17540_24120# m1_17402_37796# pt_lo_txbuf__n24
+XXQ_M2N VSS m1_12962_27576# m2_14620_24120# m1_14482_27996# pt_lo_txbuf__n24
+XXCDEC_5 VDD VSS pt_lo_txbuf__ndec
+XXQ_M1N VSS QN m2_11500_24120# m1_11362_37796# pt_lo_txbuf__n24
+XXQ_M3T1 m2_16080_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXQ_M3P VSS m1_14482_27996# m2_16080_24120# m1_15942_27996# pt_lo_txbuf__n24
+XXI_M2T1 m2_14620_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXCDEC_6 VDD VSS pt_lo_txbuf__ndec
+XXQ_M3T2 m2_16080_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXQ_M2P VSS m1_12962_37376# m2_14620_24120# m1_14482_37796# pt_lo_txbuf__n24
+XXCDEC_10 VDD VSS pt_lo_txbuf__ndec
+XXI_M2T2 m2_14620_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXCDEC_7 VDD VSS pt_lo_txbuf__ndec
+XXQ_M1P VSS QP m2_11500_24120# m1_11362_27996# pt_lo_txbuf__n24
+XXCDEC_11 VDD VSS pt_lo_txbuf__ndec
+XXCDEC_8 VDD VSS pt_lo_txbuf__ndec
+XXCDEC_12 VDD VSS pt_lo_txbuf__ndec
+XXQ_M1T1 m2_11500_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXCDEC_9 VDD VSS pt_lo_txbuf__ndec
+XXQ_M1T2 m2_11500_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXCDEC_13 VDD VSS pt_lo_txbuf__ndec
+XXCDEC_14 VDD VSS pt_lo_txbuf__ndec
+XXI_CAP_N m1_12962_7976# m1_11362_8396# pt_lo_txbuf__mim10
+XXQ_M5TP1 VSS m2_21660_24180# VSS m1_9322_26576# pt_lo_txbuf__nt36
+XXCDEC_15 VDD VSS pt_lo_txbuf__ndec
+XXQ_P8N OQN m2_23926_36200# VDD VDD pt_lo_txbuf__p48
+XXQ_M5TP2 VSS m2_21660_24180# VSS m1_9322_26576# pt_lo_txbuf__nt36
+XXQ_R4N VSS VDD m1_17402_27996# pt_lo_txbuf__r1p2k
+XXCDEC_16 VDD VSS pt_lo_txbuf__ndec
+XXQ_P7N m2_22846_36260# VDD VDD m2_23926_36200# pt_lo_txbuf__p24
+XXQ_M5TN1 VSS m2_21660_33980# VSS m1_9322_26576# pt_lo_txbuf__nt36
+XXI_CAP_P m1_12962_17776# m1_11362_18196# pt_lo_txbuf__mim10
+XXQ_RB VSS VDD m1_9322_26576# pt_lo_txbuf__r11k
+XXQ_P6N m2_21516_37620# VDD VDD m2_22846_36260# pt_lo_txbuf__p24
+XXQ_R3N VSS VDD m1_15942_37796# pt_lo_txbuf__r1p2k
+XXQ_P8P OQP m2_23926_26400# VDD VDD pt_lo_txbuf__p48
+XXQ_M5TN2 VSS m2_21660_33980# VSS m1_9322_26576# pt_lo_txbuf__nt36
+XXQ_R4P VSS VDD m1_17402_37796# pt_lo_txbuf__r1p2k
+XXQ_R2N VSS VDD m1_14482_27996# pt_lo_txbuf__r1p2k
+XXQ_P7P m2_22846_26460# VDD VDD m2_23926_26400# pt_lo_txbuf__p24
+XXQ_N8N VSS m2_23926_36200# VSS OQN pt_lo_txbuf__n24
+XXI_CVCM VSS m1_10122_7076# pt_lo_txbuf__ncb
+XXQ_R1N VSS VDD m1_11362_37796# pt_lo_txbuf__r1p2k
+XXQ_R3P VSS VDD m1_15942_27996# pt_lo_txbuf__r1p2k
+XXQ_P6P m2_21516_27820# VDD VDD m2_22846_26460# pt_lo_txbuf__p24
+XXQ_N7N VSS m2_22846_36260# VSS m2_23926_36200# pt_lo_txbuf__n12
+XXQ_R2P VSS VDD m1_14482_37796# pt_lo_txbuf__r1p2k
+XXQ_N6N VSS m2_22846_36260# m2_21516_37620# VSS pt_lo_txbuf__n6
+XXQ_N8P VSS m2_23926_26400# VSS OQP pt_lo_txbuf__n24
+XXQ_RAC_N m1_10122_26676# m1_12962_27576# VSS pt_lo_txbuf__r4k
+XXQ_M5PP1 m2_19356_28450# VDD VDD m2_19356_28450# pt_lo_txbuf__p24
+XXQ_R1P VSS VDD m1_11362_27996# pt_lo_txbuf__r1p2k
+XXQ_N7P VSS m2_22846_26460# VSS m2_23926_26400# pt_lo_txbuf__n12
+XXQ_MB VSS VSS m1_9322_26576# m1_9322_26576# pt_lo_txbuf__nb6
+XXQ_M5PP2 m2_19356_28450# VDD VDD m2_21516_27820# pt_lo_txbuf__p24
+XXI_M4N VSS m1_15942_8396# m2_17540_4520# m1_17402_8396# pt_lo_txbuf__n24
+XXQ_N6P VSS m2_22846_26460# m2_21516_27820# VSS pt_lo_txbuf__n6
+XXQ_M5PN1 VSS m1_17402_37796# m2_21660_24180# m2_19356_28450# pt_lo_txbuf__n24
+XXQ_RAC_P m1_10122_26676# m1_12962_37376# VSS pt_lo_txbuf__r4k
+XXI_M3N VSS m1_14482_18196# m2_16080_4520# m1_15942_18196# pt_lo_txbuf__n24
+XXQ_M5NP1 m2_19356_38250# VDD VDD m2_19356_38250# pt_lo_txbuf__p24
+XXQ_M5PN2 VSS m1_17402_27996# m2_21660_24180# m2_21516_27820# pt_lo_txbuf__n24
+XXI_M2N VSS m1_12962_7976# m2_14620_4520# m1_14482_8396# pt_lo_txbuf__n24
+XXI_M4P VSS m1_15942_18196# m2_17540_4520# m1_17402_18196# pt_lo_txbuf__n24
+XXI_M5TP1 VSS m2_21660_4580# VSS m1_9322_6976# pt_lo_txbuf__nt36
+XXQ_M5NP2 m2_19356_38250# VDD VDD m2_21516_37620# pt_lo_txbuf__p24
+XXI_M3P VSS m1_14482_8396# m2_16080_4520# m1_15942_8396# pt_lo_txbuf__n24
+XXI_M1N VSS IN m2_11500_4520# m1_11362_18196# pt_lo_txbuf__n24
+XXQ_M4T1 m2_17540_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXQ_RV1 VDD m1_10122_26676# VSS pt_lo_txbuf__r10k
+XXI_M3T1 m2_16080_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXI_M5TP2 VSS m2_21660_4580# VSS m1_9322_6976# pt_lo_txbuf__nt36
+XXQ_M5NN1 VSS m1_17402_27996# m2_21660_33980# m2_19356_38250# pt_lo_txbuf__n24
+XXQ_RV2 m1_10122_26676# VSS VSS pt_lo_txbuf__r20k
+XXQ_M4T2 m2_17540_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXI_M2P VSS m1_12962_17776# m2_14620_4520# m1_14482_18196# pt_lo_txbuf__n24
+XXI_RB VSS VDD m1_9322_6976# pt_lo_txbuf__r11k
+XXI_M3T2 m2_16080_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXI_M5TN1 VSS m2_21660_14380# VSS m1_9322_6976# pt_lo_txbuf__nt36
+XXQ_M5NN2 VSS m1_17402_37796# m2_21660_33980# m2_21516_37620# pt_lo_txbuf__n24
+XXI_M1P VSS IP m2_11500_4520# m1_11362_8396# pt_lo_txbuf__n24
+XXI_M5TN2 VSS m2_21660_14380# VSS m1_9322_6976# pt_lo_txbuf__nt36
+XXQ_M2T1 m2_14620_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXI_M1T1 m2_11500_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXQ_M2T2 m2_14620_24120# m1_9322_26576# VSS VSS pt_lo_txbuf__nt24
+XXI_M1T2 m2_11500_4520# m1_9322_6976# VSS VSS pt_lo_txbuf__nt24
+XXI_M5PP1 m2_19356_8850# VDD VDD m2_19356_8850# pt_lo_txbuf__p24
+XXI_RAC_N m1_10122_7076# m1_12962_7976# VSS pt_lo_txbuf__r4k
+XXQ_CB VSS m1_9322_26576# pt_lo_txbuf__ncb
+XXI_P8N OIN m2_23926_16600# VDD VDD pt_lo_txbuf__p48
+XXI_MB VSS VSS m1_9322_6976# m1_9322_6976# pt_lo_txbuf__nb6
+XXI_M5PP2 m2_19356_8850# VDD VDD m2_21516_8220# pt_lo_txbuf__p24
+XXI_R4N VSS VDD m1_17402_8396# pt_lo_txbuf__r1p2k
+XXI_P7N m2_22846_16660# VDD VDD m2_23926_16600# pt_lo_txbuf__p24
+XXI_M5PN1 VSS m1_17402_18196# m2_21660_4580# m2_19356_8850# pt_lo_txbuf__n24
+XXI_RAC_P m1_10122_7076# m1_12962_17776# VSS pt_lo_txbuf__r4k
+XXI_R3N VSS VDD m1_15942_18196# pt_lo_txbuf__r1p2k
+XXI_P8P OIP m2_23926_6800# VDD VDD pt_lo_txbuf__p48
+XXI_P6N m2_21516_18020# VDD VDD m2_22846_16660# pt_lo_txbuf__p24
+XXI_M5PN2 VSS m1_17402_8396# m2_21660_4580# m2_21516_8220# pt_lo_txbuf__n24
+XXI_R2N VSS VDD m1_14482_8396# pt_lo_txbuf__r1p2k
+XXI_M5NP1 m2_19356_18650# VDD VDD m2_19356_18650# pt_lo_txbuf__p24
+XXI_R4P VSS VDD m1_17402_18196# pt_lo_txbuf__r1p2k
+XXI_P7P m2_22846_6860# VDD VDD m2_23926_6800# pt_lo_txbuf__p24
+XXI_N8N VSS m2_23926_16600# VSS OIN pt_lo_txbuf__n24
+XXI_M5NP2 m2_19356_18650# VDD VDD m2_21516_18020# pt_lo_txbuf__p24
+XXI_R3P VSS VDD m1_15942_8396# pt_lo_txbuf__r1p2k
+XXI_R1N VSS VDD m1_11362_18196# pt_lo_txbuf__r1p2k
+XXI_P6P m2_21516_8220# VDD VDD m2_22846_6860# pt_lo_txbuf__p24
+XXI_N7N VSS m2_22846_16660# VSS m2_23926_16600# pt_lo_txbuf__n12
+XXI_M5NN1 VSS m1_17402_8396# m2_21660_14380# m2_19356_18650# pt_lo_txbuf__n24
+XXI_R2P VSS VDD m1_14482_18196# pt_lo_txbuf__r1p2k
+XXI_N8P VSS m2_23926_6800# VSS OIP pt_lo_txbuf__n24
+XXI_N6N VSS m2_22846_16660# m2_21516_18020# VSS pt_lo_txbuf__n6
+XXI_M5NN2 VSS m1_17402_18196# m2_21660_14380# m2_21516_18020# pt_lo_txbuf__n24
+XXI_R1P VSS VDD m1_11362_8396# pt_lo_txbuf__r1p2k
+XXI_N7P VSS m2_22846_6860# VSS m2_23926_6800# pt_lo_txbuf__n12
+XXQ_CVCM VSS m1_10122_26676# pt_lo_txbuf__ncb
+XXI_N6P VSS m2_22846_6860# m2_21516_8220# VSS pt_lo_txbuf__n6
+XXCDEC_0 VDD VSS pt_lo_txbuf__ndec
 .ends
 

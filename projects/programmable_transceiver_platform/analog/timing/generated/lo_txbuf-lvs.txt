@@ -27,6 +27,20 @@ Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3
 Cell pin lists are equivalent.
 Device classes nfet_03v3 and nfet_03v3 are equivalent.
 
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
 Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
 Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
@@ -41,38 +55,35 @@ Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pfet_03v3 and pfet_03v3 are equivalent.
+Flattening unmatched subcell pt_lo_txbuf__mim10 in circuit pt_lo_txbuf (0)(4 instances)
+Flattening unmatched subcell pt_lo_txbuf__ndec in circuit pt_lo_txbuf (0)(17 instances)
+Flattening unmatched subcell pt_lo_txbuf__r10k in circuit pt_lo_txbuf (0)(2 instances)
+Flattening unmatched subcell pt_lo_txbuf__ncb in circuit pt_lo_txbuf (0)(4 instances)
+Flattening unmatched subcell pt_lo_txbuf__n24 in circuit pt_lo_txbuf (0)(28 instances)
+Flattening unmatched subcell pt_lo_txbuf__nt24 in circuit pt_lo_txbuf (0)(16 instances)
+Flattening unmatched subcell pt_lo_txbuf__r20k in circuit pt_lo_txbuf (0)(2 instances)
+Flattening unmatched subcell pt_lo_txbuf__nt36 in circuit pt_lo_txbuf (0)(8 instances)
+Flattening unmatched subcell pt_lo_txbuf__p48 in circuit pt_lo_txbuf (0)(4 instances)
+Flattening unmatched subcell pt_lo_txbuf__r1p2k in circuit pt_lo_txbuf (0)(16 instances)
+Flattening unmatched subcell pt_lo_txbuf__p24 in circuit pt_lo_txbuf (0)(16 instances)
+Flattening unmatched subcell pt_lo_txbuf__r11k in circuit pt_lo_txbuf (0)(2 instances)
+Flattening unmatched subcell pt_lo_txbuf__n12 in circuit pt_lo_txbuf (0)(4 instances)
+Flattening unmatched subcell pt_lo_txbuf__n6 in circuit pt_lo_txbuf (0)(4 instances)
+Flattening unmatched subcell pt_lo_txbuf__r4k in circuit pt_lo_txbuf (0)(4 instances)
+Flattening unmatched subcell pt_lo_txbuf__nb6 in circuit pt_lo_txbuf (0)(2 instances)
+Flattening unmatched subcell pt_lo_txbuf_ch in circuit pt_lo_txbuf (1)(2 instances)
 
-Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
-Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
-Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
-
-Subcircuit pins:
-Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
-Flattening unmatched subcell pt_lo_txbuf__nfet_03v3_w24_l0p28 in circuit pt_lo_txbuf (0)(8 instances)
-Flattening unmatched subcell pt_lo_txbuf__cap_mim_w14_l14 in circuit pt_lo_txbuf (0)(12 instances)
-Flattening unmatched subcell pt_lo_txbuf__cap_mim_w14_l14_c in circuit pt_lo_txbuf (0)(12 instances)
-Flattening unmatched subcell pt_lo_txbuf__pfet_03v3_w24_l0p28 in circuit pt_lo_txbuf (0)(16 instances)
-Flattening unmatched subcell pt_lo_txbuf__nfet_03v3_w12_l0p28 in circuit pt_lo_txbuf (0)(16 instances)
-Flattening unmatched subcell pt_lo_txbuf__ppolyf_u_1k_w1_l40 in circuit pt_lo_txbuf (0)(12 instances)
-Flattening unmatched subcell pt_lo_txbuf__pfet_03v3_w48_l0p28 in circuit pt_lo_txbuf (0)(8 instances)
-
-Class pt_lo_txbuf (0):  Merged 144 parallel devices.
+Class pt_lo_txbuf (0):  Merged 301 parallel devices.
+Class pt_lo_txbuf (1):  Merged 12 parallel devices.
 Subcircuit summary:
 Circuit 1: pt_lo_txbuf                     |Circuit 2: pt_lo_txbuf                     
 -------------------------------------------|-------------------------------------------
-nfet_03v3 (64->24)                         |nfet_03v3 (24)                             
-cap_mim_2f0_m4m5_noshield (12)             |cap_mim_2f0_m4m5_noshield (12)             
-pfet_03v3 (128->24)                        |pfet_03v3 (24)                             
-ppolyf_u_1k (12)                           |ppolyf_u_1k (12)                           
-Number of devices: 72                      |Number of devices: 72                      
-Number of nets: 42                         |Number of nets: 42                         
+cap_mim_2f0_m4m5_noshield (4)              |cap_mim_2f0_m4m5_noshield (4)              
+nfet_03v3 (280->55)                        |nfet_03v3 (83->55)                         
+ppolyf_u_1k (26)                           |ppolyf_u_1k (26)                           
+pfet_03v3 (96->20)                         |pfet_03v3 (20)                             
+Number of devices: 105                     |Number of devices: 105                     
+Number of nets: 62                         |Number of nets: 62                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -81,16 +92,16 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pt_lo_txbuf                     |Circuit 2: pt_lo_txbuf                     
 -------------------------------------------|-------------------------------------------
-IP                                         |IP                                         
-IN                                         |IN                                         
-QP                                         |QP                                         
-QN                                         |QN                                         
 OIP                                        |OIP                                        
 OIN                                        |OIN                                        
 OQP                                        |OQP                                        
 OQN                                        |OQN                                        
-VDD                                        |VDD                                        
+IP                                         |IP                                         
+IN                                         |IN                                         
+QP                                         |QP                                         
+QN                                         |QN                                         
 VSS                                        |VSS                                        
+VDD                                        |VDD                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_lo_txbuf and pt_lo_txbuf are equivalent.

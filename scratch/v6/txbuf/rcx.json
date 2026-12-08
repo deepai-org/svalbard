@@ -1,0 +1,87 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard-v6b-txbuf/scratch/v6/txbuf/lo_txbuf_r6.gds",
+ "gds_sha256": "27049b2e0bb5a7a85ecd8a3ceff877d41b6a1c1ccee249b0fa2c8a9b7ee9f667",
+ "top": "pt_lo_txbuf",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 2.746,
+  "ground_c_after_pf": 2.207,
+  "ground_c_ref_pf": 2.207,
+  "coupling_pairs_added": 286,
+  "coupling_added_pf": 0.355,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 63,
+  "nets_with_r": 54,
+  "resistors": 22207,
+  "r_total_ohm": 598701.0,
+  "coupling_pf": 0.505
+ },
+ "coverage_routed": {
+  "nets": 61,
+  "with_r": 55,
+  "without_r": [
+   [
+    15.0,
+    "a_10060_7078"
+   ],
+   [
+    15.0,
+    "a_10060_26678"
+   ],
+   [
+    5.4,
+    "a_12850_37378"
+   ],
+   [
+    5.4,
+    "a_12850_17778"
+   ],
+   [
+    5.2,
+    "a_12850_7978"
+   ],
+   [
+    5.2,
+    "a_12850_27578"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 61,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "VDD",
+    0.0
+   ],
+   [
+    "a_11188_35400",
+    0.0
+   ],
+   [
+    "a_11188_15800",
+    0.0
+   ],
+   [
+    "OIP",
+    0.0
+   ],
+   [
+    "a_19364_38544",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": false
+}

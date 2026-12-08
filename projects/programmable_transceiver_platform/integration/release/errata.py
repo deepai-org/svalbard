@@ -71,6 +71,16 @@ def main():
     print('|---|---|---|---|---|')
     for s, rid, st, risk, mit in rows:
         print(f'| {s} | {_esc(rid)} | {st} | {_esc(risk)} | {_esc(mit)} |')
+    # ledger check (no orphaned requirement rows): same build_ledger as verify_release, no release dir
+    import tempfile, pathlib
+    sys.path.insert(0, here)
+    import verify_release as vr
+    with tempfile.TemporaryDirectory() as td:
+        _, _, _, errs = vr.build_ledger(chip, pathlib.Path(reg_dir), pathlib.Path(td), {r[1].split()[0] for r in rows},
+                                        vr.parse_register_entries(open(reg).read()), {})
+    if errs:
+        sys.stderr.write('errata.py: ledger errors\n' + '\n'.join(errs) + '\n')
+        sys.exit(1)
 
 
 if __name__ == '__main__':

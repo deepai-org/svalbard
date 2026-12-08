@@ -1,0 +1,111 @@
+{
+ "config": "term_buffer 6d3ab515 (R+C rcx_cand3) + REF 0.53 VDD (pt_txpad_bias RR_T 17.6 um measures 0.5288-0.5294)",
+ "limit_mV": 16.5,
+ "diagnosis": "w_op_ss50/op.txt: LOCAL_OUT nodes 2.739-2.759 V, OUT 1.527-1.536 V at ss 3.15 V: 1.2 V drop across the isolation devices, not wiring",
+ "v6": {
+  "g3_ss315": {
+   "main_mV": 3.73,
+   "main_post_mV": 4.07,
+   "step": {
+    "step_mV": 19.99,
+    "overshoot_pct": 5.2,
+    "pm_est_deg": 64.4,
+    "settle2pct_ns": 32.7
+   }
+  },
+  "g3_tt": {
+   "main_mV": 3.7,
+   "main_post_mV": 4.45,
+   "step": {
+    "step_mV": 19.95,
+    "overshoot_pct": 8.24,
+    "pm_est_deg": 60.6,
+    "settle2pct_ns": 14.3
+   }
+  },
+  "g3_ss350": {
+   "main_mV": 3.77,
+   "main_post_mV": 4.3,
+   "step": {
+    "step_mV": 19.98,
+    "overshoot_pct": 7.91,
+    "pm_est_deg": 61.0,
+    "settle2pct_ns": 17.7
+   }
+  },
+  "g3_ff35": {
+   "main_mV": 4.08,
+   "main_post_mV": 7.13,
+   "step": {
+    "step_mV": 18.21,
+    "overshoot_pct": 4.65,
+    "pm_est_deg": 65.1,
+    "settle2pct_ns": 10.5
+   }
+  }
+ },
+ "v5_shipped_ref0.5": {
+  "n_base_ss315": {
+   "main_mV": 4.47,
+   "main_post_mV": 48.51
+  },
+  "b_tt": {
+   "main_mV": 3.45,
+   "main_post_mV": 13.4
+  },
+  "b_ss350": {
+   "main_mV": 3.62,
+   "main_post_mV": 19.31
+  },
+  "b_ff35": {
+   "main_mV": 3.63,
+   "main_post_mV": 9.73
+  }
+ },
+ "pm_negctl_no_mim_tt": {
+  "step_mV": 19.96,
+  "overshoot_pct": 33.44,
+  "pm_est_deg": 36.3,
+  "settle2pct_ns": 21.9
+ },
+ "mismatch_mc": [
+  "ff35 n 16 MAIN+POST max 8.43 mean 7.32 sd 0.64 mean+3sd 9.23 | MAIN max 5.43",
+  "ss315 n 16 MAIN+POST max 5.5 mean 4.28 sd 0.69 mean+3sd 6.34 | MAIN max 5.15"
+ ],
+ "mismatch_live": {
+  "seed1": 3.59,
+  "seed2": 4.63,
+  "seed1_repeat": 3.59
+ },
+ "ratio_limit": {
+  "eco1_0.535_ff35_mp": 24.48,
+  "eco2_0.55_ff35_mp": 25.94,
+  "note": "ECO2 at 0.55: header+pass PMOS limit at 46 mA"
+ },
+ "swing_stress_bench_far_diff_V": {
+  "tt": [
+   0.4296,
+   0.4489
+  ],
+  "ss350": [
+   0.4618,
+   0.4827
+  ],
+  "ff35": [
+   0.4262,
+   0.4422
+  ],
+  "vcm_v5": [
+   1.6465,
+   1.7464,
+   1.7464
+  ],
+  "vcm_v6": [
+   1.7453,
+   1.8512,
+   1.8509
+  ],
+  "stress": "all ok (swing/*.show, parse.py)",
+  "known_answer": "VTV 2.2 tt = 0.5192 (v5)"
+ }
+}

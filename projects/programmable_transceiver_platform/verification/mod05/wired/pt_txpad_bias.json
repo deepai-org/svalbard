@@ -1,15 +1,18 @@
 {
  "block": "pt_txpad_bias",
  "gds": "projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias.gds.gz",
- "gds_sha256": "5f2f353f02b1a67e721d72e44d268ee0f19582d7258aa40283871df948b4456e",
- "verdict": "COVERED",
+ "gds_sha256": "9fe3d764449c9c589a6cd3a0909c0c103e8db540607c3f7066b286f5947f7d72",
+ "gds_content_sha256": "8d48d94784bb3dc5be828904dd9c1df96e0b0bd2e77d9e0f65afdb1bda4b20ce",
+ "verdict": "VERIFIED (v6 Item 6)",
  "checks": {
-  "drc": "projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias-kldrc.json",
-  "lvs": "scratch/evidence-audit/lvs-results.jsonl (match vs pt_txpad_bias.ext.spice)",
-  "sim": "projects/programmable_transceiver_platform/analog/core_support/evidence/core_support_evidence.json"
+  "drc": "projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias-kldrc.json (KLayout main 0, antenna 0) + Magic DRC 0 (flow and scratch/v6/tbuf/txb/m_176)",
+  "lvs": "scratch/v6/tbuf/txb/kl_176 (KLayout read-back MATCH vs pt_txpad_bias.spice; negctl txb/kl_176neg: no match) + netgen unique (pt_txpad_bias-lvs.txt)",
+  "sim": "scratch/v6/tbuf/REPORT.md (BUF_REF/VDD 0.5288-0.5294 on the extraction, tt/ss/ff)",
+  "int37": "PASS",
+  "parity": "scratch/v6/tbuf/txb/parity176.json (no M4/M5 change)",
+  "xor": "L=20 regen XOR-identical to shipped efe6e254; new cell differs only in the RR_T resistor area"
  },
- "note": "evidence and ext committed together (cdb70974).",
- "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "note": "RR_T 20 -> 17.6 um (BUF_REF 0.5 -> 0.529 VDD) for the WTX-08 TERM_VCM raise.",
  "date": "2026-12-08",
  "pass": true
 }

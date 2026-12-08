@@ -1,15 +1,16 @@
 {
  "block": "term_buffer",
  "gds": "projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/buffer_compensated_flat.gds",
- "gds_sha256": "4eeffd1a3dbbcd803e54e1f4f4e4fa16e0477b9674b88ec5eae90bbf8a07cc31",
- "verdict": "COVERED",
+ "gds_sha256": "6d3ab5158a69131134041e643b75e34b0b0db32a4400d98caa96ebaa69642b15",
+ "verdict": "VERIFIED (v6 Item 6)",
  "checks": {
-  "drc": "projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/attached_tx_buffer_compact2-kldrc.json",
-  "lvs": "scratch/reviews/rc_audit/results/term_buffer/tbv-rcx.json",
-  "sim": "scratch/v5/wtx08/REPORT.md (Gate 3, R+C 4eeffd1a, tbuf/)"
+  "drc": "scratch/v6/tbuf/eco/kd_cand3/kldrc.json (KLayout main 0, antenna 0; negctl eco/kd_neg 2/2) + Magic DRC 0 (eco/m_cand3/drc.txt)",
+  "lvs": "scratch/v6/tbuf/eco/kl_cand3 (KLayout read-back LVS MATCH vs eco/intended2.spice = v1 base extraction + 92 complement pfets; negctl eco/kl_neg2: no match)",
+  "sim": "scratch/v6/tbuf/REPORT.md (R+C rcx_cand3 diag+fixcap 44446 R; WTX-12 tt/ss3.15/ss3.50/ff3.5 at REF 0.53 VDD, PM est, mismatch MC)",
+  "int37": "verification/diode_lvpwell_check.py PASS",
+  "parity": "scratch/v6/tbuf/eco/w/parity3.json (outline, 6 pins, M4/M5 supply halo ok vs 4eeffd1a)"
  },
- "note": "function bench on shipped bytes (known answer tt REF 1.65 V MAIN 3.45 mV). Known erratum WTX-12: ss 3.15 V MAIN+POST 48.5 mV vs 16.5 mV limit.",
- "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "note": "ECO of 4eeffd1a: +16+16 pfet 20/0.28 and +30+30 pfet 10/0.28 BUFFER_COMPLEMENT devices (LOCAL_OUT->OUT isolation path was the 1.2 V drop, not wiring). Lifecycle netlist subckt = C-only extraction of these bytes.",
  "date": "2026-12-08",
  "pass": true
 }

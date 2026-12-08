@@ -36,6 +36,6 @@ pt_txpad_bias | projects/programmable_transceiver_platform/analog/core_support/d
 pt_vco_replica | scratch/timing/handoff/vco_replica.gds | OK | the handoff copy is the current layout: the published timing/generated/vco_replica.gds (ff00cb7f, 2026-11-10, untracked) has one cell fewer and differs on COMP / PPLUS (283 shapes); this copy carries its own DRC and read-back LVS records (scratch/timing/drc12) and built v0
 pt_wrx_cap | scratch/timing/handoff/wrx_cap_r8.gds | OK | timing handoff r8 copy = published wrx_cap bytes (plus INT-37 LVPWELL)
 selected_host_output | projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds | OK | cell inside packaging-assembly.gds
-term_buffer | projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/buffer_compensated_flat.gds | OK | WTX-12 v1 term_buffer GDS (4eeffd1a, its layout.json)
+term_buffer | projects/programmable_transceiver_platform/analog/pads/generated/termination-buffer-candidate/compact-array/buffer_compensated_flat.gds | OK | v6 term_buffer GDS (6d3ab515: v1 4eeffd1a + complement-switch ECO, scratch/v6/tbuf)
 tx_interlock | projects/programmable_transceiver_platform/analog/pads/generated/packaging-assembly.gds | OK | cell inside packaging-assembly.gds
 tx_steer | projects/programmable_transceiver_platform/analog/pads/generated/steering-buffer-compact/tx_steering_buffer_flat.gds | OK | steering buffer compact (e445a676, its kldrc)

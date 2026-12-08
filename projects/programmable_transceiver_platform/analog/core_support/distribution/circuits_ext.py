@@ -46,12 +46,13 @@ def refvcm(name='pt_refvcm'):
 
 
 TXB_UNIT = dict(w=2.0, l=20.0)    # 10 kohm nominal, ppolyf_u_1k
+TXB_REFT = dict(w=2.0, l=17.6)    # 8.8 kohm: BUF_REF = 0.529 VDD extracted (v6 Item 6 WTX-08: TERM_VCM raise the v6 term_buffer can regulate at ff 3.5 V MAIN+POST)
 
 
 def txpad_bias(name='pt_txpad_bias'):
     """Reference and bias for the TX-pad termination buffer, and the TX-pad detect PMOS bias (D-TXTERM).
 
-    BUF_REF  = VDD/2            (10k + 10k)   } exactly the divider fixture every pads bench used
+    BUF_REF  = 0.529 VDD        (8.8k + 10k)  } v6 (was VDD/2, the fixture every pads bench used); scratch/v6/tbuf
     BUF_BIAS = VDD * 3/11       (80k + 30k)   } (termination_buffer_connected.py RREF1/2, RBIAS1/2)
     Both dividers hang on PMOS headers closed by EN; EN = 0 gives 0 V on both (buffer tail off) and no current.
     DETECT_PBIAS: IBIAS_DET (10 uA sourced by an island bias output) -> NMOS diode -> x5 NMOS mirror ->
@@ -66,7 +67,7 @@ def txpad_bias(name='pt_txpad_bias'):
     c.n('IE_N', 'enb', 'EN', 'VSS', 4.0, 0.28)
     c.p('IE_P', 'enb', 'EN', 'VDD', 8.0, 0.28)
     c.p('PHR', 'rtop', 'enb', 'VDD', 20.0, 0.5, nf=4)
-    c.r('RR_T', 'rtop', 'BUF_REF', **TXB_UNIT)
+    c.r('RR_T', 'rtop', 'BUF_REF', **TXB_REFT)
     c.r('RR_B', 'BUF_REF', 'VSS', **TXB_UNIT)
     c.p('PHB', 'btop', 'enb', 'VDD', 10.0, 0.5, nf=2)
     prev = 'btop'

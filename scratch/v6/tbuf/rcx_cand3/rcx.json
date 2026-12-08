@@ -1,0 +1,95 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "eco/w/cand3.gds",
+ "gds_sha256": "6d3ab5158a69131134041e643b75e34b0b0db32a4400d98caa96ebaa69642b15",
+ "top": "buffer_compensated_flat",
+ "tol": "0.001",
+ "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 7.323,
+  "ground_c_after_pf": 2.145,
+  "ground_c_ref_pf": 2.145,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 26,
+  "nets_with_r": 14,
+  "resistors": 44446,
+  "r_total_ohm": 294713.6,
+  "coupling_pf": 2.59
+ },
+ "coverage_routed": {
+  "nets": 23,
+  "with_r": 15,
+  "without_r": [
+   [
+    19.0,
+    "COMP"
+   ],
+   [
+    12.6,
+    "BUFFER_COMPLEMENT_BLEED_4"
+   ],
+   [
+    11.8,
+    "BUFFER_COMPLEMENT_BLEED_5"
+   ],
+   [
+    11.1,
+    "BUFFER_COMPLEMENT_BLEED_3"
+   ],
+   [
+    9.6,
+    "BUFFER_COMPLEMENT_BLEED_2"
+   ],
+   [
+    8.2,
+    "BUFFER_COMPLEMENT_BLEED_1"
+   ],
+   [
+    7.0,
+    "BUFFER_COMPLEMENT_BLEED_0"
+   ],
+   [
+    6.3,
+    "BUFFER_COMPLEMENT_BLEED_6"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 23,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "ENABLE_B",
+    0.0
+   ],
+   [
+    "LOCAL_OUT",
+    0.0
+   ],
+   [
+    "BUFFER_COMPLEMENT_GATE",
+    0.0
+   ],
+   [
+    "BUFFER_COMPLEMENT_WELL",
+    0.0
+   ],
+   [
+    "ENABLE",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

@@ -1,0 +1,15 @@
+{
+ "block": "pt_rxmix_q",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_q.gds",
+ "gds_sha256": "ef37c5d46d3583dd3ba9a5391185ace50c9b7732f8502ea2f0cb8528e404e821",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_q-kldrc.json (main=0, antenna=0)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (81/81 merged devices, 50/50 nets, 0 prop errors, Circuits match uniquely.) vs rxmix_q.lvs.spice (also claim-b5-rxmix-bbf-rework.md 964 MOS + 2 neg controls)",
+  "sim": "ngspice-46 KLU transient on fresh Magic-extracted ef37c5d4 netlist (2.40 GHz LO, 2.41 GHz RF 40 mVpp_diff -> 10 MHz IF): I_DD=3.06 mA (hib=0), V_BB_pp=51.0 mVpp downconversion confirmed"
+ },
+ "note": "SHA-matched DRC 0/0, fresh read-back LVS unique match, and direct Q-channel extracted ngspice 2.41 GHz -> 10 MHz downconversion PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

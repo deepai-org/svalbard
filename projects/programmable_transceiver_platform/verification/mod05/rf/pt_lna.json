@@ -1,0 +1,15 @@
+{
+ "block": "pt_lna",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/lna.gds",
+ "gds_sha256": "53ad8b9adbbf21dfaea77a137026f92aaa75abfe925186e596666d9f41cb2cd8",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped 53ad8b9a (INT-37 204/0 LVPWELL only vs 98c285de)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (187/187 devices, 88/88 nets, 0 prop errors, Circuits match uniquely.) vs analog/rf_rx/generated/lna.lvs.spice",
+  "sim": "ngspice-46 KLU on fresh Magic-extracted 53ad8b9a netlist (ct=7, tank 2.01 nH Q=7, deg 0.31 nH, dual 50-ohm I+Q mixer loads): I_DD=18.23 mA, V_dcm=3.053 V, S21_peak=+1.80 dB at 2.44 GHz (S21_2g44=+1.76 dB, Vtank=+4.56 dB; also scratch/v5/he20/he20_report.json full chain NF=6.56 dB, gain=29.45 dB)"
+ },
+ "note": "INT-37 LVPWELL-only edit (98c285de -> 53ad8b9a, 15 204/0 shapes); fresh DRC 0/0, read-back LVS 187/187 unique match, and extracted 2.44 GHz AC/DC bias check PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

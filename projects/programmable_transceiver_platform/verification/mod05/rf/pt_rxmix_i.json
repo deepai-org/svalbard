@@ -1,0 +1,15 @@
+{
+ "block": "pt_rxmix_i",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_i.gds",
+ "gds_sha256": "98476703f7dd56e9330b1aa373080576199c6dbad97c8e8efb73df7c351b542c",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_i-kldrc.json (main=0, antenna=0)",
+  "lvs": "projects/programmable_transceiver_platform/scratch/reviews/vet2-f/claim-b5-rxmix-bbf-rework.md (Magic read-back + Netgen unique match, 964 MOS + 2 failing negative controls)",
+  "sim": "projects/programmable_transceiver_platform/scratch/reviews/vet2-f/claim-b5-rxmix-bbf-rework.md (ngspice qualified R+C rcx.py, 7566 R: nom 24.22 dB / 4.60 mA, real_tt 21.40 dB, real_ss 19.49 dB) + scratch/v5/he20/he20_report.json"
+ },
+ "note": "Full SHA-matched DRC 0/0, read-back LVS + negative controls, and qualified R+C ngspice evidence in rxmix_i-kldrc.json, claim-b5-rxmix-bbf-rework.md, and he20_report.json.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

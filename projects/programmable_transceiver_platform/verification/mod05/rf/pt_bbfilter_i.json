@@ -1,0 +1,15 @@
+{
+ "block": "pt_bbfilter_i",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_i.gds",
+ "gds_sha256": "d1155d670ba5f344e5a344f9fef3abf38bc0ba95c22bc68a505bb8a94586f8f2",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_i-kldrc.json (main=0, antenna=0)",
+  "lvs": "projects/programmable_transceiver_platform/scratch/reviews/vet2-f/claim-b5-rxmix-bbf-rework.md (Magic read-back + Netgen unique match, 1198 MOS + 2 failing negative controls)",
+  "sim": "projects/programmable_transceiver_platform/scratch/reviews/vet2-f/claim-b5-rxmix-bbf-rework.md (ngspice qualified R+C rcx.py, 13940 R: RX 0 dB gain=-0.271 dB, peaking=0.898 dB, f3dB=14.05 MHz, I_DD=4.70 mA, out_cm=1.652 V; PGA 42 dB=41.20 dB; tx_observe HD3=-66.42 dBc)"
+ },
+ "note": "Full SHA-matched DRC, read-back LVS + negative controls, and qualified R+C ngspice evidence in bbfilter_i-kldrc.json and claim-b5-rxmix-bbf-rework.md.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

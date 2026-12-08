@@ -1,0 +1,15 @@
+{
+ "block": "pt_txmix_i",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_tx/generated/txmix_i.gds",
+ "gds_sha256": "5c0d4c9742a5f1c505fa7cefb1ff2d2645433507ca00dc203dc930e979a239d4",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped 5c0d4c97 (INT-37 204/0 LVPWELL only vs bc75ea88)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (46/46 devices, 34/34 nets, 0 prop errors, Circuits match uniquely.) vs analog/rf_tx/txmix_i.spice + 3 antenna diodes",
+  "sim": "ngspice-46 KLU transient on fresh Magic-extracted 5c0d4c97 netlist (2.4 GHz LO, 0.4 V diff BB, 500 ohm load): I_DD=1.014 mA, V_RF_diff=135.8 mVpp; plus scratch/v5/he20/he20_report.json full TX R+C HE20 OFDM closure directly on 5c0d4c97"
+ },
+ "note": "INT-37 LVPWELL-only edit (bc75ea88 -> 5c0d4c97, 2 204/0 shapes); fresh DRC 0/0, read-back LVS 46/46 unique match, and extracted 2.4 GHz upconversion + HE20 R+C PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

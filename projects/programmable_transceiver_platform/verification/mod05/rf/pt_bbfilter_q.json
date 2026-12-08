@@ -1,0 +1,15 @@
+{
+ "block": "pt_bbfilter_q",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_q.gds",
+ "gds_sha256": "a0b9f9c94f6c7b4c07fab2a610967b330126b285ed3d388694f0d712c35d714b",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_q-kldrc.json (main=0, antenna=0)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (652/652 devices, 320/320 nets, 0 prop errors, Circuits match uniquely.) vs bbfilter_q.lvs.spice (also claim-b5-rxmix-bbf-rework.md + 2 neg controls)",
+  "sim": "ngspice-46 KLU on fresh Magic-extracted a0b9f9c9 netlist (RX 0 dB gain2=1, qt=6): dc_gain=-0.236 dB, out_cm=1.649 V, I_DD=5.233 mA, 50 MHz rejection=-15.43 dB (exact match to bbfilter_i C-only -0.236 dB in claim-b5-rxmix-bbf-rework.md)"
+ },
+ "note": "SHA-matched DRC 0/0, fresh read-back LVS 652/652 unique match, and direct Q-channel extracted ngspice AC/DC verification PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

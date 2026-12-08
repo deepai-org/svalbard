@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_vreg",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_vreg.gds",
+ "gds_sha256": "51598c9745662b103ac0ed6cdf960d34a323387a5ea8ddfff81b6d9c37f54737",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lo_vreg-kldrc.json (main=0, antenna=0)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (46/46 devices, 30/30 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_vreg.lvs.spice",
+  "sim": "ngspice-46 DC op on fresh Magic-extracted 51598c97 netlist (VIN=3.3 V, VREF=1.2 V, trim=6, 25 mA load, rshunt=1e12): VOUT=2.697 V, I_Q=20.52 uA (exact match to scratch/reviews/rc_audit/results/lo_vreg-rcx.json + lo_vreg-bench.json: VOUT=2.6965 V, PSRR 1 MHz=66.4 dB)"
+ },
+ "note": "RF LO LDO (51598c97): SHA-matched DRC 0/0, fresh read-back LVS 46/46 unique match, and extracted DC regulation + RCX/PSRR bench PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

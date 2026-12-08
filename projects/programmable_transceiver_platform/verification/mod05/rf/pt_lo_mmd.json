@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_mmd",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_mmd.gds",
+ "gds_sha256": "3436200de1508f24dae7b9fdff83f236bc61a51c07e9de6afa2b6c0961b63911",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lo_mmd-kldrc.json (main=0, antenna=0)",
+  "lvs": "scratch/v5/lo17/lo17_summary.json (hierarchical + read-back LVS Circuits match uniquely, 0 XOR shapes vs RCX GDS)",
+  "sim": "scratch/v5/lo17/lo17_summary.json (ngspice 49/49 extracted R+C cases PASS across odd/even N_reg=16..26, tt/ss 3.50 V/ff/ss 3.15 V, boundary 31/32/63 + 3/3 negative controls detected)"
+ },
+ "note": "LO-17 v5 optc4 rework (e938a4ed): full SHA-matched DRC, LVS, and 49/49 extracted R+C ngspice verification in scratch/v5/lo17/lo17_summary.json.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

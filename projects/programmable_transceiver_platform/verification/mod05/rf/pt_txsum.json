@@ -1,0 +1,15 @@
+{
+ "block": "pt_txsum",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_tx/generated/txsum.gds",
+ "gds_sha256": "ecb01298cb2c069b78ac89138ae5c6687a3687e3d49f9f18924d889b1a16a0b7",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped ecb01298 (INT-37 204/0 LVPWELL only vs 7b042faa)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (14/14 devices, 12/12 nets, 0 prop errors, Circuits match uniquely.) vs analog/rf_tx/txsum.spice + 1 antenna diode",
+  "sim": "ngspice-46 KLU AC sweep on fresh Magic-extracted ecb01298 netlist (en=1, 2.4 GHz diff I+Q inputs): gain_2g4=-0.185 dB; plus scratch/v5/he20/he20_report.json full TX R+C HE20 OFDM closure directly on ecb01298"
+ },
+ "note": "INT-37 LVPWELL-only edit (7b042faa -> ecb01298, 1 204/0 shape); fresh DRC 0/0, read-back LVS 14/14 unique match, and extracted 2.4 GHz AC + HE20 R+C PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

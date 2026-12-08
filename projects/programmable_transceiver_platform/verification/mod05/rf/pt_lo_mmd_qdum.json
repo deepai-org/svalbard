@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_mmd_qdum",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_mmd_qdum.gds",
+ "gds_sha256": "bf1b484ca3ad623fe112023c2cd1403facb9d0d1884ee9531e68f32010b64f4d",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped bf1b484c (INT-37 204/0 LVPWELL only vs 4208765a)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (38/38 devices, 24/24 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_mmd_qdum.lvs.spice",
+  "sim": "ngspice-46 AC/DC check on fresh Magic-extracted bf1b484c netlist (EN=3.3 V, 2.4 GHz): I_DD=7.74 mA, C_in(LP, 2.4 GHz)=151.7 fF"
+ },
+ "note": "Quadrature dummy load for QVCO tank (bf1b484c, INT-37 2 204/0 shapes); fresh DRC 0/0, read-back LVS 38/38 unique match, and extracted 2.4 GHz C_in/DC load check PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

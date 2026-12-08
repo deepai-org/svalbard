@@ -1,0 +1,15 @@
+{
+ "block": "pt_core_bias_rf",
+ "gds": "scratch/core-bias-rf/routing/pt_core_bias_routed.gds",
+ "gds_sha256": "98a7adf6ddf805b35c1c14f03c76a04f0ff8dda765e64adb5abb7c0c98052881",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "scratch/core-bias-rf/routing/pt_core_bias_routed-record.json (KLayout 0.30.9 gf180mcu.drc: main=0, antenna=0)",
+  "lvs": "scratch/core-bias-rf/device-lvs/report.json (Magic flat GDS read-back + Netgen device-level LVS on exact 98a7adf6: 1528/1528 devices, 963/963 nets, Circuits match uniquely, 3/3 negative controls rejected, accepted 2 transposed-MIM area-identical pairs)",
+  "sim": "scratch/core-bias-rf/bias-check/report.json (ngspice 49/49 cases PASS across 13 PVT corners, trim, off/rail/enable for all RF consumers + negative control rejected: Vbg=1.207..1.219 V, I_out=7.66..11.99 uA, I_VDD=0.097..0.201 mA)"
+ },
+ "note": "Full SHA-matched DRC 0/0, device-level read-back LVS (1528/1528 + 3 neg controls), and 49-case ngspice bias verification consolidated into MOD-05 record.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

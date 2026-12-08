@@ -1,0 +1,15 @@
+{
+ "block": "pad_rftxpad",
+ "gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-tx/pad.gds",
+ "gds_sha256": "12e14aafe915c6fd075963f0534c7e76f5ff251334aa9045ff254028807baf65",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-tx/pad_rftxpad-kldrc.json (main=0, antenna=0)",
+  "lvs": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-tx/pad-lvs-kl.json (KLayout read-back LVS match) + pc81-rftxpad-t8.json (read-back LVS + 2 failing negative controls)",
+  "sim": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-tx/pc81-rftxpad-t8.json (ngspice HBM 1 kV 6.84/5.90 V PASS, CDM 1 A 9.67/8.25 V PASS, MOS gates <=2.79 V, 2.4 GHz cbench 1.172/1.153 pF)"
+ },
+ "note": "All checks already SHA-matched to shipped 12e14aaf in pc81-rftxpad-t8.json, pad_rftxpad-kldrc.json, and pad-lvs-kl.json; consolidated here for MOD-05.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,15 @@
+{
+ "block": "pt_char_rffet",
+ "gds": "projects/programmable_transceiver_platform/analog/characterization/generated/char_rffet.gds",
+ "gds_sha256": "21c7f9e18b0a6286fa2931d29f34de72e5f54ef865e50137661c1fe0a318c04e",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on exact shipped 21c7f9e1",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (1/1 device, 3/3 nets, 0 prop errors, Circuits match uniquely.) vs char_rffet.lvs.spice (also char_rffet-physical.json)",
+  "sim": "ngspice-46 DC sweep on fresh Magic-extracted 21c7f9e1 netlist (Vds=1.2 V, Vgs=0..1.8 V): Id(1.0 V)=0.333 mA, Id(1.8 V)=1.737 mA, gm_max=1.934 mS, Vth=0.794 V"
+ },
+ "note": "RF FET characterization DUT: fresh DRC 0/0, read-back LVS 1/1 unique match, and extracted DC Id/gm sweep confirm live NFET with no open/short.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

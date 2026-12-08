@@ -1,0 +1,15 @@
+{
+ "block": "pt_dac_i",
+ "gds": "projects/programmable_transceiver_platform/analog/converters/generated/dac_i.gds",
+ "gds_sha256": "0253061b32444a6a604e2c92708cf1c3b5b92d9fb880a2d3870c1410951ece60",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped 0253061b (INT-37 204/0 LVPWELL only vs 7b74802d)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (6639/6639 devices, 4941/4941 nets, 0 prop errors, Circuits match uniquely.) vs dac_i.lvs_ref.spice + gf180mcu_fd_sc_mcu7t5v0.spice",
+  "sim": "ngspice-46 KLU on fresh Magic-extracted 0253061b netlist (40 MHz CLK, signed 10-bit step -512 -> +511): Vdiff(-512)=-1.009 V, Vdiff(+511)=+0.9985 V, full-scale swing=2.007 Vpp_diff, I_DD=1.945 mA (plus pre-INT-37 R+C static dac_i-rc-static_tt.json)"
+ },
+ "note": "INT-37 LVPWELL-only edit (7b74802d -> 0253061b, 13 204/0 shapes); fresh DRC 0/0, read-back LVS 6639/6639 unique match, and extracted full-scale DAC step PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

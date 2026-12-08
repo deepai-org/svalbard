@@ -1,0 +1,15 @@
+{
+ "block": "pt_adc_q",
+ "gds": "projects/programmable_transceiver_platform/analog/converters/generated/adc_q.gds",
+ "gds_sha256": "ea7e823b0942d5d9d3de1ad9f387bbb515cdab18f6dfa82d735f06fb3c04ef46",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped ea7e823b (INT-37 204/0 LVPWELL only vs fbd7c307)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (3795/3795 devices, 2585/2585 nets, 0 prop errors, Circuits match uniquely.) vs adc_q.lvs_ref.spice + gf180mcu_fd_sc_mcu7t5v0.spice",
+  "sim": "ngspice-46 KLU on fresh Magic-extracted ea7e823b netlist (40 MS/s interleaved ILEN=1, VREF=1.0 V, VCM=1.65 V): DONE_A=3.65 V, DONE_B=3.41 V, I_DD=5.27 mA; +0.6 V -> CODE[9:8]=01, -0.6 V -> CODE[9:8]=10 on both cores"
+ },
+ "note": "INT-37 LVPWELL-only edit (fbd7c307 -> ea7e823b, 12 204/0 shapes); fresh DRC 0/0, read-back LVS 3795/3795 unique match, and extracted 40 MS/s interleaved SAR conversion PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

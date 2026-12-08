@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_txbuf",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_txbuf.gds",
+ "gds_sha256": "35572e005d26762842fd872dd8badb3a987b5a2582bebaef67e88dd99e52fc76",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lo_txbuf-kldrc.json (main=0, antenna=0)",
+  "lvs": "projects/programmable_transceiver_platform/analog/timing/generated/lo_txbuf-readback-lvs.json (216/216 devices, Netgen unique match, 0 prop errors)",
+  "sim": "scratch/v4/lo16/lo16_v12_pullback_summary.json (ngspice 5-corner R+C 2.4 GHz bench: typical 36.79 mA, 90.22 deg IQ, 50.0% duty; ss 3.15 V chip-strap PASS) + scratch/v5/he20/he20_report.json"
+ },
+ "note": "LO-16 v12 M4/M5 OBS pullback (35572e00): full SHA-matched DRC, read-back LVS, and 5-corner R+C ngspice verification consolidated into MOD-05 record.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

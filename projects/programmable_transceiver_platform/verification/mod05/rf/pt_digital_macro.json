@@ -1,0 +1,15 @@
+{
+ "block": "pt_digital_macro",
+ "gds": "projects/programmable_transceiver_platform/integration/macro/rf/pt_digital_macro.gds",
+ "gds_sha256": "7a6ff91ae1b44f09510024797883ac365f0fc00d25c7108928697517a19aad67",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/integration/release/notes-rf.md item 5 + integration/macro/rf/metrics.json (DRC=0, antenna=0, XOR=0, clamp_check=61/61)",
+  "lvs": "projects/programmable_transceiver_platform/integration/release/notes-rf.md item 5 + integration/macro/rf/metrics.json (LVS=0)",
+  "sim": "projects/programmable_transceiver_platform/integration/macro/rf/gls-report.json (GLS status=pass) + notes-rf.md items 5 & 7 (12-corner + OCV + ff_n40C_3v60 STA 0 hold violations; chip_smoke layout mode 3874 commands 127/127 control ports 0 faults)"
+ },
+ "note": "RF digital macro uncompressed GDS SHA 7a6ff91ae1b44f09 (integration/macro/rf/sha256.txt, carried unchanged from v2); DRC/LVS/antenna 0, GLS PASS, STA PASS, chip_smoke layout mode PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

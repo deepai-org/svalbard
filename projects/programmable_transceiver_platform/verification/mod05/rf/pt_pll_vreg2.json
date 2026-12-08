@@ -1,0 +1,15 @@
+{
+ "block": "pt_pll_vreg2",
+ "gds": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds",
+ "gds_sha256": "b2af4c263903b0ecb0905115532341598939d4582adfefa52591ddcd7d5fc821",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1-kldrc.json (main=0, antenna=0)",
+  "lvs": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1-lvs-kl.json (KLayout match) + fresh Magic 8.3.678 GDS read-back + Netgen 1.5.323 rerun (26/26 devices, 15/15 nets, 0 prop errors, Circuits match uniquely.) vs pt_pll_vreg2_r1-lvs-reference.spice",
+  "sim": "ngspice-46 DC op on fresh Magic-extracted b2af4c26 netlist (VIN=3.3 V, 7 mA load on both VOUT_TX and VOUT_CDR, BYP=0): VOUT_TX=2.948 V, VOUT_CDR=2.948 V, I_VIN=14.02 mA (r1 TIM-38 BYP fallback documented in notes-rf.md)"
+ },
+ "note": "RF chip ships pt_pll_vreg2_r1.gds (b2af4c26, distinct from wired r2 5a6cd14d): SHA-matched DRC 0/0, KLayout + Magic/Netgen read-back LVS 26/26 unique match, and extracted dual-output DC regulation PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

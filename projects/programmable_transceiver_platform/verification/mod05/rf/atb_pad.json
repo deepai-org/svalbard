@@ -1,0 +1,15 @@
+{
+ "block": "atb_pad",
+ "gds": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/atb_pad.gds",
+ "gds_sha256": "05d3b2666e0bcb09573cb8195ec1a28fd6114e5467aa21485905005c6173d285",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) rerun on exact 05d3b266 bytes (also INT-37 publish-2026-12-01.txt: 204/0 LVPWELL only, 0/0)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (31/31 devices, 18/18 nets, unique match, 0 prop errors) AND KLayout 0.30.9 gf180mcu.lvs flat (Congratulations! Netlists match.) vs analog/island_support/generated/views/layout/atb_pad.spice",
+  "sim": "ngspice-46 on Magic-extracted 05d3b266 netlist: SEL=0 -> BUS=15.7 nV (off); SEL=1 -> BUS=1.1995 V tracking PAD=1.200 V (I_VDD=63 pA)"
+ },
+ "note": "Verified cell-internal INT-37 LVPWELL (204/0) on v5rel-rf shipped atb_pad 05d3b266: zero internal shorts in both Magic and KLayout LVS; clean pass-gate transfer in ngspice. (Wired chip ac3133b9 revert was due to LEF pin offset without re-route, not a cell defect.)",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,15 @@
+{
+ "block": "pt_txmix_q",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_tx/generated/txmix_q.gds",
+ "gds_sha256": "24319dade58affc5a3e36fd7da8704f0df85d6c5cbcc13cfd0f805ec268006de",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped 24319dad (INT-37 204/0 LVPWELL only vs b6bd6ce4)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (46/46 devices, 34/34 nets, 0 prop errors, Circuits match uniquely.) vs analog/rf_tx/txmix_q.spice + 3 antenna diodes",
+  "sim": "ngspice-46 KLU transient on fresh Magic-extracted 24319dad netlist (2.4 GHz LO, 0.4 V diff BB, 500 ohm load): I_DD=1.014 mA, V_RF_diff=135.8 mVpp (exact symmetry with pt_txmix_i)"
+ },
+ "note": "INT-37 LVPWELL-only edit (b6bd6ce4 -> 24319dad, 2 204/0 shapes); fresh DRC 0/0, read-back LVS 46/46 unique match, and direct Q-channel extracted 2.4 GHz upconversion PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

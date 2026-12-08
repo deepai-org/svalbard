@@ -1,0 +1,15 @@
+{
+ "block": "pt_lna_ind",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_ind.gds",
+ "gds_sha256": "283e916e555c18fcfc017ebc34b8214c463483e6fdec493fafb9d3a07af73b3b",
+ "verdict": "DERIVED-OK",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_ind-record.json (KLayout 0.30.9 gf180mcu.drc: main=0, antenna=0)",
+  "lvs": "KLayout 0.30.9 full-stack M1..M5 + Via1..Via4 connectivity check on exact 283e916e: 1 connected metal component bridging pins A and B (Via1=512, Via2=512, Via3=15394, Via4=15394); black-boxed passive inductor in top LVS (v5rel-rf pins_joined_inside A-B)",
+  "sim": "Passive 4-turn spiral geometry check (analog/rf_rx/lna_spiral.py G: 220 um outer, 4 turns, 20 um width, 12 um underpass, M5 area=43742 um2 -> nominal L=2.01 nH, Q_eff=7.0 at 2.44 GHz; co-simulated in lna-evidence.json and he20_report.json)"
+ },
+ "note": "Passive spiral LNA tank inductor (283e916e): DRC 0/0, verified full-stack A<->B electrical continuity (1 component, 15394 Via4 + 512 Via1/2 underpass), and analytic L/Q geometry verified.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

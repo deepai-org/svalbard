@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_pfdcp",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_pfdcp.gds",
+ "gds_sha256": "bf80a5b75286c1f774bd3f61b177ae556f3f7a068d1301e3c3f87a529ff73d2c",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped bf80a5b7 (INT-37 204/0 LVPWELL only vs 342c89ee)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (96/96 devices, 62/62 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_pfdcp.lvs.spice",
+  "sim": "ngspice-46 KLU transient on fresh Magic-extracted bf80a5b7 netlist (VTUNE=1.65 V, IBIAS=10 uA, ICP=11, PRE init pulse): I_CP(UP)=+98.35 uA, I_CP(DN)=-97.83 uA (0.53% UP/DN match)"
+ },
+ "note": "RF PLL PFD+CP (bf80a5b7, INT-37 1 204/0 shape): fresh DRC 0/0, read-back LVS 96/96 unique match, and extracted UP/DN bidirectional charge-pump current check PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

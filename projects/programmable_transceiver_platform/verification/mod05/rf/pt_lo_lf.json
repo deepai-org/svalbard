@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_lf",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_lf.gds",
+ "gds_sha256": "28b4b386ecaec2c7e2a7b94a46f423254dd0dede81773daeb683d41d384059ab",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lo_lf-kldrc.json (main=0, antenna=0)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (5/5 devices, 4/4 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_lf.lvs.spice",
+  "sim": "ngspice-46 AC impedance sweep on fresh Magic-extracted 28b4b386 netlist (Vbias=1.65 V, moscap_typical): Z_CP(10 kHz)=53.48 kOhm -> C_total=297.6 pF, Z_CP(1 MHz)=7.10 kOhm, Z_CP(10 MHz)=2.42 kOhm, V_VT/I_CP rolloff confirmed"
+ },
+ "note": "Passive RF PLL loop filter (28b4b386): SHA-matched DRC 0/0, fresh read-back LVS 5/5 unique match, and extracted AC impedance/capacitance extraction PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

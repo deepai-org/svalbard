@@ -1,0 +1,15 @@
+{
+ "block": "pt_rfdriver",
+ "gds": "projects/programmable_transceiver_platform/analog/rf_tx/generated/rfdriver.gds",
+ "gds_sha256": "dbdd420522d2e41c9d955b99685f841790de431597bcf3ec928d23cdfa579963",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped dbdd4205 (INT-37 204/0 LVPWELL only vs ad082e3c)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (123/123 devices, 69/69 nets, 0 prop errors, Circuits match uniquely.) vs published i13 schematic git a3865677:analog/rf_tx/rfdriver.spice + 9 antenna diodes",
+  "sim": "ngspice-46 KLU on fresh Magic-extracted dbdd4205 netlist (en=1, g[3:0]=1111, 20 nH choke, 100 ohm diff load): I_DD=58.12 mA, 2.4 GHz AC gain=+22.0 dB; plus scratch/v5/he20/he20_report.json full TX R+C HE20 OFDM closure directly on dbdd4205 (-6.95 dBm, EVM=-28.38 dB, ACLR=38.7 dB)"
+ },
+ "note": "INT-37 LVPWELL-only edit (ad082e3c -> dbdd4205, 8 204/0 shapes); fresh DRC 0/0, read-back LVS 123/123 unique match vs published i13 schematic (a3865677), and ngspice + HE20 R+C PASS. HYGIENE NOTE: HEAD analog/rf_tx/rfdriver.spice contains 32 extra unpublished study cascode fingers from commit 06df4e7e (not shipped).",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_obs",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_obs.gds",
+ "gds_sha256": "98625d6ca7b07fc82c1a79d37e57114a3e65d106c34a800efe3220563e7103ab",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lo_obs-kldrc.json (main=0, antenna=0)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (67/67 devices, 42/42 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_obs.lvs.spice",
+  "sim": "ngspice-46 KLU transient on fresh Magic-extracted 98625d6c netlist (2.4 GHz diff sine on LP/LN, EN=3.3 V): OBS toggles rail-to-rail (-0.03..3.36 V) at f_out=299.9 MHz (exact divide-by-8)"
+ },
+ "note": "LO observation divide-by-8 buffer (98625d6c): SHA-matched DRC 0/0, fresh read-back LVS 67/67 unique match, and extracted 2.4 GHz -> 300 MHz transient PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

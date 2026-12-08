@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_ext",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_ext.gds",
+ "gds_sha256": "87bf2a1b7ca624c33b66187646484e84fc599562515efa33ff7b227d9b3f4b3b",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped 87bf2a1b (INT-37 204/0 LVPWELL only vs 323dd3dd)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (143/143 devices, 76/76 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_ext.lvs.spice",
+  "sim": "ngspice-46 KLU on fresh Magic-extracted 87bf2a1b netlist (2.4 GHz internal I/Q LO mux, 30 fF loads): f_out=2.400 GHz, V_LOI_diff=2.153 Vpp, V_LOQ_diff=2.064 Vpp"
+ },
+ "note": "INT-37 LVPWELL-only edit (323dd3dd -> 87bf2a1b, 4 204/0 shapes); fresh DRC 0/0, read-back LVS 143/143 unique match, and extracted 2.4 GHz quadrature LO mux transient PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

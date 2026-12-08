@@ -1,0 +1,15 @@
+{
+ "block": "pt_lo_vtdet",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_vtdet.gds",
+ "gds_sha256": "27a57199b4c3ee9e480452188a50f0aae1cf32684475248f6f1d4be54e6a949e",
+ "verdict": "STALE->RERUN",
+ "checks": {
+  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) fresh rerun on shipped 27a57199 (INT-37 204/0 LVPWELL only vs a2f43fec)",
+  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (30/30 devices, 18/18 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_vtdet.lvs.spice",
+  "sim": "ngspice-46 DC sweep on fresh Magic-extracted 27a57199 netlist (EN=3.3 V, VTUNE=2.0..3.3 V): DET(2.5 V)=5.4 nV, DET(3.25 V)=3.30 V, V_trip=3.025 V (=0.917*VDD, matches 0.92*VDD spec)"
+ },
+ "note": "QVCO VTUNE runaway detector (27a57199, INT-37 9 204/0 shapes): fresh DRC 0/0, read-back LVS 30/30 unique match, and extracted comparator trip sweep PASS.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

@@ -1,0 +1,15 @@
+{
+ "block": "pt_lc_qvco5",
+ "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lcvco/pt_lc_qvco5.gds",
+ "gds_sha256": "68b92149da1e5555efc51ace64222148edf72c06c49cb75cec23ec114dd8c08c",
+ "verdict": "COVERED",
+ "checks": {
+  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lcvco/lcvco5-kldrc.json (precheck main=0, antenna=0, sak-drc=0)",
+  "lvs": "scratch/v5/lo04/v5_lo04_summary.json + pt_lc_qvco5-asm.json (read-back LVS unique match, 0.000 um drop-in parity)",
+  "sim": "scratch/v5/lo04/v5_lo04_summary.json (ngspice 20-case extracted R+C startup/tuning matrix + qualified phase noise: Q=3.5 margin 3.09x TT / 2.54x SS 3.50 V, 2.40-2.50 GHz across +/-15% L, 0.06-1.20 deg IQ, 0.68-0.69 deg rms PN)"
+ },
+ "note": "LO-04 v5 rework (aed88b11): full SHA-matched DRC, LVS, and 20-case extracted R+C ngspice + phase-noise qualification in scratch/v5/lo04/v5_lo04_summary.json.",
+ "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "date": "2026-12-08",
+ "pass": true
+}

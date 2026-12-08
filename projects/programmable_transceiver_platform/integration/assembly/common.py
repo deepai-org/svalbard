@@ -281,8 +281,12 @@ ANT_DIODE['wired'] = ANT_DIODE['rf']        # same names where they exist on pt_
 SPC2_NETS = {}
 SPC3_NETS = {'rf': ('spi_cs_n', 'spi_sclk', 'spi_miso')}
 SPC4_NETS = {'rf': ('spi_mosi',)}
-# INT-39 / v5 item 6d: widen OpenROAD LO_I/Q routes via SIGW NDR (0.84-1.32 um across M1-M5, 2 x 2 vias, 2 x spacing).
-SIGW_NETS = {'rf': ('LO_IP', 'LO_IN', 'LO_QP', 'LO_QN')}
+# INT-39: widen OpenROAD high-speed / RF / LO / clock routes via SIGW NDR (0.84-1.32 um across M1-M5, 2 x 2 vias, 2 x spacing).
+SIGW_NETS = {
+    'rf': ('LO_IP', 'LO_IN', 'LO_QP', 'LO_QN'),
+    'wired': ('HSRX_P', 'HSRX_N', 'TX_MAIN_P', 'TX_MAIN_N', 'TX_POST_P', 'TX_POST_N',
+              'HOST_CLK', 'WIRE_CK', 'REF_IN', 'REF_IN_N'),
+}
 ROUTE_BLOCKS_M2 = {'wired': [(2066.0, 877.0, 2080.0, 1000.0)]}
 # Metal4-only router blockages (die um): WRX_EW[17] (v3 wired s5c/s5d, 5 x ANT.16_ii_ANT.4 ratio 985.4, DIODES_AREA=0)
 # already had its 6 x 6 um diode antd_135 at (1949.75, 2986.57), but OpenROAD hopped onto Metal4 for 3.36 um at

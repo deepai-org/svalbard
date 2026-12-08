@@ -29,7 +29,7 @@ pt_digital_macro | projects/programmable_transceiver_platform/integration/macro/
 pt_lc_qvco5 | projects/programmable_transceiver_platform/analog/timing/generated/lcvco/pt_lc_qvco5.gds | OK | QVCO published under generated/lcvco
 pt_lna_deg | projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_deg.gds | OK | passive (inductor), layout only; black-boxed in top LVS
 pt_lna_ind | projects/programmable_transceiver_platform/analog/rf_rx/generated/lna_ind.gds | OK | passive (inductor), layout only; black-boxed in top LVS
-pt_pll_vreg2 | projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds | OK | pt_rf keeps r1 by plan decision (coordinator 2026-12-01); r2 is used on pt_wired
+pt_pll_vreg2 | projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r3_rf.gds | OK | v6 Item 5 (TIM-40): pt_rf ships r3_rf (b66cdb3c, exact r1 outline); pt_wired ships r3_wired (pt_pll_vreg2.gds a1d79370, exact r2 outline)
 pt_ptrim | scratch/timing/handoff/ptrim.gds | OK | timing handoff copy = published bytes
 pt_refvcm | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_refvcm.gds.gz | OK | published gzipped (.gds.gz)
 pt_txpad_bias | projects/programmable_transceiver_platform/analog/core_support/distribution/generated/pt_txpad_bias.gds.gz | OK | the .gds.gz is the published block: its content is byte-identical to pt_txpad_bias.gds (efe6e254, pt_txpad_bias-layout.json); the earlier OPEN compared the compressed file

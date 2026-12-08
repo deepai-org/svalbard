@@ -1,451 +1,595 @@
 * NGSPICE file created from pt_pll_vreg2.ext - technology: gf180mcuD
 
 .subckt pt_pll_vreg2 VIN VOUT_TX VOUT_CDR VSS BYP_TX BYP_CDR ATB_OUT ATB_G
-X0 VSS INP VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=10u
-X1 RB_3 RB_4 VSS ppolyf_u_1k r_width=1u r_length=30u
-X2 BYPN_CDR BYP_CDR VIN VIN pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-X3 R2_4 R2_5 VSS ppolyf_u_1k r_width=1u r_length=30u
-X4 VSS INP VSS VSS nfet_03v3 ad=0.8567n pd=3.94688m as=0 ps=0 w=10u l=10u
-X5 VSS INP VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=10u l=10u
+X0 RB_3 RB_4 VSS ppolyf_u_1k r_width=1u r_length=30u
+X1 VSS INP VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=10u
+X2 R2_4 R2_5 VSS ppolyf_u_1k r_width=1u r_length=30u
+X3 TA NB TA_E VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X4 BYPN_CDR BYP_CDR VIN VIN pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X5 VSS INP VSS VSS nfet_03v3 ad=0.9275n pd=4.27312m as=0 ps=0 w=10u l=10u
 X6 VSS INP VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=10u l=10u
-X7 T NB VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
-X8 RB_1 RB_2 VSS ppolyf_u_1k r_width=1u r_length=30u
-X9 BYPN_TX BYP_TX VIN VIN pfet_03v3 ad=1.76p pd=8.88u as=0.88616n ps=4.0676m w=4u l=0.28u
-X10 VSS VG VSS VSS nfet_03v3 ad=17.0412p pd=78.34u as=17.0412p ps=78.34u w=38.73u l=38.73u
-X11 R2_2 R2_3 VSS ppolyf_u_1k r_width=1u r_length=30u
-X12 VSS VOUT_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X13 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X14 VSS VOUT_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X15 VG VOUT_TX T VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X7 RB_1 RB_2 VSS ppolyf_u_1k r_width=1u r_length=30u
+X8 VSS INP VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=10u l=10u
+X9 BYPN_TX BYP_TX VIN VIN pfet_03v3 ad=1.76p pd=8.88u as=0.89056n ps=4.092m w=4u l=0.28u
+X10 X1A INP TA VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=1u
+X11 VSS VG_TX VSS VSS nfet_03v3 ad=17.0412p pd=78.34u as=17.0412p ps=78.34u w=38.73u l=38.73u
+X12 R2_2 R2_3 VSS ppolyf_u_1k r_width=1u r_length=30u
+X13 VSS VOUT_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X14 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X15 VSS VOUT_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
 X16 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=22p pd=0.10088m as=22p ps=0.10088m w=50u l=0.28u
-X17 VG ATB_G VSS ppolyf_u_1k r_width=1u r_length=20u
-X18 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0.44n pd=2.0176m as=0 ps=0 w=50u l=0.28u
-X19 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X20 INP R2_1 VSS ppolyf_u_1k r_width=1u r_length=30u
-X21 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X22 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X23 RB_16 NB VSS ppolyf_u_1k r_width=1u r_length=30u
-X24 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X17 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X18 VG_TX ATB_G VSS ppolyf_u_1k r_width=1u r_length=20u
+X19 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0.44n pd=2.0176m as=0 ps=0 w=50u l=0.28u
+X20 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X21 INP R2_1 VSS ppolyf_u_1k r_width=1u r_length=30u
+X22 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X23 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X24 RB_16 NB VSS ppolyf_u_1k r_width=1u r_length=30u
 X25 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X26 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X27 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X28 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0.44n pd=2.0176m as=0 ps=0 w=50u l=0.28u
-X29 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X30 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X31 RB_8 RB_9 VSS ppolyf_u_1k r_width=1u r_length=30u
-X32 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X33 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X34 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X35 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X36 RB_14 RB_15 VSS ppolyf_u_1k r_width=1u r_length=30u
+X26 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X27 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X28 VG_TX BYPN_TX VIN VIN pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X29 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0.44n pd=2.0176m as=0 ps=0 w=50u l=0.28u
+X30 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X31 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X32 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X33 RB_8 RB_9 VSS ppolyf_u_1k r_width=1u r_length=30u
+X34 VG_CDR X1B VIN VIN pfet_03v3 ad=2.64p pd=14.64u as=0 ps=0 w=2u l=1u
+X35 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X36 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
 X37 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X38 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X39 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X40 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X41 VG VOUT_TX VIN VIN pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X38 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X39 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X40 RB_14 RB_15 VSS ppolyf_u_1k r_width=1u r_length=30u
+X41 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
 X42 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X43 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X44 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X45 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X46 RB_6 RB_7 VSS ppolyf_u_1k r_width=1u r_length=30u
-X47 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X48 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X49 X1 X1 VIN VIN pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=1u
+X43 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X44 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X45 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X46 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X47 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X48 RB_6 RB_7 VSS ppolyf_u_1k r_width=1u r_length=30u
+X49 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
 X50 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X51 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X52 R2_7 R2_8 VSS ppolyf_u_1k r_width=1u r_length=30u
-X53 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X51 R2_7 R2_8 VSS ppolyf_u_1k r_width=1u r_length=30u
+X52 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X53 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
 X54 RB_12 RB_13 VSS ppolyf_u_1k r_width=1u r_length=30u
 X55 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X56 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X57 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X58 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X59 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X60 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X61 RB_4 RB_5 VSS ppolyf_u_1k r_width=1u r_length=30u
-X62 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X63 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X64 R2_5 R2_6 VSS ppolyf_u_1k r_width=1u r_length=30u
+X56 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X57 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X58 VG_TX VOUT_TX TA VSS nfet_03v3 ad=1.76p pd=8.88u as=4.4p ps=22.64u w=4u l=1u
+X59 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X60 VG_TX VOUT_TX VIN VIN pfet_03v3 ad=2.64p pd=14.64u as=0 ps=0 w=2u l=1u
+X61 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X62 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X63 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X64 RB_4 RB_5 VSS ppolyf_u_1k r_width=1u r_length=30u
 X65 VOUT_TX BYPN_TX VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X66 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X67 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X68 RB_10 RB_11 VSS ppolyf_u_1k r_width=1u r_length=30u
+X66 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X67 R2_5 R2_6 VSS ppolyf_u_1k r_width=1u r_length=30u
+X68 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
 X69 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X70 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X71 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X72 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X73 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X74 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X75 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X76 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X77 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X78 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X79 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X80 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X81 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X82 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X83 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X84 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X85 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X86 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X87 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X88 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X89 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X90 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X91 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X92 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X93 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X94 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X95 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X96 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X97 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X98 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X99 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X100 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X101 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X102 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X103 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X104 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X105 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X106 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X107 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X108 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X109 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X110 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X111 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X112 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X113 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X114 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X115 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X116 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X117 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=44p pd=0.20088m as=26p ps=0.10052m w=100u l=2.7u
-X118 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X119 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X120 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X121 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=44p ps=0.20088m w=100u l=2.7u
-X122 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X123 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X124 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X125 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X126 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X127 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X128 VOUT_TX VG VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X129 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X130 VIN VG VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
-X131 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X132 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=1.596n pd=6.23192m as=3.12n ps=0.01206 w=100u l=2.7u
-X133 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X134 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X135 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X136 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X137 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X138 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X139 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X140 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X141 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X142 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X143 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X144 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X145 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X146 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X147 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X148 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X149 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X150 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X151 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X152 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X153 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X154 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X155 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X156 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X157 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X158 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X159 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X160 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X161 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X162 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X163 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X164 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X165 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X166 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X167 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X168 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X169 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X170 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X171 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X172 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X173 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X174 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X175 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X176 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X177 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X178 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X179 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X180 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X181 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X182 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X183 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X184 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X185 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X186 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X187 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X188 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X189 VOUT_CDR VG VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X190 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X191 VIN VG VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
-X192 RB_2 RB_3 VSS ppolyf_u_1k r_width=1u r_length=30u
-X193 R2_3 R2_4 VSS ppolyf_u_1k r_width=1u r_length=30u
-X194 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X195 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X196 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X197 VIN RB_1 VSS ppolyf_u_1k r_width=1u r_length=30u
-X198 BYPN_CDR BYP_CDR VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-X199 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X200 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X201 VSS VOUT_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X202 R2_1 R2_2 VSS ppolyf_u_1k r_width=1u r_length=30u
-X203 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X204 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X205 VSS VOUT_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X206 X1 INP T VSS nfet_03v3 ad=1.76p pd=8.88u as=4.4p ps=22.64u w=4u l=1u
-X207 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X208 BYPN_TX BYP_TX VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X70 TA_E BYPN_TX VSS VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+X71 TB NB TB_E VSS nfet_03v3 ad=4.4p pd=22.64u as=2.64p ps=13.76u w=2u l=2u
+X72 X1A X1A VIN VIN pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=1u
+X73 RB_10 RB_11 VSS ppolyf_u_1k r_width=1u r_length=30u
+X74 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X75 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X76 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X77 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X78 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X79 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X80 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X81 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X82 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X83 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X84 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X85 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X86 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X87 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X88 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X89 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X90 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X91 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X92 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X93 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X94 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X95 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X96 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X97 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X98 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X99 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X100 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X101 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X102 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X103 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X104 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X105 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X106 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X107 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X108 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X109 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X110 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X111 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X112 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X113 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X114 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X115 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X116 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X117 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X118 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X119 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X120 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X121 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X122 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X123 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=44p pd=0.20088m as=26p ps=0.10052m w=100u l=2.7u
+X124 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X125 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X126 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X127 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=44p ps=0.20088m w=100u l=2.7u
+X128 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X129 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X130 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X131 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X132 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X133 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X134 VOUT_TX VG_TX VIN VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X135 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X136 VIN VG_TX VOUT_TX VSS nfet_06v0_nvt ad=26p pd=0.10052m as=26p ps=0.10052m w=100u l=2.7u
+X137 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X138 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X139 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=1.596n pd=6.23192m as=3.12n ps=0.01206 w=100u l=2.7u
+X140 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X141 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X142 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X143 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X144 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X145 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X146 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X147 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X148 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X149 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X150 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X151 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X152 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X153 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X154 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X155 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X156 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X157 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X158 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X159 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X160 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X161 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X162 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X163 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X164 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X165 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X166 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X167 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X168 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X169 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X170 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X171 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X172 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X173 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X174 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X175 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X176 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X177 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X178 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X179 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X180 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X181 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X182 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X183 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X184 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X185 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X186 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X187 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X188 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X189 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X190 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X191 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X192 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X193 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X194 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X195 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X196 VOUT_CDR VG_CDR VIN VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X197 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X198 VIN VG_CDR VOUT_CDR VSS nfet_06v0_nvt ad=0 pd=0 as=0 ps=0 w=100u l=2.7u
+X199 RB_2 RB_3 VSS ppolyf_u_1k r_width=1u r_length=30u
+X200 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X201 X1B INP TB VSS nfet_03v3 ad=1.76p pd=8.88u as=0 ps=0 w=4u l=1u
+X202 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X203 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X204 R2_3 R2_4 VSS ppolyf_u_1k r_width=1u r_length=30u
+X205 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X206 VSS VG_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X207 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X208 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
 X209 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
-X210 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X211 RB_9 RB_10 VSS ppolyf_u_1k r_width=1u r_length=30u
-X212 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X213 RB_15 RB_16 VSS ppolyf_u_1k r_width=1u r_length=30u
-X214 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X215 VOUT_TX ATB_OUT VSS ppolyf_u_1k r_width=1u r_length=20u
-X216 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X217 RB_7 RB_8 VSS ppolyf_u_1k r_width=1u r_length=30u
-X218 VG X1 VIN VIN pfet_03v3 ad=1.76p pd=9.76u as=0 ps=0 w=2u l=1u
-X219 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X220 R2_8 VSS VSS ppolyf_u_1k r_width=1u r_length=30u
-X221 VIN INP VSS ppolyf_u_1k r_width=1u r_length=30u
-X222 RB_13 RB_14 VSS ppolyf_u_1k r_width=1u r_length=30u
-X223 VSS VG VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
-X224 NB NB VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=2u
-X225 RB_5 RB_6 VSS ppolyf_u_1k r_width=1u r_length=30u
-X226 R2_6 R2_7 VSS ppolyf_u_1k r_width=1u r_length=30u
-X227 RB_11 RB_12 VSS ppolyf_u_1k r_width=1u r_length=30u
-D0 VSS VIN diode_nd2ps_03v3 pj=13.88p area=12.0409p
-D1 VSS BYP_TX diode_nd2ps_03v3 pj=3.88p area=0.9409p
-D2 VSS VOUT_TX diode_nd2ps_03v3 pj=13.88p area=12.0409p
-D3 VSS VOUT_CDR diode_nd2ps_03v3 pj=13.88p area=12.0409p
-D4 VSS BYP_CDR diode_nd2ps_03v3 pj=3.92p area=0.9604p
-C0 NB RB_5 0.14105f
-C1 ATB_OUT BYP_TX 0.13218f
-C2 R2_7 R2_6 1.95559f
-C3 ATB_G BYP_CDR 0.09744f
-C4 R2_7 VOUT_TX 2.42332f
-C5 VOUT_CDR BYP_CDR 0.69605f
-C6 R2_7 R2_8 1.95559f
-C7 R2_1 R2_2 1.95559f
-C8 ATB_OUT RB_16 0
-C9 RB_15 RB_14 1.93116f
-C10 RB_12 VG 1.00502f
-C11 VG NB 5.51209f
-C12 BYPN_CDR VOUT_TX 2.74357f
-C13 VOUT_CDR X1 6.32263f
-C14 RB_13 NB 0.14105f
-C15 RB_12 RB_13 1.93116f
-C16 NB RB_4 0.14105f
-C17 VOUT_CDR BYPN_TX 2.57266f
-C18 VG RB_5 1.00502f
-C19 NB BYP_TX 0.06292f
-C20 R2_5 NB 0.43322f
-C21 RB_5 RB_4 1.93116f
-C22 INP T 0.28607f
-C23 VIN BYPN_CDR 30.18407f
-C24 R2_2 R2_3 1.95559f
-C25 RB_16 NB 0.16575f
-C26 NB R2_6 0.43322f
-C27 VOUT_CDR R2_2 0.07017f
-C28 RB_12 VOUT_TX 2.42332f
-C29 NB VOUT_TX 2.27987f
-C30 RB_13 VG 1.00502f
-C31 NB R2_8 0.43477f
-C32 VG RB_4 1.00502f
-C33 NB RB_2 2.18815f
-C34 RB_5 VOUT_TX 2.42332f
-C35 VG BYP_TX 0.59939f
-C36 NB RB_8 0.14105f
-C37 VG R2_5 0.81998f
-C38 NB VIN 0.12009f
-C39 R2_3 R2_4 1.95559f
-C40 VOUT_CDR R2_4 0.07017f
-C41 RB_16 VG 1.01872f
-C42 VG R2_6 0.81998f
-C43 VG VOUT_TX 0.49018p
-C44 RB_13 VOUT_TX 2.42332f
-C45 BYP_CDR BYPN_CDR 0.05909f
-C46 VG R2_8 0.82774f
-C47 ATB_OUT BYP_CDR 23.6734f
-C48 RB_4 VOUT_TX 2.42332f
-C49 VG RB_2 0.98355f
-C50 R2_5 R2_6 1.95559f
-C51 NB RB_7 0.14105f
-C52 X1 BYPN_CDR 0.06513f
-C53 BYP_TX VOUT_TX 1.09294f
-C54 VG RB_8 1.00502f
-C55 R2_5 VOUT_TX 2.42332f
-C56 BYPN_CDR BYPN_TX 10.27076f
-C57 VG VIN 0.91677p
-C58 RB_16 VOUT_TX 2.69262f
-C59 R2_6 VOUT_TX 2.42332f
-C60 BYP_TX VIN 3.59285f
-C61 NB BYP_CDR 0.05247f
-C62 R2_8 VOUT_TX 2.4466f
-C63 INP R2_1 0.42176f
-C64 RB_2 VOUT_TX 2.35891f
-C65 VG RB_7 1.00502f
-C66 RB_8 VOUT_TX 2.42332f
-C67 NB BYPN_TX 0.64084f
-C68 VIN VOUT_TX 1.46965p
-C69 VIN R2_8 0.35537f
-C70 RB_9 RB_10 1.93116f
-C71 RB_11 NB 0.14105f
-C72 RB_12 RB_11 1.93116f
-C73 VG BYP_CDR 0.50392f
-C74 R2_2 NB 0.43322f
-C75 INP VOUT_CDR 3.01135f
-C76 RB_7 VOUT_TX 2.42332f
-C77 VG X1 21.06502f
-C78 BYP_TX BYP_CDR 54.83874f
-C79 VOUT_CDR T 5.12776f
-C80 VG BYPN_TX 1.20419f
-C81 X1 BYP_TX 0.11043f
-C82 RB_8 RB_7 1.93116f
-C83 BYP_TX BYPN_TX 0.05909f
-C84 VG RB_11 1.00502f
-C85 NB R2_4 0.43322f
-C86 RB_1 NB 2.65177f
-C87 BYP_CDR VOUT_TX 19.0601f
-C88 VG R2_2 0.81998f
-C89 X1 VOUT_TX 3.28041f
-C90 BYPN_TX VOUT_TX 10.42884f
-C91 BYP_CDR VIN 3.25654f
-C92 RB_11 VOUT_TX 2.42332f
-C93 X1 VIN 15.53679f
-C94 RB_15 NB 0.14105f
-C95 NB RB_6 0.14105f
-C96 VG RB_1 0.80365f
-C97 VG R2_4 0.81998f
-C98 VIN BYPN_TX 28.35573f
-C99 R2_2 VOUT_TX 2.42332f
-C100 RB_6 RB_5 1.93116f
-C101 R2_5 R2_4 1.95559f
-C102 INP BYPN_CDR 2.43378f
-C103 T BYPN_CDR 0.15528f
-C104 RB_15 VG 1.00502f
-C105 RB_1 VOUT_TX 2.37433f
-C106 R2_4 VOUT_TX 2.42332f
-C107 VG RB_6 1.00502f
-C108 RB_1 R2_8 0.00773f
-C109 RB_1 RB_2 0.82206f
-C110 VOUT_CDR R2_1 0.07017f
-C111 X1 BYP_CDR 0.08924f
-C112 NB RB_10 0.14105f
-C113 INP NB 1.81769f
-C114 RB_1 VIN 0.40661f
-C115 BYP_CDR BYPN_TX 0.0215f
-C116 RB_15 RB_16 1.93116f
-C117 NB T 0.25703f
-C118 X1 BYPN_TX 8.56264f
-C119 RB_15 VOUT_TX 2.42332f
-C120 RB_6 VOUT_TX 2.42332f
-C121 VOUT_CDR R2_3 0.07017f
-C122 NB RB_3 0.14105f
-C123 VG RB_10 1.00502f
-C124 INP VG 0.8356f
-C125 INP BYP_TX 0.05247f
-C126 RB_14 NB 0.14105f
-C127 VG T 3.01592f
-C128 VG RB_3 1.00502f
-C129 RB_6 RB_7 1.93116f
-C130 RB_10 VOUT_TX 2.42332f
-C131 RB_4 RB_3 1.93116f
-C132 INP VOUT_TX 2.53732f
-C133 T VOUT_TX 3.09635f
-C134 RB_14 VG 1.00502f
-C135 RB_14 RB_13 1.93116f
-C136 INP VIN 0.4241f
-C137 RB_3 VOUT_TX 2.42332f
-C138 T VIN 0.9313f
-C139 RB_2 RB_3 1.93116f
-C140 R2_1 NB 0.43477f
-C141 VOUT_CDR BYPN_CDR 14.44656f
-C142 ATB_OUT ATB_G 54.92278f
-C143 RB_14 VOUT_TX 2.42332f
-C144 RB_9 NB 0.14105f
-C145 NB R2_3 0.43322f
-C146 INP BYP_CDR 0.06276f
-C147 R2_1 VG 0.82774f
-C148 VOUT_CDR NB 0.25767f
-C149 INP X1 0.15834f
-C150 INP BYPN_TX 0.05852f
-C151 X1 T 2.56136f
-C152 RB_9 VG 1.00502f
-C153 RB_11 RB_10 1.93116f
-C154 T BYPN_TX 0.16695f
-C155 VG R2_3 0.81998f
-C156 R2_1 VOUT_TX 2.4466f
-C157 VG ATB_G 0.32942f
-C158 VOUT_CDR VG 0.50442p
-C159 ATB_G BYP_TX 0.09744f
-C160 VOUT_CDR BYP_TX 1.01895f
-C161 VOUT_CDR R2_5 0.07017f
-C162 R2_1 VIN 0
-C163 RB_9 VOUT_TX 2.42332f
-C164 VOUT_CDR R2_6 0.00899f
-C165 R2_3 VOUT_TX 2.42332f
-C166 R2_7 NB 0.43322f
-C167 VOUT_CDR VOUT_TX 76.28079f
-C168 RB_9 RB_8 1.93116f
-C169 NB BYPN_CDR 0.21785f
-C170 ATB_OUT NB 0
-C171 VOUT_CDR VIN 1.5099p
-C172 R2_7 VG 0.81998f
-C173 RB_12 NB 0.14105f
-C174 VG BYPN_CDR 0.36909f
-C175 ATB_OUT VG 4.61434f
-C176 RB_12 VSS 6.97024f ; **FLOATING
-C177 R2_7 VSS 7.03196f ; **FLOATING
-C178 RB_6 VSS 6.96925f ; **FLOATING
-C179 RB_14 VSS 6.97024f ; **FLOATING
-C180 INP VSS 42.03349f ; **FLOATING
-C181 VIN VSS 1.10933p
-C182 RB_8 VSS 6.97024f ; **FLOATING
-C183 ATB_OUT VSS 28.78322f
-C184 RB_16 VSS 8.00314f ; **FLOATING
-C185 RB_10 VSS 6.97024f ; **FLOATING
-C186 BYPN_TX VSS 17.18476f ; **FLOATING
-C187 BYP_TX VSS 43.04778f
-C188 X1 VSS 16.26251f ; **FLOATING
-C189 R2_2 VSS 6.96847f ; **FLOATING
-C190 BYPN_CDR VSS 16.75186f ; **FLOATING
-C191 BYP_CDR VSS 27.30418f
-C192 RB_1 VSS 7.86018f ; **FLOATING
-C193 R2_4 VSS 6.96847f ; **FLOATING
-C194 RB_3 VSS 6.97024f ; **FLOATING
-C195 VOUT_CDR VSS 0.26532p
-C196 VOUT_TX VSS 0.33186p
-C197 VG VSS 0.81981p
-C198 RB_11 VSS 6.97024f ; **FLOATING
-C199 R2_6 VSS 7.02308f ; **FLOATING
-C200 RB_5 VSS 6.97031f ; **FLOATING
-C201 RB_13 VSS 6.97031f ; **FLOATING
-C202 R2_8 VSS 7.96957f ; **FLOATING
-C203 RB_7 VSS 6.97024f ; **FLOATING
-C204 RB_15 VSS 6.97024f ; **FLOATING
-C205 RB_9 VSS 6.97024f ; **FLOATING
-C206 NB VSS 22.75627f ; **FLOATING
-C207 R2_1 VSS 7.84826f ; **FLOATING
-C208 ATB_G VSS 62.69417f
-C209 R2_3 VSS 6.96847f ; **FLOATING
-C210 RB_2 VSS 6.87929f ; **FLOATING
-C211 T VSS 12.5546f ; **FLOATING
-C212 R2_5 VSS 6.96847f ; **FLOATING
-C213 RB_4 VSS 6.97024f ; **FLOATING
+X210 VIN RB_1 VSS ppolyf_u_1k r_width=1u r_length=30u
+X211 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X212 BYPN_CDR BYP_CDR VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X213 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X214 VSS VOUT_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X215 R2_1 R2_2 VSS ppolyf_u_1k r_width=1u r_length=30u
+X216 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X217 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X218 VSS VOUT_TX VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X219 VG_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=1u
+X220 VOUT_CDR BYPN_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=50u l=0.28u
+X221 BYPN_TX BYP_TX VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X222 RB_9 RB_10 VSS ppolyf_u_1k r_width=1u r_length=30u
+X223 RB_15 RB_16 VSS ppolyf_u_1k r_width=1u r_length=30u
+X224 VOUT_TX ATB_OUT VSS ppolyf_u_1k r_width=1u r_length=20u
+X225 RB_7 RB_8 VSS ppolyf_u_1k r_width=1u r_length=30u
+X226 VG_TX X1A VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=1u
+X227 R2_8 VSS VSS ppolyf_u_1k r_width=1u r_length=30u
+X228 VIN INP VSS ppolyf_u_1k r_width=1u r_length=30u
+X229 RB_13 RB_14 VSS ppolyf_u_1k r_width=1u r_length=30u
+X230 NB NB VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=2u
+X231 VG_CDR VOUT_CDR TB VSS nfet_03v3 ad=1.76p pd=8.88u as=0 ps=0 w=4u l=1u
+X232 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X233 VG_CDR VOUT_CDR VIN VIN pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=1u
+X234 RB_5 RB_6 VSS ppolyf_u_1k r_width=1u r_length=30u
+X235 VSS VG_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=38.73u l=38.73u
+X236 R2_6 R2_7 VSS ppolyf_u_1k r_width=1u r_length=30u
+X237 X1B X1B VIN VIN pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=1u
+X238 RB_11 RB_12 VSS ppolyf_u_1k r_width=1u r_length=30u
+X239 TB_E BYPN_CDR VSS VSS nfet_03v3 ad=0 pd=0 as=0 ps=0 w=4u l=0.28u
+D0 VSS VOUT_CDR diode_nd2ps_03v3 pj=13.88p area=12.0409p
+D1 VSS VOUT_TX diode_nd2ps_03v3 pj=13.88p area=12.0409p
+D2 VSS BYP_CDR diode_nd2ps_03v3 pj=2.44p area=0.3721p
+D3 VSS BYP_TX diode_nd2ps_03v3 pj=2.4p area=0.36p
+D4 VSS VIN diode_nd2ps_03v3 pj=13.88p area=12.0409p
+D5 VSS BYP_TX diode_nd2ps_03v3 pj=4.04p area=1.0201p
+D6 VSS BYP_CDR diode_nd2ps_03v3 pj=4.04p area=1.0201p
+C0 RB_9 RB_10 2.38481f
+C1 BYP_TX BYPN_CDR 0.11409f
+C2 R2_3 R2_2 1.28166f
+C3 ATB_G RB_7 0.10534f
+C4 VG_TX BYP_TX 3.80955f
+C5 NB RB_13 0.13879f
+C6 BYPN_TX TA_E 0.23737f
+C7 NB VIN 0.20273f
+C8 R2_1 BYPN_CDR 0.20316f
+C9 BYPN_TX TB 0.25193f
+C10 R2_1 VG_TX 0.34228f
+C11 X1B BYPN_TX 2.67909f
+C12 VG_TX RB_1 0.47889f
+C13 VG_TX RB_2 0.49039f
+C14 VG_CDR BYPN_CDR 15.39533f
+C15 BYP_TX VOUT_TX 1.04744f
+C16 RB_15 RB_16 2.38481f
+C17 VG_CDR VG_TX 63.33134f
+C18 R2_8 VIN 0.32887f
+C19 TB_E BYPN_TX 0.46087f
+C20 RB_11 NB 0.13879f
+C21 RB_7 RB_6 2.38481f
+C22 VOUT_CDR X1A 2.36183f
+C23 BYPN_CDR R2_5 0
+C24 VG_TX R2_5 0.33747f
+C25 RB_15 VG_TX 0.49039f
+C26 RB_4 RB_3 2.38481f
+C27 VG_CDR VOUT_TX 43.07034f
+C28 R2_3 VG_CDR 0.02759f
+C29 NB RB_12 0.13879f
+C30 X1B BYP_CDR 0.23083f
+C31 ATB_G R2_8 0.10302f
+C32 INP TA_E 0.0107f
+C33 TB INP 0.09749f
+C34 RB_15 VOUT_TX 0
+C35 X1B INP 0.15787f
+C36 NB RB_6 0.13879f
+C37 BYPN_CDR X1A 0
+C38 R2_2 ATB_OUT 0.19603f
+C39 RB_9 RB_8 2.38481f
+C40 R2_7 R2_6 2.41478f
+C41 TB_E INP 0
+C42 VG_TX X1A 4.23652f
+C43 RB_4 VG_TX 0.49039f
+C44 NB BYPN_TX 0.43511f
+C45 BYPN_CDR TA 0.95891f
+C46 VOUT_CDR VIN 1.57047p
+C47 RB_3 VIN 0.03463f
+C48 VG_TX TA 1.80628f
+C49 VOUT_TX X1A 2.44993f
+C50 ATB_OUT BYP_TX 0.10004f
+C51 R2_4 BYPN_CDR 0
+C52 R2_4 VG_TX 0.33747f
+C53 VOUT_TX TA 0.09732f
+C54 NB BYP_CDR 0.04126f
+C55 ATB_G RB_3 0.10534f
+C56 R2_1 ATB_OUT 0.1983f
+C57 ATB_OUT RB_1 0.19395f
+C58 ATB_OUT RB_2 0.19603f
+C59 VG_TX RB_13 0.49039f
+C60 ATB_OUT VG_CDR 2.16564f
+C61 BYPN_CDR VIN 78.20733f
+C62 NB RB_10 0.13879f
+C63 VG_TX VIN 0.50702p
+C64 NB INP 2.92f
+C65 TB TA_E 0.59797f
+C66 R2_1 R2_2 2.41399f
+C67 R2_3 R2_4 2.30171f
+C68 X1B TA_E 0.46087f
+C69 RB_9 NB 0.13879f
+C70 ATB_G RB_16 0.10761f
+C71 X1B TB 2.21861f
+C72 R2_2 VG_CDR 0.04013f
+C73 RB_15 ATB_OUT 0.1967f
+C74 ATB_OUT R2_5 0.19508f
+C75 RB_11 VG_TX 0.49039f
+C76 TB_E TB 1.23747f
+C77 X1B TB_E 0.01001f
+C78 VOUT_TX VIN 1.50344p
+C79 ATB_G VG_TX 1.39166f
+C80 R2_3 VIN 0.04373f
+C81 VOUT_CDR BYPN_TX 9.75908f
+C82 NB R2_6 0.39705f
+C83 VG_CDR BYP_TX 6.02504f
+C84 VG_TX RB_12 0.49039f
+C85 RB_8 RB_7 2.38481f
+C86 RB_1 RB_2 2.38481f
+C87 R2_3 ATB_G 0.10199f
+C88 RB_4 ATB_OUT 0.19249f
+C89 NB R2_7 1.92498f
+C90 R2_1 VG_CDR 0.04013f
+C91 VG_CDR RB_1 4.15522f
+C92 VG_CDR RB_2 0.04013f
+C93 RB_4 RB_5 1.49421f
+C94 VG_TX RB_6 0.49039f
+C95 VOUT_CDR BYP_CDR 1.02717f
+C96 BYPN_TX BYPN_CDR 5.09506f
+C97 R2_8 R2_7 1.29208f
+C98 VG_TX BYPN_TX 0.50673f
+C99 NB TA_E 0.08033f
+C100 NB TB 0.08034f
+C101 X1B NB 0
+C102 VOUT_CDR INP 10.88821f
+C103 VG_CDR R2_5 0.04013f
+C104 NB RB_8 0.13879f
+C105 R2_4 ATB_OUT 0.18975f
+C106 NB RB_14 0.27247f
+C107 NB TB_E 0.17399f
+C108 BYP_TX X1A 0.17678f
+C109 VOUT_TX BYPN_TX 10.6099f
+C110 ATB_OUT RB_13 0.1977f
+C111 BYP_CDR BYPN_CDR 0.15556f
+C112 NB RB_7 0.13879f
+C113 VG_TX BYP_CDR 2.78332f
+C114 RB_5 VIN 0.03463f
+C115 BYPN_CDR INP 0.17975f
+C116 VG_CDR X1A 2.45232f
+C117 R2_2 VIN 0.0027f
+C118 VG_TX RB_10 0.49039f
+C119 RB_11 ATB_OUT 0.19603f
+C120 RB_4 VG_CDR 0.02306f
+C121 VG_TX INP 0.36677f
+C122 RB_9 VG_TX 0.49039f
+C123 BYP_CDR VOUT_TX 1.00017f
+C124 ATB_G ATB_OUT 54.4828f
+C125 VG_CDR TA 0.40127f
+C126 ATB_OUT RB_12 0.19603f
+C127 ATB_G R2_2 0.10534f
+C128 VOUT_TX INP 3.6761f
+C129 BYP_TX VIN 3.87926f
+C130 R2_4 VG_CDR 0.01057f
+C131 VOUT_CDR TB 0.09732f
+C132 VG_TX R2_6 0.33747f
+C133 X1B VOUT_CDR 9.22451f
+C134 NB R2_8 3.97206f
+C135 VG_CDR RB_13 0.04013f
+C136 ATB_OUT RB_6 0.19671f
+C137 R2_1 VIN 0.01404f
+C138 RB_1 VIN 0.3384f
+C139 VIN RB_2 0.03463f
+C140 VOUT_CDR TB_E 0.00308f
+C141 R2_4 R2_5 2.30498f
+C142 RB_5 RB_6 1.493f
+C143 VG_CDR VIN 0.53586p
+C144 ATB_G BYP_TX 0.10135f
+C145 VG_TX R2_7 0.33392f
+C146 RB_15 RB_13 0.01722f
+C147 RB_16 RB_14 0
+C148 RB_11 VG_CDR 0.04013f
+C149 BYPN_CDR TA_E 0
+C150 TA X1A 2.0826f
+C151 VIN R2_5 0.04373f
+C152 TB BYPN_CDR 0.00221f
+C153 ATB_G RB_1 0.10326f
+C154 ATB_G R2_1 0.10761f
+C155 ATB_G RB_2 0.10534f
+C156 VG_TX TA_E 1.30278f
+C157 X1B BYPN_CDR 0.28456f
+C158 VG_TX TB 1.22299f
+C159 ATB_G VG_CDR 1.73629f
+C160 X1B VG_TX 0.55074f
+C161 RB_8 VG_TX 0.49039f
+C162 VG_TX RB_14 0.49039f
+C163 TB_E BYPN_CDR 0.03945f
+C164 VG_TX TB_E 0.4436f
+C165 ATB_OUT BYP_CDR 46.7968f
+C166 VG_CDR RB_12 0.04013f
+C167 VOUT_TX TA_E 0.00308f
+C168 ATB_G RB_15 0.10601f
+C169 ATB_G R2_5 0.10439f
+C170 BYP_TX BYPN_TX 0.1143f
+C171 X1B VOUT_TX 2.41789f
+C172 NB VOUT_CDR 0.05968f
+C173 ATB_OUT RB_10 0.19603f
+C174 NB RB_3 0.13879f
+C175 VG_TX RB_7 0.49039f
+C176 VIN X1A 16.82244f
+C177 RB_4 VIN 0.03463f
+C178 RB_9 ATB_OUT 0.19603f
+C179 VG_CDR RB_6 0.04013f
+C180 VIN TA 0.82839f
+C181 VG_CDR BYPN_TX 12.83465f
+C182 NB RB_16 0.17128f
+C183 BYP_CDR BYP_TX 64.81573f
+C184 RB_4 ATB_G 0.1018f
+C185 R2_4 VIN 0.04373f
+C186 ATB_OUT R2_6 0.19603f
+C187 NB BYPN_CDR 2.63809f
+C188 NB VG_TX 3.41167f
+C189 BYP_TX INP 0.05191f
+C190 R2_1 BYP_CDR 0
+C191 VIN RB_13 0.0116f
+C192 VG_CDR BYP_CDR 2.20077f
+C193 R2_8 VG_TX 0.38533f
+C194 ATB_OUT R2_7 0.19603f
+C195 R2_4 ATB_G 0.09906f
+C196 R2_1 INP 0.38352f
+C197 NB VOUT_TX 0.00157f
+C198 RB_4 RB_6 0.01722f
+C199 VG_CDR RB_10 0.04013f
+C200 R2_3 NB 0.38117f
+C201 VG_CDR INP 1.82976f
+C202 RB_11 VIN 0.03463f
+C203 RB_9 VG_CDR 0.04013f
+C204 ATB_G RB_13 0.10701f
+C205 BYPN_TX X1A 0.05312f
+C206 ATB_OUT RB_8 0.19603f
+C207 RB_12 RB_13 2.38481f
+C208 BYPN_TX TA 0.19989f
+C209 RB_12 VIN 0.03463f
+C210 RB_11 ATB_G 0.10534f
+C211 VG_CDR R2_6 0.04013f
+C212 ATB_OUT RB_7 0.19603f
+C213 BYP_CDR X1A 0.14695f
+C214 RB_5 RB_7 0
+C215 RB_11 RB_12 2.38481f
+C216 VOUT_CDR BYPN_CDR 10.274f
+C217 RB_6 VIN 0.03463f
+C218 VG_TX VOUT_CDR 73.67554f
+C219 R2_5 R2_6 2.41478f
+C220 VG_TX RB_3 0.49039f
+C221 ATB_G RB_12 0.10534f
+C222 VG_CDR R2_7 0.04013f
+C223 X1B BYP_TX 0.12698f
+C224 INP X1A 0.28302f
+C225 BYPN_TX VIN 65.86752f
+C226 INP TA 0.31903f
+C227 VG_CDR TA_E 0.27924f
+C228 VG_CDR TB 2.33063f
+C229 VG_TX RB_16 0.4952f
+C230 VOUT_CDR VOUT_TX 88.50119f
+C231 ATB_G RB_6 0.10602f
+C232 NB ATB_OUT 0
+C233 X1B VG_CDR 0.93022f
+C234 VG_CDR RB_8 0.04013f
+C235 NB RB_5 0.27247f
+C236 VG_CDR TB_E 1.72563f
+C237 VG_TX BYPN_CDR 0.31025f
+C238 R2_8 ATB_OUT 0.19371f
+C239 NB R2_2 0.37615f
+C240 BYP_CDR VIN 19.09026f
+C241 RB_16 VOUT_TX 0.29087f
+C242 RB_15 RB_14 1.493f
+C243 VG_CDR RB_7 0.04013f
+C244 RB_10 VIN 0.03463f
+C245 VIN INP 4.66291f
+C246 VOUT_TX BYPN_CDR 2.54276f
+C247 RB_9 VIN 0.03463f
+C248 R2_3 BYPN_CDR 2.94211f
+C249 VG_TX VOUT_TX 0.53828p
+C250 R2_3 VG_TX 0.31808f
+C251 ATB_G BYP_CDR 0.10311f
+C252 NB BYP_TX 0.05381f
+C253 RB_11 RB_10 2.38481f
+C254 X1A TA_E 0.00393f
+C255 X1B X1A 2.68632f
+C256 ATB_G RB_10 0.10534f
+C257 NB R2_1 0.38027f
+C258 NB RB_1 0.13572f
+C259 NB RB_2 0.13879f
+C260 RB_9 ATB_G 0.10534f
+C261 VIN R2_6 0.04373f
+C262 TA TA_E 1.01285f
+C263 TB TA 0
+C264 NB VG_CDR 3.24986f
+C265 X1B TA 0.16188f
+C266 R2_8 RB_1 0.00523f
+C267 R2_8 VG_CDR 4.34895f
+C268 ATB_OUT RB_3 0.19603f
+C269 RB_5 RB_3 0
+C270 NB RB_15 0.13879f
+C271 R2_7 VIN 0.04373f
+C272 NB R2_5 0.39705f
+C273 BYP_CDR BYPN_TX 0.06618f
+C274 ATB_G R2_6 0.10534f
+C275 ATB_OUT RB_16 0.21818f
+C276 VIN TA_E 0.00143f
+C277 BYPN_TX INP 0.13026f
+C278 TB VIN 0.00214f
+C279 RB_13 RB_14 1.49421f
+C280 X1B VIN 15.29187f
+C281 RB_8 VIN 0.03463f
+C282 ATB_G R2_7 0.10534f
+C283 TB_E VIN 0.00234f
+C284 ATB_OUT VG_TX 1.39166f
+C285 VOUT_CDR BYP_TX 0.9956f
+C286 NB X1A 0
+C287 RB_5 VG_TX 0.49039f
+C288 RB_4 NB 0.13879f
+C289 R2_2 BYPN_CDR 1.97416f
+C290 R2_2 VG_TX 0.33165f
+C291 RB_7 VIN 0.03463f
+C292 NB TA 0.08019f
+C293 BYP_CDR INP 0.06413f
+C294 ATB_G RB_8 0.10534f
+C295 RB_3 RB_2 2.38481f
+C296 VG_CDR VOUT_CDR 0.4933p
+C297 R2_3 ATB_OUT 0.19268f
+C298 VG_CDR RB_3 0.04013f
+C299 RB_12 RB_14 0
+C300 R2_4 NB 0.39705f
+C301 BYPN_CDR VSS 25.55298f ; **FLOATING
+C302 RB_12 VSS 9.19625f ; **FLOATING
+C303 R2_7 VSS 9.18087f ; **FLOATING
+C304 RB_6 VSS 10.03237f ; **FLOATING
+C305 RB_14 VSS 3.59909f ; **FLOATING
+C306 INP VSS 47.70729f ; **FLOATING
+C307 VIN VSS 1.17621p
+C308 RB_8 VSS 9.19625f ; **FLOATING
+C309 ATB_OUT VSS 18.12316f
+C310 RB_16 VSS 10.46874f ; **FLOATING
+C311 RB_10 VSS 9.19625f ; **FLOATING
+C312 BYP_TX VSS 39.84404f
+C313 R2_2 VSS 9.14537f ; **FLOATING
+C314 BYP_CDR VSS 23.70554f
+C315 RB_1 VSS 9.02892f ; **FLOATING
+C316 R2_4 VSS 9.60187f ; **FLOATING
+C317 X1B VSS 13.22319f ; **FLOATING
+C318 TB VSS 9.31349f ; **FLOATING
+C319 RB_3 VSS 9.19716f ; **FLOATING
+C320 VOUT_CDR VSS 0.40069p
+C321 VG_CDR VSS 0.57132p
+C322 VOUT_TX VSS 0.3474p
+C323 VG_TX VSS 0.5311p
+C324 RB_11 VSS 9.19625f ; **FLOATING
+C325 TB_E VSS 7.98344f ; **FLOATING
+C326 BYPN_TX VSS 31.00935f ; **FLOATING
+C327 R2_6 VSS 9.24483f ; **FLOATING
+C328 RB_5 VSS 3.55973f ; **FLOATING
+C329 RB_13 VSS 10.08973f ; **FLOATING
+C330 R2_8 VSS 8.9671f ; **FLOATING
+C331 RB_7 VSS 9.19625f ; **FLOATING
+C332 RB_15 VSS 10.05927f ; **FLOATING
+C333 RB_9 VSS 9.19625f ; **FLOATING
+C334 NB VSS 23.91469f ; **FLOATING
+C335 R2_1 VSS 10.46767f ; **FLOATING
+C336 ATB_G VSS 64.85728f
+C337 R2_3 VSS 9.32839f ; **FLOATING
+C338 X1A VSS 13.31996f ; **FLOATING
+C339 TA VSS 9.19573f ; **FLOATING
+C340 RB_2 VSS 9.19625f ; **FLOATING
+C341 TA_E VSS 7.52751f ; **FLOATING
+C342 R2_5 VSS 9.34816f ; **FLOATING
+C343 RB_4 VSS 10.20266f ; **FLOATING
 .ends

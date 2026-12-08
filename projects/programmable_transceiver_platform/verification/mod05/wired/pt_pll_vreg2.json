@@ -1,15 +1,18 @@
 {
  "block": "pt_pll_vreg2",
  "gds": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2.gds",
- "gds_sha256": "5a6cd14d00f757fb9fbac1bc4a1f8ea6212268cbea8b2b9bbb5dc2d043f714d4",
- "verdict": "COVERED",
+ "gds_sha256": "a1d793703ed8fd74905596bf6365b691e30b9a61f25f81abb4380f0cf76ea918",
+ "prior_v5_shas": [
+  "5a6cd14d00f757fb9fbac1bc4a1f8ea6212268cbea8b2b9bbb5dc2d043f714d4"
+ ],
+ "verdict": "VERIFIED (v6 Item 5 r3_wired)",
  "checks": {
-  "drc": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2-kldrc.json",
-  "lvs": "chip-level v5rel-wired signoff (DRC 0, LVS-by-name 0; integration/release/notes-wired.md)",
-  "sim": "projects/programmable_transceiver_platform/analog/pll_vreg/evidence/pll_vreg2-r2-tones.json"
+  "drc": "KLayout Precheck gf180mcu.drc (main=0, antenna=0, pt_pll_vreg2-kldrc.json) + Magic DRC=0 + INT-37 diode_lvpwell_check PASS (7 n+ diodes, 0 bare) on SHA a1d793703ed8",
+  "lvs": "Magic direct + post-nat_fix GDS read-back Netgen LVS: Circuits match uniquely (0 errors, 0 prop errors) vs pt_pll_vreg2-lvs-reference.spice; macro_parity.py --halo 10 ok=true vs v5rel-wired 5a6cd14d ([-62.5, 0.9, 417.92, 505.05], 8/8 pins 0.000 um diff, 0 near-supply M4/M5 OBS)",
+  "sim": "Full R+C diag extraction (69,710 R, max ground C err 0.0, VOUT_CDR R=3.10 ohm): 32/32 core + 8/8 extra (ss 3.50V, ff 3.30V) TIM-40 decks PASS (NO .ic; BYP_TX=1/CDR=0 VOUT_CDR dev -23.0..-23.6 mV vs v5 r2 negctl -1.31..-1.55 V collapse; live BYP 1->0 0.0 us <2V, tt droop 0.3-0.5 mV / ss 88-96 mV; RX-only asym tt -18..-19 mV / ss3.50V -48.2 mV / ss3.15V -50.8 mV vs v5 -378..-458 mV; 10 mA TX step xtalk 4.0-4.6 mV vs v5 +442.3 mV); PM>=59.1 deg; 0 oxide stress @ 3.50V; TIM-38 37/77 mV tones DJ=7.876 ps (PSRR -20.86/-19.00 dB, strictly beating v5 r2 8.242 ps / -20.59/-18.51 dB)"
  },
- "note": "evidence names the shipped sha.",
- "audit": "scratch/v6/mod05-wired/AUDIT.md",
+ "note": "v6 Item 5 (TIM-40/TIM-38): pt_pll_vreg2 r3_wired drop-in replacement for pt_wired in exact r2 frozen outline & pins (split VG_TX/VG_CDR dual OTA + bypass precharge + 11 gate caps/loop + low-ESR vertical M4 shunts). Closes TIM-40 without software bring-up ordering workaround.",
+ "audit": "scratch/v6/vreg2/REPORT.md",
  "date": "2026-12-08",
  "pass": true
 }

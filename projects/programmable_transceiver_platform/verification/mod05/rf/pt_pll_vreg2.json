@@ -1,15 +1,18 @@
 {
  "block": "pt_pll_vreg2",
- "gds": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1.gds",
- "gds_sha256": "b2af4c263903b0ecb0905115532341598939d4582adfefa52591ddcd7d5fc821",
- "verdict": "STALE->RERUN",
+ "gds": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r3_rf.gds",
+ "gds_sha256": "b66cdb3cb3d3ac11568ab7011c09a514d63cc4b6b50001d91942cba3fe4d3127",
+ "prior_v5_shas": [
+  "b2af4c263903b0ecb0905115532341598939d4582adfefa52591ddcd7d5fc821"
+ ],
+ "verdict": "VERIFIED (v6 Item 5 r3_rf)",
  "checks": {
-  "drc": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1-kldrc.json (main=0, antenna=0)",
-  "lvs": "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r1-lvs-kl.json (KLayout match) + fresh Magic 8.3.678 GDS read-back + Netgen 1.5.323 rerun (26/26 devices, 15/15 nets, 0 prop errors, Circuits match uniquely.) vs pt_pll_vreg2_r1-lvs-reference.spice",
-  "sim": "ngspice-46 DC op on fresh Magic-extracted b2af4c26 netlist (VIN=3.3 V, 7 mA load on both VOUT_TX and VOUT_CDR, BYP=0): VOUT_TX=2.948 V, VOUT_CDR=2.948 V, I_VIN=14.02 mA (r1 TIM-38 BYP fallback documented in notes-rf.md)"
+  "drc": "KLayout Precheck gf180mcu.drc (main=0, antenna=0, pt_pll_vreg2_r3_rf-kldrc.json) + Magic DRC=0 + INT-37 diode_lvpwell_check PASS (7 n+ diodes, 0 bare) on SHA b66cdb3cb3d3",
+  "lvs": "Magic direct + post-nat_fix GDS read-back Netgen LVS: Circuits match uniquely (0 errors, 0 prop errors) vs pt_pll_vreg2_r3_rf-lvs-reference.spice; macro_parity.py --halo 10 ok=true vs v5rel-rf b2af4c26 ([-27.5, 0.9, 417.92, 390.25], 8/8 pins 0.000 um diff, 0 near-supply M4/M5 OBS)",
+  "sim": "Full R+C diag extraction (58,617 R, max ground C err 0.0, VOUT_CDR R=8.34 ohm vs v5 r1 26 ohm): 32/32 core + 8/8 extra (ss 3.50V, ff 3.30V) TIM-40 decks PASS (NO .ic; BYP_TX=1/CDR=0 VOUT_CDR dev -56..-61 mV vs v5 negctl -1.31..-1.55 V collapse; live BYP 1->0 0.0 us <2V; RX-only asym -30..-67 mV vs r1 -674..-752 mV; 10 mA TX step xtalk 8.9-10.0 mV); PM>=59.1 deg; 0 oxide stress @ 3.50V; TIM-38 37/77 mV tones DJ=10.482 ps (PSRR -18.51/-16.54 dB)"
  },
- "note": "RF chip ships pt_pll_vreg2_r1.gds (b2af4c26, distinct from wired r2 5a6cd14d): SHA-matched DRC 0/0, KLayout + Magic/Netgen read-back LVS 26/26 unique match, and extracted dual-output DC regulation PASS.",
- "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "note": "v6 Item 5 (TIM-40/TIM-38): pt_pll_vreg2 r3_rf drop-in replacement for pt_rf in exact r1 frozen outline & pins (upgraded r2 20-bar pt_vreg_pass cutting VOUT_CDR R 3.1x + split VG_TX/VG_CDR dual OTA + bypass precharge + low-ESR vertical M4 shunts). Closes TIM-40 and upgrades pt_rf off r1.",
+ "audit": "scratch/v6/vreg2/REPORT.md",
  "date": "2026-12-08",
  "pass": true
 }

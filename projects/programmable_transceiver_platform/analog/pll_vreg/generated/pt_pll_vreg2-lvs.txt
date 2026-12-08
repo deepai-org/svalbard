@@ -14,6 +14,20 @@ Circuit 1: nfet_06v0_nvt                   |Circuit 2: nfet_06v0_nvt
 Cell pin lists are equivalent.
 Device classes nfet_06v0_nvt and nfet_06v0_nvt are equivalent.
 
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+
 Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
 Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
 Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
@@ -28,20 +42,6 @@ Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nfet_03v3 and nfet_03v3 are equivalent.
-
-Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
-Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
-Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
-
-Subcircuit pins:
-Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
 
 Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
 Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
@@ -82,31 +82,32 @@ B                                          |B
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pt_vreg_pass and pt_vreg_pass are equivalent.
+Flattening unmatched subcell pt_pll_vreg2__prim_10 in circuit pt_pll_vreg2 (0)(27 instances)
 Flattening unmatched subcell pt_pll_vreg2__prim_0 in circuit pt_pll_vreg2 (0)(4 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_9 in circuit pt_pll_vreg2 (0)(27 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_6 in circuit pt_pll_vreg2 (0)(2 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_2 in circuit pt_pll_vreg2 (0)(2 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_3 in circuit pt_pll_vreg2 (0)(24 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_2 in circuit pt_pll_vreg2 (0)(3 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_7 in circuit pt_pll_vreg2 (0)(2 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_5 in circuit pt_pll_vreg2 (0)(4 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_3 in circuit pt_pll_vreg2 (0)(26 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_8 in circuit pt_pll_vreg2 (0)(40 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_9 in circuit pt_pll_vreg2 (0)(2 instances)
+Flattening unmatched subcell pt_pll_vreg2__prim_6 in circuit pt_pll_vreg2 (0)(8 instances)
 Flattening unmatched subcell pt_pll_vreg2__prim_4 in circuit pt_pll_vreg2 (0)(2 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_7 in circuit pt_pll_vreg2 (0)(40 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_8 in circuit pt_pll_vreg2 (0)(2 instances)
-Flattening unmatched subcell pt_pll_vreg2__prim_5 in circuit pt_pll_vreg2 (0)(3 instances)
 Flattening unmatched subcell pt_pll_vreg2__prim_1 in circuit pt_pll_vreg2 (0)(2 instances)
 
-Class pt_pll_vreg2 (0):  Merged 62 parallel devices.
+Class pt_pll_vreg2 (0):  Merged 65 parallel devices.
 Class pt_pll_vreg2 (0):  Merged 24 series devices.
-Class pt_pll_vreg2 (1):  Merged 62 parallel devices.
+Class pt_pll_vreg2 (1):  Merged 65 parallel devices.
 Class pt_pll_vreg2 (1):  Merged 24 series devices.
 Subcircuit summary:
 Circuit 1: pt_pll_vreg2                    |Circuit 2: pt_pll_vreg2                    
 -------------------------------------------|-------------------------------------------
-nfet_03v3 (34->10)                         |nfet_03v3 (34->10)                         
-pfet_03v3 (45->7)                          |pfet_03v3 (45->7)                          
+nfet_03v3 (41->16)                         |nfet_03v3 (41->16)                         
+pfet_03v3 (50->12)                         |pfet_03v3 (50->12)                         
 ppolyf_u_1k (29->5)                        |ppolyf_u_1k (29->5)                        
 pt_vreg_pass (2)                           |pt_vreg_pass (2)                           
-diode_nd2ps_03v3 (5)                       |diode_nd2ps_03v3 (5)                       
-Number of devices: 29                      |Number of devices: 29                      
-Number of nets: 15                         |Number of nets: 15                         
+diode_nd2ps_03v3 (7->5)                    |diode_nd2ps_03v3 (7->5)                    
+Number of devices: 40                      |Number of devices: 40                      
+Number of nets: 20                         |Number of nets: 20                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
 
@@ -115,11 +116,11 @@ Circuit 1: pt_pll_vreg2                    |Circuit 2: pt_pll_vreg2
 -------------------------------------------|-------------------------------------------
 ATB_OUT                                    |ATB_OUT                                    
 ATB_G                                      |ATB_G                                      
+VOUT_CDR                                   |VOUT_CDR                                   
 VOUT_TX                                    |VOUT_TX                                    
 VIN                                        |VIN                                        
 BYP_TX                                     |BYP_TX                                     
 BYP_CDR                                    |BYP_CDR                                    
-VOUT_CDR                                   |VOUT_CDR                                   
 VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

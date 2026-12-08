@@ -209,6 +209,41 @@
    "error": null,
    "fe_case": "FE_tt"
   },
+  "FL_tt_slrc": {
+   "case": "FL_tt_slrc",
+   "pass": true,
+   "bit_errors": 0,
+   "bits_checked": 2092,
+   "min_bits": 2000,
+   "f_prevote_err_ppm": -17.517046012716087,
+   "f_end_err_ppm": -94.89619056668452,
+   "sample_phase_pkpk_ui": 0.321569757009911,
+   "sample_phase_rms_ui": 0.07357948199068104,
+   "up_activity": 0.004713693096682867,
+   "dn_activity": 0.9658154912826243,
+   "vctrl_end": 1.12258659,
+   "holdp_min_after": 3.24902642,
+   "vstart": 1.1427135393992163,
+   "samplers": "rc",
+   "fl": {
+    "fe": "FE_tt",
+    "key": "tt_2g4",
+    "samp": "rc"
+   },
+   "sha256": {
+    "pll_ring.ext.spice": "sha256:512031ac5f6d70586dd2481aba4d5648a37181f2baa15da9612c728cc301cd5a",
+    "cdr.rcfix.spice": "sha256:94f0adfa79b08433b9f1dfcd648116bd4fd7e9201f9a26368641ec3fafff7910",
+    "ptrim.ext.spice": "sha256:b9db34f5d30f7c848828206700a9b1ad7a762647533164d46676c51e11840796",
+    "slicer.rc.spice": "sha256:75e4acfcfc6c72f6104c0a393b20ff95386c80bc6a6b5829d54a9eabed3cde9e"
+   },
+   "rail_v": 3.3,
+   "vreg_v": 2.95,
+   "corner": "typical",
+   "line_rate_bps": 2400720000.0,
+   "runtime_s": 6780,
+   "error": null,
+   "fe_case": "FE_tt"
+  },
   "NEG_ctleoff_tt": {
    "case": "NEG_ctleoff_tt",
    "pass": false,

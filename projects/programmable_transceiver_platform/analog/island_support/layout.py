@@ -691,14 +691,22 @@ def atb_pad_exact_layout(name='atb_pad'):
         lay.via('via3', xj, ya)
         xj += COL_PITCH
 
-    # 6. SEL antenna diode at exact v2 left edge (-10.26)
+    # 6. SEL antenna diode + LVPWELL (INT-37) keeping exact v2/v4 left edge (-10.26)
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     import antenna_diodes as ad
     ysel = bank_a['SEL']
     side = SEL_DIODE_SIDE
-    xd = -7.09   # exact v2 left edge: ad._tap pwell lands at x = -10.260
-    for r_ in ad._stack(xd, ysel, 4, side) + ad._tap(xd, ysel, side, 'W'):
+    xd = -6.23   # psubdiff left = -9.380; LVPWELL (0.88 um enc) left = -10.260 (exact v2/v4 origin)
+    d_shapes = ad._stack(xd, ysel, 4, side) + ad._tap(xd, ysel, side, 'W')
+    for r_ in d_shapes:
         lay.r(*r_)
+    dx = [r_ for r_ in d_shapes if r_[0] in ('ndiode', 'psubdiff')]
+    LVPW_ENC = 0.88
+    lay.r('pwell',
+          round(min(r_[1] for r_ in dx) - LVPW_ENC, 3),
+          round(min(r_[2] for r_ in dx) - LVPW_ENC, 3),
+          round(max(r_[3] for r_ in dx) + LVPW_ENC, 3),
+          round(max(r_[4] for r_ in dx) + LVPW_ENC, 3))
     lay.diodes = [('SEL', round(side * side, 4), round(4 * side, 4))]
 
     # 7. Draw M4 tracks: exact v2 port tracks (-9.78 .. 96.84) & uniform 0.76 um internal tracks (0 via3 notch!)

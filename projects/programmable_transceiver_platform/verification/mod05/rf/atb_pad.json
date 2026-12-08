@@ -1,14 +1,19 @@
 {
  "block": "atb_pad",
  "gds": "projects/programmable_transceiver_platform/analog/island_support/generated/views/layout/atb_pad.gds",
- "gds_sha256": "05d3b2666e0bcb09573cb8195ec1a28fd6114e5467aa21485905005c6173d285",
- "verdict": "STALE->RERUN",
+ "gds_sha256": "7343c60fbb2c8a6dcb8e2311b2989dd165fae3a6f9da5fd1bc6654f666a8f5d4",
+ "prior_v5_shas": [
+  "05d3b2666e0bcb09573cb8195ec1a28fd6114e5467aa21485905005c6173d285",
+  "2e3e49a995e665850f55c4fb8d7a227d228f3f61b7ad41256fbf716b072a3be9"
+ ],
+ "verdict": "V6-GENERATOR-FIX",
  "checks": {
-  "drc": "KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0) rerun on exact 05d3b266 bytes (also INT-37 publish-2026-12-01.txt: 204/0 LVPWELL only, 0/0)",
-  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 (31/31 devices, 18/18 nets, unique match, 0 prop errors) AND KLayout 0.30.9 gf180mcu.lvs flat (Congratulations! Netlists match.) vs analog/island_support/generated/views/layout/atb_pad.spice",
-  "sim": "ngspice-46 on Magic-extracted 05d3b266 netlist: SEL=0 -> BUS=15.7 nV (off); SEL=1 -> BUS=1.1995 V tracking PAD=1.200 V (I_VDD=63 pA)"
+  "drc": "Magic DRC 0; KLayout 0.30.9 gf180mcu.drc deep (main=0, antenna=0, atb_pad-kldrc.json); INT-37 diode_lvpwell_check PASS (1/1 in LVPWELL, 0 outside; negctl v4 2e3e49a9 FAIL 1/1 outside)",
+  "lvs": "Magic/Netgen LVS unique match (31/31 devices incl. diode_nd2ps_03v3, 18/18 nets, 5/5 pins); KLayout 0.30.9 gf180mcu.lvs Congratulations! Netlists match vs 05d3b266 (0 device/net diffs; extracts D$38 VSS SEL diode_nd2ps_03v3 A=12.25P P=14U; negctl v4 2e3e49a9 extracts 0 diodes)",
+  "parity": "macro_parity.py --cell atb_pad --halo 10 vs v4 2e3e49a9: ok=true, exact bbox (-10.26, -0.50, 96.86, 82.30) w=107.12 h=82.80, 5/5 pins 0.000 um diff, M4/M5 diff 0/0 polys",
+  "sim": "ngspice-46 on Magic C-coupled PEX (atb_pad.pex.spice): SEL=3.3V ON tracks PAD=1.65V -> BUS=1.6438V (R_on=533 ohm); SEL=0V OFF I(PAD)=3.82 pA & BUS shunted to 3.59 mV; OVP PAD=5.5V isolates BUS=2.036V"
  },
- "note": "Verified cell-internal INT-37 LVPWELL (204/0) on v5rel-rf shipped atb_pad 05d3b266: zero internal shorts in both Magic and KLayout LVS; clean pass-gate transfer in ngspice. (Wired chip ac3133b9 revert was due to LEF pin offset without re-route, not a cell defect.)",
+ "note": "v6 Item 4a (INT-37 generator fix): shifted SEL antenna diode xd=-7.09 -> -6.23 and emitted native 204/0 LVPWELL (0.88 um enc) in analog/island_support/layout.py so LVPWELL left edge lands at exact -10.260 um (preserving exact v2/v4 origin [-10.26, -0.5] and all 5 pins without needing post-hoc diode_lvpwell_fix.py).",
  "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
  "date": "2026-12-08",
  "pass": true

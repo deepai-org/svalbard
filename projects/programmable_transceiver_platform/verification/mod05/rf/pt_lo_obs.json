@@ -1,15 +1,18 @@
 {
  "block": "pt_lo_obs",
  "gds": "projects/programmable_transceiver_platform/analog/timing/generated/lo_obs.gds",
- "gds_sha256": "98625d6ca7b07fc82c1a79d37e57114a3e65d106c34a800efe3220563e7103ab",
- "verdict": "STALE->RERUN",
+ "gds_sha256": "7efef738dd976232ecc04c4d0708bbd69e73857963b1faa48ee5be013912cbd4",
+ "prior_v5_shas": [
+  "98625d6ca7b07fc82c1a79d37e57114a3e65d106c34a800efe3220563e7103ab"
+ ],
+ "verdict": "VERIFIED (v6 Item 7 LO-14 drop-in)",
  "checks": {
-  "drc": "projects/programmable_transceiver_platform/analog/timing/generated/lo_obs-kldrc.json (main=0, antenna=0)",
-  "lvs": "Magic 8.3.678 GDS read-back + Netgen 1.5.323 fresh rerun (67/67 devices, 42/42 nets, 0 prop errors, Circuits match uniquely.) vs analog/timing/generated/lo_obs.lvs.spice",
-  "sim": "ngspice-46 KLU transient on fresh Magic-extracted 98625d6c netlist (2.4 GHz diff sine on LP/LN, EN=3.3 V): OBS toggles rail-to-rail (-0.03..3.36 V) at f_out=299.9 MHz (exact divide-by-8)"
+  "drc": "Magic DRC 0; KLayout Precheck gf180mcu.drc deep (main=0, antenna=0, analog/timing/generated/lo_obs-kldrc.json); INT-37 diode_lvpwell_check PASS (0 bare diodes)",
+  "lvs": "Magic GDS read-back + Netgen LVS: Circuits match uniquely (6/6 pins equivalent, analog/timing/generated/lo_obs-lvs.txt); macro_parity --halo 10 ok=true vs v5 98625d6c ([1.5, 0.0, 201.84, 86.99], 0 near-supply M4/M5 OBS)",
+  "sim": "Full R+C (rcx.py --recipe diag) 24-corner LO-14 matrix: 24/24 PASS (vs v5 16/24, closing ss 3.15 V); 10/12 extended 85C corners PASS (vs v5 3/12); EN=0 negctl PASS (0 MHz, 3.6 uA) — scratch/v6/item7/lo14_dropin_ap4_rc_summary.json"
  },
- "note": "LO observation divide-by-8 buffer (98625d6c): SHA-matched DRC 0/0, fresh read-back LVS 67/67 unique match, and extracted 2.4 GHz -> 300 MHz transient PASS.",
- "audit": "projects/programmable_transceiver_platform/verification/mod05/rf/README.md",
+ "note": "v6 Item 7 (LO-14): published drop-in pt_lo_obs (7efef738) in exact v5 frozen outline & pins, closing ss 3.15 V (24/24 R+C in-window corners PASS).",
+ "audit": "scratch/v6/item7/REPORT.md",
  "date": "2026-12-08",
  "pass": true
 }

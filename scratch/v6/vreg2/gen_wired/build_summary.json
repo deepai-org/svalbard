@@ -1,0 +1,291 @@
+{
+  "variant": "wired",
+  "mcg_per_loop": 11,
+  "gds_sha256": "a1d793703ed8fd74905596bf6365b691e30b9a61f25f81abb4380f0cf76ea918",
+  "report": {
+    "antenna_diodes": [
+      {
+        "net": "BYP_CDR",
+        "placed": true,
+        "x": 109.425,
+        "y": 120.08,
+        "top": "metal3",
+        "side": 1.01,
+        "area": 1.0201,
+        "pj": 4.04
+      },
+      {
+        "net": "BYP_CDR",
+        "placed": true,
+        "x": 80.945,
+        "y": 325.33,
+        "top": "metal3",
+        "side": 0.61,
+        "area": 0.3721,
+        "pj": 2.44
+      },
+      {
+        "net": "BYP_TX",
+        "placed": true,
+        "x": -1.787,
+        "y": 119.08,
+        "top": "metal3",
+        "side": 1.01,
+        "area": 1.0201,
+        "pj": 4.04
+      },
+      {
+        "net": "BYP_TX",
+        "placed": true,
+        "x": 78.005,
+        "y": 324.33,
+        "top": "metal3",
+        "side": 0.6,
+        "area": 0.36,
+        "pj": 2.4
+      },
+      {
+        "net": "VIN",
+        "placed": true,
+        "x": -13.0,
+        "y": 381.614,
+        "top": "metal4",
+        "side": 3.47,
+        "area": 12.0409,
+        "pj": 13.88
+      },
+      {
+        "net": "VOUT_TX",
+        "placed": true,
+        "x": -39.0,
+        "y": 322.215,
+        "top": "metal4",
+        "side": 3.47,
+        "area": 12.0409,
+        "pj": 13.88
+      },
+      {
+        "net": "VOUT_CDR",
+        "placed": true,
+        "x": -26.0,
+        "y": 328.515,
+        "top": "metal4",
+        "side": 3.47,
+        "area": 12.0409,
+        "pj": 13.88
+      }
+    ],
+    "trunk_nets": 10,
+    "jumpers": 30,
+    "split_channels": {},
+    "channels": {
+      "0": 2,
+      "1": 2,
+      "2": 10,
+      "3": 12,
+      "4": 11,
+      "5": 1
+    },
+    "bbox_um": [
+      -64.0,
+      0.0,
+      418.92,
+      505.25
+    ],
+    "area_um2": 243995.3,
+    "natural_top_um": 501.95,
+    "pinned_top_um": 503.75,
+    "low_esr_m4_shunts": [
+      {
+        "net": "VSS",
+        "x": [
+          20.0,
+          32.0
+        ],
+        "y": [
+          0.9,
+          368.43
+        ],
+        "tracks": 5
+      },
+      {
+        "net": "VG_TX",
+        "x": [
+          50.0,
+          60.0
+        ],
+        "y": [
+          13.5,
+          383.13
+        ],
+        "tracks": 3
+      },
+      {
+        "net": "VG_CDR",
+        "x": [
+          89.0,
+          99.0
+        ],
+        "y": [
+          72.49,
+          341.23
+        ],
+        "tracks": 3
+      },
+      {
+        "net": "VG_TX",
+        "x": [
+          140.0,
+          152.0
+        ],
+        "y": [
+          13.5,
+          383.13
+        ],
+        "tracks": 3
+      },
+      {
+        "net": "VSS",
+        "x": [
+          170.0,
+          182.0
+        ],
+        "y": [
+          0.9,
+          368.43
+        ],
+        "tracks": 5
+      },
+      {
+        "net": "VSS",
+        "x": [
+          249.0,
+          259.0
+        ],
+        "y": [
+          0.9,
+          219.97
+        ],
+        "tracks": 4
+      },
+      {
+        "net": "VG_CDR",
+        "x": [
+          262.0,
+          274.0
+        ],
+        "y": [
+          72.49,
+          341.23
+        ],
+        "tracks": 2
+      },
+      {
+        "net": "VG_CDR",
+        "x": [
+          323.3,
+          328.3
+        ],
+        "y": [
+          72.49,
+          341.23
+        ],
+        "tracks": 3
+      }
+    ],
+    "drc_count": 0
+  },
+  "lvs": "Circuits match uniquely.",
+  "lvs_unique": true,
+  "gds_export": {
+    "magic": "8.3.678",
+    "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+    "marker_shapes": {
+      "HRES 62/0": 29,
+      "RES_MK 110/5": 58
+    },
+    "ppolyf_u_1k_devices": 29,
+    "klayout_drc": {
+      "violations": 130,
+      "by_rule": {
+        "NAT.1": 4,
+        "NAT.8": 6,
+        "NAT.9": 120
+      },
+      "rc": "1"
+    },
+    "hres_ok": true,
+    "published_gds_lvs": "Circuits match uniquely.",
+    "published_gds_lvs_unique": true,
+    "pass": false,
+    "nat_fix": {
+      "log": "NAT_pt_pll_vreg2S 1\n",
+      "published_gds_lvs": "Circuits match uniquely.",
+      "published_gds_lvs_unique": true
+    }
+  },
+  "macro_parity": {
+    "ok": true,
+    "ref_cell": "pt_pll_vreg2",
+    "cand_cell": "pt_pll_vreg2",
+    "outline_ok": true,
+    "ref_bbox_um": [
+      -62.5,
+      0.9,
+      417.92,
+      505.05
+    ],
+    "cand_bbox_um": [
+      -62.5,
+      0.9,
+      417.92,
+      505.05
+    ],
+    "pins_ok": true,
+    "pin_count_ref": 8,
+    "pin_count_cand": 8,
+    "missing_pins": [],
+    "extra_pins": [],
+    "changed_pins": {},
+    "supply_pins_checked": [
+      "VOUT_CDR",
+      "VOUT_TX",
+      "VSS"
+    ],
+    "halo_um": 5.0,
+    "obs_near_supply_ok": true,
+    "m45_diff": {
+      "Metal4": {
+        "added_polys": 52,
+        "removed_polys": 33,
+        "added_area_um2": 28753.2252,
+        "removed_area_um2": 2222.2342,
+        "near_supply_added_polys": 0,
+        "near_supply_removed_polys": 0,
+        "near_supply_added_bboxes": []
+      },
+      "Metal5": {
+        "added_polys": 0,
+        "removed_polys": 0,
+        "added_area_um2": 0.0,
+        "removed_area_um2": 0.0,
+        "near_supply_added_polys": 0,
+        "near_supply_removed_polys": 0,
+        "near_supply_added_bboxes": []
+      }
+    }
+  },
+  "diode_lvpwell": {
+    "ok": true,
+    "msg": "PASS pt_pll_vreg2                 pt_pll_vreg2                 n+ diodes    7 outside LVPWELL    0\ndiode_lvpwell_check: 1 GDS, 0 FAIL"
+  },
+  "klayout_precheck": {
+    "clean": true,
+    "main": 0,
+    "antenna": 0,
+    "rules": {
+      "main": {},
+      "antenna": {}
+    }
+  }
+}

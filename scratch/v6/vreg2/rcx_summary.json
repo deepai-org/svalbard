@@ -1,0 +1,488 @@
+{
+  "r3_wired": {
+    "tag": "r3_wired",
+    "seconds": 34.8,
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/home/ubuntu/svalbard-v6b-vreg2/scratch/v6/vreg2/gen_wired/pt_pll_vreg2.gds",
+    "gds_sha256": "a1d793703ed8fd74905596bf6365b691e30b9a61f25f81abb4380f0cf76ea918",
+    "top": "pt_pll_vreg2",
+    "fixcap": {
+      "ground_c_before_pf": 15.701,
+      "ground_c_after_pf": 3.78,
+      "ground_c_ref_pf": 3.78,
+      "coupling_pairs_added": 0,
+      "coupling_added_pf": 0.0,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 44,
+      "nets_with_r": 17,
+      "resistors": 69710,
+      "r_total_ohm": 6387060.1,
+      "coupling_pf": 6.054
+    },
+    "coverage_routed": {
+      "nets": 43,
+      "with_r": 17,
+      "without_r": [
+        [
+          49.2,
+          "INP"
+        ],
+        [
+          24.8,
+          "NB"
+        ],
+        [
+          12.2,
+          "RB_16"
+        ],
+        [
+          12.2,
+          "R2_1"
+        ],
+        [
+          11.1,
+          "RB_4"
+        ],
+        [
+          11.0,
+          "RB_15"
+        ],
+        [
+          11.0,
+          "RB_13"
+        ],
+        [
+          10.9,
+          "RB_6"
+        ],
+        [
+          10.5,
+          "R2_4"
+        ],
+        [
+          10.2,
+          "R2_5"
+        ],
+        [
+          10.1,
+          "RB_9"
+        ],
+        [
+          10.1,
+          "RB_8"
+        ],
+        [
+          10.1,
+          "RB_7"
+        ],
+        [
+          10.1,
+          "RB_3"
+        ],
+        [
+          10.1,
+          "RB_2"
+        ],
+        [
+          10.1,
+          "RB_12"
+        ],
+        [
+          10.1,
+          "RB_11"
+        ],
+        [
+          10.1,
+          "RB_10"
+        ],
+        [
+          10.1,
+          "R2_6"
+        ],
+        [
+          10.0,
+          "R2_7"
+        ]
+      ]
+    },
+    "ground_c_check": {
+      "nets": 43,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "ATB_OUT",
+          0.0
+        ],
+        [
+          "VG_TX",
+          0.0
+        ],
+        [
+          "BYP_TX",
+          0.0
+        ],
+        [
+          "TB",
+          0.0
+        ],
+        [
+          "TA_E",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": true,
+    "path_R_ohm": {
+      "VIN": {
+        "n_pass_nodes": 120,
+        "eff_parallel_median_ohm": 1.289,
+        "eff_parallel_min_ohm": 1.014,
+        "eff_parallel_max_ohm": 1.567
+      },
+      "VOUT_TX": {
+        "n_pass_nodes": 60,
+        "eff_parallel_median_ohm": 1.448,
+        "eff_parallel_min_ohm": 1.393,
+        "eff_parallel_max_ohm": 1.506
+      },
+      "VOUT_CDR": {
+        "n_pass_nodes": 60,
+        "eff_parallel_median_ohm": 3.101,
+        "eff_parallel_min_ohm": 3.061,
+        "eff_parallel_max_ohm": 3.159
+      }
+    }
+  },
+  "r3_rf": {
+    "tag": "r3_rf",
+    "seconds": 32.5,
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/home/ubuntu/svalbard-v6b-vreg2/scratch/v6/vreg2/gen_rf/pt_pll_vreg2.gds",
+    "gds_sha256": "b66cdb3cb3d3ac11568ab7011c09a514d63cc4b6b50001d91942cba3fe4d3127",
+    "top": "pt_pll_vreg2",
+    "fixcap": {
+      "ground_c_before_pf": 13.678,
+      "ground_c_after_pf": 2.806,
+      "ground_c_ref_pf": 2.806,
+      "coupling_pairs_added": 0,
+      "coupling_added_pf": 0.0,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 44,
+      "nets_with_r": 17,
+      "resistors": 58617,
+      "r_total_ohm": 5885311.1,
+      "coupling_pf": 5.51
+    },
+    "coverage_routed": {
+      "nets": 43,
+      "with_r": 17,
+      "without_r": [
+        [
+          46.0,
+          "INP"
+        ],
+        [
+          23.2,
+          "NB"
+        ],
+        [
+          7.1,
+          "RB_16"
+        ],
+        [
+          7.0,
+          "R2_1"
+        ],
+        [
+          6.1,
+          "RB_4"
+        ],
+        [
+          6.1,
+          "RB_15"
+        ],
+        [
+          6.0,
+          "RB_6"
+        ],
+        [
+          6.0,
+          "RB_13"
+        ],
+        [
+          5.9,
+          "R2_4"
+        ],
+        [
+          5.7,
+          "R2_6"
+        ],
+        [
+          5.7,
+          "R2_5"
+        ],
+        [
+          5.6,
+          "RB_9"
+        ],
+        [
+          5.6,
+          "RB_8"
+        ],
+        [
+          5.6,
+          "RB_7"
+        ],
+        [
+          5.6,
+          "RB_3"
+        ],
+        [
+          5.6,
+          "RB_2"
+        ],
+        [
+          5.6,
+          "RB_12"
+        ],
+        [
+          5.6,
+          "RB_11"
+        ],
+        [
+          5.6,
+          "RB_10"
+        ],
+        [
+          5.5,
+          "R2_7"
+        ]
+      ]
+    },
+    "ground_c_check": {
+      "nets": 43,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "VIN",
+          0.0
+        ],
+        [
+          "VG_CDR",
+          0.0
+        ],
+        [
+          "TB_E",
+          0.0
+        ],
+        [
+          "TA_E",
+          0.0
+        ],
+        [
+          "TA",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": true,
+    "path_R_ohm": {
+      "VIN": {
+        "n_pass_nodes": 120,
+        "eff_parallel_median_ohm": 3.801,
+        "eff_parallel_min_ohm": 3.051,
+        "eff_parallel_max_ohm": 4.553
+      },
+      "VOUT_TX": {
+        "n_pass_nodes": 60,
+        "eff_parallel_median_ohm": 3.693,
+        "eff_parallel_min_ohm": 3.635,
+        "eff_parallel_max_ohm": 3.751
+      },
+      "VOUT_CDR": {
+        "n_pass_nodes": 60,
+        "eff_parallel_median_ohm": 8.339,
+        "eff_parallel_min_ohm": 8.282,
+        "eff_parallel_max_ohm": 8.396
+      }
+    }
+  },
+  "r2_wired_ref": {
+    "tag": "r2_wired_ref",
+    "seconds": 35.1,
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/home/ubuntu/svalbard-v6b-vreg2/projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2.gds",
+    "gds_sha256": "5a6cd14d00f757fb9fbac1bc4a1f8ea6212268cbea8b2b9bbb5dc2d043f714d4",
+    "top": "pt_pll_vreg2",
+    "fixcap": {
+      "ground_c_before_pf": 13.865,
+      "ground_c_after_pf": 3.151,
+      "ground_c_ref_pf": 3.151,
+      "coupling_pairs_added": 0,
+      "coupling_added_pf": 0.0,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 39,
+      "nets_with_r": 12,
+      "resistors": 62484,
+      "r_total_ohm": 3587296.6,
+      "coupling_pf": 5.462
+    },
+    "coverage_routed": {
+      "nets": 38,
+      "with_r": 12,
+      "without_r": [
+        [
+          43.4,
+          "INP"
+        ],
+        [
+          23.9,
+          "NB"
+        ],
+        [
+          9.9,
+          "RB_16"
+        ],
+        [
+          9.9,
+          "R2_8"
+        ],
+        [
+          9.8,
+          "R2_1"
+        ],
+        [
+          9.6,
+          "RB_1"
+        ],
+        [
+          8.2,
+          "R2_7"
+        ],
+        [
+          8.2,
+          "R2_6"
+        ],
+        [
+          8.1,
+          "RB_9"
+        ],
+        [
+          8.1,
+          "RB_8"
+        ],
+        [
+          8.1,
+          "RB_7"
+        ],
+        [
+          8.1,
+          "RB_6"
+        ],
+        [
+          8.1,
+          "RB_5"
+        ],
+        [
+          8.1,
+          "RB_4"
+        ],
+        [
+          8.1,
+          "RB_3"
+        ],
+        [
+          8.1,
+          "RB_15"
+        ],
+        [
+          8.1,
+          "RB_14"
+        ],
+        [
+          8.1,
+          "RB_13"
+        ],
+        [
+          8.1,
+          "RB_12"
+        ],
+        [
+          8.1,
+          "RB_11"
+        ]
+      ]
+    },
+    "ground_c_check": {
+      "nets": 38,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "VOUT_TX",
+          0.0
+        ],
+        [
+          "VOUT_CDR",
+          0.0
+        ],
+        [
+          "VG",
+          0.0
+        ],
+        [
+          "ATB_OUT",
+          0.0
+        ],
+        [
+          "X1",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": true,
+    "path_R_ohm": {
+      "VIN": {
+        "n_pass_nodes": 120,
+        "eff_parallel_median_ohm": 1.276,
+        "eff_parallel_min_ohm": 1.0,
+        "eff_parallel_max_ohm": 1.553
+      },
+      "VOUT_TX": {
+        "n_pass_nodes": 60,
+        "eff_parallel_median_ohm": 1.42,
+        "eff_parallel_min_ohm": 1.364,
+        "eff_parallel_max_ohm": 1.477
+      },
+      "VOUT_CDR": {
+        "n_pass_nodes": 60,
+        "eff_parallel_median_ohm": 2.962,
+        "eff_parallel_min_ohm": 2.909,
+        "eff_parallel_max_ohm": 3.02
+      }
+    }
+  }
+}

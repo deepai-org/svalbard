@@ -17,7 +17,7 @@
 
 **v4 changes (`v4a3-wired`, unfilled GDS `b09143bf`, filled `58c22ad9`):**
 - **`PDN-18` straps:** strapped rails `−94` to `−98 %` R vs v3, protected nets within `+20 %`; `PDN-13` hooks added.
-- **`WRX-01` degraded (bring-up rule):** in the extracted CDR closed loop (tt and ss 3.50 V, 2.5 Gb/s) the loop locks and tracks `+300 ppm` only when the FLL hand-over leaves the ring `≥ ~+0.2 %` fast; near zero or negative residual it runs away slow; ss 3.15 V was never seen locked. Aim the FLL hand-over fast and set `cfg_fll_loss != 0`; slow dies run at the `3.50 V` trim with the `2.4 Gb/s` cap.
+- **`WRX-01` narrowed (bring-up rule, v6 `scratch/v6/wrx01/REPORT.md`):** at ss 3.50 V, 2.4 Gb/s the extracted CDR loop locks and tracks `+300 ppm` from a settled ring residual of about `−5000..+3000 ppm` and diverges fast beyond `+3000 ppm`; ss 3.15 V, ff and tt 3.24 Gb/s lock near zero residual. **Aim the FLL hand-over slow** (the v4/v5 'aim fast' rule was based on mislabelled residuals) and set `cfg_fll_loss != 0`; slow dies run at the `3.50 V` trim with the `2.4 Gb/s` cap.
 - **`WTX-08`:** wired TX passes tt/ss/ff at the matched rate; output swing stays below the PCIe level (erratum).
 - **Remaining errata (v4):** K2IR `1/482` (`detect.VSS`, single cut; closed in v5).
 

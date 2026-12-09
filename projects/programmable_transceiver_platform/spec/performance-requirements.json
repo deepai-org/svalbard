@@ -1172,12 +1172,20 @@
       "owner": "rf_rx",
       "evidence": [
         "analog/rf_rx/generated/lna-evidence.json",
-        "../../scratch/rf-lna-q/padc/result_r4.json"
+        "../../scratch/rf-lna-q/padc/result_r4.json",
+        "../../scratch/v6/r1/REPORT.md"
       ],
-      "status": "meets",
-      "basis": "Chain NF DSB (extracted LNA rext + mixers, real COB channel, LO as delivered; lna-evidence chain rows) tt 6.26 / ss 7.80 / pessimistic 15.19 dB, plus +0.42..0.47 dB for pad_rf_pair r4 (RQ-24, result_r4.json). Analytic: -114 dBm (1 MHz) + pessimistic 15.6 dB + 3.3 dB board losses + ~10 dB SNR ~= -85 dBm vs -70 dBm: >= 15 dB margin at every corner. Evidence is on the 11-19 round-3 LNA / mixer GDS; the bound cells have since only had pins fanned out and antenna diodes added (11-24), not re-simulated.",
-      "primary_fix": "\u2014",
-      "fallback": []
+      "status": "unverified",
+      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -85 dBm vs -70 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity needs re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B25).",
+      "primary_fix": "Relayout pt_lna internal metal (RFR-19) and re-sim chain NF on shipped GDS",
+      "fallback": [
+        "rf_lna_bypass",
+        "B25"
+      ],
+      "risk_ids": [
+        "RFR-19",
+        "RFR-01"
+      ]
     },
     {
       "id": "RF-BLE-IBE",
@@ -1205,12 +1213,20 @@
       "owner": "rf_rx",
       "evidence": [
         "analog/rf_rx/generated/lna-evidence.json",
-        "../../scratch/rf-lna-q/padc/result_r4.json"
+        "../../scratch/rf-lna-q/padc/result_r4.json",
+        "../../scratch/v6/r1/REPORT.md"
       ],
-      "status": "meets",
-      "basis": "Chain NF DSB (extracted LNA rext + mixers, real COB channel, LO as delivered; lna-evidence chain rows) tt 6.26 / ss 7.80 / pessimistic 15.19 dB, plus +0.42..0.47 dB for pad_rf_pair r4 (RQ-24, result_r4.json). Analytic: -111 dBm (2 MHz) + pessimistic 15.6 dB + 3.3 dB board + ~5 dB SNR ~= -87 dBm vs -85 dBm (2 dB at the pessimistic end, ~13 dB at tt). Evidence is on the 11-19 round-3 LNA / mixer GDS; the bound cells have since only had pins fanned out and antenna diodes added (11-24), not re-simulated.",
-      "primary_fix": "\u2014",
-      "fallback": []
+      "status": "unverified",
+      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -87 dBm vs -85 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity needs re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B25).",
+      "primary_fix": "Relayout pt_lna internal metal (RFR-19) and re-sim chain NF on shipped GDS",
+      "fallback": [
+        "rf_lna_bypass",
+        "B25"
+      ],
+      "risk_ids": [
+        "RFR-19",
+        "RFR-01"
+      ]
     },
     {
       "id": "RF-154-EVM",
@@ -1846,14 +1862,20 @@
       "owner": "rf_rx + FPGA demod",
       "evidence": [
         "analog/rf_rx/generated/lna-evidence.json",
-        "../../scratch/rf-lna-q/padc/result_r4.json"
+        "../../scratch/rf-lna-q/padc/result_r4.json",
+        "../../scratch/v6/r1/REPORT.md"
       ],
-      "status": "meets",
-      "basis": "Analytic from the RF-BLE-SENS cascade: 1 Mb/s sensitivity ~-85 dBm at the pessimistic end (chain NF 15.6 dB + 3.3 dB board) plus >= 8 dB S=8 / ~4 dB S=2 coding gain -> <= -93 / -89 dBm vs -82 / -75 dBm limits (target -95 / -90 not shown at the pessimistic end). FPGA coded demodulator not simulated. Evidence is on the 11-19 round-3 LNA / mixer GDS; the bound cells have since only had pins fanned out and antenna diodes added (11-24), not re-simulated.",
-      "primary_fix": "Coded demod sim on the extracted RX chain for the -95 / -90 targets",
+      "status": "unverified",
+      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -93/-89 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity and FPGA coded demod need re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B25).",
+      "primary_fix": "Relayout pt_lna internal metal (RFR-19) and coded demod sim on shipped RX chain",
       "fallback": [
         "rf_lna_bypass",
-        "B5"
+        "B5",
+        "B25"
+      ],
+      "risk_ids": [
+        "RFR-19",
+        "RFR-01"
       ]
     },
     {

@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_wired` v5)
+## Summary for bring-up (`pt_wired` v6)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `BRD-03`). With the v2 digital macro (`c94567fc`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -7,6 +7,18 @@
 - **`ATB0`/`ATB1` debug path note (v3 Track 5 `atb_pad`, `ESD-08` CLOSED on both chips):** `pt_wired` v3 (`v3rel-wired-s5e`) adds a `175 Ω` `ppolyf_u` series ESD resistor (`XRESD`) + 6 V CDM clamp + 6 V OVP/pass-gate devices inside `atb_pad` (`ESD-08` closed in silicon). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1` voltages (series resistance `~175 Ω` + pass-gate Ron).
 - **Use the separate, keyed `pt_wired` test board (`BP-5a`).** Never cross-mate a `pt_wired` COB carrier onto a `pt_rf` test board (extra `VDD` contacts `27, 47, 50` and `VSS` contacts `12, 13, 15, 17, 26, 57`).
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Keep `B9` open whenever the `wired` island is off to avoid TMDS partner back-feed into `pt_detect` (`WRX-25`, `B53` note 6). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
+
+**v6 changes (`v6rel-wired` at `1201182d`, filled GDS `b13ff463`, GDS shas in `source.txt`; plan and outcome in `spec/v6-plan.md`):**
+- **`WTX-12` closed:** `term_buffer` ECO2 (`6d3ab515`) + `pt_txpad_bias` (`8d48d947`): ss 3.15 V `48.5 → 4.07 mV`, every corner `≤ 7.13 mV`, MC max `8.4 mV`, PM `≥ 61°`.
+- **`WTX-08` improved, still an erratum:** `pt_txpad_bias` raises the TX swing by `+4 %`; the swing stays below the PCIe level.
+- **`TIM-40` closed:** `pt_pll_vreg2 r3` (`a1d79370`) splits `VG` into two OTA loops (91/91 R+C decks). The `TIM-40` bring-up sequence above is kept as a precaution. `TIM-38` (DJ `7.88 / 10.48 ps`) stays risk-accepted.
+- **`INT-37` closed:** generator-fixed `atb_pad` (`7343c60f`, v4 origin, LVPWELL on every n+ diode; chip check 58 GDS, 0 FAIL).
+- **`WRX-01` narrowed (bring-up rule, v6 `scratch/v6/wrx01/REPORT.md`):** at ss 3.50 V, 2.4 Gb/s the extracted CDR loop locks and tracks `+300 ppm` from a settled ring residual of about `−5000..+3000 ppm` and diverges fast beyond `+3000 ppm`; ss 3.15 V, ff and tt 3.24 Gb/s lock near zero residual. **Aim the FLL hand-over slow** (the v4/v5 'aim fast' rule was based on mislabelled residuals) and set `cfg_fll_loss != 0`; slow dies run at the `3.50 V` trim with the `2.4 Gb/s` cap.
+- **Wired first light (v6 Item 1-W, `scratch/v6/firstlight-wired/REPORT.md`):** extracted TX → channel → RX + CDR chain at tt `0/2092` errors (also with the R+C `pt_slicer` bank, `0.32 UI` phase pk-pk) and ss 3.50 V RX + CDR `0/2092`; negative controls fail. No dead path found. Not covered: a transistor-level TX at ss 3.50 V.
+- **`MOD-05` mitigated:** every shipped block GDS has a sha-matched DRC/LVS/sim record (`verification/mod05/wired/`), 0 dead blocks.
+- **`INT-39` not changed on `pt_wired`:** widening the HS/clock nets (`6b87d1c9`) made the route gate fail (DRT short `TXPH[3]` into `wiredtx`, HSRX_P spacing), so it was dropped (`1201182d`); wired v6 ships the first-light-verified routing.
+- **Still errata in v6 (see `ERRATA.md`):** `HL-06` host-link timing (v4 `pt_core` / digital macro `77f10d5f` ship), `WTX-08` swing, `WRX-01` (narrowed), `TIM-38` (risk-accepted), `INT-39` (default-width HS routing), ATB codes 10/25.
+- **Sign-off:** `signoff.sh` 16/16 PASS, precheck 1.8.2 `0` in every check, K1–K11 PASS (K2IR `0/482`), `verify_release` vs v5: 0 fails, 0 regressions.
 
 **v5 changes (`v5rel-wired`, GDS shas in `source.txt`):**
 - **`PDN-13` closed on `pt_wired`:** `detect.VSS` gets a narrow multi-cut hook (`HOOKMC_N`, `6153da34`): 1 cut / 10.8 mV → 4 cuts / 2.7 mV, K2IR `0/482`.
@@ -17,7 +29,6 @@
 
 **v4 changes (`v4a3-wired`, unfilled GDS `b09143bf`, filled `58c22ad9`):**
 - **`PDN-18` straps:** strapped rails `−94` to `−98 %` R vs v3, protected nets within `+20 %`; `PDN-13` hooks added.
-- **`WRX-01` narrowed (bring-up rule, v6 `scratch/v6/wrx01/REPORT.md`):** at ss 3.50 V, 2.4 Gb/s the extracted CDR loop locks and tracks `+300 ppm` from a settled ring residual of about `−5000..+3000 ppm` and diverges fast beyond `+3000 ppm`; ss 3.15 V, ff and tt 3.24 Gb/s lock near zero residual. **Aim the FLL hand-over slow** (the v4/v5 'aim fast' rule was based on mislabelled residuals) and set `cfg_fll_loss != 0`; slow dies run at the `3.50 V` trim with the `2.4 Gb/s` cap.
 - **`WTX-08`:** wired TX passes tt/ss/ff at the matched rate; output swing stays below the PCIe level (erratum).
 - **Remaining errata (v4):** K2IR `1/482` (`detect.VSS`, single cut; closed in v5).
 

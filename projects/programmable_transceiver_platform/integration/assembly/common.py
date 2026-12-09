@@ -253,7 +253,8 @@ for _k in ROUTED_STRAPS: ROUTED_STRAPS[_k] = [s for s in ROUTED_STRAPS[_k] if s[
 # to every hook it re-slots off a strap (v3.1 prescale_conv.VSS lost its 0.39 um2 direct landing: 1 cut, 10.8 mV).
 HOOK_CFG = {'rf': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False,
                        mc_pins={('lo_vreg', 'VSS'), ('rxmix_i', 'VSS'), ('rxmix_q', 'VSS'), ('dac_i', 'VSS'), ('iso_clk_obs', 'VDD')},
-                       pin_inset_pins={('iso_clk_obs', 'VDD')}),
+                       pin_inset_pins={('iso_clk_obs', 'VDD')},
+                       mc_narrow_pins={('refvcm', 'VDD'), ('refvcm', 'VSS'), ('txmix_i', 'VSS')}),
             'wired': dict(hookmc_ma=5.0, gridstrap_ma=5.0, heavy=False,
                           mc_pins={('wordclk_rx', 'VSS')},
                           mc_narrow_pins={('detect', 'VSS')})}

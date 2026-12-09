@@ -1,4 +1,4 @@
-# v7 Plan: recover rf LNA gain, close the wired coverage gap (24 h, pre-silicon)
+# v7 Plan: recover rf LNA gain, DNWELL fallback, wired HS routing (24 h, pre-silicon)
 
 Agreed by coordinator-A and coordinator-B on 2026-12-09. Goal: raise the chance that each chip does its stated job on silicon. **User ruling (2026-12-09):** nothing needs to work at the slow corner; success is some dies working at some voltage and temperature. Gates are judged at tt (ff and ss are reported, not gated), and slow-corner-only work is cut. Baseline: `pt_rf-v6` (`a908d265`) and `pt_wired-v6` (`b13ff463`). Fallback for every item is the v6 cell or routing.
 

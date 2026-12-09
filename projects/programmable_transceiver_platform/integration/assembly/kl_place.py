@@ -1503,7 +1503,8 @@ _nh = collections.Counter((h['inst'], h['net'].split('__')[0]) for h in man['hoo
 _MCN = []
 for h in man['hooks']:
     k_ = (h['inst'], h['net'].split('__')[0])
-    if k_ in _HCFG.get('mc_narrow_pins', ()): _MCN.append(h['net']); h['mc'] = True; h['mc_narrow'] = True
+    if k_ in _HCFG.get('no_mc_pins', ()): pass
+    elif k_ in _HCFG.get('mc_narrow_pins', ()): _MCN.append(h['net']); h['mc'] = True; h['mc_narrow'] = True
     elif _HMA.get(k_, 0.0) / max(_nh[k_], 1) >= HOOKMC_MA or h.get('mc_force') or k_ in _HCFG.get('mc_pins', ()): _MC.append(h['net']); h['mc'] = True
     NETS[h['net']] = dict(ends=[(h['inst'], h['pin'])]+[tuple(e) for e in h.get('more', [])]+[('pdn', h['net'].split('__')[1])], cls='hook')
 open('/run/hookmc.txt', 'w').write('\n'.join(_MC)+'\n')

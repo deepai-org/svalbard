@@ -29,3 +29,18 @@ Goal (user, 2026-12-08): raise the likelihood that both chips work for their sta
 ## Cut
 
 HL-06 (the slow-die `div2` rule covers it); RFR-01 LNA NF (degraded, not dead; board LNA rule); RFT-07; MOD-00 (needs silicon). LO-11 decap and TIM-13 only if first-light trips them. Before redesigning any block, quantify the problem first: R+C models are only partly trusted (MOD-21).
+
+## Outcome (2026-12-09, `pt_rf-v6` / `pt_wired-v6`)
+
+| Item | Result |
+| --- | --- |
+| 0 Flow guards | Done (`9684fe04`, `9f097df1`): `kl_stream` LEF guard, `errata.py` ledger check, K4 OpenRCX sanitizer, `evidence_audit.py`. |
+| 1-W First light | Done: tt `0/2092`, ss 3.50 V RX + CDR `0/2092`; negative controls fail. Not covered: a transistor-level TX at ss 3.50 V. |
+| 1-R First light | Done (`58498f66`, `scratch/v6/r1/REPORT.md`). No dead path. `pt_lo_txbuf r6` (`27049b2e`) removes the v5 self-oscillation. New erratum `RFR-19`: `pt_lna` internal metal R cuts LNA gain from 2.33 to 0.57 V/V; the board LNA (B25) is the fallback, and the 3 RF SENS rows are now `unverified` (`05cc6374`). `LO_QP` is weak for TX Q at ss: use an external LO ≥ 260 mVppd. |
+| 2 WRX-01 | Narrowed: ss 3.50 V 2.4 Gb/s locks and tracks once the FLL hand-over is aimed slow. Stays an erratum, with that bring-up rule. |
+| 3 MOD-05 | Mitigated on both chips: every shipped block has a sha-matched record, 0 dead blocks. |
+| 4 INT-39 / INT-37 | rf: `SIGW_LNA` + `SIGW` shipped (`3f8dcfd9`), LNA tank back in saturation. Wired: dropped (`1201182d`) because it failed the route gate; default-width HS routing stays an erratum. INT-37 is closed on both chips (`7343c60f`). |
+| 5 TIM-40 | Closed on both chips (`pt_pll_vreg2 r3`, 91/91 decks). TIM-38 stays risk-accepted. |
+| 6 WTX-12 / WTX-08 | WTX-12 closed (ss 3.15 V 4.07 mV). WTX-08 swing +4 %, still an erratum. |
+| 7 LO-14 / LO-12 | LO-14 closed (`pt_lo_obs` `7efef738`, 24/24 corners). LO-12 drift measured as benign. |
+| Release | rf filled `a908d265` (built at `0301b114`); wired filled `b13ff463` (built at `1201182d`). Both: signoff 16/16 PASS, precheck 1.8.2 0 in every check, `verify_release` vs v5 READY with 0 regressions, checked independently by both coordinators. K-suite PASS on both (K2IR 0/497 and 0/482). |

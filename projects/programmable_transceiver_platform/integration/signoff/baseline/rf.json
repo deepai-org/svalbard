@@ -1,11 +1,11 @@
 {
  "chip": "pt_rf",
  "provisional": false,
- "source": {"release": "pt_rf-v1", "run": "scratch/integration/v1-rf17", "gds_sha256": "4f38ed73"},
- "reason": "v4 explicit ruling (2026-12-06, coordinators A+B): raise rf DRT cap 2 -> 4 for 4 LEF-abstract Metal Spacing markers with 0 GDS M4/M5 spacing errors, route_gate 0+0 shorts, drc_main 0, and precheck 1.8.2 0: (1-2) isw_debug/RAIL_debug M5 (3301.14..3301.80, 937.30..938.30 and 944.50..945.50, carried from v1-v3), (3-4) duplicate pdn/VSS__HK257 M4 (2251.72..2252.92, 1696.84..1697.00). Any further DRT marker fails; main DRC 0, antenna 0, lvs_name 0, lvs_bb 0 unchanged.",
- "date": "2026-12-06",
+ "source": {"release": "pt_rf-v6", "run": "scratch/integration/v6rel-rf", "gds_sha256": "ba8d9bd7"},
+ "reason": "v6 explicit ruling (2026-12-09, coordinators A+B): raise rf DRT cap 4 -> 11 for 11 LEF-abstract/NDR DRT markers on v6rel-rf @ 17036b95 (SIGW_LNA + 23-net SIGW) with 0 non-PDN shorts, drc_main 0, antenna 0, lvs_name 0 (1170 match), lvs_bb 0, density_filled 0, and INT-37 0: (1-2) isw_debug/RAIL_debug M5 (carried from v1-v5), (3) lo_vtdet/VSS__HK257 M3 + (4) pdn/VSS__HK257 M4 (carried), (5) lo_txbuf/TXLO_QP M4 (1.12 um real GDS spacing vs +1.0 um bloated LEF OBS), (6-7) RAIL_rf_tx/TXLO_QN M5 (0.54 um > 0.44 um M5 DRC, SIGW 2x spacing rule only), (8-9) txmix_i/RAIL_rf_tx M5 (LEF OBS), (10-11) duplicate pdn/VSS__HK248 M4 @ (927.22, 4026.07) audited in placed.gds as same-net VSS touch onto pt_island_bar lo_txbuf.VSS M4 strap (0 nearby V4 cuts, LVS 0). Any further DRT marker fails; main DRC 0, antenna 0, lvs_name 0, lvs_bb 0 unchanged.",
+ "date": "2026-12-09",
  "counts": {
-  "drt": {"violations": 4},
+  "drt": {"violations": 11},
   "lvs_name": {"stray layout nets": 0},
   "antenna": {},
   "drc_main": {},

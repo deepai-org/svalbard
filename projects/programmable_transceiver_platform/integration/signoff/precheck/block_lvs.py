@@ -18,7 +18,7 @@ from rb_lvs import census, fold, strip_parasitics            # noqa: E402
 from kl_lvs import summary_klayout, add                      # noqa: E402
 PROJ = os.path.join(ROOT, 'projects/programmable_transceiver_platform')
 PC = os.environ.get('PC_ENV', os.path.join(ROOT, 'scratch/integration/signoff-run/pc'))
-KL309 = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
+KL309 = 'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7'
 CANARY = 'svalbard/librelane-gf180-canary:2026.08'; NIX = 'nixos/nix:2.28.3'
 UG = f'{os.getuid()}:{os.getgid()}'
 BASE = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '--memory', '16g', '--user', UG, '-e', 'HOME=/tmp', '-e', 'OMP_NUM_THREADS=1']

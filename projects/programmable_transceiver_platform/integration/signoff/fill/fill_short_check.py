@@ -17,7 +17,7 @@ import json, os, subprocess, sys
 
 LAYERS = {'COMP': 22, 'Poly2': 30, 'Metal1': 34, 'Metal2': 36, 'Metal3': 42, 'Metal4': 46, 'Metal5': 81}
 DUMMY_DT, PAD = 4, (37, 0)
-KL_IMAGE = os.environ.get('KL_IMAGE', 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305')
+KL_IMAGE = os.environ.get('KL_IMAGE', 'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7')
 
 
 def check(gds, boxes, seed):

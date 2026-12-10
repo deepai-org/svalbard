@@ -4,7 +4,7 @@ ROOT=${ASM_DATA:-$ROOT}      # worktree runs: data from the main checkout
 CHIP=${SIGNOFF_CHIP:?SIGNOFF_CHIP=rf|wired}        # the chip whose assembled GDS the flows work on
 RUN=${SIGNOFF_RUN:-$ROOT/scratch/integration/assembly-$CHIP}   # the assembly run of the chip (integration/assembly)
 # Project KLayout 0.30.9 image (aarch64); its /foss/pdks/gf180mcuD is the project PDK (open_pdks f6eeac7).
-KL_IMAGE=${KL_IMAGE:-sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305}
+KL_IMAGE=${KL_IMAGE:-sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7}
 # Shuttle PDK (open_pdks 792ef67): a directory with drc/ (KLayout deck) and scripts/ (fill). Default: the copy made by the
 # sign-off gap check; README.md (precheck) says where the complete tree lives and how to rebuild it.
 PDK_LIVE=${PDK_LIVE:-$ROOT/scratch/integration/signoff-gap/precheck/pdk_792ef67}

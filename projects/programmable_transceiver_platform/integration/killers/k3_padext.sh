@@ -8,7 +8,7 @@
 set -eu
 G=$(readlink -f "$1"); O=$(mkdir -p "$2" && cd "$2" && pwd); CELLS=${3:-}
 H=$(cd "$(dirname "$0")" && pwd)
-IMG=${KL_IMAGE:-sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305}
+IMG=${KL_IMAGE:-sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7}
 docker run --rm --name "k3ext-$$" --network none --cpus 1 --memory 16g --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \
   -e CELLS="$CELLS" -e NEG_OXIDE="${NEG_OXIDE:-0}" -v "$(dirname "$G")":/g:ro -v "$O":/o -v "$H":/k:ro --entrypoint /bin/bash "$IMG" -c '
 export PATH=$PATH:/foss/tools/klayout LD_LIBRARY_PATH=/foss/tools/klayout

@@ -26,7 +26,7 @@ CHIP=${1:?rf|wired}; shift
 RUN=${ASM_RUN:-$ROOT/scratch/integration/assembly-$CHIP}; O=$RUN/preroute; mkdir -p "$O"
 DATA=${ASM_DATA:-$ROOT}
 PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/signoff-gap/precheck/pdk_792ef67}
-KL_IMAGE=${KL_IMAGE:-sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305}
+KL_IMAGE=${KL_IMAGE:-sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7}
 W=${PREROUTE_CPUS:-4}
 CACHE=${PREROUTE_CACHE:-$DATA/scratch/integration/preroute-cache}; mkdir -p "$CACHE"
 DECKID=$(cat "$PDK_LIVE"/drc/rule_decks/{metal,via,metaltop,mslot}.rb "$PDK_LIVE"/drc/gf180mcu.drc "$A/preroute_win.py" 2>/dev/null | sha256sum | cut -c1-16)

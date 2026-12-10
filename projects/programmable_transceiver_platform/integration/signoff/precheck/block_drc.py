@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../../../..'))
 PROJ = os.path.join(ROOT, 'projects/programmable_transceiver_platform')
 PC = os.environ.get('PC_ENV', os.path.join(ROOT, 'scratch/integration/signoff-run/pc'))
-KL309 = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
+KL309 = 'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7'
 CANARY = 'svalbard/librelane-gf180-canary:2026.08'; NIX = 'nixos/nix:2.28.3'
 NEW = os.path.join(PC, 'pdk/gf180mcuD'); OLDT = os.path.join(PC, 'diff/old/libs.tech')   # f6eeac7 libs.tech copied out of the image
 DECKS = {'main': 'all,-antenna,-density,-cup', 'antenna': 'antenna'}

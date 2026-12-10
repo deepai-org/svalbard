@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ANALOG_IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
+ANALOG_IMAGE = 'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7'
 
 # Known intentional floating auto-bulk NWELL islands (verified in Rule-3 PAD-18 review)
 ALLOWED_FLOATING_NWELL_CELLS = {

@@ -11,7 +11,7 @@ CPUS=1; [ "$1" = -c ] && { CPUS=$2; shift 2; }
 MNT="-v $ROOT:/repo:ro"; [ -n "$ASM_DATA" ] && MNT="-v $ASM_DATA:/repo:ro -v $ROOT/projects/programmable_transceiver_platform/integration:/repo/projects/programmable_transceiver_platform/integration:ro"
 # ASM_MOUNTS="<host path>:<path under /repo> ..." (as in assembly/tool.sh): extra read-only mounts over /repo
 for m_ in $ASM_MOUNTS; do MNT="$MNT -v ${m_%%:*}:/repo/${m_#*:}:ro"; done
-IMG=${KL_IMAGE:-sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305}
+IMG=${KL_IMAGE:-sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7}
 S=$1; shift
 exec docker run --rm --network none --cpus "$CPUS" --memory "${KL_MEM:-28g}" --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \
   $MNT -v "$RUN":/run -v "$SO":/so:ro ${KL_EXTRA} --entrypoint /bin/bash "$IMG" -c \

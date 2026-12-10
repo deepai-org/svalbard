@@ -50,7 +50,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ANALOG_IMAGE = os.environ.get('KL_IMAGE', 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305')   # KL_IMAGE as in signoff/env.sh (the sha image was pruned 2026-12-09)
+ANALOG_IMAGE = os.environ.get('KL_IMAGE', 'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7')   # KL_IMAGE as in signoff/env.sh (the sha image was pruned 2026-12-09)
 VALID_STATUS = {'open', 'demanded-mitigation', 'risk-accepted'}
 ALL_REG_STATUS = VALID_STATUS | {'mitigated', 'closed', 'superseded', 'retired', 'not-applicable'}
 DEFAULT_SPEC_DIR = Path(__file__).resolve().parents[2] / 'spec'

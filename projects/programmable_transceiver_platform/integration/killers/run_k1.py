@@ -30,7 +30,7 @@ import tempfile
 DEFAULT_REPO = '/home/ubuntu/svalbard-v3b/projects/programmable_transceiver_platform'
 KL_IMAGE = os.environ.get(
     'KL_IMAGE',
-    'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305',
+    'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7',
 )
 HERE = os.path.dirname(os.path.abspath(__file__))
 

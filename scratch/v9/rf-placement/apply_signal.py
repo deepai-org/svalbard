@@ -16,11 +16,27 @@ r=json.loads(args.path_json.read_text())
 n=r['net']
 ports=r.get('net_terminals',r['terminals'])
 pieces=[r]+[json.loads(f.read_text()) for f in args.branches]
-if any(b['net']!=n or b.get('net_terminals',b['terminals'])!=ports for b in pieces):
-    raise ValueError('inconsistent branch net or endpoints')
-if len(pieces)!=len(ports)-1 or {tuple(p) for b in pieces for p in b['terminals']}!={tuple(p) for p in ports}:
-    raise ValueError('incomplete branch coverage')
-if any(b['terminals'][0]!=ports[0] for b in pieces):raise ValueError('branches require a common source')
+terminals={tuple(port) for port in ports}
+if len(terminals)!=len(ports) or len(pieces)!=len(ports)-1:
+    raise ValueError('expected one spanning tree of distinct net terminals')
+neighbors={port:set() for port in terminals}
+for branch in pieces:
+    declared={tuple(port) for port in branch.get('net_terminals',branch['terminals'])}
+    if branch['net']!=n or declared!=terminals:
+        raise ValueError('inconsistent branch net or endpoints')
+    start,end=map(tuple,branch['terminals'])
+    if start==end or start not in terminals or end not in terminals:
+        raise ValueError('invalid branch terminals')
+    neighbors[start].add(end)
+    neighbors[end].add(start)
+seen=set()
+todo=[tuple(ports[0])]
+while todo:
+    port=todo.pop()
+    if port not in seen:
+        seen.add(port)
+        todo.extend(neighbors[port]-seen)
+if seen!=terminals:raise ValueError('branches leave terminals disconnected')
 steps=[(seg,i in branch.get('taper_steps',[])) for branch in pieces
        for i,seg in enumerate(zip(branch['path'],branch['path'][1:]))]
 sections=re.split(r'(?m)^(NETS \d+ ;\s*$|END NETS\s*$)',s)

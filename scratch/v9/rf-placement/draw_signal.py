@@ -13,6 +13,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('net')
 p.add_argument('--source',help='source terminal as instance/pin, e.g. pdn/BAR0')
+p.add_argument('--sink',help='explicit sink terminal as instance/pin')
 p.add_argument('--branch',type=int,help='sink index in the net terminal list, relative to source zero')
 p.add_argument('--margin',type=float,default=100)
 p.add_argument('--pitch',type=float,default=1)
@@ -35,6 +36,11 @@ if args.source:
     if len(source)!=1:raise ValueError('source terminal missing or duplicated')
     ends=source+[e for e in ends if e!=source[0]]
 all_ends=ends
+if args.sink:
+    if args.branch is not None:p.error('choose sink name or index')
+    matches=[i for i,end in enumerate(ends) if '/'.join(end)==args.sink]
+    if len(matches)!=1 or matches[0]==0:p.error('sink must be a distinct terminal of this net')
+    args.branch=matches[0]
 if args.branch is not None:
     if not 1<=args.branch<len(ends):p.error('branch index out of range')
     ends=[ends[0],ends[args.branch]]

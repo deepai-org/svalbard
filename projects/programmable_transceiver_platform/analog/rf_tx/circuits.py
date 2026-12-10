@@ -137,14 +137,14 @@ class Circuit:
 MIX = dict(
     gm_w=10.0, gm_nf=4, gm_l=0.28,          # input transconductor, per side
     quad_w=10.0, quad_nf=2, quad_l=0.28,     # commutating switches
-    rdeg_w=4.0, rdeg_l=2.4,                  # differential degeneration (ppolyf_u_1k)
+    rdeg_w=4.0, rdeg_l=4.8,                  # differential degeneration (ppolyf_u_1k)
     sat_w=10.0, sat_nf=2,                    # degeneration short for the saturated mode
     tail_w=19.0, tail_nf=5, tail_l=1.0,      # per side, ~0.5 mA from the 10 uA diode (x47.5 nominal)
     diode_w=2.0, diode_l=1.0,
     sw_w=4.0, sw_l=0.28,                     # input-select NMOS switches
 )
 SUM = dict(
-    rl_w=4.0, rl_l=3.6, rl_model='ppolyf_u',  # load per side, ~0.35 kohm/sq unsalicided
+    rl_w=4.0, rl_l=5.4, rl_model='ppolyf_u',  # load per side, ~0.35 kohm/sq unsalicided
     hdr_w=20.0, hdr_nf=4,                     # PMOS header shared by both loads
     riso_w=2.0, riso_l=2.5,                   # I/Q port separation (silicided, ~9 ohm tt; 1..15 ohm/sq spread)
 )

@@ -1,11 +1,11 @@
 {
  "block": "txmix_q",
- "gds_sha256": "b6bd6ce4e15b58b28cc197f77751502d5de52b6e53511f0758c26b172084952a",
+ "gds_sha256": "47a81a7ab18260dc20cc111d78fcbc14df83a06a0aa18d47ae21cd79e2ebc797",
  "top": "pt_txmix_q",
  "klayout": "KLayout 0.30.9",
- "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
- "variant": "D",
- "run_mode": "deep",
+ "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7",
+ "variant": "gf180mcuD",
+ "run_mode": "precheck 1.8.3 default",
  "clean": true,
  "gds": "txmix_q.gds",
  "deck": "gf180mcu.drc (precheck decks: main=all,-antenna,-density,-cup; antenna=antenna)",
@@ -20,6 +20,5 @@
    "rules": {},
    "error": null
   }
- },
- "pin_edit": "2026-11-28 block_pins.py: VDD east VDD facing the trunk lane, 2.4 / 3.7 mA; shuttle DRC main 0 / antenna 0, KLayout read-back LVS match"
+ }
 }

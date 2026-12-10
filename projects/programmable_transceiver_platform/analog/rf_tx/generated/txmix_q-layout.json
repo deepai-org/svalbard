@@ -1,9 +1,9 @@
 {
  "block": "txmix_q",
  "cell": "pt_txmix_q",
- "image": "svalbard/librelane-gf180-canary:2026.08",
- "image_id": "sha256:b60278092f08c0a42fa93ed640d15d84eec53d7799790962781157ec34ceff43",
- "pdk": "/pdk/gf180mcuD (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7)",
+ "image": "svalbard/gf180-canary-compat:2026.12",
+ "image_id": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
+ "pdk": "/foss/pdks/gf180mcuD (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7)",
  "drc_errors": 0,
  "lvs_unique_match": true,
  "lvs_final": "Final result: Circuits match uniquely.",
@@ -77,13 +77,16 @@
   "resistors": 3,
   "nets": 34
  },
+ "supply_straps_um": {},
+ "supply_bars_um": {},
+ "supply_pins_um": {},
  "hashes": {
-  "txmix_q.spice": "598f3a32be60da7224f9a57ee22a421578390ebee3fccdde95e3da716aeec5e1",
-  "circuits.py": "8a9706fa1e63bb7b34d7a7628d865f68321fb76567886c77d8fb4a873178e96b",
-  "layoutlib.py": "ccd41df38241257b3caa706e1ee3f75dfae6aaff605ffb0b2d2b9d4abc52a45f",
-  "generate.py": "cc95c9d584bb1e63c126d825421cbe16af35ba33dce053737359070250d1c632",
-  "txmix_q.gds": "fae64053aa0d3a25e09e4dbc7f0f5e4b05d5e5024c623ea0e590d4304afacc5f",
-  "txmix_q.ext.spice": "ea1b61ea2fd906b8278f93fcc090bacb08b9bd6f19e8d7ffb2f68e77d483f360"
+  "txmix_q.spice": "e9a68423b7f11449b3a2ca27cbc0e1888d2a8636d3d3101afb3b169a2893c1fd",
+  "circuits.py": "4ed513a72687ba9affb5c2553863bd3c404542ca111c2dadc082b69a71f553c5",
+  "layoutlib.py": "10b7ac687a6cac82e2fa4bb1df9b49014043f38bb6941b0781d6fddd6cf6b5d5",
+  "generate.py": "fee43e016eefcf0f2e68e5459a0fd1ce480a91db6ca64ecb8bc2eb1c93358b3c",
+  "txmix_q.gds": "47a81a7ab18260dc20cc111d78fcbc14df83a06a0aa18d47ae21cd79e2ebc797",
+  "txmix_q.ext.spice": "8d8b8060c12a34145a5a80fea54ab76a56433c026caafce1401743f85217f553"
  },
  "limitations": [
   "Extraction is capacitance-only (ext2spice cthresh 0); wire and via resistance are not extracted.",

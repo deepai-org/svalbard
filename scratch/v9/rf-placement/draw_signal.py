@@ -17,6 +17,7 @@ p.add_argument('--branch',type=int,help='sink index in the net terminal list, re
 p.add_argument('--margin',type=float,default=100)
 p.add_argument('--pitch',type=float,default=1)
 p.add_argument('--gds',type=Path)
+p.add_argument('--align-sink',action='store_true',help='align tracks to the center of the largest sink shape')
 p.add_argument('--anchor-um',type=float,nargs=2,metavar=('X','Y'),help='align the search grid to a known terminal access track')
 p.add_argument('--reserved',type=Path,nargs='*',default=[],help='reserve previously drawn path geometry')
 args=p.parse_args()
@@ -81,6 +82,10 @@ pinbox=db.Region([b for terminal in pins for z,b in terminal]).bbox()
 step=round(args.pitch/unit)
 window=pinbox.enlarged(round(args.margin/unit))
 x0=window.left//step*step;y0=window.bottom//step*step
+if args.align_sink:
+    if args.anchor_um:p.error("select only one grid anchor")
+    center=max((b for _,b in pins[1]),key=lambda box:box.area()).center()
+    args.anchor_um=[center.x*unit,center.y*unit]
 if args.anchor_um:
     ax,ay=(round(v/unit) for v in args.anchor_um)
     x0=ax+((window.left-ax)//step)*step

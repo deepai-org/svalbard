@@ -207,6 +207,7 @@ if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
             goals.add(key)
             taper_ends[key]=[layers[z],round(u*unit,4),round(v*unit,4)]
 source_escapes={}
+local_array_escapes=set()
 if args.lo_track_end and not starts:
     for z,b in pins[0]:
         half=round((.22 if z==2 else .14)/unit)
@@ -234,6 +235,38 @@ if args.lo_track_end and not starts:
                     key=(target_z,int(j),int(i))
                     prefix=line[:-1] if z==target_z else line
                     source_escapes[key]=[[layers[z],round(ax*unit,4),round(ay*unit,4)] for ax,ay in prefix]
+                    starts.add(key)
+                    break
+# For closely pitched M5 terminals, place the array at the terminal
+# centerline, then use a short M4 neck to reach the wide routing grid.
+if args.lo_track_end and not starts:
+    for z,b in pins[0]:
+        if z != 2 or b.width() > round(.5/unit):continue
+        x=b.center().x
+        for y in range(b.bottom+220,b.top+1001,100):
+            pad=db.Region(db.Box(x-220,y-450,x+220,y+450))
+            if not (pad.sized(620) & (physical_obs[2]+physical_obs[1]+cut_shapes[41])).is_empty():continue
+            start_y=min(b.top-220,max(b.bottom+220,y))
+            neck=db.Region(db.Box(x-220,min(y,start_y)-220,x+220,max(y,start_y)+220))
+            if not (neck.sized(620) & physical_obs[2]).is_empty():continue
+            nearby=mask(db.Region(db.Box(x-3000,y-3000,x+3000,y+3000))) & free[1]
+            for j,i in np.argwhere(nearby):
+                key=(1,int(j),int(i))
+                if key in starts:continue
+                u,v=x0+int(i)*step,y0+int(j)*step
+                for corner in ((u,y),(x,v)):
+                    line=[(x,y)]
+                    for pt in (corner,(u,v)):
+                        if pt!=line[-1]:line.append(pt)
+                    wire=db.Region()
+                    for (ax,ay),(bx,by) in zip(line,line[1:]):
+                        wire.insert(db.Box(min(ax,bx)-140,min(ay,by)-140,max(ax,bx)+140,max(ay,by)+140))
+                    if not (wire.sized(620) & physical_obs[1]).is_empty():continue
+                    prefix=[['Metal5',round(x*unit,4),round(start_y*unit,4)]]
+                    if start_y!=y:prefix.append(['Metal5',round(x*unit,4),round(y*unit,4)])
+                    prefix.extend([['Metal4',round(ax*unit,4),round(ay*unit,4)] for ax,ay in line[:-1]])
+                    source_escapes[key]=prefix
+                    local_array_escapes.add(key)
                     starts.add(key)
                     break
 for idx,b in pin_via.items():
@@ -285,8 +318,11 @@ if starts and goals:
                 z=layers.index(prefix[0][0])
                 length=sum(abs(a[1]-b[1])+abs(a[2]-b[2]) for a,b in zip(points[:len(prefix)],points[1:]))
                 report['terminal_taper_um']=round(length,5)
-                d+=length*rs[z]/(.44 if z==2 else .28)
-                if z!=path[0][0]:d+=4.5/4
+                d+=sum((abs(a[1]-b[1])+abs(a[2]-b[2]))*rs[layers.index(a[0])]/(.44 if a[0]=='Metal5' else .28) for a,b in zip(points[:len(prefix)],points[1:]))
+                if path[0] in local_array_escapes:
+                    report['terminal_array']={'rows':2,'columns':1,'pad_um':[.44,.90],'cut_um':.26,'cut_pitch_um':.52}
+                    report['terminal_array_step']=next(i for i in range(len(prefix)) if points[i][0]!=points[i+1][0])
+                if z!=path[0][0]:d+=4.5/(2 if path[0] in local_array_escapes else 4)
             report.update(path=points,modeled_ohm=d+len(pin_via)*4.5/4)
             break
         z,j,i=key
@@ -302,6 +338,7 @@ if args.lo_track_end and 'path' in report:
     # swept polygons rather than adding half a routing grid pitch to that rule.
     wire=[db.Region() for _ in layers]
     for idx,((la,x,y),(lb,u,v)) in enumerate(zip(points,points[1:])):
+        if idx==report.get("terminal_array_step"):continue  # both array pads checked locally above
         if idx in report.get("taper_steps",[]):continue  # checked at actual .62 um terminal clearance above
         for layer in {la,lb}:
             z=layers.index(layer)

@@ -1,0 +1,45 @@
+{
+  "trial": "First wired v7 detailed-route pass before antenna pass 2",
+  "routed_def_sha256": "b706512f66dcf356cbdfec68c2f1e4fffd11bda495f0e9f9e9badbdb82260eb5",
+  "extraction": "Native run_rcx.sh with unmodified DEF, zero sanitized nets. spef_r.py measures effective pad-to-macro resistance.",
+  "corners": {
+    "top_max": {
+      "spef_sha256": "5ffd0096dfe2431830aa81e232d9152a52afb6188042758f68444a37846e8646",
+      "ohms": {
+        "HSRX_N": 443.8659,
+        "HSRX_P": 461.1641,
+        "TX_MAIN_N": 579.3495,
+        "TX_MAIN_P": 682.3088,
+        "TX_POST_N": 674.1627,
+        "TX_POST_P": 743.4347
+      },
+      "change_from_v6_ohms": {
+        "HSRX_N": 11.2419,
+        "HSRX_P": 26.5695,
+        "TX_MAIN_N": -58.7941,
+        "TX_MAIN_P": 107.1602,
+        "TX_POST_N": 128.8845,
+        "TX_POST_P": 149.3566
+      }
+    },
+    "top_min": {
+      "spef_sha256": "47d409c077a1970ee216312702018834ec6ad4f35a701193b8c838d4daa9c5fa",
+      "ohms": {
+        "HSRX_N": 200.6284,
+        "HSRX_P": 217.9277,
+        "TX_MAIN_N": 272.7185,
+        "TX_MAIN_P": 338.6713,
+        "TX_POST_N": 345.2476,
+        "TX_POST_P": 375.6098
+      },
+      "change_from_v6_ohms": {
+        "HSRX_N": 4.894,
+        "HSRX_P": 21.2967,
+        "TX_MAIN_N": -56.4112,
+        "TX_MAIN_P": 62.4036,
+        "TX_POST_N": 82.024,
+        "TX_POST_P": 85.5508
+      }
+    }
+  }
+}

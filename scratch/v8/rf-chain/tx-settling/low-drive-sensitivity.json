@@ -1,0 +1,65 @@
+{
+  "additional_measured_drive_V": [
+    0.01,
+    0.02
+  ],
+  "reference": "tx-tt-packet-16ns.json",
+  "comparison": {
+    "uncalibrated": {
+      "cases": 15,
+      "within_table": 15,
+      "joint_passes": 0,
+      "max_abs_delta_dB": {
+        "pout_dBm": 0.008989691426293689,
+        "evm_dB": 0.011286703960859512,
+        "mask_margin_dB": 0.010000000000001563,
+        "aclr_dB_lower": 0.05000000000000071,
+        "aclr_dB_upper": 0.03999999999999915
+      },
+      "target_case": {
+        "aclr_dB_upper": 26.91,
+        "aclr_dB_lower": 26.9,
+        "input_rms_V": 0.5,
+        "pout_dBm": -9.398153768792266,
+        "evm_dB": -18.037792711103112,
+        "alignment_samples": 0,
+        "clipped_dac_fraction_i": 0.0037760416666666667,
+        "clipped_dac_fraction_q": 0.004375,
+        "peak_radial_drive_V": 1.4736358291349385,
+        "above_table_fraction": 0.0,
+        "within_table": true,
+        "meets_joint_MCS7_screen": false,
+        "mask_margin_dB": -29.74,
+        "mask_worst_offset_MHz": 30.859375
+      }
+    },
+    "host_calibrated": {
+      "cases": 15,
+      "within_table": 15,
+      "joint_passes": 0,
+      "max_abs_delta_dB": {
+        "pout_dBm": 0.009082324018599763,
+        "evm_dB": 0.027633507597009555,
+        "mask_margin_dB": 0.0,
+        "aclr_dB_lower": 0.05000000000000071,
+        "aclr_dB_upper": 0.0400000000000027
+      },
+      "target_case": {
+        "aclr_dB_upper": 26.92,
+        "aclr_dB_lower": 27.03,
+        "input_rms_V": 0.5,
+        "pout_dBm": -9.375164574748698,
+        "evm_dB": -19.33410422084451,
+        "alignment_samples": 0,
+        "clipped_dac_fraction_i": 0.004036458333333334,
+        "clipped_dac_fraction_q": 0.004765625,
+        "peak_radial_drive_V": 1.3890453409007244,
+        "above_table_fraction": 0.0,
+        "within_table": true,
+        "meets_joint_MCS7_screen": false,
+        "mask_margin_dB": -30.06,
+        "mask_worst_offset_MHz": 30.859375
+      }
+    }
+  }
+}

@@ -41,7 +41,16 @@ for p in args.gds:
         cur, prev = matched(patterns), matched(old.get(k, []))
         matches[k] = dict(used_excluded=sorted(cur), newly_excluded_used=sorted(cur-prev),
                           added_patterns=sorted(set(patterns)-set(old.get(k, []))))
+    parents = {}
+    newly = {cell for entry in matches.values() for cell in entry['newly_excluded_used']}
+    for idx in set(top.called_cells()) | {top.cell_index()}:
+        parent = ly.cell(idx)
+        for inst in parent.each_inst():
+            child = inst.cell.name
+            if child in newly:
+                counts = parents.setdefault(child,{})
+                counts[parent.name] = counts.get(parent.name,0) + max(1,inst.na)*max(1,inst.nb)
     with p.open('rb') as f:
         sha = hashlib.file_digest(f,'sha256').hexdigest() if hasattr(hashlib,'file_digest') else hashlib.sha256(f.read()).hexdigest()
-    results.append(dict(gds=str(p),sha256=sha,reachable_library_cells=aliases,exclusions=matches))
+    results.append(dict(gds=str(p),sha256=sha,reachable_library_cells=aliases,exclusions=matches,direct_parent_instances=parents))
 print(json.dumps(results,indent=2))

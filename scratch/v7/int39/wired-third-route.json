@@ -1,0 +1,459 @@
+{
+  "iteration": 3,
+  "wide_nets": [
+    "TX_MAIN_P",
+    "TX_MAIN_N",
+    "TX_POST_P",
+    "TX_POST_N"
+  ],
+  "method": "DEF segment widths, sheet resistance and via cuts; route_rc_gate.py with route_rc_ratchet_v2.txt",
+  "v6_def_sha256": "8769329f549c60782862085c4d7702a49c920d5ecf7d19f7dc686bfaa6efb068",
+  "post_antenna_def_sha256": "f4d044c6a79969269d9e6d0f30c4e35afdd45777adaad5c08286ac522bf58f7c",
+  "final_route_gate": [
+    "  non-pdn short: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:VSS__HK342 @ 3258.2800, 350.9800",
+    "  non-pdn short: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:VSS__HK342 @ 3258.2800, 351.5400",
+    "ROUTE GATE FAIL: 0 pdn + 2 non-pdn DRT Short(s) (drt.rpt)"
+  ],
+  "antenna_net_violations": 2,
+  "antenna_pin_violations": 2,
+  "v6_protected": [
+    {
+      "net": "HOST_CLK",
+      "cls": "HOST_CLK",
+      "ok": false,
+      "r_ohm": 754.2,
+      "limit": 725.75,
+      "m1_um": 47.6,
+      "single_cut": 22,
+      "why": "Metal1 47.6 um > 3.5; 22 single-cut via(s) > 19; R 754.2 ohm >= 725.75 (clockmux.HOST_CLK - iso_host_clk.A)",
+      "branches": null
+    },
+    {
+      "net": "HSRX_N",
+      "cls": "HSRX_N",
+      "ok": true,
+      "r_ohm": 295.16,
+      "limit": 468.5,
+      "m1_um": 0,
+      "single_cut": 5,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "HSRX_P",
+      "cls": "HSRX_P",
+      "ok": true,
+      "r_ohm": 296.26,
+      "limit": 439.92,
+      "m1_um": 0,
+      "single_cut": 5,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "RAIL_debug",
+      "cls": "RAIL_debug",
+      "ok": false,
+      "r_ohm": 711.18,
+      "limit": 711.84,
+      "m1_um": 82.3,
+      "single_cut": 85,
+      "why": "Metal1 82.3 um > 78.5; 85 single-cut via(s) > 81",
+      "branches": [
+        {
+          "load": "clk_obs.VDD",
+          "r": 711.18
+        },
+        {
+          "load": "rx_aux_clk.VDD",
+          "r": 43.78
+        },
+        {
+          "load": "rx_wtx_ext.VDD",
+          "r": 445.62
+        },
+        {
+          "load": "vco_replica.VDD",
+          "r": 584.05
+        }
+      ]
+    },
+    {
+      "net": "RAIL_pll",
+      "cls": "RAIL_pll",
+      "ok": false,
+      "r_ohm": 3.3,
+      "limit": 71.83,
+      "m1_um": 71.1,
+      "single_cut": 84,
+      "why": "Metal1 71.1 um > 67.9; 84 single-cut via(s) > 75",
+      "branches": [
+        {
+          "load": "pll_vreg2.VIN",
+          "r": 3.3
+        }
+      ]
+    },
+    {
+      "net": "RAIL_wired_cap",
+      "cls": "RAIL_wired_cap",
+      "ok": true,
+      "r_ohm": 19.56,
+      "limit": 495.34,
+      "m1_um": 0,
+      "single_cut": 29,
+      "why": "",
+      "branches": [
+        {
+          "load": "wrx_cap.VDD",
+          "r": 19.56
+        },
+        {
+          "load": "ptrim.VDD_WIRE_SW",
+          "r": 4.03
+        }
+      ]
+    },
+    {
+      "net": "RAIL_wired_rx",
+      "cls": "RAIL_wired_rx",
+      "ok": false,
+      "r_ohm": 268.0,
+      "limit": 286.86,
+      "m1_um": 10.6,
+      "single_cut": 71,
+      "why": "71 single-cut via(s) > 70",
+      "branches": [
+        {
+          "load": "ctle.VDD_WIRE_SW",
+          "r": 197.11
+        },
+        {
+          "load": "slicer.VDD_WIRE_SW",
+          "r": 268.0
+        }
+      ]
+    },
+    {
+      "net": "RAIL_wired_tx",
+      "cls": "RAIL_wired_tx",
+      "ok": false,
+      "r_ohm": 183.14,
+      "limit": 201.75,
+      "m1_um": 90.7,
+      "single_cut": 77,
+      "why": "Metal1 90.7 um > 47.1",
+      "branches": [
+        {
+          "load": "pad_usb.VDD",
+          "r": 183.14
+        },
+        {
+          "load": "pad_wire_tx.VDD",
+          "r": 86.59
+        },
+        {
+          "load": "usb_txdrv.VDD",
+          "r": 164.94
+        }
+      ]
+    },
+    {
+      "net": "TX_MAIN_N",
+      "cls": "TX_MAIN_N",
+      "ok": true,
+      "r_ohm": 430.34,
+      "limit": 479.97,
+      "m1_um": 0,
+      "single_cut": 20,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "TX_MAIN_P",
+      "cls": "TX_MAIN_P",
+      "ok": true,
+      "r_ohm": 375.5,
+      "limit": 499.94,
+      "m1_um": 0,
+      "single_cut": 10,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "TX_POST_N",
+      "cls": "TX_POST_N",
+      "ok": true,
+      "r_ohm": 356.41,
+      "limit": 1447.6,
+      "m1_um": 0,
+      "single_cut": 10,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "TX_POST_P",
+      "cls": "TX_POST_P",
+      "ok": true,
+      "r_ohm": 388.96,
+      "limit": 461.47,
+      "m1_um": 0,
+      "single_cut": 12,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "VREG_CDR",
+      "cls": "VREG_CDR",
+      "ok": true,
+      "r_ohm": 13.03,
+      "limit": 266.61,
+      "m1_um": 0,
+      "single_cut": 0,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "VREG_TX",
+      "cls": "VREG_TX",
+      "ok": true,
+      "r_ohm": 9.06,
+      "limit": 247.99,
+      "m1_um": 0,
+      "single_cut": 0,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "WIRE_CK",
+      "cls": "WIRE_CK",
+      "ok": false,
+      "r_ohm": 848.93,
+      "limit": 774.9,
+      "m1_um": 0,
+      "single_cut": 24,
+      "why": "R 848.9 ohm >= 774.9 (obs_pre4_wire.CK - prescale.CK_IN)",
+      "branches": null
+    }
+  ],
+  "iteration3_protected": [
+    {
+      "net": "HOST_CLK",
+      "cls": "HOST_CLK",
+      "ok": false,
+      "r_ohm": 746.81,
+      "limit": 725.75,
+      "m1_um": 3.9,
+      "single_cut": 22,
+      "why": "Metal1 3.9 um > 3.5; 22 single-cut via(s) > 19; R 746.8 ohm >= 725.75 (clockmux.HOST_CLK - iso_host_clk.A)",
+      "branches": null
+    },
+    {
+      "net": "HSRX_N",
+      "cls": "HSRX_N",
+      "ok": true,
+      "r_ohm": 314.07,
+      "limit": 468.5,
+      "m1_um": 0,
+      "single_cut": 9,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "HSRX_P",
+      "cls": "HSRX_P",
+      "ok": false,
+      "r_ohm": 380.66,
+      "limit": 439.92,
+      "m1_um": 0,
+      "single_cut": 13,
+      "why": "13 single-cut via(s) > 7",
+      "branches": null
+    },
+    {
+      "net": "RAIL_debug",
+      "cls": "RAIL_debug",
+      "ok": false,
+      "r_ohm": 721.62,
+      "limit": 711.84,
+      "m1_um": 58.2,
+      "single_cut": 80,
+      "why": "R 721.6 ohm >= 711.84 (src.* - clk_obs.VDD)",
+      "branches": [
+        {
+          "load": "clk_obs.VDD",
+          "r": 721.62
+        },
+        {
+          "load": "rx_aux_clk.VDD",
+          "r": 43.78
+        },
+        {
+          "load": "rx_wtx_ext.VDD",
+          "r": 431.46
+        },
+        {
+          "load": "vco_replica.VDD",
+          "r": 581.93
+        }
+      ]
+    },
+    {
+      "net": "RAIL_pll",
+      "cls": "RAIL_pll",
+      "ok": false,
+      "r_ohm": 3.3,
+      "limit": 71.83,
+      "m1_um": 15.7,
+      "single_cut": 86,
+      "why": "86 single-cut via(s) > 75",
+      "branches": [
+        {
+          "load": "pll_vreg2.VIN",
+          "r": 3.3
+        }
+      ]
+    },
+    {
+      "net": "RAIL_wired_cap",
+      "cls": "RAIL_wired_cap",
+      "ok": true,
+      "r_ohm": 19.56,
+      "limit": 495.34,
+      "m1_um": 0,
+      "single_cut": 30,
+      "why": "",
+      "branches": [
+        {
+          "load": "wrx_cap.VDD",
+          "r": 19.56
+        },
+        {
+          "load": "ptrim.VDD_WIRE_SW",
+          "r": 4.03
+        }
+      ]
+    },
+    {
+      "net": "RAIL_wired_rx",
+      "cls": "RAIL_wired_rx",
+      "ok": false,
+      "r_ohm": 269.94,
+      "limit": 286.86,
+      "m1_um": 345.0,
+      "single_cut": 77,
+      "why": "Metal1 345.0 um > 335; 77 single-cut via(s) > 70",
+      "branches": [
+        {
+          "load": "ctle.VDD_WIRE_SW",
+          "r": 186.6
+        },
+        {
+          "load": "slicer.VDD_WIRE_SW",
+          "r": 269.94
+        }
+      ]
+    },
+    {
+      "net": "RAIL_wired_tx",
+      "cls": "RAIL_wired_tx",
+      "ok": false,
+      "r_ohm": 156.92,
+      "limit": 201.75,
+      "m1_um": 25.8,
+      "single_cut": 163,
+      "why": "163 single-cut via(s) > 77",
+      "branches": [
+        {
+          "load": "pad_usb.VDD",
+          "r": 156.92
+        },
+        {
+          "load": "pad_wire_tx.VDD",
+          "r": 103.55
+        },
+        {
+          "load": "usb_txdrv.VDD",
+          "r": 122.55
+        }
+      ]
+    },
+    {
+      "net": "TX_MAIN_N",
+      "cls": "TX_MAIN_N",
+      "ok": true,
+      "r_ohm": 128.65,
+      "limit": 479.97,
+      "m1_um": 3.4,
+      "single_cut": 0,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "TX_MAIN_P",
+      "cls": "TX_MAIN_P",
+      "ok": false,
+      "r_ohm": 112.69,
+      "limit": 499.94,
+      "m1_um": 52.1,
+      "single_cut": 0,
+      "why": "Metal1 52.1 um > 43.2",
+      "branches": null
+    },
+    {
+      "net": "TX_POST_N",
+      "cls": "TX_POST_N",
+      "ok": true,
+      "r_ohm": 118.52,
+      "limit": 1447.6,
+      "m1_um": 0,
+      "single_cut": 0,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "TX_POST_P",
+      "cls": "TX_POST_P",
+      "ok": false,
+      "r_ohm": 112.95,
+      "limit": 461.47,
+      "m1_um": 385.8,
+      "single_cut": 0,
+      "why": "Metal1 385.8 um > 83",
+      "branches": null
+    },
+    {
+      "net": "VREG_CDR",
+      "cls": "VREG_CDR",
+      "ok": true,
+      "r_ohm": 13.03,
+      "limit": 266.61,
+      "m1_um": 0,
+      "single_cut": 0,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "VREG_TX",
+      "cls": "VREG_TX",
+      "ok": true,
+      "r_ohm": 9.06,
+      "limit": 247.99,
+      "m1_um": 0,
+      "single_cut": 0,
+      "why": "",
+      "branches": null
+    },
+    {
+      "net": "WIRE_CK",
+      "cls": "WIRE_CK",
+      "ok": false,
+      "r_ohm": 793.63,
+      "limit": 774.9,
+      "m1_um": 19.6,
+      "single_cut": 32,
+      "why": "32 single-cut via(s) > 28; R 793.6 ohm >= 774.9 (obs_pre4_wire.CK - prescale.CK_IN)",
+      "branches": null
+    }
+  ]
+}

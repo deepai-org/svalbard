@@ -1,12 +1,13 @@
 #!/bin/bash
 # Live wafer.space precheck on any layout, native aarch64, network off. Version by PC_VER (default 182 = v3 release gate):
+#   183 = gf180mcu-precheck 1.8.3 (f4fd988, LibreLane 3.1.0rc1, PDK open_pdks 18519922): scratch/.../pc183, signoff-devshell-183
 #   182 = gf180mcu-precheck 1.8.2 (2b68a0b, LibreLane 3.1.0.dev8, PDK open_pdks 90e033ba): scratch/.../pc182, signoff-devshell-182
 #   181 = 1.8.1 (493be69, PDK 2fdf40d): scratch/.../pc181, signoff-devshell-181;  174 = 1.7.4 (PDK 792ef67): scratch/.../pc, signoff-devshell
 #   run_precheck.sh <abs gds/oas> <topcell> <workdir> [threads=4]
 # Environment (optional): PC_ID (8 chars, default DEADBEEF), PC_SLOT (1x1), PC_COB (1; 0 = no --cob),
 #   PC_WORKERS (1), PC_EXTRA (extra precheck.py arguments, e.g. "--to KLayout.Density" or "--skip Magic.DRC"),
 #   PC_MEM (28g), PC_CPUSET (cpu list for the container; default 4 consecutive cores chosen at random),
-#   PC_VER (182|181|174, sets the two below), PC_ENV (tree with precheck/, pdk/, VERSION), PC_SHELL (dev-shell link under /nix/var).
+#   PC_VER (183|182|181|174, sets the two below), PC_ENV (tree with precheck/, pdk/, VERSION), PC_SHELL (dev-shell link under /nix/var).
 # The container is pinned to <threads> cores: the density and antenna steps do not pass a thread count to the deck
 # (LibreLane gives the density deck "thr=", which it ignores), so the deck would otherwise take every core.
 # The work directory must not exist or be empty. Result: <workdir>/runs/precheck/ (LibreLane run directory),
@@ -16,8 +17,9 @@
 set -u
 SO=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$SO/../../../../.." && pwd)
 case "${PC_VER:-182}" in
+  183) E0=pc183; SH0=signoff-devshell-183 ;;
   182) E0=pc182; SH0=signoff-devshell-182 ;; 181) E0=pc181; SH0=signoff-devshell-181 ;; 174) E0=pc; SH0=signoff-devshell ;;
-  *) echo "PC_VER must be 182, 181 or 174" >&2; exit 2 ;;
+  *) echo "PC_VER must be 183, 182, 181 or 174" >&2; exit 2 ;;
 esac
 ENVD=${PC_ENV:-$ROOT/scratch/integration/signoff-run/$E0}      # precheck/ tree and pdk/ (ciel) of that version
 PC_SHELL=${PC_SHELL:-$SH0}

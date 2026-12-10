@@ -1,0 +1,23 @@
+--- a/lo_island.py
++++ b/lo_island.py
+@@ -96,6 +96,20 @@
+     sv = ((sv & (Rm + db.Region(db.Box(bb.left, bb.bottom - um(3.0), bb.right, bb.bottom + um(2))))) - (keep4 - metal[('VSS', 'Metal4')])).merged()
+     sv = (sv + (xtra_sv - (keep4 - metal[('VSS', 'Metal4')]))).merged()      # extra-piece straps keep their 3 um overhang onto the grid stubs
+     slo = ((slo & Rm) - keep4 - sv.sized(um(1.5))).merged()
++    for bounds in cfg.get('extra', []):
++        eb = db.Box(*[um(v) for v in bounds])
++        rows = (lo5 & db.Region(eb)).merged()
++        if rows.is_empty():
++            continue
++        candidates = range(eb.left + um(5), eb.right - um(5), um(1))
++        for xc in sorted(candidates, key=lambda x: abs(x - eb.center().x)):
++            spine = db.Region(db.Box(xc - um(SLO_W/2), eb.bottom + um(1),
++                                     xc + um(SLO_W/2), eb.top - um(1)))
++            if not (spine & (keep4 + sv.sized(um(1.5)))).is_empty():
++                continue
++            if rows.not_interacting(spine.sized(-um(1))).is_empty():
++                slo = (slo + spine).merged()
++                break
+     sv = db.Region([p for p in sv.each() if p.bbox().height() >= um(30)]); slo = db.Region([p for p in slo.each() if p.bbox().height() >= um(30)])
+     # manufacturing grid (5 nm; plan-rf25e: metal4 / fusetop / cap_mk OFFGRID) and minimum widths (MT.1 0.44, M4.1 0.28)
+     snap = lambda r_, w_: r_.snapped(5, 5).merged().sized(-um(w_/2)).sized(um(w_/2)).snapped(5, 5).merged()

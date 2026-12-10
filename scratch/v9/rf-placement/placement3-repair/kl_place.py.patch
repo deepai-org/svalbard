@@ -1,0 +1,31 @@
+--- a/kl_place.py
++++ b/kl_place.py
+@@ -1007,6 +1007,28 @@
+                     dland.shapes(LI['Metal4']).insert(l5_)
+                     n3_ = via_fill(dland, VIA['Via3'], l5_, inset=0.3); n4_ = via_fill(dland, VIA['Via4'], l5_ - _blkv4k, inset=0.3)
+                     nr_ += min(n3_, n4_)
++            if nr_ < 2 and n_ == 'decap_tile_35':
++                # Extend a short M4 finger from the rail to a live supply strap.
++                live4 = _live_net[net_]['Metal4']
++                other4 = sum((metal.get((on_, 'Metal4'), db.Region()) for on_ in GRID_NETS if on_ != net_), db.Region())
++                blocked = (other4 + blkmetal['Metal4'] + MIM_BOT + noover + padreg).sized(um(1.5))
++                rb = rail_.bbox()
++                for reach in range(2, 42, 2):
++                    for offset in range(3, int(fu(rb.width()))-3, 3):
++                        xc = rb.left + um(offset)
++                        for dy in (-um(reach), um(reach)):
++                            yc = rb.center().y
++                            landing = db.Region(db.Box(xc-um(2), min(yc, yc+dy)-um(0.6),
++                                                       xc+um(2), max(yc, yc+dy)+um(0.6)))
++                            if not (landing & blocked).is_empty() or (landing & live4).area() < um(2)**2:
++                                continue
++                            cuts = via_fill(dland, VIA['Via3'], landing & bars_, inset=0.2, single=True)
++                            if cuts:
++                                dland.shapes(LI['Metal4']).insert(landing)
++                                nr_ += cuts
++                            if nr_ >= 2: break
++                        if nr_ >= 2: break
++                    if nr_ >= 2: break
+             got_[net_] += nr_; got_[net_ + '_rails'].append(nr_)
+     man['decap_hookup'][n_] = got_
+     if min(v_ for k_, v_ in got_.items() if k_ in ('VDD', 'VSS')) < 4 or any(min(got_.get(q_ + '_rails') or [0]) < 2 for q_ in ('VDD', 'VSS') if q_ in got_): _dbad.append([n_, got_])

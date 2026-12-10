@@ -204,7 +204,8 @@ def main():
         rst = [x for x in place.get('routed_straps', []) if x['net'] == n and 'skipped' not in x and 'error' not in x]      # skipped: routed instead
         if rec is None and rst: rec = dict(rule=None, segs=[], vias=[], conn=[])      # joined by its straps alone (not routed)
         if rec is None: res.append(dict(net=n, cls=L['cls'], ok=False, why='not in routed DEF')); fail += 1; continue
-        m1 = sum((abs(a[0]-b[0])+abs(a[1]-b[1]))/1000 for ln, a, b, w in rec['segs'] if ln == 'Metal1')
+        m1_dbu = sum(abs(a[0]-b[0])+abs(a[1]-b[1]) for ln, a, b, w in rec['segs'] if ln == 'Metal1')
+        m1 = m1_dbu / 1000
         single = sum(1 for k, p, c, nm in rec['vias'] if c < 2)
         g = Net(rec)
         # v4 Item 0: router may feed through an antenna diode's Metal2 pin rect (entering one side, exiting another without
@@ -277,6 +278,8 @@ def main():
         res.append(dict(net=n, cls=L['cls'], ok=ok, r_ohm=None if not worst else round(worst[2], 2), limit=None if not worst else worst[3],
                         m1_um=round(m1, 1), single_cut=single, why='; '.join(bad),
                         branches=[dict(load=f'{b[0]}.{b[1]}', r=round(r, 2)) for a, b, r in pairs] if L.get('mode') == 'branch' else None))
+        if '--full-precision' in sys.argv:
+            res[-1].update(r_ohm=worst[2] if worst else None, m1_um=m1, unreached_pins=nohit)
     for r in res:
         print(f"  {'ok  ' if r['ok'] else 'FAIL'} {r['cls']:10s} {r['net']:14s} R {r.get('r_ohm')!s:>8} / {r.get('limit')!s:6} M1 {r.get('m1_um', '-')!s:>6} 1cut {r.get('single_cut', '-')!s:>3}  {r['why']}")
     if '--json' in sys.argv: json.dump(res, open(sys.argv[sys.argv.index('--json')+1], 'w'), indent=1)

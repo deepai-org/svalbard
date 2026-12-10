@@ -15,11 +15,13 @@ import tx_metrics as tx
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('--linear-transfer',action='store_true')
+p.add_argument('--residual',type=float,help='fraction of measured complex nonlinearity retained in diagnostic transfer')
 args=p.parse_args()
+if args.residual is not None and not 0<=args.residual<=1: p.error('residual must be in [0,1]')
 base=json.loads(Path(__file__).with_name('baseline-replay.json').read_text())
 target=base['cases'][0]['pout_dBm']
 tx.fundamental=functools.lru_cache(None)(tx.fundamental)
-if args.linear_transfer:
+if args.linear_transfer or args.residual is not None:
     measured=tx.fundamental
     carrier=v8/'tx-settling'
     leak,_=measured(carrier/'tx-0.dat')
@@ -30,6 +32,7 @@ if args.linear_transfer:
             return actual,previous
         level=float(path.stem[3:])
         z=leak+(small-leak)*level/.03
+        z += (args.residual or 0)*(actual-z)
         return z,z
     tx.fundamental=linear
 result={}
@@ -46,4 +49,4 @@ for code in json.loads((args.run/'summary.json').read_text()):
     else:
         root=brentq(lambda x:run(x)['pout_dBm']-target,lo,hi,xtol=2e-6)
         result[code]=run(root)
-    (args.run/('linear-packets.json' if args.linear_transfer else 'packets.json')).write_text(json.dumps(result,indent=2)+'\n')
+    (args.run/(f'residual-{args.residual:g}.json' if args.residual is not None else 'linear-packets.json' if args.linear_transfer else 'packets.json')).write_text(json.dumps(result,indent=2)+'\n')

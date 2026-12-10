@@ -10,6 +10,8 @@ import numpy as np
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('output',type=Path)
 p.add_argument('--codes',type=int,nargs='+',default=[0,1,3,7,15])
+p.add_argument('--pga-fine',type=int,choices=(4,6,8),default=4,
+               help='Physical fine code for host PGA indices 2, 3 or 4; coarse code remains zero')
 args=p.parse_args()
 v8=Path(__file__).resolve().parents[2]/'v8/rf-chain'
 results={}
@@ -23,6 +25,9 @@ for code in args.codes:
         for bit in range(4):
             deck,n=re.subn(rf'(?m)^Vbw{bit} bw{bit} 0 \S+$',f'Vbw{bit} bw{bit} 0 {3.30 if code&(1<<bit) else 0}',deck)
             if n!=1: raise ValueError('Missing bandwidth control')
+        for bit in range(6):
+            deck,n=re.subn(rf'(?m)^Vgain{bit} gain{bit} 0 \S+$',f'Vgain{bit} gain{bit} 0 {3.30 if args.pga_fine&(1<<bit) else 0}',deck)
+            if n!=1: raise ValueError('Missing PGA control')
         path=work/f'{axis}.sp'
         path.write_text(deck)
         with (work/f'{axis}.log').open('w') as log:
@@ -30,7 +35,7 @@ for code in args.codes:
         f,re_,im=np.loadtxt(work/f'bbfilter_{axis}.dat').T
         if f[0]>1001 or f[-1]<290e6:raise ValueError('Incomplete AC sweep')
         gain=20*np.log10(np.hypot(re_,im))
-        if code==0:
+        if code==0 and args.pga_fine==4:
             ref=np.loadtxt(v8/'filter'/f'bbfilter_{axis}.dat')
             if not np.allclose(np.c_[f,re_,im],ref,rtol=1e-5,atol=1e-8):
                 raise ValueError('Default does not reproduce v8')

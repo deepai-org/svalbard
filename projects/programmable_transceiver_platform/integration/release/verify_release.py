@@ -378,7 +378,7 @@ def build_ledger(chip_short: str, spec_dir: Path, rel_dir: Path, errata_ids: set
                 else:
                     errs.append(f'ledger {rid}: stale evidence hash {mismatches} (MOD-05 not in ERRATA.md)')
                     ledger_rows.append(dict(id=rid, state='FAIL', detail=f'stale hash: {mismatches}'))
-            elif not matched or (pr_r.get('coverage') or 'full') != 'full':
+            elif not matched or pr_r.get('coverage') != 'full':
                 # v8 Item 1b: pass needs evidence tied to the shipped geometry (a block GDS sha in the
                 # evidence that matches masters.json) and full criterion coverage; otherwise it stays an erratum
                 why = 'evidence not tied to shipped geometry' if not matched else f"coverage {pr_r.get('coverage')}"
@@ -800,7 +800,8 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
         # v8 Item 1a: protected-net routing regression (R, Metal1, single cuts per net vs the SHA-pinned baseline DEF)
         import route_regress
         wf = rel_dir / 'route_waivers.txt'
-        if route_regress.source_run(bdir)[1] is None:   # legacy / selftest baseline without a pinned routed DEF
+        legacy_version = re.fullmatch(r'v[0-6]', bdir.name)
+        if legacy_version and route_regress.source_run(bdir)[1] is None:
             rr = dict(ok=True, errors=[], alarms=[], waived=[], missing=[], reported=[], state='not-run (baseline has no routed DEF sha)')
         else:
             rr = route_regress.run(str(rel_dir), str(bdir), chip_short, str(wf) if wf.is_file() else None)
@@ -907,9 +908,9 @@ def selftest():
             '| RF-OLD-REQ | 1.0 dB |\n'
         )
         pr_base = {'rows': [
-            {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
+            {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'coverage': 'full', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
             {'id': 'RF-TX-POUT', 'chip': 'rf', 'status': 'fails', 'evidence': [], 'basis': 'RFT-07', 'primary_fix': 'fix'},
-            {'id': 'RF-OLD-REQ', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
+            {'id': 'RF-OLD-REQ', 'chip': 'rf', 'status': 'meets', 'coverage': 'full', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
         ]}
         (sdir / 'performance-requirements.json').write_text(json.dumps(pr_base))
         (sdir / 'tapeout-readiness.json').write_text(json.dumps({
@@ -946,12 +947,25 @@ def selftest():
         (sdir / 'performance-requirements.json').write_text(json.dumps(pr_ng))
         r_ng = verify_bundle(v0, spec_dir=sdir, write_ledger=False, allow_no_chip_smoke=True, skip_docker=True)
         assert r_ng['ledger']['pass'] == 1 and r_ng['ledger']['erratum'] >= 2, f'incomplete-evidence control failed: {r_ng["ledger"]}'
+        pr_ng['rows'][0].update(evidence=['ev_lna.json'])
+        del pr_ng['rows'][0]['coverage']
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_ng))
+        r_ng = verify_bundle(v0, spec_dir=sdir, allow_no_chip_smoke=True, skip_docker=True)
+        assert r_ng['ledger']['pass'] == 1 and r_ng['ledger']['erratum'] >= 2
         (sdir / 'performance-requirements.json').write_text(json.dumps(pr_base))
+
+        # A v7 baseline whose recorded DEF pin disappeared cannot be treated as legacy.
+        v7_missing_pin = root / 'pt_rf' / 'v7'
+        import shutil
+        shutil.copytree(v0, v7_missing_pin)
+        missing_pin = verify_bundle(v0, baseline_dir=v7_missing_pin, spec_dir=sdir,
+                                    allow_no_chip_smoke=True, skip_docker=True)
+        assert any('lacks run / run:route/routed.def' in e for e in missing_pin['errors'])
 
         # Positive 2: v1 with chip_smoke (layout), RFR-17 mitigated, INT-99 narrowed to wired-only (closed on rf),
         # & RF-OLD-REQ deliberately retired with reason, vs v0 baseline without chip_smoke
         pr_v1 = {'rows': [
-            {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
+            {'id': 'RF-BLE-SENS', 'chip': 'rf', 'status': 'meets', 'coverage': 'full', 'evidence': ['ev_lna.json'], 'basis': 'ok', 'primary_fix': ''},
             {'id': 'RF-TX-POUT', 'chip': 'rf', 'status': 'fails', 'evidence': [], 'basis': 'RFT-07', 'primary_fix': 'fix'},
             {'id': 'RF-OLD-REQ', 'chip': 'rf', 'status': 'retired', 'retired_reason': 'superseded by review', 'evidence': [], 'basis': '', 'primary_fix': ''},
         ]}

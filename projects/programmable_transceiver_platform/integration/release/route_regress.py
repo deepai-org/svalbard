@@ -17,7 +17,7 @@ A waiver line `<net> <metric> <reason> | <evidence>` (metric r_ohm, m1_um or
 single_cut) excuses one alarm; a waiver without reason or evidence is invalid.
 Exits 1 on any unwaived alarm, missing metric, invalid waiver or SHA mismatch.
 """
-import hashlib, json, os, subprocess, sys, tempfile
+import hashlib, json, math, os, subprocess, sys, tempfile
 from pathlib import Path
 
 METRICS = ('r_ohm', 'm1_um', 'single_cut')
@@ -76,16 +76,21 @@ def load_waivers(path, errs):
     return w
 
 
-def compare(cur, base, waivers):
+def compare(cur, base, waivers, expected_nets=()):
     alarms, waived, missing, reported = [], [], [], []
-    for net, b in sorted(base.items()):
+    names = set(expected_nets) | base.keys() | cur.keys()
+    if not names:
+        missing.append('empty protected-net comparison')
+    for net in sorted(names):
+        b = base.get(net, {})
         c = cur.get(net)
         for m in METRICS:
             bv = b.get(m)
-            if bv is None:
-                continue
             cv = None if c is None else c.get(m)
-            if cv is None:
+            if type(bv) not in (int, float) or not math.isfinite(bv) or bv < 0:
+                missing.append(f'baseline {net}.{m}')
+                continue
+            if type(cv) not in (int, float) or not math.isfinite(cv) or cv < 0:
                 missing.append(f'{net}.{m}')
                 continue
             if cv <= bv:
@@ -104,7 +109,11 @@ def run(rel, base, chip, waiver_file=None):
     cur, bas = measure(rel, chip, errs), measure(base, chip, errs)
     res = dict(errors=errs, alarms=[], waived=[], missing=[], reported=[])
     if cur is not None and bas is not None:
-        res['alarms'], res['waived'], res['missing'], res['reported'] = compare(cur, bas, waivers)
+        limits = GATE.parent.parent/'chips'/chip/'route_rc_ratchet_v2.txt'
+        # The release ratchet lists one literal protected net per data row.
+        expected = [line.split()[2] for raw in limits.read_text().splitlines()
+                    if (line := raw.partition('#')[0].strip())]
+        res['alarms'], res['waived'], res['missing'], res['reported'] = compare(cur, bas, waivers, expected)
     res['ok'] = not (errs or res['alarms'] or res['missing'])
     return res
 
@@ -119,6 +128,11 @@ def selftest():
     assert len(a) == 2 and m == ['B.single_cut'], (a, m)      # injected regression + zero->positive + missing metric
     a, w, m, r = compare(bad, base, {('A', 'r_ohm'): ('x', 'y'), ('A', 'm1_um'): ('x', 'y')})
     assert not a and len(w) == 2
+    assert compare({}, {}, {})[2]
+    assert len(compare(ok, base, {}, ['omitted'])[2]) == len(METRICS)
+    incomplete = dict(base, A={'r_ohm': 100.0, 'single_cut': 10})
+    assert 'baseline A.m1_um' in compare(ok, incomplete, {})[2]
+    assert 'A.r_ohm' in compare(dict(ok, A=dict(ok['A'], r_ohm=float('nan'))), base, {})[2]
     e = []
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
         f.write('A r_ohm no evidence given\n')

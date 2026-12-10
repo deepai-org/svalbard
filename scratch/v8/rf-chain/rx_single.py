@@ -14,12 +14,17 @@ def amplitude(directory, name):
 def evaluate(directory, levels):
     reference = amplitude(directory, 'wanted-42')
     blocked = amplitude(directory, 'wanted-42_block-15')
+    if sorted(set(levels)) != levels or levels[0] != -42:
+        raise ValueError('supply unique increasing input levels starting at the -42 dBm reference')
     result = []
     for level in levels:
         value = amplitude(directory, f'wanted{level}')
         result.append(dict(input_dBm=level, output_Vpk_IQ_norm=value,
                            gain_change_dB=20*np.log10(value/reference)-(level+42)))
-    return dict(wanted_MHz=6, blocker_MHz=36, wanted_dBm=-42, blocker_dBm=-15,
+    bracket = next(([low['input_dBm'],high['input_dBm']]
+                    for low,high in zip(result,result[1:])
+                    if low['gain_change_dB'] > -1 >= high['gain_change_dB']), None)
+    return dict(p1dB_bracket_dBm=bracket, strongest_tested_dBm=levels[-1], wanted_MHz=6, blocker_MHz=36, wanted_dBm=-42, blocker_dBm=-15,
                 unblocked_Vpk_IQ_norm=reference, blocked_Vpk_IQ_norm=blocked,
                 blocked_gain_change_dB=20*np.log10(blocked/reference), single_tone=result)
 

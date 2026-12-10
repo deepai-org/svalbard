@@ -41,7 +41,8 @@ def filter_dac(samples, axis, rms, args):
         raise ValueError(f'{block} requires a completed monotonic tt transfer table')
     codes = dac['codes']
     response = [dac['meas'][f'vcm{i}']-dac['meas'][f'vn{i}'] for i in range(len(codes))]
-    command = np.clip(np.rint(samples*rms/.002), -512, 511)
+    requested = np.rint(samples*rms/.002)
+    command = np.clip(requested, -512, 511)
     volts = np.interp(command,codes,response)
     zoh = np.repeat(volts,8)
     freq, real, imag = np.loadtxt((args.filters or args.dir)/f'bbfilter_{axis}.dat').T
@@ -49,7 +50,8 @@ def filter_dac(samples, axis, rms, args):
     n = len(zoh)+8192
     bins = np.fft.rfftfreq(n,1/FS)
     transfer = np.interp(bins,freq,real)+1j*np.interp(bins,freq,imag)
-    return np.fft.irfft(np.fft.rfft(zoh,n)*transfer,n)[:len(zoh)]
+    filtered = np.fft.irfft(np.fft.rfft(zoh,n)*transfer,n)[:len(zoh)]
+    return filtered, float(np.mean(command != requested))
 
 
 def evaluate(args):
@@ -70,9 +72,30 @@ def evaluate(args):
     taps = signal.remez(255,[0,9.7e6,10.4e6,20e6],[1,0],weight=[1,30],fs=40e6)
     shaped = np.convolve(shaped,taps,mode='same')
     shaped /= np.sqrt(np.mean(abs(shaped)**2))
+    i_command, q_command = shaped.real, shaped.imag
+    compensation = None
+    if args.calibrate_iq:
+        # Host correction precedes quantization. Calibrate from signed mixer
+        # gain, near-DC filter gain, and the measured central DAC code slope.
+        slopes = []
+        for axis in ('i', 'q'):
+            dac = json.loads(getattr(args,'dac_'+axis).read_text())
+            lo, hi = [dac['codes'].index(code) for code in (-128,127)]
+            def diff(index):
+                return dac['meas'][f'vcm{index}']-dac['meas'][f'vn{index}']
+            _, real, imag = np.loadtxt((args.filters or args.dir)/f'bbfilter_{axis}.dat',max_rows=1)
+            slopes.append((diff(hi)-diff(lo))/255*complex(real,imag))
+        ratio = quadrature*slopes[1]/slopes[0]
+        q_scale = 1/abs(ratio.imag)
+        i_from_q = -ratio.real*q_scale
+        i_command = shaped.real+i_from_q*shaped.imag
+        q_command = q_scale*shaped.imag
+        compensation = dict(q_scale=q_scale, i_from_q=i_from_q)
     cases = []
     for rms in args.rms:
-        u = filter_dac(shaped.real,'i',rms,args)+quadrature*filter_dac(shaped.imag,'q',rms,args)
+        i_volts,i_clip = filter_dac(i_command,'i',rms,args)
+        q_volts,q_clip = filter_dac(q_command,'q',rms,args)
+        u = i_volts+quadrature*q_volts
         magnitude = abs(u)
         radial = np.interp(magnitude,levels,gain.real)+1j*np.interp(magnitude,levels,gain.imag)
         y = radial*np.exp(1j*np.angle(u))+leak
@@ -86,9 +109,11 @@ def evaluate(args):
         upper, lower = spectrum.pop('aclr_dB_lower_upper')
         cases.append(dict(aclr_dB_upper=upper, aclr_dB_lower=lower, input_rms_V=rms,pout_dBm=10*np.log10(np.mean(abs(y)**2)/.1),
                           evm_dB=evm,alignment_samples=delay,
+                          clipped_dac_fraction_i=i_clip, clipped_dac_fraction_q=q_clip,
+                          peak_radial_drive_V=float(np.max(magnitude)),
                           above_table_fraction=float(np.mean(magnitude>levels[-1])),
                           **spectrum))
-    return dict(signed_q_over_i=[quadrature.real,quadrature.imag], vin_V=levels,carrier_Vpk=[[z.real,z.imag] for z in response],
+    return dict(host_iq_compensation=compensation, signed_q_over_i=[quadrature.real,quadrature.imag], vin_V=levels,carrier_Vpk=[[z.real,z.imag] for z in response],
                 adjacent_window_delta_Vpk=checks,cases=cases)
 
 
@@ -96,6 +121,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('dir','dac_i','dac_q'):
         parser.add_argument(arg,type=Path)
+    parser.add_argument('--calibrate-iq', action='store_true', help='apply nominal static host I/Q predistortion before the DACs')
     parser.add_argument('--filters', type=Path, help='directory containing the two measured filter responses')
     parser.add_argument('--levels', nargs='+', type=float, default=LEVELS)
     parser.add_argument('--rms', nargs='+', type=float, default=(.03,.06,.1,.15,.2,.25))

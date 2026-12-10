@@ -761,6 +761,9 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
         # Requirement-set guard + pass->fail regression (requirements & block checks)
         b_reqs, b_blks, b_src = load_baseline_ledger(bdir, chip_short)
         missing_reqs, req_regressions, blk_regressions = [], [], []
+        pr_rows_cur = {}
+        if sdir and (sdir / 'performance-requirements.json').is_file():
+            pr_rows_cur = {r['id']: r for r in json.loads((sdir / 'performance-requirements.json').read_text()).get('rows', [])}
         if cur_req_states and b_reqs:
             for rid, bst in sorted(b_reqs.items()):
                 if rid not in cur_req_states:
@@ -771,7 +774,9 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
                 else:
                     cst = cur_req_states[rid]
                     if bst == 'pass' and cst not in ('pass', 'retired'):
-                        req_regressions.append(f'{rid}({bst}->{cst})')
+                        # v8 Item 1b: a deliberate correction names its reason in the requirement row
+                        if not ((pr_rows_cur.get(rid) or {}).get('downgrade_reason') or '').strip():
+                            req_regressions.append(f'{rid}({bst}->{cst})')
             if missing_reqs:
                 errs.append(f'baseline requirement IDs missing without retirement: {missing_reqs}')
             if req_regressions:

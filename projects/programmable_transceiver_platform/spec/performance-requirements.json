@@ -940,8 +940,9 @@
       "evidence": [
         "../../scratch/pads-core/esdopt/usb/STATUS.md"
       ],
-      "status": "meets",
-      "basis": "Published pad_wirepad b7(v) (b7v is a pin/Magic-only change, PC-85), R+C typ/high models (scratch/pads-core/esdopt/usb/STATUS.md F2): FS 50 pF rise 9.0-17.7 ns, fall 6.0-9.1 ns (4-20 ns); LS_SLOW 50/450 pF 103-128 / 147-236 ns (75-300 ns); VOH 3.28 V, VOL 0 V.",
+      "downgrade_reason": "v8 Item 1b: v1-v7 ledger pass was not tied to shipped geometry (no pad GDS sha in the evidence)",
+  "status": "unverified",
+      "basis": "Published pad_wirepad b7(v) (b7v is a pin/Magic-only change, PC-85), R+C typ/high models (scratch/pads-core/esdopt/usb/STATUS.md F2): FS 50 pF rise 9.0-17.7 ns, fall 6.0-9.1 ns (4-20 ns); LS_SLOW 50/450 pF 103-128 / 147-236 ns (75-300 ns); VOH 3.28 V, VOL 0 V. v8 Item 1b (2026-12-10): downgraded from meets: the evidence (scratch STATUS.md) carries no shipped pad GDS sha, so it is not tied to the shipped geometry; LS slow mode also depends on usbhs.bias.enable with no interlock (USB-02).",
       "primary_fix": "\u2014",
       "fallback": [
         "B8"

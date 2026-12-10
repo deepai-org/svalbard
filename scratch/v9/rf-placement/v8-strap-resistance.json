@@ -1,0 +1,262 @@
+{
+  "rf": {
+    "gds_sha256": "a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209",
+    "paths": {
+      "VREG_TX": {
+        "source": [
+          "pll_vreg2",
+          "VOUT_TX"
+        ],
+        "sink": [
+          "pll_tx",
+          "VDD"
+        ],
+        "reached": true,
+        "via4_in_component": 967,
+        "placement_via4": 967,
+        "metal_area_um2": {
+          "Metal4": 3500.0,
+          "Metal5": 7404.0
+        }
+      },
+      "VREG_CDR": {
+        "source": [
+          "pll_vreg2",
+          "VOUT_CDR"
+        ],
+        "sink": [
+          "pll_cdr",
+          "VDD"
+        ],
+        "reached": true,
+        "via4_in_component": 4396,
+        "placement_via4": 4396,
+        "metal_area_um2": {
+          "Metal4": 17020.0,
+          "Metal5": 29586.0
+        }
+      },
+      "RF_TX_P": {
+        "source": [
+          "rfdriver",
+          "pad_p"
+        ],
+        "sink": [
+          "pad_rf_tx",
+          "PAD_P"
+        ],
+        "reached": true,
+        "via4_in_component": 1676,
+        "placement_via4": 1676,
+        "metal_area_um2": {
+          "Metal4": 5964.0,
+          "Metal5": 5733.0
+        }
+      },
+      "RF_TX_N": {
+        "source": [
+          "rfdriver",
+          "pad_n"
+        ],
+        "sink": [
+          "pad_rf_tx",
+          "PAD_N"
+        ],
+        "reached": true,
+        "via4_in_component": 746,
+        "placement_via4": 746,
+        "metal_area_um2": {
+          "Metal4": 6694.0,
+          "Metal5": 10048.0
+        }
+      }
+    },
+    "meshes": [
+      {
+        "net": "RF_TX_N",
+        "max_pitch_um": 2.0,
+        "nodes": 4956,
+        "resistance_ohm": 7.338271511046765,
+        "via4_count": 746,
+        "residual_A": 9.664220626101711e-14
+      },
+      {
+        "net": "RF_TX_P",
+        "max_pitch_um": 2.0,
+        "nodes": 3656,
+        "resistance_ohm": 3.646269902151096,
+        "via4_count": 1676,
+        "residual_A": 2.453592884421596e-13
+      },
+      {
+        "net": "VREG_CDR",
+        "max_pitch_um": 2.0,
+        "nodes": 13080,
+        "resistance_ohm": 15.089456962900995,
+        "via4_count": 4396,
+        "residual_A": 5.550633024659913e-13
+      },
+      {
+        "net": "VREG_TX",
+        "max_pitch_um": 2.0,
+        "nodes": 3167,
+        "resistance_ohm": 6.651930893408006,
+        "via4_count": 967,
+        "residual_A": 1.0264916214137928e-13
+      },
+      {
+        "net": "RF_TX_N",
+        "max_pitch_um": 1.0,
+        "nodes": 16856,
+        "resistance_ohm": 7.323072625822265,
+        "via4_count": 746,
+        "residual_A": 1.687008472725382e-13
+      },
+      {
+        "net": "RF_TX_P",
+        "max_pitch_um": 1.0,
+        "nodes": 11685,
+        "resistance_ohm": 3.626301544683998,
+        "via4_count": 1676,
+        "residual_A": 2.169375790117556e-13
+      },
+      {
+        "net": "VREG_CDR",
+        "max_pitch_um": 1.0,
+        "nodes": 46736,
+        "resistance_ohm": 15.065959700935544,
+        "via4_count": 4396,
+        "residual_A": 5.189065582103596e-13
+      },
+      {
+        "net": "VREG_TX",
+        "max_pitch_um": 1.0,
+        "nodes": 11667,
+        "resistance_ohm": 6.642186056881541,
+        "via4_count": 967,
+        "residual_A": 1.2179270107973262e-13
+      },
+      {
+        "net": "RF_TX_N",
+        "max_pitch_um": 0.5,
+        "nodes": 67181,
+        "resistance_ohm": 7.332076208115505,
+        "via4_count": 746,
+        "residual_A": 1.8383920990441175e-13
+      },
+      {
+        "net": "RF_TX_P",
+        "max_pitch_um": 0.5,
+        "nodes": 46589,
+        "resistance_ohm": 3.611096453172025,
+        "via4_count": 1676,
+        "residual_A": 2.0690116286914417e-12
+      },
+      {
+        "net": "VREG_CDR",
+        "max_pitch_um": 0.5,
+        "nodes": 186578,
+        "resistance_ohm": 15.054820486520363,
+        "via4_count": 4396,
+        "residual_A": 6.740449471846563e-13
+      },
+      {
+        "net": "VREG_TX",
+        "max_pitch_um": 0.5,
+        "nodes": 45066,
+        "resistance_ohm": 6.651140845330535,
+        "via4_count": 967,
+        "residual_A": 1.9668179115074328e-13
+      }
+    ]
+  },
+  "wired": {
+    "gds_sha256": "b13ff463f85116a8764c01b779f18aaf86d5324d3b01b00130d67c7995a4d2b9",
+    "paths": {
+      "VREG_TX": {
+        "source": [
+          "pll_vreg2",
+          "VOUT_TX"
+        ],
+        "sink": [
+          "pll_tx",
+          "VDD"
+        ],
+        "reached": true,
+        "via4_in_component": 871,
+        "placement_via4": 871,
+        "metal_area_um2": {
+          "Metal4": 4120.0,
+          "Metal5": 9359.0
+        }
+      },
+      "VREG_CDR": {
+        "source": [
+          "pll_vreg2",
+          "VOUT_CDR"
+        ],
+        "sink": [
+          "pll_cdr",
+          "VDD"
+        ],
+        "reached": true,
+        "via4_in_component": 3964,
+        "placement_via4": 3964,
+        "metal_area_um2": {
+          "Metal4": 18025.0,
+          "Metal5": 20789.5
+        }
+      }
+    },
+    "meshes": [
+      {
+        "net": "VREG_CDR",
+        "max_pitch_um": 2.0,
+        "nodes": 10476,
+        "resistance_ohm": 12.450744513147832,
+        "via4_count": 3964,
+        "residual_A": 4.4120385056531674e-13
+      },
+      {
+        "net": "VREG_TX",
+        "max_pitch_um": 2.0,
+        "nodes": 3788,
+        "resistance_ohm": 8.947117921098787,
+        "via4_count": 871,
+        "residual_A": 2.5501079610471496e-13
+      },
+      {
+        "net": "VREG_CDR",
+        "max_pitch_um": 1.0,
+        "nodes": 39689,
+        "resistance_ohm": 12.439559344816503,
+        "via4_count": 3964,
+        "residual_A": 5.181034025400874e-13
+      },
+      {
+        "net": "VREG_TX",
+        "max_pitch_um": 1.0,
+        "nodes": 14173,
+        "resistance_ohm": 8.93930394048736,
+        "via4_count": 871,
+        "residual_A": 3.3389664224307524e-13
+      },
+      {
+        "net": "VREG_CDR",
+        "max_pitch_um": 0.5,
+        "nodes": 155466,
+        "resistance_ohm": 12.438294095753422,
+        "via4_count": 3964,
+        "residual_A": 6.368611223252037e-13
+      },
+      {
+        "net": "VREG_TX",
+        "max_pitch_um": 0.5,
+        "nodes": 55182,
+        "resistance_ohm": 8.939856451790398,
+        "via4_count": 871,
+        "residual_A": 3.2276995180712793e-13
+      }
+    ]
+  }
+}

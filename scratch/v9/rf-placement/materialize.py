@@ -19,8 +19,8 @@ for name,move in cluster['moves'].items():
     if translated!=move['rect']:
         raise ValueError(f'{name} does not match the release input')
     b['rect']=translated
-    if name in cluster['orientation']:
-        b['orient']=cluster['orientation'][name]
+for name,orient in cluster['orientation'].items():
+    fp['blocks'][name]['orient']=orient
 (args.isolated_run/'floorplan.json').write_text(json.dumps(fp,indent=1))
 cfg=cluster['island']
 common=args.isolated_assembly/'common.py'

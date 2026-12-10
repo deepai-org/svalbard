@@ -50,12 +50,19 @@ if args.open_inductors:
 ex=db.LayoutToNetlist(db.RecursiveShapeIterator(layout,top,[]))
 layers={}
 for layer,number in zip(('Metal1','Via1','Metal2','Via2','Metal3','Via3','Metal4','Via4','Metal5'),(34,35,36,38,42,40,46,41,81)):
-    region=ex.make_layer(layout.layer(number,0),layer)
+    region=ex.make_polygon_layer(layout.layer(number,0),layer)
     layers[layer]=region
     ex.connect(region)
-for i in range(1,5):
+for i in range(1,4):
     ex.connect(layers[f'Metal{i}'],layers[f'Via{i}'])
     ex.connect(layers[f'Via{i}'],layers[f'Metal{i+1}'])
+plate=ex.make_polygon_layer(layout.layer(75,0),'FuseTop')
+cap_vias=layers['Via4'] & plate
+metal_vias=layers['Via4'] - plate
+ex.register(cap_vias,'V4_cap');ex.register(metal_vias,'V4_metal')
+for region in (plate,cap_vias,metal_vias):ex.connect(region)
+ex.connect(layers['Metal4'],metal_vias);ex.connect(metal_vias,layers['Metal5'])
+ex.connect(layers['Metal5'],cap_vias);ex.connect(cap_vias,plate)
 ex.extract_netlist()
 def cluster(layer,point):
     net=ex.probe_net(layers[layer],db.DPoint(*point))

@@ -9,7 +9,9 @@ p=argparse.ArgumentParser(description=__doc__)
 for name in ('run','fanout','lengths','output'):p.add_argument(name,type=Path)
 p.add_argument('branch')
 p.add_argument('--layer',choices=['Metal3','Metal4','Metal5'],help='equalize length on one layer')
+p.add_argument('--fine',action='store_true',help='also tune short segments with a 3.5 um jog span')
 a=p.parse_args()
+span,margin,stride=(3500,2600,1500) if a.fine else (6000,4000,5000)
 a.output.mkdir(exist_ok=True)
 routes={}
 for f in a.fanout.glob('*.json'):
@@ -54,7 +56,7 @@ for net,row in rows.items():
             if layer!=q[0] or i in r.get('taper_steps',[]):continue
             x,y=map(nm,p[1:]);u,v=map(nm,q[1:]);dx=(u>x)-(u<x);dy=(v>y)-(v<y)
             length=abs(u-x)+abs(v-y)
-            if length<14000:continue
+            if length<2*margin+span:continue
             window=box((x,y),(u,v),min(160000,remaining//2)+3000)
             obs=drawn(layer,name,i,window)+(keepout & db.Region(window))
             for g in {'Metal3':[42,38,40,37],'Metal4':[46,40,41,37,75],'Metal5':[81,41,37,75]}[layer]:
@@ -64,8 +66,8 @@ for net,row in rows.items():
                 obs+=shapes.sized(2300) if g==75 else shapes
             obs=obs.merged()
             best=None
-            for distance in range(4000,length-7000,5000):
-                start=(x+dx*distance,y+dy*distance);end=(start[0]+dx*6000,start[1]+dy*6000)
+            for distance in range(margin,length-margin-span+1,stride):
+                start=(x+dx*distance,y+dy*distance);end=(start[0]+dx*span,start[1]+dy*span)
                 for sign in (-1,1):
                     lo,hi=0,min(160000,remaining//2)//5
                     while lo<hi:

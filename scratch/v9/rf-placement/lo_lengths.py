@@ -22,9 +22,12 @@ for branch,info in branches.items():
         if len(targets)!=2 or sum(end[0]=='lo_ext' for end in targets)!=1:raise ValueError((branch,net,targets))
         pieces=[]
         missing=[]
+        fanouts=[]
         for inst,pin in targets:
             f=a.fanout/(branch+'-'+net+'-'+inst+'_'+pin+'.json')
-            path=json.loads(f.read_text()).get('path') if f.exists() else None
+            route=json.loads(f.read_text()) if f.exists() else {}
+            fanouts.append(route)
+            path=route.get('path')
             if not path:missing.append(inst+'/'+pin)
             pieces.append(path)
         if missing:
@@ -43,8 +46,23 @@ for branch,info in branches.items():
             else:
                 if (x,y)!=(u,v) or abs(int(z[-1])-int(zz[-1]))!=1:raise ValueError('invalid via')
                 vias+=1
+        ohms=0.
+        double_cuts=0
+        for route in [*fanouts,dict(path=trunk,width_um=[1.32]*3)]:
+            for i,((z,x,y),(zz,u,v)) in enumerate(zip(route['path'],route['path'][1:])):
+                if z!=zz:
+                    cuts=4
+                    if i==route.get('terminal_array_step'):
+                        array=route['terminal_array']
+                        cuts=array['rows']*array['columns']
+                    double_cuts+=int(cuts==2)
+                    ohms+=4.5/cuts
+                else:
+                    width=route['width_um'][int(z[-1])-3]
+                    if i in route.get('taper_steps',[]):width=.44 if z=='Metal5' else .28
+                    ohms+=(abs(x-u)+abs(y-v))*(.06 if z=='Metal5' else .09)/width
         rows[net]=dict(terminals=targets,length_um=round(sum(lengths.values()),4),
-                       layer_um={k:round(v,4) for k,v in lengths.items()},via_arrays=vias)
+                       layer_um={k:round(v,4) for k,v in lengths.items()},via_arrays=vias,two_cut_arrays=double_cuts,modeled_path_ohm=round(ohms,4))
     pairs={}
     for a_net,b_net in [('LO_IP','LO_IN'),('LO_QP','LO_QN'),('LO_IP','LO_QP'),('LO_IN','LO_QN')]:
         if 'length_um' in rows.get(a_net,{}) and 'length_um' in rows.get(b_net,{}):

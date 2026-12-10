@@ -1,0 +1,38 @@
+"""Screen extracted filter bandwidth settings with unchanged routed loading at tt."""
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('output',type=Path)
+p.add_argument('--codes',type=int,nargs='+',default=[0,1,3,7,15])
+args=p.parse_args()
+v8=Path(__file__).resolve().parents[2]/'v8/rf-chain'
+results={}
+for code in args.codes:
+    if not 0<=code<16: raise ValueError('Four-bit bandwidth')
+    work=args.output.resolve()/str(code)
+    work.mkdir(exist_ok=True,parents=True)
+    results[code]={}
+    for axis in 'iq':
+        deck=(v8/'decks'/f'filter_{axis}_ac.sp').read_text()
+        for bit in range(4):
+            deck,n=re.subn(rf'(?m)^Vbw{bit} bw{bit} 0 \S+$',f'Vbw{bit} bw{bit} 0 {3.30 if code&(1<<bit) else 0}',deck)
+            if n!=1: raise ValueError('Missing bandwidth control')
+        path=work/f'{axis}.sp'
+        path.write_text(deck)
+        with (work/f'{axis}.log').open('w') as log:
+            subprocess.run(['ngspice','-b',path],cwd=work,stdout=log,stderr=subprocess.STDOUT,check=True)
+        f,re_,im=np.loadtxt(work/f'bbfilter_{axis}.dat').T
+        if f[0]>1001 or f[-1]<290e6:raise ValueError('Incomplete AC sweep')
+        gain=20*np.log10(np.hypot(re_,im))
+        if code==0:
+            ref=np.loadtxt(v8/'filter'/f'bbfilter_{axis}.dat')
+            if not np.allclose(np.c_[f,re_,im],ref,rtol=1e-5,atol=1e-8):
+                raise ValueError('Default does not reproduce v8')
+        results[code][axis]={str(m):float(np.interp(m*1e6,f,gain)-gain[0]) for m in (8,10,20,30.859375,40)}
+    (args.output/'summary.json').write_text(json.dumps(results,indent=2)+'\n')

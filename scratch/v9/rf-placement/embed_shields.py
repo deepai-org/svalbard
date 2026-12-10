@@ -7,6 +7,7 @@ import klayout.db as db
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('run','tracks','landings','output'):p.add_argument(n,type=Path)
 p.add_argument('--full-layout',action='store_true',help='also write the complete placed chip')
+p.add_argument('--fanout',type=Path,help='also mark the complete drawn LO bundle against metal fill')
 a=p.parse_args()
 a.output.mkdir(exist_ok=True)
 ly=db.Layout();ly.read(str(a.run/'placed.gds'))
@@ -57,6 +58,11 @@ lef=(a.run/'lef/pt_pdn.lef').read_text()
 end='  END\nEND pt_pdn'
 if lef.count(end)!=1 or '  OBS\n' not in lef:raise ValueError('unexpected PDN abstract')
 (a.output/'pt_pdn.lef').write_text(lef.replace(end,'\n'.join(abstract)+'\n'+end))
+if a.fanout:
+    from lo_fill_region import lo_fill_region
+    keep=lo_fill_region(tracks,a.fanout)
+    pdn.shapes(ly.layer(152,5)).insert(keep)
+    report['PMNDMY']={'area_um2':keep.area()/1e6}
 pdn.write(str(a.output/'pt_pdn.gds'))
 if a.full_layout:ly.write(str(a.output/'placed.gds'))
 (a.output/'added.json').write_text(json.dumps(report,indent=2))

@@ -18,10 +18,13 @@ p.add_argument('--carrier', type=Path, default=v8/'tx-settling', help='measured 
 p.add_argument('--output', type=Path, help='write packet results to this file')
 p.add_argument('--linear-transfer',action='store_true')
 p.add_argument('--residual',type=float,help='fraction of measured complex nonlinearity retained in diagnostic transfer')
+p.add_argument('--extra-level',type=float,action='append',default=[],help='additional measured carrier amplitudes')
 args=p.parse_args()
 if args.residual is not None and not 0<=args.residual<=1: p.error('residual must be in [0,1]')
 base=json.loads(Path(__file__).with_name('baseline-replay.json').read_text())
 target=base['cases'][0]['pout_dBm']
+levels=sorted(set(base['vin_V']+args.extra_level))
+if any(v<=max(base['vin_V']) for v in args.extra_level):p.error('extra level must extend the released range')
 tx.fundamental=functools.lru_cache(None)(tx.fundamental)
 if args.linear_transfer or args.residual is not None:
     measured=tx.fundamental
@@ -40,7 +43,7 @@ if args.linear_transfer or args.residual is not None:
 result={}
 for code in json.loads((args.run/'summary.json').read_text()):
     opt=SimpleNamespace(dir=args.carrier,dac_i=v8/'dac/released-dac-i.json',dac_q=v8/'dac/released-dac-q.json',
-                        levels=base['vin_V'],calibrate_iq=True,filters=args.run/code)
+                        levels=levels,calibrate_iq=True,filters=args.run/code)
     @functools.lru_cache(None)
     def run(rms):
         opt.rms=[rms]

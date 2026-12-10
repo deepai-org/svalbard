@@ -18,7 +18,8 @@ for branch,info in branches.items():
         if net.startswith('VSS'):continue
         targets=[end for end in nets[net]['ends'] if end[0]=='lo_ext' or
                  (end[0]=='lo_txbuf' if branch=='lo_txbuf' else end[0].startswith('rxmix_'))]
-        if len(targets)!=2 or targets[0][0]!='lo_ext':raise ValueError((branch,net,targets))
+        targets.sort(key=lambda end: end[0]!='lo_ext')
+        if len(targets)!=2 or sum(end[0]=='lo_ext' for end in targets)!=1:raise ValueError((branch,net,targets))
         pieces=[]
         missing=[]
         for inst,pin in targets:

@@ -9,6 +9,7 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('input_paths',type=Path)
 p.add_argument('output',type=Path)
+p.add_argument('--lo-control-gds',type=Path,help='reserve full-width LO clearance during the rail search')
 a=p.parse_args()
 scripts=Path(__file__).parent
 a.output.mkdir(exist_ok=True)
@@ -38,6 +39,7 @@ for net,root in [('RAIL_rf_tx','isw_rf_tx_b/VISL'),('RAIL_rf_rx','pdn/BAR1'),('R
         for pitch in trials:
             args=[sys.executable,str(scripts/'draw_signal.py'),str(a.run),net,'--source',start,
                   '--sink',end,'--pitch',str(pitch),'--margin','110']
+            if a.lo_control_gds:args+=['--lo-control-gds',str(a.lo_control_gds)]
             if shared and root_point:
                 args+=['--source-point',*map(str,root_point)]
             elif not end.startswith('antd_'):

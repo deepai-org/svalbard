@@ -16,7 +16,7 @@ if ly.dbu!=.001 or pdn is None:raise ValueError('unexpected placed GDS')
 instances=[i for i in ly.cell('pt_chip_top').each_inst() if i.cell_index==pdn.cell_index()]
 if len(instances)!=1 or str(instances[0].trans)!='r0 0,0':raise ValueError('unexpected PDN placement')
 tracks=json.loads(a.tracks.read_text())
-half_width=round(tracks.get('width_um',1.32)*500)
+half_width=round(tracks.get('shield_width_um',tracks.get('width_um',1.32))*500)
 if not tracks['trunks_pass']:raise ValueError('unscreened trunks')
 landings=json.loads(a.landings.read_text())
 metal={3:42,4:46,5:81};cuts={3:40,4:41}

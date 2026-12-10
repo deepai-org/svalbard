@@ -16,7 +16,8 @@ data=json.loads(args.corridor.read_text())
 names=['LO_IP','VSS_1','LO_IN','VSS_2','LO_QP','VSS_3','LO_QN']
 spacing=1200
 width=round(data.get('width_um',1.32)*1000)
-track_pitch=width+spacing
+shield_width=round(data.get('shield_width_um',width/1000)*1000)
+track_pitch=(width+shield_width)//2+spacing
 
 geometry=None
 if args.run:
@@ -81,7 +82,7 @@ def draw(path,lanes):
                 for l in (z,zz):regions[l].insert(db.Box(x-450,y-450,x+450,y+450))
             else:
                 if x!=xx and y!=yy:raise ValueError('diagonal lane')
-                h=width//2
+                h=(shield_width if name.startswith('VSS') else width)//2
                 regions[z].insert(db.Box(min(x,xx)-h,min(y,yy)-h,max(x,xx)+h,max(y,yy)+h))
                 length[z]+=abs(xx-x)+abs(yy-y)
         metal[name]={z:r.merged() for z,r in regions.items()}
@@ -136,5 +137,5 @@ for a,b in itertools.combinations(names,2):
 complete=(set(out) in ({'rxmix_i','rxmix_q','lo_txbuf'},{'rx_pair','lo_txbuf'}) and
           all(b.get('tracks') and b.get('physical_obstacles_checked') and not b['conflicts']
               and not b['placed_conflicts'] for b in out.values()) and not assembly_conflicts)
-out={'width_um':width/1000,'branches':out,'combined_spacing_conflicts':assembly_conflicts,'trunks_pass':bool(complete)}
+out={'width_um':width/1000,'shield_width_um':shield_width/1000,'branches':out,'combined_spacing_conflicts':assembly_conflicts,'trunks_pass':bool(complete)}
 args.output.write_text(json.dumps(out,indent=2)+'\n')

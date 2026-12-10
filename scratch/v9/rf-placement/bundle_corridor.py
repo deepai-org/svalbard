@@ -20,11 +20,14 @@ p.add_argument('--separate-branches',action='store_true',help='reserve the occup
 p.add_argument('--turn-run',type=float,default=0,help='minimum straight run following a turn, in micrometers')
 p.add_argument('--pitch',type=int,default=4)
 p.add_argument('--width',type=float,default=1.32,help='drawn signal and shield width in microns')
+p.add_argument('--shield-width',type=float,help='draw shields at a distinct width')
 args=p.parse_args()
+if args.shield_width is None:args.shield_width=args.width
+if args.shield_width<.90:p.error('shield must enclose the 2x2 via pad')
 if args.width<1.32:p.error('minimum LO width is 1.32 um')
 step=args.pitch
 # Four 1.32 um signals, three 1.32 um shields, six 1.2 um gaps.
-span=7*args.width+6*1.2
+span=4*args.width+3*args.shield_width+6*1.2
 pad=span/2+1.2
 x0,y0,x1,y1=450,450,3480,4668
 nx=(x1-x0)//step+1;ny=(y1-y0)//step+1
@@ -137,7 +140,7 @@ def path(starts,ends):
     return [[z+3,x0+i*step,y0+j*step] for z,j,i,_ in pts]
 
 starts=access('lo_ext')
-out=dict(width_um=args.width,turn_run_um=args.turn_run,bundle_um=span,pitch_um=step,free_grid_points=[int(v.sum()) for v in free],source_access=len(starts),sinks={})
+out=dict(width_um=args.width,shield_width_um=args.shield_width,turn_run_um=args.turn_run,bundle_um=span,pitch_um=step,free_grid_points=[int(v.sum()) for v in free],source_access=len(starts),sinks={})
 sinks=['rx_pair','lo_txbuf'] if args.shared_rx else ['rxmix_i','rxmix_q','lo_txbuf']
 order=args.order or sinks
 if sorted(order)!=sorted(sinks):p.error('order must visit each sink exactly once')

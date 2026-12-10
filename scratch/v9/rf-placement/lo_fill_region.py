@@ -12,7 +12,8 @@ def lo_fill_region(tracks, fanout):
             result.insert(db.Box(min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half))
     for name,branch in tracks['branches'].items():
         for net,t in branch['tracks'].items():
-            stroke(t['path'],[tracks.get('width_um',1.32)]*3)
+            width=tracks.get('width_um',1.32)
+            stroke(t['path'],[tracks.get('shield_width_um',width) if net.startswith('VSS') else width]*3)
             if net.startswith('VSS'):continue
             files=list(fanout.glob(name+'-'+net+'-*.json'))
             if len(files)!=2:raise ValueError((name,net,'missing fanout'))

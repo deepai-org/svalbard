@@ -26,7 +26,7 @@ for branch,info in data['branches'].items():
     for n,t in info['tracks'].items():
         f=a.output/(branch+'-'+n+'.json')
         path=[['Metal'+str(z),x,y] for z,x,y in t['path']]
-        f.write_text(json.dumps(dict(net=n,path=path,width_um=[width]*3)))
+        f.write_text(json.dumps(dict(net=n,path=path,width_um=[data.get('shield_width_um',width) if n.startswith('VSS') else width]*3)))
         reservations.append((n,f))
         if n.startswith('VSS'):continue
         for end in nets[n]['ends']:

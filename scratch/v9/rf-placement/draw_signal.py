@@ -20,6 +20,7 @@ p.add_argument('--branch',type=int,help='sink index in the net terminal list, re
 p.add_argument('--margin',type=float,default=100)
 p.add_argument('--pitch',type=float,default=1)
 p.add_argument('--gds',type=Path)
+p.add_argument('--lo-control-gds',type=Path,help='keep standard routes 1.2 um away from streamed LO metal and shields')
 p.add_argument('--align-sink',action='store_true',help='align tracks to the center of the largest sink shape')
 p.add_argument('--anchor-um',type=float,nargs=2,metavar=('X','Y'),help='align the search grid to a known terminal access track')
 p.add_argument('--reserved',type=Path,nargs='*',default=[],help='reserve previously drawn path geometry')
@@ -163,6 +164,12 @@ if args.lo_track_end:
     keepout=db.Region([db.Box(*(round(x/unit) for x in r)) for r in rects]).sized(round(200/unit))
 free=[]
 physical_obs=[]
+lo_control=None
+if args.lo_control_gds:
+    if args.lo_track_end:p.error('LO clearance control is for other nets')
+    lo_control=db.Layout()
+    lo_control.read(str(args.lo_control_gds))
+    if lo_control.dbu!=unit:raise ValueError('LO control uses different database units')
 cut_shapes={n:shapes(n) for n in (38,40,41)}
 via_clear={z:~mask(cut_shapes[n].sized(round((.45+.62)/unit))) for z,n in enumerate((40,41))}
 for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
@@ -174,6 +181,11 @@ for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
         obs+=cut_shapes[cut]-cut_shapes[cut].inside(own)
     if z>=1:obs+=shapes(75).sized(round(2.3/unit))
     obs+=shapes(37)
+    if lo_control is not None:
+        idx=lo_control.find_layer(metal,0)
+        if idx is not None:
+            it=db.RecursiveShapeIterator(lo_control,lo_control.top_cell(),idx,window,True)
+            obs+=db.Region(it).sized(round((1.2-.62)/unit))
     # Half a grid step on either side guarantees the entire inter-node segment clears.
     physical_obs.append(obs.merged())
     clearance=1.2 if args.lo_track_end else .62

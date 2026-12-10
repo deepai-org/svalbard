@@ -81,6 +81,7 @@ def stream(draw_ties):
         if info.get('no_corridor'):continue
         if info['conflicts'] or info['placed_conflicts'] or not info['physical_obstacles_checked']:raise ValueError(branch)
         for net,t in info['tracks'].items():
+            half_width=round((tracks.get('shield_width_um',tracks.get('width_um',1.32)) if net.startswith('VSS') else tracks.get('width_um',1.32))*500)
             pts=t['path']
             record={'vertices':pts}
             probes[(branch,net)]=record

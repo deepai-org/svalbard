@@ -1,0 +1,190 @@
+{
+  "rx_pair": {
+    "routes": {
+      "LO_IP": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_IP"
+          ],
+          [
+            "rxmix_i",
+            "lo_p"
+          ]
+        ],
+        "length_um": 1881.49,
+        "layer_um": {
+          "Metal3": 1488.99,
+          "Metal4": 101.5,
+          "Metal5": 291.0
+        },
+        "via_arrays": 6,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 128.4198
+      },
+      "LO_IN": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_IN"
+          ],
+          [
+            "rxmix_i",
+            "lo_n"
+          ]
+        ],
+        "length_um": 1881.49,
+        "layer_um": {
+          "Metal3": 1380.83,
+          "Metal4": 0.0,
+          "Metal5": 500.66
+        },
+        "via_arrays": 6,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 123.6548
+      },
+      "LO_QP": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_QP"
+          ],
+          [
+            "rxmix_q",
+            "lo_p"
+          ]
+        ],
+        "length_um": 1881.49,
+        "layer_um": {
+          "Metal3": 1464.4,
+          "Metal4": 14.25,
+          "Metal5": 402.84
+        },
+        "via_arrays": 4,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 123.628
+      },
+      "LO_QN": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_QN"
+          ],
+          [
+            "rxmix_q",
+            "lo_n"
+          ]
+        ],
+        "length_um": 1881.49,
+        "layer_um": {
+          "Metal3": 1858.74,
+          "Metal4": 19.0,
+          "Metal5": 3.75
+        },
+        "via_arrays": 4,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 132.6982
+      }
+    },
+    "mismatch_um": {
+      "LO_IP/LO_IN": 0.0,
+      "LO_QP/LO_QN": 0.0,
+      "LO_IP/LO_QP": 0.0,
+      "LO_IN/LO_QN": 0.0
+    }
+  },
+  "lo_txbuf": {
+    "routes": {
+      "LO_IP": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_IP"
+          ],
+          [
+            "lo_txbuf",
+            "IP"
+          ]
+        ],
+        "length_um": 5106.7,
+        "layer_um": {
+          "Metal3": 3761.75,
+          "Metal4": 1341.0,
+          "Metal5": 3.95
+        },
+        "via_arrays": 6,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 355.2034
+      },
+      "LO_IN": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_IN"
+          ],
+          [
+            "lo_txbuf",
+            "IN"
+          ]
+        ],
+        "length_um": 5106.7,
+        "layer_um": {
+          "Metal3": 3528.43,
+          "Metal4": 1326.04,
+          "Metal5": 252.23
+        },
+        "via_arrays": 6,
+        "two_cut_arrays": 1,
+        "modeled_path_ohm": 351.8447
+      },
+      "LO_QP": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_QP"
+          ],
+          [
+            "lo_txbuf",
+            "QP"
+          ]
+        ],
+        "length_um": 5106.7,
+        "layer_um": {
+          "Metal3": 3342.5,
+          "Metal4": 1451.48,
+          "Metal5": 312.72
+        },
+        "via_arrays": 8,
+        "two_cut_arrays": 1,
+        "modeled_path_ohm": 352.3921
+      },
+      "LO_QN": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_QN"
+          ],
+          [
+            "lo_txbuf",
+            "QN"
+          ]
+        ],
+        "length_um": 5106.7,
+        "layer_um": {
+          "Metal3": 3374.75,
+          "Metal4": 1557.75,
+          "Metal5": 174.2
+        },
+        "via_arrays": 8,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 353.9705
+      }
+    },
+    "mismatch_um": {
+      "LO_IP/LO_IN": 0.0,
+      "LO_QP/LO_QN": 0.0,
+      "LO_IP/LO_QP": 0.0,
+      "LO_IN/LO_QN": 0.0
+    }
+  }
+}

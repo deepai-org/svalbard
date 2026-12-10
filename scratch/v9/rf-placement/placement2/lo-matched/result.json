@@ -1,0 +1,172 @@
+{
+  "grounded": {
+    "sha256": "282a0354a02e4404ff15582e8c6dc13780b8b6c9865d4a1249acbbd74e519496",
+    "branches": {
+      "rx_pair/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP",
+          "rxmix_i/lo_p"
+        ]
+      },
+      "rx_pair/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "rx_pair/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN",
+          "rxmix_i/lo_n"
+        ]
+      },
+      "rx_pair/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "rx_pair/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP",
+          "rxmix_q/lo_p"
+        ]
+      },
+      "rx_pair/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "rx_pair/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN",
+          "rxmix_q/lo_n"
+        ]
+      },
+      "lo_txbuf/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP",
+          "lo_txbuf/IP"
+        ]
+      },
+      "lo_txbuf/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "lo_txbuf/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN",
+          "lo_txbuf/IN"
+        ]
+      },
+      "lo_txbuf/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "lo_txbuf/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP",
+          "lo_txbuf/QP"
+        ]
+      },
+      "lo_txbuf/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "lo_txbuf/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN",
+          "lo_txbuf/QN"
+        ]
+      }
+    }
+  },
+  "cut": {
+    "sha256": "9033c392d4d07990092349eaa39c2f737d17676c2acef27551d97539d81b6c05",
+    "branches": {
+      "rx_pair/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP",
+          "rxmix_i/lo_p"
+        ]
+      },
+      "rx_pair/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "rx_pair/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN",
+          "rxmix_i/lo_n"
+        ]
+      },
+      "rx_pair/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "rx_pair/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP",
+          "rxmix_q/lo_p"
+        ]
+      },
+      "rx_pair/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "rx_pair/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN",
+          "rxmix_q/lo_n"
+        ]
+      },
+      "lo_txbuf/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP",
+          "lo_txbuf/IP"
+        ]
+      },
+      "lo_txbuf/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "lo_txbuf/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN",
+          "lo_txbuf/IN"
+        ]
+      },
+      "lo_txbuf/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "lo_txbuf/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP",
+          "lo_txbuf/QP"
+        ]
+      },
+      "lo_txbuf/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "lo_txbuf/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN",
+          "lo_txbuf/QN"
+        ]
+      }
+    }
+  }
+}

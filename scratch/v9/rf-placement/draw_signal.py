@@ -158,11 +158,10 @@ def access(terminal):
 starts,goals=map(access,pins)
 taper_ends={}
 if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
-    # Search short M5 terminal escapes at the PDK default width. The wide
+    # Search short terminal escapes at the layer default width. The wide
     # route still needs a normal unobstructed grid node at the junction.
-    half=round(.22/unit)
     for z,b in pins[1]:
-        if z!=2:continue
+        half=round((.22 if z==2 else .14)/unit)
         nearby=mask(db.Region(b.enlarged(round(5/unit)))) & free[z]
         for j,i in np.argwhere(nearby):
             x,y=x0+int(i)*step,y0+int(j)*step
@@ -211,7 +210,9 @@ if starts and goals:
             if key in taper_ends:
                 endpoint=taper_ends[key]
                 last=points[-1]
-                d+=(abs(endpoint[1]-last[1])+abs(endpoint[2]-last[2]))*rs[2]/.44
+                z=key[0]
+                default_width=.44 if z==2 else .28
+                d+=(abs(endpoint[1]-last[1])+abs(endpoint[2]-last[2]))*rs[z]/default_width
                 report['taper_steps']=[len(points)-1]
                 points.append(endpoint)
             report.update(path=points,modeled_ohm=d+len(pin_via)*4.5/4)

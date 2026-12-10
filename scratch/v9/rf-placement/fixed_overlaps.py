@@ -18,9 +18,7 @@ for path in args.paths:
             if a != b:
                 half = .45  # HMC 2x2 landing
             elif i in branch.get('taper_steps', []):
-                if layer != 'Metal5':
-                    raise ValueError('unexpected taper layer')
-                half = .22
+                half = {'Metal3': .14, 'Metal4': .14, 'Metal5': .22}[layer]
             else:
                 half = branch['width_um'][int(layer[-1])-3] / 2
             shapes[branch['net']].append((layer, min(x, u)-half, min(y, v)-half,

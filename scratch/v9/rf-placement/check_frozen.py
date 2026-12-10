@@ -18,10 +18,13 @@ a=p.parse_args()
 def read(path):
     text=path.read_text().split('\nNETS ',1)[1].split('\nEND NETS',1)[0]
     _,routes=parse_def(path,set(a.names))
+    wanted=set(a.names)
     statuses={}
-    for name in a.names:
-        entry=re.search(r'(?ms)^[ \t]*- '+re.escape(name)+r'\s+[^;]+;',text)
-        statuses[name]=re.findall(r'\+ (ROUTED|FIXED|COVER)\b',entry[0]) if entry else []
+    for entry in re.finditer(r'(?m)^[ \t]*- (\S+)\s+([^;]+);',text):
+        name=entry[1]
+        if name in wanted:
+            if name in statuses:raise ValueError(f'duplicate DEF net {name}')
+            statuses[name]=re.findall(r'\+ (ROUTED|FIXED|COVER)\b',entry[2])
     return routes,statuses
 
 def wires(route):

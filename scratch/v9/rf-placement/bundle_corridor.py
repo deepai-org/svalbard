@@ -1,6 +1,8 @@
 """Screen a shielded LO bundle corridor against placed GDS geometry. End fanouts are separate."""
 import argparse
 import heapq
+import hashlib
+import os
 import json
 import math
 from pathlib import Path
@@ -11,6 +13,7 @@ import numpy as np
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('pins',type=Path)
+p.add_argument('--grid-cache',type=Path,help='reuse a physical occupancy raster only if its inputs and grid settings match')
 p.add_argument('--separate-branches',action='store_true',help='reserve the occupied bundle width before routing the next branch')
 p.add_argument('--turn-run',type=float,default=0,help='minimum straight run following a turn, in micrometers')
 p.add_argument('--pitch',type=int,default=4)
@@ -34,27 +37,49 @@ def mark(acc,box,halo):
     k=min(nx-1,math.floor((c+halo-x0)/step));l=min(ny-1,math.floor((d+halo-y0)/step))
     if i<=k and j<=l:
         acc[j,i]+=1;acc[l+1,i]-=1;acc[j,k+1]-=1;acc[l+1,k+1]+=1
-free=[]
-for layers in [(42,38,40),(46,40,41),(81,41,75)]:
-    diff=np.zeros((ny+1,nx+1),dtype=np.int32)
-    for box in ban: mark(diff,box,200+pad+step/2)
-    for layer in layers:
-        li=ly.find_layer(layer,0)
-        if li is None: continue
-        it=top.begin_shapes_rec(li)
-        while not it.at_end():
-            shape=it.shape()
-            if shape.is_box():
-                boxes=[it.trans()*shape.box]
-            elif shape.is_polygon() or shape.is_simple_polygon() or shape.is_path():
-                boxes=[it.trans()*piece.bbox() for piece in shape.polygon.decompose_trapezoids()]
-            else:
-                boxes=[]
-            for b in boxes:
-                mark(diff,[v*ly.dbu for v in (b.left,b.bottom,b.right,b.top)],pad+step/2)
-            it.next()
-    free.append(diff.cumsum(axis=0).cumsum(axis=1)[:ny,:nx]==0)
-free=np.array(free)
+def build_grid():
+    free=[]
+    for layers in [(42,38,40),(46,40,41),(81,41,75)]:
+        diff=np.zeros((ny+1,nx+1),dtype=np.int32)
+        for box in ban: mark(diff,box,200+pad+step/2)
+        for layer in layers:
+            li=ly.find_layer(layer,0)
+            if li is None: continue
+            it=top.begin_shapes_rec(li)
+            while not it.at_end():
+                shape=it.shape()
+                if shape.is_box():
+                    boxes=[it.trans()*shape.box]
+                elif shape.is_polygon() or shape.is_simple_polygon() or shape.is_path():
+                    boxes=[it.trans()*piece.bbox() for piece in shape.polygon.decompose_trapezoids()]
+                else:
+                    boxes=[]
+                for b in boxes:
+                    mark(diff,[v*ly.dbu for v in (b.left,b.bottom,b.right,b.top)],pad+step/2)
+                it.next()
+        free.append(diff.cumsum(axis=0).cumsum(axis=1)[:ny,:nx]==0)
+    free=np.array(free)
+    return free
+
+def input_hash():
+    h=hashlib.sha256()
+    h.update(repr((2,step,span,pad,x0,y0,x1,y1,ban)).encode())
+    with (args.run/'placed.gds').open('rb') as f:
+        for buf in iter(lambda:f.read(1024*1024),b''):h.update(buf)
+    return h.hexdigest()
+
+key=input_hash() if args.grid_cache else None
+free=None
+if args.grid_cache and args.grid_cache.exists():
+    with np.load(args.grid_cache,allow_pickle=False) as cached:
+        if str(cached['key'])==key and cached['free'].shape==(3,ny,nx):
+            free=cached['free']
+if free is None:
+    free=build_grid()
+    if args.grid_cache:
+        temp=args.grid_cache.with_name(args.grid_cache.name+'.'+str(os.getpid()))
+        with temp.open('wb') as out:np.savez_compressed(out,key=key,free=free)
+        temp.replace(args.grid_cache)
 pins=json.loads(args.pins.read_text())
 def access(block):
     rects=[r['rect_um'] for k,rs in pins.items() if k.startswith(block+'/') for r in rs]

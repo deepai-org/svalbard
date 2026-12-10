@@ -9,6 +9,7 @@ import klayout.db as db
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('corridor',type=Path)
 p.add_argument('output',type=Path)
+p.add_argument('--receiver-pairs',action='store_true',help='draw only the netlist pair and its shields on each receiver branch')
 p.add_argument('--run',type=Path,help='check the generated trunk polygons against placed.gds and RF keepouts')
 args=p.parse_args()
 data=json.loads(args.corridor.read_text())
@@ -39,7 +40,7 @@ def vector(a,b):
 combined={n:{z:db.Region() for z in (3,4,5)} for n in names}
 
 
-def draw(path):
+def draw(path,lanes):
     centers=[(z,round(x*1000),round(y*1000)) for z,x,y in path]
     # Offset the full straight segment at a bend. Offsetting intermediate
     # raster points independently can make the inner lane double back.
@@ -53,8 +54,8 @@ def draw(path):
     directions=[v if v!=(0,0) else None for v in directions]
     tracks={}
     metal={}
-    for idx,name in enumerate(names):
-        offset=(idx-3)*track_pitch
+    for idx,name in enumerate(lanes):
+        offset=(idx-len(lanes)//2)*track_pitch
         pts=[]
         prev=None
         for i,(z,x,y) in enumerate(centers):
@@ -87,7 +88,7 @@ def draw(path):
         for layer,r in metal[name].items():combined[name][layer]+=r
         tracks[name]=dict(path=[[z,x/1000,y/1000] for z,x,y in pts],length_um={z:v/1000 for z,v in length.items()},via_arrays=vias)
     conflicts=[]
-    for a,b in itertools.combinations(names,2):
+    for a,b in itertools.combinations(lanes,2):
         for z in (3,4,5):
             gaps=metal[a][z].separation_check(metal[b][z],spacing)
             overlaps=metal[a][z]&metal[b][z]
@@ -115,7 +116,14 @@ def draw(path):
 
 out={}
 for sink,route in data['sinks'].items():
-    out[sink]=draw(route['path']) if route['path'] else dict(no_corridor=True)
+    lanes=names
+    if args.receiver_pairs and sink.startswith('rxmix_'):
+        if not args.run:p.error('receiver branch selection requires the placed netlist')
+        nets=json.loads((args.run/'nets.json').read_text())
+        signals=[name for name in names if name.startswith('LO_') and any(end[0]==sink for end in nets[name]['ends'])]
+        if len(signals)!=2:raise ValueError(f'{sink} must receive one external LO pair')
+        lanes=['VSS_1',signals[0],'VSS_2',signals[1],'VSS_3']
+    out[sink]=draw(route['path'],lanes) if route['path'] else dict(no_corridor=True)
 assembly_conflicts=[]
 for a,b in itertools.combinations(names,2):
     if a.startswith('VSS') and b.startswith('VSS'):continue

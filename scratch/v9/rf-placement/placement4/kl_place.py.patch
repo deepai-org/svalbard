@@ -1,0 +1,21 @@
+--- a/kl_place.py
++++ b/kl_place.py
+@@ -106,6 +106,8 @@
+ def import_cell(m):
+     if m in imported: return imported[m]
+     source = '/run/v9-pll/' + m[3:] + '.gds' if m in ('pt_pll_ring', 'pt_pll_ring_core') else R+MJ[m]['gds']
++    if m in ('pt_txmix_i','pt_txmix_q','pt_txsum'):
++        source='/run/v9-tx/'+m[3:]+'.gds'
+     src = db.Layout(); src.read(source); c = src.cell(MJ[m]['cell'])
+     t = ly.create_cell(m); t.copy_tree(c); imported[m] = t
+     return t
+@@ -1207,6 +1209,9 @@
+         if min(got_.values()) < 4: man['decap_unhooked'].append([n_, got_])
+      else: man['decap_unhooked'].append([n_, 'island decap block not placed'])
+     MIM_BOT = (MIM_BOT + _LO['bot']).merged()
++with open('/run/power-preview.json','w') as preview:
++    json.dump({key:man.get(key) for key in ('decap_unhooked','decap_hookup','lo_island')},preview,indent=2)
++
+ # routed wide straps (v2 PDN-18 / INT-39, common.ROUTED_STRAPS): a minimum-resistance wide Metal4 / Metal5 path from pin a
+ # to pin b (or onto the net's own island bar, b='bar') around every other shape drawn so far (strap_route.py), with Via4
+ # arrays at layer changes and onto a pin on the other layer. Drawn into the bar cell and exposed as a pin of its net like

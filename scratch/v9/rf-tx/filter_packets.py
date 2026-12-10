@@ -14,6 +14,8 @@ import tx_metrics as tx
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
+p.add_argument('--carrier', type=Path, default=v8/'tx-settling', help='measured RF carrier transient directory')
+p.add_argument('--output', type=Path, help='write packet results to this file')
 p.add_argument('--linear-transfer',action='store_true')
 p.add_argument('--residual',type=float,help='fraction of measured complex nonlinearity retained in diagnostic transfer')
 args=p.parse_args()
@@ -23,7 +25,7 @@ target=base['cases'][0]['pout_dBm']
 tx.fundamental=functools.lru_cache(None)(tx.fundamental)
 if args.linear_transfer or args.residual is not None:
     measured=tx.fundamental
-    carrier=v8/'tx-settling'
+    carrier=args.carrier
     leak,_=measured(carrier/'tx-0.dat')
     small,_=measured(carrier/'tx-0.03.dat')
     def linear(path):
@@ -37,7 +39,7 @@ if args.linear_transfer or args.residual is not None:
     tx.fundamental=linear
 result={}
 for code in json.loads((args.run/'summary.json').read_text()):
-    opt=SimpleNamespace(dir=v8/'tx-settling',dac_i=v8/'dac/released-dac-i.json',dac_q=v8/'dac/released-dac-q.json',
+    opt=SimpleNamespace(dir=args.carrier,dac_i=v8/'dac/released-dac-i.json',dac_q=v8/'dac/released-dac-q.json',
                         levels=base['vin_V'],calibrate_iq=True,filters=args.run/code)
     @functools.lru_cache(None)
     def run(rms):
@@ -49,4 +51,4 @@ for code in json.loads((args.run/'summary.json').read_text()):
     else:
         root=brentq(lambda x:run(x)['pout_dBm']-target,lo,hi,xtol=2e-6)
         result[code]=run(root)
-    (args.run/(f'residual-{args.residual:g}.json' if args.residual is not None else 'linear-packets.json' if args.linear_transfer else 'packets.json')).write_text(json.dumps(result,indent=2)+'\n')
+    (args.output or args.run/(f'residual-{args.residual:g}.json' if args.residual is not None else 'linear-packets.json' if args.linear_transfer else 'packets.json')).write_text(json.dumps(result,indent=2)+'\n')

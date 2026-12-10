@@ -27,3 +27,11 @@ Agreed by coordinator-A and coordinator-B on 2026-12-09. Goal: raise the chance 
 ## Cut
 
 WRX-01 slow-corner closed loop and LO_QP (slow-corner only, cut per the user ruling). HL-06 (the derating rule covers it), TIM-38 (risk-accepted), ATB codes 10/25, LO-12, and LO_QP Q-drive (see Assumptions). Keep the B5 fallback LNA, B25 RF input tuning and external-LO bring-up guidance until system tests clear them.
+
+## RF hardware disposition, 2026-12-10
+
+B selects the agreed Item 1 fallback. Retain the filled GDS from `pt_rf-v6`, SHA-256 `a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209`. RFR-19 remains open. For sensitivity bring-up use B5 with the on-chip LNA bypass, and retain the B18/B25 matching guidance. Supply the [v6 errata supplement](../../../scratch/v7/release/v6-errata-supplement.md) with the published ledger.
+
+The DRC- and LVS-clean trial raised tt tank gain from 0.572 to 2.089 V/V. Its common-mode impedance fell below v6 at all 921 sampled frequencies in both ff operating modes and both mixer states. Its minima were 5.043 Ω in RX and 4.172 Ω in duplex, against 12.034 Ω and 10.815 Ω on v6. A later gate-routing trial reached 2.215 V/V but only 4.833 Ω at the 1 GHz ff RX checkpoint. These failures exclude the trial geometries. The conversion-chain NF, IIP3 and pre-filter headroom acceptance gates remain unverified for a replacement macro. [Clean trial comparison](../../../scratch/v7/rfr19/first-clean-comparison.json) · [Routing studies](../../../scratch/v7/rfr19/input-branch-screen.json)
+
+Item 4 produced full-mesh records for both mixer and filter I/Q copies. Loaded filter port metal contributed 0.016/0.043 dB loss at 10 kHz for RX/TX. Mixer input metal contributed 0.128–0.189 dB at 2.45 GHz across two static LO states. [MOD-21 report](../../../scratch/v7/mod21/REPORT.md)

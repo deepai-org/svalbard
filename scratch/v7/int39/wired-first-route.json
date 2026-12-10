@@ -41,5 +41,93 @@
         "TX_POST_P": 85.5508
       }
     }
+  },
+  "width_sensitivity_control": {
+    "method": "Double only the five WIDTH fields of NONDEFAULTRULE SIGW in the first-pass DEF. Preserve route centerlines, segment extensions, tapers and vias. Replay run_rcx.sh using the same LEFs. Measure pad-to-macro R with spef_r.py. Sample the longest straight segment per net using the production KLayout LEF/DEF import configuration.",
+    "def_sha256": "0ae0a995e0df47fe489e9c514e6a8a4311d1176c273f9c1776671cd8d7686dfa",
+    "sampled_stream_reader_widths": {
+      "HSRX_N": {
+        "length_um": 496.16,
+        "metal_layer": 5,
+        "width_um": 1.32,
+        "control_width_um": 2.64,
+        "taper": false
+      },
+      "HSRX_P": {
+        "length_um": 492.8,
+        "metal_layer": 5,
+        "width_um": 1.32,
+        "control_width_um": 2.64,
+        "taper": false
+      },
+      "TX_MAIN_N": {
+        "length_um": 322.56,
+        "metal_layer": 3,
+        "width_um": 1.12,
+        "control_width_um": 2.24,
+        "taper": false
+      },
+      "TX_MAIN_P": {
+        "length_um": 324.24,
+        "metal_layer": 3,
+        "width_um": 1.12,
+        "control_width_um": 2.24,
+        "taper": false
+      },
+      "TX_POST_N": {
+        "length_um": 176.4,
+        "metal_layer": 3,
+        "width_um": 1.12,
+        "control_width_um": 2.24,
+        "taper": false
+      },
+      "TX_POST_P": {
+        "length_um": 291.2,
+        "metal_layer": 1,
+        "width_um": 0.84,
+        "control_width_um": 1.68,
+        "taper": false
+      }
+    },
+    "corners": {
+      "top_max": {
+        "spef_sha256": "c6754fc74522d9b5f8dfa98949e77c037fd217d2a9c415206c581a3abc5149f9",
+        "ohms": {
+          "HSRX_N": 443.7419,
+          "HSRX_P": 461.7216,
+          "TX_MAIN_N": 577.4042,
+          "TX_MAIN_P": 681.6797,
+          "TX_POST_N": 672.1393,
+          "TX_POST_P": 744.3648
+        },
+        "change_from_trial_ohms": {
+          "HSRX_N": -0.124,
+          "HSRX_P": 0.5575,
+          "TX_MAIN_N": -1.9453,
+          "TX_MAIN_P": -0.6291,
+          "TX_POST_N": -2.0234,
+          "TX_POST_P": 0.9301
+        }
+      },
+      "top_min": {
+        "spef_sha256": "540c71e7c6581541d930c2a4beae8c7f7642ed445f451133b40ed0baf01be06f",
+        "ohms": {
+          "HSRX_N": 200.5741,
+          "HSRX_P": 218.1714,
+          "TX_MAIN_N": 271.8632,
+          "TX_MAIN_P": 338.4125,
+          "TX_POST_N": 344.363,
+          "TX_POST_P": 376.0163
+        },
+        "change_from_trial_ohms": {
+          "HSRX_N": -0.0543,
+          "HSRX_P": 0.2437,
+          "TX_MAIN_N": -0.8553,
+          "TX_MAIN_P": -0.2588,
+          "TX_POST_N": -0.8846,
+          "TX_POST_P": 0.4065
+        }
+      }
+    }
   }
 }

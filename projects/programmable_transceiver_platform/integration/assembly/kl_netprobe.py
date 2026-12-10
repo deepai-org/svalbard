@@ -13,7 +13,7 @@ for l in open('/run/route/routed.def'):
     m = re.match(r'\s*- (\S+) ', l)
     if m: cur = m.group(1) if m.group(1) in nets else None
     if cur is None: continue
-    t = re.search(r'(?:ROUTED|NEW)\s+(Metal\d)\s+(.*)', l)
+    t = re.search(r'\b(?:ROUTED|FIXED|COVER|NEW)\s+(Metal\d)\s+(.*)', l)
     if not t: continue
     ln, rest = t.group(1), t.group(2)
     pts = re.findall(r'\(\s*(\S+)\s+(\S+)(?:\s+\S+)?\s*\)', rest); px = py = None; P = []

@@ -84,7 +84,7 @@ def parse_def(deff, want):
         if m or s_.startswith('('): nets[cur]['conn'] += re.findall(r'\(\s*(\S+)\s+(\S+)\s*\)', (s_[m.end():] if m else s_).split('+')[0])
         m2 = re.search(r'NONDEFAULTRULE (\S+)', s_)
         if m2: nets[cur]['rule'] = m2.group(1)
-        t = re.search(r'(?:ROUTED|NEW)\s+(Metal\d)\s+(TAPER\s+|TAPERRULE\s+\S+\s+)?(.*)', s_)
+        t = re.search(r'\b(?:ROUTED|FIXED|COVER|NEW)\s+(Metal\d)\s+(TAPER\s+|TAPERRULE\s+\S+\s+)?(.*)', s_)
         if not t: continue
         ln, taper, rest = t.group(1), bool(t.group(2)), t.group(3)
         if ' RECT ' in ' '+rest: continue      # pin-access patch

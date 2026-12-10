@@ -127,7 +127,7 @@ def parse_def(deff, want):
         if cur is None: continue
         m = re.search(r'NONDEFAULTRULE (\S+)', s_)
         if m: nets[cur]['rule'] = m.group(1)
-        t = re.search(r'(?:ROUTED|NEW)\s+(Metal\d)\s+(TAPER\s+)?(.*)', s_)
+        t = re.search(r'\b(?:ROUTED|FIXED|COVER|NEW)\s+(Metal\d)\s+(TAPER\s+)?(.*)', s_)
         if not t: continue
         ln, taper, rest = t.group(1), bool(t.group(2)), t.group(3)
         pts = re.findall(r'\(\s*(\S+)\s+(\S+)(?:\s+\S+)?\s*\)', rest); P = []; px = py = None
@@ -161,7 +161,7 @@ def parse_def_all(deff):
         if m: cur = m.group(1); rule = None
         m = re.search(r'NONDEFAULTRULE (\S+)', s_)
         if m: rule = m.group(1)
-        t = re.search(r'(?:ROUTED|NEW)\s+(Metal\d)\s+(TAPER\s+)?(.*)', s_)
+        t = re.search(r'\b(?:ROUTED|FIXED|COVER|NEW)\s+(Metal\d)\s+(TAPER\s+)?(.*)', s_)
         if not t or cur is None: continue
         ln, taper, rest = t.group(1), bool(t.group(2)), t.group(3)
         pts = re.findall(r'\(\s*(\S+)\s+(\S+)(?:\s+\S+)?\s*\)', rest); P = []; px = py = None

@@ -204,6 +204,36 @@ if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
             key=(z,int(j),int(i))
             goals.add(key)
             taper_ends[key]=[layers[z],round(u*unit,4),round(v*unit,4)]
+source_escapes={}
+if args.lo_track_end and not starts:
+    for z,b in pins[0]:
+        half=round((.22 if z==2 else .14)/unit)
+        if min(b.width(),b.height())<2*half:continue
+        destinations=[z]
+        if z==2:destinations.append(1)
+        for target_z in destinations:
+            nearby=mask(db.Region(b.enlarged(round(8/unit)))) & free[target_z]
+            for j,i in np.argwhere(nearby):
+                x,y=x0+int(i)*step,y0+int(j)*step
+                u=max(b.left+half,min(x,b.right-half))
+                v=max(b.bottom+half,min(y,b.top-half))
+                if z!=target_z:
+                    pad=db.Region(db.Box(x-450,y-450,x+450,y+450))
+                    if not via_clear[1][j,i] or not (pad.sized(round(.62/unit)) & physical_obs[z]).is_empty():continue
+                for corner in [(u,y),(x,v)]:
+                    line=[(u,v)]
+                    for pt in [corner,(x,y)]:
+                        if pt!=line[-1]:line.append(pt)
+                    if len(line)<2 and z==target_z:continue
+                    narrow=db.Region()
+                    for (ax,ay),(bx,by) in zip(line,line[1:]):
+                        narrow.insert(db.Box(min(ax,bx)-half,min(ay,by)-half,max(ax,bx)+half,max(ay,by)+half))
+                    if not (narrow.sized(round(.62/unit)) & physical_obs[z]).is_empty():continue
+                    key=(target_z,int(j),int(i))
+                    prefix=line[:-1] if z==target_z else line
+                    source_escapes[key]=[[layers[z],round(ax*unit,4),round(ay*unit,4)] for ax,ay in prefix]
+                    starts.add(key)
+                    break
 for idx,b in pin_via.items():
     pt=b.center()
     chosen=(0,(pt.y-y0)//step,(pt.x-x0)//step)
@@ -246,6 +276,15 @@ if starts and goals:
                 d+=(abs(endpoint[1]-last[1])+abs(endpoint[2]-last[2]))*rs[z]/default_width
                 report['taper_steps']=[len(points)-1]
                 points.append(endpoint)
+            if path[0] in source_escapes:
+                prefix=source_escapes[path[0]]
+                points=prefix+points
+                report['taper_steps']=[i for i in range(len(prefix)) if points[i][0]==points[i+1][0]]
+                z=layers.index(prefix[0][0])
+                length=sum(abs(a[1]-b[1])+abs(a[2]-b[2]) for a,b in zip(points[:len(prefix)],points[1:]))
+                report['terminal_taper_um']=round(length,5)
+                d+=length*rs[z]/(.44 if z==2 else .28)
+                if z!=path[0][0]:d+=4.5/4
             report.update(path=points,modeled_ohm=d+len(pin_via)*4.5/4)
             break
         z,j,i=key
@@ -260,10 +299,12 @@ if args.lo_track_end and 'path' in report:
     # Adjacent shield spacing can equal the rule exactly. Check the actual
     # swept polygons rather than adding half a routing grid pitch to that rule.
     wire=[db.Region() for _ in layers]
-    for (la,x,y),(lb,u,v) in zip(points,points[1:]):
+    for idx,((la,x,y),(lb,u,v)) in enumerate(zip(points,points[1:])):
+        if idx in report.get("taper_steps",[]):continue  # checked at actual .62 um terminal clearance above
         for layer in {la,lb}:
             z=layers.index(layer)
             half=widths[z]/2 if la==lb else .45
+            if source_escapes and path[0] in source_escapes and idx==len(source_escapes[path[0]])-1 and la!=lb and layer==la:continue
             rect=[min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half]
             wire[z].insert(db.Box(*(round(t/unit) for t in rect)))
     failed={}

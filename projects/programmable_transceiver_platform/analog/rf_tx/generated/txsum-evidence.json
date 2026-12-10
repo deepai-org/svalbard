@@ -1,31 +1,31 @@
 {
  "block": "txsum",
  "source_hashes": {
-  "txsum.spice": "sha256:e1d9b8f5c87db3c5cea1bdbfc57d4438bc9a7357bffea9bd2b7b4069a0024a26",
-  "circuits.py": "sha256:8a9706fa1e63bb7b34d7a7628d865f68321fb76567886c77d8fb4a873178e96b",
-  "layoutlib.py": "sha256:9fd24006dde1d26c69e9294c21a774ca4c5996bef46a2e11a82e5e2ba81b43d7",
-  "generate.py": "sha256:cc95c9d584bb1e63c126d825421cbe16af35ba33dce053737359070250d1c632",
-  "simulate.py": "sha256:d31b153c3380734f00eb157e4f0b3dfe5acdbcc24810757e72b81f074432e587",
-  "run_benches.py": "sha256:e018f2969f762e225407be830d9031d9eef77202281a4d9f15a75eb9e5ffe582",
-  "evidence.py": "sha256:4a3ba6031b6dea7ef1287a4aac22ce9a8f3f2452d1f67965a4ba7bba811ca890",
+  "txsum.spice": "sha256:35974b3680694421c7268ca0f0058dbeffa762f1c7d6310add681ad23a05466b",
+  "circuits.py": "sha256:4ed513a72687ba9affb5c2553863bd3c404542ca111c2dadc082b69a71f553c5",
+  "layoutlib.py": "sha256:10b7ac687a6cac82e2fa4bb1df9b49014043f38bb6941b0781d6fddd6cf6b5d5",
+  "generate.py": "sha256:fee43e016eefcf0f2e68e5459a0fd1ce480a91db6ca64ecb8bc2eb1c93358b3c",
+  "simulate.py": "sha256:40e60022333cdab945df25cab0595a082821059dfffe66d1f34bfa5ff5ae2b33",
+  "run_benches.py": "sha256:308d68c99883bca4a4dc74a17438c639adace2a3354b7a2aa19841c08af18821",
+  "evidence.py": "sha256:97680364d48a1e7f3ba7420dd7ab5dbe112356ebf8f86745bc74bb23432e40c6",
   "run_rf_tx.sh": "sha256:d95f600df754504173e6ca304efb1732f7a679c7e903ff7592efb8519c682cd8"
  },
  "output_hashes": {
-  "generated/txsum.gds": "sha256:820e0868a324bbc4c25dad006e53f20eed7f2bc898b5d9ba50cd4ce23d6fee90",
-  "generated/txsum.ext.spice": "sha256:be3b73625ecb6df4cbc3af0f0f1c74e7409ae0b452b60f0ddf4c7658a899c8e5"
+  "generated/txsum.gds": "sha256:7f8747d8a54434627517084289b137c5f362ba2531c9d68333ecfc4c359350e5",
+  "generated/txsum.ext.spice": "sha256:f84607a926bb72b7af800d0627526dac3c23c99b48304885550277e197de0820"
  },
- "output_notes": "generated/<block>.gds is the Magic 8.3.678 re-export (analog image); DRC, LVS and extraction ran on the canary image from the same .mag.",
+ "output_notes": "Magic 8.3.678 wrote the flat GDS from the same generated layout used for DRC, LVS, and extraction.",
  "images": {
-  "analog": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
-  "analog_ref": "docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3",
-  "digital": "sha256:b60278092f08c0a42fa93ed640d15d84eec53d7799790962781157ec34ceff43",
-  "digital_ref": "svalbard/librelane-gf180-canary:2026.08"
+  "analog": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
+  "analog_ref": "svalbard/gf180-canary-compat:2026.12",
+  "digital": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
+  "digital_ref": "svalbard/gf180-canary-compat:2026.12"
  },
  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (both images)",
  "area": {
   "width_um": 83.94,
-  "height_um": 49.62,
-  "area_um2": 4165.1,
+  "height_um": 51.42,
+  "area_um2": 4316.2,
   "ceiling_um2": 5600,
   "fits": true
  },
@@ -37,7 +37,7 @@
      "case": "safe_reset_3p3",
      "condition": {},
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.7538,
+     "rail_transient_mean_uA": -0.7605,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -50,7 +50,7 @@
       "temp": 85
      },
      "rail_static_uA": 0.0001,
-     "rail_transient_mean_uA": -0.5088,
+     "rail_transient_mean_uA": -0.5351,
      "bb_dac_source_static_uA": 0.0003,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -63,7 +63,7 @@
       "temp": 0
      },
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.9277,
+     "rail_transient_mean_uA": -0.9091,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -77,7 +77,7 @@
       "corner": "ff"
      },
      "rail_static_uA": 0.0014,
-     "rail_transient_mean_uA": -0.4963,
+     "rail_transient_mean_uA": -0.401,
      "bb_dac_source_static_uA": 0.0035,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -89,7 +89,7 @@
       "vdd": 0.0
      },
      "rail_static_uA": -0.0,
-     "rail_transient_mean_uA": -0.1425,
+     "rail_transient_mean_uA": -0.3194,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -107,7 +107,7 @@
       "sat": 1
      },
      "rail_static_uA": -0.0,
-     "rail_transient_mean_uA": -0.1861,
+     "rail_transient_mean_uA": -0.3591,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -121,7 +121,7 @@
       "bypass": 1
      },
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.1437,
+     "rail_transient_mean_uA": -0.3203,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -136,8 +136,8 @@
       "bypass": 1,
       "gain": 15
      },
-     "rail_static_uA": 728.67,
-     "rail_transient_mean_uA": 722.7688,
+     "rail_static_uA": 599.202,
+     "rail_transient_mean_uA": 594.4243,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -153,7 +153,7 @@
       "ibias": 0.0
      },
      "rail_static_uA": 0.0002,
-     "rail_transient_mean_uA": -0.0746,
+     "rail_transient_mean_uA": -0.1082,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -168,8 +168,8 @@
       "gain": 15,
       "lo_on": false
      },
-     "rail_static_uA": 2014.97,
-     "rail_transient_mean_uA": 2014.9667,
+     "rail_static_uA": 2014.95,
+     "rail_transient_mean_uA": 2014.9485,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -185,8 +185,8 @@
       "mute": 0,
       "gain": 15
      },
-     "rail_static_uA": 1939.86,
-     "rail_transient_mean_uA": 1933.8111,
+     "rail_static_uA": 1939.84,
+     "rail_transient_mean_uA": 1934.7952,
      "bb_dac_source_static_uA": 0.0001,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -199,9 +199,9 @@
       "pad_drive": 3.3
      },
      "rail_static_uA": -0.0001,
-     "rail_transient_mean_uA": -1.209,
+     "rail_transient_mean_uA": -1.346,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": 4.1237,
+     "pad_source_current_mA": 4.1235,
      "criterion": "out of contract: DC-driven RF_TX (board must DC-block RF_TX)",
      "pass": null
     },
@@ -211,9 +211,9 @@
       "pad_drive": 3.3
      },
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.7553,
+     "rail_transient_mean_uA": -0.7613,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": 0.0004,
+     "pad_source_current_mA": 0.0003,
      "criterion": "out of contract: DC-driven RF_TX (board must DC-block RF_TX)",
      "pass": null
     },
@@ -223,9 +223,9 @@
       "pad_drive": 0.0
      },
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.759,
+     "rail_transient_mean_uA": -0.7635,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": 0.0001,
+     "pad_source_current_mA": 0.0,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
      "pass": true
     },
@@ -235,8 +235,8 @@
       "vdd": 0.0,
       "pad_drive": 0.0
      },
-     "rail_static_uA": -0.0,
-     "rail_transient_mean_uA": -0.1438,
+     "rail_static_uA": 0.0,
+     "rail_transient_mean_uA": -0.3203,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": 0.0004,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -251,10 +251,10 @@
       "mute": 0,
       "gain": 15
      },
-     "rail_static_uA": 2014.97,
-     "rail_transient_mean_uA": 2008.032,
+     "rail_static_uA": 2014.95,
+     "rail_transient_mean_uA": 2009.347,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": -0.9308,
+     "pad_source_current_mA": -0.9352,
      "criterion": "informational (block enabled)",
      "pass": null
     },
@@ -266,10 +266,10 @@
       "en": 1,
       "bypass": 1
      },
-     "rail_static_uA": 4165.55,
-     "rail_transient_mean_uA": 4159.9774,
+     "rail_static_uA": 3573.78,
+     "rail_transient_mean_uA": 3569.2014,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": -2.1533,
+     "pad_source_current_mA": -1.5621,
      "criterion": "informational (block enabled)",
      "pass": null
     },
@@ -279,8 +279,8 @@
       "kind": "ramp",
       "en_level": 0.0
      },
-     "family_rail_current_uA_at_3p63V": 7.726,
-     "peak_uA": 504.143,
+     "family_rail_current_uA_at_3p63V": 8.007,
+     "peak_uA": 595.869,
      "criterion": "<= 10.0 uA",
      "pass": true
     },
@@ -290,8 +290,8 @@
       "kind": "ramp",
       "en_level": 3.3
      },
-     "family_rail_current_uA_at_3p63V": 20396.881,
-     "peak_uA": 22863.635,
+     "family_rail_current_uA_at_3p63V": 20853.744,
+     "peak_uA": 23092.227,
      "criterion": "informational (enabled)",
      "pass": null
     }
@@ -301,20 +301,20 @@
   "clean": {
    "state": "pass",
    "drc": {
-    "tool": "magic 8.3.623 gf180mcuD deck",
+    "tool": "magic 8.3.678 gf180mcuD deck",
     "errors": 0,
     "report": "generated/txsum-drc.txt"
    },
    "lvs": {
-    "tool": "netgen 1.5.316 gf180mcuD_setup.tcl",
+    "tool": "netgen 1.5.323 gf180mcuD_setup.tcl",
     "result": "Final result: Circuits match uniquely.",
     "report": "generated/txsum-lvs.txt",
-    "name_equivalent": null
+    "name_equivalent": true
    },
    "gds_export": {
     "rule": "spec/block-deliverables.md GDS export rule",
     "tool": "magic 8.3.678 (analog image), cif ostyle gdsii",
-    "image_id": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+    "image_id": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
     "marker_shapes": {
      "HRES 62/0": 2,
      "RES_MK 110/5": 10
@@ -324,17 +324,30 @@
     "report": "generated/txsum-gds-export.json"
    },
    "klayout_drc": {
-    "tool": "KLayout GF180 deck via sak-drc.sh -k (analog image)",
-    "violations": 0,
-    "by_rule": {},
-    "report": "generated/txsum-klayout-drc.lyrdb"
+    "tool": "KLayout 0.30.9",
+    "deck": "gf180mcu.drc (precheck decks: main=all,-antenna,-density,-cup; antenna=antenna)",
+    "decks": {
+     "main": {
+      "total": 0,
+      "rules": {},
+      "error": null
+     },
+     "antenna": {
+      "total": 0,
+      "rules": {},
+      "error": null
+     }
+    },
+    "report": "generated/txsum-kldrc.json",
+    "precheck_version": "1.8.3",
+    "pdk": "18519922"
    },
    "extracted_nominal": {
     "bench": "extracted pt_txsum, ideal I/Q differential current inputs (0.5 mA DC each, 0.1 mA quadrature RF at 2.44 GHz), 150 fF load",
-    "out_fund_mVpk_diff": 62.331,
-    "transimpedance_ohm": 220.37,
-    "input_impedance_ohm_at_2p44GHz": 262.4,
-    "out_dc_V": 2.8365,
+    "out_fund_mVpk_diff": 69.532,
+    "transimpedance_ohm": 245.83,
+    "input_impedance_ohm_at_2p44GHz": 287.52,
+    "out_dc_V": 2.677,
     "source": "generated/rf_tx-sim-ext.json"
    }
   },
@@ -344,7 +357,7 @@
     {
      "port": "atb_cm",
      "node": "summing-node common mode",
-     "on_V": 2.8365,
+     "on_V": 2.677,
      "off_V": 0.0
     }
    ],
@@ -368,37 +381,41 @@
      "route": "rf_tx_low_power_external_pa",
      "this_block": "txsum stays enabled and drives RF_TX through the rfdriver bypass",
      "evidence": {
-      "pad_fund_mVpk_diff": 3.8,
-      "pad_dBm_50ohm": -38.4,
-      "sum_fund_mVpk_diff": 58.918,
-      "mixi_drain_fund_mVpk_diff": 64.967,
+      "pad_fund_mVpk_diff": 2.479,
+      "pad_dBm_50ohm": -42.11,
+      "sum_fund_mVpk_diff": 40.901,
+      "mixi_drain_fund_mVpk_diff": 44.601,
       "supply_mA": {
        "txmix_i": -0.0001,
-       "txmix_q": 0.0002,
-       "txsum": 0.7258,
-       "rfdriver": 1.2829
+       "txmix_q": 0.0001,
+       "txsum": 0.5967,
+       "rfdriver": 1.4083
       },
       "atb_V": {
-       "rfdriver.atb_bias": 0.9472,
+       "rfdriver.atb_bias": 0.9473,
        "rfdriver.atb_pre": 3.3,
-       "rfdriver.atb_cm": 3.2987,
-       "txsum.atb_cm": 3.132,
+       "rfdriver.atb_cm": 3.2986,
+       "txsum.atb_cm": 3.1141,
        "txmix_i.atb_bias": 0.9397,
-       "txmix_i.atb_tail": 0.7909
+       "txmix_i.atb_tail": 0.8069
       },
-      "pad_cm_V": 3.2987,
-      "sum_cm_V": 3.1301
+      "pad_cm_V": 3.2986,
+      "sum_cm_V": 3.1109
      }
     }
    ],
    "bypass_loading_fF": null
   }
  },
+ "measurement_hashes": {
+  "generated/rf_tx-sim-ext.json": "sha256:a8468986f9fa725ab3a721ae3d42690609d069d253962dd1c199d9eb19ea6499",
+  "generated/rf_tx-sim-sch.json": "sha256:a73661d711ba9f1de62a121494722bd96999a983e4b80d512878e1a2ce66ae72"
+ },
  "performance_vs_target": [
   {
    "metric": "transimpedance at 2.44 GHz",
    "target": 1000,
-   "achieved": 220.37,
+   "achieved": 245.83,
    "unit": "ohm",
    "condition": "tt/27C/3.3V extracted, 150 fF load",
    "source": "generated/rf_tx-sim-ext.json",
@@ -407,7 +424,7 @@
   {
    "metric": "input impedance at 2.44 GHz",
    "target": 100,
-   "achieved": 262.4,
+   "achieved": 287.52,
    "unit": "ohm",
    "condition": "tt/27C/3.3V extracted",
    "source": "generated/rf_tx-sim-ext.json",
@@ -418,7 +435,7 @@
    "target": 0.0,
    "achieved": 0.0,
    "unit": "mA",
-   "condition": "passive load; family rail draw 2.009 mA = both mixer tails",
+   "condition": "passive load; family rail draw 2.014 mA = both mixer tails",
    "source": "generated/rf_tx-sim-ext.json",
    "note": ""
   },
@@ -430,73 +447,73 @@
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 84.299
+     "value": 62.044
     },
     {
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 84.496
+     "value": 62.465
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 84.266
+     "value": 62.056
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 84.473
+     "value": 62.494
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 76.535
+     "value": 53.882
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 76.672
+     "value": 54.266
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 76.491
+     "value": 53.849
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 76.649
+     "value": 54.247
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 93.122
+     "value": 71.913
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 93.398
+     "value": 72.401
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 92.897
+     "value": 71.936
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 93.182
+     "value": 72.449
     }
    ],
    "unit": "mVpk diff",
@@ -507,7 +524,7 @@
   {
    "metric": "schematic (no wiring parasitics) chain output for reference",
    "target": null,
-   "achieved": 4.01,
+   "achieved": 2.4,
    "unit": "dBm",
    "condition": "same bench, source netlists",
    "source": "generated/rf_tx-sim-sch.json",

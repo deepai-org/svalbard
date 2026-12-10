@@ -90,12 +90,16 @@ def build():
         cases, safe_ok = safety_cases(ext, rail)
         gx_path = GEN / f'{block}-gds-export.json'
         gx = json.loads(gx_path.read_text()) if gx_path.exists() else {}
-        clean_ok = lay['drc_errors'] == 0 and lay['lvs_unique_match'] and bool(gx.get('pass'))   # non-unique LVS is not clean (coordinator)
+        kl_report = GEN / f'{block}-kldrc.json'
+        kl = json.loads(kl_report.read_text())
+        if kl['gds_sha256'] != sha(GEN / f'{block}.gds').removeprefix('sha256:'):
+            raise ValueError(f'{block}: KLayout report covers a different GDS')
+        clean_ok = kl['clean'] and lay['drc_errors'] == 0 and lay['lvs_unique_match'] and bool(gx.get('pass'))   # non-unique LVS is not clean (coordinator)
         ev = dict(block=block,
                   source_hashes={f'{block}.spice': sha(HERE / f'{block}.spice'), **common_hashes},
                   output_hashes={f'generated/{block}.gds': sha(GEN / f'{block}.gds'),
                                  f'generated/{block}.ext.spice': sha(GEN / f'{block}.ext.spice')},
-                  output_notes='generated/<block>.gds is the Magic 8.3.678 re-export (analog image); DRC, LVS and extraction '
+                  output_notes=gx.get('export_note') or 'generated/<block>.gds is the Magic 8.3.678 re-export (analog image); DRC, LVS and extraction '
                                'ran on the canary image from the same .mag.',
                   images=dict(analog=ext['analog_image_id'], analog_ref=ext['analog_image_ref'] if 'analog_image_ref' in ext else ext['analog_image'],
                               digital=lay['image_id'], digital_ref=lay['image']),
@@ -111,19 +115,26 @@ def build():
                                'Board contract: RF_TX must be DC-blocked; a DC-coupled source above ~0.5 V on RF_TX with the '
                                'island rail at 0 V forward-biases the rfdriver PMOS drain junctions (recorded as out-of-contract case).')
         t['clean'] = dict(state='pass' if clean_ok else 'fail',
-                          drc=dict(tool='magic 8.3.623 gf180mcuD deck', errors=lay['drc_errors'], report=f'generated/{block}-drc.txt'),
-                          lvs=dict(tool='netgen 1.5.316 gf180mcuD_setup.tcl', result=lay['lvs_final'], report=f'generated/{block}-lvs.txt',
+                          drc=dict(tool=f"magic {gx['magic_version'] if gx.get('netgen_version') else '8.3.623'} gf180mcuD deck", errors=lay['drc_errors'], report=f'generated/{block}-drc.txt'),
+                          lvs=dict(tool=f"netgen {gx.get('netgen_version', '1.5.316')} gf180mcuD_setup.tcl", result=lay['lvs_final'], report=f'generated/{block}-lvs.txt',
                                    name_equivalent=lay.get('lvs_name_equivalent')),
                           gds_export=dict(rule='spec/block-deliverables.md GDS export rule', tool=f"magic {gx.get('magic_version')} "
                                           '(analog image), cif ostyle gdsii', image_id=gx.get('image_id'),
                                           marker_shapes=gx.get('marker_shapes'),
                                           ppolyf_u_1k_in_netlist=gx.get('ppolyf_u_1k_resistors_in_netlist'),
                                           hres_present_where_required=gx.get('hres_ok'), report=f'generated/{block}-gds-export.json'),
-                          klayout_drc=dict(tool='KLayout GF180 deck via sak-drc.sh -k (analog image)',
-                                           violations=(gx.get('klayout_drc') or {}).get('violations'),
-                                           by_rule=(gx.get('klayout_drc') or {}).get('by_rule'),
-                                           report=f'generated/{block}-klayout-drc.lyrdb'),
+                          klayout_drc=dict(tool=kl['klayout'], deck=kl['deck'], decks=kl['decks'],
+                                           report=f'generated/{kl_report.name}'),
                           extracted_nominal={})
+        if gx.get('precheck_version'):
+            t['clean']['klayout_drc'].update(precheck_version=gx['precheck_version'], pdk=gx['pdk_precheck'])
+        ev['measurement_hashes'] = {src:sha(GEN / 'rf_tx-sim-ext.json')}
+        if block == 'rfdriver':
+            ev['output_notes'] = ('The embedded RF driver includes the LVPWELL update on layer 204/0. The '
+                                  'capacitance-only block benches use the earlier extracted netlist. The carrier '
+                                  'bench uses the processed RC extraction of the embedded driver GDS.')
+        if sch:
+            ev['measurement_hashes']['generated/rf_tx-sim-sch.json'] = sha(GEN / 'rf_tx-sim-sch.json')
         t['observable'] = dict(state='open', atb_taps=[], status_bits=[], clock_obs=[],
                                notes='ATB taps are exposed as atb_* ports behind ~20 kohm on-block isolation resistors; '
                                      'atb_tap cells, test-bus mux codes and register fields are assigned at integration '

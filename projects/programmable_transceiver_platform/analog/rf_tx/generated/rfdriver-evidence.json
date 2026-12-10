@@ -1,33 +1,33 @@
 {
  "block": "rfdriver",
  "source_hashes": {
-  "rfdriver.spice": "sha256:3103c4685f6d9847cf14d676f4471b6019ae44c08cdb4b54ee925d2b2027e089",
-  "circuits.py": "sha256:8a9706fa1e63bb7b34d7a7628d865f68321fb76567886c77d8fb4a873178e96b",
-  "layoutlib.py": "sha256:9fd24006dde1d26c69e9294c21a774ca4c5996bef46a2e11a82e5e2ba81b43d7",
-  "generate.py": "sha256:cc95c9d584bb1e63c126d825421cbe16af35ba33dce053737359070250d1c632",
-  "simulate.py": "sha256:d31b153c3380734f00eb157e4f0b3dfe5acdbcc24810757e72b81f074432e587",
-  "run_benches.py": "sha256:e018f2969f762e225407be830d9031d9eef77202281a4d9f15a75eb9e5ffe582",
-  "evidence.py": "sha256:4a3ba6031b6dea7ef1287a4aac22ce9a8f3f2452d1f67965a4ba7bba811ca890",
+  "rfdriver.spice": "sha256:c8d8071368c4968e273c1979f5c330d589fce23c5306031861dc9d0f178d58b5",
+  "circuits.py": "sha256:4ed513a72687ba9affb5c2553863bd3c404542ca111c2dadc082b69a71f553c5",
+  "layoutlib.py": "sha256:10b7ac687a6cac82e2fa4bb1df9b49014043f38bb6941b0781d6fddd6cf6b5d5",
+  "generate.py": "sha256:fee43e016eefcf0f2e68e5459a0fd1ce480a91db6ca64ecb8bc2eb1c93358b3c",
+  "simulate.py": "sha256:40e60022333cdab945df25cab0595a082821059dfffe66d1f34bfa5ff5ae2b33",
+  "run_benches.py": "sha256:308d68c99883bca4a4dc74a17438c639adace2a3354b7a2aa19841c08af18821",
+  "evidence.py": "sha256:97680364d48a1e7f3ba7420dd7ab5dbe112356ebf8f86745bc74bb23432e40c6",
   "run_rf_tx.sh": "sha256:d95f600df754504173e6ca304efb1732f7a679c7e903ff7592efb8519c682cd8"
  },
  "output_hashes": {
-  "generated/rfdriver.gds": "sha256:b5b4f46177788c8e0c9ad0247d0004e8b9cb204d17d11ca06228ad1301f4ca25",
-  "generated/rfdriver.ext.spice": "sha256:6ca789116f08afb2f8eb10a64c8664b999b03ec3a1e056bf10d821f6f34590c0"
+  "generated/rfdriver.gds": "sha256:dbdd420522d2e41c9d955b99685f841790de431597bcf3ec928d23cdfa579963",
+  "generated/rfdriver.ext.spice": "sha256:e6cd503f81c7adf43a3b62cc82a89965d47e6e3c00705f53fbedbb522c86397b"
  },
- "output_notes": "generated/<block>.gds is the Magic 8.3.678 re-export (analog image); DRC, LVS and extraction ran on the canary image from the same .mag.",
+ "output_notes": "The embedded RF driver includes the LVPWELL update on layer 204/0. The capacitance-only block benches use the earlier extracted netlist. The carrier bench uses the processed RC extraction of the embedded driver GDS.",
  "images": {
-  "analog": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
-  "analog_ref": "docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3",
-  "digital": "sha256:b60278092f08c0a42fa93ed640d15d84eec53d7799790962781157ec34ceff43",
-  "digital_ref": "svalbard/librelane-gf180-canary:2026.08"
+  "analog": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
+  "analog_ref": "svalbard/gf180-canary-compat:2026.12",
+  "digital": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305",
+  "digital_ref": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305"
  },
  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (both images)",
  "area": {
-  "width_um": 479.98,
-  "height_um": 203.36,
-  "area_um2": 97608.7,
+  "width_um": 565.8,
+  "height_um": 249.16,
+  "area_um2": 140974.7,
   "ceiling_um2": 98100,
-  "fits": true
+  "fits": false
  },
  "tests": {
   "safe": {
@@ -37,7 +37,7 @@
      "case": "safe_reset_3p3",
      "condition": {},
      "rail_static_uA": 0.001,
-     "rail_transient_mean_uA": -0.5641,
+     "rail_transient_mean_uA": -3.7801,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -50,7 +50,7 @@
       "temp": 85
      },
      "rail_static_uA": 0.003,
-     "rail_transient_mean_uA": -0.3768,
+     "rail_transient_mean_uA": -2.9315,
      "bb_dac_source_static_uA": 0.0003,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -62,8 +62,8 @@
       "vdd": 3.63,
       "temp": 0
      },
-     "rail_static_uA": 0.0014,
-     "rail_transient_mean_uA": -0.6688,
+     "rail_static_uA": 0.0013,
+     "rail_transient_mean_uA": -4.2209,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -77,7 +77,7 @@
       "corner": "ff"
      },
      "rail_static_uA": 0.0256,
-     "rail_transient_mean_uA": -0.1653,
+     "rail_transient_mean_uA": -2.0617,
      "bb_dac_source_static_uA": 0.0035,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -89,7 +89,7 @@
       "vdd": 0.0
      },
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.5399,
+     "rail_transient_mean_uA": -3.8146,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -107,7 +107,7 @@
       "sat": 1
      },
      "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -0.5382,
+     "rail_transient_mean_uA": -3.8133,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -121,7 +121,7 @@
       "bypass": 1
      },
      "rail_static_uA": -0.0,
-     "rail_transient_mean_uA": -0.5679,
+     "rail_transient_mean_uA": -3.8458,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -136,8 +136,8 @@
       "bypass": 1,
       "gain": 15
      },
-     "rail_static_uA": 0.0,
-     "rail_transient_mean_uA": -5.0856,
+     "rail_static_uA": -0.0,
+     "rail_transient_mean_uA": -13.6373,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -153,7 +153,7 @@
       "ibias": 0.0
      },
      "rail_static_uA": 0.0009,
-     "rail_transient_mean_uA": -0.2813,
+     "rail_transient_mean_uA": -0.9349,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -168,8 +168,8 @@
       "gain": 15,
       "lo_on": false
      },
-     "rail_static_uA": 22848.1,
-     "rail_transient_mean_uA": 22848.0629,
+     "rail_static_uA": 22856.1,
+     "rail_transient_mean_uA": 22856.1458,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -185,8 +185,8 @@
       "mute": 0,
       "gain": 15
      },
-     "rail_static_uA": 22241.2,
-     "rail_transient_mean_uA": 22224.6666,
+     "rail_static_uA": 22252.3,
+     "rail_transient_mean_uA": 22241.7796,
      "bb_dac_source_static_uA": 0.0001,
      "pad_source_current_mA": null,
      "criterion": "informational (block enabled)",
@@ -199,9 +199,9 @@
       "pad_drive": 3.3
      },
      "rail_static_uA": -3509.252,
-     "rail_transient_mean_uA": -3510.5149,
+     "rail_transient_mean_uA": -3515.759,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": 4.1237,
+     "pad_source_current_mA": 4.1235,
      "criterion": "out of contract: DC-driven RF_TX (board must DC-block RF_TX)",
      "pass": null
     },
@@ -211,9 +211,9 @@
       "pad_drive": 3.3
      },
      "rail_static_uA": 0.001,
-     "rail_transient_mean_uA": -0.6161,
+     "rail_transient_mean_uA": -3.8582,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": 0.0004,
+     "pad_source_current_mA": 0.0003,
      "criterion": "out of contract: DC-driven RF_TX (board must DC-block RF_TX)",
      "pass": null
     },
@@ -223,9 +223,9 @@
       "pad_drive": 0.0
      },
      "rail_static_uA": 0.0013,
-     "rail_transient_mean_uA": -0.6164,
+     "rail_transient_mean_uA": -3.892,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": 0.0001,
+     "pad_source_current_mA": 0.0,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
      "pass": true
     },
@@ -235,8 +235,8 @@
       "vdd": 0.0,
       "pad_drive": 0.0
      },
-     "rail_static_uA": -0.0,
-     "rail_transient_mean_uA": -0.5819,
+     "rail_static_uA": 0.0,
+     "rail_transient_mean_uA": -3.8817,
      "bb_dac_source_static_uA": 0.0,
      "pad_source_current_mA": 0.0004,
      "criterion": "|static| <= 1.0 uA, |transient mean| <= 10.0 uA, pad peer current < 1 mA",
@@ -251,10 +251,10 @@
       "mute": 0,
       "gain": 15
      },
-     "rail_static_uA": 26979.1,
-     "rail_transient_mean_uA": 26954.2812,
+     "rail_static_uA": 26987.1,
+     "rail_transient_mean_uA": 26952.498,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": -0.9308,
+     "pad_source_current_mA": -0.9352,
      "criterion": "informational (block enabled)",
      "pass": null
     },
@@ -267,9 +267,9 @@
       "bypass": 1
      },
      "rail_static_uA": 0.0011,
-     "rail_transient_mean_uA": -6.033,
+     "rail_transient_mean_uA": -14.9183,
      "bb_dac_source_static_uA": 0.0,
-     "pad_source_current_mA": -2.1533,
+     "pad_source_current_mA": -1.5621,
      "criterion": "informational (block enabled)",
      "pass": null
     },
@@ -279,8 +279,8 @@
       "kind": "ramp",
       "en_level": 0.0
      },
-     "family_rail_current_uA_at_3p63V": 7.726,
-     "peak_uA": 504.143,
+     "family_rail_current_uA_at_3p63V": 8.007,
+     "peak_uA": 595.869,
      "criterion": "<= 10.0 uA",
      "pass": true
     },
@@ -290,8 +290,8 @@
       "kind": "ramp",
       "en_level": 3.3
      },
-     "family_rail_current_uA_at_3p63V": 20396.881,
-     "peak_uA": 22863.635,
+     "family_rail_current_uA_at_3p63V": 20853.744,
+     "peak_uA": 23092.227,
      "criterion": "informational (enabled)",
      "pass": null
     }
@@ -324,27 +324,38 @@
     "report": "generated/rfdriver-gds-export.json"
    },
    "klayout_drc": {
-    "tool": "KLayout GF180 deck via sak-drc.sh -k (analog image)",
-    "violations": 0,
-    "by_rule": {},
-    "report": "generated/rfdriver-klayout-drc.lyrdb"
+    "tool": "[INFO] Final PATH variable: /tmp/.local/bin:/foss/tools/bin:/foss/tools/sak:/usr/local/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/foss/tools/kactus2:/foss/tools/klayout:/foss/tools/osic-multitool",
+    "deck": "gf180mcu.drc (precheck decks: main=all,-antenna,-density,-cup; antenna=antenna)",
+    "decks": {
+     "main": {
+      "total": 0,
+      "rules": {},
+      "error": null
+     },
+     "antenna": {
+      "total": 0,
+      "rules": {},
+      "error": null
+     }
+    },
+    "report": "generated/rfdriver-kldrc.json"
    },
    "extracted_nominal": {
     "bench": "extracted pt_rfdriver, ideal 2.44 GHz differential input at 2.82 V CM, pad 2 ohm + 1 pF per leg, 50 ohm differential load",
-    "small_signal_voltage_gain": 5.6947,
-    "pad_dBm_at_0p3V_in": 7.1,
-    "pad_dBm_at_0p6V_in": 7.29,
-    "supply_mA": 59.8977,
-    "chain_pad_dBm_0p3V_DC_I": 0.74,
-    "chain_ssb_wanted_dBm": 1.11,
+    "small_signal_voltage_gain": 5.6295,
+    "pad_dBm_at_0p3V_in": 6.69,
+    "pad_dBm_at_0p6V_in": 6.85,
+    "supply_mA": 60.426,
+    "chain_pad_dBm_0p3V_DC_I": -4.7,
+    "chain_ssb_wanted_dBm": -4.33,
     "source": "generated/rf_tx-sim-ext.json",
-    "board_matched_linear_dBm_0p3V": 5.14,
-    "board_matched_saturated_dBm_1p0V": 9.52,
-    "board_matched_ssb_linear_dBm": 5.55,
-    "board_matched_ssb_saturated_dBm": 9.95,
+    "board_matched_linear_dBm_0p3V": -0.26,
+    "board_matched_saturated_dBm_1p0V": 9.22,
+    "board_matched_ssb_linear_dBm": 0.38,
+    "board_matched_ssb_saturated_dBm": 9.59,
     "board_match": {
-     "r_out_diff_ohm": 820.5,
-     "choke_l_per_leg_H": 2.2337976401895564e-09,
+     "r_out_diff_ohm": 710.7,
+     "choke_l_per_leg_H": 2.0701225550385195e-09,
      "balun_ratio_ohm": 200.0,
      "balun_loss_db": 1.0,
      "inductor_q": 30.0,
@@ -358,19 +369,19 @@
     {
      "port": "atb_bias",
      "node": "bias line vb",
-     "on_V": 0.9517,
-     "off_V": 0.0
+     "on_V": 0.954,
+     "off_V": -0.0
     },
     {
      "port": "atb_pre",
      "node": "pre-amplifier 2 output common mode",
-     "on_V": 2.6234,
+     "on_V": 2.6199,
      "off_V": 3.3
     },
     {
      "port": "atb_cm",
      "node": "RF_TX pad common mode",
-     "on_V": 3.2757,
+     "on_V": 3.2697,
      "off_V": 3.3
     }
    ],
@@ -379,7 +390,7 @@
    "notes": "ATB taps are exposed as atb_* ports behind ~20 kohm on-block isolation resistors; atb_tap cells, test-bus mux codes and register fields are assigned at integration (analog/island_support, register map), so the test stays open."
   },
   "fallback": {
-   "state": "pass",
+   "state": "fail",
    "criterion": "bypass=1: chain and board-matched pad power > -40 dBm at 0.3 V baseband, rfdriver supply < 5 mA",
    "routes": [
     {
@@ -387,211 +398,215 @@
      "control": "bypass=1 (debug.rf_tx_bypass): header, pre-amplifiers and all output tails off; PMOS switches connect summed_rf to RF_TX",
      "evidence": {
       "chain_bypass": {
-       "pad_fund_mVpk_diff": 3.8,
-       "pad_dBm_50ohm": -38.4,
-       "sum_fund_mVpk_diff": 58.918,
-       "mixi_drain_fund_mVpk_diff": 64.967,
+       "pad_fund_mVpk_diff": 2.479,
+       "pad_dBm_50ohm": -42.11,
+       "sum_fund_mVpk_diff": 40.901,
+       "mixi_drain_fund_mVpk_diff": 44.601,
        "supply_mA": {
         "txmix_i": -0.0001,
-        "txmix_q": 0.0002,
-        "txsum": 0.7258,
-        "rfdriver": 1.2829
+        "txmix_q": 0.0001,
+        "txsum": 0.5967,
+        "rfdriver": 1.4083
        },
        "atb_V": {
-        "rfdriver.atb_bias": 0.9472,
+        "rfdriver.atb_bias": 0.9473,
         "rfdriver.atb_pre": 3.3,
-        "rfdriver.atb_cm": 3.2987,
-        "txsum.atb_cm": 3.132,
+        "rfdriver.atb_cm": 3.2986,
+        "txsum.atb_cm": 3.1141,
         "txmix_i.atb_bias": 0.9397,
-        "txmix_i.atb_tail": 0.7909
+        "txmix_i.atb_tail": 0.8069
        },
-       "pad_cm_V": 3.2987,
-       "sum_cm_V": 3.1301
+       "pad_cm_V": 3.2986,
+       "sum_cm_V": 3.1109
       },
       "chain_bypass_large": {
-       "pad_fund_mVpk_diff": 8.049,
-       "pad_dBm_50ohm": -31.88,
-       "sum_fund_mVpk_diff": 124.7,
-       "mixi_drain_fund_mVpk_diff": 137.433,
+       "pad_fund_mVpk_diff": 5.742,
+       "pad_dBm_50ohm": -34.82,
+       "sum_fund_mVpk_diff": 94.403,
+       "mixi_drain_fund_mVpk_diff": 102.871,
        "supply_mA": {
         "txmix_i": -0.0003,
         "txmix_q": 0.0002,
-        "txsum": 0.7275,
-        "rfdriver": 1.2825
+        "txsum": 0.5974,
+        "rfdriver": 1.408
        },
        "atb_V": {
-        "rfdriver.atb_bias": 0.9472,
+        "rfdriver.atb_bias": 0.9473,
         "rfdriver.atb_pre": 3.3,
-        "rfdriver.atb_cm": 3.2987,
-        "txsum.atb_cm": 3.1316,
+        "rfdriver.atb_cm": 3.2986,
+        "txsum.atb_cm": 3.114,
         "txmix_i.atb_bias": 0.9397,
-        "txmix_i.atb_tail": 0.9132
+        "txmix_i.atb_tail": 0.9384
        },
-       "pad_cm_V": 3.2987,
-       "sum_cm_V": 3.1314
+       "pad_cm_V": 3.2986,
+       "sum_cm_V": 3.1117
       },
       "standalone_bypass": {
        "input_mVpk_diff": 299.975,
-       "pad_fund_mVpk_diff": 15.656,
-       "pad_dBm_50ohm": -26.11,
-       "voltage_gain": 0.0522,
-       "supply_mA": 3.3215,
-       "atb_bias_V": 0.9471,
+       "pad_fund_mVpk_diff": 14.939,
+       "pad_dBm_50ohm": -26.51,
+       "voltage_gain": 0.0498,
+       "supply_mA": 3.3214,
+       "atb_bias_V": 0.9473,
        "atb_pre_V": 3.3,
        "atb_cm_V": 3.2967
       },
       "board_matched_bypass": {
-       "pad_fund_mVpk_diff": 5.529,
-       "pad_dBm_50ohm": -35.15,
-       "sum_fund_mVpk_diff": 59.936,
-       "mixi_drain_fund_mVpk_diff": 65.662,
+       "pad_fund_mVpk_diff": 3.604,
+       "pad_dBm_50ohm": -38.86,
+       "sum_fund_mVpk_diff": 41.293,
+       "mixi_drain_fund_mVpk_diff": 44.769,
        "supply_mA": {
         "txmix_i": -0.0001,
-        "txmix_q": 0.0002,
-        "txsum": 0.728,
-        "rfdriver": 1.2813
+        "txmix_q": 0.0001,
+        "txsum": 0.5985,
+        "rfdriver": 1.4066
        },
        "atb_V": {
-        "rfdriver.atb_bias": 0.9472,
+        "rfdriver.atb_bias": 0.9473,
         "rfdriver.atb_pre": 3.3,
-        "rfdriver.atb_cm": 3.298,
-        "txsum.atb_cm": 3.1315,
+        "rfdriver.atb_cm": 3.2978,
+        "txsum.atb_cm": 3.1136,
         "txmix_i.atb_bias": 0.9397,
-        "txmix_i.atb_tail": 0.7909
+        "txmix_i.atb_tail": 0.8069
        },
-       "pad_cm_V": 3.2979,
-       "sum_cm_V": 3.1295
+       "pad_cm_V": 3.2978,
+       "sum_cm_V": 3.1103
       },
       "board_matched_bypass_saturated": {
-       "pad_fund_mVpk_diff": 12.722,
+       "pad_fund_mVpk_diff": 12.727,
        "pad_dBm_50ohm": -27.91,
-       "sum_fund_mVpk_diff": 137.86,
-       "mixi_drain_fund_mVpk_diff": 150.912,
+       "sum_fund_mVpk_diff": 144.56,
+       "mixi_drain_fund_mVpk_diff": 156.513,
        "supply_mA": {
-        "txmix_i": -0.0003,
+        "txmix_i": -0.0004,
         "txmix_q": 0.0002,
-        "txsum": 0.7322,
-        "rfdriver": 1.2847
+        "txsum": 0.6025,
+        "rfdriver": 1.4114
        },
        "atb_V": {
-        "rfdriver.atb_bias": 0.9472,
+        "rfdriver.atb_bias": 0.9474,
         "rfdriver.atb_pre": 3.3,
-        "rfdriver.atb_cm": 3.298,
-        "txsum.atb_cm": 3.1305,
+        "rfdriver.atb_cm": 3.2978,
+        "txsum.atb_cm": 3.1124,
         "txmix_i.atb_bias": 0.9396,
-        "txmix_i.atb_tail": 1.0332
+        "txmix_i.atb_tail": 1.0333
        },
-       "pad_cm_V": 3.298,
-       "sum_cm_V": 3.1328
+       "pad_cm_V": 3.2978,
+       "sum_cm_V": 3.1146
       },
-      "rfdriver_supply_in_bypass_mA": 1.2829
+      "rfdriver_supply_in_bypass_mA": 1.4083
      },
-     "note": "Function shown at low power (-38.4 dBm at 0.3 V baseband); an external PA needs ~38 dB gain to reach 0 dBm."
+     "note": "Function shown at low power (-42.1 dBm at 0.3 V baseband); an external PA needs ~42 dB gain to reach 0 dBm."
     }
    ],
-   "bypass_loading_fF": 127.04,
-   "notes": "bypass_loading_fF = total rfdriver input capacitance on summed_rf with the driver off and bypass open (includes the off bypass PMOS); 153.5 fF with the driver on."
+   "bypass_loading_fF": 134.64,
+   "notes": "bypass_loading_fF = total rfdriver input capacitance on summed_rf with the driver off and bypass open (includes the off bypass PMOS); 162.2 fF with the driver on."
   },
   "stable": {
-   "state": "pass",
+   "state": "fail",
    "criterion": "min Re(Ydiff) > 0 over 10 MHz-20 GHz (ss/tt/ff, input source 0 and 262 ohm per leg); kick ringing decays >= 10x between 30-35 ns and 45-50 ns (ss/tt/ff, 22/100 nH Q20 feed chokes, matched 2 dB balun and pad-side open)",
    "admittance": {
     "stab_y_ss_rs0": {
-     "min_re_y_mS": 0.3493,
+     "min_re_y_mS": 0.3491,
      "at_MHz": 10.0
     },
     "stab_y_ss_rs262": {
-     "min_re_y_mS": 0.3516,
-     "at_MHz": 10.0
+     "min_re_y_mS": -0.4758,
+     "at_MHz": 631.8
     },
     "stab_y_tt_rs0": {
-     "min_re_y_mS": 0.4246,
+     "min_re_y_mS": 0.4243,
      "at_MHz": 10.0
     },
     "stab_y_tt_rs262": {
-     "min_re_y_mS": 0.4265,
-     "at_MHz": 10.0
+     "min_re_y_mS": -0.4798,
+     "at_MHz": 795.4
     },
     "stab_y_ff_rs0": {
-     "min_re_y_mS": 0.5319,
+     "min_re_y_mS": 0.5316,
      "at_MHz": 10.0
     },
     "stab_y_ff_rs262": {
-     "min_re_y_mS": 0.5332,
-     "at_MHz": 10.0
+     "min_re_y_mS": -0.3232,
+     "at_MHz": 945.4
     }
    },
    "kick": {
     "stab_kick_ss_match_22n": {
-     "kick_V": 2.00821,
-     "late_V": 0.00043,
-     "decay_x": 4620.2
+     "kick_V": 1.95879,
+     "late_V": 0.00056,
+     "decay_x": 3491.4
     },
     "stab_kick_ss_match_100n": {
-     "kick_V": 2.06991,
-     "late_V": 0.00327,
-     "decay_x": 633.3
+     "kick_V": 1.98809,
+     "late_V": 0.00346,
+     "decay_x": 574.0
     },
     "stab_kick_ss_open_22n": {
-     "kick_V": 3.91845,
-     "late_V": 0.00737,
-     "decay_x": 531.8
+     "kick_V": 4.10295,
+     "late_V": 0.49474,
+     "decay_x": 8.3
     },
     "stab_kick_ss_open_100n": {
-     "kick_V": 4.25769,
-     "late_V": 0.00141,
-     "decay_x": 3021.7
+     "kick_V": 3.97407,
+     "late_V": 0.03621,
+     "decay_x": 109.8
     },
     "stab_kick_tt_match_22n": {
-     "kick_V": 2.06216,
-     "late_V": 0.00037,
-     "decay_x": 5628.4
+     "kick_V": 2.00108,
+     "late_V": 0.00044,
+     "decay_x": 4595.9
     },
     "stab_kick_tt_match_100n": {
-     "kick_V": 2.19536,
-     "late_V": 0.00245,
-     "decay_x": 897.4
+     "kick_V": 2.08637,
+     "late_V": 0.00259,
+     "decay_x": 804.9
     },
     "stab_kick_tt_open_22n": {
-     "kick_V": 4.1976,
-     "late_V": 0.00182,
-     "decay_x": 2308.4
+     "kick_V": 3.9228,
+     "late_V": 0.50349,
+     "decay_x": 7.8
     },
     "stab_kick_tt_open_100n": {
-     "kick_V": 4.09628,
-     "late_V": 0.00049,
-     "decay_x": 8372.0
+     "kick_V": 3.79703,
+     "late_V": 0.00209,
+     "decay_x": 1813.2
     },
     "stab_kick_ff_match_22n": {
-     "kick_V": 2.00825,
-     "late_V": 0.00023,
-     "decay_x": 8780.7
+     "kick_V": 1.94586,
+     "late_V": 0.00029,
+     "decay_x": 6762.8
     },
     "stab_kick_ff_match_100n": {
-     "kick_V": 2.09908,
-     "late_V": 0.00166,
-     "decay_x": 1263.4
+     "kick_V": 1.9592,
+     "late_V": 0.0017,
+     "decay_x": 1153.5
     },
     "stab_kick_ff_open_22n": {
-     "kick_V": 3.94995,
-     "late_V": 0.00032,
-     "decay_x": 12414.2
+     "kick_V": 3.76444,
+     "late_V": 0.13066,
+     "decay_x": 28.8
     },
     "stab_kick_ff_open_100n": {
-     "kick_V": 3.51819,
-     "late_V": 0.00021,
-     "decay_x": 16440.5
+     "kick_V": 3.2548,
+     "late_V": 0.00029,
+     "decay_x": 11394.1
     }
    },
    "bench": "simulate.admittance_deck / kick_deck",
    "risk": "RFT-09"
   }
  },
+ "measurement_hashes": {
+  "generated/rf_tx-sim-ext.json": "sha256:a8468986f9fa725ab3a721ae3d42690609d069d253962dd1c199d9eb19ea6499",
+  "generated/rf_tx-sim-sch.json": "sha256:a73661d711ba9f1de62a121494722bd96999a983e4b80d512878e1a2ce66ae72"
+ },
  "performance_vs_target": [
   {
    "metric": "board-matched output power, linear mode (50 ohm after chokes + 200:50 balun, 1.0 dB balun loss included)",
    "target": 0.0,
-   "achieved": 5.14,
+   "achieved": -0.26,
    "unit": "dBm",
    "condition": "extracted chain, 0.3 V DC I, choke Q=30",
    "source": "generated/rf_tx-sim-ext.json",
@@ -600,7 +615,7 @@
   {
    "metric": "board-matched output power, linear mode, 0.7 V DC I",
    "target": 0.0,
-   "achieved": 9.51,
+   "achieved": 7.47,
    "unit": "dBm",
    "condition": "extracted chain",
    "source": "generated/rf_tx-sim-ext.json",
@@ -609,7 +624,7 @@
   {
    "metric": "board-matched output power, saturated mode (txmix sat=1, full-scale baseband)",
    "target": 0.0,
-   "achieved": 9.52,
+   "achieved": 9.22,
    "unit": "dBm",
    "condition": "extracted chain, 1.0 V DC I",
    "source": "generated/rf_tx-sim-ext.json",
@@ -619,22 +634,22 @@
    "metric": "board-matched SSB, linear (0.3 V I/Q) / saturated (1.0 V I/Q, sat=1)",
    "target": 0.0,
    "achieved": [
-    5.55,
-    9.95
+    0.38,
+    9.59
    ],
    "unit": "dBm",
    "condition": "extracted chain, 61 MHz offset",
    "source": "generated/rf_tx-sim-ext.json",
-   "note": "saturated SSB image rejection 33.4 dB, LO 39.8 dBc (limiting distortion; acceptable for constant-envelope modulation only)"
+   "note": "saturated SSB image rejection 33.7 dB, LO 39.3 dBc (limiting distortion; acceptable for constant-envelope modulation only)"
   },
   {
    "metric": "saturated-mode power control by gain code 1/4/8/15",
    "target": null,
    "achieved": [
-    -12.38,
-    0.51,
-    5.72,
-    9.52
+    -13.5,
+    -0.19,
+    5.19,
+    9.22
    ],
    "unit": "dBm",
    "condition": "extracted chain, matched",
@@ -645,11 +660,11 @@
    "metric": "rfdriver current per mode",
    "target": 61.7,
    "achieved": {
-    "linear (chain, 0.3 V, matched)": 52.78,
-    "saturated (chain, 1.0 V, sat=1, matched)": 53.3698,
-    "zero input (chain, matched)": 58.3992,
-    "mute": 22.7543,
-    "bypass": 1.2813
+    "linear (chain, 0.3 V, matched)": 53.4394,
+    "saturated (chain, 1.0 V, sat=1, matched)": 53.6862,
+    "zero input (chain, matched)": 59.2447,
+    "mute": 22.8065,
+    "bypass": 1.4066
    },
    "unit": "mA",
    "condition": "tt/27C/3.3V",
@@ -664,73 +679,73 @@
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 5.26
+     "value": -0.48
     },
     {
      "corner": "tt",
      "temp_C": 22,
-     "vdd_V": 3.35,
-     "value": 5.45
-    },
-    {
-     "corner": "tt",
-     "temp_C": 32,
-     "vdd_V": 3.15,
-     "value": 4.71
-    },
-    {
-     "corner": "tt",
-     "temp_C": 32,
-     "vdd_V": 3.35,
-     "value": 4.89
-    },
-    {
-     "corner": "ss",
-     "temp_C": 22,
-     "vdd_V": 3.15,
-     "value": -0.65
-    },
-    {
-     "corner": "ss",
-     "temp_C": 22,
-     "vdd_V": 3.35,
-     "value": -0.27
-    },
-    {
-     "corner": "ss",
-     "temp_C": 32,
-     "vdd_V": 3.15,
-     "value": -0.72
-    },
-    {
-     "corner": "ss",
-     "temp_C": 32,
      "vdd_V": 3.35,
      "value": -0.37
     },
     {
+     "corner": "tt",
+     "temp_C": 32,
+     "vdd_V": 3.15,
+     "value": -0.25
+    },
+    {
+     "corner": "tt",
+     "temp_C": 32,
+     "vdd_V": 3.35,
+     "value": -0.14
+    },
+    {
+     "corner": "ss",
+     "temp_C": 22,
+     "vdd_V": 3.15,
+     "value": -9.23
+    },
+    {
+     "corner": "ss",
+     "temp_C": 22,
+     "vdd_V": 3.35,
+     "value": -9.16
+    },
+    {
+     "corner": "ss",
+     "temp_C": 32,
+     "vdd_V": 3.15,
+     "value": -8.78
+    },
+    {
+     "corner": "ss",
+     "temp_C": 32,
+     "vdd_V": 3.35,
+     "value": -8.73
+    },
+    {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 8.55
+     "value": 5.48
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 8.72
+     "value": 5.63
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 7.87
+     "value": 5.03
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 8.04
+     "value": 5.18
     }
    ],
    "unit": "dBm",
@@ -746,73 +761,73 @@
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 9.63
+     "value": 9.29
     },
     {
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 9.76
+     "value": 9.43
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 9.2
+     "value": 8.9
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 9.34
+     "value": 9.06
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 7.4
+     "value": 6.96
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 7.63
+     "value": 7.29
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 6.88
+     "value": 6.51
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 7.12
+     "value": 6.83
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 10.84
+     "value": 10.51
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 10.96
+     "value": 10.62
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 10.48
+     "value": 10.18
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 10.6
+     "value": 10.3
     }
    ],
    "unit": "dBm",
@@ -828,73 +843,73 @@
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 53.0468
+     "value": 53.3649
     },
     {
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 53.6539
+     "value": 53.9779
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 52.7952
+     "value": 53.1014
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 53.4033
+     "value": 53.7155
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 50.0066
+     "value": 50.2613
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 51.048
+     "value": 51.2908
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 49.8504
+     "value": 50.0924
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 50.8811
+     "value": 51.1096
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 55.8386
+     "value": 56.1912
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 56.5241
+     "value": 56.8832
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 55.5116
+     "value": 55.8443
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 56.1862
+     "value": 56.5251
     }
    ],
    "unit": "mA",
@@ -905,7 +920,7 @@
   {
    "metric": "mute isolation, saturated, matched",
    "target": null,
-   "achieved": 46.2,
+   "achieved": 44.15,
    "unit": "dB",
    "condition": "extracted chain",
    "source": "generated/rf_tx-sim-ext.json",
@@ -916,25 +931,25 @@
    "target": "0 dBm with EVM <= -27 dB (MCS7) and mask margin >= 0",
    "achieved": {
     "cfr_None": {
-     "pout_dBm": 0.09,
-     "evm_dB": -30.03,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.79,
      "aclr_dB_lower_upper": [
-      39.01,
-      38.99
+      37.1,
+      37.06
      ],
-     "mask_margin_dB": 3.38,
-     "bb_vrms": 0.1637,
+     "mask_margin_dB": 2.34,
+     "bb_vrms": 0.306,
      "cfr_papr_dB": null
     },
     "cfr_8.0": {
-     "pout_dBm": 0.09,
-     "evm_dB": -28.9,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.13,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37,
-     "bb_vrms": 0.1637,
+     "mask_margin_dB": 2.32,
+     "bb_vrms": 0.306,
      "cfr_papr_dB": 8.0
     }
    },
@@ -947,17 +962,17 @@
    "metric": "[linear (txmix sat=0)] max mean output meeting EVM limit and mask, per MCS",
    "target": 0.0,
    "achieved": {
-    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=None": 4.66,
-    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=8.0": 4.67,
-    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=None": 4.66,
-    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=8.0": 4.67,
-    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=None": 4.66,
-    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=8.0": 4.67,
-    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=None": 4.08,
-    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=8.0": 4.08,
-    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=None": 1.5,
-    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=8.0": 1.5,
-    "MCS9 256QAM 5/6 (EVM -32 dB + mask), cfr=None": -2.09,
+    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=None": 2.41,
+    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=8.0": 2.42,
+    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=None": 2.41,
+    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=8.0": 2.42,
+    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=None": 2.41,
+    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=8.0": 2.42,
+    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=None": 2.41,
+    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=8.0": 2.42,
+    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=None": 2.41,
+    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=8.0": 2.42,
+    "MCS9 256QAM 5/6 (EVM -32 dB + mask), cfr=None": -10.8,
     "MCS9 256QAM 5/6 (EVM -32 dB + mask), cfr=8.0": null
    },
    "unit": "dBm",
@@ -969,8 +984,8 @@
    "metric": "[linear (txmix sat=0)] AM-AM: P1dB / Psat after balun loss",
    "target": null,
    "achieved": {
-    "p1dB": 8.816236504057649,
-    "psat": 9.68
+    "p1dB": 9.343586026470934,
+    "psat": 9.4
    },
    "unit": "dBm",
    "condition": "extracted chain, CW",
@@ -982,662 +997,662 @@
    "target": null,
    "achieved": [
     {
-     "pout_dBm": -14.49,
-     "evm_dB": -27.46,
+     "pout_dBm": -21.13,
+     "evm_dB": -29.61,
      "aclr_dB_lower_upper": [
-      34.23,
-      34.22
+      37.28,
+      37.27
      ],
-     "mask_margin_dB": 0.98,
+     "mask_margin_dB": 2.2,
      "bb_vrms": 0.03,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -13.66,
-     "evm_dB": -28.02,
+     "pout_dBm": -20.31,
+     "evm_dB": -30.01,
      "aclr_dB_lower_upper": [
-      34.63,
-      34.62
+      37.62,
+      37.61
      ],
-     "mask_margin_dB": 0.57,
+     "mask_margin_dB": 1.92,
      "bb_vrms": 0.0328,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -12.82,
-     "evm_dB": -28.68,
+     "pout_dBm": -19.49,
+     "evm_dB": -30.46,
      "aclr_dB_lower_upper": [
-      35.17,
-      35.15
+      38.08,
+      38.06
      ],
-     "mask_margin_dB": 0.26,
+     "mask_margin_dB": 1.69,
      "bb_vrms": 0.0359,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -12.02,
-     "evm_dB": -29.35,
+     "pout_dBm": -18.69,
+     "evm_dB": -30.91,
      "aclr_dB_lower_upper": [
-      35.78,
-      35.76
+      38.62,
+      38.6
      ],
-     "mask_margin_dB": 0.19,
+     "mask_margin_dB": 1.63,
      "bb_vrms": 0.0392,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -11.22,
-     "evm_dB": -30.02,
+     "pout_dBm": -17.89,
+     "evm_dB": -31.36,
      "aclr_dB_lower_upper": [
-      36.51,
-      36.48
+      39.27,
+      39.24
      ],
-     "mask_margin_dB": 0.27,
+     "mask_margin_dB": 1.68,
      "bb_vrms": 0.0429,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -10.43,
-     "evm_dB": -30.63,
+     "pout_dBm": -17.1,
+     "evm_dB": -31.75,
      "aclr_dB_lower_upper": [
-      37.29,
-      37.25
+      39.95,
+      39.92
      ],
-     "mask_margin_dB": 0.45,
+     "mask_margin_dB": 1.79,
      "bb_vrms": 0.0469,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -9.64,
-     "evm_dB": -31.15,
+     "pout_dBm": -16.31,
+     "evm_dB": -32.08,
      "aclr_dB_lower_upper": [
-      38.1,
-      38.06
+      40.68,
+      40.64
      ],
-     "mask_margin_dB": 0.64,
+     "mask_margin_dB": 1.94,
      "bb_vrms": 0.0513,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -8.87,
-     "evm_dB": -31.57,
+     "pout_dBm": -15.53,
+     "evm_dB": -32.35,
      "aclr_dB_lower_upper": [
-      38.92,
-      38.87
+      41.41,
+      41.37
      ],
-     "mask_margin_dB": 0.9,
+     "mask_margin_dB": 2.13,
      "bb_vrms": 0.0561,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -8.1,
-     "evm_dB": -31.88,
+     "pout_dBm": -14.75,
+     "evm_dB": -32.56,
      "aclr_dB_lower_upper": [
-      39.71,
-      39.66
+      42.09,
+      42.05
      ],
-     "mask_margin_dB": 1.23,
+     "mask_margin_dB": 2.38,
      "bb_vrms": 0.0613,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -7.34,
-     "evm_dB": -32.12,
+     "pout_dBm": -13.97,
+     "evm_dB": -32.71,
      "aclr_dB_lower_upper": [
-      40.46,
-      40.39
+      42.69,
+      42.64
      ],
-     "mask_margin_dB": 1.59,
+     "mask_margin_dB": 2.6,
      "bb_vrms": 0.067,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -6.58,
-     "evm_dB": -32.3,
+     "pout_dBm": -13.18,
+     "evm_dB": -32.78,
      "aclr_dB_lower_upper": [
-      41.14,
-      41.07
+      43.13,
+      43.08
      ],
-     "mask_margin_dB": 1.89,
+     "mask_margin_dB": 2.81,
      "bb_vrms": 0.0733,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -5.83,
-     "evm_dB": -32.43,
+     "pout_dBm": -12.4,
+     "evm_dB": -32.76,
      "aclr_dB_lower_upper": [
-      41.73,
-      41.66
+      43.3,
+      43.25
      ],
-     "mask_margin_dB": 2.17,
+     "mask_margin_dB": 2.96,
      "bb_vrms": 0.0801,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -5.07,
-     "evm_dB": -32.52,
+     "pout_dBm": -11.6,
+     "evm_dB": -32.61,
      "aclr_dB_lower_upper": [
-      42.23,
-      42.16
+      43.11,
+      43.08
      ],
-     "mask_margin_dB": 2.46,
+     "mask_margin_dB": 3.06,
      "bb_vrms": 0.0876,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -4.32,
-     "evm_dB": -32.55,
+     "pout_dBm": -10.8,
+     "evm_dB": -32.32,
      "aclr_dB_lower_upper": [
       42.59,
-      42.53
+      42.57
      ],
-     "mask_margin_dB": 2.67,
+     "mask_margin_dB": 3.06,
      "bb_vrms": 0.0958,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -3.57,
-     "evm_dB": -32.49,
+     "pout_dBm": -9.98,
+     "evm_dB": -31.9,
      "aclr_dB_lower_upper": [
-      42.74,
-      42.69
+      41.82,
+      41.82
      ],
-     "mask_margin_dB": 2.84,
+     "mask_margin_dB": 3.13,
      "bb_vrms": 0.1048,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -2.83,
-     "evm_dB": -32.32,
+     "pout_dBm": -9.17,
+     "evm_dB": -31.41,
      "aclr_dB_lower_upper": [
-      42.6,
-      42.56
+      40.95,
+      40.96
      ],
-     "mask_margin_dB": 2.96,
+     "mask_margin_dB": 3.2,
      "bb_vrms": 0.1145,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -2.09,
-     "evm_dB": -32.0,
+     "pout_dBm": -8.35,
+     "evm_dB": -30.87,
      "aclr_dB_lower_upper": [
-      42.12,
-      42.08
+      40.08,
+      40.09
      ],
-     "mask_margin_dB": 3.17,
+     "mask_margin_dB": 3.22,
      "bb_vrms": 0.1252,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -1.35,
-     "evm_dB": -31.52,
+     "pout_dBm": -7.51,
+     "evm_dB": -30.35,
      "aclr_dB_lower_upper": [
-      41.32,
-      41.29
+      39.27,
+      39.29
      ],
-     "mask_margin_dB": 3.31,
+     "mask_margin_dB": 3.22,
      "bb_vrms": 0.137,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -0.63,
-     "evm_dB": -30.87,
+     "pout_dBm": -6.68,
+     "evm_dB": -29.9,
      "aclr_dB_lower_upper": [
-      40.28,
-      40.25
+      38.59,
+      38.6
      ],
-     "mask_margin_dB": 3.4,
+     "mask_margin_dB": 3.24,
      "bb_vrms": 0.1497,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 0.09,
-     "evm_dB": -30.03,
+     "pout_dBm": -5.83,
+     "evm_dB": -29.53,
      "aclr_dB_lower_upper": [
-      39.01,
-      38.99
+      38.02,
+      38.03
      ],
-     "mask_margin_dB": 3.38,
+     "mask_margin_dB": 3.27,
      "bb_vrms": 0.1637,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 0.8,
-     "evm_dB": -29.03,
+     "pout_dBm": -4.99,
+     "evm_dB": -29.24,
      "aclr_dB_lower_upper": [
-      37.61,
-      37.59
+      37.57,
+      37.58
      ],
-     "mask_margin_dB": 3.48,
+     "mask_margin_dB": 3.17,
      "bb_vrms": 0.179,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 1.5,
-     "evm_dB": -27.88,
+     "pout_dBm": -4.14,
+     "evm_dB": -29.05,
      "aclr_dB_lower_upper": [
-      36.11,
-      36.09
+      37.23,
+      37.25
      ],
-     "mask_margin_dB": 3.62,
+     "mask_margin_dB": 3.1,
      "bb_vrms": 0.1958,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 2.17,
-     "evm_dB": -26.6,
+     "pout_dBm": -3.29,
+     "evm_dB": -28.97,
      "aclr_dB_lower_upper": [
-      34.54,
-      34.52
+      37.01,
+      37.03
      ],
-     "mask_margin_dB": 3.69,
+     "mask_margin_dB": 3.04,
      "bb_vrms": 0.2141,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 2.83,
-     "evm_dB": -25.23,
+     "pout_dBm": -2.44,
+     "evm_dB": -29.0,
      "aclr_dB_lower_upper": [
-      32.95,
-      32.94
+      36.91,
+      36.92
      ],
-     "mask_margin_dB": 3.74,
+     "mask_margin_dB": 2.89,
      "bb_vrms": 0.2341,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 3.47,
-     "evm_dB": -23.81,
+     "pout_dBm": -1.6,
+     "evm_dB": -29.15,
      "aclr_dB_lower_upper": [
-      31.37,
-      31.36
+      36.92,
+      36.92
      ],
-     "mask_margin_dB": 3.8,
+     "mask_margin_dB": 2.7,
      "bb_vrms": 0.2559,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 4.08,
-     "evm_dB": -22.36,
+     "pout_dBm": -0.77,
+     "evm_dB": -29.44,
      "aclr_dB_lower_upper": [
-      29.8,
-      29.8
+      37.01,
+      37.0
      ],
-     "mask_margin_dB": 2.39,
+     "mask_margin_dB": 2.54,
      "bb_vrms": 0.2798,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 4.66,
-     "evm_dB": -20.94,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.79,
      "aclr_dB_lower_upper": [
-      28.29,
-      28.3
+      37.1,
+      37.06
      ],
-     "mask_margin_dB": 0.88,
+     "mask_margin_dB": 2.34,
      "bb_vrms": 0.306,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 5.21,
-     "evm_dB": -19.57,
+     "pout_dBm": 0.86,
+     "evm_dB": -30.05,
      "aclr_dB_lower_upper": [
-      26.85,
-      26.86
+      36.98,
+      36.91
      ],
-     "mask_margin_dB": -0.61,
+     "mask_margin_dB": 1.9,
      "bb_vrms": 0.3346,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 5.72,
-     "evm_dB": -18.28,
+     "pout_dBm": 1.65,
+     "evm_dB": -29.81,
      "aclr_dB_lower_upper": [
-      25.51,
-      25.52
+      36.36,
+      36.26
      ],
-     "mask_margin_dB": -1.98,
+     "mask_margin_dB": 1.46,
      "bb_vrms": 0.3658,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 6.19,
-     "evm_dB": -17.09,
+     "pout_dBm": 2.41,
+     "evm_dB": -28.71,
      "aclr_dB_lower_upper": [
-      24.26,
-      24.28
+      35.09,
+      35.0
      ],
-     "mask_margin_dB": -3.27,
+     "mask_margin_dB": 0.98,
      "bb_vrms": 0.4,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -14.49,
-     "evm_dB": -27.17,
+     "pout_dBm": -21.13,
+     "evm_dB": -29.08,
      "aclr_dB_lower_upper": [
-      34.22,
-      34.22
+      37.27,
+      37.27
      ],
-     "mask_margin_dB": 1.0,
+     "mask_margin_dB": 2.22,
      "bb_vrms": 0.03,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -13.66,
-     "evm_dB": -27.64,
+     "pout_dBm": -20.31,
+     "evm_dB": -29.37,
      "aclr_dB_lower_upper": [
-      34.63,
-      34.62
+      37.61,
+      37.61
      ],
-     "mask_margin_dB": 0.59,
+     "mask_margin_dB": 1.94,
      "bb_vrms": 0.0328,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -12.82,
-     "evm_dB": -28.17,
+     "pout_dBm": -19.49,
+     "evm_dB": -29.71,
      "aclr_dB_lower_upper": [
-      35.16,
-      35.15
+      38.07,
+      38.07
      ],
-     "mask_margin_dB": 0.27,
+     "mask_margin_dB": 1.71,
      "bb_vrms": 0.0359,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -12.02,
-     "evm_dB": -28.72,
+     "pout_dBm": -18.69,
+     "evm_dB": -30.04,
      "aclr_dB_lower_upper": [
-      35.78,
-      35.77
+      38.62,
+      38.61
      ],
-     "mask_margin_dB": 0.2,
+     "mask_margin_dB": 1.65,
      "bb_vrms": 0.0392,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -11.22,
-     "evm_dB": -29.24,
+     "pout_dBm": -17.89,
+     "evm_dB": -30.38,
      "aclr_dB_lower_upper": [
-      36.51,
-      36.49
+      39.26,
+      39.25
      ],
-     "mask_margin_dB": 0.28,
+     "mask_margin_dB": 1.69,
      "bb_vrms": 0.0429,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -10.43,
-     "evm_dB": -29.7,
+     "pout_dBm": -17.1,
+     "evm_dB": -30.68,
      "aclr_dB_lower_upper": [
-      37.28,
-      37.26
+      39.95,
+      39.93
      ],
-     "mask_margin_dB": 0.45,
+     "mask_margin_dB": 1.8,
      "bb_vrms": 0.0469,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -9.64,
-     "evm_dB": -30.08,
+     "pout_dBm": -16.31,
+     "evm_dB": -30.94,
      "aclr_dB_lower_upper": [
-      38.1,
-      38.07
+      40.67,
+      40.66
      ],
-     "mask_margin_dB": 0.66,
+     "mask_margin_dB": 1.95,
      "bb_vrms": 0.0513,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -8.87,
-     "evm_dB": -30.36,
+     "pout_dBm": -15.53,
+     "evm_dB": -31.15,
      "aclr_dB_lower_upper": [
-      38.92,
-      38.89
+      41.41,
+      41.39
      ],
-     "mask_margin_dB": 0.91,
+     "mask_margin_dB": 2.15,
      "bb_vrms": 0.0561,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -8.1,
-     "evm_dB": -30.57,
+     "pout_dBm": -14.75,
+     "evm_dB": -31.34,
      "aclr_dB_lower_upper": [
-      39.71,
-      39.67
+      42.11,
+      42.09
      ],
-     "mask_margin_dB": 1.25,
+     "mask_margin_dB": 2.38,
      "bb_vrms": 0.0613,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -7.34,
-     "evm_dB": -30.73,
+     "pout_dBm": -13.97,
+     "evm_dB": -31.52,
      "aclr_dB_lower_upper": [
-      40.46,
-      40.41
+      42.73,
+      42.71
      ],
-     "mask_margin_dB": 1.59,
+     "mask_margin_dB": 2.61,
      "bb_vrms": 0.067,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -6.58,
-     "evm_dB": -30.85,
+     "pout_dBm": -13.18,
+     "evm_dB": -31.67,
      "aclr_dB_lower_upper": [
-      41.15,
-      41.1
+      43.19,
+      43.17
      ],
-     "mask_margin_dB": 1.89,
+     "mask_margin_dB": 2.8,
      "bb_vrms": 0.0733,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -5.83,
-     "evm_dB": -30.94,
+     "pout_dBm": -12.4,
+     "evm_dB": -31.77,
      "aclr_dB_lower_upper": [
-      41.76,
-      41.71
+      43.39,
+      43.37
      ],
-     "mask_margin_dB": 2.16,
+     "mask_margin_dB": 2.96,
      "bb_vrms": 0.0801,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -5.07,
-     "evm_dB": -30.97,
+     "pout_dBm": -11.6,
+     "evm_dB": -31.78,
      "aclr_dB_lower_upper": [
-      42.27,
-      42.23
+      43.21,
+      43.2
      ],
-     "mask_margin_dB": 2.46,
+     "mask_margin_dB": 3.05,
      "bb_vrms": 0.0876,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -4.32,
-     "evm_dB": -30.95,
+     "pout_dBm": -10.8,
+     "evm_dB": -31.65,
      "aclr_dB_lower_upper": [
-      42.64,
-      42.61
+      42.68,
+      42.68
      ],
-     "mask_margin_dB": 2.67,
+     "mask_margin_dB": 3.04,
      "bb_vrms": 0.0958,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -3.57,
-     "evm_dB": -30.86,
+     "pout_dBm": -9.98,
+     "evm_dB": -31.39,
      "aclr_dB_lower_upper": [
-      42.81,
-      42.79
+      41.89,
+      41.9
      ],
-     "mask_margin_dB": 2.84,
+     "mask_margin_dB": 3.12,
      "bb_vrms": 0.1048,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -2.83,
-     "evm_dB": -30.72,
+     "pout_dBm": -9.17,
+     "evm_dB": -31.01,
      "aclr_dB_lower_upper": [
-      42.71,
-      42.69
+      41.01,
+      41.03
      ],
-     "mask_margin_dB": 2.95,
+     "mask_margin_dB": 3.18,
      "bb_vrms": 0.1145,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -2.09,
-     "evm_dB": -30.46,
+     "pout_dBm": -8.35,
+     "evm_dB": -30.57,
      "aclr_dB_lower_upper": [
-      42.27,
-      42.25
+      40.12,
+      40.14
      ],
-     "mask_margin_dB": 3.17,
+     "mask_margin_dB": 3.2,
      "bb_vrms": 0.1252,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -1.35,
-     "evm_dB": -30.06,
+     "pout_dBm": -7.51,
+     "evm_dB": -30.12,
      "aclr_dB_lower_upper": [
-      41.48,
-      41.46
+      39.31,
+      39.32
      ],
-     "mask_margin_dB": 3.31,
+     "mask_margin_dB": 3.21,
      "bb_vrms": 0.137,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -0.62,
-     "evm_dB": -29.55,
+     "pout_dBm": -6.68,
+     "evm_dB": -29.71,
      "aclr_dB_lower_upper": [
-      40.47,
-      40.45
+      38.62,
+      38.63
      ],
-     "mask_margin_dB": 3.39,
+     "mask_margin_dB": 3.23,
      "bb_vrms": 0.1497,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 0.09,
-     "evm_dB": -28.9,
+     "pout_dBm": -5.83,
+     "evm_dB": -29.36,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      38.04,
+      38.05
      ],
-     "mask_margin_dB": 3.37,
+     "mask_margin_dB": 3.27,
      "bb_vrms": 0.1637,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 0.8,
-     "evm_dB": -28.08,
+     "pout_dBm": -4.99,
+     "evm_dB": -29.07,
      "aclr_dB_lower_upper": [
-      37.81,
-      37.8
+      37.58,
+      37.59
      ],
-     "mask_margin_dB": 3.48,
+     "mask_margin_dB": 3.16,
      "bb_vrms": 0.179,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 1.5,
-     "evm_dB": -27.14,
+     "pout_dBm": -4.14,
+     "evm_dB": -28.87,
      "aclr_dB_lower_upper": [
-      36.33,
-      36.31
+      37.23,
+      37.24
      ],
-     "mask_margin_dB": 3.62,
+     "mask_margin_dB": 3.09,
      "bb_vrms": 0.1958,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 2.18,
-     "evm_dB": -26.04,
+     "pout_dBm": -3.29,
+     "evm_dB": -28.74,
      "aclr_dB_lower_upper": [
-      34.76,
-      34.74
+      37.01,
+      37.02
      ],
-     "mask_margin_dB": 3.7,
+     "mask_margin_dB": 3.01,
      "bb_vrms": 0.2141,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 2.84,
-     "evm_dB": -24.83,
+     "pout_dBm": -2.44,
+     "evm_dB": -28.71,
      "aclr_dB_lower_upper": [
-      33.16,
-      33.14
+      36.9,
+      36.91
      ],
-     "mask_margin_dB": 3.76,
+     "mask_margin_dB": 2.86,
      "bb_vrms": 0.2341,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 3.47,
-     "evm_dB": -23.52,
+     "pout_dBm": -1.6,
+     "evm_dB": -28.76,
      "aclr_dB_lower_upper": [
-      31.54,
-      31.53
+      36.91,
+      36.92
      ],
-     "mask_margin_dB": 3.88,
+     "mask_margin_dB": 2.7,
      "bb_vrms": 0.2559,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 4.08,
-     "evm_dB": -22.15,
+     "pout_dBm": -0.77,
+     "evm_dB": -28.91,
      "aclr_dB_lower_upper": [
-      29.93,
-      29.93
+      37.04,
+      37.04
      ],
-     "mask_margin_dB": 2.43,
+     "mask_margin_dB": 2.52,
      "bb_vrms": 0.2798,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 4.67,
-     "evm_dB": -20.79,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.13,
      "aclr_dB_lower_upper": [
-      28.39,
-      28.4
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 0.89,
+     "mask_margin_dB": 2.32,
      "bb_vrms": 0.306,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 5.21,
-     "evm_dB": -19.47,
+     "pout_dBm": 0.87,
+     "evm_dB": -29.25,
      "aclr_dB_lower_upper": [
-      26.92,
-      26.93
+      37.24,
+      37.19
      ],
-     "mask_margin_dB": -0.61,
+     "mask_margin_dB": 1.9,
      "bb_vrms": 0.3346,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 5.72,
-     "evm_dB": -18.21,
+     "pout_dBm": 1.66,
+     "evm_dB": -28.98,
      "aclr_dB_lower_upper": [
-      25.56,
-      25.57
+      36.73,
+      36.65
      ],
-     "mask_margin_dB": -1.98,
+     "mask_margin_dB": 1.49,
      "bb_vrms": 0.3658,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 6.19,
-     "evm_dB": -17.03,
+     "pout_dBm": 2.42,
+     "evm_dB": -28.06,
      "aclr_dB_lower_upper": [
-      24.3,
-      24.31
+      35.52,
+      35.43
      ],
-     "mask_margin_dB": -3.28,
+     "mask_margin_dB": 0.97,
      "bb_vrms": 0.4,
      "cfr_papr_dB": 8.0
     }
@@ -1653,63 +1668,63 @@
    "achieved": [
     {
      "jitter_ps_rms": 0.0,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.9,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.13,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.32
     },
     {
      "jitter_ps_rms": 0.3,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.9,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.12,
      "aclr_dB_lower_upper": [
-      39.16,
-      39.17
+      37.2,
+      37.17
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.16
     },
     {
      "jitter_ps_rms": 0.5,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.89,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.11,
      "aclr_dB_lower_upper": [
-      39.07,
-      39.09
+      37.15,
+      37.12
      ],
-     "mask_margin_dB": 3.22
+     "mask_margin_dB": 1.97
     },
     {
      "jitter_ps_rms": 1.0,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.85,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.07,
      "aclr_dB_lower_upper": [
-      38.7,
-      38.75
+      36.93,
+      36.89
      ],
-     "mask_margin_dB": 2.31
+     "mask_margin_dB": 1.23
     },
     {
      "jitter_ps_rms": 2.0,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.72,
+     "pout_dBm": 0.06,
+     "evm_dB": -28.93,
      "aclr_dB_lower_upper": [
-      37.5,
-      37.57
+      36.12,
+      36.09
      ],
-     "mask_margin_dB": -0.1
+     "mask_margin_dB": -0.79
     },
     {
      "jitter_ps_rms": 3.0,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.5,
+     "pout_dBm": 0.06,
+     "evm_dB": -28.7,
      "aclr_dB_lower_upper": [
-      36.03,
-      36.12
+      35.03,
+      35.0
      ],
-     "mask_margin_dB": -2.6
+     "mask_margin_dB": -3.03
     }
    ],
    "unit": "dB",
@@ -1723,63 +1738,63 @@
    "achieved": [
     {
      "skew_ps": 0,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.9,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.13,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.32
     },
     {
      "skew_ps": 50,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.9,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.12,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.32
     },
     {
      "skew_ps": 100,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.89,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.11,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.32
     },
     {
      "skew_ps": 250,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.84,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.06,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.21
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.32
     },
     {
      "skew_ps": 500,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.67,
+     "pout_dBm": 0.06,
+     "evm_dB": -28.89,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.2
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.36
+     "mask_margin_dB": 2.32
     },
     {
      "skew_ps": 1000,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.07,
+     "pout_dBm": 0.06,
+     "evm_dB": -28.26,
      "aclr_dB_lower_upper": [
-      39.23,
-      39.2
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.35
+     "mask_margin_dB": 2.31
     }
    ],
    "unit": "dB",
@@ -1793,63 +1808,63 @@
    "achieved": [
     {
      "lo_q_skew_ps": 0,
-     "image_rejection_dB_transistor": 54.52,
-     "equiv_phase_err_deg": 0.215,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.89,
+     "image_rejection_dB_transistor": 54.89,
+     "equiv_phase_err_deg": 0.206,
+     "pout_dBm": 0.06,
+     "evm_dB": -29.12,
      "aclr_dB_lower_upper": [
-      39.22,
-      39.2
+      37.22,
+      37.2
      ],
-     "mask_margin_dB": 3.37
+     "mask_margin_dB": 2.32
     },
     {
      "lo_q_skew_ps": 10,
-     "image_rejection_dB_transistor": 24.48,
-     "equiv_phase_err_deg": 6.833,
-     "pout_dBm": 0.09,
-     "evm_dB": -23.46,
+     "image_rejection_dB_transistor": 24.42,
+     "equiv_phase_err_deg": 6.881,
+     "pout_dBm": 0.06,
+     "evm_dB": -23.05,
      "aclr_dB_lower_upper": [
-      39.1,
-      39.08
+      37.16,
+      37.15
      ],
-     "mask_margin_dB": 3.4
+     "mask_margin_dB": 2.27
     },
     {
      "lo_q_skew_ps": 20,
-     "image_rejection_dB_transistor": 18.51,
-     "equiv_phase_err_deg": 13.54,
-     "pout_dBm": 0.09,
-     "evm_dB": -18.52,
+     "image_rejection_dB_transistor": 18.24,
+     "equiv_phase_err_deg": 13.964,
+     "pout_dBm": 0.06,
+     "evm_dB": -17.76,
      "aclr_dB_lower_upper": [
-      38.78,
-      38.76
+      37.03,
+      37.02
      ],
-     "mask_margin_dB": 3.42
+     "mask_margin_dB": 2.07
     },
     {
      "lo_q_skew_ps": 2,
-     "image_rejection_dB_transistor": 37.51,
-     "equiv_phase_err_deg": 1.526,
-     "pout_dBm": 0.09,
-     "evm_dB": -28.4,
+     "image_rejection_dB_transistor": 39.39,
+     "equiv_phase_err_deg": 1.229,
+     "pout_dBm": 0.06,
+     "evm_dB": -28.73,
      "aclr_dB_lower_upper": [
-      39.21,
-      39.2
+      37.22,
+      37.19
      ],
-     "mask_margin_dB": 3.38
+     "mask_margin_dB": 2.32
     },
     {
      "lo_q_skew_ps": 5,
-     "image_rejection_dB_transistor": 30.26,
-     "equiv_phase_err_deg": 3.516,
-     "pout_dBm": 0.09,
-     "evm_dB": -26.7,
+     "image_rejection_dB_transistor": 30.69,
+     "equiv_phase_err_deg": 3.346,
+     "pout_dBm": 0.06,
+     "evm_dB": -26.78,
      "aclr_dB_lower_upper": [
-      39.18,
-      39.17
+      37.2,
+      37.18
      ],
-     "mask_margin_dB": 3.38
+     "mask_margin_dB": 2.32
     }
    ],
    "unit": "dB",
@@ -1862,25 +1877,25 @@
    "target": "0 dBm with EVM <= -27 dB (MCS7) and mask margin >= 0",
    "achieved": {
     "cfr_None": {
-     "pout_dBm": 0.35,
-     "evm_dB": -27.6,
+     "pout_dBm": -0.03,
+     "evm_dB": -28.06,
      "aclr_dB_lower_upper": [
-      35.68,
-      35.67
+      36.24,
+      36.22
      ],
-     "mask_margin_dB": 3.48,
-     "bb_vrms": 0.0733,
+     "mask_margin_dB": 3.4,
+     "bb_vrms": 0.067,
      "cfr_papr_dB": null
     },
     "cfr_8.0": {
-     "pout_dBm": 0.36,
-     "evm_dB": -26.88,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.28,
      "aclr_dB_lower_upper": [
-      35.85,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.48,
-     "bb_vrms": 0.0733,
+     "mask_margin_dB": 3.41,
+     "bb_vrms": 0.067,
      "cfr_papr_dB": 8.0
     }
    },
@@ -1893,17 +1908,17 @@
    "metric": "[high-gain (txmix sat=1)] max mean output meeting EVM limit and mask, per MCS",
    "target": 0.0,
    "achieved": {
-    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=None": 3.52,
-    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=8.0": 3.53,
-    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=None": 3.52,
-    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=8.0": 3.53,
-    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=None": 3.52,
-    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=8.0": 3.53,
-    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=None": 2.94,
-    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=8.0": 2.95,
-    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=None": 0.35,
-    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=8.0": -0.34,
-    "MCS9 256QAM 5/6 (EVM -32 dB + mask), cfr=None": -5.41,
+    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=None": 3.73,
+    "MCS0 BPSK 1/2 (EVM -5 dB + mask), cfr=8.0": 3.74,
+    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=None": 3.73,
+    "MCS2 QPSK 3/4 (EVM -13 dB + mask), cfr=8.0": 3.74,
+    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=None": 3.73,
+    "MCS4 16QAM 3/4 (EVM -19 dB + mask), cfr=8.0": 3.74,
+    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=None": 2.58,
+    "MCS5 64QAM 2/3 (EVM -22 dB + mask), cfr=8.0": 2.59,
+    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=None": -0.03,
+    "MCS7 64QAM 5/6 (EVM -27 dB + mask), cfr=8.0": -0.02,
+    "MCS9 256QAM 5/6 (EVM -32 dB + mask), cfr=None": null,
     "MCS9 256QAM 5/6 (EVM -32 dB + mask), cfr=8.0": null
    },
    "unit": "dBm",
@@ -1915,8 +1930,8 @@
    "metric": "[high-gain (txmix sat=1)] AM-AM: P1dB / Psat after balun loss",
    "target": null,
    "achieved": {
-    "p1dB": 5.359985645739436,
-    "psat": 9.53
+    "p1dB": 4.647729317141974,
+    "psat": 9.24
    },
    "unit": "dBm",
    "condition": "extracted chain, CW",
@@ -1928,662 +1943,662 @@
    "target": null,
    "achieved": [
     {
-     "pout_dBm": -6.92,
-     "evm_dB": -32.6,
+     "pout_dBm": -6.56,
+     "evm_dB": -31.94,
      "aclr_dB_lower_upper": [
-      44.09,
-      44.08
+      42.22,
+      42.21
      ],
-     "mask_margin_dB": 3.66,
+     "mask_margin_dB": 3.67,
      "bb_vrms": 0.03,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -6.17,
-     "evm_dB": -32.37,
+     "pout_dBm": -5.82,
+     "evm_dB": -31.84,
      "aclr_dB_lower_upper": [
-      43.4,
-      43.39
+      41.93,
+      41.92
      ],
-     "mask_margin_dB": 3.59,
+     "mask_margin_dB": 3.61,
      "bb_vrms": 0.0328,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -5.41,
-     "evm_dB": -32.13,
+     "pout_dBm": -5.07,
+     "evm_dB": -31.75,
      "aclr_dB_lower_upper": [
-      42.75,
-      42.73
+      41.68,
+      41.67
      ],
-     "mask_margin_dB": 3.47,
+     "mask_margin_dB": 3.51,
      "bb_vrms": 0.0359,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -4.68,
-     "evm_dB": -31.88,
+     "pout_dBm": -4.35,
+     "evm_dB": -31.63,
      "aclr_dB_lower_upper": [
-      42.13,
-      42.12
+      41.42,
+      41.4
      ],
-     "mask_margin_dB": 3.44,
+     "mask_margin_dB": 3.45,
      "bb_vrms": 0.0392,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -3.93,
-     "evm_dB": -31.58,
+     "pout_dBm": -3.6,
+     "evm_dB": -31.46,
      "aclr_dB_lower_upper": [
-      41.51,
-      41.49
+      41.09,
+      41.06
      ],
-     "mask_margin_dB": 3.34,
+     "mask_margin_dB": 3.38,
      "bb_vrms": 0.0429,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -3.2,
-     "evm_dB": -31.21,
+     "pout_dBm": -2.87,
+     "evm_dB": -31.17,
      "aclr_dB_lower_upper": [
-      40.84,
-      40.82
+      40.61,
+      40.57
      ],
      "mask_margin_dB": 3.32,
      "bb_vrms": 0.0469,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -2.47,
-     "evm_dB": -30.76,
+     "pout_dBm": -2.14,
+     "evm_dB": -30.7,
      "aclr_dB_lower_upper": [
-      40.08,
-      40.06
+      39.89,
+      39.86
      ],
-     "mask_margin_dB": 3.33,
+     "mask_margin_dB": 3.31,
      "bb_vrms": 0.0513,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -1.75,
-     "evm_dB": -30.18,
+     "pout_dBm": -1.43,
+     "evm_dB": -30.02,
      "aclr_dB_lower_upper": [
-      39.16,
-      39.14
+      38.87,
+      38.85
      ],
-     "mask_margin_dB": 3.36,
+     "mask_margin_dB": 3.26,
      "bb_vrms": 0.0561,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -1.04,
-     "evm_dB": -29.46,
+     "pout_dBm": -0.72,
+     "evm_dB": -29.14,
      "aclr_dB_lower_upper": [
-      38.11,
-      38.09
+      37.63,
+      37.61
      ],
-     "mask_margin_dB": 3.44,
+     "mask_margin_dB": 3.33,
      "bb_vrms": 0.0613,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -0.34,
-     "evm_dB": -28.6,
+     "pout_dBm": -0.03,
+     "evm_dB": -28.06,
      "aclr_dB_lower_upper": [
-      36.94,
-      36.93
+      36.24,
+      36.22
      ],
-     "mask_margin_dB": 3.57,
+     "mask_margin_dB": 3.4,
      "bb_vrms": 0.067,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 0.35,
-     "evm_dB": -27.6,
+     "pout_dBm": 0.66,
+     "evm_dB": -26.85,
      "aclr_dB_lower_upper": [
-      35.68,
-      35.67
+      34.78,
+      34.76
      ],
-     "mask_margin_dB": 3.48,
+     "mask_margin_dB": 3.41,
      "bb_vrms": 0.0733,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 1.02,
-     "evm_dB": -26.47,
+     "pout_dBm": 1.32,
+     "evm_dB": -25.55,
      "aclr_dB_lower_upper": [
-      34.33,
-      34.32
+      33.27,
+      33.27
      ],
-     "mask_margin_dB": 3.61,
+     "mask_margin_dB": 3.44,
      "bb_vrms": 0.0801,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 1.68,
-     "evm_dB": -25.24,
+     "pout_dBm": 1.96,
+     "evm_dB": -24.19,
      "aclr_dB_lower_upper": [
-      32.92,
-      32.91
+      31.76,
+      31.76
      ],
-     "mask_margin_dB": 3.54,
+     "mask_margin_dB": 3.42,
      "bb_vrms": 0.0876,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 2.32,
-     "evm_dB": -23.95,
+     "pout_dBm": 2.58,
+     "evm_dB": -22.83,
      "aclr_dB_lower_upper": [
-      31.5,
-      31.5
+      30.29,
+      30.29
      ],
-     "mask_margin_dB": 3.59,
+     "mask_margin_dB": 2.91,
      "bb_vrms": 0.0958,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 2.94,
-     "evm_dB": -22.66,
+     "pout_dBm": 3.18,
+     "evm_dB": -21.51,
      "aclr_dB_lower_upper": [
-      30.09,
-      30.1
+      28.86,
+      28.87
      ],
-     "mask_margin_dB": 2.71,
+     "mask_margin_dB": 1.45,
      "bb_vrms": 0.1048,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 3.52,
-     "evm_dB": -21.41,
+     "pout_dBm": 3.73,
+     "evm_dB": -20.25,
      "aclr_dB_lower_upper": [
-      28.75,
-      28.76
+      27.53,
+      27.55
      ],
-     "mask_margin_dB": 1.32,
+     "mask_margin_dB": 0.06,
      "bb_vrms": 0.1145,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 4.08,
-     "evm_dB": -20.2,
+     "pout_dBm": 4.27,
+     "evm_dB": -19.07,
      "aclr_dB_lower_upper": [
-      27.46,
-      27.48
+      26.28,
+      26.29
      ],
-     "mask_margin_dB": -0.03,
+     "mask_margin_dB": -1.25,
      "bb_vrms": 0.1252,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 4.62,
-     "evm_dB": -19.06,
+     "pout_dBm": 4.77,
+     "evm_dB": -17.96,
      "aclr_dB_lower_upper": [
-      26.26,
-      26.27
+      25.12,
+      25.13
      ],
-     "mask_margin_dB": -1.26,
+     "mask_margin_dB": -2.44,
      "bb_vrms": 0.137,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 5.11,
-     "evm_dB": -18.01,
+     "pout_dBm": 5.23,
+     "evm_dB": -16.96,
      "aclr_dB_lower_upper": [
-      25.16,
-      25.17
+      24.07,
+      24.08
      ],
-     "mask_margin_dB": -2.39,
+     "mask_margin_dB": -3.52,
      "bb_vrms": 0.1497,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 5.58,
-     "evm_dB": -17.03,
+     "pout_dBm": 5.66,
+     "evm_dB": -16.04,
      "aclr_dB_lower_upper": [
-      24.13,
-      24.14
+      23.09,
+      23.11
      ],
-     "mask_margin_dB": -3.48,
+     "mask_margin_dB": -4.55,
      "bb_vrms": 0.1637,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 6.01,
-     "evm_dB": -16.11,
+     "pout_dBm": 6.06,
+     "evm_dB": -15.19,
      "aclr_dB_lower_upper": [
-      23.17,
-      23.18
+      22.2,
+      22.21
      ],
-     "mask_margin_dB": -4.48,
+     "mask_margin_dB": -5.49,
      "bb_vrms": 0.179,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 6.41,
-     "evm_dB": -15.27,
+     "pout_dBm": 6.42,
+     "evm_dB": -14.42,
      "aclr_dB_lower_upper": [
-      22.27,
-      22.28
+      21.37,
+      21.38
      ],
-     "mask_margin_dB": -5.41,
+     "mask_margin_dB": -6.34,
      "bb_vrms": 0.1958,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 6.78,
-     "evm_dB": -14.49,
+     "pout_dBm": 6.75,
+     "evm_dB": -13.72,
      "aclr_dB_lower_upper": [
-      21.44,
-      21.45
+      20.6,
+      20.61
      ],
-     "mask_margin_dB": -6.27,
+     "mask_margin_dB": -7.14,
      "bb_vrms": 0.2141,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 7.11,
-     "evm_dB": -13.78,
+     "pout_dBm": 7.05,
+     "evm_dB": -13.09,
      "aclr_dB_lower_upper": [
-      20.67,
-      20.68
+      19.91,
+      19.91
      ],
-     "mask_margin_dB": -7.06,
+     "mask_margin_dB": -7.85,
      "bb_vrms": 0.2341,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 7.41,
-     "evm_dB": -13.13,
+     "pout_dBm": 7.32,
+     "evm_dB": -12.51,
      "aclr_dB_lower_upper": [
-      19.96,
-      19.97
+      19.27,
+      19.27
      ],
-     "mask_margin_dB": -7.78,
+     "mask_margin_dB": -8.51,
      "bb_vrms": 0.2559,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 7.68,
-     "evm_dB": -12.53,
+     "pout_dBm": 7.57,
+     "evm_dB": -11.99,
      "aclr_dB_lower_upper": [
-      19.31,
-      19.31
+      18.68,
+      18.69
      ],
-     "mask_margin_dB": -8.44,
+     "mask_margin_dB": -9.48,
      "bb_vrms": 0.2798,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 7.93,
-     "evm_dB": -11.99,
+     "pout_dBm": 7.78,
+     "evm_dB": -11.52,
      "aclr_dB_lower_upper": [
-      18.71,
-      18.71
+      18.15,
+      18.15
      ],
-     "mask_margin_dB": -9.36,
+     "mask_margin_dB": -10.69,
      "bb_vrms": 0.306,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 8.14,
-     "evm_dB": -11.51,
+     "pout_dBm": 7.98,
+     "evm_dB": -11.1,
      "aclr_dB_lower_upper": [
-      18.15,
-      18.16
+      17.66,
+      17.66
      ],
-     "mask_margin_dB": -10.6,
+     "mask_margin_dB": -11.81,
      "bb_vrms": 0.3346,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 8.33,
-     "evm_dB": -11.07,
+     "pout_dBm": 8.15,
+     "evm_dB": -10.73,
      "aclr_dB_lower_upper": [
-      17.65,
-      17.65
+      17.22,
+      17.21
      ],
-     "mask_margin_dB": -11.68,
+     "mask_margin_dB": -12.77,
      "bb_vrms": 0.3658,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": 8.5,
-     "evm_dB": -10.69,
+     "pout_dBm": 8.29,
+     "evm_dB": -10.4,
      "aclr_dB_lower_upper": [
-      17.2,
-      17.19
+      16.82,
+      16.81
      ],
-     "mask_margin_dB": -12.68,
+     "mask_margin_dB": -13.67,
      "bb_vrms": 0.4,
      "cfr_papr_dB": null
     },
     {
-     "pout_dBm": -6.92,
-     "evm_dB": -30.97,
+     "pout_dBm": -6.56,
+     "evm_dB": -30.47,
      "aclr_dB_lower_upper": [
-      44.12,
-      44.14
+      42.23,
+      42.24
      ],
      "mask_margin_dB": 3.68,
      "bb_vrms": 0.03,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -6.17,
-     "evm_dB": -30.79,
+     "pout_dBm": -5.82,
+     "evm_dB": -30.39,
      "aclr_dB_lower_upper": [
-      43.43,
-      43.45
+      41.95,
+      41.96
      ],
-     "mask_margin_dB": 3.6,
+     "mask_margin_dB": 3.62,
      "bb_vrms": 0.0328,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -5.41,
-     "evm_dB": -30.6,
+     "pout_dBm": -5.07,
+     "evm_dB": -30.32,
      "aclr_dB_lower_upper": [
-      42.79,
-      42.81
+      41.72,
+      41.72
      ],
-     "mask_margin_dB": 3.46,
+     "mask_margin_dB": 3.49,
      "bb_vrms": 0.0359,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -4.68,
-     "evm_dB": -30.42,
+     "pout_dBm": -4.35,
+     "evm_dB": -30.26,
      "aclr_dB_lower_upper": [
-      42.22,
-      42.22
+      41.51,
+      41.51
      ],
-     "mask_margin_dB": 3.4,
+     "mask_margin_dB": 3.41,
      "bb_vrms": 0.0392,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -3.93,
-     "evm_dB": -30.17,
+     "pout_dBm": -3.6,
+     "evm_dB": -30.1,
      "aclr_dB_lower_upper": [
-      41.61,
-      41.61
+      41.22,
+      41.2
      ],
-     "mask_margin_dB": 3.33,
+     "mask_margin_dB": 3.36,
      "bb_vrms": 0.0429,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -3.2,
-     "evm_dB": -29.85,
+     "pout_dBm": -2.87,
+     "evm_dB": -29.82,
      "aclr_dB_lower_upper": [
-      40.95,
-      40.94
+      40.75,
+      40.72
      ],
-     "mask_margin_dB": 3.33,
+     "mask_margin_dB": 3.32,
      "bb_vrms": 0.0469,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -2.47,
-     "evm_dB": -29.47,
+     "pout_dBm": -2.14,
+     "evm_dB": -29.43,
      "aclr_dB_lower_upper": [
-      40.18,
-      40.18
+      40.03,
+      40.02
      ],
-     "mask_margin_dB": 3.34,
+     "mask_margin_dB": 3.32,
      "bb_vrms": 0.0513,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -1.75,
-     "evm_dB": -29.02,
+     "pout_dBm": -1.42,
+     "evm_dB": -28.89,
      "aclr_dB_lower_upper": [
-      39.29,
-      39.28
+      39.05,
+      39.03
      ],
-     "mask_margin_dB": 3.34,
+     "mask_margin_dB": 3.23,
      "bb_vrms": 0.0561,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -1.04,
-     "evm_dB": -28.45,
+     "pout_dBm": -0.72,
+     "evm_dB": -28.19,
      "aclr_dB_lower_upper": [
-      38.28,
-      38.27
+      37.84,
+      37.83
      ],
-     "mask_margin_dB": 3.43,
+     "mask_margin_dB": 3.31,
      "bb_vrms": 0.0613,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": -0.34,
-     "evm_dB": -27.72,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.28,
      "aclr_dB_lower_upper": [
-      37.11,
-      37.1
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.58,
+     "mask_margin_dB": 3.41,
      "bb_vrms": 0.067,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 0.36,
-     "evm_dB": -26.88,
+     "pout_dBm": 0.66,
+     "evm_dB": -26.23,
      "aclr_dB_lower_upper": [
-      35.85,
-      35.84
+      34.96,
+      34.95
      ],
-     "mask_margin_dB": 3.48,
+     "mask_margin_dB": 3.42,
      "bb_vrms": 0.0733,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 1.03,
-     "evm_dB": -25.92,
+     "pout_dBm": 1.32,
+     "evm_dB": -25.11,
      "aclr_dB_lower_upper": [
-      34.52,
-      34.52
+      33.46,
+      33.46
      ],
-     "mask_margin_dB": 3.6,
+     "mask_margin_dB": 3.45,
      "bb_vrms": 0.0801,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 1.69,
-     "evm_dB": -24.81,
+     "pout_dBm": 1.97,
+     "evm_dB": -23.85,
      "aclr_dB_lower_upper": [
-      33.08,
-      33.08
+      31.91,
+      31.91
      ],
-     "mask_margin_dB": 3.59,
+     "mask_margin_dB": 3.49,
      "bb_vrms": 0.0876,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 2.33,
-     "evm_dB": -23.62,
+     "pout_dBm": 2.59,
+     "evm_dB": -22.57,
      "aclr_dB_lower_upper": [
-      31.62,
-      31.62
+      30.4,
+      30.4
      ],
-     "mask_margin_dB": 3.7,
+     "mask_margin_dB": 2.93,
      "bb_vrms": 0.0958,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 2.95,
-     "evm_dB": -22.4,
+     "pout_dBm": 3.18,
+     "evm_dB": -21.31,
      "aclr_dB_lower_upper": [
-      30.18,
-      30.19
+      28.94,
+      28.95
      ],
-     "mask_margin_dB": 2.71,
+     "mask_margin_dB": 1.45,
      "bb_vrms": 0.1048,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 3.53,
-     "evm_dB": -21.22,
+     "pout_dBm": 3.74,
+     "evm_dB": -20.11,
      "aclr_dB_lower_upper": [
-      28.82,
-      28.84
+      27.6,
+      27.61
      ],
-     "mask_margin_dB": 1.32,
+     "mask_margin_dB": 0.06,
      "bb_vrms": 0.1145,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 4.09,
-     "evm_dB": -20.07,
+     "pout_dBm": 4.27,
+     "evm_dB": -18.96,
      "aclr_dB_lower_upper": [
-      27.53,
-      27.54
+      26.33,
+      26.35
      ],
-     "mask_margin_dB": -0.03,
+     "mask_margin_dB": -1.25,
      "bb_vrms": 0.1252,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 4.62,
-     "evm_dB": -18.95,
+     "pout_dBm": 4.77,
+     "evm_dB": -17.88,
      "aclr_dB_lower_upper": [
-      26.31,
-      26.32
+      25.16,
+      25.17
      ],
-     "mask_margin_dB": -1.26,
+     "mask_margin_dB": -2.45,
      "bb_vrms": 0.137,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 5.12,
-     "evm_dB": -17.93,
+     "pout_dBm": 5.23,
+     "evm_dB": -16.9,
      "aclr_dB_lower_upper": [
-      25.2,
-      25.21
+      24.1,
+      24.11
      ],
-     "mask_margin_dB": -2.39,
+     "mask_margin_dB": -3.53,
      "bb_vrms": 0.1497,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 5.58,
-     "evm_dB": -16.96,
+     "pout_dBm": 5.66,
+     "evm_dB": -15.99,
      "aclr_dB_lower_upper": [
-      24.16,
-      24.17
+      23.12,
+      23.13
      ],
-     "mask_margin_dB": -3.49,
+     "mask_margin_dB": -4.57,
      "bb_vrms": 0.1637,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 6.02,
-     "evm_dB": -16.06,
+     "pout_dBm": 6.06,
+     "evm_dB": -15.15,
      "aclr_dB_lower_upper": [
-      23.19,
-      23.21
+      22.22,
+      22.23
      ],
-     "mask_margin_dB": -4.49,
+     "mask_margin_dB": -5.5,
      "bb_vrms": 0.179,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 6.42,
-     "evm_dB": -15.23,
+     "pout_dBm": 6.43,
+     "evm_dB": -14.39,
      "aclr_dB_lower_upper": [
-      22.29,
-      22.3
+      21.38,
+      21.39
      ],
-     "mask_margin_dB": -5.42,
+     "mask_margin_dB": -6.36,
      "bb_vrms": 0.1958,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 6.78,
-     "evm_dB": -14.46,
+     "pout_dBm": 6.76,
+     "evm_dB": -13.69,
      "aclr_dB_lower_upper": [
-      21.45,
-      21.46
+      20.62,
+      20.62
      ],
-     "mask_margin_dB": -6.28,
+     "mask_margin_dB": -7.15,
      "bb_vrms": 0.2141,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 7.11,
-     "evm_dB": -13.75,
+     "pout_dBm": 7.06,
+     "evm_dB": -13.06,
      "aclr_dB_lower_upper": [
-      20.68,
-      20.69
+      19.92,
+      19.92
      ],
-     "mask_margin_dB": -7.08,
+     "mask_margin_dB": -7.87,
      "bb_vrms": 0.2341,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 7.41,
-     "evm_dB": -13.1,
+     "pout_dBm": 7.33,
+     "evm_dB": -12.49,
      "aclr_dB_lower_upper": [
-      19.97,
-      19.98
+      19.28,
+      19.28
      ],
-     "mask_margin_dB": -7.79,
+     "mask_margin_dB": -8.5,
      "bb_vrms": 0.2559,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 7.69,
-     "evm_dB": -12.51,
+     "pout_dBm": 7.57,
+     "evm_dB": -11.97,
      "aclr_dB_lower_upper": [
-      19.31,
-      19.32
+      18.69,
+      18.69
      ],
-     "mask_margin_dB": -8.45,
+     "mask_margin_dB": -9.49,
      "bb_vrms": 0.2798,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 7.93,
-     "evm_dB": -11.97,
+     "pout_dBm": 7.79,
+     "evm_dB": -11.5,
      "aclr_dB_lower_upper": [
-      18.71,
-      18.71
+      18.15,
+      18.15
      ],
-     "mask_margin_dB": -9.37,
+     "mask_margin_dB": -10.71,
      "bb_vrms": 0.306,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 8.14,
-     "evm_dB": -11.49,
+     "pout_dBm": 7.98,
+     "evm_dB": -11.08,
      "aclr_dB_lower_upper": [
-      18.16,
-      18.16
+      17.66,
+      17.66
      ],
-     "mask_margin_dB": -10.62,
+     "mask_margin_dB": -11.83,
      "bb_vrms": 0.3346,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 8.33,
-     "evm_dB": -11.06,
+     "pout_dBm": 8.15,
+     "evm_dB": -10.71,
      "aclr_dB_lower_upper": [
-      17.66,
-      17.65
+      17.22,
+      17.22
      ],
-     "mask_margin_dB": -11.69,
+     "mask_margin_dB": -12.79,
      "bb_vrms": 0.3658,
      "cfr_papr_dB": 8.0
     },
     {
-     "pout_dBm": 8.5,
-     "evm_dB": -10.68,
+     "pout_dBm": 8.3,
+     "evm_dB": -10.38,
      "aclr_dB_lower_upper": [
-      17.2,
-      17.19
+      16.82,
+      16.81
      ],
-     "mask_margin_dB": -12.7,
+     "mask_margin_dB": -13.69,
      "bb_vrms": 0.4,
      "cfr_papr_dB": 8.0
     }
@@ -2599,63 +2614,63 @@
    "achieved": [
     {
      "jitter_ps_rms": 0.0,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.88,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.28,
      "aclr_dB_lower_upper": [
-      35.85,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.48
+     "mask_margin_dB": 3.41
     },
     {
      "jitter_ps_rms": 0.3,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.87,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.28,
      "aclr_dB_lower_upper": [
-      35.83,
-      35.82
+      36.4,
+      36.4
      ],
-     "mask_margin_dB": 3.5
+     "mask_margin_dB": 3.39
     },
     {
      "jitter_ps_rms": 0.5,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.87,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.27,
      "aclr_dB_lower_upper": [
-      35.78,
-      35.79
+      36.35,
+      36.36
      ],
-     "mask_margin_dB": 3.29
+     "mask_margin_dB": 3.19
     },
     {
      "jitter_ps_rms": 1.0,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.85,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.25,
      "aclr_dB_lower_upper": [
-      35.6,
-      35.63
+      36.15,
+      36.18
      ],
-     "mask_margin_dB": 2.38
+     "mask_margin_dB": 2.32
     },
     {
      "jitter_ps_rms": 2.0,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.76,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.15,
      "aclr_dB_lower_upper": [
-      34.96,
-      35.02
+      35.43,
+      35.5
      ],
-     "mask_margin_dB": -0.05
+     "mask_margin_dB": -0.11
     },
     {
      "jitter_ps_rms": 3.0,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.62,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.0,
      "aclr_dB_lower_upper": [
-      34.08,
-      34.16
+      34.46,
+      34.55
      ],
-     "mask_margin_dB": -2.62
+     "mask_margin_dB": -2.61
     }
    ],
    "unit": "dB",
@@ -2669,63 +2684,63 @@
    "achieved": [
     {
      "skew_ps": 0,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.88,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.28,
      "aclr_dB_lower_upper": [
-      35.85,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.48
+     "mask_margin_dB": 3.41
     },
     {
      "skew_ps": 50,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.87,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.28,
      "aclr_dB_lower_upper": [
-      35.86,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.48
+     "mask_margin_dB": 3.41
     },
     {
      "skew_ps": 100,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.87,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.27,
      "aclr_dB_lower_upper": [
-      35.86,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.48
+     "mask_margin_dB": 3.41
     },
     {
      "skew_ps": 250,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.84,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.23,
      "aclr_dB_lower_upper": [
-      35.86,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.49
+     "mask_margin_dB": 3.41
     },
     {
      "skew_ps": 500,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.73,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.12,
      "aclr_dB_lower_upper": [
-      35.86,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.49
+     "mask_margin_dB": 3.41
     },
     {
      "skew_ps": 1000,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.33,
+     "pout_dBm": -0.02,
+     "evm_dB": -26.69,
      "aclr_dB_lower_upper": [
-      35.86,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.5
+     "mask_margin_dB": 3.4
     }
    ],
    "unit": "dB",
@@ -2739,63 +2754,63 @@
    "achieved": [
     {
      "lo_q_skew_ps": 0,
-     "image_rejection_dB_transistor": 54.52,
-     "equiv_phase_err_deg": 0.215,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.87,
+     "image_rejection_dB_transistor": 54.89,
+     "equiv_phase_err_deg": 0.206,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.27,
      "aclr_dB_lower_upper": [
-      35.85,
-      35.84
+      36.44,
+      36.42
      ],
-     "mask_margin_dB": 3.48
+     "mask_margin_dB": 3.42
     },
     {
      "lo_q_skew_ps": 10,
-     "image_rejection_dB_transistor": 24.48,
-     "equiv_phase_err_deg": 6.833,
-     "pout_dBm": 0.35,
-     "evm_dB": -22.86,
+     "image_rejection_dB_transistor": 24.42,
+     "equiv_phase_err_deg": 6.881,
+     "pout_dBm": -0.03,
+     "evm_dB": -22.96,
      "aclr_dB_lower_upper": [
-      35.74,
-      35.72
+      36.31,
+      36.29
      ],
-     "mask_margin_dB": 3.51
+     "mask_margin_dB": 3.47
     },
     {
      "lo_q_skew_ps": 20,
-     "image_rejection_dB_transistor": 18.51,
-     "equiv_phase_err_deg": 13.54,
-     "pout_dBm": 0.35,
-     "evm_dB": -18.41,
+     "image_rejection_dB_transistor": 18.24,
+     "equiv_phase_err_deg": 13.964,
+     "pout_dBm": -0.03,
+     "evm_dB": -18.2,
      "aclr_dB_lower_upper": [
-      35.46,
-      35.44
-     ],
-     "mask_margin_dB": 3.39
-    },
-    {
-     "lo_q_skew_ps": 2,
-     "image_rejection_dB_transistor": 37.51,
-     "equiv_phase_err_deg": 1.526,
-     "pout_dBm": 0.36,
-     "evm_dB": -26.56,
-     "aclr_dB_lower_upper": [
-      35.85,
-      35.83
+      35.98,
+      35.95
      ],
      "mask_margin_dB": 3.49
     },
     {
-     "lo_q_skew_ps": 5,
-     "image_rejection_dB_transistor": 30.26,
-     "equiv_phase_err_deg": 3.516,
-     "pout_dBm": 0.36,
-     "evm_dB": -25.41,
+     "lo_q_skew_ps": 2,
+     "image_rejection_dB_transistor": 39.39,
+     "equiv_phase_err_deg": 1.229,
+     "pout_dBm": -0.02,
+     "evm_dB": -27.05,
      "aclr_dB_lower_upper": [
-      35.82,
-      35.81
+      36.43,
+      36.41
      ],
-     "mask_margin_dB": 3.5
+     "mask_margin_dB": 3.42
+    },
+    {
+     "lo_q_skew_ps": 5,
+     "image_rejection_dB_transistor": 30.69,
+     "equiv_phase_err_deg": 3.346,
+     "pout_dBm": -0.02,
+     "evm_dB": -25.81,
+     "aclr_dB_lower_upper": [
+      36.4,
+      36.39
+     ],
+     "mask_margin_dB": 3.44
     }
    ],
    "unit": "dB",
@@ -2809,195 +2824,195 @@
    "achieved": {
     "amam_0020": {
      "vin": 0.02,
-     "pad_dBm_50ohm": -18.948,
-     "h2_dBc": -63.95,
-     "h3_dBc": -55.4,
-     "pad_h2_dBc": -57.44,
-     "pad_h3_dBc": -62.79
+     "pad_dBm_50ohm": -25.273,
+     "h2_dBc": -55.75,
+     "h3_dBc": -51.68,
+     "pad_h2_dBc": -51.89,
+     "pad_h3_dBc": -64.42
     },
     "amam_0050": {
      "vin": 0.05,
-     "pad_dBm_50ohm": -9.686,
-     "h2_dBc": -50.85,
-     "h3_dBc": -58.81,
-     "pad_h2_dBc": -48.7,
-     "pad_h3_dBc": -61.94
+     "pad_dBm_50ohm": -16.434,
+     "h2_dBc": -48.94,
+     "h3_dBc": -58.01,
+     "pad_h2_dBc": -45.44,
+     "pad_h3_dBc": -64.32
     },
     "amam_0100": {
      "vin": 0.1,
-     "pad_dBm_50ohm": -3.869,
-     "h2_dBc": -43.71,
-     "h3_dBc": -58.25,
-     "pad_h2_dBc": -43.19,
-     "pad_h3_dBc": -58.66
+     "pad_dBm_50ohm": -10.516,
+     "h2_dBc": -41.19,
+     "h3_dBc": -64.24,
+     "pad_h2_dBc": -40.35,
+     "pad_h3_dBc": -62.07
     },
     "amam_0150": {
      "vin": 0.15,
-     "pad_dBm_50ohm": -0.49,
-     "h2_dBc": -40.6,
-     "h3_dBc": -55.98,
-     "pad_h2_dBc": -40.36,
-     "pad_h3_dBc": -55.94
+     "pad_dBm_50ohm": -6.934,
+     "h2_dBc": -37.34,
+     "h3_dBc": -67.39,
+     "pad_h2_dBc": -37.0,
+     "pad_h3_dBc": -61.89
     },
     "amam_0200": {
      "vin": 0.2,
-     "pad_dBm_50ohm": 1.951,
-     "h2_dBc": -38.81,
-     "h3_dBc": -54.94,
-     "pad_h2_dBc": -38.67,
-     "pad_h3_dBc": -54.87
+     "pad_dBm_50ohm": -4.192,
+     "h2_dBc": -34.62,
+     "h3_dBc": -64.26,
+     "pad_h2_dBc": -34.45,
+     "pad_h3_dBc": -60.26
     },
     "amam_0300": {
      "vin": 0.3,
-     "pad_dBm_50ohm": 5.138,
-     "h2_dBc": -37.77,
-     "h3_dBc": -54.1,
-     "pad_h2_dBc": -37.69,
-     "pad_h3_dBc": -54.18
+     "pad_dBm_50ohm": -0.264,
+     "h2_dBc": -31.47,
+     "h3_dBc": -61.68,
+     "pad_h2_dBc": -31.41,
+     "pad_h3_dBc": -59.58
     },
     "amam_0400": {
      "vin": 0.4,
-     "pad_dBm_50ohm": 7.162,
-     "h2_dBc": -38.36,
-     "h3_dBc": -50.25,
-     "pad_h2_dBc": -38.3,
-     "pad_h3_dBc": -50.24
+     "pad_dBm_50ohm": 2.483,
+     "h2_dBc": -30.29,
+     "h3_dBc": -60.85,
+     "pad_h2_dBc": -30.25,
+     "pad_h3_dBc": -59.63
     },
     "amam_0500": {
      "vin": 0.5,
-     "pad_dBm_50ohm": 8.45,
-     "h2_dBc": -40.31,
-     "h3_dBc": -47.16,
-     "pad_h2_dBc": -40.25,
-     "pad_h3_dBc": -47.14
+     "pad_dBm_50ohm": 4.579,
+     "h2_dBc": -30.24,
+     "h3_dBc": -53.15,
+     "pad_h2_dBc": -30.22,
+     "pad_h3_dBc": -52.84
     },
     "amam_0600": {
      "vin": 0.6,
-     "pad_dBm_50ohm": 9.17,
-     "h2_dBc": -43.85,
-     "h3_dBc": -45.49,
-     "pad_h2_dBc": -43.77,
-     "pad_h3_dBc": -45.47
+     "pad_dBm_50ohm": 6.222,
+     "h2_dBc": -30.83,
+     "h3_dBc": -49.41,
+     "pad_h2_dBc": -30.81,
+     "pad_h3_dBc": -49.25
     },
     "amam_0800": {
      "vin": 0.8,
-     "pad_dBm_50ohm": 9.637,
-     "h2_dBc": -49.67,
-     "h3_dBc": -44.8,
-     "pad_h2_dBc": -49.52,
-     "pad_h3_dBc": -44.78
+     "pad_dBm_50ohm": 8.349,
+     "h2_dBc": -33.4,
+     "h3_dBc": -46.16,
+     "pad_h2_dBc": -33.39,
+     "pad_h3_dBc": -46.09
     },
     "amam_1000": {
      "vin": 1.0,
-     "pad_dBm_50ohm": 9.671,
-     "h2_dBc": -49.51,
-     "h3_dBc": -44.77,
-     "pad_h2_dBc": -49.37,
-     "pad_h3_dBc": -44.75
+     "pad_dBm_50ohm": 9.205,
+     "h2_dBc": -36.35,
+     "h3_dBc": -46.08,
+     "pad_h2_dBc": -36.33,
+     "pad_h3_dBc": -46.03
     },
     "amam_1300": {
      "vin": 1.3,
-     "pad_dBm_50ohm": 9.677,
-     "h2_dBc": -49.72,
-     "h3_dBc": -44.76,
-     "pad_h2_dBc": -49.57,
-     "pad_h3_dBc": -44.74
+     "pad_dBm_50ohm": 9.398,
+     "h2_dBc": -37.04,
+     "h3_dBc": -46.11,
+     "pad_h2_dBc": -37.03,
+     "pad_h3_dBc": -46.05
     },
     "amamsat_0020": {
      "vin": 0.02,
-     "pad_dBm_50ohm": -10.32,
-     "h2_dBc": -66.94,
-     "h3_dBc": -61.24,
-     "pad_h2_dBc": -66.59,
-     "pad_h3_dBc": -64.81
+     "pad_dBm_50ohm": -9.813,
+     "h2_dBc": -61.58,
+     "h3_dBc": -63.27,
+     "pad_h2_dBc": -59.25,
+     "pad_h3_dBc": -67.61
     },
     "amamsat_0050": {
      "vin": 0.05,
-     "pad_dBm_50ohm": -2.49,
-     "h2_dBc": -63.1,
-     "h3_dBc": -66.38,
-     "pad_h2_dBc": -61.23,
-     "pad_h3_dBc": -66.86
+     "pad_dBm_50ohm": -2.207,
+     "h2_dBc": -52.17,
+     "h3_dBc": -66.85,
+     "pad_h2_dBc": -51.92,
+     "pad_h3_dBc": -66.33
     },
     "amamsat_0100": {
      "vin": 0.1,
-     "pad_dBm_50ohm": 3.118,
-     "h2_dBc": -69.35,
-     "h3_dBc": -59.46,
-     "pad_h2_dBc": -69.49,
-     "pad_h3_dBc": -59.24
+     "pad_dBm_50ohm": 3.473,
+     "h2_dBc": -47.63,
+     "h3_dBc": -59.09,
+     "pad_h2_dBc": -47.63,
+     "pad_h3_dBc": -59.06
     },
     "amamsat_0150": {
      "vin": 0.15,
-     "pad_dBm_50ohm": 6.042,
-     "h2_dBc": -63.9,
-     "h3_dBc": -52.66,
-     "pad_h2_dBc": -64.48,
-     "pad_h3_dBc": -52.71
+     "pad_dBm_50ohm": 6.265,
+     "h2_dBc": -47.18,
+     "h3_dBc": -52.79,
+     "pad_h2_dBc": -47.22,
+     "pad_h3_dBc": -52.86
     },
     "amamsat_0200": {
      "vin": 0.2,
-     "pad_dBm_50ohm": 7.666,
-     "h2_dBc": -53.27,
-     "h3_dBc": -48.88,
-     "pad_h2_dBc": -53.54,
-     "pad_h3_dBc": -48.89
+     "pad_dBm_50ohm": 7.712,
+     "h2_dBc": -44.61,
+     "h3_dBc": -49.42,
+     "pad_h2_dBc": -44.7,
+     "pad_h3_dBc": -49.44
     },
     "amamsat_0300": {
      "vin": 0.3,
-     "pad_dBm_50ohm": 9.009,
-     "h2_dBc": -42.33,
-     "h3_dBc": -45.9,
-     "pad_h2_dBc": -42.4,
-     "pad_h3_dBc": -45.89
+     "pad_dBm_50ohm": 8.784,
+     "h2_dBc": -38.27,
+     "h3_dBc": -46.6,
+     "pad_h2_dBc": -38.32,
+     "pad_h3_dBc": -46.6
     },
     "amamsat_0400": {
      "vin": 0.4,
-     "pad_dBm_50ohm": 9.366,
-     "h2_dBc": -38.87,
-     "h3_dBc": -45.05,
-     "pad_h2_dBc": -38.92,
-     "pad_h3_dBc": -45.03
+     "pad_dBm_50ohm": 9.056,
+     "h2_dBc": -35.83,
+     "h3_dBc": -45.77,
+     "pad_h2_dBc": -35.87,
+     "pad_h3_dBc": -45.76
     },
     "amamsat_0500": {
      "vin": 0.5,
-     "pad_dBm_50ohm": 9.472,
-     "h2_dBc": -38.44,
-     "h3_dBc": -44.83,
-     "pad_h2_dBc": -38.49,
-     "pad_h3_dBc": -44.81
+     "pad_dBm_50ohm": 9.154,
+     "h2_dBc": -35.71,
+     "h3_dBc": -45.67,
+     "pad_h2_dBc": -35.75,
+     "pad_h3_dBc": -45.66
     },
     "amamsat_0600": {
      "vin": 0.6,
-     "pad_dBm_50ohm": 9.496,
-     "h2_dBc": -38.52,
-     "h3_dBc": -44.8,
-     "pad_h2_dBc": -38.57,
-     "pad_h3_dBc": -44.78
+     "pad_dBm_50ohm": 9.182,
+     "h2_dBc": -35.87,
+     "h3_dBc": -45.7,
+     "pad_h2_dBc": -35.92,
+     "pad_h3_dBc": -45.69
     },
     "amamsat_0800": {
      "vin": 0.8,
-     "pad_dBm_50ohm": 9.507,
-     "h2_dBc": -38.71,
-     "h3_dBc": -44.79,
-     "pad_h2_dBc": -38.76,
-     "pad_h3_dBc": -44.76
+     "pad_dBm_50ohm": 9.199,
+     "h2_dBc": -36.13,
+     "h3_dBc": -45.74,
+     "pad_h2_dBc": -36.17,
+     "pad_h3_dBc": -45.73
     },
     "amamsat_1000": {
      "vin": 1.0,
-     "pad_dBm_50ohm": 9.519,
-     "h2_dBc": -38.94,
-     "h3_dBc": -44.78,
-     "pad_h2_dBc": -38.99,
-     "pad_h3_dBc": -44.75
+     "pad_dBm_50ohm": 9.217,
+     "h2_dBc": -36.42,
+     "h3_dBc": -45.79,
+     "pad_h2_dBc": -36.47,
+     "pad_h3_dBc": -45.78
     },
     "amamsat_1300": {
      "vin": 1.3,
-     "pad_dBm_50ohm": 9.535,
-     "h2_dBc": -39.24,
-     "h3_dBc": -44.76,
-     "pad_h2_dBc": -39.29,
-     "pad_h3_dBc": -44.74
+     "pad_dBm_50ohm": 9.239,
+     "h2_dBc": -36.78,
+     "h3_dBc": -45.85,
+     "pad_h2_dBc": -36.82,
+     "pad_h3_dBc": -45.83
     }
    },
    "unit": "dBc",
@@ -3008,7 +3023,7 @@
   {
    "metric": "mean output power into 50 ohm differential, no board matching",
    "target": 0.0,
-   "achieved": 0.74,
+   "achieved": -4.7,
    "unit": "dBm",
    "condition": "full extracted chain, 0.3 V DC I baseband (CW at LO), code 15",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3017,7 +3032,7 @@
   {
    "metric": "SSB output power",
    "target": 0.0,
-   "achieved": 1.11,
+   "achieved": -4.33,
    "unit": "dBm",
    "condition": "full extracted chain, 0.3 V I/Q at 61 MHz",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3026,7 +3041,7 @@
   {
    "metric": "maximum output power (driver standalone, 0.6 V input)",
    "target": 0.0,
-   "achieved": 7.29,
+   "achieved": 6.85,
    "unit": "dBm",
    "condition": "tt/27C/3.3V extracted",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3035,7 +3050,7 @@
   {
    "metric": "driver voltage gain summed_rf -> pad",
    "target": 5.36,
-   "achieved": 5.6947,
+   "achieved": 5.6295,
    "unit": "V/V",
    "condition": "50 mV input, 2.44 GHz, extracted",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3044,7 +3059,7 @@
   {
    "metric": "supply current",
    "target": 61.7,
-   "achieved": 59.8977,
+   "achieved": 60.426,
    "unit": "mA",
    "condition": "code 15, 0.3 V input",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3054,12 +3069,12 @@
    "metric": "gain-code steps (pad dBm for code 1/2/4/8/12/15)",
    "target": null,
    "achieved": [
-    -16.32,
-    -9.19,
-    -2.52,
-    3.08,
-    5.83,
-    7.1
+    -17.67,
+    -10.33,
+    -3.42,
+    2.43,
+    5.32,
+    6.69
    ],
    "unit": "dBm",
    "condition": "standalone, 0.3 V input; code = rfdriver.gain[7:4]",
@@ -3069,7 +3084,7 @@
   {
    "metric": "mute isolation (chain, unmatched)",
    "target": null,
-   "achieved": 46.93,
+   "achieved": 42.59,
    "unit": "dB",
    "condition": "mute=1 vs mute=0, extracted chain",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3078,7 +3093,7 @@
   {
    "metric": "LO suppression at pad (chain SSB)",
    "target": null,
-   "achieved": 30.05,
+   "achieved": 24.52,
    "unit": "dBc",
    "condition": "ideal LO",
    "source": "generated/rf_tx-sim-ext.json",
@@ -3092,73 +3107,73 @@
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 0.89
+     "value": -4.78
     },
     {
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 1.06
+     "value": -4.82
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 0.31
+     "value": -4.6
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 0.49
+     "value": -4.59
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": -4.88
+     "value": -13.0
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": -4.58
+     "value": -12.98
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": -5.04
+     "value": -12.91
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": -4.75
+     "value": -12.96
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 4.34
+     "value": 1.49
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 4.53
+     "value": 1.64
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 3.66
+     "value": 1.02
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 3.85
+     "value": 1.18
     }
    ],
    "unit": "dBm",
@@ -3174,73 +3189,73 @@
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 52.7622
+     "value": 52.9005
     },
     {
      "corner": "tt",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 53.3762
+     "value": 53.5847
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 52.5502
+     "value": 52.5311
     },
     {
      "corner": "tt",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 53.1651
+     "value": 53.2116
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 49.9127
+     "value": 50.9055
     },
     {
      "corner": "ss",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 51.021
+     "value": 51.969
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 49.6598
+     "value": 50.3138
     },
     {
      "corner": "ss",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 50.7752
+     "value": 51.388
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.15,
-     "value": 55.2573
+     "value": 55.4657
     },
     {
      "corner": "ff",
      "temp_C": 22,
      "vdd_V": 3.35,
-     "value": 55.9577
+     "value": 56.2139
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.15,
-     "value": 54.9942
+     "value": 55.1683
     },
     {
      "corner": "ff",
      "temp_C": 32,
      "vdd_V": 3.35,
-     "value": 55.6813
+     "value": 55.9003
     }
    ],
    "unit": "mA",
@@ -3252,10 +3267,10 @@
    "metric": "stretch: output at LO/2 (1.22 GHz) and LO/4 (610 MHz)",
    "target": null,
    "achieved": {
-    "stretch_lo_div2": 9.95,
-    "stretch_lo_div2_large": 10.13,
-    "stretch_lo_div4": 10.65,
-    "stretch_lo_div4_large": 10.68
+    "stretch_lo_div2": 9.35,
+    "stretch_lo_div2_large": 9.95,
+    "stretch_lo_div4": 10.61,
+    "stretch_lo_div4_large": 10.66
    },
    "unit": "dBm",
    "condition": "extracted chain, 0.3 V / 0.7 V DC I, no board matching applied (50 ohm differential load)",
@@ -3265,7 +3280,7 @@
   {
    "metric": "schematic (no wiring parasitics) chain output for reference",
    "target": null,
-   "achieved": 4.01,
+   "achieved": 2.4,
    "unit": "dBm",
    "condition": "same bench, source netlists",
    "source": "generated/rf_tx-sim-sch.json",

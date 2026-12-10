@@ -35,7 +35,7 @@ def main():
     rows = []
     with open(reg) as fh:
         for lineno, line in enumerate(fh, 1):
-            if not re.match(r'\| [A-Z]+-\d', line):
+            if not re.match(r'\| [A-Z]+-[A-Z0-9]', line):
                 continue
             c = [x.strip() for x in line.strip().strip('|').split('|')]
             if len(c) < 7:

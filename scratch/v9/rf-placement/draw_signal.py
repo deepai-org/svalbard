@@ -24,6 +24,7 @@ p.add_argument('--lo-control-gds',type=Path,help='keep standard routes 1.2 um aw
 p.add_argument('--align-sink',action='store_true',help='align tracks to the center of the largest sink shape')
 p.add_argument('--anchor-um',type=float,nargs=2,metavar=('X','Y'),help='align the search grid to a known terminal access track')
 p.add_argument('--reserved',type=Path,nargs='*',default=[],help='reserve previously drawn path geometry')
+p.add_argument('--terminal-tapers',action='store_true',help='allow short default-width escapes on clock or reference macro pins')
 p.add_argument('--lo-width',type=float,default=1.32)
 args=p.parse_args()
 run=args.run
@@ -200,10 +201,13 @@ def access(terminal):
     return pts
 starts,goals=map(access,pins)
 if args.source_point:
-    if (anchor.x-x0)%step or (anchor.y-y0)%step:raise ValueError('common source is off the routing grid')
-    starts &= {(layers.index(args.source_point[0]),(anchor.y-y0)//step,(anchor.x-x0)//step)}
+    if (anchor.x-x0)%step or (anchor.y-y0)%step:
+        if not args.terminal_tapers:raise ValueError('common source is off the routing grid')
+        starts.clear()
+    else:
+        starts &= {(layers.index(args.source_point[0]),(anchor.y-y0)//step,(anchor.x-x0)//step)}
 taper_ends={}
-if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
+if not goals and (args.net.startswith('RAIL_') or args.terminal_tapers) and 1 not in pin_via:
     # Search short terminal escapes at the layer default width. The wide
     # route still needs a normal unobstructed grid node at the junction.
     for z,b in pins[1]:
@@ -221,7 +225,7 @@ if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
             taper_ends[key]=[layers[z],round(u*unit,4),round(v*unit,4)]
 source_escapes={}
 local_array_escapes=set()
-if args.lo_track_end and not starts:
+if (args.lo_track_end or args.terminal_tapers) and not starts:
     for z,b in pins[0]:
         half=round((.22 if z==2 else .14)/unit)
         if min(b.width(),b.height())<2*half:continue
@@ -233,6 +237,9 @@ if args.lo_track_end and not starts:
                 x,y=x0+int(i)*step,y0+int(j)*step
                 u=max(b.left+half,min(x,b.right-half))
                 v=max(b.bottom+half,min(y,b.top-half))
+                if args.terminal_tapers and args.source_point:
+                    u,v=anchor.x,anchor.y
+                    if not (b.left+half<=u<=b.right-half and b.bottom+half<=v<=b.top-half):continue
                 if z!=target_z:
                     pad=db.Region(db.Box(x-450,y-450,x+450,y+450))
                     if not via_clear[1][j,i] or not (pad.sized(round(.62/unit)) & physical_obs[z]).is_empty():continue
@@ -327,7 +334,7 @@ if starts and goals:
             if path[0] in source_escapes:
                 prefix=source_escapes[path[0]]
                 points=prefix+points
-                report['taper_steps']=[i for i in range(len(prefix)) if points[i][0]==points[i+1][0]]
+                report['taper_steps']=[i for i in range(len(prefix)) if points[i][0]==points[i+1][0]] + [i+len(prefix) for i in report.get('taper_steps',[])]
                 z=layers.index(prefix[0][0])
                 length=sum(abs(a[1]-b[1])+abs(a[2]-b[2]) for a,b in zip(points[:len(prefix)],points[1:]))
                 report['terminal_taper_um']=round(length,5)

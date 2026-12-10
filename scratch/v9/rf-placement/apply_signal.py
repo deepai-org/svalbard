@@ -8,11 +8,20 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('source',type=Path)
 p.add_argument('path_json',type=Path)
 p.add_argument('output',type=Path)
+p.add_argument('--branches',type=Path,nargs='*',default=[])
 args=p.parse_args()
 if args.source.resolve()==args.output.resolve():p.error('output must be distinct')
 s=args.source.read_text()
 r=json.loads(args.path_json.read_text())
-n=r['net']; ports=r['terminals']; path=r['path']
+n=r['net']
+ports=r.get('net_terminals',r['terminals'])
+pieces=[r]+[json.loads(f.read_text()) for f in args.branches]
+if any(b['net']!=n or b.get('net_terminals',b['terminals'])!=ports for b in pieces):
+    raise ValueError('inconsistent branch net or endpoints')
+if len(pieces)!=len(ports)-1 or {tuple(p) for b in pieces for p in b['terminals']}!={tuple(p) for p in ports}:
+    raise ValueError('incomplete branch coverage')
+if any(b['terminals'][0]!=ports[0] for b in pieces):raise ValueError('branches require a common source')
+steps=[seg for b in pieces for seg in zip(b['path'],b['path'][1:])]
 sections=re.split(r'(?m)^(NETS \d+ ;\s*$|END NETS\s*$)',s)
 if len(sections)!=5:raise ValueError('expected a single regular NETS section')
 def update(match):
@@ -26,15 +35,15 @@ def update(match):
     if 'NONDEFAULTRULE' not in head: head+=' + NONDEFAULTRULE '+rule
     if not re.search(r'(?m)^\s*- '+rule+r'\s*$',sections[0]):raise ValueError('missing NDR declaration')
     wires=[]
-    for (a,x,y),(b,u,v) in zip(path,path[1:]):
+    for (a,x,y),(b,u,v) in steps:
         x,y,u,v=[round(t*1000) for t in (x,y,u,v)]
         if a==b and (x==u) != (y==v):
             body=f'{a} ( {x} {y} ) ( {u} {v} )'
         elif (x,y)==(u,v) and abs(int(a[-1])-int(b[-1]))==1:
             body=f'{a} ( {x} {y} ) HMC_Via{min(a[-1],b[-1])}_2X2'
         else:raise ValueError('invalid path step')
-        wires.append(('      + FIXED ' if not wires else '      NEW ')+body)
-    return head+'\n'+'\n'.join(wires)+' ;'
+        if body not in wires: wires.append(body)
+    return head+'\n      + FIXED '+'\n      NEW '.join(wires)+' ;'
 sections[2],count=re.subn(r'(?ms)^\s*- '+re.escape(n)+r'\s+.*?;[ \t]*$',update,sections[2])
 if count!=1:raise ValueError(f'net matched {count} times')
 args.output.write_text(''.join(sections))

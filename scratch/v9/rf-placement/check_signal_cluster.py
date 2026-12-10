@@ -14,6 +14,7 @@ p.add_argument('gds',type=Path)
 p.add_argument('routed_def',type=Path)
 p.add_argument('target')
 p.add_argument('run',type=Path)
+p.add_argument('--also',nargs='*',default=[])
 args=p.parse_args()
 layout=db.Layout()
 layout.read(str(args.gds))
@@ -38,24 +39,27 @@ for name,route in routes.items():
     if not route['segs']:continue
     ln,a,b,w=max(route['segs'],key=lambda s:abs(s[2][0]-s[1][0])+abs(s[2][1]-s[1][1]))
     probes[name]=cluster(ln,[(a[i]+b[i])/2000 for i in (0,1)])
-key=probes[args.target]
 read=lambda name:json.loads((args.run/(name+'.json')).read_text())
 instances=read('place')['blocks']|read('pads')['pads']
 masters=read('masters')
-pins={}
-for name,pin in routes[args.target]['conn']:
-    if name.startswith('antd_'):continue
-    inst=instances[name]
-    master=masters[inst['master']]
-    hits=[]
-    for layer,rect in master['pins'][pin]:
-        if layer not in layers:continue
-        center=db.Point(*(round(((rect[i]+rect[i+2])/2+master['origin'][i])/layout.dbu) for i in (0,1)))
-        point=(db.Trans.from_s(inst['trans'])*center).to_dtype(layout.dbu)
-        hits.append(cluster(layer,(point.x,point.y)))
-    pins[name+'/'+pin]=hits
-merged=sorted(n for n,k in probes.items() if k==key and n!=args.target)
-missing=sorted(n for n,k in probes.items() if k is None)
-print(json.dumps(dict(target=args.target,physical_cluster=key,routed_nets_probed=len(probes),unprobed=missing,
-                      other_nets_in_cluster=merged,pins=pins),indent=2))
-sys.exit(key is None or bool(merged) or bool(missing) or any(key not in hits for hits in pins.values()))
+results={}
+for target in [args.target,*args.also]:
+    key=probes[target]
+    pins={}
+    for name,pin in routes[target]['conn']:
+        if name.startswith('antd_'):continue
+        inst=instances[name]
+        master=masters[inst['master']]
+        hits=[]
+        for layer,rect in master['pins'][pin]:
+            if layer not in layers:continue
+            center=db.Point(*(round(((rect[i]+rect[i+2])/2+master['origin'][i])/layout.dbu) for i in (0,1)))
+            point=(db.Trans.from_s(inst['trans'])*center).to_dtype(layout.dbu)
+            hits.append(cluster(layer,(point.x,point.y)))
+        pins[name+'/'+pin]=hits
+    merged=sorted(n for n,k in probes.items() if k==key and n!=target)
+    missing=sorted(n for n,k in probes.items() if k is None)
+    results[target]=dict(physical_cluster=key,other_nets_in_cluster=merged,pins=pins,
+                         connected=key is not None and not merged and all(key in hits for hits in pins.values()))
+print(json.dumps(dict(routed_nets_probed=len(probes),unprobed=missing,signals=results),indent=2))
+sys.exit(bool(missing) or not all(v['connected'] for v in results.values()))

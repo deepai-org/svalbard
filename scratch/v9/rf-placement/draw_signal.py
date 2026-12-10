@@ -12,6 +12,7 @@ import numpy as np
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('net')
+p.add_argument('--branch',type=int,help='sink index in the net terminal list, relative to source zero')
 p.add_argument('--margin',type=float,default=100)
 p.add_argument('--pitch',type=float,default=1)
 p.add_argument('--gds',type=Path)
@@ -26,6 +27,10 @@ unit=layout.dbu
 masters=read('masters')
 instances=read('place')['blocks'] | read('pads')['pads']
 ends=read('nets')[args.net]['ends']
+all_ends=ends
+if args.branch is not None:
+    if not 1<=args.branch<len(ends):p.error('branch index out of range')
+    ends=[ends[0],ends[args.branch]]
 if len(ends)!=2: raise ValueError('this routing pass requires two terminals')
 layers=['Metal3','Metal4','Metal5']
 widths=[2.24,2.24,2.64] if args.net.startswith('LNA_') else [1.12,1.12,1.32]
@@ -53,7 +58,8 @@ def mask(region):
         b=piece.bbox()
         i=max(0,math.ceil((b.left-x0)/step));j=max(0,math.ceil((b.bottom-y0)/step))
         k=min(nx-1,(b.right-x0)//step);l=min(ny-1,(b.top-y0)//step)
-        out[j:l+1,i:k+1]=True
+        if i<=k and j<=l:
+            out[j:l+1,i:k+1]=True
     return out
 
 
@@ -95,7 +101,7 @@ def access(terminal):
             pts.add((z,int(j),int(i)))
     return pts
 starts,goals=map(access,pins)
-report=dict(net=args.net,terminals=ends,source_access=len(starts),sink_access=len(goals),
+report=dict(net=args.net,terminals=ends,net_terminals=all_ends,source_access=len(starts),sink_access=len(goals),
             pitch_um=args.pitch,width_um=widths)
 if starts and goals:
     gy0=min(j for z,j,i in goals); gy1=max(j for z,j,i in goals)

@@ -1,4 +1,4 @@
-"""Check both embedded PLL masters against their delivered physical geometry."""
+"""Compare embedded masters against delivered physical geometry."""
 import argparse
 import hashlib
 import json
@@ -21,11 +21,12 @@ def region(layout, cell, key):
 parser = argparse.ArgumentParser()
 parser.add_argument('chip', type=Path)
 parser.add_argument('master_dir', type=Path)
+parser.add_argument('--masters', nargs='+', default=['pll_ring', 'pll_ring_core'])
 args = parser.parse_args()
 chip = read_layout(args.chip)
 used = {index for top in chip.top_cells() for index in top.called_cells()}
 result = {}
-for name in ('pll_ring', 'pll_ring_core'):
+for name in args.masters:
     path = args.master_dir / (name + '.gds')
     master = read_layout(path)
     source = master.cell('pt_' + name)

@@ -1,0 +1,70 @@
+{
+  "VREG_TX": {
+    "source": [
+      "pll_vreg2",
+      "VOUT_TX"
+    ],
+    "sink": [
+      "pll_tx",
+      "VDD"
+    ],
+    "reached": true,
+    "via4_in_component": 967,
+    "placement_via4": 967,
+    "metal_area_um2": {
+      "Metal4": 3500.0,
+      "Metal5": 7404.0
+    }
+  },
+  "VREG_CDR": {
+    "source": [
+      "pll_vreg2",
+      "VOUT_CDR"
+    ],
+    "sink": [
+      "pll_cdr",
+      "VDD"
+    ],
+    "reached": true,
+    "via4_in_component": 4396,
+    "placement_via4": 4396,
+    "metal_area_um2": {
+      "Metal4": 17020.0,
+      "Metal5": 29586.0
+    }
+  },
+  "RF_TX_P": {
+    "source": [
+      "rfdriver",
+      "pad_p"
+    ],
+    "sink": [
+      "pad_rf_tx",
+      "PAD_P"
+    ],
+    "reached": true,
+    "via4_in_component": 1676,
+    "placement_via4": 1676,
+    "metal_area_um2": {
+      "Metal4": 5964.0,
+      "Metal5": 5733.0
+    }
+  },
+  "RF_TX_N": {
+    "source": [
+      "rfdriver",
+      "pad_n"
+    ],
+    "sink": [
+      "pad_rf_tx",
+      "PAD_N"
+    ],
+    "reached": true,
+    "via4_in_component": 746,
+    "placement_via4": 746,
+    "metal_area_um2": {
+      "Metal4": 6694.0,
+      "Metal5": 10048.0
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "openroad_exit": 0,
+  "post_antenna_written": true,
+  "route_done": true,
+  "sigw": {
+    "routed_def_sha256": "e31054b8c7cd990f2a093c127786344dcad6db274c53ce981f9d966184d037f7",
+    "net_count": 29,
+    "nets_with_m1": 25,
+    "metal1_um": {
+      "HOST_CLK": 53.76,
+      "LNA_SRC_N": 177.52,
+      "LNA_SRC_P": 0.0,
+      "LNA_TAIL": 0.0,
+      "LNA_TANK_N": 143.36,
+      "LNA_TANK_P": 122.64,
+      "LNA_VTK": 301.28,
+      "LOI_IN": 264.88,
+      "LOI_IP": 0.0,
+      "LOI_QN": 0.0,
+      "LOI_QP": 201.04,
+      "LO_IN": 453.04,
+      "LO_IP": 448.56,
+      "LO_QN": 185.92,
+      "LO_QP": 464.24,
+      "REF_IN": 316.96,
+      "REF_IN_N": 300.16,
+      "RFA_I_N": 31.36,
+      "RFA_I_P": 20.72,
+      "RF_RX_N": 259.84,
+      "RF_RX_P": 286.72,
+      "TXLO_QN": 92.96,
+      "TXLO_QP": 249.2,
+      "TXQ_N": 104.16,
+      "TXQ_P": 99.68,
+      "TXS_N": 106.96,
+      "TXS_P": 19.04,
+      "VREF_CONV": 295.12,
+      "WIRE_CK": 118.72
+    }
+  },
+  "violation_counts": {
+    "Metal Spacing": 12,
+    "Short": 5
+  },
+  "shorts": 5,
+  "v7_routed_def_sha256": "00c4984c82a8b090e6c2671d4715f8096404f2d530be0de7413142e673d83dec",
+  "regressed": {
+    "HOST_CLK": {
+      "r_ohm": [
+        352.58,
+        357.22
+      ]
+    },
+    "LNA_SRC_N": {
+      "m1_um": [
+        171.4,
+        177.5
+      ]
+    },
+    "LNA_TAIL": {
+      "r_ohm": [
+        41.01,
+        43.72
+      ]
+    },
+    "LNA_TANK_N": {
+      "r_ohm": [
+        40.98,
+        43.01
+      ]
+    },
+    "LO_IN": {
+      "r_ohm": [
+        411.15,
+        416.77
+      ],
+      "m1_um": [
+        446.9,
+        453.0
+      ]
+    },
+    "LO_QN": {
+      "r_ohm": [
+        435.74,
+        441.17
+      ],
+      "m1_um": [
+        70.6,
+        185.9
+      ]
+    },
+    "RAIL_debug": {
+      "single_cut": [
+        94,
+        100
+      ]
+    },
+    "RAIL_lo": {
+      "single_cut": [
+        35,
+        37
+      ]
+    },
+    "RAIL_lod": {
+      "m1_um": [
+        173.6,
+        177.5
+      ]
+    },
+    "RAIL_rf_rx": {
+      "r_ohm": [
+        283.32,
+        315.88
+      ],
+      "single_cut": [
+        51,
+        70
+      ]
+    },
+    "RAIL_rf_tx": {
+      "r_ohm": [
+        329.56,
+        337.43
+      ],
+      "single_cut": [
+        32,
+        38
+      ]
+    },
+    "RF_RX_N": {
+      "r_ohm": [
+        127.9,
+        130.91
+      ]
+    },
+    "RF_RX_P": {
+      "r_ohm": [
+        124.38,
+        138.83
+      ]
+    }
+  },
+  "absolute_v2_failures": 15,
+  "def_gate_pass": false
+}

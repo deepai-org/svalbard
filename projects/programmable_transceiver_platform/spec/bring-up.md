@@ -162,8 +162,8 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
    `require_input_clock`). Needs no REF_IN. Check: CLK_OBS source 13 (host word clock), DBG_OBS 10 (TX ring lock);
    `pllvreg.config.*_bypass` stays 1 (reset) for bring-up. Alternative: the CDR ring (`ring_c.config.line_pll` = 1,
    `hf_prescale`, `host_clk` = host_follow 5).
-   - **Mandatory `pt_pll_vreg2` bring-up rules (`TIM-40`, verified in `integration/killers/generated/tim40-v2.json`):**
-     `pt_pll_vreg2` shares one gate `VG` regulated only from `VOUT_TX`:
+   - **v6 RF and wired regulators.** Both v6 chips use the r3 regulator with independent TX and CDR feedback loops. TIM-40 is closed. The tested mixed-bypass state dropped the CDR rail by 23 mV on wired and 56–61 mV on RF. Wired bring-up may retain the earlier sequence as a precaution. [Regulator measurements](../../../scratch/v6/vreg2/REPORT.md)
+   - **Earlier r1/r2 regulators (v3–v5).** These revisions share a single gate regulated from `VOUT_TX`. The following sequence is mandatory on those parts. [Earlier regulator measurements](../integration/killers/generated/tim40-v2.json)
      1. **`BYP_TX = 1, BYP_CDR = 0` is FORBIDDEN** (drives `VG` off and collapses `VOUT_CDR` by `−1.33..−1.49 V` down to `1.19–1.62 V`; `BYP_TX = 0, BYP_CDR = 1` is safe).
      2. **Never clear `BYP 1 → 0` while PLLs are loaded** (browns out both rails to `1.08–1.55 V`). To enter regulated mode, clear `BYP_TX = BYP_CDR = 0` **while both ring PLLs are disabled**, wait **`≥ 100 µs`** (`t_recover_50mv ≤ 37 µs`), and then enable the PLLs (`150–205 mV` load step, settles in `13–16 µs`).
      3. **RX-only mode (`pll_tx` off, `pll_cdr` active) with `BYP = 0` sags `VOUT_CDR` `−479..−751 mV`** (down to `2.00 V` on `pt_rf` / `2.20 V` on `pt_wired`): keep `pll_tx` enabled OR set `BYP_CDR = 1` (with `BYP_TX = 0`).

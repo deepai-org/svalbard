@@ -12,4 +12,6 @@ Two compound identifiers were omitted when the v6 ERRATA.md assets were generate
 | pt_wired-v6 | `b13ff463f85116a8764c01b779f18aaf86d5324d3b01b00130d67c7995a4d2b9` |
 | pt_rf-v6 | `a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209` |
 
+**Wired bring-up clarification.** The mandatory TIM-40 bypass ordering in the original wired summary applies to r1/r2 regulators. Both v6 chips ship the r3 regulator with independent feedback loops. The wired release may keep the earlier sequence as a precaution. [Regulator measurements](../../v6/vreg2/REPORT.md)
+
 Source records are the VER-KL1 and RXR-ESD-1 rows in `projects/programmable_transceiver_platform/spec/risk-register.md` at the corresponding release tag.

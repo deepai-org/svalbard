@@ -41,6 +41,14 @@ combined={n:{z:db.Region() for z in (3,4,5)} for n in names}
 
 def draw(path):
     centers=[(z,round(x*1000),round(y*1000)) for z,x,y in path]
+    # Offset the full straight segment at a bend. Offsetting intermediate
+    # raster points independently can make the inner lane double back.
+    vertices=[]
+    for point in centers:
+        if len(vertices)>=2 and vertices[-2][0]==vertices[-1][0]==point[0] and vector(vertices[-2],vertices[-1])==vector(vertices[-1],point):
+            vertices[-1]=point
+        else:vertices.append(point)
+    centers=vertices
     directions=[vector(a,b) for a,b in zip(centers,centers[1:])]
     directions=[v if v!=(0,0) else None for v in directions]
     tracks={}

@@ -11,6 +11,8 @@ import numpy as np
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('pins',type=Path)
+p.add_argument('--separate-branches',action='store_true',help='reserve the occupied bundle width before routing the next branch')
+p.add_argument('--turn-run',type=float,default=0,help='minimum straight run following a turn, in micrometers')
 p.add_argument('--pitch',type=int,default=4)
 args=p.parse_args()
 step=args.pitch
@@ -73,27 +75,52 @@ def path(starts,ends):
     def lower(k):
         z,j,i=k
         return step*(max(0,ylo-j,j-yhi)+max(0,xlo-i,i-xhi))
-    dist=dict(starts);pred={};q=[(v+lower(k),v,k) for k,v in starts.items()];heapq.heapify(q)
+    # Offset tracks on the inside of two successive bends need at least
+    # twice the outer-track offset. Reserve the full straight at each bend.
+    turn_steps=max(1,math.ceil(args.turn_run/step))
+    moves=((0,1),(1,0),(0,-1),(-1,0))
+    dist={(*k,-1):v for k,v in starts.items()};pred={}
+    q=[(v+lower(k[:3]),v,k) for k,v in dist.items()];heapq.heapify(q)
     best=float('inf');last=None
     while q:
         estimate,d,k=heapq.heappop(q)
         if d!=dist[k]: continue
         if estimate>=best: break
-        if k in ends and d+ends[k]<best:best=d+ends[k];last=k
-        z,j,i=k
-        for zz,jj,ii,c in ((z,j,i+1,step),(z,j,i-1,step),(z,j+1,i,step),(z,j-1,i,step),(z+1,j,i,24),(z-1,j,i,24)):
-            if not(0<=zz<3 and 0<=jj<ny and 0<=ii<nx and free[zz,jj,ii]): continue
-            nk=(zz,jj,ii)
+        z,j,i,heading=k
+        if k[:3] in ends and d+ends[k[:3]]<best:best=d+ends[k[:3]];last=k
+        options=[]
+        for direction,(dy,dx) in enumerate(moves):
+            if heading>=0 and (direction-heading)%4==2:continue
+            count=turn_steps if heading!=direction else 1
+            jj,ii=j+dy*count,i+dx*count
+            if not(0<=jj<ny and 0<=ii<nx):continue
+            if not all(free[z,j+dy*t,i+dx*t] for t in range(1,count+1)):continue
+            options.append(((z,jj,ii,direction),count*step))
+        for zz in (z-1,z+1):
+            if 0<=zz<3 and free[zz,j,i]:options.append(((zz,j,i,heading),24))
+        for nk,c in options:
             if d+c<dist.get(nk,float('inf')):
-                dist[nk]=d+c;pred[nk]=k;heapq.heappush(q,(d+c+lower(nk),d+c,nk))
+                dist[nk]=d+c;pred[nk]=k;heapq.heappush(q,(d+c+lower(nk[:3]),d+c,nk))
     if last is None:return None
     pts=[last]
     while pts[-1] in pred:pts.append(pred[pts[-1]])
     pts.reverse()
-    return [[z+3,x0+i*step,y0+j*step] for z,j,i in pts]
+    return [[z+3,x0+i*step,y0+j*step] for z,j,i,_ in pts]
+
 starts=access('lo_ext')
-out=dict(bundle_um=span,pitch_um=step,free_grid_points=[int(v.sum()) for v in free],source_access=len(starts),sinks={})
+out=dict(turn_run_um=args.turn_run,bundle_um=span,pitch_um=step,free_grid_points=[int(v.sum()) for v in free],source_access=len(starts),sinks={})
 for n in ('rxmix_i','rxmix_q','lo_txbuf'):
     ends=access(n)
-    out['sinks'][n]=dict(access=len(ends),path=path(starts,ends))
+    route=path(access('lo_ext') if args.separate_branches else starts,ends)
+    out['sinks'][n]=dict(access=len(ends),path=route)
+    if args.separate_branches and route:
+        for a,b in zip(route,route[1:]):
+            z,x,y=a;zz,xx,yy=b
+            # Both centerlines may offset an outer lane at a turn.
+            clearance=2*pad+step/2
+            i=max(0,math.ceil((min(x,xx)-clearance-x0)/step))
+            j=max(0,math.ceil((min(y,yy)-clearance-y0)/step))
+            k=min(nx-1,math.floor((max(x,xx)+clearance-x0)/step))
+            l=min(ny-1,math.floor((max(y,yy)+clearance-y0)/step))
+            for layer in {z,zz}:free[layer-3,j:l+1,i:k+1]=False
 print(json.dumps(out))

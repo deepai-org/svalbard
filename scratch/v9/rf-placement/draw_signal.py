@@ -12,6 +12,7 @@ import numpy as np
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('net')
+p.add_argument('--source-point',nargs=3,metavar=('LAYER','X','Y'),help='force every branch to share an exact terminal landing')
 p.add_argument('--source',help='source terminal as instance/pin, e.g. pdn/BAR0')
 p.add_argument('--sink',help='explicit sink terminal as instance/pin')
 p.add_argument('--branch',type=int,help='sink index in the net terminal list, relative to source zero')
@@ -77,6 +78,13 @@ for inst,pin in ends:
         box=db.Box(*(round((v+master['origin'][i%2])/unit) for i,v in enumerate(rect)))
         result.append((layers.index(layer),trans*box))
     pins.append(result)
+if args.source_point:
+    layer,x,y=args.source_point
+    anchor=db.Point(round(float(x)/unit),round(float(y)/unit))
+    pins[0]=[(z,b) for z,b in pins[0] if layers[z]==layer and b.contains(anchor)]
+    if not pins[0]:raise ValueError('common source point lies outside the source pin')
+    if args.align_sink or args.anchor_um:p.error('common source point sets the grid anchor')
+    args.anchor_um=[float(x),float(y)]
 if args.net.startswith('RAIL_') and len(pins[0])>8:
     sinkbox=db.Region([b for _,b in pins[1]]).bbox()
     def gap(zb):
@@ -156,6 +164,9 @@ def access(terminal):
             pts.add((z,int(j),int(i)))
     return pts
 starts,goals=map(access,pins)
+if args.source_point:
+    if (anchor.x-x0)%step or (anchor.y-y0)%step:raise ValueError('common source is off the routing grid')
+    starts &= {(layers.index(args.source_point[0]),(anchor.y-y0)//step,(anchor.x-x0)//step)}
 taper_ends={}
 if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
     # Search short terminal escapes at the layer default width. The wide

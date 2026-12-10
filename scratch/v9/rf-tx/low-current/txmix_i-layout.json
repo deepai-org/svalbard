@@ -1,0 +1,95 @@
+{
+ "block": "txmix_i",
+ "cell": "pt_txmix_i",
+ "image": "svalbard/gf180-canary-compat:2026.12",
+ "image_id": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
+ "pdk": "/foss/pdks/gf180mcuD (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7)",
+ "drc_errors": 0,
+ "lvs_unique_match": true,
+ "lvs_final": "Final result: Circuits match uniquely.",
+ "lvs_name_equivalent": true,
+ "bbox_um": {
+  "x0": 0.0,
+  "y0": -90.60000000000012,
+  "x1": 237.85999999999987,
+  "y1": 1.0
+ },
+ "width_um": 237.86,
+ "height_um": 91.6,
+ "area_um2": 21788.0,
+ "area_ceiling_um2": 27300,
+ "rows": [
+  [
+   "QA",
+   "QB",
+   "QC",
+   "QD",
+   "GM_p",
+   "GM_n",
+   "RDEG",
+   "SATSW",
+   "SWB_p",
+   "SWD_p",
+   "SWB_n",
+   "SWD_n"
+  ],
+  [
+   "TAIL_p",
+   "TAIL_n",
+   "DIODE",
+   "BSW",
+   "BPD",
+   "CLG_p",
+   "CLG_n",
+   "RATB_B",
+   "RATB_T"
+  ],
+  [
+   "IEN_N",
+   "IEN_P",
+   "ISEL_N",
+   "ISEL_P",
+   "GD_NA",
+   "GD_NB",
+   "GD_PA",
+   "GD_PB",
+   "ID_N",
+   "ID_P",
+   "GB_NA",
+   "GB_NB",
+   "GB_PA",
+   "GB_PB",
+   "IB_N",
+   "IB_P",
+   "GSAT_NA",
+   "GSAT_NB",
+   "GSAT_PA",
+   "GSAT_PB",
+   "ISAT_N",
+   "ISAT_P"
+  ]
+ ],
+ "trunked_nets": 24,
+ "circuit": {
+  "devices": 43,
+  "mos_instances": 40,
+  "mos_fingers": 59,
+  "resistors": 3,
+  "nets": 34
+ },
+ "supply_straps_um": {},
+ "supply_bars_um": {},
+ "supply_pins_um": {},
+ "hashes": {
+  "txmix_i.spice": "9fb198a9548907c7189e30391b1d38452f8fef1a8020292ef4bdb252dfb5930e",
+  "circuits.py": "4ed513a72687ba9affb5c2553863bd3c404542ca111c2dadc082b69a71f553c5",
+  "layoutlib.py": "10b7ac687a6cac82e2fa4bb1df9b49014043f38bb6941b0781d6fddd6cf6b5d5",
+  "generate.py": "fee43e016eefcf0f2e68e5459a0fd1ce480a91db6ca64ecb8bc2eb1c93358b3c",
+  "txmix_i.gds": "7401b14714ef5b8ae8e37016238838ff582b3765901266c0aa8e0fae069e4c6d",
+  "txmix_i.ext.spice": "829ee010d6e550e0207bc891306f73f570448302f41bafd4b0af44511973f3a6"
+ },
+ "limitations": [
+  "Extraction is capacitance-only (ext2spice cthresh 0); wire and via resistance are not extracted.",
+  "Single-block DRC with the Magic gf180mcuD deck; no KLayout signoff deck, antenna or density run."
+ ]
+}

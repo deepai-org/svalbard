@@ -1,0 +1,63 @@
+{
+ "block": "txsum",
+ "cell": "pt_txsum",
+ "image": "svalbard/gf180-canary-compat:2026.12",
+ "image_id": "sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39",
+ "pdk": "/foss/pdks/gf180mcuD (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7)",
+ "drc_errors": 0,
+ "lvs_unique_match": true,
+ "lvs_final": "Final result: Circuits match uniquely.",
+ "lvs_name_equivalent": true,
+ "bbox_um": {
+  "x0": 0.0,
+  "y0": -50.42000000000002,
+  "x1": 83.94000000000003,
+  "y1": 1.0
+ },
+ "width_um": 83.94,
+ "height_um": 51.42,
+ "area_um2": 4316.2,
+ "area_ceiling_um2": 5600,
+ "rows": [
+  [
+   "RI_p",
+   "RQ_p",
+   "RL_p",
+   "RL_n",
+   "RQ_n",
+   "RI_n"
+  ],
+  [
+   "HDR",
+   "CL_p",
+   "CL_n",
+   "RATB_p",
+   "RATB_n",
+   "IEN_N",
+   "IEN_P"
+  ]
+ ],
+ "trunked_nets": 11,
+ "circuit": {
+  "devices": 13,
+  "mos_instances": 5,
+  "mos_fingers": 8,
+  "resistors": 8,
+  "nets": 12
+ },
+ "supply_straps_um": {},
+ "supply_bars_um": {},
+ "supply_pins_um": {},
+ "hashes": {
+  "txsum.spice": "35974b3680694421c7268ca0f0058dbeffa762f1c7d6310add681ad23a05466b",
+  "circuits.py": "4ed513a72687ba9affb5c2553863bd3c404542ca111c2dadc082b69a71f553c5",
+  "layoutlib.py": "10b7ac687a6cac82e2fa4bb1df9b49014043f38bb6941b0781d6fddd6cf6b5d5",
+  "generate.py": "fee43e016eefcf0f2e68e5459a0fd1ce480a91db6ca64ecb8bc2eb1c93358b3c",
+  "txsum.gds": "7f8747d8a54434627517084289b137c5f362ba2531c9d68333ecfc4c359350e5",
+  "txsum.ext.spice": "f84607a926bb72b7af800d0627526dac3c23c99b48304885550277e197de0820"
+ },
+ "limitations": [
+  "Extraction is capacitance-only (ext2spice cthresh 0); wire and via resistance are not extracted.",
+  "Single-block DRC with the Magic gf180mcuD deck; no KLayout signoff deck, antenna or density run."
+ ]
+}

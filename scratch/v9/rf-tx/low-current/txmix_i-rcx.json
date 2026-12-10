@@ -1,0 +1,62 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/tmp/v9b-mixer-l48-n5/generated/txmix_i.gds",
+ "gds_sha256": "7401b14714ef5b8ae8e37016238838ff582b3765901266c0aa8e0fae069e4c6d",
+ "top": "pt_txmix_i",
+ "tol": "0.001",
+ "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 1.254,
+  "ground_c_after_pf": 0.302,
+  "ground_c_ref_pf": 0.302,
+  "coupling_pairs_added": 0,
+  "coupling_added_pf": 0.0,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 33,
+  "nets_with_r": 32,
+  "resistors": 600,
+  "r_total_ohm": 60552.3,
+  "coupling_pf": 0.476
+ },
+ "coverage_routed": {
+  "nets": 33,
+  "with_r": 33,
+  "without_r": []
+ },
+ "ground_c_check": {
+  "nets": 33,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "GSAT_x",
+    0.0
+   ],
+   [
+    "out_p",
+    0.0
+   ],
+   [
+    "GD_x",
+    0.0
+   ],
+   [
+    "GB_x",
+    0.0
+   ],
+   [
+    "src_p",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

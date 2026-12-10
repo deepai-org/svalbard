@@ -1,0 +1,18 @@
+{
+  "tool": "OpenROAD 26Q3-850-gc74892e7b",
+  "image_id": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7",
+  "loaded_def_sha256": "b0fc15d1c8adba899de86ad86cf1b01f88e53225c808126c1701af14c23f4132",
+  "route_tcl_sha256": "7d898da45c2d83eb739d4151a13a9b7637a8550cefea73fbf51a4fe253a35ec6",
+  "stage": "After set_routing_layers, before global and detailed routing",
+  "measurements": {
+    "SIG_M1=1": "ROUTE_LAYER_AUDIT signal=1..5 clock=2..5",
+    "SIG_M1=0": "ROUTE_LAYER_AUDIT signal=2..5 clock=2..5"
+  },
+  "query": [
+    "getMinRoutingLayer",
+    "getMaxRoutingLayer",
+    "getMinLayerForClock",
+    "getMaxLayerForClock"
+  ],
+  "unsupported_detailed_route_option": "detailed_route -bottom_routing_layer Metal2 returns DRT-0509 in this image"
+}

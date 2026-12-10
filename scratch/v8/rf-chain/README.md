@@ -30,8 +30,10 @@ The high-gain pulsed blocker uses the same −42 dBm wanted and −15 dBm blocke
 
 ### HE20 using the 16 ns carrier table
 
-At 0.50 V command scale, after nominal host I/Q correction, the peak radial drive is 1.389 V, within the 0–1.5 V measurement table. The 50 Ω load sees −9.375 dBm, EVM is −19.334 dB, lower/upper ACLR is 27.03/26.92 dB and the mask margin is −30.06 dB. The best calibrated EVM among fully interpolated packets is −25.04 dB at −18.30 dBm. This confirms the MCS7 miss after extending the carrier simulation from 8 to 16 ns. See `tx-tt-packet-16ns.json`.
+At 0.50 V command scale, after nominal host I/Q correction, the peak radial drive is 1.389 V, within the 0–1.8 V measurement table. The 50 Ω load sees −9.375 dBm, EVM is −19.334 dB, lower/upper ACLR is 27.03/26.92 dB and the mask margin is −30.06 dB. The best calibrated EVM among fully interpolated packets is −25.04 dB at −18.30 dBm. This confirms the MCS7 miss after extending the carrier simulation from 8 to 16 ns. See `tx-tt-packet-16ns.json`.
 
 ```sh
-python3 tx_metrics.py tx-settling dac/released-dac-i.json dac/released-dac-q.json --filters filter --levels 0 .03 .1 .2 .4 .7 .9 1 1.2 1.5 --rms .50 --calibrate-iq
+python3 tx_metrics.py tx-settling dac/released-dac-i.json dac/released-dac-q.json --filters filter --levels 0 .03 .1 .2 .4 .7 .9 1 1.2 1.5 1.8 --rms .50 --calibrate-iq
 ```
+
+The 1.8 V endpoint bounds every packet sample across all 15 command scales in both calibration modes. None of these 30 settled screens met the joint MCS7 limits.

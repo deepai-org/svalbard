@@ -1,0 +1,91 @@
+{
+  "scope": "Archived physical evidence for byte-identical RF v7 fallback.",
+  "filled_gds_sha256": "a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209",
+  "unfilled_gds_sha256": "ba8d9bd7e882c9110435859fcaf45d7401934107faf31b3616e4f8662209969c",
+  "routed_def_sha256": "00c4984c82a8b090e6c2671d4715f8096404f2d530be0de7413142e673d83dec",
+  "signoff": {
+    "source": "/home/ubuntu/svalbard/scratch/release/pt_rf/v7/signoff.json",
+    "sha256": "57a4288d0b4bba77b0b71c4604bedf5eed02fbbbb3358393c253d3429e66e84c",
+    "pass_": true,
+    "checks": {
+      "check_top": "pass",
+      "drt": "pass",
+      "macro_supply": "pass",
+      "check_conn": "pass",
+      "lvs_name": "pass",
+      "padsup": "pass",
+      "cup": "pass",
+      "shortcheck": "pass",
+      "grid_conn": "pass",
+      "chip_smoke": "pass",
+      "density": "info",
+      "density_filled": "pass",
+      "antenna": "pass",
+      "drc_main": "pass",
+      "lvs_bb": "pass"
+    }
+  },
+  "checks": {
+    "K1": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k1-rf-v6.json",
+      "sha256": "8c287dc08bccabb9ac1144165679b820d868769eb598591e4d4a97115f32a556",
+      "pass_": true
+    },
+    "K2": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k2/k2_rf_real.json",
+      "sha256": "197b6c1fd6891ddcc0b1942d0fc63569f88896d446c37bc666b48545b5022e91",
+      "result": "PASS"
+    },
+    "K2IR": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k2/k2_rf_ir.json",
+      "sha256": "6b06a92ba7a6306447cd42e5698cf5a82f6a54f04db12f3fabc7a233a246c25c",
+      "result": "PASS",
+      "pins": 497,
+      "fail_count": 0
+    },
+    "K3": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k3-rf-v6.json",
+      "sha256": "e8af06ab3158c3078216ef21be8096c28dbbebda974bbf28b214fe2211160ccd",
+      "fails": []
+    },
+    "K6-filled": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k6f/k6-rf.json",
+      "sha256": "792d66b803f2097560fbffb5fac67d97cf17dac8b2fa225570b0010ddfeec818",
+      "result": "PASS"
+    },
+    "K6-unfilled": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k6u/k6-rf.json",
+      "sha256": "7ad795b88c157512d362a1f3e1d3908e1828c256970d8aa6138085bc48ce829b",
+      "result": "PASS"
+    },
+    "K8": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k8-rf-v6.json",
+      "sha256": "184def8d4d349d93d489b6a1ad2f827e7946dbfccf9361e23d45ab8848542aeb",
+      "pass_": true
+    },
+    "K9": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k9-rf-v6.json",
+      "sha256": "04cf3c2f3ecaab992e16e31e76b21f9d58a1b17d8f7ebc5e4519c082f990e9d4",
+      "pass_": true
+    },
+    "K10": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k10-rf-v6.json",
+      "sha256": "e25f1a7ec6532909829903ac1da1ec67a03150d7393aef3ec00c6a405a981a2d",
+      "fail": 0
+    },
+    "K11": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k11-rf-v6.json/k11_backpower.json",
+      "sha256": "fb38bdc31c21b47986b4d6cf56770a551e5f3ef840697fd3f920a67dd6a90040",
+      "verdict": "PASS"
+    },
+    "K4": {
+      "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k4/decks/results.json",
+      "sha256": "45432f226073ad6eb784c8d7cc8cbaf6976de51f89efa4adc725f8e390dd29fb",
+      "decks": 9,
+      "log": {
+        "source": "/home/ubuntu/svalbard-v6b-rfrel/scratch/integration/v6rel-rf/killers/k4/k4_run.log",
+        "sha256": "86d27421f643b1ac93bb04d84052d43048f298371de414647c669608e281751a"
+      }
+    }
+  }
+}

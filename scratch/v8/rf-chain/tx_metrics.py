@@ -107,11 +107,16 @@ def evaluate(args):
         spectrum = mod.spectrum_metrics(y,FS,include_worst_offset=True)
         # The shared routine integrates +20 MHz first and -20 MHz second.
         upper, lower = spectrum.pop('aclr_dB_lower_upper')
-        cases.append(dict(aclr_dB_upper=upper, aclr_dB_lower=lower, input_rms_V=rms,pout_dBm=10*np.log10(np.mean(abs(y)**2)/.1),
+        power = 10*np.log10(np.mean(abs(y)**2)/.1)
+        outside = float(np.mean(magnitude>levels[-1]))
+        meets = (outside==0 and power>=-10 and evm<=-27 and min(lower,upper)>=28
+                 and spectrum['mask_margin_dB']>=0)
+        cases.append(dict(aclr_dB_upper=upper, aclr_dB_lower=lower, input_rms_V=rms,pout_dBm=power,
                           evm_dB=evm,alignment_samples=delay,
                           clipped_dac_fraction_i=i_clip, clipped_dac_fraction_q=q_clip,
                           peak_radial_drive_V=float(np.max(magnitude)),
-                          above_table_fraction=float(np.mean(magnitude>levels[-1])),
+                          above_table_fraction=outside, within_table=(outside==0),
+                          meets_joint_MCS7_screen=bool(meets),
                           **spectrum))
     return dict(host_iq_compensation=compensation, signed_q_over_i=[quadrature.real,quadrature.imag], vin_V=levels,carrier_Vpk=[[z.real,z.imag] for z in response],
                 adjacent_window_delta_Vpk=checks,cases=cases)

@@ -1,0 +1,220 @@
+[
+ {
+  "net": "HOST_CLK",
+  "cls": "HOST_CLK",
+  "ok": false,
+  "r_ohm": 959.81,
+  "limit": 725.75,
+  "m1_um": 0,
+  "single_cut": 45,
+  "why": "45 single-cut via(s) > 19; R 959.8 ohm >= 725.75 (clockmux.HOST_CLK - iso_host_clk.A)",
+  "branches": null
+ },
+ {
+  "net": "HSRX_N",
+  "cls": "HSRX_N",
+  "ok": true,
+  "r_ohm": 305.15,
+  "limit": 468.5,
+  "m1_um": 0,
+  "single_cut": 7,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "HSRX_P",
+  "cls": "HSRX_P",
+  "ok": false,
+  "r_ohm": 318.2,
+  "limit": 439.92,
+  "m1_um": 0,
+  "single_cut": 9,
+  "why": "9 single-cut via(s) > 7",
+  "branches": null
+ },
+ {
+  "net": "RAIL_debug",
+  "cls": "RAIL_debug",
+  "ok": false,
+  "r_ohm": 946.95,
+  "limit": 711.84,
+  "m1_um": 0,
+  "single_cut": 126,
+  "why": "126 single-cut via(s) > 81; R 947.0 ohm >= 711.84 (src.* - clk_obs.VDD)",
+  "branches": [
+   {
+    "load": "clk_obs.VDD",
+    "r": 946.95
+   },
+   {
+    "load": "rx_aux_clk.VDD",
+    "r": 54.65
+   },
+   {
+    "load": "rx_wtx_ext.VDD",
+    "r": 664.28
+   },
+   {
+    "load": "vco_replica.VDD",
+    "r": 823.06
+   }
+  ]
+ },
+ {
+  "net": "RAIL_pll",
+  "cls": "RAIL_pll",
+  "ok": false,
+  "r_ohm": 3.3,
+  "limit": 71.83,
+  "m1_um": 0,
+  "single_cut": 92,
+  "why": "92 single-cut via(s) > 75",
+  "branches": [
+   {
+    "load": "pll_vreg2.VIN",
+    "r": 3.3
+   }
+  ]
+ },
+ {
+  "net": "RAIL_wired_cap",
+  "cls": "RAIL_wired_cap",
+  "ok": true,
+  "r_ohm": 19.56,
+  "limit": 495.34,
+  "m1_um": 0,
+  "single_cut": 26,
+  "why": "",
+  "branches": [
+   {
+    "load": "wrx_cap.VDD",
+    "r": 19.56
+   },
+   {
+    "load": "ptrim.VDD_WIRE_SW",
+    "r": 4.03
+   }
+  ]
+ },
+ {
+  "net": "RAIL_wired_rx",
+  "cls": "RAIL_wired_rx",
+  "ok": false,
+  "r_ohm": 269.53,
+  "limit": 286.86,
+  "m1_um": 0,
+  "single_cut": 131,
+  "why": "131 single-cut via(s) > 70",
+  "branches": [
+   {
+    "load": "ctle.VDD_WIRE_SW",
+    "r": 182.97
+   },
+   {
+    "load": "slicer.VDD_WIRE_SW",
+    "r": 269.53
+   }
+  ]
+ },
+ {
+  "net": "RAIL_wired_tx",
+  "cls": "RAIL_wired_tx",
+  "ok": false,
+  "r_ohm": 209.21,
+  "limit": 201.75,
+  "m1_um": 0,
+  "single_cut": 159,
+  "why": "159 single-cut via(s) > 77; R 209.2 ohm >= 201.75 (src.* - pad_usb.VDD)",
+  "branches": [
+   {
+    "load": "pad_usb.VDD",
+    "r": 209.21
+   },
+   {
+    "load": "pad_wire_tx.VDD",
+    "r": 118.04
+   },
+   {
+    "load": "usb_txdrv.VDD",
+    "r": 120.76
+   }
+  ]
+ },
+ {
+  "net": "TX_MAIN_N",
+  "cls": "TX_MAIN_N",
+  "ok": true,
+  "r_ohm": 150.89,
+  "limit": 479.97,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "TX_MAIN_P",
+  "cls": "TX_MAIN_P",
+  "ok": true,
+  "r_ohm": 135.57,
+  "limit": 499.94,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "TX_POST_N",
+  "cls": "TX_POST_N",
+  "ok": true,
+  "r_ohm": 144.75,
+  "limit": 1447.6,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "TX_POST_P",
+  "cls": "TX_POST_P",
+  "ok": true,
+  "r_ohm": 162.29,
+  "limit": 461.47,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "VREG_CDR",
+  "cls": "VREG_CDR",
+  "ok": true,
+  "r_ohm": 13.03,
+  "limit": 266.61,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "VREG_TX",
+  "cls": "VREG_TX",
+  "ok": true,
+  "r_ohm": 9.06,
+  "limit": 247.99,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "WIRE_CK",
+  "cls": "WIRE_CK",
+  "ok": false,
+  "r_ohm": 838.14,
+  "limit": 774.9,
+  "m1_um": 0,
+  "single_cut": 46,
+  "why": "46 single-cut via(s) > 28; R 838.1 ohm >= 774.9 (obs_pre4_wire.CK - prescale.CK_IN)",
+  "branches": null
+ }
+]

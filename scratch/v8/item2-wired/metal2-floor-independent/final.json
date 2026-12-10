@@ -1,0 +1,112 @@
+{
+  "sigw": {
+    "routed_def_sha256": "f1bdf327c28211cb3e6a15fb63e4df712c069b154139ac4a9024dccfe6f77242",
+    "net_count": 4,
+    "nets_with_m1": 0,
+    "metal1_um": {
+      "TX_MAIN_N": 0.0,
+      "TX_MAIN_P": 0.0,
+      "TX_POST_N": 0.0,
+      "TX_POST_P": 0.0
+    }
+  },
+  "terminals": {
+    "input_nets": 1178,
+    "routed_nets": 1178,
+    "input_terms": 3451,
+    "routed_terms": 3451,
+    "dropped_nets": [],
+    "added_nets": [],
+    "dropped_terms": {},
+    "added_terms": {}
+  },
+  "regressed": {
+    "HOST_CLK": {
+      "r_ohm": [
+        754.2,
+        959.81
+      ],
+      "single_cut": [
+        22,
+        45
+      ]
+    },
+    "HSRX_N": {
+      "r_ohm": [
+        295.16,
+        305.15
+      ],
+      "single_cut": [
+        5,
+        7
+      ]
+    },
+    "HSRX_P": {
+      "r_ohm": [
+        296.26,
+        318.2
+      ],
+      "single_cut": [
+        5,
+        9
+      ]
+    },
+    "RAIL_debug": {
+      "r_ohm": [
+        711.18,
+        946.95
+      ],
+      "single_cut": [
+        85,
+        126
+      ]
+    },
+    "RAIL_pll": {
+      "single_cut": [
+        84,
+        92
+      ]
+    },
+    "RAIL_wired_rx": {
+      "r_ohm": [
+        268.0,
+        269.53
+      ],
+      "single_cut": [
+        71,
+        131
+      ]
+    },
+    "RAIL_wired_tx": {
+      "r_ohm": [
+        183.14,
+        209.21
+      ],
+      "single_cut": [
+        77,
+        159
+      ]
+    },
+    "WIRE_CK": {
+      "single_cut": [
+        24,
+        46
+      ]
+    }
+  },
+  "v7_routed_def_sha256": "8769329f549c60782862085c4d7702a49c920d5ecf7d19f7dc686bfaa6efb068",
+  "violations": {
+    "Metal Spacing": 15,
+    "Short": 49
+  },
+  "v2_misses": [
+    "HOST_CLK",
+    "HSRX_P",
+    "RAIL_debug",
+    "RAIL_pll",
+    "RAIL_wired_rx",
+    "RAIL_wired_tx",
+    "WIRE_CK"
+  ],
+  "def_gate_pass": false
+}

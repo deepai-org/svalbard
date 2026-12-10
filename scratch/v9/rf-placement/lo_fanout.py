@@ -9,7 +9,11 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('tracks',type=Path)
 p.add_argument('output',type=Path)
+p.add_argument('--net-order', nargs=4, metavar='NET',
+               help='route the four LO nets in this priority order')
 a=p.parse_args()
+if a.net_order and set(a.net_order) != {'LO_IP', 'LO_IN', 'LO_QP', 'LO_QN'}:
+    p.error('--net-order must contain each of the four LO nets once')
 data=json.loads(a.tracks.read_text())
 if not data['trunks_pass'] or set(data['branches'])!={'rx_pair','lo_txbuf'}:
     raise ValueError('expected screened receiver and TX trunks')
@@ -29,6 +33,8 @@ for branch,info in data['branches'].items():
             at_sink=end[0]=='lo_txbuf' if branch=='lo_txbuf' else end[0].startswith('rxmix_')
             if at_source or at_sink:
                 attachments.append((branch,n,'/'.join(end),path[0] if at_source else path[-1]))
+if a.net_order:
+    attachments.sort(key=lambda entry: a.net_order.index(entry[1]))
 results={}
 for branch,n,port,end in attachments:
     name=branch+'-'+n+'-'+port.replace('/','_')

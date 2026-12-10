@@ -133,5 +133,8 @@ for a,b in itertools.combinations(names,2):
         gaps=ra.separation_check(rb,spacing)
         if not overlap.is_empty() or not gaps.is_empty():
             assembly_conflicts.append(dict(a=a,b=b,layer=z,spacing_markers=gaps.count(),overlap_um2=overlap.area()/1e6))
-out={'branches':out,'combined_spacing_conflicts':assembly_conflicts}
+complete=(set(out) in ({'rxmix_i','rxmix_q','lo_txbuf'},{'rx_pair','lo_txbuf'}) and
+          all(b.get('tracks') and b.get('physical_obstacles_checked') and not b['conflicts']
+              and not b['placed_conflicts'] for b in out.values()) and not assembly_conflicts)
+out={'branches':out,'combined_spacing_conflicts':assembly_conflicts,'trunks_pass':bool(complete)}
 args.output.write_text(json.dumps(out,indent=2)+'\n')

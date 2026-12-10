@@ -12,6 +12,7 @@ import numpy as np
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('net')
+p.add_argument('--lo-track-end',nargs=3,metavar=('LAYER','X','Y'),help='connect a real LO terminal to a drawn trunk endpoint')
 p.add_argument('--source-point',nargs=3,metavar=('LAYER','X','Y'),help='force every branch to share an exact terminal landing')
 p.add_argument('--source',help='source terminal as instance/pin, e.g. pdn/BAR0')
 p.add_argument('--sink',help='explicit sink terminal as instance/pin')
@@ -37,6 +38,11 @@ if args.source:
     if len(source)!=1:raise ValueError('source terminal missing or duplicated')
     ends=source+[e for e in ends if e!=source[0]]
 all_ends=ends
+if args.lo_track_end:
+    if args.net not in ('LO_IP','LO_IN','LO_QP','LO_QN') or not args.source or args.branch or args.sink or args.source_point or args.align_sink or args.anchor_um:
+        p.error('LO fanout requires a physical source terminal and a single track endpoint')
+    ends=[ends[0],['trunk',args.net]]
+    args.anchor_um=list(map(float,args.lo_track_end[1:]))
 if args.sink:
     if args.branch is not None:p.error('choose sink name or index')
     matches=[i for i,end in enumerate(ends) if '/'.join(end)==args.sink]
@@ -50,9 +56,15 @@ layers=['Metal3','Metal4','Metal5']
 widths=[2.24,2.24,2.64] if args.net.startswith('LNA_') else [1.12,1.12,1.32]
 if args.net.startswith('RAIL_'):
     widths=[1.,1.,1.]
+if args.lo_track_end:widths=[1.32]*3
 pins=[]
 pin_via={}
 for inst,pin in ends:
+    if inst=='trunk':
+        layer,x,y=args.lo_track_end
+        px,py=round(float(x)/unit),round(float(y)/unit)
+        pins.append([(layers.index(layer),db.Box(px-1,py-1,px+1,py+1))])
+        continue
     if inst=='pdn' or inst.startswith('antd_'):
         sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'projects/programmable_transceiver_platform/integration/assembly'))
         from route_rc_gate import parse_def,parse_lef,pin_rects
@@ -140,13 +152,19 @@ for prior in args.reserved:
             half=route['width_um'][layers.index(layer)]/2 if la==lb else 0.45
             box=[min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half]
             reserved[layer].insert(db.Box(*(round(t/unit) for t in box)))
+keepout=db.Region()
+if args.lo_track_end:
+    blocks=read('floorplan')['blocks']
+    rects=[b['rect'] for n,b in blocks.items() if n in ('qvco','lna') or n.startswith(('lna_ind','lna_deg'))]
+    rects += [r for n,v in read('pads')['pads'].items() if n.startswith('pad_rf_') for r in v['footprint']]
+    keepout=db.Region([db.Box(*(round(x/unit) for x in r)) for r in rects]).sized(round(200/unit))
 free=[]
 physical_obs=[]
 cut_shapes={n:shapes(n) for n in (38,40,41)}
 via_clear={z:~mask(cut_shapes[n].sized(round((.45+.62)/unit))) for z,n in enumerate((40,41))}
 for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
     own=db.Region([b for idx,terminal in enumerate(pins) if idx not in pin_via for zz,b in terminal if zz==z])
-    obs=(shapes(metal)-own)+reserved[layers[z]]
+    obs=(shapes(metal)-own)+reserved[layers[z]]+keepout
     for cut in adjacent:
         # Existing cuts inside the terminal already belong to this pin. A same-layer
         # wire may land there. New via arrays still avoid every existing cut.
@@ -155,7 +173,9 @@ for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
     obs+=shapes(37)
     # Half a grid step on either side guarantees the entire inter-node segment clears.
     physical_obs.append(obs.merged())
-    free.append(~mask(obs.sized(round((widths[z]/2+.62)/unit)+math.ceil(step/2))))
+    clearance=1.2 if args.lo_track_end else .62
+    edge_guard=-1 if args.lo_track_end else math.ceil(step/2)
+    free.append(~mask(obs.sized(round((widths[z]/2+clearance)/unit)+edge_guard)))
 free=np.asarray(free)
 def access(terminal):
     pts=set()
@@ -236,5 +256,22 @@ if starts and goals:
             nk=(zz,jj,ii)
             if nd<scores.get(nk,float('inf')):
                 scores[nk]=nd;pred[nk]=key;heapq.heappush(queue,(nd+heuristic(jj,ii),nd,nk))
+if args.lo_track_end and 'path' in report:
+    # Adjacent shield spacing can equal the rule exactly. Check the actual
+    # swept polygons rather than adding half a routing grid pitch to that rule.
+    wire=[db.Region() for _ in layers]
+    for (la,x,y),(lb,u,v) in zip(points,points[1:]):
+        for layer in {la,lb}:
+            z=layers.index(layer)
+            half=widths[z]/2 if la==lb else .45
+            rect=[min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half]
+            wire[z].insert(db.Box(*(round(t/unit) for t in rect)))
+    failed={}
+    for z in range(3):
+        hits=wire[z].merged().sized(round(1.2/unit)) & physical_obs[z]
+        if not hits.is_empty():failed[layers[z]]=hits.area()*unit**2
+    report['spacing_overlap_um2']=failed
+    if failed:
+        report['rejected_path']=report.pop('path')
 print(json.dumps(report,indent=2))
 sys.exit('path' not in report)

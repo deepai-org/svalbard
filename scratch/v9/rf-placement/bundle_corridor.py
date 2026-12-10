@@ -14,6 +14,8 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('pins',type=Path)
 p.add_argument('--grid-cache',type=Path,help='reuse a physical occupancy raster only if its inputs and grid settings match')
+p.add_argument('--shared-rx',action='store_true',help='take the four receiver signals to one breakout near both mixers')
+p.add_argument('--order',nargs='+')
 p.add_argument('--separate-branches',action='store_true',help='reserve the occupied bundle width before routing the next branch')
 p.add_argument('--turn-run',type=float,default=0,help='minimum straight run following a turn, in micrometers')
 p.add_argument('--pitch',type=int,default=4)
@@ -81,17 +83,17 @@ if free is None:
         with temp.open('wb') as out:np.savez_compressed(out,key=key,free=free)
         temp.replace(args.grid_cache)
 pins=json.loads(args.pins.read_text())
-def access(block):
+def access(block,radius=160):
     rects=[r['rect_um'] for k,rs in pins.items() if k.startswith(block+'/') for r in rs]
     x=sum((a+c)/2 for a,b,c,d in rects)/len(rects)
     y=sum((b+d)/2 for a,b,c,d in rects)/len(rects)
     i=round((x-x0)/step);j=round((y-y0)/step)
-    margin=math.ceil(160/step)
+    margin=math.ceil(radius/step)
     points={}
     for z,dy,dx in np.argwhere(free[:,j-margin:j+margin+1,i-margin:i+margin+1]):
         jj,ii=int(j-margin+dy),int(i-margin+dx)
         dist=abs(x0+ii*step-x)+abs(y0+jj*step-y)
-        if dist<=160: points[(int(z),jj,ii)]=dist
+        if dist<=radius: points[(int(z),jj,ii)]=dist
     return points
 def path(starts,ends):
     if not starts or not ends: return None
@@ -134,8 +136,16 @@ def path(starts,ends):
 
 starts=access('lo_ext')
 out=dict(turn_run_um=args.turn_run,bundle_um=span,pitch_um=step,free_grid_points=[int(v.sum()) for v in free],source_access=len(starts),sinks={})
-for n in ('rxmix_i','rxmix_q','lo_txbuf'):
-    ends=access(n)
+sinks=['rx_pair','lo_txbuf'] if args.shared_rx else ['rxmix_i','rxmix_q','lo_txbuf']
+order=args.order or sinks
+if sorted(order)!=sorted(sinks):p.error('order must visit each sink exactly once')
+for n in order:
+    if n=='rx_pair':
+        i_access=access('rxmix_i',300)
+        q_access=access('rxmix_q',300)
+        ends={k:max(i_access[k],q_access[k]) for k in i_access.keys() & q_access.keys()}
+    else:
+        ends=access(n)
     route=path(access('lo_ext') if args.separate_branches else starts,ends)
     out['sinks'][n]=dict(access=len(ends),path=route)
     if args.separate_branches and route:

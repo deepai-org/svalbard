@@ -41,8 +41,15 @@ for layers in [(42,38,40),(46,40,41),(81,41,75)]:
         if li is None: continue
         it=top.begin_shapes_rec(li)
         while not it.at_end():
-            b=it.trans()*it.shape().bbox()
-            mark(diff,[v*ly.dbu for v in (b.left,b.bottom,b.right,b.top)],pad+step/2)
+            shape=it.shape()
+            if shape.is_box():
+                boxes=[it.trans()*shape.box]
+            elif shape.is_polygon() or shape.is_simple_polygon() or shape.is_path():
+                boxes=[it.trans()*piece.bbox() for piece in shape.polygon.decompose_trapezoids()]
+            else:
+                boxes=[]
+            for b in boxes:
+                mark(diff,[v*ly.dbu for v in (b.left,b.bottom,b.right,b.top)],pad+step/2)
             it.next()
     free.append(diff.cumsum(axis=0).cumsum(axis=1)[:ny,:nx]==0)
 free=np.array(free)
@@ -61,19 +68,24 @@ def access(block):
     return points
 def path(starts,ends):
     if not starts or not ends: return None
-    dist=dict(starts);pred={};q=[(v,k) for k,v in starts.items()];heapq.heapify(q)
+    ends_y=[k[1] for k in ends];ends_x=[k[2] for k in ends]
+    ylo,yhi=min(ends_y),max(ends_y);xlo,xhi=min(ends_x),max(ends_x)
+    def lower(k):
+        z,j,i=k
+        return step*(max(0,ylo-j,j-yhi)+max(0,xlo-i,i-xhi))
+    dist=dict(starts);pred={};q=[(v+lower(k),v,k) for k,v in starts.items()];heapq.heapify(q)
     best=float('inf');last=None
     while q:
-        d,k=heapq.heappop(q)
+        estimate,d,k=heapq.heappop(q)
         if d!=dist[k]: continue
-        if d>=best: break
+        if estimate>=best: break
         if k in ends and d+ends[k]<best:best=d+ends[k];last=k
         z,j,i=k
         for zz,jj,ii,c in ((z,j,i+1,step),(z,j,i-1,step),(z,j+1,i,step),(z,j-1,i,step),(z+1,j,i,24),(z-1,j,i,24)):
             if not(0<=zz<3 and 0<=jj<ny and 0<=ii<nx and free[zz,jj,ii]): continue
             nk=(zz,jj,ii)
             if d+c<dist.get(nk,float('inf')):
-                dist[nk]=d+c;pred[nk]=k;heapq.heappush(q,(d+c,nk))
+                dist[nk]=d+c;pred[nk]=k;heapq.heappush(q,(d+c+lower(nk),d+c,nk))
     if last is None:return None
     pts=[last]
     while pts[-1] in pred:pts.append(pred[pts[-1]])

@@ -5,7 +5,7 @@ Two compound identifiers were omitted when the v6 ERRATA.md assets were generate
 | Open item | Applies to | Consequence and disposition |
 | --- | --- | --- |
 | VER-KL1 | pt_wired-v6 and pt_rf-v6 | Concurrent prechecks for the same block can share a work directory and attribute a result to the wrong GDS. Use a separate work directory for each run, serialize checks for the same block name, verify the hash of the GDS read by the deck, and check for unplaced antenna-diode requests. |
-| RXR-ESD-1 | pt_rf-v6 | The earlier 2 kV HBM-like simulation of the LNA input relied on the transient oxide limit. Device exposure at the 1 kV target remains unverified with the released LNA and r4 RF pad. A repeat screen needs the assembled rail connections and per-device terminal stresses. |
+| RXR-ESD-1 | pt_rf-v6 | The earlier 2 kV HBM-like simulation of the LNA input relied on the transient oxide limit. A subsequent 1 kV compact-model screen of the released LNA with the r4 physical pad and high-resistance ring covered ten pin/polarity cases at tt, 27 °C. Peak LNA gate stress reached 4.254 V on a 3.3 V device (5.0 V transient limit). Other corners and silicon qualification remain open. See the [screen record](../rx-esd/v6-high-r.json). |
 
 | Release | SHA-256 of filled GDS |
 | --- | --- |

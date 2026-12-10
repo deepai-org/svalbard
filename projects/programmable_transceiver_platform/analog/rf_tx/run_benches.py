@@ -423,6 +423,9 @@ def evaluate(work, meta):
     out = {}
     for name, m in meta.items():
         try:
+            log = Path(work) / f'{name}.log'
+            if 'simulation(s) aborted' in log.read_text():
+                raise ValueError('ngspice aborted the analysis')
             k = m['kind']
             if k == 'mixer':
                 r = mixer_metrics(work, name, m['vin'])

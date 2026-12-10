@@ -1,0 +1,170 @@
+{
+  "block": "dac_q",
+  "gds_sha256": "sha256:dc84eebf89cfe0d2ad0b888fd9cf73d4629cbae01851d689b25058079cc66b71",
+  "tolerance": "0",
+  "image": "svalbard/librelane-gf180-guarded:2026.11",
+  "fixcap": {
+    "ground_c_before_pf": 11.025,
+    "ground_c_after_pf": 5.41,
+    "ground_c_ref_pf": 5.41,
+    "coupling_pairs_added": 2542,
+    "coupling_added_pf": 0.171,
+    "coupling_pairs_without_node": 0,
+    "nets_given_ground_cap": 0
+  },
+  "stats": {
+    "signal_nets": 4944,
+    "nets_with_r": 542,
+    "resistors": 8210,
+    "r_total_ohm": 107437.1,
+    "coupling_pf": 6.095
+  },
+  "coverage_all_nets": 0.11,
+  "coverage_routed": {
+    "definition": "nets with > 2 fF C-only ground C, supplies excluded",
+    "nets": 360,
+    "with_r": 338,
+    "fraction": 0.939,
+    "without_r": [
+      [
+        7.2,
+        "CMR"
+      ],
+      [
+        6.1,
+        "CMS"
+      ],
+      [
+        4.9,
+        "CMRA"
+      ],
+      [
+        3.9,
+        "a_19488_25974"
+      ],
+      [
+        3.8,
+        "a_88032_32246"
+      ],
+      [
+        3.8,
+        "a_82096_25974"
+      ],
+      [
+        3.8,
+        "a_74368_27542"
+      ],
+      [
+        3.8,
+        "a_50848_29110"
+      ],
+      [
+        3.8,
+        "a_50848_25974"
+      ],
+      [
+        3.8,
+        "a_43008_29110"
+      ],
+      [
+        3.8,
+        "a_21392_27242"
+      ],
+      [
+        3.7,
+        "a_84896_31946"
+      ],
+      [
+        3.7,
+        "a_58688_29110"
+      ],
+      [
+        3.7,
+        "a_43008_25974"
+      ],
+      [
+        3.7,
+        "a_27328_29110"
+      ],
+      [
+        3.7,
+        "a_21392_28810"
+      ],
+      [
+        3.7,
+        "a_103824_25974"
+      ],
+      [
+        3.7,
+        "a_103712_30678"
+      ],
+      [
+        3.7,
+        "a_103712_29110"
+      ],
+      [
+        3.7,
+        "a_103712_27542"
+      ],
+      [
+        2.8,
+        "CD63"
+      ],
+      [
+        2.1,
+        "CMRB"
+      ]
+    ]
+  },
+  "ground_c_check": {
+    "nets": 552,
+    "max_rel_err": 0.0,
+    "worst": [
+      [
+        "THB3",
+        0.0
+      ],
+      [
+        "THB36",
+        0.0
+      ],
+      [
+        "THB8",
+        0.0
+      ],
+      [
+        "THB56",
+        0.0
+      ],
+      [
+        "THB18",
+        0.0
+      ]
+    ]
+  },
+  "ports_match_ext": true,
+  "extracted_port_order": [
+    "VDD",
+    "VSS",
+    "OUTP",
+    "OUTN",
+    "IBIAS",
+    "CLK",
+    "EN",
+    "HOLD_ZERO",
+    "CODE0",
+    "CODE1",
+    "CODE2",
+    "CODE3",
+    "CODE4",
+    "CODE5",
+    "CODE6",
+    "CODE7",
+    "CODE8",
+    "CODE9",
+    "ATB_BIAS"
+  ],
+  "not_covered": "VDD/VSS/VSUBS resistance (extresist ignore): supplies are ideal in the benches",
+  "pt_dac_q.rc.spice_sha256": "eabf034cfa8741f39ff2d3472d393cbc5b579f625c06773f14b544b7048f64df",
+  "tt.sp_sha256": "e4e3ce31b87541de5797d20f97318ef2dfbbfc44fc38119fa72f388e6fb8fca9"
+}

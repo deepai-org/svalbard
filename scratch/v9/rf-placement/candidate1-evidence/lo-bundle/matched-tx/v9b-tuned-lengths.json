@@ -1,0 +1,121 @@
+{
+  "rx_pair": {
+    "routes": {
+      "LO_IP": {
+        "missing": [
+          "rxmix_i/lo_p"
+        ]
+      },
+      "LO_IN": {
+        "missing": [
+          "rxmix_i/lo_n"
+        ]
+      },
+      "LO_QP": {
+        "missing": [
+          "rxmix_q/lo_p"
+        ]
+      },
+      "LO_QN": {
+        "missing": [
+          "rxmix_q/lo_n"
+        ]
+      }
+    },
+    "mismatch_um": {}
+  },
+  "lo_txbuf": {
+    "routes": {
+      "LO_IP": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_IP"
+          ],
+          [
+            "lo_txbuf",
+            "IP"
+          ]
+        ],
+        "length_um": 4830.41,
+        "layer_um": {
+          "Metal3": 4722.71,
+          "Metal4": 102.25,
+          "Metal5": 5.45
+        },
+        "via_arrays": 4,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 334.0814
+      },
+      "LO_IN": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_IN"
+          ],
+          [
+            "lo_txbuf",
+            "IN"
+          ]
+        ],
+        "length_um": 4830.41,
+        "layer_um": {
+          "Metal3": 4505.72,
+          "Metal4": 18.04,
+          "Metal5": 306.65
+        },
+        "via_arrays": 4,
+        "two_cut_arrays": 1,
+        "modeled_path_ohm": 329.5199
+      },
+      "LO_QP": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_QP"
+          ],
+          [
+            "lo_txbuf",
+            "QP"
+          ]
+        ],
+        "length_um": 4830.41,
+        "layer_um": {
+          "Metal3": 4317.46,
+          "Metal4": 62.2,
+          "Metal5": 450.75
+        },
+        "via_arrays": 8,
+        "two_cut_arrays": 1,
+        "modeled_path_ohm": 330.4171
+      },
+      "LO_QN": {
+        "terminals": [
+          [
+            "lo_ext",
+            "LO_QN"
+          ],
+          [
+            "lo_txbuf",
+            "QN"
+          ]
+        ],
+        "length_um": 4830.41,
+        "layer_um": {
+          "Metal3": 4342.38,
+          "Metal4": 267.06,
+          "Metal5": 220.97
+        },
+        "via_arrays": 6,
+        "two_cut_arrays": 0,
+        "modeled_path_ohm": 331.8195
+      }
+    },
+    "mismatch_um": {
+      "LO_IP/LO_IN": 0.0,
+      "LO_QP/LO_QN": 0.0,
+      "LO_IP/LO_QP": 0.0,
+      "LO_IN/LO_QN": 0.0
+    }
+  }
+}

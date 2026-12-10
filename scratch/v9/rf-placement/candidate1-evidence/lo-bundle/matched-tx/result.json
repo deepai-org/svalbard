@@ -1,0 +1,164 @@
+{
+  "grounded": {
+    "sha256": "098c73b4731187fd494bab2206692f78720484141c27cae416347b6d0869fc1b",
+    "branches": {
+      "rx_pair/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP"
+        ]
+      },
+      "rx_pair/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "rx_pair/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN"
+        ]
+      },
+      "rx_pair/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "rx_pair/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP"
+        ]
+      },
+      "rx_pair/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "rx_pair/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN"
+        ]
+      },
+      "lo_txbuf/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP",
+          "lo_txbuf/IP"
+        ]
+      },
+      "lo_txbuf/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "lo_txbuf/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN",
+          "lo_txbuf/IN"
+        ]
+      },
+      "lo_txbuf/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "lo_txbuf/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP",
+          "lo_txbuf/QP"
+        ]
+      },
+      "lo_txbuf/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": true
+      },
+      "lo_txbuf/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN",
+          "lo_txbuf/QN"
+        ]
+      }
+    }
+  },
+  "cut": {
+    "sha256": "446c90f1a6ba8fd8f8629fdd3be75e2ab0c372566df643aa02c84136cfd99488",
+    "branches": {
+      "rx_pair/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP"
+        ]
+      },
+      "rx_pair/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "rx_pair/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN"
+        ]
+      },
+      "rx_pair/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "rx_pair/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP"
+        ]
+      },
+      "rx_pair/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "rx_pair/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN"
+        ]
+      },
+      "lo_txbuf/LO_IP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IP",
+          "lo_txbuf/IP"
+        ]
+      },
+      "lo_txbuf/VSS_1": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "lo_txbuf/LO_IN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_IN",
+          "lo_txbuf/IN"
+        ]
+      },
+      "lo_txbuf/VSS_2": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "lo_txbuf/LO_QP": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QP",
+          "lo_txbuf/QP"
+        ]
+      },
+      "lo_txbuf/VSS_3": {
+        "vertices_connected": true,
+        "reaches_ground_hook": false
+      },
+      "lo_txbuf/LO_QN": {
+        "vertices_connected": true,
+        "connected_terminals": [
+          "lo_ext/LO_QN",
+          "lo_txbuf/QN"
+        ]
+      }
+    }
+  }
+}

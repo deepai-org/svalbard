@@ -10,6 +10,7 @@ p.add_argument('run',type=Path)
 p.add_argument('tracks',type=Path)
 p.add_argument('landings',type=Path)
 p.add_argument('output',type=Path)
+p.add_argument('--fanout',type=Path,help='include completed terminal routes and their physical macro port metal')
 a=p.parse_args()
 a.output.mkdir(exist_ok=True)
 tracks=json.loads(a.tracks.read_text())
@@ -30,6 +31,47 @@ def via(cell,ly,z,x,y,add_cuts=True):
     for dx in (-390,130):
         for dy in (-390,130):
             cell.shapes(ly.layer(cut[z],0)).insert(db.Box(x+dx,y+dy,x+dx+260,y+dy+260))
+def stream_fanout(cell,ly,branch,net,record):
+    if not a.fanout:return
+    for f in sorted(a.fanout.glob(branch+'-'+net+'-*.json')):
+        route=json.loads(f.read_text())
+        if 'path' not in route:continue
+        inst,pin=route['terminals'][0]
+        block=blocks[inst]
+        master=masters[block['master']]
+        transform=db.Trans.from_s(block['trans'])
+        route_points=[[int(layer[-1]),x,y] for layer,x,y in route['path']]
+        endpoint=route_points[0]
+        if route_points[-1]!=record['vertices'][0] and route_points[-1]!=record['vertices'][-1]:
+            raise ValueError('terminal route misses trunk')
+        pins=[]
+        for layer,rect in master['pins'][pin]:
+            if layer!='Metal'+str(endpoint[0]):continue
+            box=transform*db.Box(*(point(v+master['origin'][i%2]) for i,v in enumerate(rect)))
+            pins.append(box)
+        landing=db.Point(point(endpoint[1]),point(endpoint[2]))
+        reached=[box for box in pins if box.contains(landing)]
+        if not reached:raise ValueError('route misses pin '+inst+'/'+pin)
+        for box in reached:
+            cell.shapes(ly.layer(metal[endpoint[0]],0)).insert(box)
+        record.setdefault('terminals',[]).append(inst+'/'+pin)
+        record.setdefault('fanout_vertices',[]).extend(route_points)
+        for i,((z,x,y),(zz,u,v)) in enumerate(zip(route_points,route_points[1:])):
+            x,y,u,v=map(point,(x,y,u,v))
+            if z!=zz:
+                if (x,y)!=(u,v):raise ValueError('offset fanout via')
+                if i==route.get('terminal_array_step'):
+                    for m in (metal[z],metal[zz]):
+                        cell.shapes(ly.layer(m,0)).insert(db.Box(x-220,y-450,x+220,y+450))
+                    for dy in (-390,130):
+                        cell.shapes(ly.layer(41,0)).insert(db.Box(x-130,y+dy,x+130,y+dy+260))
+                else:via(cell,ly,min(z,zz),x,y)
+            else:
+                half=(220 if z==5 else 140) if i in route.get('taper_steps',[]) else point(route['width_um'][z-3]/2)
+                cell.shapes(ly.layer(metal[z],0)).insert(db.Box(min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half))
+if a.fanout:
+    blocks=json.loads((a.run/'place.json').read_text())['blocks']
+    masters=json.loads((a.run/'masters.json').read_text())
 def stream(draw_ties):
     ly=db.Layout();ly.dbu=.001
     cell=ly.create_cell('LO_SHIELD_CONTROL')
@@ -48,6 +90,7 @@ def stream(draw_ties):
                     via(cell,ly,min(z,zz),x,y)
                 else:
                     cell.shapes(ly.layer(metal[z],0)).insert(db.Box(min(x,u)-660,min(y,v)-660,max(x,u)+660,max(y,v)+660))
+            if not net.startswith('VSS'):stream_fanout(cell,ly,branch,net,record)
             if net.startswith('VSS'):
                 site=landings[branch][net][0]
                 z=site['to_layer'];x=point(site['x_um']);y=point(site['y_um'])
@@ -74,10 +117,11 @@ def stream(draw_ties):
         return n.cluster_id if n is not None else None
     rows={};grounds=set();signals={}
     for (branch,net),r in probes.items():
-        ids={key(pt) for pt in r['vertices']}
+        ids={key(pt) for pt in r['vertices']+r.get('fanout_vertices',[])}
         if None in ids or len(ids)!=1:raise ValueError(f'open on {branch}/{net}')
         ident=ids.pop()
         row={'vertices_connected':True}
+        if a.fanout and 'ground' not in r:row['connected_terminals']=r.get('terminals',[])
         if 'ground' in r:
             ground=key(r['ground'])
             if ground is None:raise ValueError('unprobed ground hook')

@@ -127,7 +127,7 @@ def rf_model(table):
     return f, vin, mag
 
 
-def spectrum_metrics(y, fs):
+def spectrum_metrics(y, fs, *, include_worst_offset=False):
     f, p = signal.welch(y, fs, nperseg=4096, return_onesided=False, scaling='density')
     f = np.fft.fftshift(f); p = np.fft.fftshift(p)
     df = f[1] - f[0]
@@ -145,8 +145,12 @@ def spectrum_metrics(y, fs):
         if a < 9.75e6 or a > 60e6:
             continue
         lm = np.interp(a / 1e6, [m[0] for m in MASK], [m[1] for m in MASK])
-        margin.append(lm - lim)
-    return dict(aclr_dB_lower_upper=[round(x, 2) for x in aclr], mask_margin_dB=round(float(min(margin)), 2))
+        margin.append((lm - lim, off))
+    worst_margin, offset = min(margin)
+    result = dict(aclr_dB_lower_upper=[round(x, 2) for x in aclr], mask_margin_dB=round(float(worst_margin), 2))
+    if include_worst_offset:
+        result['mask_worst_offset_MHz'] = float(offset/1e6)
+    return result
 
 
 def run_case(fn, x0, ref, vrms, jitter_s=0.0, bb_skew_s=0.0, lo_phase_err_rad=0.0, cfr_papr_db=None, seed=2):

@@ -104,7 +104,7 @@ def evaluate(args):
         dec = signal.resample_poly(np.pad(demodulated,(0,512)),1,mod.OVS)
         choices = [(mod.demod(dec[k:k+len(x)],ref),k) for k in range(12)]
         evm,delay = min(choices)
-        spectrum = mod.spectrum_metrics(y,FS)
+        spectrum = mod.spectrum_metrics(y,FS,include_worst_offset=True)
         # The shared routine integrates +20 MHz first and -20 MHz second.
         upper, lower = spectrum.pop('aclr_dB_lower_upper')
         cases.append(dict(aclr_dB_upper=upper, aclr_dB_lower=lower, input_rms_V=rms,pout_dBm=10*np.log10(np.mean(abs(y)**2)/.1),

@@ -22,4 +22,16 @@ Both released DAC transfer curves are monotonic at all 11 sampled codes at tt, 2
 python3 tx_metrics.py tx-carrier dac/released-dac-i.json dac/released-dac-q.json --filters filter --levels 0 .01 .02 .03 .1 .2 .4 .7 .9 1 1.2 1.5 --rms .70 --calibrate-iq
 ```
 
-At this drive, the estimated mean load power is −8.22 dBm, EVM is −16.69 dB and the mask misses by 30.00 dB. Neither calibrated nor uncalibrated operation meets the joint MCS7 targets at any sampled command scale. The two 16 ns checks at 0.20 and 0.70 V changed carrier power by +1.54 and +0.77 dB, respectively. A fully settled table is needed to quantify sensitivity of the packet numbers. These envelope estimates use the simulated load and filter models and the repository digital shaping assumptions. No board or silicon measurements are included.
+At this drive, the estimated mean load power is −8.22 dBm, EVM is −16.69 dB and the mask misses by 30.00 dB. Neither calibrated nor uncalibrated operation meets the joint MCS7 targets at any sampled command scale. The two 16 ns checks at 0.20 and 0.70 V changed carrier power by +1.54 and +0.77 dB, respectively. The corresponding 16 ns screen is reported below. These envelope estimates use the simulated load and filter models and the repository digital shaping assumptions. No board or silicon measurements are included.
+
+Across these command scales, the calibrated mask reaches its minimum at +30.859375 MHz and the uncalibrated mask at −31.171875 MHz. Both lie beyond the adjacent-channel integration bands. At +30.859375 MHz the first image of a 40 MS/s DAC mirrors 9.140625 MHz. The ideal zero-order hold gives a −10.57 dB image-to-signal ratio. The extracted I and Q filter magnitudes at the image exceed their magnitudes at the mirrored in-band frequency by 0.44 and 2.28 dB, respectively. This supports checking DAC images and the test-board reconstruction response at ±31 MHz. See `tx-first-image-check.json`.
+
+The high-gain pulsed blocker uses the same −42 dBm wanted and −15 dBm blocker. It ramps off between 1050 and 1051 ns. The 166.67 ns wanted-tone windows ending 167 and 250 ns later show +2.173 and +0.010 dB gain changes. By the 250 ns endpoint, TIA DC shifts are −3.64/−0.65 µV. RF-RX-RECOV also specifies every gain state, higher blocker levels and ADC offset. Regenerate this case with `python3 rx_recovery.py rx-waveforms/recovery.dat.gz`.
+
+### HE20 using the 16 ns carrier table
+
+At 0.50 V command scale, after nominal host I/Q correction, the peak radial drive is 1.389 V, within the 0–1.5 V measurement table. The 50 Ω load sees −9.375 dBm, EVM is −19.334 dB, lower/upper ACLR is 27.03/26.92 dB and the mask margin is −30.06 dB. The best calibrated EVM among fully interpolated packets is −25.04 dB at −18.30 dBm. This confirms the MCS7 miss after extending the carrier simulation from 8 to 16 ns. See `tx-tt-packet-16ns.json`.
+
+```sh
+python3 tx_metrics.py tx-settling dac/released-dac-i.json dac/released-dac-q.json --filters filter --levels 0 .03 .1 .2 .4 .7 .9 1 1.2 1.5 --rms .50 --calibrate-iq
+```

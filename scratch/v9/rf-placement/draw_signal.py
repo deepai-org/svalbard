@@ -223,6 +223,22 @@ if not goals and (args.net.startswith('RAIL_') or args.terminal_tapers) and 1 no
             key=(z,int(j),int(i))
             goals.add(key)
             taper_ends[key]=[layers[z],round(u*unit,4),round(v*unit,4)]
+# Some macro pin rows already have 0.56 um edge spacing on M5. Limit
+# that spacing allowance to other narrow pin rectangles of the source
+# macro. Other metal, vias, reserved paths, and LO retain their clearance.
+close_pins=db.Region()
+source_name=ends[0][0]
+if args.terminal_tapers and source_name in instances:
+    inst=instances[source_name]
+    master=masters[inst['master']]
+    tr=db.Trans.from_s(inst['trans'])
+    for pin_name,rects in master['pins'].items():
+        if pin_name==ends[0][1]:continue
+        for layer,rect in rects:
+            if layer!='Metal5':continue
+            box=tr*db.Box(*(round((v+master['origin'][i%2])/unit) for i,v in enumerate(rect)))
+            if min(box.width(),box.height())==round(.44/unit) and max(box.width(),box.height())<=round(50/unit):
+                close_pins.insert(box)
 source_escapes={}
 local_array_escapes=set()
 if (args.lo_track_end or args.terminal_tapers) and not starts:
@@ -251,7 +267,10 @@ if (args.lo_track_end or args.terminal_tapers) and not starts:
                     narrow=db.Region()
                     for (ax,ay),(bx,by) in zip(line,line[1:]):
                         narrow.insert(db.Box(min(ax,bx)-half,min(ay,by)-half,max(ax,bx)+half,max(ay,by)+half))
-                    if not (narrow.sized(round(.62/unit)) & physical_obs[z]).is_empty():continue
+                    collision=narrow.sized(round(.62/unit)) & physical_obs[z]
+                    if not collision.is_empty():
+                        if z!=2 or close_pins.is_empty() or not (collision-close_pins).is_empty():continue
+                        if not (narrow.sized(round(.56/unit)) & physical_obs[z]).is_empty():continue
                     key=(target_z,int(j),int(i))
                     prefix=line[:-1] if z==target_z else line
                     source_escapes[key]=[[layers[z],round(ax*unit,4),round(ay*unit,4)] for ax,ay in prefix]
@@ -259,7 +278,7 @@ if (args.lo_track_end or args.terminal_tapers) and not starts:
                     break
 # For closely pitched M5 terminals, place the array at the terminal
 # centerline, then use a short M4 neck to reach the wide routing grid.
-if args.lo_track_end and not starts:
+if (args.lo_track_end or (args.terminal_tapers and not args.source_point)) and not starts:
     for z,b in pins[0]:
         if z != 2 or b.width() > round(.5/unit):continue
         x=b.center().x

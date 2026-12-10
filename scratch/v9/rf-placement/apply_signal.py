@@ -37,7 +37,7 @@ while todo:
         seen.add(port)
         todo.extend(neighbors[port]-seen)
 if seen!=terminals:raise ValueError('branches leave terminals disconnected')
-steps=[(seg,i in branch.get('taper_steps',[])) for branch in pieces
+steps=[(seg,i in branch.get('taper_steps',[]),i==branch.get('terminal_array_step')) for branch in pieces
        for i,seg in enumerate(zip(branch['path'],branch['path'][1:]))]
 sections=re.split(r'(?m)^(NETS \d+ ;\s*$|END NETS\s*$)',s)
 if len(sections)!=5:raise ValueError('expected a single regular NETS section')
@@ -52,13 +52,18 @@ def update(match):
     if 'NONDEFAULTRULE' not in head: head+=' + NONDEFAULTRULE '+rule
     if not re.search(r'(?m)^\s*- '+rule+r'\s*$',sections[0]):raise ValueError('missing NDR declaration')
     wires=[]
-    for ((a,x,y),(b,u,v)),taper in steps:
+    for ((a,x,y),(b,u,v)),taper,small_array in steps:
         x,y,u,v=[round(t*1000) for t in (x,y,u,v)]
         if a==b and (x==u) != (y==v):
             qualifier=' TAPER' if taper else ''
             body=f'{a}{qualifier} ( {x} {y} ) ( {u} {v} )'
         elif (x,y)==(u,v) and abs(int(a[-1])-int(b[-1]))==1:
-            body=f'{a} ( {x} {y} ) HMC_Via{min(a[-1],b[-1])}_2X2'
+            via=f'HMC_Via{min(a[-1],b[-1])}_2X2'
+            if small_array:
+                if {a,b}!={'Metal4','Metal5'} or not re.search(r'(?m)^\s*- HMC_Via4_1X2\b',sections[0]):
+                    raise ValueError('the two-cut terminal array needs its Metal4/5 DEF via declaration')
+                via='HMC_Via4_1X2'
+            body=f'{a} ( {x} {y} ) {via}'
         else:raise ValueError('invalid path step')
         if body not in wires: wires.append(body)
     return head+'\n      + FIXED '+'\n      NEW '.join(wires)+' ;'

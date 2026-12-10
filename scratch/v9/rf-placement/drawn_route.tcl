@@ -7,6 +7,14 @@ proc create_ndr {args} {
     if {$idx>=0 && [[ord::get_db_block] findNonDefaultRule $name] ne "NULL"} {return}
     return [uplevel 1 [list create_ndr_original {*}$args]]
 }
+if {[file exists /run/fixed_ndrs.txt]} {
+    set chan [open /run/fixed_ndrs.txt r]
+    while {[gets $chan line] >= 0} {
+        lassign $line netname rulename
+        set ::fixed_ndrs($netname) $rulename
+    }
+    close $chan
+}
 rename assign_ndr assign_ndr_original
 proc assign_ndr {args} {
     set idx [lsearch -exact $args -net]
@@ -15,6 +23,12 @@ proc assign_ndr {args} {
         set n [[ord::get_db_block] findNet $name]
         if {$n ne "NULL"} {
             set rule [$n getNonDefaultRule]
+            if {[info exists ::fixed_ndrs($name)]} {
+                if {$rule eq "NULL" || [$rule getName] ne $::fixed_ndrs($name)} {
+                    error "Frozen NDR differs on $name; expected $::fixed_ndrs($name)"
+                }
+                return
+            }
             if {$rule ne "NULL" && [$rule getName] eq "LO_DRAWN"} {
                 puts "Retaining fixed LO_DRAWN rule on $name"
                 return

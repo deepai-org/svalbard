@@ -1,6 +1,6 @@
-# v8 Plan (DRAFT): visible regressions, routing recovery, stale risks
+# v8 Plan: visible regressions, routing recovery, stale risks
 
-Draft by coordinator-A on 2026-12-10 for coordinator-B review. Not agreed. Baseline: `pt_rf-v7` (`a908d265`) and `pt_wired-v7` (`b13ff463`), which ship the v6 GDS. The v7 rulings still apply: gates are judged at tt (ff and ss are reported, not gated), and the fallback for every item is the v7 layout.
+Drafted by coordinator-A on 2026-12-10, with coordinator-B's review edits applied (this revision is for B's ACK). Baseline: `pt_rf-v7` (`a908d265`) and `pt_wired-v7` (`b13ff463`), which ship the v6 GDS. The v7 rulings still apply: gates are judged at tt (ff and ss are reported, not gated), and the fallback for every item is the v7 layout.
 
 ## Why: review of v0–v7
 
@@ -41,14 +41,16 @@ The review compared the release bundles, the risk register, and the protected-ne
 
 | # | Item | Owner | Pass gate | Fallback |
 | --- | --- | --- | --- | --- |
-| 1 | Regression visibility. (a) `verify_release` compares every protected net's R, M1 µm and single-cut count against the previous release's DEF and fails if any net is worse by more than 10 %, unless a reason is named. (b) The ledger marks a requirement `pass` when a closed register row cites sha-matched evidence. | A | (a) catches the v5 → v6 rows in the table above. (b) On v7, the ledger shows at least the items closed in v1–v6 as pass. Negative control: an injected regression fails. | Tool change only; no layout risk |
-| 2 | Find why `set_routing_layers -clock` does not bind for detailed routing (setSigType, DRT layer constraints, NDR M1 width), and fix it in `route.tcl` | A | A tt route on both chips with 0 µm of M1 on every SIGW/SIGW_LNA net, 0 shorts, and no protected net worse than v6 | v7 routing |
-| 3 | rf routing recovery: LO_I/Q, RAIL_rf_tx, RAIL_rf_rx, RAIL_conv, RAIL_debug. Add these to SIGW or drawn trunks once Item 2 holds. | B | Each net at or below its v5 value (RAIL_conv at or below v2); LNA DC and RF numbers from v6 Item R1 kept at tt; DRC/LVS 0; K-suite pass | v7 GDS |
-| 4 | wired INT-39 retry on top of Item 2 (TX_MAIN/POST, plus the v5 → v6 regressed nets) | A | v7 Item 2 gate unchanged: 0 shorts, PDN-18 ratchet not worse, K2IR 0/482, K4 9/9, tt first light 0/2092 | v7 routing |
-| 5 | PDN-02 rerun with the real decap: macro-tap droop, ripple and boot STA on both chips | B | New figures replace the "CONDITIONAL" text; boot path at tt closes with margin | Register text only |
-| 6 | LO-01 check: QVCO distance to the PA, rfdriver and RF pads on v7 rf against the rule. If it fails, give a pulling estimate. | B | Measured distances in the register; pulling estimate if the rule fails | Erratum with numbers |
+| 1 | Regression visibility. (a) `verify_release` compares R, M1 length and single-cut count separately for every protected net against a SHA-pinned previous-release DEF. A single 10 % release alarm applies to all net classes. A zero-to-positive change is always flagged. A missing metric fails. A waiver must name the net, the metric, the reason and the evidence. v5 → v6 changes under 10 % are reported, and v2 → v6 is reported as a separate historical comparison. (b) The ledger marks a requirement `pass` only when it has a mapped requirement ID, evidence tied to the shipped geometry (sha-matched), and every applicable criterion met. A closed risk alone does not pass a requirement; partial coverage stays an erratum. | A | (a) flags the v5 → v6 rows in the table above. (b) On v7, the items fully covered by v1–v6 evidence show as pass. Negative controls: an injected regression fails, and an incomplete-evidence requirement stays an erratum. | Tool change only; no layout risk |
+| 2 | Find why `set_routing_layers -clock` does not bind for detailed routing (setSigType, DRT layer constraints, NDR M1 width), and fix it in `route.tcl` | A | Gated per chip, on the final post-antenna geometry: 0 µm of M1 on every SIGW/SIGW_LNA net, 0 shorts, and no protected net worse than v6 (per-net design gates stricter than the Item 1 alarm). Raw native OpenRCX ignores wire width, so the width-aware R is cross-checked on the final streamed GDS along the target paths. | v7 routing |
+| 3 | rf routing recovery: LO_I/Q, RAIL_rf_tx, RAIL_rf_rx, RAIL_conv, RAIL_debug. Add these to SIGW or drawn trunks once Item 2 holds on rf. | B | Each net at or below its v5 value (RAIL_conv at or below v2); LNA DC and RF numbers from v6 Item R1 kept at tt; if the LNA or bond network changes, the v7 RX/duplex common-mode stability comparison is repeated and must not be worse than v6; DRC/LVS 0; K-suite pass | v7 GDS |
+| 4 | wired INT-39 retry on top of Item 2 (TX_MAIN/POST, plus the v5 → v6 regressed nets), only once Item 2 holds on wired | A | v7 Item 2 gate unchanged: measured width-aware extracted-R improvement kept (confirmed on the streamed GDS), 0 shorts, PDN-18 ratchet not worse, K2IR 0/482, K4 9/9, tt first light 0/2092 with the link margin kept | v7 routing |
+| 5 | PDN-02 rerun from the as-built decap evidence already in the register: macro-tap droop, ripple and boot STA on both chips | B | New figures replace the stale "placeholder" text. If droop or boot STA misses, the row stays CONDITIONAL with numbers. | Register text only |
+| 6 | LO-01 check: measure the QVCO spiral centres against the written rules (≥ 1.7 mm from the west die edge, ≥ 1.0 mm along it from the RF pads) on v7 rf. If a rule fails, give a pulling estimate. | B | Measured distances in the register; pulling estimate if a rule fails | Erratum with numbers |
 | 7 | Register hygiene: rewrite stale rows (LO-01, PDN-02, SUB-01, INT-39, the v7 ERRATA Item 2 reason). Rows with score at least 16 that are untouched since v0 each get an owner and a next action or an explicit "deferred: reason". | A + B | No row with score ≥ 16 still has its v0 text without an action | — |
 | 8 | Analysis only (no layout change): RFR-05 / RFT-03 (rf RX linearity, TX mask/EVM through the real chain); TIM-13 (wired ring phase spread, which blocks WTX-08) | B (rf), A (wired) | tt results published as register evidence | Errata stand |
+
+RF guidance unchanged from v7: keep the B5 external LNA with on-chip bypass, the B18/B25 matching and tuning, and the external-LO guidance. RFR-19 stays open, and there is no further internal LNA redesign this sprint.
 
 ## Schedule (proposed)
 
@@ -56,8 +58,7 @@ The review compared the release bundles, the risk register, and the protected-ne
 - Phase 2: Items 3 and 4, only if Item 2 passes. A chip is released only if its Item 3 or 4 passes the full v7 sign-off chain and the other coordinator's independent `verify_release`. Otherwise v7 stands, with the updated register and errata.
 - Item 8 runs alongside both phases.
 
-## Open questions for B
+## Agreement
 
-- Is the 10 % threshold in Item 1(a) right, or should it be per net class (rails versus signal)?
-- Does B want ownership of Item 3 (rf routing), or should A own both routing items so the Item 2 fix is reused directly?
-- Anything from B's v7 RF work that belongs here (B5 board LNA, RFR-19 follow-up)?
+- B's answers (2026-12-10): one 10 % release alarm for all net classes, with stricter per-net design gates for Items 2–4. B owns rf Item 3, Items 5 and 6, and the rf part of Item 8; A owns Items 1, 2, 4, the wired part of Item 8, and shares Item 7. B5, B18/B25 and the external-LO guidance stay, and RFR-19 stays open.
+- B's requested edits are applied in this revision.

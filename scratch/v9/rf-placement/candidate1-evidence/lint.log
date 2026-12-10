@@ -1,0 +1,20 @@
+diode_in_pad       ok 
+diode_under_grid   ok 
+diode_in_slot      ok 
+diode_in_reserve   ok 
+rail_diodes        ok 
+macro_supply       ok 
+unconnectable      ok 
+grid_touch         ok 
+bar_split          FAIL 1 BAR2 (island VDD_LO): 9 row pieces joined to no strap [[3278.4, 557.0], [3278.4, 592.0], [3278.4, 627.0]]
+dead_piece_pins    ok 
+drawn_straps       ok 
+plate_fail         ok 
+decap_unhooked     FAIL 3 ['decap_tile_12', {'VDD': 48, 'VDD_rails': [48, 0], 'VSS': 96, 'VSS_rails': [32, 64]}]; ['decap_tile_35', {'VDD': 93, 'VDD_rails': [93], 'VSS': 32, 'VSS_rails': [0, 32]}]; ['decap_vddlo_b', {'VDD': 0, 'VSS': 420}]
+decap_abut         ok 
+decap_cells        ok 
+fp_overlaps        ok 
+unplaced           ok 
+coverage           ok 
+diode coverage 483 / 483 nets = 1.000 (min 0.95)
+PLACE LINT FAIL

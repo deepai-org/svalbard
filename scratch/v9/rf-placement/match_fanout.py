@@ -65,6 +65,7 @@ for net,row in rows.items():
                 shapes=db.Region(db.RecursiveShapeIterator(ly,top,idx,window,True))
                 obs+=shapes.sized(2300) if g==75 else shapes
             obs=obs.merged()
+            half=round(r['width_um'][int(layer[-1])-3]*500)
             best=None
             for distance in range(margin,length-margin-span+1,stride):
                 start=(x+dx*distance,y+dy*distance);end=(start[0]+dx*span,start[1]+dy*span)
@@ -73,7 +74,7 @@ for net,row in rows.items():
                     while lo<hi:
                         mid=(lo+hi+1)//2;off=sign*mid*5
                         m=(start[0]-dy*off,start[1]+dx*off);n=(end[0]-dy*off,end[1]+dx*off)
-                        wire=db.Region([box(start,m,660),box(m,n,660),box(n,end,660)])
+                        wire=db.Region([box(start,m,half),box(m,n,half),box(n,end,half)])
                         if (wire.sized(1200)&obs).is_empty():lo=mid
                         else:hi=mid-1
                     if lo*5>=3000 and (best is None or lo*5>best[0]):best=(lo*5,start,end,sign)
@@ -85,7 +86,7 @@ for net,row in rows.items():
             r['path'][i+1:i+1]=[[layer,xx/1000,yy/1000] for xx,yy in mids]
             r['taper_steps']=[j+4 if j>i else j for j in r.get('taper_steps',[])]
             if r.get('terminal_array_step',-1)>i:r['terminal_array_step']+=4
-            r['modeled_ohm']+=2*depth/1000*(.06 if layer=='Metal5' else .09)/1.32
+            r['modeled_ohm']+=2*depth/1000*(.06 if layer=='Metal5' else .09)/r['width_um'][int(layer[-1])-3]
             remaining-=2*depth
             (a.output/name).write_text(json.dumps(r,indent=2))
     summary[net]=dict(target_um=target,remaining_um=remaining/1000)

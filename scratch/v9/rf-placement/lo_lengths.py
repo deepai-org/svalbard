@@ -9,7 +9,8 @@ p.add_argument('tracks',type=Path)
 p.add_argument('fanout',type=Path)
 p.add_argument('output',type=Path)
 a=p.parse_args()
-branches=json.loads(a.tracks.read_text())['branches']
+data=json.loads(a.tracks.read_text())
+branches=data['branches']
 nets=json.loads((a.run/'nets.json').read_text())
 result={}
 for branch,info in branches.items():
@@ -48,7 +49,7 @@ for branch,info in branches.items():
                 vias+=1
         ohms=0.
         double_cuts=0
-        for route in [*fanouts,dict(path=trunk,width_um=[1.32]*3)]:
+        for route in [*fanouts,dict(path=trunk,width_um=[data.get('width_um',1.32)]*3)]:
             for i,((z,x,y),(zz,u,v)) in enumerate(zip(route['path'],route['path'][1:])):
                 if z!=zz:
                     cuts=4

@@ -23,6 +23,7 @@ p.add_argument('--gds',type=Path)
 p.add_argument('--align-sink',action='store_true',help='align tracks to the center of the largest sink shape')
 p.add_argument('--anchor-um',type=float,nargs=2,metavar=('X','Y'),help='align the search grid to a known terminal access track')
 p.add_argument('--reserved',type=Path,nargs='*',default=[],help='reserve previously drawn path geometry')
+p.add_argument('--lo-width',type=float,default=1.32)
 args=p.parse_args()
 run=args.run
 read=lambda name: json.loads((run/(name+'.json')).read_text())
@@ -56,7 +57,7 @@ layers=['Metal3','Metal4','Metal5']
 widths=[2.24,2.24,2.64] if args.net.startswith('LNA_') else [1.12,1.12,1.32]
 if args.net.startswith('RAIL_'):
     widths=[1.,1.,1.]
-if args.lo_track_end:widths=[1.32]*3
+if args.lo_track_end:widths=[args.lo_width]*3
 pins=[]
 pin_via={}
 for inst,pin in ends:

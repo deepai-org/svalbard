@@ -14,6 +14,7 @@ p.add_argument('--fanout',type=Path,help='include completed terminal routes and 
 a=p.parse_args()
 a.output.mkdir(exist_ok=True)
 tracks=json.loads(a.tracks.read_text())
+half_width=round(tracks.get('width_um',1.32)*500)
 if tracks['combined_spacing_conflicts']:raise ValueError('conflicting branches')
 landings=json.loads(a.landings.read_text())
 hooks={h['net']:h for h in json.loads((a.run/'place.json').read_text())['hooks']}
@@ -89,7 +90,7 @@ def stream(draw_ties):
                     if (x,y)!=(u,v):raise ValueError('offset via')
                     via(cell,ly,min(z,zz),x,y)
                 else:
-                    cell.shapes(ly.layer(metal[z],0)).insert(db.Box(min(x,u)-660,min(y,v)-660,max(x,u)+660,max(y,v)+660))
+                    cell.shapes(ly.layer(metal[z],0)).insert(db.Box(min(x,u)-half_width,min(y,v)-half_width,max(x,u)+half_width,max(y,v)+half_width))
             if not net.startswith('VSS'):stream_fanout(cell,ly,branch,net,record)
             if net.startswith('VSS'):
                 site=landings[branch][net][0]

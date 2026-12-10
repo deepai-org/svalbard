@@ -19,13 +19,14 @@ if not data['trunks_pass'] or set(data['branches'])!={'rx_pair','lo_txbuf'}:
     raise ValueError('expected screened receiver and TX trunks')
 a.output.mkdir(exist_ok=True)
 nets=json.loads((a.run/'nets.json').read_text())
+width=data.get('width_um',1.32)
 reservations=[]
 attachments=[]
 for branch,info in data['branches'].items():
     for n,t in info['tracks'].items():
         f=a.output/(branch+'-'+n+'.json')
         path=[['Metal'+str(z),x,y] for z,x,y in t['path']]
-        f.write_text(json.dumps(dict(net=n,path=path,width_um=[1.32]*3)))
+        f.write_text(json.dumps(dict(net=n,path=path,width_um=[width]*3)))
         reservations.append((n,f))
         if n.startswith('VSS'):continue
         for end in nets[n]['ends']:
@@ -41,7 +42,7 @@ for branch,n,port,end in attachments:
     f=a.output/(name+'.json')
     with f.open('w') as out:
         proc=subprocess.run([sys.executable,str(Path(__file__).with_name('draw_signal.py')),str(a.run),n,
-            '--source',port,'--lo-track-end',*map(str,end),'--pitch','.25','--margin','60',
+            '--lo-width',str(width),'--source',port,'--lo-track-end',*map(str,end),'--pitch','.25','--margin','60',
             '--reserved',*[str(path) for key,path in reservations if key!=n]],stdout=out)
     r=json.loads(f.read_text())
     ok='path' in r and proc.returncode==0

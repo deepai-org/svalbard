@@ -29,7 +29,8 @@ add('VIAS','''- HMC_Via4_1X2
   + RECT Via4 ( -130 -390 ) ( 130 -130 )
   + RECT Via4 ( -130 130 ) ( 130 390 )
   + RECT Metal5 ( -220 -450 ) ( 220 450 ) ;''')
-add('NONDEFAULTRULES','- LO_DRAWN\n'+'\n'.join('  + LAYER Metal'+str(z)+' WIDTH 1320 SPACING 1200' for z in range(1,6))+' ;')
+width=round(data.get('width_um',1.32)*1000)
+add('NONDEFAULTRULES','- LO_DRAWN\n'+'\n'.join('  + LAYER Metal'+str(z)+f' WIDTH {width} SPACING 1200' for z in range(1,6))+' ;')
 sections[0]=header
 for net in ('LO_IP','LO_IN','LO_QP','LO_QN'):
     wires=[]

@@ -15,7 +15,7 @@ args=p.parse_args()
 data=json.loads(args.corridor.read_text())
 names=['LO_IP','VSS_1','LO_IN','VSS_2','LO_QP','VSS_3','LO_QN']
 spacing=1200
-width=1320
+width=round(data.get('width_um',1.32)*1000)
 track_pitch=width+spacing
 
 geometry=None
@@ -136,5 +136,5 @@ for a,b in itertools.combinations(names,2):
 complete=(set(out) in ({'rxmix_i','rxmix_q','lo_txbuf'},{'rx_pair','lo_txbuf'}) and
           all(b.get('tracks') and b.get('physical_obstacles_checked') and not b['conflicts']
               and not b['placed_conflicts'] for b in out.values()) and not assembly_conflicts)
-out={'branches':out,'combined_spacing_conflicts':assembly_conflicts,'trunks_pass':bool(complete)}
+out={'width_um':width/1000,'branches':out,'combined_spacing_conflicts':assembly_conflicts,'trunks_pass':bool(complete)}
 args.output.write_text(json.dumps(out,indent=2)+'\n')

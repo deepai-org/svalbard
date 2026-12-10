@@ -21,7 +21,8 @@ if any(b['net']!=n or b.get('net_terminals',b['terminals'])!=ports for b in piec
 if len(pieces)!=len(ports)-1 or {tuple(p) for b in pieces for p in b['terminals']}!={tuple(p) for p in ports}:
     raise ValueError('incomplete branch coverage')
 if any(b['terminals'][0]!=ports[0] for b in pieces):raise ValueError('branches require a common source')
-steps=[seg for b in pieces for seg in zip(b['path'],b['path'][1:])]
+steps=[(seg,i in branch.get('taper_steps',[])) for branch in pieces
+       for i,seg in enumerate(zip(branch['path'],branch['path'][1:]))]
 sections=re.split(r'(?m)^(NETS \d+ ;\s*$|END NETS\s*$)',s)
 if len(sections)!=5:raise ValueError('expected a single regular NETS section')
 def update(match):
@@ -29,16 +30,17 @@ def update(match):
     head=re.split(r'\s+\+\s+(?:ROUTED|FIXED|COVER)\b',block,1)[0].rstrip('; \t\n')
     if sorted(re.findall(r'\(\s*(\S+)\s+(\S+)\s*\)',head))!=sorted(tuple(e) for e in ports):
         raise ValueError('terminal list differs')
-    rule='SIGW_LNA' if n.startswith('LNA_') else 'SIGW'
+    rule='WIDE' if n.startswith('RAIL_') else ('SIGW_LNA' if n.startswith('LNA_') else 'SIGW')
     if 'NONDEFAULTRULE' in head and not re.search(r'NONDEFAULTRULE '+rule+r'\b',head):
         raise ValueError('unexpected NDR')
     if 'NONDEFAULTRULE' not in head: head+=' + NONDEFAULTRULE '+rule
     if not re.search(r'(?m)^\s*- '+rule+r'\s*$',sections[0]):raise ValueError('missing NDR declaration')
     wires=[]
-    for (a,x,y),(b,u,v) in steps:
+    for ((a,x,y),(b,u,v)),taper in steps:
         x,y,u,v=[round(t*1000) for t in (x,y,u,v)]
         if a==b and (x==u) != (y==v):
-            body=f'{a} ( {x} {y} ) ( {u} {v} )'
+            qualifier=' TAPER' if taper else ''
+            body=f'{a}{qualifier} ( {x} {y} ) ( {u} {v} )'
         elif (x,y)==(u,v) and abs(int(a[-1])-int(b[-1]))==1:
             body=f'{a} ( {x} {y} ) HMC_Via{min(a[-1],b[-1])}_2X2'
         else:raise ValueError('invalid path step')

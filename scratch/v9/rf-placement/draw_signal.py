@@ -12,6 +12,7 @@ import numpy as np
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('run',type=Path)
 p.add_argument('net')
+p.add_argument('--source',help='source terminal as instance/pin, e.g. pdn/BAR0')
 p.add_argument('--branch',type=int,help='sink index in the net terminal list, relative to source zero')
 p.add_argument('--margin',type=float,default=100)
 p.add_argument('--pitch',type=float,default=1)
@@ -27,6 +28,10 @@ unit=layout.dbu
 masters=read('masters')
 instances=read('place')['blocks'] | read('pads')['pads']
 ends=read('nets')[args.net]['ends']
+if args.source:
+    source=[e for e in ends if '/'.join(e)==args.source]
+    if len(source)!=1:raise ValueError('source terminal missing or duplicated')
+    ends=source+[e for e in ends if e!=source[0]]
 all_ends=ends
 if args.branch is not None:
     if not 1<=args.branch<len(ends):p.error('branch index out of range')
@@ -34,8 +39,27 @@ if args.branch is not None:
 if len(ends)!=2: raise ValueError('this routing pass requires two terminals')
 layers=['Metal3','Metal4','Metal5']
 widths=[2.24,2.24,2.64] if args.net.startswith('LNA_') else [1.12,1.12,1.32]
+if args.net.startswith('RAIL_'):
+    widths=[1.,1.,1.]
 pins=[]
+pin_via={}
 for inst,pin in ends:
+    if inst=='pdn' or inst.startswith('antd_'):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'projects/programmable_transceiver_platform/integration/assembly'))
+        from route_rc_gate import parse_def,parse_lef,pin_rects
+        components,_=parse_def(run/'design.def',set())
+        info=parse_lef([run/'lef'/(components[inst][0]+'.lef')])
+        rects=pin_rects(components,info,inst,pin)
+        result=[(layers.index(layer),db.Box(*(round(v/unit) for v in box)))
+                for layer,*box in rects if layer in layers]
+        if not result:
+            low=[db.Box(*(round(v/unit) for v in box)) for layer,*box in rects if layer=='Metal2']
+            if not inst.startswith('antd_') or len(low)!=1:
+                raise ValueError(f'{inst}/{pin} requires an unsupported lower-layer pin landing')
+            pin_via[len(pins)]=low[0]
+            result=[(0,low[0])]
+        pins.append(result)
+        continue
     cell=instances[inst]
     master=masters[cell['master']]
     trans=db.Trans.from_s(cell['trans'])
@@ -45,10 +69,22 @@ for inst,pin in ends:
         box=db.Box(*(round((v+master['origin'][i%2])/unit) for i,v in enumerate(rect)))
         result.append((layers.index(layer),trans*box))
     pins.append(result)
+if args.net.startswith('RAIL_') and len(pins[0])>8:
+    sinkbox=db.Region([b for _,b in pins[1]]).bbox()
+    def gap(zb):
+        b=zb[1]
+        return max(0,b.left-sinkbox.right,sinkbox.left-b.right)+max(0,b.bottom-sinkbox.top,sinkbox.bottom-b.top)
+    nearest=min(gap(pair) for pair in pins[0])
+    pins[0]=[pair for pair in pins[0] if gap(pair)<=nearest+round(30/unit)]
 pinbox=db.Region([b for terminal in pins for z,b in terminal]).bbox()
 step=round(args.pitch/unit)
 window=pinbox.enlarged(round(args.margin/unit))
 x0=window.left//step*step;y0=window.bottom//step*step
+if pin_via:
+    if len(pin_via)!=1:raise ValueError('expected one M2 diode landing per branch')
+    center=next(iter(pin_via.values())).center()
+    x0=center.x+((window.left-center.x)//step)*step
+    y0=center.y+((window.bottom-center.y)//step)*step
 nx=1+(window.right-x0)//step;ny=1+(window.top-y0)//step
 
 
@@ -76,14 +112,16 @@ for prior in args.reserved:
     if route['net']==args.net:raise ValueError('duplicate reserved net')
     for (la,x,y),(lb,u,v) in zip(route['path'],route['path'][1:]):
         for layer in {la,lb}:
+            if layer not in layers:continue
             half=route['width_um'][layers.index(layer)]/2 if la==lb else 0.45
             box=[min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half]
             reserved[layer].insert(db.Box(*(round(t/unit) for t in box)))
 free=[]
+physical_obs=[]
 cut_shapes={n:shapes(n) for n in (38,40,41)}
 via_clear={z:~mask(cut_shapes[n].sized(round((.45+.62)/unit))) for z,n in enumerate((40,41))}
 for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
-    own=db.Region([b for terminal in pins for zz,b in terminal if zz==z])
+    own=db.Region([b for idx,terminal in enumerate(pins) if idx not in pin_via for zz,b in terminal if zz==z])
     obs=(shapes(metal)-own)+reserved[layers[z]]
     for cut in adjacent:
         # Existing cuts inside the terminal already belong to this pin. A same-layer
@@ -92,6 +130,7 @@ for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
     if z>=1:obs+=shapes(75).sized(round(2.3/unit))
     obs+=shapes(37)
     # Half a grid step on either side guarantees the entire inter-node segment clears.
+    physical_obs.append(obs.merged())
     free.append(~mask(obs.sized(round((widths[z]/2+.62)/unit)+math.ceil(step/2))))
 free=np.asarray(free)
 def access(terminal):
@@ -101,6 +140,35 @@ def access(terminal):
             pts.add((z,int(j),int(i)))
     return pts
 starts,goals=map(access,pins)
+taper_ends={}
+if not goals and args.net.startswith('RAIL_') and 1 not in pin_via:
+    # Search short M5 terminal escapes at the PDK default width. The wide
+    # route still needs a normal unobstructed grid node at the junction.
+    half=round(.22/unit)
+    for z,b in pins[1]:
+        if z!=2:continue
+        nearby=mask(db.Region(b.enlarged(round(5/unit)))) & free[z]
+        for j,i in np.argwhere(nearby):
+            x,y=x0+int(i)*step,y0+int(j)*step
+            u=max(b.left+half,min(x,b.right-half))
+            v=max(b.bottom+half,min(y,b.top-half))
+            if (x==u)==(y==v) or b.width()<2*half or b.height()<2*half:continue
+            wire=db.Box(min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half)
+            if not (db.Region(wire).sized(round(.62/unit)) & physical_obs[z]).is_empty():continue
+            key=(z,int(j),int(i))
+            goals.add(key)
+            taper_ends[key]=[layers[z],round(u*unit,4),round(v*unit,4)]
+for idx,b in pin_via.items():
+    pt=b.center()
+    chosen=(0,(pt.y-y0)//step,(pt.x-x0)//step)
+    metal2=(shapes(36)-db.Region(b))
+    patch=db.Region(db.Box(pt.x-450,pt.y-450,pt.x+450,pt.y+450))
+    if not (patch.sized(round(.32/unit)) & (metal2+cut_shapes[38])).is_empty():
+        allowed=set()
+    else:
+        allowed={chosen}
+    if idx==0:starts &= allowed
+    else:goals &= allowed
 report=dict(net=args.net,terminals=ends,net_terminals=all_ends,source_access=len(starts),sink_access=len(goals),
             pitch_um=args.pitch,width_um=widths)
 if starts and goals:
@@ -122,7 +190,15 @@ if starts and goals:
             for k,(z,j,i) in enumerate(path):
                 if 0<k<len(path)-1 and path[k-1][0]==z==path[k+1][0] and all(path[k+1][a]-path[k][a]==path[k][a]-path[k-1][a] for a in range(3)):continue
                 points.append([layers[z],round((x0+i*step)*unit,4),round((y0+j*step)*unit,4)])
-            report.update(path=points,modeled_ohm=d)
+            if 0 in pin_via:points.insert(0,['Metal2',*points[0][1:]])
+            if 1 in pin_via:points.append(['Metal2',*points[-1][1:]])
+            if key in taper_ends:
+                endpoint=taper_ends[key]
+                last=points[-1]
+                d+=(abs(endpoint[1]-last[1])+abs(endpoint[2]-last[2]))*rs[2]/.44
+                report['taper_steps']=[len(points)-1]
+                points.append(endpoint)
+            report.update(path=points,modeled_ohm=d+len(pin_via)*4.5/4)
             break
         z,j,i=key
         for zz,jj,ii in ((z,j,i+1),(z,j,i-1),(z,j+1,i),(z,j-1,i),(z+1,j,i),(z-1,j,i)):

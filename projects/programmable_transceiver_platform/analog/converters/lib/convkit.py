@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # analog/antenna_
 import antenna_diodes as ad  # noqa: E402
 
 DIGITAL_IMAGE = os.environ.get('CONV_DIGITAL_IMAGE', 'svalbard/librelane-gf180-canary:2026.08')      # the canary image is gone from the machine: CONV_DIGITAL_IMAGE=svalbard/librelane-gf180-guarded:2026.11
-ANALOG_IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
+ANALOG_IMAGE = __import__('os').environ.get('SV_ANALOG_IMAGE') or 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
 PDK = '/pdk/gf180mcuD'
 APDK = '/foss/pdks/gf180mcuD'
 UIDGID = f'{os.getuid()}:{os.getgid()}'

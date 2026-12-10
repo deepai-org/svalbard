@@ -20,6 +20,7 @@ cell is saved as .mag and .gds.
 from dataclasses import dataclass
 from pathlib import Path
 import json
+import os
 import math
 import subprocess
 import sys
@@ -27,7 +28,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import antenna_diodes as ad  # noqa: E402
 
-DIGITAL_IMAGE = 'svalbard/librelane-gf180-canary:2026.08'
+DIGITAL_IMAGE = os.environ.get('SV_DIGITAL_IMAGE', 'svalbard/librelane-gf180-canary:2026.08')
 PDK = '/pdk/gf180mcuD'
 GRID = 0.005
 

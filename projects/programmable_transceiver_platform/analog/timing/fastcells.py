@@ -127,9 +127,16 @@ def ring9(WN=8, WP=16, KN=1, KP=2, name='ct_ring9'):
         # leaves P1 low / N1 driven high -> differential start.  The N1 clamp gate goes to P1 (the compact router has
         # no gate-to-rail tie): off while P1 is clamped low, and in operation a 0.5 um pull-down of N1 while P1 is high,
         # i.e. a weak extra keeper that also opposes the common-mode state.  Full-pessimistic start: see README Resume 7.
-        g_on = op if (k == 0 and ASYM_RESET) else 'ENB'
-        cols += [BRK, CN(op), G('ENB', 0.5, p=False), CN('VSS'), G(g_on, 0.5, p=False), CN(on)]
-        net += [fet(f'C{k}a', op, 'ENB', 'VSS', 'VSS', 0.5), fet(f'C{k}b', on, g_on, 'VSS', 'VSS', 0.5)]
+        # v9 TIM-13 (2026-12-10): the P1 gate made C0b a 0.5 um pull-down on N1 in operation, an extra load on one stage
+        # only: 29.7 ps (0.12 UI) phase-spacing error at tt schematic, 64.6 ps extracted.  The r9w note meant the gate to
+        # be tied off; the compact router cannot tie a gate to a rail, so the device is removed: same differential start
+        # (N1 unclamped while P1 is clamped), no extra load in operation (N1 loses ~0.5 fF of clamp drain).
+        if k == 0 and ASYM_RESET:      # N1 clamp removed: N1 floats while P1 is clamped low (differential start)
+            cols += [BRK, CN(op), G('ENB', 0.5, p=False), CN('VSS'), G(None, 0.5, n=False, p=False), BRK]  # same pitch
+            net += [fet(f'C{k}a', op, 'ENB', 'VSS', 'VSS', 0.5)]
+        else:
+            cols += [BRK, CN(op), G('ENB', 0.5, p=False), CN('VSS'), G('ENB', 0.5, p=False), CN(on)]
+            net += [fet(f'C{k}a', op, 'ENB', 'VSS', 'VSS', 0.5), fet(f'C{k}b', on, 'ENB', 'VSS', 'VSS', 0.5)]
     ports = [f'O{k}' for k in range(8)] + ['ENB']
     row = compact.Row(name, cols, rail_n='VT', tap_n='VSS', rail_p='VH', tap_p='VDD', ports=ports, wn=1, wp=2)
     row.track_order = ph + [f'A{k}' for k in range(8)] + [f'O{k}' for k in range(8)] + ['ENB']

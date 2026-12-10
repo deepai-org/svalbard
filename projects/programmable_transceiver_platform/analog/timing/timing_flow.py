@@ -1,6 +1,7 @@
 """Shared flow helpers for the timing family: simulation, layout, LVS, evidence."""
 from pathlib import Path
 import hashlib
+import os
 import json
 import re
 import shutil
@@ -17,7 +18,7 @@ PROJECT = HERE.parents[1]
 REPO = PROJECT.parents[1]
 SCRATCH = REPO / 'scratch' / 'timing'
 GENERATED = HERE / 'generated'
-ANALOG_IMAGE = 'docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3'
+ANALOG_IMAGE = os.environ.get('SV_ANALOG_IMAGE') or 'docker.io/hpretl/iic-osic-tools@sha256:89641950bbf247c522188629992b6271e391e38372ca0f8e3c850480874948a3'
 ANALOG_IMAGE_ID = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
 DIGITAL_IMAGE = le.DIGITAL_IMAGE
 MODELS = '/foss/pdks/gf180mcuD/libs.tech/ngspice'

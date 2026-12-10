@@ -45,3 +45,9 @@ Item 4 produced full-mesh records for both mixer and filter I/Q copies. Loaded f
 | 3 WTX-08 | Skipped: needs a pad rework and ring-duty fix; its benefit is at ss, out of scope under the tt ruling. |
 | 4 Verification | Done: K4 `run_deck.sh` pinned image, ladder retry, stale-waveform rejection (`e239a65d`); sign-off chain image defaults; MOD-21 mixer/filter full-mesh records. `errata.py` ID fix (`974f823f`) restores VER-KL1 and RXR-ESD-1, which v6 dropped. |
 | Release | Both chips ship their v6 filled GDS unchanged (wired `b13ff463`, rf `a908d265`) with regenerated ERRATA.md and LEDGER.md; `verify_release` vs v6 READY on both, independently confirmed by B (only ERRATA.md and LEDGER.md differ from v6). |
+
+### Follow-up checks on the released fallback
+
+The RF search varied 34 gate and input resistance segments while preserving the v6 fast-corner RX and duplex stability floors. The best sampled gain was 0.572002 V/V, compared with 0.571978 V/V on v6. Direct ngspice replay confirmed the gain. The result falls below the proposed 0.9 V/V partial target. [RF stability sweep](../../../scratch/v7/rfr19/v6-stability-frontier.md)
+
+Wired iteration 3 widened only the four TX nets. The native OpenRCX rules used here omit nondefault wire-width dependence. The width-aware DEF model reported TX resistance reductions of 237.89–301.69 Ω against v6. The final post-antenna DEF still had two short markers on VSS__HK342 and exceeded historical limits on nine protected nets, compared with six on v6. TX_POST_P gained 385.8 µm of Metal1 and RAIL_wired_tx gained 86 single-cut vias. The candidate failed Item 2. The independent GDS resistance comparison remains pending. [Final wired measurements](../../../scratch/v7/int39/wired-third-route.json)

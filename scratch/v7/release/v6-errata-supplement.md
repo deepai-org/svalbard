@@ -15,3 +15,5 @@ Two compound identifiers were omitted when the v6 ERRATA.md assets were generate
 **Wired bring-up clarification.** The mandatory TIM-40 bypass ordering in the original wired summary applies to r1/r2 regulators. Both v6 chips ship the r3 regulator with independent feedback loops. The wired release may keep the earlier sequence as a precaution. [Regulator measurements](../../v6/vreg2/REPORT.md)
 
 Source records are the VER-KL1 and RXR-ESD-1 rows in `projects/programmable_transceiver_platform/spec/risk-register.md` at the corresponding release tag.
+
+For RF sensitivity bring-up, B5 specifies the external fallback LNA with on-chip LNA bypass. B18 specifies the input matching network and B25 its trimmer tuning procedure.

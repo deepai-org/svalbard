@@ -36,7 +36,7 @@ HL-06 (the slow-die `div2` rule covers it); RFR-01 LNA NF (degraded, not dead; b
 | --- | --- |
 | 0 Flow guards | Done (`9684fe04`, `9f097df1`): `kl_stream` LEF guard, `errata.py` ledger check, K4 OpenRCX sanitizer, `evidence_audit.py`. |
 | 1-W First light | Done: tt `0/2092`, ss 3.50 V RX + CDR `0/2092`; negative controls fail. Not covered: a transistor-level TX at ss 3.50 V. |
-| 1-R First light | Done (`58498f66`, `scratch/v6/r1/REPORT.md`). No dead path. `pt_lo_txbuf r6` (`27049b2e`) removes the v5 self-oscillation. New erratum `RFR-19`: `pt_lna` internal metal R cuts LNA gain from 2.33 to 0.57 V/V; the board LNA (B25) is the fallback, and the 3 RF SENS rows are now `unverified` (`05cc6374`). `LO_QP` is weak for TX Q at ss: use an external LO ≥ 260 mVppd. |
+| 1-R First light | Done (`58498f66`, `scratch/v6/r1/REPORT.md`). No dead path. `pt_lo_txbuf r6` (`27049b2e`) removes the v5 self-oscillation. New erratum `RFR-19`: `pt_lna` internal metal R cuts LNA gain from 2.33 to 0.57 V/V; the board LNA (B5) is the fallback, and the 3 RF SENS rows are now `unverified` (`05cc6374`). `LO_QP` is weak for TX Q at ss: use an external LO ≥ 260 mVppd. |
 | 2 WRX-01 | Narrowed: ss 3.50 V 2.4 Gb/s locks and tracks once the FLL hand-over is aimed slow. Stays an erratum, with that bring-up rule. |
 | 3 MOD-05 | Mitigated on both chips: every shipped block has a sha-matched record, 0 dead blocks. |
 | 4 INT-39 / INT-37 | rf: `SIGW_LNA` + `SIGW` shipped (`3f8dcfd9`), LNA tank back in saturation. Wired: dropped (`1201182d`) because it failed the route gate; default-width HS routing stays an erratum. INT-37 is closed on both chips (`7343c60f`). |

@@ -1176,11 +1176,11 @@
         "../../scratch/v6/r1/REPORT.md"
       ],
       "status": "unverified",
-      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -85 dBm vs -70 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity needs re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B25).",
+      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -85 dBm vs -70 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity needs re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B5).",
       "primary_fix": "Relayout pt_lna internal metal (RFR-19) and re-sim chain NF on shipped GDS",
       "fallback": [
         "rf_lna_bypass",
-        "B25"
+        "B5"
       ],
       "risk_ids": [
         "RFR-19",
@@ -1217,11 +1217,11 @@
         "../../scratch/v6/r1/REPORT.md"
       ],
       "status": "unverified",
-      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -87 dBm vs -85 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity needs re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B25).",
+      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -87 dBm vs -85 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity needs re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B5).",
       "primary_fix": "Relayout pt_lna internal metal (RFR-19) and re-sim chain NF on shipped GDS",
       "fallback": [
         "rf_lna_bypass",
-        "B25"
+        "B5"
       ],
       "risk_ids": [
         "RFR-19",
@@ -1866,12 +1866,12 @@
         "../../scratch/v6/r1/REPORT.md"
       ],
       "status": "unverified",
-      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -93/-89 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity and FPGA coded demod need re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B25).",
+      "basis": "Legacy lna-evidence.json (6a034151, 88 R) gave analytic -93/-89 dBm, but v6 R1c full-mesh extraction of shipped pt_lna (53ad8b9a, 11,975 R) uncovered 60-108 ohm internal metal R reducing standalone LNA gain 2.33 -> 0.57 V/V (RFR-19); on-chip sensitivity and FPGA coded demod need re-characterization on 53ad8b9a, mitigated by optional board fallback LNA (B5).",
       "primary_fix": "Relayout pt_lna internal metal (RFR-19) and coded demod sim on shipped RX chain",
       "fallback": [
         "rf_lna_bypass",
         "B5",
-        "B25"
+        "B5"
       ],
       "risk_ids": [
         "RFR-19",

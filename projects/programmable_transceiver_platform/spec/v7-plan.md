@@ -21,7 +21,7 @@ Agreed by coordinator-A and coordinator-B on 2026-12-09. Goal: raise the chance 
 ## Assumptions and readiness checks
 
 - **External LO** is accepted for rf TX first light (LO-16, PKG-05); the internal LO_QP drive only falls short at ss.
-- **Shuttle layers (wafer.space Discord, 2026-12-09):** DNWELL is processed (INT-30 / WRX-26 resolved). The ESD implant layer 24/0 is not processed; neither v6 GDS has any shape on 24/0, so nothing changes.
+- **Shuttle layers (wafer.space Discord, 2026-12-09):** DNWELL is processed, closing WRX-26 and the DNWELL part of INT-30. INT-30 remains open for SAB and the `_dss` device interpretation. The ESD implant layer 24/0 is not processed; neither v6 GDS has any shape on 24/0, so nothing changes.
 - **HL-05 (FPGA reference gateware not written):** outside the chip sprint; noted as a first-light dependency for the board work.
 
 ## Cut

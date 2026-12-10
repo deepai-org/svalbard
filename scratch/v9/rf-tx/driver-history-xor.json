@@ -1,0 +1,80 @@
+{
+  "hashes": {
+    "as-embedded.gds": "dbdd420522d2e41c9d955b99685f841790de431597bcf3ec928d23cdfa579963",
+    "as-extracted.gds": "ad082e3c12f5c6631b3664612bc849ae14b4e607d0644ade5c59cd535b005787"
+  },
+  "polygon_differences": {
+    "(204, 0)": {
+      "polygons": 8,
+      "area_um2": 713.394325
+    }
+  },
+  "changed_layer": "LVPWELL (204/0)",
+  "cap_only_block_characterization": "Historical extracted view of as-extracted.gds.",
+  "carrier_rcx_source": {
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/home/ubuntu/svalbard-v4b/projects/programmable_transceiver_platform/analog/rf_tx/generated/rfdriver.gds",
+    "gds_sha256": "dbdd420522d2e41c9d955b99685f841790de431597bcf3ec928d23cdfa579963",
+    "top": "pt_rfdriver",
+    "tol": "0.001",
+    "image": "sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305 (Magic 8.3.678)",
+    "supplies_resisted": true,
+    "fixcap": {
+      "ground_c_before_pf": 8.939,
+      "ground_c_after_pf": 3.52,
+      "ground_c_ref_pf": 3.52,
+      "coupling_pairs_added": 0,
+      "coupling_added_pf": 0.0,
+      "coupling_pairs_without_node": 2,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 70,
+      "nets_with_r": 67,
+      "resistors": 18473,
+      "r_total_ohm": 2142535.7,
+      "coupling_pf": 2.633
+    },
+    "coverage_routed": {
+      "nets": 68,
+      "with_r": 68,
+      "without_r": []
+    },
+    "ground_c_check": {
+      "nets": 68,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "atb_bias",
+          0.0
+        ],
+        [
+          "vcp",
+          0.0
+        ],
+        [
+          "GS2_x",
+          0.0
+        ],
+        [
+          "sk1",
+          0.0
+        ],
+        [
+          "byp_b",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": true
+  },
+  "carrier_deck_include_sha256": "2921f31c1ed9cc875a861a0256296a4695d712767bf0e651b00646cfb2597648",
+  "matching_processed_views": [
+    "pt_rfdriver.rc_gf.spice"
+  ]
+}

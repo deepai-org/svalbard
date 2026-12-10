@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_rf` v6)
+## Summary for bring-up (`pt_rf` v7)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `PDN-02`, `BRD-03`). With the v2 digital macro (`9651fbd0`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -12,6 +12,8 @@
 - **Hold `rfdriver` warm for `≥ 2 µs` before TX** (`RFT-07`, enforced in hardware by the digital macro mute guard; `bb_tap` TX modes 6/7 bypass `rfdrv_guard` cleanly when `CONV_CLK` is off, `RFT-08`) and enable the `B17` test-board `RF_TX` choke load switch only after `s_pg_rf_tx = 1` (`PP-01`). Hold `lo_preset = 1` for `≥ 10 ms` after `rfpll.state = 2` so `pt_lo_vreg` settles (`LO-11`).
 - **`ATB0`/`ATB1` debug path note (`ESD-08` & `INT-37` CLOSED on BOTH chips):** `pt_rf` v6 ships generator-fixed `atb_pad` (`7343c60f`, `cfa6e6cb`, exact v4 origin `[-10.26, -0.5]`, `LVPWELL` drawn natively by `analog/island_support/design.py`). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1`.
 - **Use the separate, keyed `pt_rf` test board (`BP-4a`).** Never cross-mate a `pt_rf` COB carrier onto a `pt_wired` test board (extra `VDD` contacts `22, 47, 50, 55` and `VSS` contacts `20, 21, 23, 56, 57, 59, 60`). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug) and `B53` powered-off pin isolation.
+
+**v7 changes: none to the layout.** v7 ships the v6 filled GDS `a908d265` unchanged (verified bytes; v6 sign-off, precheck and K-suite records apply). v7 Item 1 (RFR-19 LNA metal) did not pass: the best DRC/LVS-clean trial reached 2.09 V/V at tt but lowered ff common-mode stability below v6 in RX and duplex, so the v6 LNA ships (`spec/v7-plan.md`). This ERRATA.md also lists open register rows the v6 generator dropped (`VER-KL1`, `RXR-ESD-1`), and corrects the fallback board LNA to `B5` (`B18`/`B25` are input matching and its tuning).
 
 **v6 changes (`v6rel-rf`, GDS shas in `source.txt`):**
 - **Item 0 (`9684fe04`, `9f097df1`):** automated `errata.py` ledger check, `evidence_audit.py`, `kl_stream.py` LEF-SHA guard, K4 OpenRCX supply-hook sanitizer (`run_rcx.sh`).

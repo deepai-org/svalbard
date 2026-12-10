@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_wired` v6)
+## Summary for bring-up (`pt_wired` v7)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `BRD-03`). With the v2 digital macro (`c94567fc`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -7,6 +7,8 @@
 - **`ATB0`/`ATB1` debug path note (v3 Track 5 `atb_pad`, `ESD-08` CLOSED on both chips):** `pt_wired` v3 (`v3rel-wired-s5e`) adds a `175 Ω` `ppolyf_u` series ESD resistor (`XRESD`) + 6 V CDM clamp + 6 V OVP/pass-gate devices inside `atb_pad` (`ESD-08` closed in silicon). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1` voltages (series resistance `~175 Ω` + pass-gate Ron).
 - **Use the separate, keyed `pt_wired` test board (`BP-5a`).** Never cross-mate a `pt_wired` COB carrier onto a `pt_rf` test board (extra `VDD` contacts `27, 47, 50` and `VSS` contacts `12, 13, 15, 17, 26, 57`).
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Keep `B9` open whenever the `wired` island is off to avoid TMDS partner back-feed into `pt_detect` (`WRX-25`, `B53` note 6). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
+
+**v7 changes: none to the layout.** v7 ships the v6 filled GDS `b13ff463` unchanged (verified bytes; v6 sign-off, precheck and K-suite records apply). v7 Item 2 (wider TX/HSRX routing) did not pass: native OpenRCX was 3-17 % worse on all six nets and the route gate failed; Item 3 (WTX-08) was skipped under the tt-only ruling. This ERRATA.md also lists open register rows the v6 generator dropped (`VER-KL1`).
 
 **v6 changes (`v6rel-wired` at `1201182d`, filled GDS `b13ff463`, GDS shas in `source.txt`; plan and outcome in `spec/v6-plan.md`):**
 - **`WTX-12` closed:** `term_buffer` ECO2 (`6d3ab515`) + `pt_txpad_bias` (`8d48d947`): ss 3.15 V `48.5 → 4.07 mV`, every corner `≤ 7.13 mV`, MC max `8.4 mV`, PM `≥ 61°`.

@@ -146,10 +146,12 @@ reserved={k:db.Region() for k in layers}
 for prior in args.reserved:
     route=json.loads(prior.read_text())
     if route['net']==args.net:raise ValueError('duplicate reserved net')
-    for (la,x,y),(lb,u,v) in zip(route['path'],route['path'][1:]):
+    for idx,((la,x,y),(lb,u,v)) in enumerate(zip(route['path'],route['path'][1:])):
         for layer in {la,lb}:
             if layer not in layers:continue
             half=route['width_um'][layers.index(layer)]/2 if la==lb else 0.45
+            if idx in route.get('taper_steps', []) and la == lb:
+                half = .22 if layer == 'Metal5' else .14
             box=[min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half]
             reserved[layer].insert(db.Box(*(round(t/unit) for t in box)))
 keepout=db.Region()

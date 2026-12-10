@@ -7,8 +7,11 @@ import re
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('spice',type=Path)
 parser.add_argument('output',type=Path)
+parser.add_argument('--ac-ground',nargs='*',default=[],help='additional independently verified ground terminals')
 a=parser.parse_args()
 phasors={'LO_IP':1,'LO_IN':-1,'LO_QP':1j,'LO_QN':-1j,'VSS':0,'VSUBS':0}
+if any(n.startswith('LO_') for n in a.ac_ground):raise ValueError('signal terminal cannot be grounded')
+phasors.update(dict.fromkeys(a.ac_ground,0))
 nets=[n for n in phasors if n.startswith('LO_')]
 eff={n:0j for n in nets}
 quiet={n:0. for n in nets}

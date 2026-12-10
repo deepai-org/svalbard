@@ -1,0 +1,256 @@
+{
+  "baseline": {
+    "gds_sha256": "53ad8b9adbbf21dfaea77a137026f92aaa75abfe925186e596666d9f41cb2cd8",
+    "rcx_sha256": "2acbd8038a375f89c152e2eee099f151aa6ab40407078fb05bc74b5642e4d556",
+    "rx_min_re_zcm_ohm": {
+      "0": 12.03359,
+      "1": 12.03358
+    },
+    "duplex_min_re_zcm_ohm": {
+      "0": 10.8155,
+      "1": 10.81549
+    },
+    "typical_noiseless_load": {
+      "idd_a": 0.01538109,
+      "gain_db": -21.4174,
+      "zin_re_ohm": 94.05932,
+      "zin_im_ohm": -14.258,
+      "nf_db": 16.07359,
+      "vd_cm_v": 2.976632
+    },
+    "rx_data_sha256": {
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lowr_pkRF_max_sw50_di1700_30_cm0_zr.txt": "7e0404a2acd5f2302dc02bc7fab52fe6704f10cc6435b7256535336f2388ece5",
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lowr_pkRF_max_sw50_di1700_30_cm1_zr.txt": "3cd505af59511f1a92ea94e6d163525e67780b53e570179d19dfbe1bcb907ffd"
+    },
+    "dup_data_sha256": {
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lo_lowr_pkRF_max_sw50_di1700_30_cm0_zr.txt": "f998f146b6e3f168bbe85572775a8e0e04135f47b8a7b20c8b6fc91c1e258040",
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lo_lowr_pkRF_max_sw50_di1700_30_cm1_zr.txt": "fd204eafd3f7c664cc17700faf6fe487c04f7737e0a33e03e25af08915958c4b"
+    }
+  },
+  "feed": {
+    "gds_sha256": "608134f5fe27ee62df67eea4ca6af966b3087cb8f744f45c03c5a258e9ad9a02",
+    "rcx_sha256": "8c7c5f36587db6c571a3208e7a0fa73f0e90cf7bd56dfe74f6ee04be424a82a1",
+    "rx_min_re_zcm_ohm": {
+      "0": 5.043239,
+      "1": 5.043224
+    },
+    "duplex_min_re_zcm_ohm": {
+      "0": 4.172619,
+      "1": 4.17228
+    },
+    "typical_noiseless_load": {
+      "idd_a": 0.01551391,
+      "gain_db": -13.2907,
+      "zin_re_ohm": 108.2017,
+      "zin_im_ohm": 79.43054,
+      "nf_db": 9.787219,
+      "vd_cm_v": 3.000285
+    },
+    "rx_data_sha256": {
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lowr_pkRF_max_sw50_di1700_30_cm0_zr.txt": "02a6902fb76cc773cb783114f16305fc0c9470045f933611721a338c046f4cc9",
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lowr_pkRF_max_sw50_di1700_30_cm1_zr.txt": "91ce61670de6c3ec54849e2c446398f470f2023b8a36932a19d5deef35fa4b83"
+    },
+    "dup_data_sha256": {
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lo_lowr_pkRF_max_sw50_di1700_30_cm0_zr.txt": "3bd6964173f3f0a5140e8ddb5d6f0861705ba5a62c06509b033c1c1d0100ad1f",
+      "stab_extpr_ff_32_3.35_ct7_a0_active_b3000_s1000_lo_lowr_pkRF_max_sw50_di1700_30_cm1_zr.txt": "c5e1cfd38959ec8f482f91a0b76cb9a75d34514fa9dc5f0472034d0a853f3131"
+    }
+  },
+  "stability_curve_comparison": {
+    "rx-mixer0": {
+      "points": 921,
+      "points_at_or_above_v6": 0,
+      "least_loss_ohm": 6.834649399999999,
+      "min_trial_ohm": 5.04323902,
+      "min_trial_frequency_hz": 1000000000.0,
+      "sample_ohm": [
+        {
+          "frequency_mhz": 5,
+          "v6": 2149.9001,
+          "trial": 1793.1561
+        },
+        {
+          "frequency_mhz": 50,
+          "v6": 41.2192,
+          "trial": 27.9732
+        },
+        {
+          "frequency_mhz": 100,
+          "v6": 19.2003,
+          "trial": 10.8462
+        },
+        {
+          "frequency_mhz": 135,
+          "v6": 16.81,
+          "trial": 9.0639
+        },
+        {
+          "frequency_mhz": 200,
+          "v6": 13.126,
+          "trial": 6.1516
+        },
+        {
+          "frequency_mhz": 500,
+          "v6": 12.3549,
+          "trial": 5.3904
+        },
+        {
+          "frequency_mhz": 750,
+          "v6": 12.2269,
+          "trial": 5.2206
+        },
+        {
+          "frequency_mhz": 1000,
+          "v6": 12.0336,
+          "trial": 5.0432
+        }
+      ]
+    },
+    "rx-mixer1": {
+      "points": 921,
+      "points_at_or_above_v6": 0,
+      "least_loss_ohm": 6.834510589999999,
+      "min_trial_ohm": 5.0432243,
+      "min_trial_frequency_hz": 1000000000.0,
+      "sample_ohm": [
+        {
+          "frequency_mhz": 5,
+          "v6": 2149.8992,
+          "trial": 1793.1555
+        },
+        {
+          "frequency_mhz": 50,
+          "v6": 41.2195,
+          "trial": 27.9739
+        },
+        {
+          "frequency_mhz": 100,
+          "v6": 19.2005,
+          "trial": 10.8467
+        },
+        {
+          "frequency_mhz": 135,
+          "v6": 16.8104,
+          "trial": 9.0651
+        },
+        {
+          "frequency_mhz": 200,
+          "v6": 13.1259,
+          "trial": 6.1514
+        },
+        {
+          "frequency_mhz": 500,
+          "v6": 12.3549,
+          "trial": 5.3903
+        },
+        {
+          "frequency_mhz": 750,
+          "v6": 12.2269,
+          "trial": 5.2206
+        },
+        {
+          "frequency_mhz": 1000,
+          "v6": 12.0336,
+          "trial": 5.0432
+        }
+      ]
+    },
+    "dup-mixer0": {
+      "points": 921,
+      "points_at_or_above_v6": 0,
+      "least_loss_ohm": 6.37498107,
+      "min_trial_ohm": 4.17261883,
+      "min_trial_frequency_hz": 1000000000.0,
+      "sample_ohm": [
+        {
+          "frequency_mhz": 5,
+          "v6": 2276.0286,
+          "trial": 1908.7493
+        },
+        {
+          "frequency_mhz": 50,
+          "v6": 42.6513,
+          "trial": 29.3601
+        },
+        {
+          "frequency_mhz": 100,
+          "v6": 17.4898,
+          "trial": 9.6521
+        },
+        {
+          "frequency_mhz": 135,
+          "v6": 14.9097,
+          "trial": 7.7413
+        },
+        {
+          "frequency_mhz": 200,
+          "v6": 11.8531,
+          "trial": 5.3709
+        },
+        {
+          "frequency_mhz": 500,
+          "v6": 10.8224,
+          "trial": 4.393
+        },
+        {
+          "frequency_mhz": 750,
+          "v6": 10.8391,
+          "trial": 4.2671
+        },
+        {
+          "frequency_mhz": 1000,
+          "v6": 10.8742,
+          "trial": 4.1726
+        }
+      ]
+    },
+    "dup-mixer1": {
+      "points": 921,
+      "points_at_or_above_v6": 0,
+      "least_loss_ohm": 6.37548251,
+      "min_trial_ohm": 4.17227994,
+      "min_trial_frequency_hz": 1000000000.0,
+      "sample_ohm": [
+        {
+          "frequency_mhz": 5,
+          "v6": 2276.0274,
+          "trial": 1908.7333
+        },
+        {
+          "frequency_mhz": 50,
+          "v6": 42.6514,
+          "trial": 29.3593
+        },
+        {
+          "frequency_mhz": 100,
+          "v6": 17.4899,
+          "trial": 9.6517
+        },
+        {
+          "frequency_mhz": 135,
+          "v6": 14.9098,
+          "trial": 7.7416
+        },
+        {
+          "frequency_mhz": 200,
+          "v6": 11.853,
+          "trial": 5.3703
+        },
+        {
+          "frequency_mhz": 500,
+          "v6": 10.8224,
+          "trial": 4.3925
+        },
+        {
+          "frequency_mhz": 750,
+          "v6": 10.839,
+          "trial": 4.2667
+        },
+        {
+          "frequency_mhz": 1000,
+          "v6": 10.8742,
+          "trial": 4.1723
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "gds_sha256": "4d84562a77183821c70a0a380e7fcbcaa68be7d88da14f6c8ba28b72a3d75096",
+  "macro_netlist_sha256": "193c4725b1f2715318b10dad12f54dac325bf16d78cdade6d7c4c6ba68cf33d0",
+  "method": "Extracted small-signal response to a separate current injection across each of 34 rf_in_p/n and g_p/n resistor segments. Optimize resistance reductions of 0\u201397% with all capacitance fixed. Four SLSQP starting points per gain threshold. This is a local search on one extracted layout.",
+  "bench": "Standalone gain at tt/2.45 GHz/reset code 9. Common-mode real impedance at ff RX, RF_max at 1 GHz; 12.03359 ohms on the v6 full-mesh reference.",
+  "cases": [
+    {
+      "min_gain": null,
+      "gain": 1.0003172722859417,
+      "ff_rx_re_ohm": 11.272736001810713
+    },
+    {
+      "min_gain": 1.8,
+      "gain": 1.799999999999996,
+      "ff_rx_re_ohm": 7.946737248153747
+    },
+    {
+      "min_gain": 2.0,
+      "gain": 1.999999999990861,
+      "ff_rx_re_ohm": 7.1394879181625255
+    },
+    {
+      "min_gain": 2.1,
+      "gain": 2.099999999989033,
+      "ff_rx_re_ohm": 6.721830425759998
+    }
+  ],
+  "direct_check": {
+    "ngspice_gain_v_per_v": 2.0,
+    "ngspice_ff_rx_re_ohm": 7.139488,
+    "resistor_fraction_removed": {
+      "r0": 0.0,
+      "r1": 8.253448525058278e-12,
+      "r2": 0.0,
+      "r3": 0.0,
+      "r4": 4.8170675844761395e-12,
+      "r5": 1.889208485299468e-12,
+      "r6": 0.0,
+      "r7": 0.0,
+      "r8": 0.0,
+      "r9": 4.327994785067712e-12,
+      "r10": 0.0,
+      "r11": 0.0,
+      "r12": 3.334252260255712e-12,
+      "r13": 0.0,
+      "r32409": 6.521162082551157e-12,
+      "r32410": 0.9699999999965621,
+      "r32411": 0.9699999999964534,
+      "r32412": 0.9699999999971526,
+      "r32413": 0.9699999999965817,
+      "r32414": 0.6240564939108016,
+      "r32415": 0.97,
+      "r32416": 5.177316313188327e-12,
+      "r32417": 5.148177080104503e-13,
+      "r32418": 0.9699999999958804,
+      "r32423": 2.7000979163624865e-12,
+      "r32424": 0.9699999999964423,
+      "r32425": 0.9699999999953768,
+      "r32426": 0.9699999999939155,
+      "r32427": 0.969999999996205,
+      "r32428": 0.9699999999961673,
+      "r32429": 0.97,
+      "r32430": 1.0821549579457534e-12,
+      "r32431": 3.814779617085019e-12,
+      "r32432": 0.969999999992943
+    }
+  },
+  "two_frequency_search": {
+    "method": "At tt gain >=2, maximize the smaller of two ff RX impedance margins against v6 (5 MHz and 1 GHz). Three starting points for each resistance bound; fixed capacitances.",
+    "v6_ff_rx_ohms": {
+      "5MHz": 2149.90008,
+      "1GHz": 12.0335947
+    },
+    "direct_spice_0p03_to_20x": {
+      "gain": 2.0,
+      "1GHz_ohms": 9.721241,
+      "5MHz_ohms": 2106.536
+    }
+  },
+  "idealized_core": {
+    "netlist_sha256": "4d6a86940a4ea883857835d7e88e5478c1e35b5f893242a2bbc83124b7438ef4",
+    "method": "Reduce 29801 modeled core metal resistances by 85% on the same layout, then optimize 34 input and gate resistance reductions at fixed capacitance.",
+    "direct_spice_at_gain_2": {
+      "gain": 2.0,
+      "ff_rx_1GHz_ohms": 8.225816
+    }
+  },
+  "secondary_routing_groups": {
+    "netlist_sha256": "656e5e60499d9369eacddc3398f50926cadba5b0ed4a2437608f4346ab0c7e7e",
+    "method": "Independently scale numeric unsuffixed resistance values within each listed group by 0.1; extracted capacitance fixed. The untouched row provides the comparison.",
+    "rows": {
+      "bias_return": {
+        "tt_gain": 2.172648,
+        "ff_rx_5MHz_ohms": 1755.84534,
+        "ff_rx_1GHz_ohms": 4.78431853
+      },
+      "bypass": {
+        "tt_gain": 2.177329,
+        "ff_rx_5MHz_ohms": 1755.94467,
+        "ff_rx_1GHz_ohms": 4.65953602
+      },
+      "cascode_bias": {
+        "tt_gain": 2.175999,
+        "ff_rx_5MHz_ohms": 1756.07565,
+        "ff_rx_1GHz_ohms": 4.76667959
+      },
+      "control": {
+        "tt_gain": 2.181305,
+        "ff_rx_5MHz_ohms": 1756.02282,
+        "ff_rx_1GHz_ohms": 4.76812043
+      },
+      "diff_select": {
+        "tt_gain": 2.176067,
+        "ff_rx_5MHz_ohms": 1755.98392,
+        "ff_rx_1GHz_ohms": 4.72732192
+      },
+      "termination": {
+        "tt_gain": 2.175802,
+        "ff_rx_5MHz_ohms": 1756.02257,
+        "ff_rx_1GHz_ohms": 4.76715819
+      },
+      "untouched": {
+        "tt_gain": 2.175811,
+        "ff_rx_5MHz_ohms": 1756.02288,
+        "ff_rx_1GHz_ohms": 4.76764907
+      }
+    }
+  },
+  "overlap_trim": {
+    "method": "Starting from corebank2, restrict added metal on adjacent layers around the selected nets, preserving original metal and trial via landings. trimcontrol rebuilds with no exclusion, overlaptrim excludes all layers around gate/input/source, trimgateupper and trimsrcupper exclude M4/M5 around gate and source respectively, trimgateall excludes all layers around the gates. Each GDS was independently full-mesh extracted and scored on the standalone tt load.",
+    "results": [
+      {
+        "layout": "trimcontrol",
+        "gds_sha256": "6d4fa7c9755fb6257c9dbc9659d0e24cca4b9085f1cf1743b033fa41ffee5202",
+        "extracted_sha256": "c5a5a00b635dbc65715733a72d06b5a564f5ec960d0934260edafd19e79f676a",
+        "tt_tank_gain": 2.175827,
+        "tt_output_gain": 1.549656
+      },
+      {
+        "layout": "overlaptrim",
+        "gds_sha256": "016f8aabaaeb42e9fe96ea605a30d83122c07e97ee2c7ce210bd6fd942d502db",
+        "extracted_sha256": "eaa5ef14c20436944949a014db05bc78dde57ff573925dc32a24c469e9a10947",
+        "tt_tank_gain": 1.042586,
+        "tt_output_gain": 0.7857132
+      },
+      {
+        "layout": "trimgateupper",
+        "gds_sha256": "d2aa39957102b8c3e98182d50e27c8c744f79848cea5da7c3086c6acbfaf36df",
+        "extracted_sha256": "1a14b68cfe4ae8b6c516829bd4e8c2cab46219d604090fd1b872ccaedbd69233",
+        "tt_tank_gain": 1.108398,
+        "tt_output_gain": 0.7769394
+      },
+      {
+        "layout": "trimgateall",
+        "gds_sha256": "1b7f8bbe1e4e113fbf5851f325e906bbd20183e66af484069b6e55b4731471b1",
+        "extracted_sha256": "f900b647ba7cf0f701269631a0f2e7b02a6c4da035d83278575bfb83409a1645",
+        "tt_tank_gain": 1.11053,
+        "tt_output_gain": 0.7784715
+      },
+      {
+        "layout": "trimsrcupper",
+        "gds_sha256": "b9646773819e44b9591c0d88a761798f99a9d31e43889323f74781383705a1d6",
+        "extracted_sha256": "4f5660f99a7154d075716119aab5d1abc495b48d4cf562e7c304f8e567c8eb3e",
+        "tt_tank_gain": 1.48317,
+        "tt_output_gain": 1.110901
+      }
+    ]
+  },
+  "capacitance_sensitivity": {
+    "method": "Scale existing extracted capacitor values on corebank2 grouped by terminal net names, matching group totals to the v6 extraction wherever the candidate total is positive. Keep resistor geometry and device topology fixed. Evaluate only the nominal gain and two ff RX common-mode endpoints.",
+    "results": {
+      "gate": {
+        "tt_tank_gain": 2.368698,
+        "ff_rx_5MHz_ohms": 2013.52696,
+        "ff_rx_1GHz_ohms": 4.77923635
+      },
+      "input": {
+        "tt_tank_gain": 2.254226,
+        "ff_rx_5MHz_ohms": 1861.64067,
+        "ff_rx_1GHz_ohms": 5.0158135
+      },
+      "source": {
+        "tt_tank_gain": 2.471513,
+        "ff_rx_5MHz_ohms": 1805.23761,
+        "ff_rx_1GHz_ohms": 5.35615376
+      },
+      "all": {
+        "tt_tank_gain": 1.753979,
+        "ff_rx_5MHz_ohms": 2164.27815,
+        "ff_rx_1GHz_ohms": 5.77909354
+      },
+      "tank": {
+        "tt_tank_gain": 1.834447,
+        "ff_rx_5MHz_ohms": 1870.67134,
+        "ff_rx_1GHz_ohms": 4.96084353
+      },
+      "gate_source": {
+        "tt_tank_gain": 2.579618,
+        "ff_rx_5MHz_ohms": 2012.81259,
+        "ff_rx_1GHz_ohms": 5.34469773
+      },
+      "gate_input": {
+        "tt_tank_gain": 2.446772,
+        "ff_rx_5MHz_ohms": 2141.45427,
+        "ff_rx_1GHz_ohms": 5.04257606
+      },
+      "gate_source_input": {
+        "tt_tank_gain": 2.629101,
+        "ff_rx_5MHz_ohms": 2140.87534,
+        "ff_rx_1GHz_ohms": 5.65217369
+      }
+    }
+  }
+}

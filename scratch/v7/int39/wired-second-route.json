@@ -1,0 +1,103 @@
+{
+  "trial": "Second wired v7 route, first detailed pass with SIGW assigned before global routing",
+  "routed_def_sha256": "6292e798f03255d46f6e26bac277f63624b68e2e36e527bc014e9e1a2365e5f0",
+  "measurement": "Native OpenRCX min and max, zero sanitized nets. Independent 1 A SPICE DC solves reproduce all twelve sparse-network values at displayed precision.",
+  "corners": {
+    "top_max": {
+      "spef_sha256": "ba99adf6e3dfbf9ac493def5d797f9ade5b7d74397d785c538a891db2d348b1c",
+      "ohms": {
+        "HSRX_N": 446.8474,
+        "HSRX_P": 493.2896,
+        "TX_MAIN_N": 716.7066,
+        "TX_MAIN_P": 669.016,
+        "TX_POST_N": 597.0906,
+        "TX_POST_P": 650.4044
+      },
+      "change_from_v6_ohms": {
+        "HSRX_N": 14.2234,
+        "HSRX_P": 58.695,
+        "TX_MAIN_N": 78.563,
+        "TX_MAIN_P": 93.8674,
+        "TX_POST_N": 51.8124,
+        "TX_POST_P": 56.3263
+      }
+    },
+    "top_min": {
+      "spef_sha256": "58938d312211d53b0f846aba9e9d420e18d7c5bc66e988b38b845523235d6c5a",
+      "ohms": {
+        "HSRX_N": 206.9935,
+        "HSRX_P": 237.9215,
+        "TX_MAIN_N": 374.0194,
+        "TX_MAIN_P": 347.6981,
+        "TX_POST_N": 300.796,
+        "TX_POST_P": 324.8122
+      },
+      "change_from_v6_ohms": {
+        "HSRX_N": 11.2591,
+        "HSRX_P": 41.2905,
+        "TX_MAIN_N": 44.8897,
+        "TX_MAIN_P": 71.4304,
+        "TX_POST_N": 37.5724,
+        "TX_POST_P": 34.7532
+      }
+    }
+  },
+  "physical_checks": {
+    "drt_report_sha256": "13bf5a3cb1501b59dc970a74eb9db2c41430e3f5374d29b79b704d3cecc9604b",
+    "short_gate": [
+      "  non-pdn short: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:VSS__HK342 @ 3258.2800, 351.5400",
+      "  non-pdn short: inst:isw_wired_cap net:RAIL_wired_cap @ 3220.8000, 571.0000",
+      "  non-pdn short: inst:isw_wired_cap net:RAIL_wired_cap @ 3220.8000, 571.2800",
+      "ROUTE GATE FAIL: 0 pdn + 3 non-pdn DRT Short(s) (drt.rpt)"
+    ],
+    "failed_protected_nets": {
+      "HOST_CLK": "Metal1 19.6 um > 3.5; 21 single-cut via(s) > 19; R 745.1 ohm >= 725.75 (clockmux.HOST_CLK - iso_host_clk.A)",
+      "RAIL_debug": "88 single-cut via(s) > 81; R 752.2 ohm >= 711.84 (src.* - clk_obs.VDD)",
+      "RAIL_pll": "78 single-cut via(s) > 75",
+      "RAIL_wired_rx": "104 single-cut via(s) > 70",
+      "RAIL_wired_tx": "97 single-cut via(s) > 77",
+      "TX_MAIN_N": "Metal1 72.8 um > 42.7",
+      "TX_MAIN_P": "Metal1 70.0 um > 43.2",
+      "TX_POST_N": "Metal1 60.5 um > 0",
+      "TX_POST_P": "Metal1 377.4 um > 83",
+      "WIRE_CK": "Metal1 85.1 um > 62.3; 33 single-cut via(s) > 28; R 811.9 ohm >= 774.9 (obs_pre4_wire.CK - prescale.CK_IN)"
+    },
+    "total_protected_nets": 15
+  },
+  "final_antenna_pass": {
+    "routed_def_sha256": "039feef1a367198f1e952f1171800cae51ae75c7bcc60bfdbfed60d31e9190cf",
+    "native_corners": {
+      "top_max": {
+        "spef_sha256": "cd4fdf409cca0c4907c084de8e1a06b3d002eb796641c6b9e2bc0d5af4e1936b",
+        "ohms": {
+          "HSRX_N": 446.8474,
+          "HSRX_P": 493.2896,
+          "TX_MAIN_N": 716.7066,
+          "TX_MAIN_P": 669.016,
+          "TX_POST_N": 597.0906,
+          "TX_POST_P": 650.4044
+        }
+      },
+      "top_min": {
+        "spef_sha256": "d8951c7066b3899db58dc3d918cffbed26c66b5c763451a87b2cdad0bfc3afc0",
+        "ohms": {
+          "HSRX_N": 206.9935,
+          "HSRX_P": 237.9215,
+          "TX_MAIN_N": 374.0194,
+          "TX_MAIN_P": 347.6981,
+          "TX_POST_N": 300.796,
+          "TX_POST_P": 324.8122
+        }
+      }
+    },
+    "short_gate": [
+      "  non-pdn short: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:VSS__HK342 @ 3258.2800, 350.9800",
+      "  non-pdn short: obstruction:  obstruction:  obstruction:  obstruction:  obstruction:  net:VSS__HK342 @ 3258.2800, 351.5400",
+      "  non-pdn short: inst:isw_wired_cap net:RAIL_wired_cap @ 3220.8000, 571.0000",
+      "  non-pdn short: inst:isw_wired_cap net:RAIL_wired_cap @ 3220.8000, 571.2800",
+      "ROUTE GATE FAIL: 0 pdn + 4 non-pdn DRT Short(s) (drt.rpt)"
+    ],
+    "protected_gate": "ROUTE RC GATE FAIL: 10 of 15 protected nets fail (wired, route_rc_ratchet_v2.txt)",
+    "measurement": "All twelve native endpoint resistances reproduced the first-pass values at four decimal places. Independent ngspice confirmed the final extraction."
+  }
+}

@@ -1,0 +1,143 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard-v7b/projects/programmable_transceiver_platform/analog/rf_rx/generated/bbfilter_q.gds",
+ "gds_sha256": "a0b9f9c94f6c7b4c07fab2a610967b330126b285ed3d388694f0d712c35d714b",
+ "top": "pt_bbfilter_q",
+ "tol": "0.001",
+ "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 31.125,
+  "ground_c_after_pf": 7.888,
+  "ground_c_ref_pf": 7.888,
+  "coupling_pairs_added": 628,
+  "coupling_added_pf": 0.651,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 398,
+  "nets_with_r": 288,
+  "resistors": 13940,
+  "r_total_ohm": 180202270.0,
+  "coupling_pf": 12.103
+ },
+ "coverage_routed": {
+  "nets": 362,
+  "with_r": 266,
+  "without_r": [
+   [
+    308.3,
+    "XX1.XX1_nd"
+   ],
+   [
+    19.5,
+    "XX2.XX13_ocm"
+   ],
+   [
+    18.9,
+    "XX4.XX13_ocm"
+   ],
+   [
+    16.0,
+    "XX5.XX1_ocm"
+   ],
+   [
+    16.0,
+    "XX3.XX1_ocm"
+   ],
+   [
+    15.1,
+    "XX1.XX14_ocm"
+   ],
+   [
+    12.6,
+    "XX1.XX14_za"
+   ],
+   [
+    11.1,
+    "XX1.r2_s1"
+   ],
+   [
+    9.8,
+    "XX1.r16_s2"
+   ],
+   [
+    7.7,
+    "XX2.XX13_zb"
+   ],
+   [
+    7.6,
+    "XX1.XX14_zb"
+   ],
+   [
+    7.2,
+    "XX4.XX13_zb"
+   ],
+   [
+    7.1,
+    "XX2.XX13_za"
+   ],
+   [
+    6.8,
+    "XX5.XX1_zb"
+   ],
+   [
+    6.8,
+    "XX4.XX13_za"
+   ],
+   [
+    6.8,
+    "XX3.XX1_zb"
+   ],
+   [
+    5.9,
+    "XX5.XX1_za"
+   ],
+   [
+    5.9,
+    "XX3.XX1_za"
+   ],
+   [
+    4.7,
+    "XX1.r15_s1"
+   ],
+   [
+    4.6,
+    "XX1.r2_s2"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 370,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "XX1.XX1_m0",
+    0.0
+   ],
+   [
+    "XX1.XX1_m3",
+    0.0
+   ],
+   [
+    "qt1_b",
+    0.0
+   ],
+   [
+    "XX1.XX1_m2",
+    0.0
+   ],
+   [
+    "a_93690_121083",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

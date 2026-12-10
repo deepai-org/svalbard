@@ -7,6 +7,7 @@
 # Image: the v1-v5 iic-osic digest 89641950 is gone; K4_IMAGE defaults to the guarded LibreLane image (ngspice-46).
 D=$(cd "$(dirname "$1")" && pwd); F=$(basename "$1" .spice)
 IMG=${K4_IMAGE:-sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7}   # svalbard/librelane-gf180-guarded:2026.11
+POR_DIR=$(cd "$(dirname "$0")/models/por" && pwd) || exit 1
 TMO=${K4_TIMEOUT:-10800}
 LADDER='.option method=gear maxord=2 reltol=5e-3 trtol=7 rshunt=1e12 cshunt=1e-14'
 case $F in powerup*) V="v(vdd) v(por_porb) v(digital_por_n) v(i_por_n_0) v(reset_n) v(digital_reset_n_pad) v(i_reset_n_pad_0) v(por_bypass) v(digital_por_bypass) v(i_por_bypass_0)";;
@@ -18,7 +19,7 @@ run() {  # $1 = option line override ('' = deck as generated). Every attempt sta
   rm -f "$D/$F.txt" "$D/$F.log"
   { if [ -n "$1" ]; then sed "s/^\.option .*/$1/" "$D/$F.spice"; else cat "$D/$F.spice"; fi; echo ".save $V"
     printf '.control\nset num_threads=1\nset wr_singlescale\nset wr_vecnames\noption numdgt=7\nrun\nwrdata /d/%s.txt %s\nquit\n.endc\n.end\n' "$F" "$V"; } > "$D/$F.run.spice"
-  docker run --rm --network none --cpus 1 --memory 8g --user $(id -u):$(id -g) -e HOME=/tmp -v "$D":/d -v /home/ubuntu/svalbard/scratch/core_support/work/clean/por:/por:ro \
+  docker run --rm --network none --cpus 1 --memory 8g --user $(id -u):$(id -g) -e HOME=/tmp -v "$D":/d -v "$POR_DIR":/por:ro \
     --entrypoint /bin/bash $IMG -lc "export PATH=/foss/tools/bin:\$PATH; printf 'set ngbehavior=hsa\nset ng_nomodcheck\nset num_threads=1\n' > /tmp/.spiceinit; cd /tmp; timeout $TMO ngspice -b /d/$F.run.spice; echo ngspice-exit \$?" > "$D/$F.log" 2>&1
   RC=$?
   [ $RC = 0 ] && grep -q 'ngspice-exit 0' "$D/$F.log" && ! grep -qE 'Timestep too small|simulation\(s\) aborted' "$D/$F.log" && complete "$D/$F.txt"

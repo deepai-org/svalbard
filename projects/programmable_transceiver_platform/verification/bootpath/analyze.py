@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyse the part-B boot-path decks (gen.py / run_deck.sh output).   analyze.py <decks_dir> [<vdd_by_corner json>]
+"""Analyse the part-B boot-path decks (gen.py / run_deck.sh output).   analyze.py <decks_dir> [--partial]
 
 spi_<c>[_aggr].txt: per input pad (SCLK, CS_N, MOSI): delay package pin -> macro pin and -> first macro receiver output
 (VDD/2 crossings), 10-90 % slew at the macro pin, settled levels, and the edge count at the receiver output against the
@@ -7,6 +7,7 @@ board edge count (an extra edge = a glitch that a flop could see). RESET_N held 
 MISO: delay macro driver input -> pad -> board (10 pF), slew at the board.
 powerup_<c>.txt: POR at the macro pin: low while VDD >= 1 V before release, exactly one release, release time after
 VDD reaches 90 %, no re-assertion; RESET_N follows the board; POR_BYPASS (floating strap) stays low at the macro.
+The default run requires all nine cases. Use --partial to diagnose selected waveforms.
 Criteria are printed with each result; exit 1 on any FAIL.
 """
 import sys, os, json, glob
@@ -137,6 +138,17 @@ for p in sorted(glob.glob(f'{D}/powerup_*.txt')):
     pb = c['v(i_por_bypass_0)']; mx = max(pb[i] for i in range(len(t)) if v[i] >= 1.0)
     r['por_bypass'] = dict(max_receiver_v=round(mx, 4))
     chk(f'{case} POR_BYPASS strap', mx < 0.3 * vdd, f'receiver output max {mx:.4f} V with the pin floating (< 0.3 VDD: bypass never seen)')
+
+expected = {case for corner in VDD for case in
+            (f'powerup_{corner}', f'spi_{corner}', f'spi_{corner}_aggr')}
+if '--partial' in sys.argv[2:]:
+    if not res:
+        fails.append('no waveforms found')
+else:
+    for name in sorted(expected - res.keys()):
+        fails.append(f'missing waveform {name}')
+    for name in sorted(res.keys() - expected):
+        fails.append(f'unexpected waveform {name}')
 
 json.dump(res, open(f'{D}/results.json', 'w'), indent=1)
 print('FAILS:', fails if fails else 'none'); sys.exit(1 if fails else 0)

@@ -33,7 +33,7 @@ AGGR = ['LO_FB', 'd2h_pin[0]', 'd2h_pin[7]', 'd2h_pin[8]', 'd2h_pin[6]']
 SC = lambda c: f'gf180mcu_fd_sc_mcu7t5v0__{c}'
 # PDK pad netlists: devices wider than the 06v0 model bins (> 50 um per finger) are split into parallel fingers with the
 # same total width (as scratch/pads-core/esdopt/backfeed/gen.py), geometry-dependent parasitic parameters dropped.
-PADSRC = os.environ.get('PADSRC', '/home/ubuntu/svalbard/scratch/transceiver-pad-pdk/gf180mcu_fd_io.spice')
+PADSRC = os.environ.get('PADSRC', os.path.join(os.path.dirname(__file__), 'models', 'gf180mcu_fd_io.spice'))
 def refinger(mm):
     mult, w, l, nf = float(mm.group(1)), float(mm.group(2)), mm.group(3), float(mm.group(4)); k = nf
     while w / k > 50e-6: k *= 2

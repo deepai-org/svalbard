@@ -1,0 +1,107 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "/home/ubuntu/svalbard-v7b/projects/programmable_transceiver_platform/analog/rf_rx/generated/rxmix_q.gds",
+ "gds_sha256": "ef37c5d46d3583dd3ba9a5391185ace50c9b7732f8502ea2f0cb8528e404e821",
+ "top": "pt_rxmix_q",
+ "tol": "0.001",
+ "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 9.334,
+  "ground_c_after_pf": 3.593,
+  "ground_c_ref_pf": 3.593,
+  "coupling_pairs_added": 63,
+  "coupling_added_pf": 0.062,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 62,
+  "nets_with_r": 45,
+  "resistors": 7560,
+  "r_total_ohm": 668335.2,
+  "coupling_pf": 3.064
+ },
+ "coverage_routed": {
+  "nets": 54,
+  "with_r": 43,
+  "without_r": [
+   [
+    37.0,
+    "vbpf"
+   ],
+   [
+    34.9,
+    "XX8_cz"
+   ],
+   [
+    29.5,
+    "XX7_cz"
+   ],
+   [
+    3.8,
+    "XX4_r2_s2"
+   ],
+   [
+    3.7,
+    "r1_s4"
+   ],
+   [
+    3.6,
+    "r1_s3"
+   ],
+   [
+    3.6,
+    "r1_s2"
+   ],
+   [
+    3.6,
+    "r1_s1"
+   ],
+   [
+    3.5,
+    "XX4_r1_s1"
+   ],
+   [
+    3.4,
+    "XX4_r2_s1"
+   ],
+   [
+    3.4,
+    "XX4_r1_s2"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 57,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "XX6_m2",
+    0.0
+   ],
+   [
+    "XX6_m4",
+    0.0
+   ],
+   [
+    "island_off",
+    0.0
+   ],
+   [
+    "XX6_sgn_b",
+    0.0
+   ],
+   [
+    "ofs0",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

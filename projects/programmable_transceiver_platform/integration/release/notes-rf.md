@@ -15,6 +15,8 @@
 - **`ATB0`/`ATB1` debug path note (`ESD-08` & `INT-37` CLOSED on BOTH chips):** `pt_rf` v6 ships generator-fixed `atb_pad` (`7343c60f`, `cfa6e6cb`, exact v4 origin `[-10.26, -0.5]`, `LVPWELL` drawn natively by `analog/island_support/design.py`). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1`.
 - **Use the separate, keyed `pt_rf` test board (`BP-4a`).** Never cross-mate a `pt_rf` COB carrier onto a `pt_wired` test board (extra `VDD` contacts `22, 47, 50, 55` and `VSS` contacts `20, 21, 23, 56, 57, 59, 60`). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug) and `B53` powered-off pin isolation.
 
+**v8 RF layout.** The Metal2–Metal5 retry failed Item 2. The trial’s post-antenna DEF (`162ad60c`) left 0.00 µm of Metal1 across 0/29 wide nets. The final detailed-route report recorded 279 shorts. 7/27 protected nets worsened against v7 on at least one measured metric. Item 3 required a passing route. RF v8 therefore retains the v7 filled GDS (`a908d265`) and its physical signoff. The v8 bring-up and errata evidence applies to that retained layout.
+
 **v7 changes: none to the layout.** v7 ships the v6 filled GDS `a908d265` unchanged (verified bytes; v6 sign-off, precheck and K-suite records apply). v7 Item 1 (RFR-19 LNA metal) did not pass: the best DRC/LVS-clean trial reached 2.09 V/V at tt but lowered ff common-mode stability below v6 in RX and duplex, so the v6 LNA ships (`spec/v7-plan.md`). This ERRATA.md also lists open register rows the v6 generator dropped (`VER-KL1`, `RXR-ESD-1`), and corrects the fallback board LNA to `B5` (`B18`/`B25` are input matching and its tuning).
 
 **v6 changes (`v6rel-rf`, GDS shas in `source.txt`):**

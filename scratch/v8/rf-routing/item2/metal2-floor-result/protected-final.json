@@ -1,0 +1,379 @@
+[
+ {
+  "net": "HOST_CLK",
+  "cls": "HOST_CLK",
+  "ok": true,
+  "r_ohm": 658.17,
+  "limit": 1729.98,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LNA_SRC_N",
+  "cls": "LNA_SRC_N",
+  "ok": true,
+  "r_ohm": 22.86,
+  "limit": 109.51,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LNA_SRC_P",
+  "cls": "LNA_SRC_P",
+  "ok": true,
+  "r_ohm": 35.15,
+  "limit": 260.33,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LNA_TAIL",
+  "cls": "LNA_TAIL",
+  "ok": true,
+  "r_ohm": 46.29,
+  "limit": 222.65,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LNA_TANK_N",
+  "cls": "LNA_TANK_N",
+  "ok": true,
+  "r_ohm": 23.34,
+  "limit": 76.73,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LNA_TANK_P",
+  "cls": "LNA_TANK_P",
+  "ok": true,
+  "r_ohm": 72.55,
+  "limit": 297.45,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LNA_VTK",
+  "cls": "LNA_VTK",
+  "ok": true,
+  "r_ohm": 83.08,
+  "limit": 351.4,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LO_IN",
+  "cls": "LO_IN",
+  "ok": true,
+  "r_ohm": 398.55,
+  "limit": 875.03,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LO_IP",
+  "cls": "LO_IP",
+  "ok": true,
+  "r_ohm": 375.17,
+  "limit": 925.51,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LO_QN",
+  "cls": "LO_QN",
+  "ok": true,
+  "r_ohm": 395.93,
+  "limit": 1022.04,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "LO_QP",
+  "cls": "LO_QP",
+  "ok": true,
+  "r_ohm": 397.79,
+  "limit": 1118.11,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "RAIL_conv",
+  "cls": "RAIL_conv",
+  "ok": false,
+  "r_ohm": 592.41,
+  "limit": 973.19,
+  "m1_um": 0,
+  "single_cut": 134,
+  "why": "134 single-cut via(s) > 107",
+  "branches": [
+   {
+    "load": "adc_i.VDD",
+    "r": 306.26
+   },
+   {
+    "load": "adc_q.VDD",
+    "r": 592.41
+   }
+  ]
+ },
+ {
+  "net": "RAIL_debug",
+  "cls": "RAIL_debug",
+  "ok": false,
+  "r_ohm": 891.7,
+  "limit": 1204.66,
+  "m1_um": 0,
+  "single_cut": 218,
+  "why": "218 single-cut via(s) > 97",
+  "branches": [
+   {
+    "load": "clk_obs.VDD",
+    "r": 891.7
+   },
+   {
+    "load": "rx_aux_clk.VDD",
+    "r": 786.28
+   },
+   {
+    "load": "vco_replica.VDD",
+    "r": 752.79
+   }
+  ]
+ },
+ {
+  "net": "RAIL_lo",
+  "cls": "RAIL_lo",
+  "ok": true,
+  "r_ohm": 13.35,
+  "limit": 422.05,
+  "m1_um": 0,
+  "single_cut": 30,
+  "why": "",
+  "branches": [
+   {
+    "load": "lo_vreg.VIN",
+    "r": 13.35
+   }
+  ]
+ },
+ {
+  "net": "RAIL_lod",
+  "cls": "RAIL_lod",
+  "ok": true,
+  "r_ohm": 9.24,
+  "limit": 301.56,
+  "m1_um": 0,
+  "single_cut": 30,
+  "why": "",
+  "branches": [
+   {
+    "load": "lo_mmd.VDD",
+    "r": 9.24
+   },
+   {
+    "load": "lo_ext.VDD",
+    "r": 7.3
+   },
+   {
+    "load": "lo_mmd_qdum.VDD",
+    "r": 4.87
+   },
+   {
+    "load": "lo_obs.VDD",
+    "r": 5.75
+   },
+   {
+    "load": "lo_obs_q.VDD",
+    "r": 5.13
+   }
+  ]
+ },
+ {
+  "net": "RAIL_pll",
+  "cls": "RAIL_pll",
+  "ok": false,
+  "r_ohm": 5.44,
+  "limit": 244.58,
+  "m1_um": 0,
+  "single_cut": 108,
+  "why": "108 single-cut via(s) > 85",
+  "branches": [
+   {
+    "load": "pll_vreg2.VIN",
+    "r": 5.44
+   }
+  ]
+ },
+ {
+  "net": "RAIL_rf_rx",
+  "cls": "RAIL_rf_rx",
+  "ok": false,
+  "r_ohm": 390.38,
+  "limit": 286.45,
+  "m1_um": 0,
+  "single_cut": 96,
+  "why": "96 single-cut via(s) > 45; R 390.4 ohm >= 286.45 (src.* - bbfilter_i.VDD)",
+  "branches": [
+   {
+    "load": "bbfilter_i.VDD",
+    "r": 390.38
+   },
+   {
+    "load": "bbfilter_q.VDD",
+    "r": 252.58
+   },
+   {
+    "load": "lna.VDD",
+    "r": 307.9
+   }
+  ]
+ },
+ {
+  "net": "RAIL_rf_tx",
+  "cls": "RAIL_rf_tx",
+  "ok": true,
+  "r_ohm": 220.24,
+  "limit": 435.98,
+  "m1_um": 0,
+  "single_cut": 31,
+  "why": "",
+  "branches": [
+   {
+    "load": "lo_txbuf.VDD",
+    "r": 220.24
+   },
+   {
+    "load": "rfdriver.VDD",
+    "r": 213.82
+   }
+  ]
+ },
+ {
+  "net": "RF_RX_N",
+  "cls": "RF_RX_N",
+  "ok": true,
+  "r_ohm": 111.19,
+  "limit": 385.67,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "RF_RX_P",
+  "cls": "RF_RX_P",
+  "ok": true,
+  "r_ohm": 87.95,
+  "limit": 378.37,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "RF_TX_N",
+  "cls": "RF_TX_N",
+  "ok": true,
+  "r_ohm": 7.75,
+  "limit": 283.8,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "RF_TX_P",
+  "cls": "RF_TX_P",
+  "ok": true,
+  "r_ohm": 4.41,
+  "limit": 244.86,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "VDD_LO",
+  "cls": "VDD_LO",
+  "ok": true,
+  "r_ohm": 2.29,
+  "limit": 5.85,
+  "m1_um": 0,
+  "single_cut": 25,
+  "why": "",
+  "branches": [
+   {
+    "load": "qvco.VDD",
+    "r": 2.29
+   }
+  ]
+ },
+ {
+  "net": "VREF_CONV",
+  "cls": "VREF_CONV",
+  "ok": true,
+  "r_ohm": 985.73,
+  "limit": 1435.46,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "VREG_CDR",
+  "cls": "VREG_CDR",
+  "ok": true,
+  "r_ohm": 16.15,
+  "limit": 419.76,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "VREG_TX",
+  "cls": "VREG_TX",
+  "ok": true,
+  "r_ohm": 6.72,
+  "limit": 158.46,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ },
+ {
+  "net": "WIRE_CK",
+  "cls": "WIRE_CK",
+  "ok": true,
+  "r_ohm": 260.79,
+  "limit": 814.97,
+  "m1_um": 0,
+  "single_cut": 0,
+  "why": "",
+  "branches": null
+ }
+]

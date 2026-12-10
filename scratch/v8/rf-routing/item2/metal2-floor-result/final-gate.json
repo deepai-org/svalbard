@@ -1,0 +1,97 @@
+{
+  "openroad_exit": 0,
+  "post_antenna_written": true,
+  "route_done": true,
+  "sigw": {
+    "routed_def_sha256": "162ad60cd3c087afb761fc94080db5f8f36eb9c7d88d192f159a860c19e8f567",
+    "net_count": 29,
+    "nets_with_m1": 0,
+    "metal1_um": {
+      "HOST_CLK": 0.0,
+      "LNA_SRC_N": 0.0,
+      "LNA_SRC_P": 0.0,
+      "LNA_TAIL": 0.0,
+      "LNA_TANK_N": 0.0,
+      "LNA_TANK_P": 0.0,
+      "LNA_VTK": 0.0,
+      "LOI_IN": 0.0,
+      "LOI_IP": 0.0,
+      "LOI_QN": 0.0,
+      "LOI_QP": 0.0,
+      "LO_IN": 0.0,
+      "LO_IP": 0.0,
+      "LO_QN": 0.0,
+      "LO_QP": 0.0,
+      "REF_IN": 0.0,
+      "REF_IN_N": 0.0,
+      "RFA_I_N": 0.0,
+      "RFA_I_P": 0.0,
+      "RF_RX_N": 0.0,
+      "RF_RX_P": 0.0,
+      "TXLO_QN": 0.0,
+      "TXLO_QP": 0.0,
+      "TXQ_N": 0.0,
+      "TXQ_P": 0.0,
+      "TXS_N": 0.0,
+      "TXS_P": 0.0,
+      "VREF_CONV": 0.0,
+      "WIRE_CK": 0.0
+    }
+  },
+  "violation_counts": {
+    "Metal Spacing": 25,
+    "Short": 279
+  },
+  "shorts": 279,
+  "v7_routed_def_sha256": "00c4984c82a8b090e6c2671d4715f8096404f2d530be0de7413142e673d83dec",
+  "regressed": {
+    "HOST_CLK": {
+      "r_ohm": [
+        352.58,
+        658.17
+      ]
+    },
+    "LNA_TAIL": {
+      "r_ohm": [
+        41.01,
+        46.29
+      ]
+    },
+    "RAIL_debug": {
+      "single_cut": [
+        94,
+        218
+      ]
+    },
+    "RAIL_pll": {
+      "single_cut": [
+        63,
+        108
+      ]
+    },
+    "RAIL_rf_rx": {
+      "r_ohm": [
+        283.32,
+        390.38
+      ],
+      "single_cut": [
+        51,
+        96
+      ]
+    },
+    "VREF_CONV": {
+      "r_ohm": [
+        469.71,
+        985.73
+      ]
+    },
+    "WIRE_CK": {
+      "r_ohm": [
+        243.39,
+        260.79
+      ]
+    }
+  },
+  "absolute_v2_failures": 4,
+  "def_gate_pass": false
+}

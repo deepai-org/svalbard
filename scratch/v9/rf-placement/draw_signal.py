@@ -15,6 +15,7 @@ p.add_argument('net')
 p.add_argument('--margin',type=float,default=100)
 p.add_argument('--pitch',type=float,default=1)
 p.add_argument('--gds',type=Path)
+p.add_argument('--reserved',type=Path,nargs='*',default=[],help='reserve previously drawn path geometry')
 args=p.parse_args()
 run=args.run
 read=lambda name: json.loads((run/(name+'.json')).read_text())
@@ -63,11 +64,25 @@ def shapes(layer):
     return (db.Region(it) & db.Region(window)).merged()
 
 
+reserved={k:db.Region() for k in layers}
+for prior in args.reserved:
+    route=json.loads(prior.read_text())
+    if route['net']==args.net:raise ValueError('duplicate reserved net')
+    for (la,x,y),(lb,u,v) in zip(route['path'],route['path'][1:]):
+        for layer in {la,lb}:
+            half=route['width_um'][layers.index(layer)]/2 if la==lb else 0.45
+            box=[min(x,u)-half,min(y,v)-half,max(x,u)+half,max(y,v)+half]
+            reserved[layer].insert(db.Box(*(round(t/unit) for t in box)))
 free=[]
+cut_shapes={n:shapes(n) for n in (38,40,41)}
+via_clear={z:~mask(cut_shapes[n].sized(round((.45+.62)/unit))) for z,n in enumerate((40,41))}
 for z,(metal,adjacent) in enumerate(((42,(38,40)),(46,(40,41)),(81,(41,)))):
     own=db.Region([b for terminal in pins for zz,b in terminal if zz==z])
-    obs=shapes(metal)-own
-    for cut in adjacent:obs+=shapes(cut)
+    obs=(shapes(metal)-own)+reserved[layers[z]]
+    for cut in adjacent:
+        # Existing cuts inside the terminal already belong to this pin. A same-layer
+        # wire may land there. New via arrays still avoid every existing cut.
+        obs+=cut_shapes[cut]-cut_shapes[cut].inside(own)
     if z>=1:obs+=shapes(75).sized(round(2.3/unit))
     obs+=shapes(37)
     # Half a grid step on either side guarantees the entire inter-node segment clears.
@@ -106,6 +121,7 @@ if starts and goals:
         z,j,i=key
         for zz,jj,ii in ((z,j,i+1),(z,j,i-1),(z,j+1,i),(z,j-1,i),(z+1,j,i),(z-1,j,i)):
             if not(0<=zz<3 and 0<=jj<ny and 0<=ii<nx and free[zz,jj,ii]):continue
+            if z!=zz and not via_clear[min(z,zz)][j,i]:continue
             nd=d+(4.5/4 if z!=zz else rs[z]*args.pitch/widths[z])
             nk=(zz,jj,ii)
             if nd<scores.get(nk,float('inf')):

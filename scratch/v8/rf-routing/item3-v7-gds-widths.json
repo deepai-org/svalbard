@@ -1,0 +1,56 @@
+{
+  "reference": "released pt_rf-v7 filled GDS, cell pt_top_wiring and descendants",
+  "filled_gds_sha256": "a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209",
+  "routed_def_sha256": "00c4984c82a8b090e6c2671d4715f8096404f2d530be0de7413142e673d83dec",
+  "method": "Compare the DEF width rectangle along each straight segment with the union of wiring-cell GDS metal polygons on the mapped layer. Midpoint probes distinguish exact drawn width from extra metal at joins or landings. This checks width coverage without extracting electrical resistance.",
+  "per_net": {
+    "LO_IN": {
+      "segments": 120,
+      "midpoint_exact_width": 98,
+      "midpoint_wider": 22,
+      "strip_coverage_gaps": []
+    },
+    "LO_IP": {
+      "segments": 179,
+      "midpoint_exact_width": 152,
+      "midpoint_wider": 27,
+      "strip_coverage_gaps": []
+    },
+    "LO_QN": {
+      "segments": 144,
+      "midpoint_exact_width": 110,
+      "midpoint_wider": 34,
+      "strip_coverage_gaps": []
+    },
+    "LO_QP": {
+      "segments": 179,
+      "midpoint_exact_width": 143,
+      "midpoint_wider": 36,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_conv": {
+      "segments": 234,
+      "midpoint_exact_width": 203,
+      "midpoint_wider": 31,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_debug": {
+      "segments": 165,
+      "midpoint_exact_width": 144,
+      "midpoint_wider": 21,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_rf_rx": {
+      "segments": 88,
+      "midpoint_exact_width": 80,
+      "midpoint_wider": 8,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_rf_tx": {
+      "segments": 79,
+      "midpoint_exact_width": 72,
+      "midpoint_wider": 7,
+      "strip_coverage_gaps": []
+    }
+  }
+}

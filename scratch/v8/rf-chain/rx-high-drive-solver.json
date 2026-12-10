@@ -1,0 +1,38 @@
+{
+  "simulator": "ngspice-42",
+  "requested_observation_start_s": 5e-08,
+  "aborted_runs": {
+    "rx-12": {
+      "stimulus": "two_tone",
+      "input_dBm_per_tone": -12,
+      "netlist_sha256": "21e5c0ef67495c0236bf7fb894cacfc51cac4583d52862013a5f3df4ac337f87",
+      "transient_stop_s": 3.77861e-10,
+      "timestep_s": 1e-23,
+      "solver_node": "bllqn#branch"
+    },
+    "rx-6": {
+      "stimulus": "two_tone",
+      "input_dBm_per_tone": -6,
+      "netlist_sha256": "ad8ac658976004f784288ea3c8fa3ce682ebaa55fe9f7bc7349e19f9346a829b",
+      "transient_stop_s": 1.77372e-10,
+      "timestep_s": 1e-23,
+      "solver_node": "bllqn#branch"
+    },
+    "wanted-6": {
+      "stimulus": "single_tone",
+      "input_dBm_per_tone": -6,
+      "netlist_sha256": "f49ccb4af9831b4a19ecfc3817b6f23da6cb6294428b60f719b983bf7c87ce47",
+      "transient_stop_s": 3.77986e-10,
+      "timestep_s": 1e-23,
+      "solver_node": "bllqn#branch"
+    },
+    "wanted0": {
+      "stimulus": "single_tone",
+      "input_dBm_per_tone": 0,
+      "netlist_sha256": "cf6dd2e6dafdee253262212647833d283187268a209017ac682ec220f5b6512c",
+      "transient_stop_s": 1.77879e-10,
+      "timestep_s": 1e-23,
+      "solver_node": "bllqn#branch"
+    }
+  }
+}

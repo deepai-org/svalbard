@@ -1,0 +1,90 @@
+{
+  "reference": "pt_wired-v7 filled GDS, drawn top-level routing in pt_top_wiring and descendants",
+  "filled_gds_sha256": "b13ff463f85116a8764c01b779f18aaf86d5324d3b01b00130d67c7995a4d2b9",
+  "routed_def_sha256": "8769329f549c60782862085c4d7702a49c920d5ecf7d19f7dc686bfaa6efb068",
+  "method": "Same full-width strip coverage test as ../rf-routing/item3-v7-gds-widths.json. This measures DEF wire geometry; the two all-strap nets reside in the placed PDN.",
+  "all_strap_nets_outside_check": [
+    "VREG_CDR",
+    "VREG_TX"
+  ],
+  "per_net": {
+    "HOST_CLK": {
+      "segments": 33,
+      "midpoint_exact_width": 31,
+      "midpoint_wider": 2,
+      "strip_coverage_gaps": []
+    },
+    "HSRX_N": {
+      "segments": 9,
+      "midpoint_exact_width": 9,
+      "midpoint_wider": 0,
+      "strip_coverage_gaps": []
+    },
+    "HSRX_P": {
+      "segments": 9,
+      "midpoint_exact_width": 9,
+      "midpoint_wider": 0,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_debug": {
+      "segments": 118,
+      "midpoint_exact_width": 114,
+      "midpoint_wider": 4,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_pll": {
+      "segments": 136,
+      "midpoint_exact_width": 119,
+      "midpoint_wider": 17,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_wired_cap": {
+      "segments": 40,
+      "midpoint_exact_width": 38,
+      "midpoint_wider": 2,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_wired_rx": {
+      "segments": 143,
+      "midpoint_exact_width": 109,
+      "midpoint_wider": 34,
+      "strip_coverage_gaps": []
+    },
+    "RAIL_wired_tx": {
+      "segments": 116,
+      "midpoint_exact_width": 101,
+      "midpoint_wider": 15,
+      "strip_coverage_gaps": []
+    },
+    "TX_MAIN_N": {
+      "segments": 29,
+      "midpoint_exact_width": 28,
+      "midpoint_wider": 1,
+      "strip_coverage_gaps": []
+    },
+    "TX_MAIN_P": {
+      "segments": 13,
+      "midpoint_exact_width": 12,
+      "midpoint_wider": 1,
+      "strip_coverage_gaps": []
+    },
+    "TX_POST_N": {
+      "segments": 18,
+      "midpoint_exact_width": 18,
+      "midpoint_wider": 0,
+      "strip_coverage_gaps": []
+    },
+    "TX_POST_P": {
+      "segments": 17,
+      "midpoint_exact_width": 16,
+      "midpoint_wider": 1,
+      "strip_coverage_gaps": []
+    },
+    "WIRE_CK": {
+      "segments": 44,
+      "midpoint_exact_width": 44,
+      "midpoint_wider": 0,
+      "strip_coverage_gaps": []
+    }
+  }
+}

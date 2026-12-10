@@ -18,7 +18,7 @@ sys.path.insert(0, str(assembly))
 from route_rc_gate import parse_def, parse_lef, pin_rects
 
 metals = (34, 36, 42, 46, 81)
-cuts = (33, 38, 40, 41)
+cuts = (35, 38, 40, 41)
 halo = 1200
 layers = (*metals, *cuts, 37, 75)
 

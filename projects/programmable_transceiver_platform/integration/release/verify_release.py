@@ -34,6 +34,8 @@ Checks:
        requirement pass statuses, and tapeout-readiness.json block checks, unless explicitly
        retired with reason.
      - ERRATA.md accounting: fails if any baseline ERRATA ID vanished while still open in register.
+     - Route regression (route_regress.py): per-net R / Metal1 / single-cut vs the baseline DEF, 10 % alarm,
+       0 -> positive flagged, missing metric fails; waivers in <release-dir>/route_waivers.txt.
      - Clean-main rule: fails if uncommitted-*.patch exists (unless --allow-dirty-source).
   8. pt_chip_top.gds (and precheck_out.oas if present) readable by KLayout with top cell pt_chip_top
 
@@ -243,6 +245,7 @@ def check_lvs_signoff(rel_dir: Path, chip_short: str, run_gds_sha: str) -> list:
     """lvs.json (top LVS by name) and signoff.json of the run the release came from, copied in by release.sh."""
     errs = []
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'assembly'))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import lvs_short_gate as LSG
     lf, sf = rel_dir / 'lvs.json', rel_dir / 'signoff.json'
     if not lf.is_file():
@@ -375,9 +378,18 @@ def build_ledger(chip_short: str, spec_dir: Path, rel_dir: Path, errata_ids: set
                 else:
                     errs.append(f'ledger {rid}: stale evidence hash {mismatches} (MOD-05 not in ERRATA.md)')
                     ledger_rows.append(dict(id=rid, state='FAIL', detail=f'stale hash: {mismatches}'))
+            elif not matched or (pr_r.get('coverage') or 'full') != 'full':
+                # v8 Item 1b: pass needs evidence tied to the shipped geometry (a block GDS sha in the
+                # evidence that matches masters.json) and full criterion coverage; otherwise it stays an erratum
+                why = 'evidence not tied to shipped geometry' if not matched else f"coverage {pr_r.get('coverage')}"
+                cov = map_req_to_errata(rid, pr_r, errata_ids, reg_entries)
+                if cov:
+                    ledger_rows.append(dict(id=rid, state='erratum', detail=f'{", ".join(cov)} (meets claimed; {why})'))
+                else:
+                    errs.append(f'ledger {rid}: meets claimed but {why}, and no ERRATA coverage')
+                    ledger_rows.append(dict(id=rid, state='FAIL', detail=f'incomplete evidence: {why}'))
             else:
-                ev_str = ', '.join(matched) if matched else ', '.join(Path(e).name for e in ev[:2])
-                ledger_rows.append(dict(id=rid, state='pass', detail=ev_str or 'evidence verified'))
+                ledger_rows.append(dict(id=rid, state='pass', detail=', '.join(matched)))
             continue
 
         # Otherwise must be covered by an open risk-register ID in ERRATA.md
@@ -780,6 +792,19 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
             if blk_regressions:
                 errs.append(f'block check pass->fail/missing regressions: {blk_regressions}')
 
+        # v8 Item 1a: protected-net routing regression (R, Metal1, single cuts per net vs the SHA-pinned baseline DEF)
+        import route_regress
+        wf = rel_dir / 'route_waivers.txt'
+        if route_regress.source_run(bdir)[1] is None:   # legacy / selftest baseline without a pinned routed DEF
+            rr = dict(ok=True, errors=[], alarms=[], waived=[], missing=[], reported=[], state='not-run (baseline has no routed DEF sha)')
+        else:
+            rr = route_regress.run(str(rel_dir), str(bdir), chip_short, str(wf) if wf.is_file() else None)
+        for e in rr['errors']:
+            errs.append(f'route regress: {e}')
+        if rr['missing'] or rr['alarms']:
+            errs.append(f"route regress vs baseline: alarms {rr['alarms']} missing {rr['missing']}")
+        (rel_dir / 'route_regress.json').write_text(json.dumps(rr, indent=1)) if write_ledger else None
+
         # chip_smoke baseline regression check (v0 bundles without chip_smoke-summary.json are 'not-run', not a failure)
         b_cs_info, _ = check_chip_smoke(bdir, parse_source_run_gds_sha(bdir), required=False)
         cs_regression = None
@@ -792,6 +817,7 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
             baseline_ledger_source=b_src,
             baseline_chip_smoke=b_cs_info['state'],
             chip_smoke_regression=cs_regression,
+            route_regress=rr,
             uncommitted_patches=patches,
             missing_steps=missing_steps,
             dropped_errata_ids=dropped_ids,
@@ -906,6 +932,16 @@ def selftest():
         # Positive 1: legacy v0 (allow_no_chip_smoke=True) + write LEDGER.md
         r_v0 = verify_bundle(v0, spec_dir=sdir, write_ledger=True, allow_no_chip_smoke=True, skip_docker=True)
         assert r_v0['ok'] and (v0 / 'LEDGER.md').is_file() and r_v0['ledger']['pass'] == 2, f'pos v0 failed: {r_v0}'
+
+        # Negative control (v8 Item 1b): 'meets' with evidence that carries no shipped-geometry sha stays an erratum
+        ev_ng = proj / 'ev_nogeo.json'
+        ev_ng.write_text(json.dumps({'block': 'lna', 'note': 'bench result, no gds sha'}))
+        pr_ng = json.loads(json.dumps(pr_base))
+        pr_ng['rows'][0].update(evidence=['ev_nogeo.json'], basis='RFT-07')
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_ng))
+        r_ng = verify_bundle(v0, spec_dir=sdir, write_ledger=False, allow_no_chip_smoke=True, skip_docker=True)
+        assert r_ng['ledger']['pass'] == 1 and r_ng['ledger']['erratum'] >= 2, f'incomplete-evidence control failed: {r_ng["ledger"]}'
+        (sdir / 'performance-requirements.json').write_text(json.dumps(pr_base))
 
         # Positive 2: v1 with chip_smoke (layout), RFR-17 mitigated, INT-99 narrowed to wired-only (closed on rf),
         # & RF-OLD-REQ deliberately retired with reason, vs v0 baseline without chip_smoke

@@ -13,8 +13,8 @@ read_def /run/design.def
 make_tracks
 # SIG_M1=1 (run.sh default since v4): top-level signal routing also on Metal1 (KH-2 reroute: about 280 more macro nets)
 set LAYERS [expr {[info exists ::env(SIG_M1)] && $::env(SIG_M1) ? "Metal1-Metal5" : "Metal2-Metal5"}]
-# v6 INT-39 / R1 preemption (rf-only so frozen pt_wired routing stays bit-identical): keep wide SIGW / SIGW_LNA nets off Metal1
-if {[info exists ::env(CHIP)] && $::env(CHIP) eq "rf"} {
+# v6 INT-39 / R1 preemption (rf), v7 Item 2 (wired): keep wide SIGW / SIGW_LNA nets off Metal1
+if {[info exists ::env(CHIP)] && ($::env(CHIP) eq "rf" || $::env(CHIP) eq "wired")} {
   set_routing_layers -signal $LAYERS -clock Metal2-Metal5
   foreach fn_ {/run/sigw.txt /run/sigw_lna.txt} {
     if {[file exists $fn_]} {
@@ -91,15 +91,54 @@ create_ndr -name LOSH -width {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Me
 create_ndr -name SPC2 -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
 create_ndr -name SPC3 -spacing {Metal1 1.12 Metal2 1.12 Metal3 1.68 Metal4 1.68 Metal5 1.84} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
 create_ndr -name SPC4 -spacing {Metal1 1.40 Metal2 1.40 Metal3 1.96 Metal4 1.96 Metal5 2.00} -width {Metal1 0.23 Metal2 0.28 Metal3 0.28 Metal4 0.28 Metal5 0.44}
-create_ndr -name SIGW -width {Metal1 0.84 Metal2 0.84 Metal3 1.12 Metal4 1.12 Metal5 1.32} -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -via $mcv
+set sigw_m1w_ [expr {[info exists ::env(SIGW_M1W)] ? $::env(SIGW_M1W) : 0.84}]
+create_ndr -name SIGW -width [list Metal1 $sigw_m1w_ Metal2 0.84 Metal3 1.12 Metal4 1.12 Metal5 1.32] -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -via $mcv
 create_ndr -name SIGW_LNA -width {Metal1 1.12 Metal2 1.12 Metal3 2.24 Metal4 2.24 Metal5 2.64} -spacing {Metal1 0.56 Metal2 0.56 Metal3 0.56 Metal4 0.56 Metal5 0.92} -via $mcv
 set PA {-via_in_pin_bottom_layer Metal2 -via_in_pin_top_layer Metal5}
 if {[info exists ::env(PA_ONLY)]} { assign_classes; pin_access {*}$PA -verbose 0; puts "PA CLEAN"; exit }
 set_global_routing_layer_adjustment $LAYERS [expr {[info exists ::env(GR_ADJ)] ? $::env(GR_ADJ) : 0.15}]   ;# GR_ADJ: capacity held back from the global route (default 0.15)
+# v7 Item 2: wired SIGW rules go on before global_route so the guides are sized for the wide wire (assign_classes,
+# after the guides, re-assigns the same rule; rf keeps its v6 order)
+if {[info exists ::env(CHIP)] && $::env(CHIP) eq "wired" && [file exists /run/sigw.txt]} {
+  set fp_ [open /run/sigw.txt r]
+  foreach n_ [split [read $fp_] "\n"] { if {$n_ != "" && [get_nets -quiet $n_] != ""} { assign_ndr -ndr SIGW -net $n_; puts "SIGW pre-GR $n_" } }
+  close $fp_
+}
 global_route -congestion_iterations 30 -congestion_report_file /run/route/congestion.rpt -allow_congestion -verbose
 write_guides /run/route/route.guide
 write_def /run/route/groute.def
 if {[info exists ::env(GR_ONLY)]} { puts "GR ONLY"; exit }
+# v8 Item 2: DRT detours SIGW nets onto Metal1 outside their M2-M5 guides (the -clock layer range binds only the
+# global route). SIGW_M1OBS=1 puts a Metal1 obstruction on every SIGW guide box that lies outside all instance
+# outlines (the top-level channels), so no net can use Metal1 where the wide nets run. SIGW_M1OBS=2: every guide box except
+# over por (the only macro with a Metal1-only signal pin); macro-internal Metal1 is already blocked by the LEF OBS.
+if {[info exists ::env(SIGW_M1OBS)] && $::env(SIGW_M1OBS) && [file exists /run/sigw.txt]} {
+  set blk_ [ord::get_db_block]
+  set m1_ [[ord::get_db_tech] findLayer Metal1]
+  set sig_ {}
+  set fp_ [open /run/sigw.txt r]; foreach n_ [split [read $fp_] "\n"] { if {$n_ != ""} { dict set sig_ $n_ 1 } }; close $fp_
+  set boxes_ {}
+  foreach inst_ [$blk_ getInsts] { set mn_ [[$inst_ getMaster] getName]; if {$mn_ eq "pt_pdn" || ($::env(SIGW_M1OBS) == 2 && $mn_ ne "por")} { continue }; set b_ [$inst_ getBBox]; lappend boxes_ [list [$b_ xMin] [$b_ yMin] [$b_ xMax] [$b_ yMax]] }
+  set fp_ [open /run/route/route.guide r]; set cur_ ""; set nobs_ 0
+  while {[gets $fp_ l_] >= 0} {
+    set l_ [string trim $l_]
+    if {$l_ eq "(" || $l_ eq ""} { continue }
+    if {$l_ eq ")"} { set cur_ ""; continue }
+    set f_ [split $l_]
+    if {[llength $f_] == 1} { set cur_ $l_; continue }
+    if {$cur_ eq "" || ![dict exists $sig_ $cur_]} { continue }
+    lassign $f_ x1 y1 x2 y2
+    if {[info exists ::env(SIGW_M1HALO)]} { set h_ [expr {int($::env(SIGW_M1HALO) * [$blk_ getDbUnitsPerMicron])}]; set x1 [expr {$x1-$h_}]; set y1 [expr {$y1-$h_}]; set x2 [expr {$x2+$h_}]; set y2 [expr {$y2+$h_}] }
+    set hit_ 0
+    foreach b_ $boxes_ { lassign $b_ a b c d; if {$x1 < $c && $x2 > $a && $y1 < $d && $y2 > $b} { set hit_ 1; break } }
+    if {!$hit_} { odb::dbObstruction_create $blk_ $m1_ $x1 $y1 $x2 $y2; incr nobs_ }
+  }
+  close $fp_
+  puts "SIGW M1 obstructions: $nobs_"
+}
+
+# v8 Item 2: DRT_BOTTOM=Metal2 keeps every detailed route off Metal1 (the only M1-only signal pin is por; DRT reaches it with a via)
+if {[info exists ::env(DRT_BOTTOM)]} { set_routing_layers -signal $::env(DRT_BOTTOM)-Metal5 -clock $::env(DRT_BOTTOM)-Metal5; puts "DRT layers: $::env(DRT_BOTTOM)-Metal5" }
 # antenna margin (v0 precheck 2026-11-29: the KLayout deck flagged ANT.16_ii_ANT.3 on wrx_cap -> wire_rx_edge[8] / wire_rx_word[8] that OpenROAD passed at margin 0)
 set ANT_MARGIN [expr {[info exists ::env(ANT_MARGIN)] ? $::env(ANT_MARGIN) : 100}]
 # pt_rf v0 was routed with the earlier repair (no margin, 3 iterations); pt_wired v0 with margin 100, 10 iterations

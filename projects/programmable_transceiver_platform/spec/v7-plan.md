@@ -35,3 +35,13 @@ B selects the agreed Item 1 fallback. Retain the filled GDS from `pt_rf-v6`, SHA
 The DRC- and LVS-clean trial raised tt tank gain from 0.572 to 2.089 V/V. Its common-mode impedance fell below v6 at all 921 sampled frequencies in both ff operating modes and both mixer states. Its minima were 5.043 Ω in RX and 4.172 Ω in duplex, against 12.034 Ω and 10.815 Ω on v6. A later gate-routing trial reached 2.215 V/V but only 4.833 Ω at the 1 GHz ff RX checkpoint. These failures exclude the trial geometries. The conversion-chain NF, IIP3 and pre-filter headroom acceptance gates remain unverified for a replacement macro. [Clean trial comparison](../../../scratch/v7/rfr19/first-clean-comparison.json) · [Routing studies](../../../scratch/v7/rfr19/input-branch-screen.json)
 
 Item 4 produced full-mesh records for both mixer and filter I/Q copies. Loaded filter port metal contributed 0.016/0.043 dB loss at 10 kHz for RX/TX. Mixer input metal contributed 0.128–0.189 dB at 2.45 GHz across two static LO states. [MOD-21 report](../../../scratch/v7/mod21/REPORT.md)
+
+## Outcome (2026-12-10, `pt_rf-v7` / `pt_wired-v7`)
+
+| Item | Result |
+| --- | --- |
+| 1 RFR-19 LNA | Not landed. The best DRC/LVS-clean trial reached 2.09 V/V at tt but lowered ff common-mode stability below v6 in RX and duplex (see the RF disposition above). rf ships the v6 LNA; use B5 with the on-chip bypass. |
+| 2 INT-39 wired | Not landed. With SIGW assigned before global route, DEF sheet R fell 3–4×, but native OpenRCX was 3–17 % worse than v6 on all six nets (B and A agree to the stated precision), and the route gate failed (4 DRT shorts, protected-rail ratchet regressions). The sheet-R vs OpenRCX disagreement is a MOD-21 evidence question. |
+| 3 WTX-08 | Skipped: needs a pad rework and ring-duty fix; its benefit is at ss, out of scope under the tt ruling. |
+| 4 Verification | Done: K4 `run_deck.sh` pinned image, ladder retry, stale-waveform rejection (`e239a65d`); sign-off chain image defaults; MOD-21 mixer/filter full-mesh records. `errata.py` ID fix (`974f823f`) restores VER-KL1 and RXR-ESD-1, which v6 dropped. |
+| Release | Both chips ship their v6 filled GDS unchanged (wired `b13ff463`, rf `a908d265`) with regenerated ERRATA.md and LEDGER.md; `verify_release` vs v6 READY on both, independently confirmed by B (only ERRATA.md and LEDGER.md differ from v6). |

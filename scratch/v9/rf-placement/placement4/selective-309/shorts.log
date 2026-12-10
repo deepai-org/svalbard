@@ -1,0 +1,32 @@
+Warning: No mapping for layer 'Metal4', purpose 'LEFPIN' - layer is ignored (line=71, cell=, file=design.def)
+Warning: No mapping for layer 'Metal4', purpose 'LEFLABEL' - layer is ignored (line=71, cell=, file=design.def)
+Warning: No mapping for layer 'Metal5', purpose 'LEFPIN' - layer is ignored (line=71, cell=, file=design.def)
+Warning: No mapping for layer 'Metal5', purpose 'LEFLABEL' - layer is ignored (line=71, cell=, file=design.def)
+Warning: No mapping for layer 'Metal3', purpose 'LEFPIN' - layer is ignored (line=80, cell=, file=design.def)
+Warning: No mapping for layer 'Metal3', purpose 'LEFLABEL' - layer is ignored (line=80, cell=, file=design.def)
+Warning: No mapping for layer 'Metal1', purpose 'LEFPIN' - layer is ignored (line=97, cell=, file=design.def)
+Warning: No mapping for layer 'Metal1', purpose 'LEFLABEL' - layer is ignored (line=97, cell=, file=design.def)
+Warning: No mapping for layer 'Metal2', purpose 'LEFPIN' - layer is ignored (line=263, cell=, file=design.def)
+Warning: No mapping for layer 'Metal2', purpose 'LEFLABEL' - layer is ignored (line=263, cell=, file=design.def)
+Warning: No mapping for layer 'Metal1', purpose 'BLK' - layer is ignored (line=11823, cell=, file=design.def)
+Warning: No mapping for layer 'Metal2', purpose 'BLK' - layer is ignored (line=11824, cell=, file=design.def)
+Warning: No mapping for layer 'Metal3', purpose 'BLK' - layer is ignored (line=11825, cell=, file=design.def)
+Warning: No mapping for layer 'Metal4', purpose 'BLK' - layer is ignored (line=11838, cell=, file=design.def)
+Warning: No mapping for layer 'Metal5', purpose 'BLK' - layer is ignored (line=11839, cell=, file=design.def)
+dropped 800 macro instances; wiring shapes per layer {'34/0': 464, '36/0': 3465, '42/0': 4465, '38/0': 1510, '35/0': 292, '46/0': 3087, '40/0': 1423, '0/0': 1, '41/0': 1679, '81/0': 1799}
+/dev/shm/v9b-p4-selective-check/lvs/pt_chip_top.ref.spice: 222 instances (62 provider cells for 34 provider instances), 67 masters, 0 unbound pins, pin list from the conn only for 1 instance(s) ['digital']
+lvs_decap: added 41 decap instances
+LVS pt_chip_top: FAIL | KLayout compare MISMATCH {'circuit_mismatch': 13, 'pin_mismatch': 28, 'circuit_skipped': 1} | by name {'open': 555, 'match': 615, 'single-pin here (other ends not bound to layout): not checkable': 7, 'internal': 9, 'open+short+internal': 2} | 157.5 s
+   {'net': 'ADCI_CODEB[0]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'digital.rf_rx_sample_b[2]'], [1, 'adc_i.CODEB0']]}
+   {'net': 'ADCI_CODEB[1]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'adc_i.CODEB1'], [1, 'digital.rf_rx_sample_b[3]']]}
+   {'net': 'ADCI_CODEB[2]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'digital.rf_rx_sample_b[4]'], [1, 'adc_i.CODEB2']]}
+   {'net': 'ADCI_CODEB[3]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'digital.rf_rx_sample_b[5]'], [1, 'adc_i.CODEB3']]}
+   {'net': 'ADCI_CODEB[4]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'adc_i.CODEB4'], [1, 'digital.rf_rx_sample_b[6]']]}
+   {'net': 'ADCI_CODEB[5]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'adc_i.CODEB5'], [1, 'digital.rf_rx_sample_b[7]']]}
+   {'net': 'ADCI_CODEB[6]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'digital.rf_rx_sample_b[8]'], [1, 'adc_i.CODEB6']]}
+   {'net': 'ADCI_CODEB[7]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'digital.rf_rx_sample_b[9]'], [1, 'adc_i.CODEB7']]}
+   {'net': 'ADCI_CODEB[8]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'digital.rf_rx_sample_b[10]'], [1, 'adc_i.CODEB8']]}
+   {'net': 'ADCI_CODEB[9]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'adc_i.CODEB9'], [1, 'digital.rf_rx_sample_b[11]']]}
+   {'net': 'ADCI_CODE[0]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'adc_i.CODE0'], [1, 'digital.rf_rx_sample[2]']]}
+   {'net': 'ADCI_CODE[1]', 'status': 'open', 'pins': 2, 'pieces': 2, 'not_connected': [], 'shorted_to': [], 'internal': [], 'untruncated': True, 'pieces_members': [[1, 'adc_i.CODE1'], [1, 'digital.rf_rx_sample[3]']]}
+LVS SHORT GATE PASS: 0 finding(s)

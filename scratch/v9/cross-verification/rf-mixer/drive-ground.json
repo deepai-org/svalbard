@@ -1,0 +1,156 @@
+{
+  "inputs": {
+    "mixer-switches.dat": "d01b4bbc38e69fcc967e8a463cab07aca77eb54be0c11cbff117a5e5982e94bc",
+    "contact.spice": "ca0cf5e0827372ba018d1c60b7d3444685f93ae6f4fbe605cdb5dd219cf7b211",
+    "drive-metrics.json": "742cbf18d95919fb241dcaab45bbd2fc93bf6e3073d7a509dddcb13bede06fa0",
+    "rxmix_i_det.spice": "924a961f58e918c2c98500d7c6acf81c4992d384fc055511400719e42453bdc5",
+    "rxmix_q_det.spice": "105a3647718a80fd057662901f080b26946ec86ab08dc6b2af1a3218c99a50e0"
+  },
+  "samples": 22611,
+  "switches": {
+    "i_n_rfn": {
+      "gate": "lo_n",
+      "diffusions": [
+        "rf_n",
+        "x_p"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.09809692,
+        "highest_cycle_minimum_V": 0.60372443,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.0712791400000001,
+        "highest_cycle_minimum_V": 0.60372443,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "i_n_rfp": {
+      "gate": "lo_n",
+      "diffusions": [
+        "rf_p",
+        "x_n"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.09333606,
+        "highest_cycle_minimum_V": 0.60522838,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.0787412600000001,
+        "highest_cycle_minimum_V": 0.60522838,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "i_p_rfn": {
+      "gate": "lo_p",
+      "diffusions": [
+        "rf_n",
+        "x_n"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.0802435,
+        "highest_cycle_minimum_V": 0.6150728599999999,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.07088243,
+        "highest_cycle_minimum_V": 0.6150728599999999,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "i_p_rfp": {
+      "gate": "lo_p",
+      "diffusions": [
+        "rf_p",
+        "x_p"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.08608673,
+        "highest_cycle_minimum_V": 0.6169172299999999,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.05914098,
+        "highest_cycle_minimum_V": 0.6169172299999999,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "q_n_rfn": {
+      "gate": "lo_n",
+      "diffusions": [
+        "rf_n",
+        "x_p"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.10051413,
+        "highest_cycle_minimum_V": 0.6009122400000002,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.07932632,
+        "highest_cycle_minimum_V": 0.6009122400000002,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "q_n_rfp": {
+      "gate": "lo_n",
+      "diffusions": [
+        "rf_p",
+        "x_n"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.09966597,
+        "highest_cycle_minimum_V": 0.6028282200000001,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.0816098600000001,
+        "highest_cycle_minimum_V": 0.6028731699999998,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "q_p_rfn": {
+      "gate": "lo_p",
+      "diffusions": [
+        "rf_n",
+        "x_n"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.09117367,
+        "highest_cycle_minimum_V": 0.6068594300000001,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.0707644,
+        "highest_cycle_minimum_V": 0.6070913600000001,
+        "off_limit_missed_cycles": 240
+      }
+    },
+    "q_p_rfp": {
+      "gate": "lo_p",
+      "diffusions": [
+        "rf_p",
+        "x_p"
+      ],
+      "devices": 6,
+      "last_four": {
+        "lowest_cycle_peak_V": 1.09153267,
+        "highest_cycle_minimum_V": 0.6055631699999999,
+        "off_limit_missed_cycles": 4
+      },
+      "last_240": {
+        "lowest_cycle_peak_V": 1.0699283200000003,
+        "highest_cycle_minimum_V": 0.6055631699999999,
+        "off_limit_missed_cycles": 240
+      }
+    }
+  }
+}

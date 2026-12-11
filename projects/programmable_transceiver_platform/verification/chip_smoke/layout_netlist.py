@@ -48,13 +48,21 @@ def read_spice(path):
     return sub
 ref = read_spice(RUN+G['ref'])
 man = json.load(open(RUN+G['manifest']))
+# Adjacent mirrored decaps can have identical origins. KLayout uses
+# quarter-turns for Trans and degrees for extracted DCplxTrans objects.
+def instance_key(cell, tr, extracted=False):
+    scale = ly.dbu if extracted else 1
+    degrees = tr.angle if extracted else tr.angle * 90
+    return (cell, round(tr.disp.x / scale), round(tr.disp.y / scale),
+            round(degrees) % 360, tr.is_mirror())
+
 at = {}
 for i in man['instances']:
     if i.get('cell'):
-        d = db.Trans.from_s(i['trans']).disp; at[(i['cell'], d.x, d.y)] = i['name']
-def inst_name(cellname, disp_um=None, disp_dbu=None):
-    if disp_um is not None: return at.get((cellname, int(round(disp_um.x/ly.dbu)), int(round(disp_um.y/ly.dbu))))
-    return at.get((cellname, disp_dbu.x, disp_dbu.y))
+        key = instance_key(i['cell'], db.Trans.from_s(i['trans']))
+        if key in at:
+            raise ValueError(f'duplicate manifest transform: {key}')
+        at[key] = i['name']
 
 ML = [(34, 0), (36, 0), (42, 0), (46, 0), (81, 0)]
 VL = [(35, 0), (38, 0), (40, 0), (41, 0)]
@@ -63,7 +71,7 @@ res = dict(gds=G['gds'], ref=G['ref'], cut=[], findings=[])
 # ---------------------------------------------------------------- negative control: erase the metal at one instance pin
 for spec in filter(None, G.get('cut', '').split(',')):
     iname, pin = spec.split('.')
-    hit = [x for x in topc.each_inst() if inst_name(x.cell.name, disp_dbu=x.trans.disp) == iname]
+    hit = [x for x in topc.each_inst() if at.get(instance_key(x.cell.name, x.trans)) == iname]
     assert len(hit) == 1, f'cut {spec}: instance {iname} not found once in the top cell ({len(hit)})'
     x = hit[0]; c = x.cell
     term = {}                   # metal index -> terminal region (top coordinates) on that metal
@@ -132,7 +140,7 @@ pn = collections.defaultdict(set)        # (inst, label) -> {top net id}
 bound = collections.Counter(); unbound = collections.Counter()
 for sc in ctop.each_subcircuit():
     cn = sc.circuit_ref().name
-    i = inst_name(cn, disp_um=sc.trans.disp)
+    i = at.get(instance_key(cn, sc.trans, extracted=True))
     if i is None: unbound[cn] += 1; continue
     bound[i] += 1
     for pid, labs in labels_of(cn).items():

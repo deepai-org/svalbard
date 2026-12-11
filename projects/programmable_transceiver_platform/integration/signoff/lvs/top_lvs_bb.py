@@ -75,10 +75,21 @@ def read_spice(path):
     return sub
 ref = read_spice(P(G['ref']))
 man = json.load(open(P(G['manifest'])))
+# Adjacent mirrored decaps can have identical origins. KLayout uses
+# quarter-turns for Trans and degrees for extracted DCplxTrans objects.
+def instance_key(cell, tr, extracted=False):
+    scale = ly.dbu if extracted else 1
+    degrees = tr.angle if extracted else tr.angle * 90
+    return (cell, round(tr.disp.x / scale), round(tr.disp.y / scale),
+            round(degrees) % 360, tr.is_mirror())
+
 at = {}
 for i in man['instances']:
     if i.get('cell'):
-        tr = db.Trans.from_s(i['trans']); at[(i['cell'], tr.disp.x, tr.disp.y)] = i
+        key = instance_key(i['cell'], db.Trans.from_s(i['trans']))
+        if key in at:
+            raise ValueError(f'duplicate manifest transform: {key}')
+        at[key] = i
 refx = {name: dict(zip(ref[m]['pins'], nets)) for name, nets, m in ref[top]['x']}
 refmaster = {name: m for name, nets, m in ref[top]['x']}
 
@@ -111,7 +122,7 @@ instname = {}; unbound = collections.Counter(); ring_cells = collections.Counter
 joined = []
 for sc in ctop.each_subcircuit():
     c = sc.circuit_ref(); cn = c.name; tr = sc.trans
-    i = at.get((cn, int(round(tr.disp.x/ly.dbu)), int(round(tr.disp.y/ly.dbu))))
+    i = at.get(instance_key(cn, tr, extracted=True))
     isring = any(fnmatch.fnmatch(cn, p) for p in RAILCELLS)
     if i and i['name'] in refx:
         nm = i['name']; emap = dict(refx[nm])

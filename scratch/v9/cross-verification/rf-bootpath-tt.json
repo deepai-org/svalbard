@@ -1,0 +1,207 @@
+{
+  "chip": "rf",
+  "corners": [
+    "tt"
+  ],
+  "waveforms": {
+    "spi_tt": {
+      "rows": 21213,
+      "end_s": 4e-06,
+      "solver": "default",
+      "deck": "70070be92ee148af50afa97c829586631ee88829813bd48e3825500adeab97b1",
+      "waveform": "3b3b3fe60edb4422720b480aa7a039ed32aa52b9736852f5bf3edaf679c74f14",
+      "log": "96400706217b9d0b51d9db4227d93e664a5d8242538fb9dd1910b2e40436e759"
+    },
+    "spi_tt_aggr": {
+      "rows": 24644,
+      "end_s": 4e-06,
+      "solver": "default",
+      "deck": "7ddbd6c712f58a6bf19ecdb67a3c9ecf1fbc87e20535c265ff39b1bfb64e58b4",
+      "waveform": "5aadeaad8bbf71cd57953243fb0f4e51b416e637e53a4ea5a952bcd768d8b157",
+      "log": "0e5755a113702af1ea6a1e6bde736e174bb2098f8aa46efc5e6415c2160e61ab"
+    },
+    "powerup_tt": {
+      "rows": 3796,
+      "end_s": 0.075,
+      "solver": "ladder",
+      "original_log": "5782860e45b30c08bf1307748b1dffee5d2c61bc0d368faff377455f7d75eaa9",
+      "deck": "9fa6bff16724305a79ebfe2fc336ce61e971228766200b8519a94bb9052e8f24",
+      "waveform": "37bc2cb4ea04f2a052b1c5235bb7c03c601fc6366c38c36f32d0e0d05c5df816",
+      "log": "9b7d2bbab02d1541c1ee929c771d4bc2420100c592909b0b056f3afe18a3a7cb"
+    }
+  },
+  "inputs": {
+    "/tmp/v9b-route-staging/rf813-ground-link/route/routed.def": "72f54d6c813be916962fce2852b678d55a0ffdb0f1c9c69b31986486aff0be69",
+    "/tmp/v9b-route-staging/rf813-ground-link/chip/pt_chip_top.gds": "d1209c1b235bb58faf70d2fc72c5bc9c6f5e6854c4b4290d5b2b97efca58cf74",
+    "/tmp/v9b-release-integration/projects/programmable_transceiver_platform/verification/bootpath/gen.py": "6520b94cf74b8ea39753c4aeb6bbbfc877a2eb2c7d99f7bee24f9c68605c33f5",
+    "/tmp/v9b-release-integration/projects/programmable_transceiver_platform/verification/bootpath/run_deck.sh": "e8736690574a2a3146f03956677c78568754ef26d627ed6834a39c9ed47f121d",
+    "/tmp/v9b-release-integration/projects/programmable_transceiver_platform/verification/bootpath/analyze.py": "cac52b0e3638451e27a38a2b84eb6741de46568e1c243cbf0e85fa578613df34",
+    "/tmp/v9b-release-integration/projects/programmable_transceiver_platform/verification/bootpath/models/por/layout_pex.spice": "c9c4168d67e35eb1ba0bfcd4d7413756149024a3b6a848cfcce36978f798e1cb",
+    "/tmp/v9b-route-staging/rf813-ground-link-rcx-preview/bootpath/pads.spice": "3c67e01524a19290d423eec77380302ece4e00e65fb13f76cabed684a2d03333",
+    "/tmp/v9b-route-staging/rf813-ground-link-rcx-preview/top_min.spef": "f1c489615bfce6f0b3b233c991efa57df0ab1f225e5280402f1d4b3deb5b9742",
+    "/tmp/v9b-route-staging/rf813-ground-link-rcx-preview/top_max.spef": "2ffcea14385fd135ea329f80c7a0b64c84f998d582bebb7b5917e401968befa5"
+  },
+  "analysis": {
+    "spi_tt": {
+      "spi_sclk": {
+        "board_edges": 32,
+        "macro_pin_edges": 32,
+        "receiver_edges": 32,
+        "delay_pin_ns": [
+          3.48,
+          3.66
+        ],
+        "delay_receiver_ns": [
+          3.87,
+          4.47
+        ],
+        "slew_pin_ns": 5.76,
+        "min_v_pin": -0.003,
+        "max_v_pin": 3.3
+      },
+      "spi_cs_n": {
+        "board_edges": 2,
+        "macro_pin_edges": 2,
+        "receiver_edges": 2,
+        "delay_pin_ns": [
+          2.69,
+          2.94
+        ],
+        "delay_receiver_ns": [
+          3.03,
+          3.69
+        ],
+        "slew_pin_ns": 3.55,
+        "min_v_pin": -0.006,
+        "max_v_pin": 3.301
+      },
+      "spi_mosi": {
+        "board_edges": 9,
+        "macro_pin_edges": 9,
+        "receiver_edges": 9,
+        "delay_pin_ns": [
+          2.97,
+          3.2
+        ],
+        "delay_receiver_ns": [
+          3.28,
+          4.02
+        ],
+        "slew_pin_ns": 4.23,
+        "min_v_pin": -0.006,
+        "max_v_pin": 3.308
+      },
+      "reset_n_pad": {
+        "min_v_pin": 3.286,
+        "min_v_receiver": 3.3
+      },
+      "spi_miso": {
+        "driver_edges": 16,
+        "pad_edges": 16,
+        "board_edges": 16,
+        "delay_pad_ns": [
+          3.96,
+          4.2
+        ],
+        "delay_board_ns": [
+          3.96,
+          4.19
+        ],
+        "slew_board_ns": 1.82
+      }
+    },
+    "spi_tt_aggr": {
+      "spi_sclk": {
+        "board_edges": 32,
+        "macro_pin_edges": 32,
+        "receiver_edges": 32,
+        "delay_pin_ns": [
+          3.48,
+          3.66
+        ],
+        "delay_receiver_ns": [
+          3.87,
+          4.48
+        ],
+        "slew_pin_ns": 5.82,
+        "min_v_pin": -0.016,
+        "max_v_pin": 3.316
+      },
+      "spi_cs_n": {
+        "board_edges": 2,
+        "macro_pin_edges": 2,
+        "receiver_edges": 2,
+        "delay_pin_ns": [
+          2.69,
+          2.94
+        ],
+        "delay_receiver_ns": [
+          3.03,
+          3.69
+        ],
+        "slew_pin_ns": 3.55,
+        "min_v_pin": -0.039,
+        "max_v_pin": 3.336
+      },
+      "spi_mosi": {
+        "board_edges": 9,
+        "macro_pin_edges": 9,
+        "receiver_edges": 9,
+        "delay_pin_ns": [
+          2.96,
+          3.2
+        ],
+        "delay_receiver_ns": [
+          3.28,
+          4.02
+        ],
+        "slew_pin_ns": 4.73,
+        "min_v_pin": -0.117,
+        "max_v_pin": 3.423
+      },
+      "reset_n_pad": {
+        "min_v_pin": 3.282,
+        "min_v_receiver": 3.3
+      },
+      "spi_miso": {
+        "driver_edges": 16,
+        "pad_edges": 16,
+        "board_edges": 16,
+        "delay_pad_ns": [
+          3.95,
+          4.18
+        ],
+        "delay_board_ns": [
+          3.95,
+          4.19
+        ],
+        "slew_board_ns": 1.85
+      }
+    },
+    "powerup_tt": {
+      "digital_por_n": {
+        "asserted_at_1v": true,
+        "releases": [
+          41.663
+        ],
+        "reasserts": [],
+        "release_after_vdd90_ms": 41.56
+      },
+      "i_por_n_0": {
+        "asserted_at_1v": true,
+        "releases": [
+          41.663
+        ],
+        "reasserts": [],
+        "release_after_vdd90_ms": 41.56
+      },
+      "reset_n": {
+        "max_receiver_before_release_v": 0.0,
+        "min_receiver_after_release_v": 3.3
+      },
+      "por_bypass": {
+        "max_receiver_v": 0.0
+      }
+    }
+  }
+}

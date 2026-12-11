@@ -1,4 +1,4 @@
-## Summary for bring-up (`pt_wired` v8)
+## Summary for bring-up (`pt_wired` v9)
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first; keep `host_word_clk ≤ 110 MHz` until the die is trimmed** (`DIG-08/09`, `BRD-03`). With the v2 digital macro (`c94567fc`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`.
@@ -7,6 +7,11 @@
 - **`ATB0`/`ATB1` debug path note (v3 Track 5 `atb_pad`, `ESD-08` CLOSED on both chips):** `pt_wired` v3 (`v3rel-wired-s5e`) adds a `175 Ω` `ppolyf_u` series ESD resistor (`XRESD`) + 6 V CDM clamp + 6 V OVP/pass-gate devices inside `atb_pad` (`ESD-08` closed in silicon). Use high-impedance DMM/scope probes (`≥ 1 MΩ`) when measuring `ATB0`/`ATB1` voltages (series resistance `~175 Ω` + pass-gate Ron).
 - **Use the separate, keyed `pt_wired` test board (`BP-5a`).** Never cross-mate a `pt_wired` COB carrier onto a `pt_rf` test board (extra `VDD` contacts `27, 47, 50` and `VSS` contacts `12, 13, 15, 17, 26, 57`).
 - **Fit the test-board USB 2.0 HS OVP/isolation switch (`B46`) and TMDS powered-off isolation switch (`B9`)** (`PP-03`, `B53`). Keep `B9` open whenever the `wired` island is off to avoid TMDS partner back-feed into `pt_detect` (`WRX-25`, `B53` note 6). Enforce `B52` supply slew `≤ 0.3 V/µs` (no hot-plug).
+
+**v9 changes (`v9-wired-pll`, filled GDS `9b6b8906`, precheck 1.8.3 / PDK `18519922`: density, zero-area, antenna, magic DRC, KLayout DRC all `0`; chip smoke PASS; full-chip LVS gate 0 findings):**
+- **`TIM-13` improved, still an erratum:** shared `pt_pll_ring` with the stage-0 ASYM_RESET clamp removed (`scratch/v9/tim13/REPORT.md`, `ca1670b8`): tt R+C worst phase-spacing error `64.6 → 36.8 ps`, ff `15.1 ps`, ss `91.5 ps` against ±20 ps. The ring restarts after re-enable. The TX trim absorbs the residual.
+- **Routing:** this bundle keeps the signed v8 routing (Item 1 wide-TX reroute not yet in it). A coordinator-A ECO reroute of the six SIGW nets was clean but worse than v8 on 5/6 nets and was rejected. Coordinator-B's six-net candidate (`d49c58a4`, 57–73 % lower R, 0 M1) replaces this bundle only if it passes full DRC and the filled 1.8.3 precheck; until then the errata below for `INT-39` / `WTX-08` stand.
+- **Precheck version:** releases now run gf180mcu-precheck 1.8.3; signed v8 also passes it (`scratch/v9/precheck/v8-exclusions.json`).
 
 **v8 wired layout: none changed.** v8 ships the v6/v7 filled GDS `b13ff463` unchanged (verified bytes). v8 Item 2 (keep the wide TX nets off Metal1) failed on all three methods, each judged on its final post-antenna DEF: a 4 µm Metal1 NDR width (`68d443b9`: 67–90 µm M1 left on TX_MAIN_P/POST_N/POST_P, 2 shorts); Metal1 obstructions on the SIGW guide channels (`02e0a52f`: only 12 channel boxes outside macros, 360 µm M1 on TX_POST_P, 2 shorts); and a Metal2 floor for global and detailed route (`f1bdf327`: 0 µm M1 on all 15 protected nets, but 49 shorts, HOST_CLK 754→960 Ω, RAIL_wired_tx 183→209 Ω, 8/15 nets worse than v7; independently measured by coordinator-B). Item 4 (INT-39 retry) was therefore not run, and INT-39 stays open. v8 adds register and bring-up evidence only: TIM-13 ring phase spread 62–65 ps (0.15 UI) at tt against ±20 ps (`scratch/v8/tim13/REPORT.md`), PDN-02 boot/droop figures, and a corrected ledger rule (no requirement passes without shipped-geometry evidence).
 

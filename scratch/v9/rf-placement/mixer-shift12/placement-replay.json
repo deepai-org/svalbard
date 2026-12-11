@@ -1,0 +1,131 @@
+{
+  "placement_lint": {
+    "checks": {
+      "diode_in_pad": [],
+      "diode_under_grid": [],
+      "diode_in_slot": [],
+      "diode_in_reserve": [],
+      "rail_diodes": [],
+      "macro_supply": [],
+      "unconnectable": [],
+      "grid_touch": [],
+      "bar_split": [],
+      "dead_piece_pins": [],
+      "drawn_straps": [],
+      "plate_fail": [],
+      "decap_unhooked": [],
+      "decap_abut": [],
+      "decap_cells": [],
+      "fp_overlaps": [],
+      "unplaced": [],
+      "coverage": []
+    },
+    "coverage": 1.0,
+    "placed": 485,
+    "needed": 485,
+    "cover_min": 0.95,
+    "pass_": true
+  },
+  "supply": "OK {'VDD': (15, 4, 19), 'VSS': (19, 0, 19)}",
+  "base_stream": {
+    "original": {
+      "raw_sha256": "c10c67d9fe1970b3e0a4d53165361bb3a3fe0a433e9a2d26abc7aff664dd4de3",
+      "non_timestamp_sha256": "278628cd44c94c4d1e575b4c8ee5bb209e3569ffe515cbfe5938d4bcc084ad77",
+      "timestamp_records": 2475
+    },
+    "replay": {
+      "raw_sha256": "7267c7ee84b96487d30929f2f6f4d70d9bf3d50f73a4fb940728bba77157c946",
+      "non_timestamp_sha256": "278628cd44c94c4d1e575b4c8ee5bb209e3569ffe515cbfe5938d4bcc084ad77",
+      "timestamp_records": 2475
+    }
+  },
+  "shielded_stream": {
+    "original": {
+      "raw_sha256": "0875e87043d524d1adf33147ba066e3eea5191e15e0439c8bfa1bce16cbdb10b",
+      "non_timestamp_sha256": "32ee3ae6e6d464b8e1d498d0ad1006fedf16f14ed42f2b1376f6a048a704a4d4",
+      "timestamp_records": 2475
+    },
+    "replay": {
+      "raw_sha256": "33dc7266801c799b992d2b1fd0f7035ef2c8877f6f79dc1cc5128f8ab13c2162",
+      "non_timestamp_sha256": "32ee3ae6e6d464b8e1d498d0ad1006fedf16f14ed42f2b1376f6a048a704a4d4",
+      "timestamp_records": 2475
+    }
+  },
+  "after_shields": {
+    "checks": {
+      "diode_in_pad": [],
+      "diode_under_grid": [
+        "c_lo_mmd_n[2]@[1844.98, 1914.19]"
+      ],
+      "diode_in_slot": [],
+      "diode_in_reserve": [],
+      "rail_diodes": [],
+      "macro_supply": [],
+      "unconnectable": [],
+      "grid_touch": [],
+      "bar_split": [],
+      "dead_piece_pins": [],
+      "drawn_straps": [],
+      "plate_fail": [],
+      "decap_unhooked": [],
+      "decap_abut": [],
+      "decap_cells": [],
+      "fp_overlaps": [],
+      "unplaced": [],
+      "coverage": []
+    },
+    "coverage": 1.0,
+    "placed": 485,
+    "needed": 485,
+    "cover_min": 0.95,
+    "pass_": false
+  },
+  "repair": {
+    "instance": "antd_402",
+    "net": "c_lo_mmd_n[2]",
+    "old_um": [
+      1844.98,
+      1914.19
+    ],
+    "new_um": [
+      1839.2,
+      2132.79
+    ],
+    "delta_um": [
+      -5.78,
+      218.6
+    ]
+  },
+  "after_repair": {
+    "checks": {
+      "diode_in_pad": [],
+      "diode_under_grid": [],
+      "diode_in_slot": [],
+      "diode_in_reserve": [],
+      "rail_diodes": [],
+      "macro_supply": [],
+      "unconnectable": [],
+      "grid_touch": [],
+      "bar_split": [],
+      "dead_piece_pins": [],
+      "drawn_straps": [],
+      "plate_fail": [],
+      "decap_unhooked": [],
+      "decap_abut": [],
+      "decap_cells": [],
+      "fp_overlaps": [],
+      "unplaced": [],
+      "coverage": []
+    },
+    "coverage": 1.0,
+    "placed": 485,
+    "needed": 485,
+    "cover_min": 0.95,
+    "pass_": true
+  },
+  "byte_identical": {
+    "design.def": "835f7d07c735f419eba603da2f9a7dcc093bf534fd4c57505d7482b93f815166",
+    "place.json": "4c74716d9ef4647e169486b8785da84598ce2a363e6bad0d15fc7a1c1ad33c76",
+    "shielded/pt_pdn.lef": "5ba6717c9076f4c0813156c2ba2b7fcb67bd6fd45c58dc88cfceb32365b01803"
+  }
+}

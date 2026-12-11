@@ -1,12 +1,16 @@
 {
  "chip": "pt_wired",
- "provisional": false,
- "source": {"release": "pt_wired-v1", "run": "scratch/integration/v1w-11", "gds_sha256": "55de0de1"},
- "reason": "v1 release baseline (v1w-11): DRT 6, main DRC 0, antenna 0, lvs_name 0, lvs_bb 0.",
- "date": "2026-12-03",
+ "provisional": true,
+ "source": {
+  "run": "scratch/integration/v9-wired-six-a",
+  "gds_sha256": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a"
+ },
+ "reason": "v9 wired hand-ECO DEF (c26a9a5c): drt is now the final-DEF OpenROAD check_drc count (10 Metal Spacing); signed v8 under the identical method also gives 10, the same marker set. Old 6 was DRT internal last-iteration count, a different method. No new markers.",
+ "date": "2026-12-11T17:32:54",
  "counts": {
-  "drt": {"violations": 6},
-  "lvs_name": {"stray layout nets": 0},
+  "drt": {
+   "violations": 10
+  },
   "antenna": {},
   "drc_main": {},
   "lvs_bb": {}

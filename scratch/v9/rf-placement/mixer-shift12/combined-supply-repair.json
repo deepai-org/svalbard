@@ -1,0 +1,71 @@
+{
+  "converter_repair": {
+    "gds_sha256": "5b7397f38725c886b349322792752a4e65e49900dabb225587d220f21e2ff6b2",
+    "def_sha256": "86accc520902959326d7b638069d2d6699f84e141f48b6df432c15b8b863022f",
+    "verdict": "LVS SHORT GATE FAIL: 23 finding(s)",
+    "by_name": {
+      "open": 654,
+      "match": 512,
+      "single-pin here (other ends not bound to layout): not checkable": 9,
+      "short+internal": 2,
+      "open+internal": 4,
+      "internal": 5,
+      "open+short+internal": 2
+    },
+    "reported": {
+      "NC_rxmix_i_atb_vcm": [
+        "atb1_leaf8.NODE",
+        "bbfilter_i.VDD",
+        "bbfilter_q.VDD",
+        "core_bias.RAIL_rf_rx",
+        "isw_rf_rx.VISL",
+        "lna.VDD",
+        "rxmix_i.?vbpf",
+        "rxmix_i.VDD",
+        "rxmix_i.VSS",
+        "rxmix_q.VDD"
+      ],
+      "RAIL_rf_rx": [
+        "rxmix_i.?vbpf",
+        "rxmix_i.VSS",
+        "rxmix_i.atb_vcm"
+      ],
+      "VDD": [
+        "digital.?VDD"
+      ],
+      "VSS": [
+        "atb1_leaf8.NODE",
+        "bbfilter_i.VDD",
+        "bbfilter_q.VDD",
+        "core_bias.RAIL_rf_rx",
+        "digital.?VSS",
+        "isw_rf_rx.VISL",
+        "lna.VDD",
+        "rxmix_i.?vbpf",
+        "rxmix_i.VDD",
+        "rxmix_i.atb_vcm",
+        "rxmix_q.VDD"
+      ]
+    }
+  },
+  "combined_repair": {
+    "gds_sha256": "b4daa221a0f57b80b93880bf5441eee8ffe77fee1cb9e523179c33a163404ff1",
+    "def_sha256": "c59e9036f158e39c8361d558400d4fce995d209fe27dbc4a785c9b8b0f000d1f",
+    "verdict": "LVS SHORT GATE PASS: 0 finding(s)",
+    "by_name": {
+      "open": 651,
+      "match": 518,
+      "single-pin here (other ends not bound to layout): not checkable": 8,
+      "internal": 9,
+      "open+short+internal": 2
+    },
+    "reported": {
+      "VDD": [
+        "digital.?VDD"
+      ],
+      "VSS": [
+        "digital.?VSS"
+      ]
+    }
+  }
+}

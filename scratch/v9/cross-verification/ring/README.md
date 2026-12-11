@@ -23,3 +23,7 @@ Run calibrate.py in the staging directory for the hierarchical control. Run flat
 The 45 ns v9 R+C replay at 1.1427 V precharge had no CKP0 rising edge. PH0 last crossed at 0.112 ns. From 20 to 45 ns it swung 4.72 mV. The test uses a 4 ps maximum step. See startup/new-rc/tb.cir and the compressed tran.txt, with time in column 1 and PH0 and CKP0 in columns 10 and 12. This is the wired CDR stimulus on a ring shared with RF. It does not demonstrate an RF startup failure.
 
 Repeating the four C-only cases with a 2 ps maximum step preserved the v9 divergence. Swapping the two ground capacitances on VT and VH between extractions did not exchange the startup outcomes. The diagnostic substitutions are not candidate models.
+
+The 12 ns probe/new trace adds the main NMOS gate taps for P0, N0 through P3, N3. Over 7–12 ns all four absolute pair differences remain below 1.18 mV. Pair common modes alternate around 0.35 and 1.98 V. In probe-early/new-add the approximate extra clamp produced up to 122 mV of pair imbalance but no CKP0 edge through 12 ns. The added device uses nearby taps without restored parasitics. This is a diagnostic substitution only.
+
+In rc-sensitivity/reenable, forcing VENR low at 10.1 ns and high at 15.1 ns produced 13 PH0 and 13 CKP0 rises over 20–45 ns. The last CKP0 rise was at 43.60 ns. This establishes sensitivity to the enable waveform. Lock and host control of that waveform remain unverified.

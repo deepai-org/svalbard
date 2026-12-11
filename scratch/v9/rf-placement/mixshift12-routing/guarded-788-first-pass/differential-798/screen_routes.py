@@ -166,6 +166,14 @@ for n in changed:
         cell=candidate_layout.cell('VIA_'+via)
         assert cell is not None
         for layer in context:context[layer]+=regions(candidate_layout,cell,layer).moved(x,y)
+# These streamed landing shapes are absent from regular DEF net geometry.
+# An unchanged landing can still short a newly imported wire.
+placed=load_layout(args.candidate/'placed.gds')
+direct_land=placed.cell('pt_direct_land')
+if direct_land is None:
+    raise ValueError('Missing direct landing cell in candidate placement')
+for layer in context:
+    context[layer]+=regions(placed,direct_land,layer)
 blocked={}
 for i,layer in enumerate(metals):
     area=context[layer].dup()

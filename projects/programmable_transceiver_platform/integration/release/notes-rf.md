@@ -1,4 +1,8 @@
-## Summary for bring-up (`pt_rf` v8)
+## Summary for bring-up (`pt_rf` v9)
+
+**RF TX bypass.** At 0.3 V differential baseband drive and nominal mixer gain, the simulated bypass chain delivers −42.11 dBm against a requirement above −40 dBm. The same v8 test gives −38.78 dBm. With the board matching network, the v9 result is −38.86 dBm. For low-power external-PA bring-up, enabling the mixer high-gain bit at the same drive yields −33.36 dBm in the chain and −30.04 dBm with the board match. The driver draws 1.41 mA. These are block simulations.
+
+**RF driver stability and area.** The capacitance-only block model gives a minimum differential output conductance of −0.4798 mS with 262 Ω source resistance per leg. The nominal open-load 22 nH kick decays 7.8× against a 10× requirement. All 18 stability measurements reproduce v8 at recorded precision. The driver occupies a 562.85 × 250.66 µm GDS bounding box in both the signed v8 RF layout and the v9 RF candidate (141,084 µm² against 98,100 µm² allocated).
 
 **Mandatory bring-up and board rules** (`spec/bring-up.md`, `spec/board-requirements.md`, `tools/bringup/sequence.py`):
 - **Wait `≥ 50 ms` after VDD reaches 90 % before SPI access** (`BRD-03` closed: extracted v3 POR releases at `35.11–46.19 ms`). **Boot over SPI first. Keep `host_word_clk ≤ 110 MHz` for quiet boot and ≤70 MHz when full concurrent digital, host and RF activity is possible** (`DIG-08/09`, `PDN-02`, `BRD-03`). With the v2 digital macro (`9651fbd0`), the boot path (POR, SPI, reset, register file) closes at untrimmed `ss / 3.15 V`. The v8 PDN-02 sustained-droop setup screen gives +0.917 ns for the RF host divider at 70 MHz and −4.278 ns at 110 MHz before trim. At the 3.50 V setpoint, 110 MHz still misses by 0.986 ns under that load. Keep the full-load cap pending board characterization.

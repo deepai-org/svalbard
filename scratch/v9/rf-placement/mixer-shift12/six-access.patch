@@ -1,0 +1,209 @@
+--- before/design.def
++++ after/design.def
+@@ -4037,7 +4037,46 @@
+ - PLL_TX_LOCK ( digital s_pll_tx_lock ) ( pll_tx LOCK ) ( antd_80 A ) + USE SIGNAL ;
+ - PLL_CDR_LOCK ( digital s_pll_cdr_lock ) ( pll_cdr LOCK ) ( antd_77 A ) + USE SIGNAL ;
+ - REFBUF_READY ( digital s_refbuf_ready ) ( refbuf READY ) ( antd_94 A ) + USE SIGNAL ;
+-- ADCI_OVL ( adc_i OVERLOAD ) ( digital s_adc_i_ovl ) ( antd_22 A ) + USE SIGNAL ;
++- ADCI_OVL ( adc_i OVERLOAD ) ( digital s_adc_i_ovl ) ( antd_22 A ) + USE SIGNAL
++      + FIXED Metal4 ( 1535520 1387800 ) ( 1535780 * 0 )
++      NEW Metal4 ( 1535520 1387800 ) ( * 1394400 )
++      NEW Metal4 ( 1535520 1394400 ) ( 1536080 * )
++      NEW Metal2 ( 1540000 1495200 ) ( * 1496320 0 )
++      NEW Metal3 ( 1536080 1495200 ) ( 1540000 * )
++      NEW Metal3 ( 1540000 1495200 ) ( 1541680 * )
++      NEW Metal4 ( 1536080 1394400 ) ( * 1495200 )
++      NEW Metal2 ( 1541680 1495200 ) ( * 1701840 )
++      NEW Metal2 ( 1910720 1703520 ) ( * 2155440 )
++      NEW Metal3 ( 1910720 2155440 ) ( 2162720 * )
++      NEW Metal2 ( 2899120 3296720 ) ( * 3303440 )
++      NEW Metal2 ( 2899120 3303440 ) ( 2899400 * )
++      NEW Metal2 ( 2899400 3303440 ) ( * 3304560 0 )
++      NEW Metal3 ( 2199120 3296720 ) ( 2899120 * )
++      NEW Metal2 ( 1584800 1701840 ) ( * 1703520 )
++      NEW Metal3 ( 1541680 1701840 ) ( 1584800 * )
++      NEW Metal3 ( 1584800 1703520 ) ( 1688400 * )
++      NEW Metal3 ( 1688400 1703520 ) ( * 1704640 )
++      NEW Metal3 ( 1688400 1704640 ) ( 1690640 * )
++      NEW Metal2 ( 1690640 1703520 ) ( * 1704640 )
++      NEW Metal3 ( 1690640 1703520 ) ( 1910720 * )
++      NEW Metal3 ( 2162720 2872800 ) ( 2199120 * )
++      NEW Metal4 ( 2162720 2155440 ) ( * 2872800 )
++      NEW Metal2 ( 2199120 2872800 ) ( * 3296720 )
++      NEW Metal2 ( 1910720 2155440 ) Via2_VH
++      NEW Metal2 ( 1540000 1495200 ) Via2_VH
++      NEW Metal3 ( 1536080 1495200 ) Via3_HV
++      NEW Metal2 ( 1541680 1495200 ) Via2_VH
++      NEW Metal2 ( 1541680 1701840 ) Via2_VH
++      NEW Metal2 ( 1910720 1703520 ) Via2_VH
++      NEW Metal3 ( 2162720 2155440 ) Via3_HV
++      NEW Metal2 ( 2199120 3296720 ) Via2_VH
++      NEW Metal2 ( 2899120 3296720 ) Via2_VH
++      NEW Metal2 ( 1584800 1701840 ) Via2_VH
++      NEW Metal2 ( 1584800 1703520 ) Via2_VH
++      NEW Metal2 ( 1690640 1704640 ) Via2_VH
++      NEW Metal2 ( 1690640 1703520 ) Via2_VH
++      NEW Metal3 ( 2162720 2872800 ) Via3_HV
++      NEW Metal2 ( 2199120 2872800 ) Via2_VH ;
+ - ADCI_OVLB ( adc_i OVERLOADB ) ( digital s_adc_i_b_ovl ) ( antd_23 A ) + USE SIGNAL ;
+ - ADCQ_OVL ( adc_q OVERLOAD ) ( digital s_adc_q_ovl ) ( antd_47 A ) + USE SIGNAL ;
+ - ADCQ_OVLB ( adc_q OVERLOADB ) ( digital s_adc_q_b_ovl ) ( antd_48 A ) + USE SIGNAL
+@@ -4094,8 +4133,75 @@
+       NEW Metal2 ( 2293200 2850960 ) Via2_VH
+       NEW Metal2 ( 2957360 3015600 ) Via2_VH
+       NEW Metal2 ( 2484720 2618000 ) RECT ( -140 -330 140 0 )   ;
+-- ADCI_DONE ( adc_i DONE ) ( digital s_adc_i_done ) ( antd_20 A ) + USE SIGNAL ;
+-- ADCI_DONEB ( adc_i DONEB ) ( digital s_adc_i_b_done ) ( antd_21 A ) + USE SIGNAL ;
++- ADCI_DONE ( adc_i DONE ) ( digital s_adc_i_done ) ( antd_20 A ) + USE SIGNAL
++      + FIXED Metal3 ( 1531040 1444800 ) ( 1538320 * )
++      NEW Metal4 ( 1531040 1394400 ) ( * 1444800 )
++      NEW Metal4 ( 1529920 1386900 ) ( 1530880 * 0 )
++      NEW Metal4 ( 1529920 1386900 ) ( * 1394400 )
++      NEW Metal4 ( 1529920 1394400 ) ( 1531040 * )
++      NEW Metal2 ( 1540000 1472800 0 ) ( 1541120 * )
++      NEW Metal2 ( 1538320 1472800 ) ( 1539440 * 0 )
++      NEW Metal2 ( 1538320 1444800 ) ( * 1472800 )
++      NEW Metal2 ( 1541120 1472800 ) ( * 1702400 )
++      NEW Metal3 ( 1636320 1702400 ) ( * 1702960 )
++      NEW Metal2 ( 1912960 1702960 ) ( * 2154320 )
++      NEW Metal2 ( 2271920 3137120 ) ( * 3217200 )
++      NEW Metal2 ( 2271920 3217200 ) ( 2272480 * )
++      NEW Metal2 ( 2272480 3217200 ) ( * 3288320 )
++      NEW Metal3 ( 1912960 2154320 ) ( 2204720 * )
++      NEW Metal2 ( 2893520 3288320 ) ( * 3303440 )
++      NEW Metal2 ( 2893520 3303440 ) ( 2893800 * )
++      NEW Metal2 ( 2893800 3303440 ) ( * 3304560 0 )
++      NEW Metal3 ( 2272480 3288320 ) ( 2893520 * )
++      NEW Metal3 ( 1541120 1702400 ) ( 1570800 * )
++      NEW Metal3 ( 1570800 1702400 ) ( * 1702960 )
++      NEW Metal3 ( 1570800 1702960 ) ( 1636320 * )
++      NEW Metal3 ( 1747200 1702400 ) ( * 1702960 )
++      NEW Metal3 ( 1636320 1702400 ) ( 1747200 * )
++      NEW Metal3 ( 1747200 1702960 ) ( 1912960 * )
++      NEW Metal4 ( 2204720 2154320 ) ( * 3137120 )
++      NEW Metal3 ( 2204720 3137120 ) ( 2271920 * )
++      NEW Metal3 ( 1531040 1444800 ) Via3_HV
++      NEW Metal2 ( 1538320 1444800 ) Via2_VH
++      NEW Metal2 ( 1912960 2154320 ) Via2_VH
++      NEW Metal2 ( 2272480 3288320 ) Via2_VH
++      NEW Metal2 ( 1541120 1702400 ) Via2_VH
++      NEW Metal2 ( 1912960 1702960 ) Via2_VH
++      NEW Metal2 ( 2271920 3137120 ) Via2_VH
++      NEW Metal3 ( 2204720 2154320 ) Via3_HV
++      NEW Metal2 ( 2893520 3288320 ) Via2_VH
++      NEW Metal3 ( 2204720 3137120 ) Via3_HV ;
++- ADCI_DONEB ( adc_i DONEB ) ( digital s_adc_i_b_done ) ( antd_21 A ) + USE SIGNAL
++      + FIXED Metal4 ( 1531580 1387800 0 ) ( 1531600 * )
++      NEW Metal4 ( 1531600 1387800 ) ( * 1438080 )
++      NEW Metal3 ( 1470000 1437520 ) ( * 1438080 )
++      NEW Metal2 ( 1468880 1437520 ) ( 1469720 * 0 )
++      NEW Metal3 ( 1470000 1438080 ) ( 1531600 * )
++      NEW Metal3 ( 1463840 1920800 ) ( 1468880 * )
++      NEW Metal2 ( 2882320 3296720 ) ( * 3303440 )
++      NEW Metal2 ( 2882320 3303440 ) ( 2882600 * )
++      NEW Metal2 ( 2882600 3303440 ) ( * 3304560 0 )
++      NEW Metal1 ( 2196320 3296720 ) ( 2882320 * )
++      NEW Metal2 ( 1468880 1437520 ) ( * 1920800 )
++      NEW Metal3 ( 1463840 2872800 ) ( 1496880 * )
++      NEW Metal1 ( 1496880 2872800 ) ( 1503600 * )
++      NEW Metal2 ( 1503600 2872800 ) ( * 2880640 )
++      NEW Metal4 ( 1463840 1920800 ) ( * 2872800 )
++      NEW Metal1 ( 1503600 2880640 ) ( 2196320 * )
++      NEW Metal2 ( 2196320 2880640 ) ( * 3296720 )
++      NEW Metal3 ( 1531600 1438080 ) Via3_HV
++      NEW Metal2 ( 1470000 1437520 ) Via2_VH
++      NEW Metal3 ( 1463840 1920800 ) Via3_HV
++      NEW Metal2 ( 1468880 1920800 ) Via2_VH
++      NEW Metal1 ( 2196320 3296720 ) Via1_HV
++      NEW Metal1 ( 2882320 3296720 ) Via1_HV
++      NEW Metal3 ( 1463840 2872800 ) Via3_HV
++      NEW Metal1 ( 1496880 2872800 ) Via1_HV
++      NEW Metal2 ( 1496880 2872800 ) Via2_VH
++      NEW Metal1 ( 1503600 2872800 ) Via1_HV
++      NEW Metal1 ( 1503600 2880640 ) Via1_HV
++      NEW Metal1 ( 2196320 2880640 ) Via1_HV
++      NEW Metal2 ( 1496880 2872800 ) RECT ( -140 -330 140 0 )  ;
+ - ADCQ_DONE ( adc_q DONE ) ( digital s_adc_q_done ) ( antd_45 A ) + USE SIGNAL ;
+ - ADCQ_DONEB ( adc_q DONEB ) ( digital s_adc_q_b_done ) ( antd_46 A ) + USE SIGNAL ;
+ - LO_VTDET ( digital s_lo_vtdet ) ( lo_vtdet DET ) ( antd_73 A ) + USE SIGNAL ;
+@@ -6344,7 +6450,38 @@
+ - c_lo_mmd_en ( digital c_lo_mmd_en ) ( lo_mmd EN ) ( lo_mmd_qdum EN ) ( antd_398 A ) ( antd_399 A ) + USE SIGNAL ;
+ - c_lo_mmd_n[0] ( digital c_lo_mmd_n[0] ) ( lo_mmd N0 ) ( antd_400 A ) + USE SIGNAL ;
+ - c_lo_mmd_n[1] ( digital c_lo_mmd_n[1] ) ( lo_mmd N1 ) ( antd_401 A ) + USE SIGNAL ;
+-- c_lo_mmd_n[2] ( digital c_lo_mmd_n[2] ) ( lo_mmd N2 ) ( antd_402 A ) + USE SIGNAL ;
++- c_lo_mmd_n[2] ( digital c_lo_mmd_n[2] ) ( lo_mmd N2 ) ( antd_402 A ) + USE SIGNAL
++      + FIXED Metal2 ( 1524320 2136960 ) ( * 2511040 )
++      NEW Metal3 ( 1911280 1821120 ) ( 1917440 * )
++      NEW Metal4 ( 1917440 1820700 ) ( * 1821120 )
++      NEW Metal5 ( 1917440 1820700 ) ( 1918560 * )
++      NEW Metal5 ( 1918560 1820700 ) ( * 1820900 )
++      NEW Metal5 ( 1918560 1820900 ) ( 1919120 * 0 )
++      NEW Metal4 ( 1911280 1821120 ) ( * 2136960 )
++      NEW Metal3 ( 1225280 4229680 ) ( 1236480 * 0 )
++      NEW Metal3 ( 1476720 2511040 ) ( 1524320 * )
++      NEW Metal2 ( 1841840 2136680 ) ( 1842680 * 0 )
++      NEW Metal2 ( 1841840 2136680 ) ( * 2136960 )
++      NEW Metal3 ( 1524320 2136960 ) ( 1841840 * )
++      NEW Metal3 ( 1841840 2136960 ) ( 1911280 * )
++      NEW Metal2 ( 1225280 3221120 ) ( * 3922800 )
++      NEW Metal2 ( 1225280 3922800 ) ( 1225840 * )
++      NEW Metal2 ( 1225280 4099200 ) ( 1225840 * )
++      NEW Metal2 ( 1225840 3922800 ) ( * 4099200 )
++      NEW Metal2 ( 1225280 4099200 ) ( * 4229680 )
++      NEW Metal3 ( 1225280 3221120 ) ( 1476720 * )
++      NEW Metal2 ( 1476720 2511040 ) ( * 3221120 )
++      NEW Metal2 ( 1524320 2136960 ) Via2_VH
++      NEW Metal2 ( 1524320 2511040 ) Via2_VH
++      NEW Metal3 ( 1911280 2136960 ) Via3_HV
++      NEW Metal3 ( 1911280 1821120 ) Via3_HV
++      NEW Metal3 ( 1917440 1821120 ) Via3_HV
++      NEW Metal4 ( 1917440 1820700 ) Via4_VH
++      NEW Metal2 ( 1225280 4229680 ) Via2_VH
++      NEW Metal2 ( 1476720 2511040 ) Via2_VH
++      NEW Metal2 ( 1841840 2136960 ) Via2_VH
++      NEW Metal2 ( 1225280 3221120 ) Via2_VH
++      NEW Metal2 ( 1476720 3221120 ) Via2_VH ;
+ - c_lo_mmd_n[3] ( digital c_lo_mmd_n[3] ) ( lo_mmd N3 ) ( antd_403 A ) + USE SIGNAL ;
+ - c_lo_mmd_n[4] ( digital c_lo_mmd_n[4] ) ( lo_mmd N4 ) ( antd_404 A ) + USE SIGNAL ;
+ - c_lo_mmd_n[5] ( digital c_lo_mmd_n[5] ) ( lo_mmd N5 ) ( antd_405 A ) + USE SIGNAL ;
+@@ -8305,8 +8442,38 @@
+ - BB_Q_N ( bb_tap_q pad_n ) ( pad_bb_q PAD_N ) + USE SIGNAL ;
+ - RFA_I_P ( lna rf_out_p ) ( rxmix_i rf_p ) ( antd_97 A ) ( antd_98 A ) + USE SIGNAL ;
+ - RFA_I_N ( lna rf_out_n ) ( rxmix_i rf_n ) ( antd_95 A ) ( antd_96 A ) + USE SIGNAL ;
+-- RFA_Q_P ( lna rf_outq_p ) ( rxmix_q rf_p ) + USE SIGNAL ;
+-- RFA_Q_N ( lna rf_outq_n ) ( rxmix_q rf_n ) + USE SIGNAL ;
++- RFA_Q_P ( lna rf_outq_p ) ( rxmix_q rf_p ) + USE SIGNAL + NONDEFAULTRULE SIGW
++      + FIXED Metal4 ( 1452640 1931400 560 ) ( * 1999200 560 )
++      NEW Metal3 TAPER ( 1903440 2041760 0 ) ( 1905680 * )
++      NEW Metal3 ( 1905680 2041760 560 ) ( 1906800 * 560 )
++      NEW Metal4 ( 1906800 1926960 560 ) ( * 2041760 560 )
++      NEW Metal4 ( 1452640 1999200 560 ) ( 1453200 * 560 )
++      NEW Metal4 ( 1452640 1931400 560 ) ( 1453200 * 560 )
++      NEW Metal5 ( 1453200 1931400 660 ) ( 1461600 * 660 )
++      NEW Metal4 ( 1461600 1926960 560 ) ( * 1931400 560 )
++      NEW Metal3 ( 1461600 1926960 560 ) ( 1906800 * 560 )
++      NEW Metal3 ( 1906800 1926960 ) HMC_Via3_2X2
++      NEW Metal3 ( 1906800 2041760 ) HMC_Via3_2X2
++      NEW Metal3 TAPER ( 1453200 1999200 ) HMC_Via3_2X2
++      NEW Metal4 ( 1453200 1931400 ) HMC_Via4_2X2
++      NEW Metal4 ( 1461600 1931400 ) HMC_Via4_2X2
++      NEW Metal3 ( 1461600 1926960 ) HMC_Via3_2X2 ;
++- RFA_Q_N ( lna rf_outq_n ) ( rxmix_q rf_n ) + USE SIGNAL + NONDEFAULTRULE SIGW
++      + FIXED Metal3 TAPER ( 1903440 2031680 0 ) ( 1905680 * )
++      NEW Metal3 ( 1905680 2031680 560 ) ( 1909600 * 560 )
++      NEW Metal4 ( 1909600 1921920 560 ) ( * 2031680 560 )
++      NEW Metal3 ( 1466080 1923040 560 ) ( 1471120 * 560 )
++      NEW Metal3 ( 1471120 1921360 560 ) ( * 1923040 560 )
++      NEW Metal3 ( 1471120 1921360 560 ) ( 1512000 * 560 )
++      NEW Metal3 ( 1512000 1921360 560 ) ( * 1921920 560 )
++      NEW Metal3 TAPER ( 1453760 2003120 0 ) ( 1456000 * )
++      NEW Metal3 ( 1456000 2003120 560 ) ( 1466080 * 560 )
++      NEW Metal3 ( 1512000 1921920 560 ) ( 1909600 * 560 )
++      NEW Metal4 ( 1466080 1923040 560 ) ( * 2003120 560 )
++      NEW Metal3 ( 1909600 1921920 ) HMC_Via3_2X2
++      NEW Metal3 ( 1909600 2031680 ) HMC_Via3_2X2
++      NEW Metal3 ( 1466080 1923040 ) HMC_Via3_2X2
++      NEW Metal3 ( 1466080 2003120 ) HMC_Via3_2X2 ;
+ - ATBN_lna_bias ( atb1_leaf16 NODE ) ( lna atb_nbias ) + USE SIGNAL ;
+ - ATBN_rf_vcm ( atb1_leaf15 NODE ) ( lna atb_vdcm ) + USE SIGNAL ;
+ - LNA_SRC_P ( lna src_p ) ( lna_deg_p A ) + USE SIGNAL + NONDEFAULTRULE SIGW_LNA

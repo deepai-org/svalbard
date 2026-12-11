@@ -7,7 +7,11 @@
 . "$(dirname "$0")/../env.sh"
 GDS=$1; TOPC=$2; DECKS=$3; TAG=$4; WHICH=${5:-live}; W=${6:-1}
 [ "$W" -le 4 ] || { echo "workers > 4 not allowed"; exit 2; }
-[ "$WHICH" = live ] && DECK=$PDK_LIVE/drc || DECK=$PDK_PROJ/drc
+case "$WHICH" in
+  live) DECK=$PDK_LIVE/drc ;;
+  proj) DECK=$PDK_PROJ/drc ;;
+  *) echo "Invalid DRC deck source '$WHICH'. Expected live or proj." >&2; exit 2 ;;
+esac
 O=$RUN/drc/$TAG; mkdir -p "$O"; rm -f "$O"/report.lyrdb*
 T0=$(date +%s)
 docker run --rm --network none --cpus "$W" --memory 40g --user "$(id -u):$(id -g)" -e HOME=/tmp -e OMP_NUM_THREADS=1 \

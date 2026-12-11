@@ -8,9 +8,10 @@ import numpy as np
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('waveforms', type=Path)
 parser.add_argument('output', type=Path)
+parser.add_argument('--levels', nargs='+', type=int, choices=(-36, -30, -24), default=(-36, -30, -24))
 args = parser.parse_args()
 results = {}
-for level in (-36, -30, -24):
+for level in args.levels:
     wave = np.loadtxt(args.waveforms / f'rx{level}.dat', skiprows=1)
     t = wave[:, 0]
     if (wave.shape[1] != 3 or not np.isfinite(wave).all() or

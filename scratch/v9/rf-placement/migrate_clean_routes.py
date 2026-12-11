@@ -13,6 +13,8 @@ for key in ('baseline', 'candidate', 'candidate_gds', 'output'):
     parser.add_argument(key, type=Path)
 parser.add_argument('--rule-reference', type=Path,
                     help='global-route DEF from the same rule setup for validating imported NDR declarations')
+parser.add_argument('--layer-aware', action='store_true',
+                    help='Check routes against each changed instance on its actual conductor layers')
 args = parser.parse_args()
 args.output.mkdir(exist_ok=False)
 assembly = Path(__file__).resolve().parents[3] / 'projects/programmable_transceiver_platform/integration/assembly'
@@ -48,7 +50,7 @@ def group_instances(layout):
             key = (str(inst.cplx_trans),)
         if key in groups[inst.cell.name]:
             raise ValueError('Duplicate instance of a master with the same transform')
-        groups[inst.cell.name][key] = inst.bbox()
+        groups[inst.cell.name][key] = inst
     return groups
 
 old = load_layout(args.baseline/'placed.gds')
@@ -77,9 +79,15 @@ for name in sorted(old_instances.keys() | new_instances.keys()):
         identical = False
     if not identical:
         same.clear()
-    changed = [box for table in (left,right) for k,box in table.items() if k not in same]
-    for box in changed:
-        moved.insert(box)
+    changed = [(layout, inst) for layout,table in ((old,left),(new,right))
+               for key,inst in table.items() if key not in same]
+    for layout,inst in changed:
+        if not args.layer_aware or inst.is_regular_array():
+            moved.insert(inst.bbox())
+            continue
+        # Keep both footprints, including geometry shared by different nets at the two placements.
+        for layer in layers:
+            context[layer] += regions(layout,inst.cell,layer).transformed(inst.cplx_trans)
     if changed:
         changes[name] = len(changed)
 

@@ -1,0 +1,31 @@
+{
+  "iteration": 23,
+  "nets": {
+    "RAIL_rf_tx": [
+      {
+        "instance": "antd_93",
+        "master": "pt_antdiode",
+        "pin": "A"
+      }
+    ],
+    "LO_IP": [
+      {
+        "instance": "rxmix_i",
+        "master": "pt_rxmix_i",
+        "pin": "lo_p"
+      },
+      {
+        "instance": "lo_ext",
+        "master": "pt_lo_ext",
+        "pin": "LO_IP"
+      }
+    ],
+    "LO_IN": [
+      {
+        "instance": "rxmix_i",
+        "master": "pt_rxmix_i",
+        "pin": "lo_n"
+      }
+    ]
+  }
+}

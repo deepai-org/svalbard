@@ -1,0 +1,22 @@
+rename global_route trial_gr
+proc global_route {args} {
+    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx} {
+        set n [[ord::get_db_block] findNet $name]
+        if {[$n getWire] eq "NULL"} {error "no input wire on $name"}
+        $n setSpecial
+    }
+    foreach name {LOI_IP LOI_IN LOI_QP LOI_QN REF_IN REF_IN_N RFA_I_P RFA_I_N RFA_Q_P RFA_Q_N} {
+        assign_ndr -ndr SIGW -net $name
+    }
+    assign_ndr -ndr SPC3 -net reset_n_pad
+    set_global_routing_region_adjustment {1554 1565 2000 1630} -layer Metal4 -adjustment 0.90
+    return [uplevel 1 [list trial_gr {*}$args]]
+}
+rename write_def trial_write
+proc write_def {args} {
+    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx} {[[ord::get_db_block] findNet $name] clearSpecial}
+    set result [uplevel 1 [list trial_write {*}$args]]
+    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx} {[[ord::get_db_block] findNet $name] setSpecial}
+    return $result
+}
+source /src/scratch/v9/rf-placement/drawn_route.tcl

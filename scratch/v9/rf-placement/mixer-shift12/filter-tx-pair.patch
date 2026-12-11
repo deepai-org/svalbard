@@ -1,0 +1,406 @@
+--- before/design.def
++++ after/design.def
+@@ -9068,8 +9068,401 @@
+       NEW Metal2 ( 1635200 1699600 ) Via2_VH
+       NEW Metal2 ( 1635200 1702400 ) Via2_VH  ;
+ - ADCI_N ( adc_i INN ) ( bbfilter_i out_rx_n ) + USE SIGNAL ;
+-- BBI_TX_P ( bbfilter_i out_tx_p ) ( txmix_i bb_p ) + USE SIGNAL ;
+-- BBI_TX_N ( bbfilter_i out_tx_n ) ( txmix_i bb_n ) + USE SIGNAL ;
++- BBI_TX_P ( bbfilter_i out_tx_p ) ( txmix_i bb_p ) + USE SIGNAL 
++      + FIXED Metal3 ( 973840 2007600 ) ( 980000 * )
++      NEW Metal3 ( 938000 2132480 ) ( 939120 * )
++      NEW Metal2 ( 938000 2100560 ) ( * 2132480 )
++      NEW Metal3 ( 938000 2100560 ) ( 940240 * )
++      NEW Metal3 ( 940800 2218160 ) ( 943040 * )
++      NEW Metal4 ( 459200 3696000 ) ( * 3805200 )
++      NEW Metal4 ( 458640 3805200 ) ( 459200 * )
++      NEW Metal4 ( 458640 3805200 ) ( * 3864000 )
++      NEW Metal4 ( 458640 3864000 ) ( 459200 * )
++      NEW Metal2 ( 588000 2536240 ) ( * 2541280 )
++      NEW Metal4 ( 724640 2536240 ) ( * 2536800 )
++      NEW Metal4 ( 724640 2536800 ) ( 729120 * )
++      NEW Metal2 ( 973840 1747760 ) ( * 2007600 )
++      NEW Metal3 ( 940240 2100000 ) ( * 2100560 )
++      NEW Metal3 ( 940240 2100000 ) ( 941920 * )
++      NEW Metal2 ( 941920 2098320 ) ( * 2100000 )
++      NEW Metal3 ( 941920 2098320 ) ( 980000 * )
++      NEW Metal4 ( 980000 2007600 ) ( * 2098320 )
++      NEW Metal3 ( 939120 2168880 ) ( 943040 * )
++      NEW Metal4 ( 939120 2132480 ) ( * 2168880 )
++      NEW Metal2 ( 943040 2168880 ) ( * 2218160 )
++      NEW Metal4 ( 940800 2218160 ) ( * 2276400 )
++      NEW Metal4 ( 940800 2276400 ) ( 941360 * )
++      NEW Metal4 ( 1277360 1713600 ) ( * 1719000 )
++      NEW Metal3 ( 434560 3408720 ) ( * 3409280 )
++      NEW Metal3 ( 434560 3408720 ) ( 435680 * )
++      NEW Metal2 ( 435680 2541280 ) ( * 2554160 )
++      NEW Metal4 ( 435680 2554160 ) ( * 3408720 )
++      NEW Metal3 ( 435680 3696000 ) ( 459200 * )
++      NEW Metal3 ( 435680 2541280 ) ( 588000 * )
++      NEW Metal3 ( 588000 2536240 ) ( 724640 * )
++      NEW Metal3 ( 1474480 1621200 ) ( 1499120 * )
++      NEW Metal3 ( 1277360 1713600 ) ( 1453200 * )
++      NEW Metal3 ( 1453200 1712480 ) ( * 1713600 )
++      NEW Metal3 ( 1453200 1712480 ) ( 1474480 * )
++      NEW Metal4 ( 1474480 1621200 ) ( * 1712480 )
++      NEW Metal4 ( 459200 3864000 ) ( * 3956400 )
++      NEW Metal4 ( 456400 3956400 ) ( 459200 * )
++      NEW Metal3 ( 434560 3442320 ) ( * 3442880 )
++      NEW Metal3 ( 434560 3442880 ) ( 435680 * )
++      NEW Metal4 ( 434560 3409280 ) ( * 3442320 )
++      NEW Metal4 ( 435680 3442880 ) ( * 3696000 )
++      NEW Metal4 ( 800800 4027520 ) ( * 4037040 )
++      NEW Metal3 ( 907760 2521680 ) ( 940800 * )
++      NEW Metal2 ( 940800 2518880 ) ( * 2521680 )
++      NEW Metal3 ( 940800 2518880 ) ( 941360 * )
++      NEW Metal2 ( 907760 2521680 ) ( * 2545760 )
++      NEW Metal4 ( 941360 2276400 ) ( * 2518880 )
++      NEW Metal4 ( 1643600 1698480 ) ( * 1700160 )
++      NEW Metal3 ( 1643600 1700160 ) ( 1681680 * )
++      NEW Metal2 ( 729120 2536800 ) ( * 2545760 )
++      NEW Metal3 ( 729120 2545760 ) ( 907760 * )
++      NEW Metal4 ( 520800 4032900 ) ( * 4035360 )
++      NEW Metal3 ( 456400 4035360 ) ( 520800 * )
++      NEW Metal4 ( 740880 4032900 ) ( * 4037040 )
++      NEW Metal5 ( 520800 4032900 ) ( 740880 * )
++      NEW Metal3 ( 740880 4037040 ) ( 800800 * )
++      NEW Metal3 ( 973840 1719200 ) ( 988960 * )
++      NEW Metal4 ( 988960 1719000 ) ( * 1719200 )
++      NEW Metal5 ( 988960 1719000 ) ( 1004080 * )
++      NEW Metal4 ( 1004080 1719000 ) ( 1007440 * )
++      NEW Metal4 ( 973840 1719200 ) ( * 1747760 )
++      NEW Metal5 ( 1007440 1719000 ) ( 1277360 * )
++      NEW Metal4 ( 456400 3956400 ) ( * 4035360 )
++      NEW Metal4 ( 1579200 1553400 ) ( * 1555200 )
++      NEW Metal4 ( 1578640 1553400 ) ( 1579200 * )
++      NEW Metal4 ( 921200 4012960 ) ( * 4014000 )
++      NEW Metal3 ( 918960 4012960 ) ( 921200 * )
++      NEW Metal5 ( 1681680 1679400 ) ( 1720880 * )
++      NEW Metal4 ( 1681680 1679400 ) ( * 1700160 )
++      NEW Metal5 ( 930500 4023900 0 ) ( * 4027500 )
++      NEW Metal4 ( 921200 4027500 ) Via4_VH
++      NEW Metal4 ( 921200 4027500 ) ( 926240 * )
++      NEW Metal4 ( 926240 4027500 ) Via4_VH
++      NEW Metal5 ( 926240 4027500 ) ( 930500 * )
++      NEW Metal3 ( 800800 4027520 ) ( 918960 * )
++      NEW Metal2 ( 918960 4012960 ) ( * 4027520 )
++      NEW Metal5 ( 921200 4014000 ) ( * 4027500 )
++      NEW Metal5 ( 1676640 1596600 ) ( 1713600 * )
++      NEW Metal5 ( 1713600 1596600 ) ( * 1598400 )
++      NEW Metal4 ( 1752240 1620000 ) ( 1754480 * )
++      NEW Metal4 ( 1752240 1620000 ) ( * 1620900 )
++      NEW Metal4 ( 1750560 1620900 ) ( 1752240 * )
++      NEW Metal4 ( 1722000 1621800 ) ( * 1622700 )
++      NEW Metal4 ( 1720880 1622700 ) ( 1722000 * )
++      NEW Metal4 ( 1720880 1622700 ) ( * 1679400 )
++      NEW Metal4 ( 1559600 1555200 ) ( 1579200 * )
++      NEW Metal4 ( 1750560 1620900 ) ( * 1621200 )
++      NEW Metal4 ( 1754480 1620000 ) ( * 1621200 )
++      NEW Metal4 ( 1739360 1621200 ) ( * 1621800 )
++      NEW Metal4 ( 1739360 1621200 ) ( 1750560 * )
++      NEW Metal4 ( 1722000 1621800 ) ( 1739360 * )
++      NEW Metal4 ( 1672160 1536300 ) ( * 1564200 )
++      NEW Metal5 ( 1672160 1564200 ) ( * 1581300 )
++      NEW Metal5 ( 1672160 1581300 ) ( 1676640 * )
++      NEW Metal5 ( 1641920 1536300 ) ( 1672160 * )
++      NEW Metal5 ( 1676640 1581300 ) ( * 1596600 )
++      NEW Metal5 ( 1761200 1598400 ) ( * 1618200 )
++      NEW Metal5 ( 1761200 1618200 ) ( 1768480 * )
++      NEW Metal4 ( 1768480 1618200 ) ( * 1621200 )
++      NEW Metal5 ( 1713600 1598400 ) ( 1761200 * )
++      NEW Metal4 ( 1754480 1621200 ) ( 1768480 * )
++      NEW Metal4 ( 1499120 1537760 ) ( * 1621200 )
++      NEW Metal4 ( 1578640 1545600 ) ( * 1553400 )
++      NEW Metal4 ( 1559600 1545600 ) ( * 1555200 )
++      NEW Metal4 ( 1558480 1537760 ) ( * 1545600 )
++      NEW Metal4 ( 1558480 1545600 ) ( 1559600 * )
++      NEW Metal4 ( 1578640 1545600 ) ( 1589280 * )
++      NEW Metal4 ( 1589280 1536300 ) ( * 1545600 )
++      NEW Metal5 ( 1589280 1536300 ) ( 1594880 * )
++      NEW Metal3 ( 1499120 1537760 ) ( 1558480 * )
++      NEW Metal4 ( 1594880 1536300 ) ( 1641920 * )
++      NEW Metal2 ( 973840 1747760 ) Via2_VH
++      NEW Metal3 ( 973840 1747760 ) Via3_HV
++      NEW Metal2 ( 973840 2007600 ) Via2_VH
++      NEW Metal3 ( 980000 2007600 ) Via3_HV
++      NEW Metal3 ( 939120 2132480 ) Via3_HV
++      NEW Metal2 ( 938000 2132480 ) Via2_VH
++      NEW Metal2 ( 938000 2100560 ) Via2_VH
++      NEW Metal3 ( 940800 2218160 ) Via3_HV
++      NEW Metal2 ( 943040 2218160 ) Via2_VH
++      NEW Metal3 ( 459200 3696000 ) Via3_HV
++      NEW Metal2 ( 588000 2541280 ) Via2_VH
++      NEW Metal2 ( 588000 2536240 ) Via2_VH
++      NEW Metal3 ( 724640 2536240 ) Via3_HV
++      NEW Metal2 ( 729120 2536800 ) Via2_VH
++      NEW Metal3 ( 729120 2536800 ) Via3_HV
++      NEW Metal2 ( 941920 2100000 ) Via2_VH
++      NEW Metal2 ( 941920 2098320 ) Via2_VH
++      NEW Metal3 ( 980000 2098320 ) Via3_HV
++      NEW Metal3 ( 939120 2168880 ) Via3_HV
++      NEW Metal2 ( 943040 2168880 ) Via2_VH
++      NEW Metal4 ( 1277360 1719000 ) Via4_VH
++      NEW Metal3 ( 1277360 1713600 ) Via3_HV
++      NEW Metal3 ( 1681680 1700160 ) Via3_HV
++      NEW Metal3 ( 434560 3409280 ) Via3_HV
++      NEW Metal3 ( 435680 3408720 ) Via3_HV
++      NEW Metal2 ( 435680 2554160 ) Via2_VH
++      NEW Metal3 ( 435680 2554160 ) Via3_HV
++      NEW Metal2 ( 435680 2541280 ) Via2_VH
++      NEW Metal3 ( 435680 3696000 ) Via3_HV
++      NEW Metal3 ( 1474480 1621200 ) Via3_HV
++      NEW Metal3 ( 1499120 1621200 ) Via3_HV
++      NEW Metal3 ( 1474480 1712480 ) Via3_HV
++      NEW Metal2 ( 907760 2545760 ) Via2_VH
++      NEW Metal3 ( 434560 3442320 ) Via3_HV
++      NEW Metal3 ( 435680 3442880 ) Via3_HV
++      NEW Metal3 ( 456400 4035360 ) Via3_HV
++      NEW Metal3 ( 800800 4037040 ) Via3_HV
++      NEW Metal3 ( 800800 4027520 ) Via3_HV
++      NEW Metal2 ( 907760 2521680 ) Via2_VH
++      NEW Metal2 ( 940800 2521680 ) Via2_VH
++      NEW Metal2 ( 940800 2518880 ) Via2_VH
++      NEW Metal3 ( 941360 2518880 ) Via3_HV
++      NEW Metal3 ( 1643600 1698480 ) Via3_HV
++      NEW Metal3 ( 1643600 1700160 ) Via3_HV
++      NEW Metal2 ( 729120 2545760 ) Via2_VH
++      NEW Metal3 ( 520800 4035360 ) Via3_HV
++      NEW Metal4 ( 520800 4032900 ) Via4_VH
++      NEW Metal4 ( 740880 4032900 ) Via4_VH
++      NEW Metal3 ( 740880 4037040 ) Via3_HV
++      NEW Metal3 ( 973840 1719200 ) Via3_HV
++      NEW Metal3 ( 988960 1719200 ) Via3_HV
++      NEW Metal4 ( 988960 1719000 ) Via4_VH
++      NEW Metal4 ( 1004080 1719000 ) Via4_VH
++      NEW Metal4 ( 1007440 1719000 ) Via4_VH
++      NEW Metal4 ( 1641920 1536300 ) Via4_VH
++      NEW Metal4 ( 921200 4014000 ) Via4_VH
++      NEW Metal3 ( 921200 4012960 ) Via3_HV
++      NEW Metal2 ( 918960 4012960 ) Via2_VH
++      NEW Metal4 ( 1681680 1679400 ) Via4_VH
++      NEW Metal4 ( 1720880 1679400 ) Via4_VH
++      NEW Metal2 ( 918960 4027520 ) Via2_VH
++      NEW Metal4 ( 1672160 1536300 ) Via4_VH
++      NEW Metal4 ( 1672160 1564200 ) Via4_VH
++      NEW Metal4 ( 1768480 1618200 ) Via4_VH
++      NEW Metal3 ( 1499120 1537760 ) Via3_HV
++      NEW Metal3 ( 1558480 1537760 ) Via3_HV
++      NEW Metal4 ( 1589280 1536300 ) Via4_VH
++      NEW Metal4 ( 1594880 1536300 ) Via4_VH
++      NEW Metal3 ( 973840 1747760 ) RECT ( -330 -140 0 140 ) 
++      NEW Metal3 ( 729120 2536800 ) RECT ( 0 -140 330 140 ) 
++      NEW Metal3 ( 435680 2554160 ) RECT ( -330 -140 0 140 )  ;
++- BBI_TX_N ( bbfilter_i out_tx_n ) ( txmix_i bb_n ) + USE SIGNAL 
++      + FIXED Metal4 ( 571760 4025700 ) ( * 4028400 )
++      NEW Metal5 ( 571760 4025700 ) ( 592480 * )
++      NEW Metal4 ( 592480 4025700 ) ( * 4028400 )
++      NEW Metal4 ( 689360 4028400 ) ( * 4029760 )
++      NEW Metal3 ( 689360 4029760 ) ( 702800 * )
++      NEW Metal2 ( 702800 4029760 ) ( * 4032000 )
++      NEW Metal1 ( 702800 4032000 ) ( 710640 * )
++      NEW Metal2 ( 710640 4029760 ) ( * 4032000 )
++      NEW Metal3 ( 1290240 2234400 ) ( 1300880 * )
++      NEW Metal4 ( 1300880 2234400 ) ( * 2234700 )
++      NEW Metal4 ( 2016000 2132480 ) ( * 2147600 )
++      NEW Metal4 ( 2125200 2107280 ) ( * 2132480 )
++      NEW Metal4 ( 2228240 1638000 ) ( * 1655360 )
++      NEW Metal4 ( 2371040 1638000 ) ( * 1655360 )
++      NEW Metal3 ( 2371040 1638000 ) ( 2385600 * )
++      NEW Metal2 ( 2453360 2107280 ) ( * 2108960 )
++      NEW Metal3 ( 2453360 2108960 ) ( 2467360 * )
++      NEW Metal2 ( 2467360 2108960 ) ( * 2110640 )
++      NEW Metal1 ( 2467360 2110640 ) ( 2471840 * )
++      NEW Metal2 ( 2471840 2108960 ) ( * 2110640 )
++      NEW Metal2 ( 724640 2524480 ) ( 729120 * )
++      NEW Metal4 ( 976080 2516080 ) ( * 2524480 )
++      NEW Metal4 ( 1290240 2234400 ) ( * 2381680 )
++      NEW Metal2 ( 1513680 2175600 ) ( * 2198560 )
++      NEW Metal3 ( 1513680 2175600 ) ( 1524880 * )
++      NEW Metal3 ( 1524880 2175040 ) ( * 2175600 )
++      NEW Metal3 ( 1524880 2175040 ) ( 1529360 * )
++      NEW Metal4 ( 1529360 2167200 ) ( * 2175040 )
++      NEW Metal5 ( 1529360 2167200 ) ( 1570240 * )
++      NEW Metal4 ( 1570240 2147600 ) ( * 2167200 )
++      NEW Metal4 ( 2385600 1596600 ) ( * 1638000 )
++      NEW Metal4 ( 688800 4028400 ) ( 689360 * )
++      NEW Metal5 ( 592480 4028400 ) ( 688800 * )
++      NEW Metal4 ( 1142400 2381680 ) ( * 2389520 )
++      NEW Metal3 ( 1037120 2389520 ) ( 1142400 * )
++      NEW Metal3 ( 1142400 2381680 ) ( 1290240 * )
++      NEW Metal4 ( 1352400 2225440 ) ( * 2234700 )
++      NEW Metal5 ( 1300880 2234700 ) ( 1352400 * )
++      NEW Metal4 ( 1570240 2147600 ) ( 1570800 * )
++      NEW Metal3 ( 1570800 2147600 ) ( 2016000 * )
++      NEW Metal3 ( 2016000 2132480 ) ( 2125200 * )
++      NEW Metal5 ( 2196320 1638000 ) ( 2228240 * )
++      NEW Metal3 ( 2228240 1655360 ) ( 2371040 * )
++      NEW Metal3 ( 2401840 2107280 ) ( * 2107840 )
++      NEW Metal3 ( 2401840 2107840 ) ( 2413040 * )
++      NEW Metal2 ( 2413040 2107280 ) ( * 2107840 )
++      NEW Metal2 ( 2413040 2107280 ) ( 2415840 * )
++      NEW Metal3 ( 2125200 2107280 ) ( 2401840 * )
++      NEW Metal3 ( 2415840 2107280 ) ( 2453360 * )
++      NEW Metal3 ( 2471840 2108960 ) ( 2543520 * )
++      NEW Metal2 ( 427840 2524480 ) ( * 2554160 )
++      NEW Metal3 ( 427840 2524480 ) ( 724640 * )
++      NEW Metal3 ( 988400 2516080 ) ( * 2516640 )
++      NEW Metal3 ( 988400 2516640 ) ( 1037120 * )
++      NEW Metal3 ( 976080 2516080 ) ( 988400 * )
++      NEW Metal4 ( 1037120 2389520 ) ( * 2516640 )
++      NEW Metal5 ( 2100000 1695600 ) ( * 1697400 )
++      NEW Metal4 ( 2167200 1697400 ) ( * 1699600 )
++      NEW Metal3 ( 2167200 1699600 ) ( 2184000 * )
++      NEW Metal4 ( 2184000 1696500 ) ( * 1699600 )
++      NEW Metal5 ( 2184000 1696500 ) ( 2196320 * )
++      NEW Metal5 ( 2100000 1697400 ) ( 2167200 * )
++      NEW Metal4 ( 2196320 1638000 ) ( * 1696500 )
++      NEW Metal4 ( 2398480 1592080 ) ( * 1596600 )
++      NEW Metal5 ( 2385600 1596600 ) ( 2398480 * )
++      NEW Metal4 ( 2544080 1592080 ) ( * 1602000 )
++      NEW Metal5 ( 2544080 1602000 ) ( 2549120 * )
++      NEW Metal5 ( 2549120 1949400 ) ( 2556400 * )
++      NEW Metal4 ( 2549120 1602000 ) ( * 1949400 )
++      NEW Metal3 ( 2543520 2071440 ) ( 2556400 * )
++      NEW Metal4 ( 2543520 2071440 ) ( * 2108960 )
++      NEW Metal4 ( 2556400 1949400 ) ( * 2071440 )
++      NEW Metal4 ( 801920 4032000 ) ( * 4037600 )
++      NEW Metal4 ( 801920 4037600 ) ( 808640 * )
++      NEW Metal3 ( 729120 2524480 ) ( 976080 * )
++      NEW Metal4 ( 1639680 1698480 ) ( * 1701840 )
++      NEW Metal3 ( 1639680 1701840 ) ( 1662640 * )
++      NEW Metal4 ( 1662640 1701840 ) ( * 1703700 )
++      NEW Metal4 ( 1662640 1703700 ) ( 1663200 * )
++      NEW Metal3 ( 2398480 1592080 ) ( 2544080 * )
++      NEW Metal2 ( 1444800 2198560 ) ( * 2225440 )
++      NEW Metal3 ( 1352400 2225440 ) ( 1444800 * )
++      NEW Metal3 ( 1444800 2198560 ) ( 1513680 * )
++      NEW Metal4 ( 754320 4029760 ) ( * 4032000 )
++      NEW Metal3 ( 710640 4029760 ) ( 754320 * )
++      NEW Metal3 ( 754320 4032000 ) ( 801920 * )
++      NEW Metal4 ( 1907360 1703700 ) ( 1908480 * )
++      NEW Metal4 ( 1908480 1688400 ) ( * 1703700 )
++      NEW Metal5 ( 1663200 1703700 ) ( 1894480 * )
++      NEW Metal4 ( 1894480 1703700 ) Via4_VH
++      NEW Metal4 ( 1894480 1703700 ) ( 1899520 * )
++      NEW Metal4 ( 1899520 1703700 ) Via4_VH
++      NEW Metal5 ( 1899520 1703700 ) ( 1907360 * )
++      NEW Metal1 ( 472080 4037600 ) ( 496720 * )
++      NEW Metal4 ( 427840 2554160 ) ( * 4027520 )
++      NEW Metal3 ( 464800 4026960 ) ( * 4027520 )
++      NEW Metal3 ( 464800 4026960 ) ( 472080 * )
++      NEW Metal3 ( 427840 4027520 ) ( 464800 * )
++      NEW Metal2 ( 472080 4026960 ) ( * 4037600 )
++      NEW Metal4 ( 496720 4028400 ) ( * 4037600 )
++      NEW Metal5 ( 496720 4028400 ) ( 571760 * )
++      NEW Metal3 ( 870240 4037600 ) ( * 4038160 )
++      NEW Metal3 ( 808640 4037600 ) ( 870240 * )
++      NEW Metal4 ( 1997520 1688400 ) ( * 1695600 )
++      NEW Metal5 ( 1908480 1688400 ) ( 1997520 * )
++      NEW Metal5 ( 1997520 1695600 ) ( 2100000 * )
++      NEW Metal5 ( 931540 4023900 0 ) ( * 4024720 )
++      NEW Metal3 ( 931280 4024720 ) ( 931540 * )
++      NEW Metal2 ( 931280 4024720 ) ( * 4025840 )
++      NEW Metal1 ( 920080 4025840 ) ( 931280 * )
++      NEW Metal2 ( 920080 4025840 ) ( * 4038160 )
++      NEW Metal3 ( 870240 4038160 ) ( 920080 * )
++      NEW Metal4 ( 571760 4028400 ) Via4_VH
++      NEW Metal4 ( 571760 4025700 ) Via4_VH
++      NEW Metal4 ( 592480 4025700 ) Via4_VH
++      NEW Metal4 ( 592480 4028400 ) Via4_VH
++      NEW Metal3 ( 689360 4029760 ) Via3_HV
++      NEW Metal2 ( 702800 4029760 ) Via2_VH
++      NEW Metal1 ( 702800 4032000 ) Via1_HV
++      NEW Metal1 ( 710640 4032000 ) Via1_HV
++      NEW Metal2 ( 710640 4029760 ) Via2_VH
++      NEW Metal3 ( 1290240 2234400 ) Via3_HV
++      NEW Metal3 ( 1300880 2234400 ) Via3_HV
++      NEW Metal4 ( 1300880 2234700 ) Via4_VH
++      NEW Metal3 ( 1290240 2381680 ) Via3_HV
++      NEW Metal3 ( 2016000 2147600 ) Via3_HV
++      NEW Metal3 ( 2016000 2132480 ) Via3_HV
++      NEW Metal3 ( 2125200 2132480 ) Via3_HV
++      NEW Metal3 ( 2125200 2107280 ) Via3_HV
++      NEW Metal4 ( 2228240 1638000 ) Via4_VH
++      NEW Metal3 ( 2228240 1655360 ) Via3_HV
++      NEW Metal3 ( 2371040 1655360 ) Via3_HV
++      NEW Metal3 ( 2371040 1638000 ) Via3_HV
++      NEW Metal3 ( 2385600 1638000 ) Via3_HV
++      NEW Metal2 ( 2453360 2107280 ) Via2_VH
++      NEW Metal2 ( 2453360 2108960 ) Via2_VH
++      NEW Metal2 ( 2467360 2108960 ) Via2_VH
++      NEW Metal1 ( 2467360 2110640 ) Via1_HV
++      NEW Metal1 ( 2471840 2110640 ) Via1_HV
++      NEW Metal2 ( 2471840 2108960 ) Via2_VH
++      NEW Metal2 ( 724640 2524480 ) Via2_VH
++      NEW Metal2 ( 729120 2524480 ) Via2_VH
++      NEW Metal3 ( 976080 2524480 ) Via3_HV
++      NEW Metal3 ( 976080 2516080 ) Via3_HV
++      NEW Metal2 ( 1513680 2198560 ) Via2_VH
++      NEW Metal2 ( 1513680 2175600 ) Via2_VH
++      NEW Metal3 ( 1529360 2175040 ) Via3_HV
++      NEW Metal4 ( 1529360 2167200 ) Via4_VH
++      NEW Metal4 ( 1570240 2167200 ) Via4_VH
++      NEW Metal4 ( 2385600 1596600 ) Via4_VH
++      NEW Metal4 ( 688800 4028400 ) Via4_VH
++      NEW Metal3 ( 1037120 2389520 ) Via3_HV
++      NEW Metal3 ( 1142400 2389520 ) Via3_HV
++      NEW Metal3 ( 1142400 2381680 ) Via3_HV
++      NEW Metal4 ( 1352400 2234700 ) Via4_VH
++      NEW Metal3 ( 1352400 2225440 ) Via3_HV
++      NEW Metal3 ( 1570800 2147600 ) Via3_HV
++      NEW Metal4 ( 2196320 1638000 ) Via4_VH
++      NEW Metal2 ( 2413040 2107840 ) Via2_VH
++      NEW Metal2 ( 2415840 2107280 ) Via2_VH
++      NEW Metal3 ( 2543520 2108960 ) Via3_HV
++      NEW Metal2 ( 427840 2554160 ) Via2_VH
++      NEW Metal3 ( 427840 2554160 ) Via3_HV
++      NEW Metal2 ( 427840 2524480 ) Via2_VH
++      NEW Metal3 ( 1037120 2516640 ) Via3_HV
++      NEW Metal4 ( 2167200 1697400 ) Via4_VH
++      NEW Metal3 ( 2167200 1699600 ) Via3_HV
++      NEW Metal3 ( 2184000 1699600 ) Via3_HV
++      NEW Metal4 ( 2184000 1696500 ) Via4_VH
++      NEW Metal4 ( 2196320 1696500 ) Via4_VH
++      NEW Metal4 ( 2398480 1596600 ) Via4_VH
++      NEW Metal3 ( 2398480 1592080 ) Via3_HV
++      NEW Metal3 ( 2544080 1592080 ) Via3_HV
++      NEW Metal4 ( 2544080 1602000 ) Via4_VH
++      NEW Metal4 ( 2549120 1602000 ) Via4_VH
++      NEW Metal4 ( 2549120 1949400 ) Via4_VH
++      NEW Metal4 ( 2556400 1949400 ) Via4_VH
++      NEW Metal3 ( 2543520 2071440 ) Via3_HV
++      NEW Metal3 ( 2556400 2071440 ) Via3_HV
++      NEW Metal3 ( 801920 4032000 ) Via3_HV
++      NEW Metal3 ( 808640 4037600 ) Via3_HV
++      NEW Metal3 ( 1639680 1698480 ) Via3_HV
++      NEW Metal3 ( 1639680 1701840 ) Via3_HV
++      NEW Metal3 ( 1662640 1701840 ) Via3_HV
++      NEW Metal4 ( 1663200 1703700 ) Via4_VH
++      NEW Metal2 ( 1444800 2225440 ) Via2_VH
++      NEW Metal2 ( 1444800 2198560 ) Via2_VH
++      NEW Metal3 ( 754320 4029760 ) Via3_HV
++      NEW Metal3 ( 754320 4032000 ) Via3_HV
++      NEW Metal4 ( 1907360 1703700 ) Via4_VH
++      NEW Metal4 ( 1908480 1688400 ) Via4_VH
++      NEW Metal1 ( 472080 4037600 ) Via1_HV
++      NEW Metal1 ( 496720 4037600 ) Via1_HV
++      NEW Metal2 ( 496720 4037600 ) Via2_VH
++      NEW Metal3 ( 496720 4037600 ) Via3_HV
++      NEW Metal3 ( 427840 4027520 ) Via3_HV
++      NEW Metal2 ( 472080 4026960 ) Via2_VH
++      NEW Metal4 ( 496720 4028400 ) Via4_VH
++      NEW Metal4 ( 1997520 1688400 ) Via4_VH
++      NEW Metal4 ( 1997520 1695600 ) Via4_VH
++      NEW Metal3 ( 931540 4024720 ) Via3_HV
++      NEW Metal4 ( 931540 4024720 ) Via4_VH
++      NEW Metal2 ( 931280 4024720 ) Via2_VH
++      NEW Metal1 ( 931280 4025840 ) Via1_HV
++      NEW Metal1 ( 920080 4025840 ) Via1_HV
++      NEW Metal2 ( 920080 4038160 ) Via2_VH
++      NEW Metal3 ( 427840 2554160 ) RECT ( -330 -140 0 140 ) 
++      NEW Metal2 ( 496720 4037600 ) RECT ( -140 -330 140 0 ) 
++      NEW Metal3 ( 496720 4037600 ) RECT ( 0 -140 330 140 ) 
++      NEW Metal4 ( 931540 4024720 ) RECT ( -140 0 140 330 )  ;
+ - BBI_OBS_P ( bb_tap_i in_p ) ( bbfilter_i obs_p ) + USE SIGNAL ;
+ - BBI_OBS_N ( bb_tap_i in_n ) ( bbfilter_i obs_n ) + USE SIGNAL ;
+ - ATBN_pga_bias ( atb1_leaf18 NODE ) ( bbfilter_i atb_vcm ) + USE SIGNAL ;

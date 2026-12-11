@@ -4,6 +4,7 @@ run_dir=$(realpath "$1")
 rcx_dir=$(realpath "$2")
 scripts=$(cd "$(dirname "$0")/.." && pwd)
 cd "$run_dir"
+bash "$scripts/mixshift12-routing/filled-widths.sh" "$run_dir"
 python3 "$scripts/check_streamed_straps.py" final-stream-check > final-stream-check/strap-comparison.json
 jq -e --slurpfile fixed fixed_names.json '
   .passed and all(.metrics_v8_candidate | to_entries[] |
@@ -18,6 +19,7 @@ sha256sum -c "$rcx_dir/packet/results.sha256"
 files=(chip/pt_chip_top.gds fill/analog_filled.gds route/routed.def strict.json
        routed-frozen.json final-pins-audit.json filled-pins-audit.json
        final-lo-extraction.json fill/ribbon-check.json fill/tx-model-provenance.json
+       filled-stream-check/strap-comparison.json filled-stream-check/widths.json
        final-stream-check/strap-comparison.json final-stream-check/widths.json "$rcx_dir"/top_{min,max}.spef
        "$rcx_dir/tx-route-loads.json" "$rcx_dir/rx/metrics.json" "$rcx_dir/packet/"*.json
        "$rcx_dir/driven-lo/metrics.json" "$rcx_dir/rx-loads.json")

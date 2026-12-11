@@ -1,0 +1,57 @@
+{
+  "reference": "Signed RF v8 GDS with its source DEF",
+  "input_sha256": {
+    "fill/analog_filled.gds": "a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209",
+    "route/routed.def": "00c4984c82a8b090e6c2671d4715f8096404f2d530be0de7413142e673d83dec",
+    "fixed_names.json": "dc0bf1db97a454adbcc2050356458e5b26bcfd11bc4592cb399c23195a6710b7"
+  },
+  "regular_nets": [
+    "HOST_CLK",
+    "LNA_SRC_N",
+    "LNA_SRC_P",
+    "LNA_TAIL",
+    "LNA_TANK_N",
+    "LNA_TANK_P",
+    "LNA_VTK",
+    "LO_IN",
+    "LO_IP",
+    "LO_QN",
+    "LO_QP",
+    "RAIL_conv",
+    "RAIL_debug",
+    "RAIL_lo",
+    "RAIL_lod",
+    "RAIL_pll",
+    "RAIL_rf_rx",
+    "RAIL_rf_tx",
+    "RF_RX_N",
+    "RF_RX_P",
+    "VDD_LO",
+    "VREF_CONV",
+    "WIRE_CK"
+  ],
+  "segments": 2038,
+  "missing_regions": 0,
+  "strap_checks": {
+    "VREG_TX": {
+      "v8_ohm": 6.651140845330535,
+      "candidate_ohm": 6.651140845330535,
+      "passed": true
+    },
+    "VREG_CDR": {
+      "v8_ohm": 15.054820486520363,
+      "candidate_ohm": 15.054820486520363,
+      "passed": true
+    },
+    "RF_TX_P": {
+      "v8_ohm": 3.611096453172025,
+      "candidate_ohm": 3.611096453172025,
+      "passed": true
+    },
+    "RF_TX_N": {
+      "v8_ohm": 7.332076208115505,
+      "candidate_ohm": 7.332076208115505,
+      "passed": true
+    }
+  }
+}

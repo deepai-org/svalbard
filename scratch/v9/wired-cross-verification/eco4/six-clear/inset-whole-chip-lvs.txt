@@ -1,0 +1,16 @@
+== wired lvs
+/tmp/v9b-route-staging/wired-six-inset/lvs/pt_chip_top.ref.spice: 213 instances (60 provider cells for 32 provider instances), 65 masters, 0 unbound pins, pin list from the conn only for 1 instance(s) ['digital']
+lvs_decap: added 82 decap instances
+   top_lvs rc 1: by-name findings judged by lvs_short_gate below; KLayout black-box compare reported (INT-41)
+   {'net': 'TERM_VCM', 'status': 'internal', 'pins': 4, 'pieces': 1, 'not_connected': [], 'shorted_to': [], 'internal': ['<via_26>.?unlabelled'], 'untruncated': True, 'pieces_members': []}
+   {'net': 'VDD', 'status': 'short+internal', 'pins': 324, 'pieces': 1, 'not_connected': [], 'shorted_to': ['digital.?VDD'], 'internal': ['<via_20>.?unlabelled', '<via_26>.?unlabelled', '<via_8>.?unlabelled', 'digital.?VDD'], 'untruncated': True, 'pieces_members': []}
+   {'net': 'VREG_CDR', 'status': 'internal', 'pins': 2, 'pieces': 1, 'not_connected': [], 'shorted_to': [], 'internal': ['<via_26>.?unlabelled'], 'untruncated': True, 'pieces_members': []}
+   {'net': 'VREG_TX', 'status': 'internal', 'pins': 2, 'pieces': 1, 'not_connected': [], 'shorted_to': [], 'internal': ['<via_26>.?unlabelled'], 'untruncated': True, 'pieces_members': []}
+   {'net': 'VSS', 'status': 'short+internal', 'pins': 564, 'pieces': 1, 'not_connected': [], 'shorted_to': ['digital.?VSS', 'pad_wire_tx.?DNV0.SUB|DNV1.SUB', 'pad_wire_tx.?DPV0.SUB|DPV1.SUB'], 'internal': ['<5LM_METAL_RAIL$2>.?unlabelled', '<gf180mcu_fd_io__fillnc>.?unlabelled', '<via_20>.?unlabelled', '<via_26>.?unlabelled', '<via_8>.?unlabelled', 'digital.?VSS', 'pad_wire_tx.?DNV0.SUB|DNV1.SUB', 'pad_wire_tx.?DPV0.SUB|DPV1.SUB'], 'untruncated': True, 'pieces_members': []}
+macro supply OK
+PAD SUPPLY OK
+check_conn wired: PASS {'macro': 0, 'pad': 0, 'single': 0, 'lvs': 0} {'routed_pins': 3453, 'unreachable_pins': 0, 'macro_outputs_without_consumer': 252, 'pad_core_pins_checked': 247, 'single_pin_port_nets': 36}
+DEVICE CHECK PASS
+LVS GATE PASS: 0 finding(s)
+WELL MERGE CHECK PASS: 0 cross-instance merged well(s); wells {'NWELL': 4266, 'DNWELL': 3}
+   (1160 s)

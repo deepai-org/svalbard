@@ -11,6 +11,8 @@ import klayout.db as db
 parser = argparse.ArgumentParser(description=__doc__)
 for key in ('baseline', 'candidate', 'candidate_gds', 'output'):
     parser.add_argument(key, type=Path)
+parser.add_argument('--rule-reference', type=Path,
+                    help='global-route DEF from the same rule setup for validating imported NDR declarations')
 args = parser.parse_args()
 args.output.mkdir(exist_ok=False)
 assembly = Path(__file__).resolve().parents[3] / 'projects/programmable_transceiver_platform/integration/assembly'
@@ -143,7 +145,7 @@ def rules(header):
     return {m[1]:m[0].strip() for m in re.finditer(r'(?m)^\s*- (\S+)\s+[^;]*;', section)}
 available = rules(after[0])
 signed_rules = rules(before[0])
-current_rules = rules(sections(args.candidate/'route/groute.def')[0])
+current_rules = rules(sections(args.rule_reference or args.candidate/'route/groute.def')[0])
 importable = {name:entry for name,entry in current_rules.items()
               if name in signed_rules and entry.split() == signed_rules[name].split()}
 added_rules = set()

@@ -82,7 +82,9 @@ assert digest(args.baseline/'place.json')==digest(args.candidate/'place.json')
 for path in (args.candidate/'lef').glob('*.lef'):
     assert digest(path)==digest(args.baseline/'lef'/path.name)
 frozen=json.loads(Path('/delta/frozen.json').read_text())
-assert len(frozen)==788 and all(x['same_terminals'] and x['same_ndr'] and x['status']==['FIXED'] and all(x[k]==0 for k in ['lost_segments','added_segments','lost_vias','added_vias']) for x in frozen.values())
+expected_frozen=set(json.loads((args.baseline/'fixed_names.json').read_text()))
+assert expected_frozen and set(frozen)==expected_frozen
+assert all(x['same_terminals'] and x['same_ndr'] and x['status']==['FIXED'] and all(x[k]==0 for k in ['lost_segments','added_segments','lost_vias','added_vias']) for x in frozen.values())
 # Equal rule tables, via definitions, and instance transforms are prerequisites
 # for treating the existing fixed geometry as unchanged.
 baseline_text=(args.baseline/'design.def').read_text()

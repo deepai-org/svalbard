@@ -27,3 +27,7 @@ Repeating the four C-only cases with a 2 ps maximum step preserved the v9 diverg
 The 12 ns probe/new trace adds the main NMOS gate taps for P0, N0 through P3, N3. Over 7–12 ns all four absolute pair differences remain below 1.18 mV. Pair common modes alternate around 0.35 and 1.98 V. In probe-early/new-add the approximate extra clamp produced up to 122 mV of pair imbalance but no CKP0 edge through 12 ns. The added device uses nearby taps without restored parasitics. This is a diagnostic substitution only.
 
 In rc-sensitivity/reenable, forcing VENR low at 10.1 ns and high at 15.1 ns produced 13 PH0 and 13 CKP0 rises over 20–45 ns. The last CKP0 rise was at 43.60 ns. This establishes sensitivity to the enable waveform. Lock and host control of that waveform remain unverified.
+
+The R+C single-enable failure reproduced with a 2 ps maximum step (refine/new-rc) and independently with the original v6 1.1370 V precharge at 4 ps (rc-sensitivity/v6-bias). Both show only 4.72 mV PH0 swing after 20 ns and zero CKP0 rising edges through 45 ns.
+
+Both routed DEFs connect digital c_pll_cdr_en to pll_cdr.EN and core_bias.EN_pll_ring_rx. In rtl/pt_ctl_decode.sv the ring enable is gated by vreg_rx_ok and cdr_on. cdr_on also drives c_cdr_en. The re-enable diagnostic holds the CDR enable and ring bias current fixed. Repeating its pulse through software has not been demonstrated.

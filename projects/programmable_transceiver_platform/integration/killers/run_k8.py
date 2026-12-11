@@ -201,27 +201,16 @@ def scan_spice_bulks(chip: str, run_dir: Path, seed_spice: bool = False):
 
     # Parse top-level chip.conn to know which supply domain each instance uses
     conn_p = ROOT / f'integration/chips/{chip}/chip.conn'
-    inst_supplies = {}
-    cur_inst, cur_master = None, None
-    for ln in conn_p.read_text().splitlines():
-        s = ln.split('#')[0].strip()
-        if not s:
-            continue
-        if s.startswith('inst '):
-            ps = s.split()
-            cur_inst, cur_master = ps[1], ps[2]
-            inst_supplies[cur_inst] = {'master': cur_master, 'pins': {}}
-        elif cur_inst and '~' in s:
-            for tok in s.split():
-                if '~' in tok:
-                    p, n = tok.split('~', 1)
-                    inst_supplies[cur_inst]['pins'][p] = n
+    sys.path.insert(0, str(ROOT / 'integration/chips'))
+    import check_top
+    instances, _, _, errors = check_top.parse(check_top.read_conn(str(conn_p)))
+    if errors:
+        raise ValueError(f'Invalid chip connectivity: {errors}')
 
-    # Collect unique masters used on this chip
     used_masters = {}
-    for inst, info in inst_supplies.items():
-        m = info['master']
-        used_masters.setdefault(m, []).append((inst, info['pins']))
+    for name, instance in instances.items():
+        pins = {pin: net for pin, (_, net) in instance['pins'].items()}
+        used_masters.setdefault(instance['master'], []).append((name, pins))
 
     blocks_scanned = 0
     mos_scanned = 0
@@ -235,6 +224,10 @@ def scan_spice_bulks(chip: str, run_dir: Path, seed_spice: bool = False):
             continue
         blocks_scanned += 1
         txt = sp.read_text(errors='replace')
+        if seed_spice and m == 'pad_refpad':
+            # Exercise the parser and domain check without modifying the shipped pad.
+            txt += ('\n.subckt K8_SEED PAD_P VINT DVDD\n'
+                    'M_SEED PAD_P VINT VINT DVDD pfet_06v0\n.ends K8_SEED\n')
         # Join continuation lines
         lines = []
         for raw in txt.splitlines():
@@ -250,7 +243,7 @@ def scan_spice_bulks(chip: str, run_dir: Path, seed_spice: bool = False):
                 if pk.upper() in ('VDD', 'VDD_WIRE_SW', 'VISL', 'VDD_LO', 'VOUT_TX', 'VOUT_CDR'):
                     all_vdd_nets.add(pn)
         is_switched_only = bool(all_vdd_nets) and all(n.startswith(('RAIL_', 'VREG_', 'VDD_LO')) for n in all_vdd_nets) and (m not in DUAL_DOMAIN_MASTERS)
-        is_5v_pad = m in ('pad_wirepad', 'pad_rf_tx', 'pad_rf_rx', 'pad_wire_tx', 'pad_hs_rx', 'pad_ref', 'pad_aux_clk', 'atb_pad')
+        is_5v_pad = m.startswith('pad_') or m in ('pad_wirepad', 'pad_rf_tx', 'pad_rf_rx', 'pad_wire_tx', 'pad_hs_rx', 'pad_ref', 'pad_aux_clk', 'atb_pad')
 
         # Track node degree to detect 1-terminal floating bulks within the subcircuit
         subckt_mos = []
@@ -300,17 +293,13 @@ def scan_spice_bulks(chip: str, run_dir: Path, seed_spice: bool = False):
                         if '=' not in tk:
                             node_refs[tk.lower()] = node_refs.get(tk.lower(), 0) + 1
 
-    # Seeded SPICE defect control
-    if seed_spice:
-        findings.append({'kind': 'wrong_domain_5v_pmos_bulk', 'master': 'pad_wirepad', 'subckt': 'SEED', 'dev': 'M_SEED', 'model': 'pfet_06v0', 'd': 'PAD_P', 's': 'VINT', 'bulk': 'VDD'})
-
     return {'blocks_scanned': blocks_scanned, 'mos_scanned': mos_scanned, 'findings': findings}
 
 
 def run_klayout_k8(run_dir: Path, seed_mode: str = 'none'):
     uid_gid = f'{os.getuid()}:{os.getgid()}'
     res = subprocess.run(
-        ['docker', 'run', '--rm', '--network', 'none', '--cpus', '2', '-e', 'OMP_NUM_THREADS=1',
+        ['docker', 'run', '--rm', '--network', 'none', '--cpus', '1', '--memory', '12g', '--memory-swap', '12g', '-e', 'OMP_NUM_THREADS=1',
          '--user', uid_gid, '-v', f'{run_dir.resolve()}:/run:ro',
          '--entrypoint', 'python3', ANALOG_IMAGE, '-c', KL_SCAN_CODE, '/run/chip/pt_chip_top.gds', seed_mode],
         capture_output=True, text=True, timeout=600,

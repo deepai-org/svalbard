@@ -1,0 +1,7 @@
+# Wired first-light geometry and fill
+
+Run `python3 verify.py` to check the saved reports against the reviewed v9 source hashes. The container scripts use the original shared host paths. Run the geometry scripts from `rf813-ground-link/wired-review/stream` and the dummy trace from `rf813-ground-link/killers/k10/origin` in the staging directory.
+
+The ten first-light instances matched the assembly references in the unfilled and private filled streams. The comparison checked each instance transform and the recursive polygon XOR on each populated layer. The CDR and phase-trim references come from scratch/timing/handoff as recorded in integration/chips/gds_sources.txt. Using the old CDR file from the v6 simulation instead gave 202.767775 µm² of difference on LVPWELL 204/0 alone, in both streams. That earlier file supplied the CDR simulation parasitics. Geometry agreement on the other layers does not prove the well change has zero electrical effect.
+
+K10 found zero dummy contacts to drawn conductors, zero contacts to bond openings and zero fill-generated dummy polygons in keepouts. The separate count of 1,326 existing block polygons came entirely from pt_wiredtx8_dcomp on COMP 22/4 inside the wiredtx box. The trace compared sorted records of layer, cell name, transformed polygon coordinates and multiplicity using the same 53 v9 boxes. The raw v9, filled v9 and signed v8 records were byte-identical.

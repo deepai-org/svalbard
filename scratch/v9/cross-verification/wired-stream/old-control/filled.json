@@ -1,0 +1,98 @@
+{
+  "stream": "67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8",
+  "manifest": "39e46ed7b81f0bf063ff2122bab75b99366f0f263972a754b8343515de8ba636",
+  "instances": {
+    "wiredtx": {
+      "source": "/coord/wired_tx/generated/fast/pt_wiredtx8.gds",
+      "sha256": "d5005e37eccebf9c1dd63b927ab1154f8076f0bcf962d71149aeb71c5a361482",
+      "reference": "pt_wiredtx8",
+      "streamed": "pt_wiredtx8",
+      "transform": "r0 1913950,2209000",
+      "layers": 28,
+      "deltas": {}
+    },
+    "pll_tx": {
+      "source": "/coord/timing/generated/pll_ring_core.gds",
+      "sha256": "ee3b1488853aaac3187c99456d8d22addb99b23d4526510314538e84e7eac06a",
+      "reference": "pt_pll_ring_core",
+      "streamed": "pt_pll_ring_core",
+      "transform": "r0 1948500,1813000",
+      "layers": 24,
+      "deltas": {}
+    },
+    "pll_cdr": {
+      "source": "/coord/timing/generated/pll_ring.gds",
+      "sha256": "c5bf0dfa87463c34e5da4924db0aa7f377181dea0e86e42cdede76e825dc94ec",
+      "reference": "pt_pll_ring",
+      "streamed": "pt_pll_ring",
+      "transform": "r270 1188980,808850",
+      "layers": 26,
+      "deltas": {}
+    },
+    "pad_wire_tx": {
+      "source": "/coord/pads/generated/stress-safe-families/wired-transmit/combined.gds",
+      "sha256": "2fb2bc554d4d7c7c0e715c8681952ded607b59ba824d83e2add7da33d2a7528a",
+      "reference": "pad_txpad",
+      "streamed": "pad_txpad",
+      "transform": "r90 3906000,2629000",
+      "layers": 26,
+      "deltas": {}
+    },
+    "pad_hs_rx": {
+      "source": "/coord/pads/generated/stress-safe-families/wired-receive-hs/pad_hspad.gds",
+      "sha256": "5aeefe39758b34fdf5c4a65106fe59af8ee56cd6394d658bdb1e585cd42f55d7",
+      "reference": "pad_hspad",
+      "streamed": "pad_hspad",
+      "transform": "r90 3906000,941000",
+      "layers": 30,
+      "deltas": {}
+    },
+    "ctle": {
+      "source": "/coord/wired_rx/generated/ctle.gds",
+      "sha256": "8bddf16d205a75d182e9c9bc978a33ad794910b5424c5ec7a1b9d6bd9deaea2a",
+      "reference": "pt_ctle",
+      "streamed": "pt_ctle",
+      "transform": "r90 2949980,734650",
+      "layers": 22,
+      "deltas": {}
+    },
+    "slicer": {
+      "source": "/coord/wired_rx/generated/slicer.gds",
+      "sha256": "6119d79091ae47962ebe8a23fc3f3113ebbc21c8fb049303e4cd2b988c65f1e8",
+      "reference": "pt_slicer",
+      "streamed": "pt_slicer",
+      "transform": "r0 2129500,640000",
+      "layers": 20,
+      "deltas": {}
+    },
+    "rxselect": {
+      "source": "/coord/wired_rx/generated/rxselect.gds",
+      "sha256": "199aaedbc78dd85627daa41c459a7b5a5fe4502348a108360fa08673218d1f84",
+      "reference": "pt_rxselect",
+      "streamed": "pt_rxselect",
+      "transform": "r0 793220,3807620",
+      "layers": 17,
+      "deltas": {}
+    },
+    "cdr": {
+      "source": "/base/wired_rx/generated/cdr.gds",
+      "sha256": "2f03773bd7bbbdd91ea92346c4be6b16aa8eda33395c860fe3855b4db5cde1d9",
+      "reference": "pt_cdr",
+      "streamed": "pt_cdr",
+      "transform": "r0 789220,597620",
+      "layers": 21,
+      "deltas": {
+        "204/0": 202767775
+      }
+    },
+    "ptrim": {
+      "source": "/base/wired_rx/generated/ptrim.gds",
+      "sha256": "6a758708225d748908fc0f41838a8300a1f29801627707ba34d61c38756c8d45",
+      "reference": "pt_ptrim",
+      "streamed": "pt_ptrim",
+      "transform": "r0 1871300,640500",
+      "layers": 20,
+      "deltas": {}
+    }
+  }
+}

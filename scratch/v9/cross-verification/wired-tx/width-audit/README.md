@@ -1,0 +1,7 @@
+# Wired TX and HSRX resistance sensitivity
+
+OpenROAD 26Q3-850-gc74892e7b retained all three M3 width rules and assignments in DEF readback. Three isolated 100 µm lines at 280, 560 and 1120 nm yielded 51.7623, 51.9069 and 52.1959 Ω max and 22.6268, 22.6900 and 22.8163 Ω min. The route gate's nominal 0.09 Ω/square gives 32.14, 16.07 and 8.04 Ω. Compare trends only. The sheet estimate omits end effects and has no corner calibration.
+
+The native six-a DEF reproduced the six K4 two-terminal results exactly. Changing only the five SIGW widths to minimum shifted extracted R by less than 0.65% for each of six nets in both corners. Sheet estimates increased by factors of 2.925 to 3.722. These extractions do not establish the physical benefit of wider routes. Keep the simulated eye miss and absolute route misses open. A width-scaled simulation can test sensitivity only.
+
+Run python3 check.py here for the retained readback, SPEFs and summary. For fresh straight controls run python3 straight.py, bash straight.sh, copy straight/route/routed.def to readback/route/routed.def after creating that directory, then bash readback.sh. Scripts use the original host paths and image recorded in replay. For full layout replay in a clean copy run bash replay/prepare.sh then bash separate/run.sh. Run measure.py inside separate with the original K4 SPEFs at the relative reference path in that script. The intermediate edited layout exited 139 in both corners. A separate double-width diagnostic also crashed. Neither contributes a resistance result. All experiments use copies.

@@ -1,0 +1,53 @@
+{
+  "stage": "bounding-box screening only; pin rerouting and metal-level clearances require regenerated placement",
+  "affected_frozen_terminal_nets": [
+    "LO_IN",
+    "LO_IP",
+    "LO_QN",
+    "LO_QP",
+    "RAIL_rf_rx"
+  ],
+  "cases": [
+    {
+      "west_shift_um": 12,
+      "east_gap_um": 14.03,
+      "west_gap_um": 37.76,
+      "fixed_wires_in_new_footprint": [
+        "RAIL_rf_rx"
+      ]
+    },
+    {
+      "west_shift_um": 24,
+      "east_gap_um": 26.03,
+      "west_gap_um": 25.76,
+      "fixed_wires_in_new_footprint": [
+        "RAIL_rf_rx",
+        "c_bbfilter_i_cut[5]"
+      ]
+    },
+    {
+      "west_shift_um": 36,
+      "east_gap_um": 38.03,
+      "west_gap_um": 13.76,
+      "fixed_wires_in_new_footprint": [
+        "RAIL_rf_rx",
+        "c_bbfilter_i_cut[5]"
+      ]
+    },
+    {
+      "west_shift_um": 44,
+      "east_gap_um": 46.03,
+      "west_gap_um": 5.76,
+      "fixed_wires_in_new_footprint": [
+        "RAIL_rf_rx",
+        "c_bbfilter_i_cut[5]"
+      ]
+    }
+  ],
+  "nearest_other_frozen_wire_west": {
+    "edge_distance_um": 14.82,
+    "mixer": "rxmix_i",
+    "net": "c_bbfilter_i_cut[5]",
+    "layer": "Metal2"
+  }
+}

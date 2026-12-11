@@ -1,0 +1,134 @@
+{
+  "scope": "2.44 GHz carrier diagnostic only. Each stage normalized to 30 mV after zero-drive subtraction.",
+  "candidate_solver": "gear",
+  "traces": {
+    "0": {
+      "rows": 16004,
+      "start": 0.0,
+      "end": 1.6e-08,
+      "source": "5c6c170e3b4aa925e5fde512ea3c077dd9f402646090360edcd5d2ec6415e899",
+      "deck": "316abd771981bbe739837f69089bd7bd017a9a2ceabd7c3c13e93c4a817efd34",
+      "wave": "6d747baeef90dcb48971ebf50183d66f6cb73a4b087cf30822a99afa385cf5b5"
+    },
+    "0.03": {
+      "rows": 16004,
+      "start": 0.0,
+      "end": 1.6e-08,
+      "source": "23ea23e1be89f8bd96dd2fccb796980e28704af5099e4113096e0a111c0e5bf6",
+      "deck": "4e1892e32897eb62c5700d2f1f4d2f8d11a969dfdce5f0af33fc204130e1bbbd",
+      "wave": "320a6379a1ca5a7bccd61f5fc053979919bd5749926ee7349b58d4516f9f7f86"
+    },
+    "0.4": {
+      "rows": 16004,
+      "start": 0.0,
+      "end": 1.6e-08,
+      "source": "ced0e149fc6a63457b34386ade8b2b53a92147d3fa54968ade427573caa84cef",
+      "deck": "fa1c776c052bdc57563225a23b2d0c395c48f175e456295e2b3ca89943ac08b5",
+      "wave": "ff8f5aafa8004fb495dd904fd4e3e4829475e6434c85cb6f0df83dcc12d15669"
+    },
+    "0.7": {
+      "rows": 16004,
+      "start": 0.0,
+      "end": 1.6e-08,
+      "source": "8f59c5ecd654f1180dbf8f200b4e632c9783ba39352c8a97d2f903628df8b277",
+      "deck": "26745b9da34ac6b3e7b4135e5082a7c0b8425df33f47d59825e6fa75296aa27a",
+      "wave": "04ee048c033efec99a33cde13bafa6d5c718ef7fda9c5b5017e5c715e64e1d9e"
+    }
+  },
+  "v8_sha256": "85bcf17e2f47850483966cacea16559e833fe7dfab4b2d2731423b0aaca1217d",
+  "analyzer_sha256": "0e32ed49f03cfc00d957f68291284eb4a29e122b09a2fa743dc51d64441a0df0",
+  "routed_inputs": {
+    "tx-route-loads.json": "73bce21bd16a39dd9406b928d44721f54fa2d18c629d3e6e80e6c89e4051c753",
+    "top_max.spef": "2ffcea14385fd135ea329f80c7a0b64c84f998d582bebb7b5917e401968befa5"
+  },
+  "levels": {
+    "0.4": {
+      "v8": {
+        "stages": {
+          "mixer_output": {
+            "gain_change_dB": -0.18753629099361083,
+            "phase_change_deg": -0.6280042814581286
+          },
+          "summer_output": {
+            "gain_change_dB": 0.015606675108665813,
+            "phase_change_deg": -0.011801863344870458
+          },
+          "driver_input": {
+            "gain_change_dB": 0.008771038740289653,
+            "phase_change_deg": 0.13101635789659755
+          },
+          "loaded_output": {
+            "gain_change_dB": 0.5342876478477495,
+            "phase_change_deg": -0.9512035010550203
+          }
+        },
+        "chain_gain_change_dB": 0.37112907070309414
+      },
+      "v9": {
+        "stages": {
+          "mixer_output": {
+            "gain_change_dB": -0.051292615715142056,
+            "phase_change_deg": -0.19403965552782215
+          },
+          "summer_output": {
+            "gain_change_dB": 0.001653285295726681,
+            "phase_change_deg": -0.06539409535108609
+          },
+          "driver_input": {
+            "gain_change_dB": 0.01175426598689921,
+            "phase_change_deg": 0.12992014551017286
+          },
+          "loaded_output": {
+            "gain_change_dB": 2.1497491716944332,
+            "phase_change_deg": -2.6143246381448613
+          }
+        },
+        "chain_gain_change_dB": 2.111864107261917
+      }
+    },
+    "0.7": {
+      "v8": {
+        "stages": {
+          "mixer_output": {
+            "gain_change_dB": -0.7821489576556335,
+            "phase_change_deg": -2.21345217571782
+          },
+          "summer_output": {
+            "gain_change_dB": 0.0319518714652899,
+            "phase_change_deg": -0.05705301651920871
+          },
+          "driver_input": {
+            "gain_change_dB": 0.021840009408072937,
+            "phase_change_deg": 0.22433863546586694
+          },
+          "loaded_output": {
+            "gain_change_dB": -0.044158600800106876,
+            "phase_change_deg": -1.4058711363997707
+          }
+        },
+        "chain_gain_change_dB": -0.7725156775823776
+      },
+      "v9": {
+        "stages": {
+          "mixer_output": {
+            "gain_change_dB": -0.17946337361074566,
+            "phase_change_deg": -0.8495104428619787
+          },
+          "summer_output": {
+            "gain_change_dB": 0.00440151196357464,
+            "phase_change_deg": -0.13818194512409004
+          },
+          "driver_input": {
+            "gain_change_dB": 0.02538059569393934,
+            "phase_change_deg": 0.2407733401734543
+          },
+          "loaded_output": {
+            "gain_change_dB": 2.512161018014617,
+            "phase_change_deg": -3.4290112235910617
+          }
+        },
+        "chain_gain_change_dB": 2.3624797520613856
+      }
+    }
+  }
+}

@@ -15,7 +15,23 @@ parser.add_argument('--rule-reference', type=Path,
                     help='global-route DEF from the same rule setup for validating imported NDR declarations')
 parser.add_argument('--layer-aware', action='store_true',
                     help='Check routes against each changed instance on its actual conductor layers')
+parser.add_argument('--donor-drc', type=Path,
+                    help='Exclude donor nets named in the final detailed-route marker report')
 args = parser.parse_args()
+marked = set()
+if args.donor_drc:
+    report = args.donor_drc.read_text()
+    markers = report.split('violation type:')
+    if markers[0].strip():
+        raise ValueError('Unexpected text before the first detailed-route marker')
+    for marker in markers[1:]:
+        sources = re.search(r'(?m)^\s*srcs: (.+)$', marker)
+        if sources is None:
+            raise ValueError('Detailed-route marker has no source record')
+        names = re.findall(r'\bnet:(\S+)', sources[1])
+        if not names:
+            raise ValueError('Detailed-route marker cannot be attributed to a net')
+        marked.update(names)
 args.output.mkdir(exist_ok=False)
 assembly = Path(__file__).resolve().parents[3] / 'projects/programmable_transceiver_platform/integration/assembly'
 sys.path.insert(0, str(assembly))
@@ -214,6 +230,8 @@ for name,body in new_text.items():
     old_name = by_signature.get(new_hooks[name]) if name in new_hooks else name
     if old_name not in old_nets or old_name not in model:
         reasons[name]='no equivalent baseline route';continue
+    if old_name in marked:
+        reasons[name]='donor DRC marker';continue
     old_net,new_net=old_nets[old_name],new_nets[name]
     if terminal_keys(old_net,old_comp,old_lef,old_name in old_hooks)!=terminal_keys(new_net,new_comp,new_lef,name in new_hooks):
         reasons[name]='changed terminals or pin metal';continue

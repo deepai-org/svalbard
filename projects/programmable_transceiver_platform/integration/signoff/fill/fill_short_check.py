@@ -10,7 +10,7 @@ On the filled GDS (project KLayout image, network off):
   3. with --boxes (keepout.py json, e.g. fill/analog_ko.json): dummy polygons overlapping a protected box (the
      --fill-assert count, recomputed here from the shapes, not taken from strip_fill's json) -> must be 0.
 --seed is the negative control: before checking, one Metal1 dummy square abutting a drawn Metal1 shape, one Metal3
-dummy inside a bond opening and (with --boxes) one Metal2 dummy in the first protected box are inserted; the check must
+dummy inside a bond opening and (with --boxes) one Metal2 dummy in a protected box are inserted; the check must
 then FAIL with exactly those 1/1/1 extra counts. Exit 0 = PASS, 1 = FAIL, 2 = usage/tool error.
 """
 import json, os, subprocess, sys
@@ -36,12 +36,32 @@ def check(gds, boxes, seed):
         top.shapes(li(34, DUMMY_DT)).insert(db.Box(b.right, b.bottom, b.right + um(1), b.bottom + um(1)))
         seeded['Metal1'] = 1
         pad = reg(*PAD)
+        keep = [db.Box(um(b[2]), um(b[3]), um(b[4]), um(b[5])) for b in (boxes or [])]
+
+        def isolated(layer, regions, forbidden):
+            # A pad centre can contain routed Metal3. Require one independent fault
+            # per seed, without altering any of the measurement regions.
+            for region in regions:
+                bounds = region.bbox()
+                drawn = db.Region(top.begin_shapes_rec_touching(li(layer, 0), bounds))
+                safe = (region - forbidden - drawn).sized(-um(0.51))
+                for poly in safe.each():
+                    centre = poly.bbox().center()
+                    x, y = centre.x - um(0.5), centre.y - um(0.5)
+                    square = db.Box(x, y, x + um(1), y + um(1))
+                    if not (db.Region(square) - region).is_empty():
+                        continue
+                    if db.Region(square).interacting(forbidden + drawn).is_empty():
+                        top.shapes(li(layer, DUMMY_DT)).insert(square)
+                        return
+            raise ValueError(f'No isolated fault site on layer {layer}')
+
         if not pad.is_empty():
-            c = next(iter(pad.each())).bbox().center()
-            top.shapes(li(42, DUMMY_DT)).insert(db.Box(c.x, c.y, c.x + um(1), c.y + um(1))); seeded['pad'] = 1
+            isolated(42, (db.Region(p) for p in pad.each()), db.Region(keep))
+            seeded['pad'] = 1
         if boxes:
-            bx = boxes[0]; x, y = um((bx[2] + bx[4]) / 2), um((bx[3] + bx[5]) / 2)
-            top.shapes(li(36, DUMMY_DT)).insert(db.Box(x, y, x + um(1), y + um(1))); seeded['boxes'] = 1
+            isolated(36, (db.Region(b) for b in keep), pad)
+            seeded['boxes'] = 1
     res = {'gds': gds, 'seeded': seeded, 'touch': {}, 'dummies': {}}
     pad = reg(*PAD).merged()
     alldum = db.Region(); alldum.merged_semantics = False

@@ -30,6 +30,7 @@ files=(fixed_names.json final-stream-check/inputs.sha256 filled-stream-check/inp
        "$rcx_dir/packet/packet-inputs.sha256" "$rcx_dir/packet/results.sha256"
        "$rcx_dir/tx-route-loads.json" "$rcx_dir/rx/metrics.json" "$rcx_dir/packet/"*.json
        "$rcx_dir/driven-lo/metrics.json" "$rcx_dir/rx-loads.json")
+if test -e filled-lo-extraction.json; then files+=(filled-lo-extraction.json); fi
 if test -e "$rcx_dir/rx-baseband-loads.json"; then
     files+=("$rcx_dir/rx-baseband-loads.json" "$rcx_dir/rx-baseband.spice" "$rcx_dir/rx-baseband-coupled.spice")
 fi

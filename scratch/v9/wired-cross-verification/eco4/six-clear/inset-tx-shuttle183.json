@@ -1,0 +1,19 @@
+{
+  "before": 1145,
+  "after": 1145,
+  "added": 0,
+  "removed": 0,
+  "added_by_rule": {},
+  "removed_by_rule": {},
+  "added_markers": [],
+  "removed_markers": [],
+  "inputs": [
+    "774c71adec182fe6afda6dd9a9100ce5ba8bf6dd22837e555242f97ed28e61f5  before.gds",
+    "8026c6e79c6e5ed0f2e30717355ca7b4753f594c9a88aa4bae6b9a882863806b  after.gds",
+    "a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1  /home/ubuntu/svalbard/scratch/integration/signoff-run/pc183/pdk/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc"
+  ],
+  "runs": {
+    "before": "gds=before.gds sha256=774c71adec182fe6afda6dd9a9100ce5ba8bf6dd22837e555242f97ed28e61f5 decks=all,-antenna,-density,-cup deck=live workers=1 exit=0 seconds=9",
+    "after": "gds=after.gds sha256=8026c6e79c6e5ed0f2e30717355ca7b4753f594c9a88aa4bae6b9a882863806b decks=all,-antenna,-density,-cup deck=live workers=1 exit=0 seconds=8"
+  }
+}

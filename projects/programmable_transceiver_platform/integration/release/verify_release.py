@@ -669,6 +669,11 @@ def verify_bundle(rel_dir: Path, *, baseline_dir: Path = None, spec_dir: Path = 
         for key in (f'chip {chip_dir}', 'tree ', 'run ', 'precheck ', 'date '):
             if key not in stxt:
                 errs.append(f'source.txt missing field {key!r}')
+        if ver == 'v9':
+            precheck = next((line for line in stxt.splitlines() if line.startswith('precheck ')), '')
+            if not (re.search(r'\bgf180mcu-precheck 1\.8\.3\b', precheck) and
+                    re.search(r'\bPDK_COMMIT \?= 18519922fbe66f4bb44388c662ab9bb1daa19f53\b', precheck)):
+                errs.append('v9 requires precheck 1.8.3 with shuttle PDK 18519922 in source.txt')
     if not cmd_f.is_file() or not cmd_f.read_text().strip():
         errs.append('missing or empty command.txt')
 

@@ -31,3 +31,5 @@ In rc-sensitivity/reenable, forcing VENR low at 10.1 ns and high at 15.1 ns prod
 The R+C single-enable failure reproduced with a 2 ps maximum step (refine/new-rc) and independently with the original v6 1.1370 V precharge at 4 ps (rc-sensitivity/v6-bias). Both show only 4.72 mV PH0 swing after 20 ns and zero CKP0 rising edges through 45 ns.
 
 Both routed DEFs connect digital c_pll_cdr_en to pll_cdr.EN and core_bias.EN_pll_ring_rx. In rtl/pt_ctl_decode.sv the ring enable is gated by vreg_rx_ok and cdr_on. cdr_on also drives c_cdr_en. The re-enable diagnostic holds the CDR enable and ring bias current fixed. Repeating its pulse through software has not been demonstrated.
+
+The fresh signed-v8 geometry extraction (3c54f696) aborted at 7.25268 ns with a timestep error at diode D4 in the 4 ps Gear run. The partial trace under aborted/old-rc cannot determine startup. The simulator returned rc=1 even though its enclosing Docker shell exited successfully. retry_solver.py uses the two hash-checked decks for matched 2 ps tests and requires a monotonic trace through 45 ns.

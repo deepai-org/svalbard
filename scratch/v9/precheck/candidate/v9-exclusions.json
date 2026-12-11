@@ -1,0 +1,254 @@
+[
+  {
+    "gds": "/home/ubuntu/svalbard/scratch/release/.wired-d49c58a4/pt_wired/v9/pt_chip_top.gds",
+    "sha256": "67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8",
+    "reachable_library_cells": {
+      "gf180mcu_as_sc_mcu7t3v3__buff_12": "gf180mcu_as_sc_mcu7t3v3__buff_12",
+      "gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "gf180mcu_as_sc_mcu7t3v3__inv_4": "gf180mcu_as_sc_mcu7t3v3__inv_4",
+      "gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__buff_2": "gf180mcu_as_sc_mcu7t3v3__buff_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__fill_2": "gf180mcu_as_sc_mcu7t3v3__fill_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__inv_2": "gf180mcu_as_sc_mcu7t3v3__inv_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__nand2_2": "gf180mcu_as_sc_mcu7t3v3__nand2_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__nor2_2": "gf180mcu_as_sc_mcu7t3v3__nor2_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__tap_2$1": "gf180mcu_as_sc_mcu7t3v3__tap_2"
+    },
+    "exclusions": {
+      "synth_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "drc_exclude.cells": {
+        "used_excluded": [],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "pnr_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "added_patterns": [
+          "gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfn_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfp_2",
+          "gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2",
+          "gf180mcu_as_sc_mcu7t3v3__hcf_7"
+        ]
+      }
+    },
+    "direct_parent_instances": {
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2": {
+        "pt_core_bias_wired__bias_generator_ben1um": 3,
+        "pt_core_bias_wired__bias_generator_ben250nm": 2,
+        "pt_core_bias_wired__bias_generator_fe": 6,
+        "pt_core_bias_wired__bias_generator_be0p": 5
+      },
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1": {
+        "pt_core_bias_wired__bandgap_unbuffered": 17
+      }
+    }
+  },
+  {
+    "gds": "/tmp/v9b-route-staging/rf813-ground-link/release-stream/fill/analog_filled.gds",
+    "sha256": "124fe0f8e77a49709e59de1eff647f81aea4a86588b6289989bf4b1dd91efc91",
+    "reachable_library_cells": {
+      "gf180mcu_as_sc_mcu7t3v3__buff_12": "gf180mcu_as_sc_mcu7t3v3__buff_12",
+      "gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "gf180mcu_as_sc_mcu7t3v3__inv_4": "gf180mcu_as_sc_mcu7t3v3__inv_4",
+      "gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__buff_2": "gf180mcu_as_sc_mcu7t3v3__buff_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__fill_2": "gf180mcu_as_sc_mcu7t3v3__fill_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__inv_2": "gf180mcu_as_sc_mcu7t3v3__inv_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__nand2_2": "gf180mcu_as_sc_mcu7t3v3__nand2_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__nor2_2": "gf180mcu_as_sc_mcu7t3v3__nor2_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__tap_2$1": "gf180mcu_as_sc_mcu7t3v3__tap_2"
+    },
+    "exclusions": {
+      "synth_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "drc_exclude.cells": {
+        "used_excluded": [],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "pnr_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "added_patterns": [
+          "gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfn_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfp_2",
+          "gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2",
+          "gf180mcu_as_sc_mcu7t3v3__hcf_7"
+        ]
+      }
+    },
+    "direct_parent_instances": {
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1": {
+        "pt_core_bias_rf__bandgap_unbuffered": 17
+      },
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2": {
+        "pt_core_bias_rf__bias_generator_be0p": 5,
+        "pt_core_bias_rf__bias_generator_fe": 6,
+        "pt_core_bias_rf__bias_generator_ben250nm": 2,
+        "pt_core_bias_rf__bias_generator_ben1um": 3
+      }
+    }
+  },
+  {
+    "gds": "/home/ubuntu/svalbard-coord/scratch/integration/v9-wired-six-a/chip/pt_chip_top.gds",
+    "sha256": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a",
+    "reachable_library_cells": {
+      "gf180mcu_as_sc_mcu7t3v3__buff_12": "gf180mcu_as_sc_mcu7t3v3__buff_12",
+      "gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "gf180mcu_as_sc_mcu7t3v3__inv_4": "gf180mcu_as_sc_mcu7t3v3__inv_4",
+      "gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__buff_2": "gf180mcu_as_sc_mcu7t3v3__buff_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__fill_2": "gf180mcu_as_sc_mcu7t3v3__fill_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__inv_2": "gf180mcu_as_sc_mcu7t3v3__inv_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__nand2_2": "gf180mcu_as_sc_mcu7t3v3__nand2_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__nor2_2": "gf180mcu_as_sc_mcu7t3v3__nor2_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__tap_2$1": "gf180mcu_as_sc_mcu7t3v3__tap_2"
+    },
+    "exclusions": {
+      "synth_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "drc_exclude.cells": {
+        "used_excluded": [],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "pnr_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "added_patterns": [
+          "gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfn_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfp_2",
+          "gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2",
+          "gf180mcu_as_sc_mcu7t3v3__hcf_7"
+        ]
+      }
+    },
+    "direct_parent_instances": {
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2$1": {
+        "pt_core_bias_wired__bandgap_unbuffered": 17
+      },
+      "pt_core_bias_wired__gf180mcu_as_sc_mcu7t3v3__diode_2": {
+        "pt_core_bias_wired__bias_generator_be0p": 5,
+        "pt_core_bias_wired__bias_generator_fe": 6,
+        "pt_core_bias_wired__bias_generator_ben250nm": 2,
+        "pt_core_bias_wired__bias_generator_ben1um": 3
+      }
+    }
+  },
+  {
+    "gds": "/tmp/v9b-route-staging/rf813-ground-link/chip/pt_chip_top.gds",
+    "sha256": "d1209c1b235bb58faf70d2fc72c5bc9c6f5e6854c4b4290d5b2b97efca58cf74",
+    "reachable_library_cells": {
+      "gf180mcu_as_sc_mcu7t3v3__buff_12": "gf180mcu_as_sc_mcu7t3v3__buff_12",
+      "gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "gf180mcu_as_sc_mcu7t3v3__inv_4": "gf180mcu_as_sc_mcu7t3v3__inv_4",
+      "gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__buff_2": "gf180mcu_as_sc_mcu7t3v3__buff_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1": "gf180mcu_as_sc_mcu7t3v3__diode_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__fill_2": "gf180mcu_as_sc_mcu7t3v3__fill_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__fillcap_4": "gf180mcu_as_sc_mcu7t3v3__fillcap_4",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__inv_2": "gf180mcu_as_sc_mcu7t3v3__inv_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__nand2_2": "gf180mcu_as_sc_mcu7t3v3__nand2_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__nor2_2": "gf180mcu_as_sc_mcu7t3v3__nor2_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__tap_2": "gf180mcu_as_sc_mcu7t3v3__tap_2",
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__tap_2$1": "gf180mcu_as_sc_mcu7t3v3__tap_2"
+    },
+    "exclusions": {
+      "synth_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "drc_exclude.cells": {
+        "used_excluded": [],
+        "newly_excluded_used": [],
+        "added_patterns": []
+      },
+      "pnr_exclude.cells": {
+        "used_excluded": [
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "newly_excluded_used": [
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1"
+        ],
+        "added_patterns": [
+          "gf180mcu_as_sc_mcu7t3v3__diode_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfn_2",
+          "gf180mcu_as_sc_mcu7t3v3__dlxfp_2",
+          "gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2",
+          "gf180mcu_as_sc_mcu7t3v3__hcf_7"
+        ]
+      }
+    },
+    "direct_parent_instances": {
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2": {
+        "pt_core_bias_rf__bias_generator_ben1um": 3,
+        "pt_core_bias_rf__bias_generator_ben250nm": 2,
+        "pt_core_bias_rf__bias_generator_fe": 6,
+        "pt_core_bias_rf__bias_generator_be0p": 5
+      },
+      "pt_core_bias_rf__gf180mcu_as_sc_mcu7t3v3__diode_2$1": {
+        "pt_core_bias_rf__bandgap_unbuffered": 17
+      }
+    }
+  }
+]

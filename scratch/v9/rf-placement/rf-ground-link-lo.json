@@ -1,0 +1,318 @@
+{
+  "inputs": {
+    "analog_filled.gds": "4db5a1066abf14d43597c917ac777bdaed846d84b6fc297e757f034cc285f1be",
+    "routed.def": "72f54d6c813be916962fce2852b678d55a0ffdb0f1c9c69b31986486aff0be69",
+    "strict.json": "07bd1e86ce00a3f403188ab81818310acd1a0f9586697971d2edfb04366d38f8",
+    "lo01.json": "90c38eaef63b3f05168ba8c7da7cc09da257426349b97f2ab7db5c3c6250c4a7",
+    "lo-clearance.json": "9d7949569e6c81fdc573430defb266a9b7ca4228514d2e57fbf8d5cad7c7fb60",
+    "filled-lo-extraction.json": "55018a8abb514f458c94bf47e459efdda0a5a6e81de4a84f3873b8a652d7670a",
+    "lengths.json": "91b51ecfd8dc07e29ec41740de39ef9ab6619b558842830a4d53778d1d142e95",
+    "top_min.spef": "f1c489615bfce6f0b3b233c991efa57df0ab1f225e5280402f1d4b3deb5b9742",
+    "top_max.spef": "2ffcea14385fd135ea329f80c7a0b64c84f998d582bebb7b5917e401968befa5"
+  },
+  "spiral_geometry": {
+    "gds_sha256": "4db5a1066abf14d43597c917ac777bdaed846d84b6fc297e757f034cc285f1be",
+    "pad_opening_y_um": {
+      "pad_rf_tx": [
+        4354.5,
+        4565.5
+      ],
+      "pad_rf_rx": [
+        1822.5,
+        2033.5
+      ]
+    },
+    "spirals": [
+      {
+        "x_um": 3100.4,
+        "y_um": 622.0,
+        "nearest_opening_dy_um": 1200.5
+      },
+      {
+        "x_um": 2560.0,
+        "y_um": 622.0,
+        "nearest_opening_dy_um": 1200.5
+      }
+    ],
+    "lo01_geometry_pass": true
+  },
+  "keepout": {
+    "gds_sha256": "4db5a1066abf14d43597c917ac777bdaed846d84b6fc297e757f034cc285f1be",
+    "keepout_area_um2": 129402.2115,
+    "minimum_um": 229.645,
+    "meets_200um": true,
+    "targets": {
+      "lna": {
+        "bounds_nm": "(985000,1720000;1454240,2014225)",
+        "nearest_keepout_nm": "(1700370,2112370;1739630,2131630)",
+        "clearance_um": 264.9762591724021
+      },
+      "lna_deg_n": {
+        "bounds_nm": "(1283000,2022000;1453000,2198000)",
+        "nearest_keepout_nm": "(1700370,2112370;1739630,2131630)",
+        "clearance_um": 247.37
+      },
+      "lna_deg_p": {
+        "bounds_nm": "(1283000,1536000;1453000,1712000)",
+        "nearest_keepout_nm": "(1840370,1684370;1879630,1703630)",
+        "clearance_um": 387.37
+      },
+      "lna_ind_n": {
+        "bounds_nm": "(985000,2022000;1275000,2318000)",
+        "nearest_keepout_nm": "(1700370,2112370;1739630,2131630)",
+        "clearance_um": 425.37
+      },
+      "lna_ind_p": {
+        "bounds_nm": "(985000,1416000;1275000,1712000)",
+        "nearest_keepout_nm": "(1840370,1684370;1879630,1703630)",
+        "clearance_um": 565.37
+      },
+      "pad_rf_rx": {
+        "bounds_nm": "(26000,1784945;938910,2095000)",
+        "nearest_keepout_nm": "(1700370,2112370;1739630,2131630)",
+        "clearance_um": 761.6580916001616
+      },
+      "pad_rf_tx": {
+        "bounds_nm": "(26000,4316945;938910,4627000)",
+        "nearest_keepout_nm": "(801280,4061000;808920,4087300)",
+        "clearance_um": 229.645
+      },
+      "qvco": {
+        "bounds_nm": "(2390000,452000;3270400,1125120)",
+        "nearest_keepout_nm": "(2372370,1576370;3019630,1595630)",
+        "clearance_um": 451.25
+      },
+      "qvco_spiral_0": {
+        "bounds_nm": "(2929400,477000;3245400,787000)",
+        "nearest_keepout_nm": "(2372370,1576370;3019630,1595630)",
+        "clearance_um": 789.37
+      },
+      "qvco_spiral_1": {
+        "bounds_nm": "(2415000,477000;2731000,787000)",
+        "nearest_keepout_nm": "(2372370,1576370;3019630,1595630)",
+        "clearance_um": 789.37
+      }
+    }
+  },
+  "extracted": {
+    "gds_sha256": "4db5a1066abf14d43597c917ac777bdaed846d84b6fc297e757f034cc285f1be",
+    "signal_vertices": {
+      "LO_IP": 129,
+      "LO_IN": 125,
+      "LO_QP": 129,
+      "LO_QN": 126
+    },
+    "grounded": [
+      "rx_pair/VSS_1",
+      "rx_pair/VSS_2",
+      "rx_pair/VSS_3",
+      "lo_txbuf/VSS_1",
+      "lo_txbuf/VSS_2",
+      "lo_txbuf/VSS_3"
+    ]
+  },
+  "paths": {
+    "rx_pair": {
+      "routes": {
+        "LO_IP": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_IP"
+            ],
+            [
+              "rxmix_i",
+              "lo_p"
+            ]
+          ],
+          "length_um": 1895.99,
+          "layer_um": {
+            "Metal3": 1537.49,
+            "Metal4": 55.5,
+            "Metal5": 303.0
+          },
+          "via_arrays": 6,
+          "two_cut_arrays": 0,
+          "modeled_path_ohm": 99.5943
+        },
+        "LO_IN": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_IN"
+            ],
+            [
+              "rxmix_i",
+              "lo_n"
+            ]
+          ],
+          "length_um": 1895.99,
+          "layer_um": {
+            "Metal3": 1374.83,
+            "Metal4": 6.75,
+            "Metal5": 514.41
+          },
+          "via_arrays": 6,
+          "two_cut_arrays": 0,
+          "modeled_path_ohm": 95.9493
+        },
+        "LO_QP": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_QP"
+            ],
+            [
+              "rxmix_q",
+              "lo_p"
+            ]
+          ],
+          "length_um": 1895.99,
+          "layer_um": {
+            "Metal3": 1840.49,
+            "Metal4": 55.5,
+            "Metal5": 0.0
+          },
+          "via_arrays": 2,
+          "two_cut_arrays": 0,
+          "modeled_path_ohm": 100.3184
+        },
+        "LO_QN": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_QN"
+            ],
+            [
+              "rxmix_q",
+              "lo_n"
+            ]
+          ],
+          "length_um": 1895.99,
+          "layer_um": {
+            "Metal3": 1694.26,
+            "Metal4": 74.75,
+            "Metal5": 126.98
+          },
+          "via_arrays": 6,
+          "two_cut_arrays": 0,
+          "modeled_path_ohm": 102.6291
+        }
+      },
+      "mismatch_um": {
+        "LO_IP/LO_IN": 0.0,
+        "LO_QP/LO_QN": 0.0,
+        "LO_IP/LO_QP": 0.0,
+        "LO_IN/LO_QN": 0.0
+      }
+    },
+    "lo_txbuf": {
+      "routes": {
+        "LO_IP": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_IP"
+            ],
+            [
+              "lo_txbuf",
+              "IP"
+            ]
+          ],
+          "length_um": 5123.95,
+          "layer_um": {
+            "Metal3": 3728.17,
+            "Metal4": 1391.33,
+            "Metal5": 4.45
+          },
+          "via_arrays": 6,
+          "two_cut_arrays": 0,
+          "modeled_path_ohm": 272.1585
+        },
+        "LO_IN": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_IN"
+            ],
+            [
+              "lo_txbuf",
+              "IN"
+            ]
+          ],
+          "length_um": 5123.95,
+          "layer_um": {
+            "Metal3": 3528.51,
+            "Metal4": 1325.79,
+            "Metal5": 269.65
+          },
+          "via_arrays": 6,
+          "two_cut_arrays": 1,
+          "modeled_path_ohm": 269.8774
+        },
+        "LO_QP": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_QP"
+            ],
+            [
+              "lo_txbuf",
+              "QP"
+            ]
+          ],
+          "length_um": 5123.95,
+          "layer_um": {
+            "Metal3": 3361.75,
+            "Metal4": 1432.56,
+            "Metal5": 329.64
+          },
+          "via_arrays": 8,
+          "two_cut_arrays": 1,
+          "modeled_path_ohm": 270.6736
+        },
+        "LO_QN": {
+          "terminals": [
+            [
+              "lo_ext",
+              "LO_QN"
+            ],
+            [
+              "lo_txbuf",
+              "QN"
+            ]
+          ],
+          "length_um": 5123.95,
+          "layer_um": {
+            "Metal3": 3471.75,
+            "Metal4": 1569.75,
+            "Metal5": 82.45
+          },
+          "via_arrays": 6,
+          "two_cut_arrays": 0,
+          "modeled_path_ohm": 271.1958
+        }
+      },
+      "mismatch_um": {
+        "LO_IP/LO_IN": 0.0,
+        "LO_QP/LO_QN": 0.0,
+        "LO_IP/LO_QP": 0.0,
+        "LO_IN/LO_QN": 0.0
+      }
+    }
+  },
+  "unfilled_openrcx_total_pF": {
+    "min": {
+      "LO_IN": 0.735903,
+      "LO_IP": 0.789952,
+      "LO_QN": 0.692419,
+      "LO_QP": 0.707419
+    },
+    "max": {
+      "LO_IN": 0.858716,
+      "LO_IP": 0.93103,
+      "LO_QN": 0.802572,
+      "LO_QP": 0.820946
+    }
+  }
+}

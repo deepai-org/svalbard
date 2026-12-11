@@ -1,7 +1,12 @@
+import argparse
 import json
 import klayout.db as db
+parser = argparse.ArgumentParser(description="Extract RF port connectivity from a streamed layout.")
+parser.add_argument('--gds', default='/run/preroute/pt_chip_top.gds')
+parser.add_argument('--output', default='/run/pre-pin-probes.json')
+args = parser.parse_args()
 layout=db.Layout()
-layout.read('/run/preroute/pt_chip_top.gds')
+layout.read(args.gds)
 top=layout.cell('pt_chip_top')
 ex=db.LayoutToNetlist(db.RecursiveShapeIterator(layout,top,[]))
 layers={}
@@ -35,4 +40,4 @@ for name,ports in json.load(open('/run/probe-pins.json')).items():
         by_port[pin]=hits
     common=set.intersection(*by_port.values())
     report[name]=dict(connected=len(common)==1,common=sorted(common),pins={k:sorted(v) for k,v in by_port.items()})
-with open('/run/pre-pin-probes.json','w') as f:json.dump(report,f,indent=2)
+with open(args.output,'w') as f:json.dump(report,f,indent=2)

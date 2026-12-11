@@ -14,11 +14,19 @@ FILES = ['place.log', 'place.json', 'route/route.log', 'route/routed.def', 'chec
         [f'fill/{KSET}_filled.src_sha256', 'signoff/cup/cup_audit.json', 'signoff/cup/negctl.json', 'drc/chip_filled_density_negctl/counts.json', 'drc/chip_filled_density_negctl/src_sha256']
 if os.path.isfile(SO + '/lvs/run_top_lvs_bb.sh') and os.path.isfile(SRC + '/signoff/lvs_bb/summary.json'):
     FILES.append('signoff/lvs_bb/summary.json')
+ECO = os.path.isfile(SRC + '/route/eco.sha256')
+if ECO:
+    import eco_route
+    FILES.remove('route/route.log')
+    FILES.append('route/eco.sha256')
+    FILES.extend(f for f in eco_route.inputs() if f not in FILES and not f.endswith('.gds'))
 TMP = tempfile.mkdtemp(prefix='signoff_selftest_')
 def make(name):
     r = f'{TMP}/{name}'; os.makedirs(r + '/chip')
     os.symlink(SRC + '/chip/pt_chip_top.gds', r + '/chip/pt_chip_top.gds')
     os.makedirs(r + '/fill'); os.symlink(SRC + f'/fill/{KSET}_filled.gds', r + f'/fill/{KSET}_filled.gds')
+    if ECO:
+        os.symlink(SRC + '/placed.gds', r + '/placed.gds')
     for f in FILES:
         os.makedirs(os.path.dirname(f'{r}/{f}'), exist_ok=True); shutil.copy(f'{SRC}/{f}', f'{r}/{f}')   # copies are newer than the GDS
     # gate-only checks the harness logic is tested on, set to their passing state (the selftest tests the harness, not the chip)
@@ -63,7 +71,12 @@ def lvs_bb_fail(r):
 def stale(r):
     os.utime(r + '/lvs/chip/lvs.json', (1, 1))
 expect('clean', lambda r: None, {})
-expect('drt up', lambda r: edit(r, 'route/route.log', lambda t: t + '\n[INFO DRT-0199]   Number of violations = 999.\n'), {'drt': 'regressed'})
+if ECO:
+    for label, path in [('patch', 'obs/route.patch'), ('report', 'obs/final-def-drc.rpt'),
+                        ('DEF', 'route/routed.def'), ('manifest', 'route/eco.sha256')]:
+        expect('drt changed ' + label, lambda r: edit(r, path, lambda t: t + '\n'), {'drt': 'fail'})
+else:
+    expect('drt up', lambda r: edit(r, 'route/route.log', lambda t: t + '\n[INFO DRT-0199]   Number of violations = 999.\n'), {'drt': 'regressed'})
 expect('macro supply open', lambda r: edit(r, 'place.log', lambda t: t.replace('macro supply OK', 'macro supply VDD OPEN')), {'macro_supply': 'fail'})
 expect('lvs real short', lvs_short, {'lvs_name': 'fail'})
 expect('lvs stale', stale, {'lvs_name': 'fail'})

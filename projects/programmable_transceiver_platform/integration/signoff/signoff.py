@@ -98,6 +98,12 @@ def c_check_top():
                 src='rerun (HEAD export)')
 
 def c_drt():
+    if os.path.isfile(RUN + '/route/eco.sha256'):
+        import eco_route
+        try:
+            return eco_route.check(RUN, CHIP)
+        except (OSError, ValueError, KeyError, IndexError) as e:
+            raise Fail(f'drt: {e}') from e
     log = RUN + '/route/route.log'
     if not os.path.isfile(log): raise Fail('drt: no route/route.log')
     t = open(log, errors='replace').read(); v = re.findall(r'Number of violations = (\d+)', t)

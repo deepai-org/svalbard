@@ -83,6 +83,15 @@ for path in (args.candidate/'lef').glob('*.lef'):
     assert digest(path)==digest(args.baseline/'lef'/path.name)
 frozen=json.loads(Path('/delta/frozen.json').read_text())
 assert len(frozen)==788 and all(x['same_terminals'] and x['same_ndr'] and x['status']==['FIXED'] and all(x[k]==0 for k in ['lost_segments','added_segments','lost_vias','added_vias']) for x in frozen.values())
+# Equal rule tables, via definitions, and instance transforms are prerequisites
+# for treating the existing fixed geometry as unchanged.
+baseline_text=(args.baseline/'design.def').read_text()
+candidate_text=(args.candidate/'design.def').read_text()
+for section in ['VIAS','NONDEFAULTRULES','COMPONENTS']:
+    def contents(text):
+        return text.split('\n'+section+' ',1)[1].split('\nEND '+section,1)[0]
+    if contents(baseline_text)!=contents(candidate_text):
+        raise ValueError('Changed DEF section: '+section)
 base_entries=entries(args.baseline/'design.def')
 new_entries=entries(args.candidate/'design.def')
 names=set(json.loads((args.candidate/'fixed_names.json').read_text()))

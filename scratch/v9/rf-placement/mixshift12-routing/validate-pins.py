@@ -32,8 +32,10 @@ covered=set().union(*wanted)
 wanted.extend(frozenset([n]) for n in rows if n not in covered)
 actual=set(clusters(rows))
 missing=[n for n,v in rows.items() if not v['connected']]
-report=dict(nets=len(rows),ports=sum(map(len,ports.values())),disconnected=missing,
+split_ports={n:sorted(pin for pin,hits in r['pins'].items() if len(hits)!=1)
+             for n,r in rows.items() if any(len(hits)!=1 for hits in r['pins'].values())}
+report=dict(split_ports=split_ports,nets=len(rows),ports=sum(map(len,ports.values())),disconnected=missing,
             missing_groups=sorted(sorted(v) for v in set(wanted)-actual),
             extra_groups=sorted(sorted(v) for v in actual-set(wanted)))
 a.output.write_text(json.dumps(report,indent=2))
-raise SystemExit(bool(missing or set(wanted)!=actual))
+raise SystemExit(bool(missing or split_ports or set(wanted)!=actual))

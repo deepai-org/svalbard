@@ -1,0 +1,46 @@
+{
+  "method": "Retain signed routes after per-layer checks against old and new moved-instance geometry.",
+  "added": [
+    "ADCI_CODEB[0]",
+    "ADCI_CODEB[2]",
+    "ADCI_CODEB[4]",
+    "ADCI_CODEB[5]",
+    "ADCI_CODE[8]",
+    "ADCI_CODE[9]",
+    "ADCI_P",
+    "VDD__HK21",
+    "VSS__HK234",
+    "VSS__HK298",
+    "VSS__HK303",
+    "VSS__HK311",
+    "atb0_sw[53]",
+    "atb0_sw[57]",
+    "c_bbfilter_byp_s1",
+    "c_bbfilter_i_cut[5]",
+    "c_bbfilter_q_dcf[2]",
+    "c_clockmux_hs[0]",
+    "c_clockmux_hs[1]",
+    "c_clockmux_ps[0]",
+    "d2h_sl"
+  ],
+  "retained": 350,
+  "signed_route_counts": {
+    "near changed geometry": 442,
+    "seeded": 268,
+    "already drawn": 23,
+    "changed terminals or pin metal": 179,
+    "no equivalent baseline route": 67,
+    "seeded equivalent hook": 59
+  },
+  "segments": 6662,
+  "missing_um2": 0.0,
+  "strict_protected_comparison": true,
+  "inputs": [
+    "4eded783c3ea8e8a3281ad15dce67051ca7afb3f637ecd256570f6b9ca5eeb54  /dev/shm/v9b-layer-seeded/preroute/pt_chip_top.gds",
+    "aa91fb212521f22e8e0b1167bb12935e1957f918297f30fe4c5114aa72d21f77  /dev/shm/v9b-layer-seeded/design.def"
+  ],
+  "assignment_control": [
+    "NDR WIDE/HOOK 370 nets, SPC/SIGW 38 nets",
+    "ROUTING CLASS CONTROL PASSED"
+  ]
+}

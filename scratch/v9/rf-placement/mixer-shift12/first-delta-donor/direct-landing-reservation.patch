@@ -1,0 +1,32 @@
+--- reserve.py
++++ reserve.py
+@@ -72,6 +72,29 @@
+         r=poly.bbox()
+         assert poly.area()==r.area()
+         rows.append(f'- LAYER {name} RECT ( {r.left} {r.bottom} ) ( {r.right} {r.top} ) ;')
++# Reserve the existing direct-landing metal at the measured donor short sites.
++placement=db.Layout()
++placement.read('/run/placed.gds')
++assert placement.dbu==ly.dbu
++window=db.Region(db.Box(3489000,1342000,3499000,1383000))
++direct=db.Region()
++added_direct=0
++for number in layers:
++    lname='Metal'+str(layers.index(number)+1)
++    direct=db.Region()
++    for inst in placement.cell('pt_chip_top').each_inst():
++        if inst.cell.name=='pt_direct_land':
++            direct.insert(db.Region(inst.cell.begin_shapes_rec(placement.layer(number,0))).transformed(inst.trans))
++    taken=db.Region()
++    for line in body.splitlines()+rows:
++        if line.startswith('- LAYER '+lname+' RECT'):
++            taken.insert(db.Box(*map(int,re.findall(r'-?\d+',line.split('RECT')[1]))))
++    for poly in ((direct & window)-taken).decompose_trapezoids_to_region().each():
++        r=poly.bbox()
++        assert poly.area()==r.area()
++        rows.append(f'- LAYER {lname} RECT ( {r.left} {r.bottom} ) ( {r.right} {r.top} ) ;')
++        added_direct+=1
++print('Added direct landing rectangles',added_direct)
+ count=int(re.search(r'(?m)^BLOCKAGES (\d+) ;',body)[1])
+ args.output.write_text(body.replace(f'BLOCKAGES {count} ;',f'BLOCKAGES {count+len(rows)} ;').replace('END BLOCKAGES','\n'.join(rows)+'\nEND BLOCKAGES'))
+ print('Added rectangles',len(rows))

@@ -1,0 +1,18 @@
+--- a/reserve.py
++++ b/reserve.py
+@@ -61,7 +61,14 @@
+ import re
+ body=args.source.read_text()
+ rows=[]
+-for layer,metal in regions['RAIL_debug'].items():
++guarded=('RAIL_debug','TXLO_IP','ADCQ_CODE[0]')
++for net in guarded:
++    assert net in regions and any(not metal.is_empty() for metal in regions[net].values()), net
++for layer in layers:
++    metal=db.Region()
++    for net in guarded:
++        metal.insert(regions[net][layer])
++    metal.merge()
+     name='Metal'+str(layers.index(layer)+1)
+     taken=db.Region()
+     for line in body.splitlines():

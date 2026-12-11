@@ -1,0 +1,22 @@
+--- a/full-chip.tcl
++++ b/full-chip.tcl
+@@ -1,6 +1,6 @@
+ rename global_route trial_gr
+ proc global_route {args} {
+-    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx RAIL_debug} {
++    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx RAIL_debug TXLO_IP ADCQ_CODE[0]} {
+         set n [[ord::get_db_block] findNet $name]
+         if {[$n getWire] eq "NULL"} {error "no input wire on $name"}
+         $n setSpecial
+@@ -21,9 +21,9 @@
+ }
+ rename write_def trial_write
+ proc write_def {args} {
+-    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx RAIL_debug} {[[ord::get_db_block] findNet $name] clearSpecial}
++    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx RAIL_debug TXLO_IP ADCQ_CODE[0]} {[[ord::get_db_block] findNet $name] clearSpecial}
+     set result [uplevel 1 [list trial_write {*}$args]]
+-    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx RAIL_debug} {[[ord::get_db_block] findNet $name] setSpecial}
++    foreach name {LO_IP LO_IN LO_QP LO_QN RAIL_rf_tx RAIL_debug TXLO_IP ADCQ_CODE[0]} {[[ord::get_db_block] findNet $name] setSpecial}
+     return $result
+ }
+ source /src/scratch/v9/rf-placement/drawn_route.tcl

@@ -1,0 +1,24 @@
+violation type: Short
+	srcs: inst:txmix_q net:TXLO_QP
+	bbox = (461.9995, 3998.1400) - (462.0005, 3999.2600) on Layer Metal4
+violation type: Short
+	srcs: net:TXLO_QN obstruction: 
+	bbox = (462.6700, 4025.1200) - (463.5700, 4025.2500) on Layer Metal5
+violation type: Short
+	srcs: net:TXLO_QN obstruction: 
+	bbox = (463.0400, 4025.1200) - (463.4800, 4025.2500) on Layer Metal5
+violation type: Metal Spacing
+	srcs: inst:txmix_q net:TXLO_QN
+	bbox = (462.5600, 4024.2350) - (463.6800, 4024.2400) on Layer Metal4
+violation type: Metal Spacing
+	srcs: net:TXLO_QP obstruction: 
+	bbox = (460.9800, 3998.2500) - (460.9900, 3999.1500) on Layer Metal5
+violation type: Metal Spacing
+	srcs: net:TXLO_QP obstruction: 
+	bbox = (460.9800, 3998.4800) - (460.9900, 3999.1500) on Layer Metal5
+violation type: Metal Spacing
+	srcs: net:TXLO_QP net:TXLO_QN
+	bbox = (462.4400, 4023.9550) - (462.6700, 4024.3500) on Layer Metal5
+violation type: Metal Spacing
+	srcs: net:RAIL_rf_tx net:TXLO_QN
+	bbox = (899.8100, 4018.9500) - (900.0000, 4019.0000) on Layer Metal5

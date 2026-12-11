@@ -1,0 +1,46 @@
+[
+  {
+    "layout": "rf-differential-select-enriched",
+    "input_sha256": {
+      "sources.json": "9a2c43aa98ab07ae5c23d5c0d92cf7f08c2a0e35d74f87d22afaa064dca1f75f",
+      "placed.gds": "2c2a7556dbff196b74785fc9038238f5a388299c796f561322c9c6c28d25dce3",
+      "design.def": "d5b98d7b46ca8784ea340c6471aad1d3594042d6f786d281a5f1f9527deb9f18"
+    },
+    "donor_nets": 100,
+    "direct_landing_contacts": {
+      "ref_clk": {
+        "36": [
+          "(3499.299,1368.855;3499.581,1369.455)",
+          "(3499.299,1373.22;3499.581,1373.82)"
+        ]
+      }
+    }
+  },
+  {
+    "layout": "rf-differential-repaired-enriched",
+    "input_sha256": {
+      "sources.json": "d73d76f42e4355eaad6a851c8dc84f653a32c350b29ee3fdb6bebf27f9730c4d",
+      "placed.gds": "2c2a7556dbff196b74785fc9038238f5a388299c796f561322c9c6c28d25dce3",
+      "design.def": "24fb47a6021073bd59adb8f727ced08f9400518ebcdaf232dd7abe4f34f8a106"
+    },
+    "donor_nets": 89,
+    "direct_landing_contacts": {
+      "ref_clk": {
+        "36": [
+          "(3499.299,1368.855;3499.581,1369.455)",
+          "(3499.299,1373.22;3499.581,1373.82)"
+        ]
+      }
+    }
+  },
+  {
+    "layout": "rf-repaired-clock-excluded",
+    "input_sha256": {
+      "sources.json": "2cd2a036fe529649494a83e778aee97c78bcd89681187b55245f72779525f7bc",
+      "placed.gds": "2c2a7556dbff196b74785fc9038238f5a388299c796f561322c9c6c28d25dce3",
+      "design.def": "ead145f911e0d455dd48e50beb154c0205dc1176788cbecb6a66cb3b9beda039"
+    },
+    "donor_nets": 88,
+    "direct_landing_contacts": {}
+  }
+]

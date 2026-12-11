@@ -46,6 +46,14 @@ PCVER="$(cat "$PC_ENV/VERSION" 2>/dev/null || echo unknown) $(grep -o 'PDK_COMMI
 mkdir -p "$REL"; WD=$(mktemp -d "$REL/work-XXXX"); trap 'rm -rf "$WD"' EXIT
 echo "release pt_$CHIP from $RUN, precheck env $PC_ENV ($PCVER), work $WD"
 mkdir -p "$WD/chip"; cp "$G" "$WD/chip/pt_chip_top.gds"; [ -f "$RUN/chip/manifest.json" ] && cp "$RUN/chip/manifest.json" "$WD/chip/"
+# Bind sign-off to the exact stream used for fill, including asynchronous runs.
+STREAM_SHA=$(sha256sum "$WD/chip/pt_chip_top.gds" | cut -d' ' -f1) || exit 1
+valid_signoff() {
+  jq -e --arg sha "$STREAM_SHA" '.pass_ == true and (.collect_only | not) and .gds_sha256 == $sha' "$1" >/dev/null
+}
+if [ "${ALLOW_ASYNC_SIGNOFF:-0}" != 1 ]; then
+  valid_signoff "$RUN/signoff/signoff.json" || { echo "Sign-off must pass on input GDS $STREAM_SHA"; exit 2; }
+fi
 SM="$ROOT/projects/programmable_transceiver_platform/verification/chip_smoke/signoff_hook.sh"
 "$SM" "$CHIP" "$RUN" "$WD/chip_smoke" --layout > "$WD/chip_smoke.out" 2>&1; SMRC=$?
 tail -1 "$WD/chip_smoke.out"
@@ -64,13 +72,23 @@ RC=$(cat "$WD/precheck/exit_code" 2>/dev/null || echo 99)
 python3 "$SO/precheck/summarise.py" "$WD/precheck" > "$WD/summary.txt" 2>&1
 grep -q "Precheck successfully completed" "$WD/precheck/precheck.log" || [ "$RC" != 0 ] || RC=98
 if [ "$RC" = 0 ]; then
+  if ! cp "$RUN/signoff/signoff.json" "$WD/signoff.json" || ! valid_signoff "$WD/signoff.json"; then
+    echo "Release sign-off missing, failed or for a different GDS (expected $STREAM_SHA)"
+    RC=97
+  fi
+fi
+if [ "$RC" = 0 ]; then
   N=0; while [ -e "$REL/v$N" ]; do N=$((N + 1)); done; O=$REL/v$N
 else
   O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ)
 fi
 mkdir -p "$O"; save_smoke "$O"
 cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/lvs/chip/lvs.json (verify_release fails without it)"      # INT-41
-cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: no $RUN/signoff/signoff.json (verify_release fails without it)"
+if [ "$RC" = 0 ]; then
+  cp "$WD/signoff.json" "$O/signoff.json" || exit 1
+else
+  cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || true
+fi
 cp "$WD/precheck/precheck.log" "$WD/precheck/summary.json" "$WD/precheck/exit_code" "$WD/summary.txt" "$WD/fill/${KSET}_fill.log" "$O/"
 [ "$KSET" = analog ] && cp "$WD/fill/analog_ko.json" "$WD/fill/analog_stripped.assert.json" "$O/"
 for r in "$WD"/precheck/runs/precheck/*/reports/*.lyrdb; do [ -f "$r" ] && gzip -c "$r" > "$O/$(basename "$(dirname "$(dirname "$r")")")-$(basename "$r").gz"; done   # finding locations

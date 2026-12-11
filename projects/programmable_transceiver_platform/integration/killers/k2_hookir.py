@@ -6,12 +6,14 @@ the pin label sits on (pin metal + router hook + landing), and count its joint t
 metal + piece vias landing on grid metal (cuts), and same-layer piece/grid metal overlap (direct, um2). Joint capacity
   = 5.6 mA per cut (MANDATE short-life prompt-damage cap) + 20.9 mA/um x sqrt(overlap um2) (a wire end resting on a strap
   carries about its width; a plate >= 1 um2 counts as a plate), joint drop = I x 4.5 ohm / cuts when there is no plate.
-FAIL: I > joint capacity, or a joint drop > 10 mV; a hook pin whose piece has no joint at all (0 cuts, 0 overlap: not on
+FAIL: I > joint capacity, or a joint drop > 10 mV; a hook pin whose piece has no joint at all (0 cuts, 0 overlap, no shared edge: not on
 the grid). Wire resistance of the hook is NOT included (lower bound on the drop).
+An abutting edge confirms continuity only. It adds no current capacity.
 NEG=onecut: the heaviest plated pin's joint is replaced by a single cut (its direct overlap and all but one cut dropped)
 -> must FAIL."""
 import json, os, sys, collections
 import klayout.db as db
+from k2_joint import shared_dbu, status
 CHIP, RUN, HV, OUT = sys.argv[1:5]; NEG = os.environ.get('NEG', '')
 ly = db.Layout(); ly.read(os.path.join(RUN, 'chip/pt_chip_top.gds')); top = ly.cell('pt_chip_top'); dbu = ly.dbu
 NETS = json.load(open(os.path.join(RUN, 'nets.json'))); HEAVY = json.load(open(HV))
@@ -60,11 +62,14 @@ for (i, p), net in pins.items():
         if nn is None: continue
         tr = db.ICplxTrans()
         for sc in path: tr = tr * sc.trans.to_itrans(dbu) if hasattr(sc.trans, 'to_itrans') else tr * db.ICplxTrans(sc.trans, dbu)
-        nets[(nn.circuit().name, nn.cluster_id)] = (nn, tr)      # a pin piece inside its block is a sub-circuit net: shapes come back
+        nets[(nn.circuit().name, nn.cluster_id, str(tr))] = (nn, tr)      # a pin piece inside its block is a sub-circuit net: shapes come back
         # in that circuit's frame, so map them to chip coordinates with the sub-circuit path
-    cuts = 0; direct = 0.0
+    cuts = 0; direct = 0.0; shared = 0
     for cid, (nn, tr) in nets.items():
-        if cid in seen: cuts, direct = seen[cid]; continue
+        if cid in seen:
+            c, d, e = seen[cid]
+            cuts += c; direct += d; shared = max(shared, e)
+            continue
         pm = {m: l2n.shapes_of_net(nn, lay[m], True, tr) for m in MET}
         pv = {v: l2n.shapes_of_net(nn, lay[v], True, tr) for v in VIA}
         bb = db.Box()
@@ -73,16 +78,16 @@ for (i, p), net in pins.items():
         for v, (a, b) in ADJ.items():
             c += grid[v].interacting(pm[a] + pm[b]).count() + pv[v].interacting(grid[a] + grid[b]).count()
         d = sum((pm[m] & grid[m]).area() for m in MET) * dbu * dbu
-        cuts += c; direct += d; seen[cid] = (c, d)
+        e = shared_dbu(pm, grid) if not c and not d else 0
+        cuts += c; direct += d; shared = max(shared, e); seen[cid] = (c, d, e)
     I = HEAVY.get(f'{i}.{p}', 0.0)
     if NEG == 'onecut' and I and (direct > 0 or cuts > 1) and not any(r.get('neg') for r in rows): cuts, direct = 1, 0.0; neg = True
     else: neg = False
     r = dict(pin=f'{i}.{p}', net=net, via=how, mA=I, joint_cuts=cuts, direct_um2=round(direct, 2), neg=neg)
     cap = 5.6 * cuts + 20.9 * direct ** 0.5; r['joint_cap_mA'] = round(cap, 1)
-    if cuts == 0 and direct == 0: r['status'] = 'NO JOINT'
-    else:
-        if cuts: r['joint_drop_mV'] = round(I * 4.5 / cuts, 2) if direct < 1.0 else 0.0
-        r['status'] = 'OVER' if (I > cap or r.get('joint_drop_mV', 0) > 10) else ('plate' if direct >= 1.0 else 'ok')
+    if shared: r['shared_edge_um'] = shared * dbu
+    if cuts: r['joint_drop_mV'] = round(I * 4.5 / cuts, 2) if direct < 1.0 else 0.0
+    r['status'] = status(cuts, direct, shared, I, cap, r.get('joint_drop_mV', 0))
     if r['status'] in ('OVER', 'NO JOINT'): fails.append(f"{r['status']} {r['pin']} ({net}) {I} mA, {cuts} cuts, direct {r['direct_um2']} um2")
     rows.append(r)
 rep = dict(chip=CHIP, neg=NEG, pins=len(rows), fails=fails, rows=rows, result='PASS' if not fails else 'FAIL')

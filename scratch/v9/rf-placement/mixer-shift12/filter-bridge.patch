@@ -1,0 +1,47 @@
+--- before/design.def
++++ after/design.def
+@@ -7733,7 +7733,43 @@
+ - DACI_P ( bbfilter_i tx_in_p ) ( dac_i OUTP ) ( txmix_i dac_p ) + USE SIGNAL ;
+ - DACI_N ( bbfilter_i tx_in_n ) ( dac_i OUTN ) ( txmix_i dac_n ) + USE SIGNAL ;
+ - BBI_INJ_P ( bb_tap_i inj_p ) ( bbfilter_i inj_p ) + USE SIGNAL ;
+-- BBI_INJ_N ( bb_tap_i inj_n ) ( bbfilter_i inj_n ) + USE SIGNAL ;
++- BBI_INJ_N ( bb_tap_i inj_n ) ( bbfilter_i inj_n ) + USE SIGNAL
++      + FIXED Metal4 ( 470960 1085840 ) ( * 1090320 )
++      NEW Metal4 ( 1546160 1689520 ) ( * 1706320 )
++      NEW Metal3 ( 1546160 1687280 ) ( * 1689520 )
++      NEW Metal3 ( 470960 1085840 ) ( 560000 * )
++      NEW Metal4 ( 898800 1281280 ) ( * 1322720 )
++      NEW Metal3 ( 560000 1281280 ) ( 648480 * )
++      NEW Metal2 ( 648480 1281280 ) Via2_HH
++      NEW Metal2 ( 648480 1281280 ) ( 651840 * )
++      NEW Metal2 ( 651840 1281280 ) Via2_HH
++      NEW Metal3 ( 651840 1281280 ) ( 898800 * )
++      NEW Metal3 ( 898800 1322720 ) ( 1037120 * )
++      NEW Metal3 ( 1037120 1400000 ) ( 1454320 * )
++      NEW Metal4 ( 1037120 1322720 ) ( * 1400000 )
++      NEW Metal4 ( 560000 1085840 ) ( * 1281280 )
++      NEW Metal4 ( 1523760 1667120 ) ( * 1687280 )
++      NEW Metal3 ( 1523760 1687280 ) ( 1546160 * )
++      NEW Metal4 ( 1613920 1698480 ) ( * 1706320 )
++      NEW Metal3 ( 1546160 1706320 ) ( 1613920 * )
++      NEW Metal4 ( 1454320 1400000 ) ( * 1667120 )
++      NEW Metal3 ( 1454320 1667120 ) ( 1523760 * )
++      NEW Metal3 ( 470960 1085840 ) Via3_HV
++      NEW Metal3 ( 470960 1090320 ) Via3_HV
++      NEW Metal3 ( 1546160 1689520 ) Via3_HV
++      NEW Metal3 ( 1546160 1706320 ) Via3_HV
++      NEW Metal3 ( 560000 1085840 ) Via3_HV
++      NEW Metal3 ( 560000 1281280 ) Via3_HV
++      NEW Metal3 ( 898800 1281280 ) Via3_HV
++      NEW Metal3 ( 898800 1322720 ) Via3_HV
++      NEW Metal3 ( 1037120 1322720 ) Via3_HV
++      NEW Metal3 ( 1037120 1400000 ) Via3_HV
++      NEW Metal3 ( 1454320 1400000 ) Via3_HV
++      NEW Metal3 ( 1523760 1667120 ) Via3_HV
++      NEW Metal3 ( 1523760 1687280 ) Via3_HV
++      NEW Metal3 ( 1613920 1706320 ) Via3_HV
++      NEW Metal3 ( 1613920 1698480 ) Via3_HV
++      NEW Metal3 ( 1454320 1667120 ) Via3_HV ;
+ - ADCI_P ( adc_i INP ) ( bbfilter_i out_rx_p ) + USE SIGNAL ;
+ - ADCI_N ( adc_i INN ) ( bbfilter_i out_rx_n ) + USE SIGNAL ;
+ - BBI_TX_P ( bbfilter_i out_tx_p ) ( txmix_i bb_p ) + USE SIGNAL ;

@@ -10,6 +10,9 @@ jq -e --slurpfile fixed fixed_names.json '
   .passed and all(.metrics_v8_candidate | to_entries[] |
     select(.key as $k | $fixed[0] | index($k)); .value.m1_um[1] == 0)
 ' strict.json > /dev/null
+filled_sha=$(sha256sum fill/analog_filled.gds | cut -d' ' -f1)
+jq -e --arg sha "$filled_sha" '.gds_sha256 == $sha and .lo01_geometry_pass == true' \
+    filled-stream-check/lo01.json > /dev/null
 sha256sum -c filled-drc-input.sha256
 sha256sum -c filled-terminal-inputs.sha256
 sha256sum -c final-stream-check/inputs.sha256
@@ -20,7 +23,7 @@ sha256sum -c "$rcx_dir/packet/results.sha256"
 files=(chip/pt_chip_top.gds fill/analog_filled.gds route/routed.def strict.json
        routed-frozen.json final-pins-audit.json filled-pins-audit.json
        final-lo-extraction.json fill/ribbon-check.json fill/tx-model-provenance.json
-       filled-stream-check/strap-comparison.json filled-stream-check/widths.json
+       filled-stream-check/lo01.json filled-stream-check/strap-comparison.json filled-stream-check/widths.json
        final-stream-check/strap-comparison.json final-stream-check/widths.json "$rcx_dir"/top_{min,max}.spef
        "$rcx_dir/packet/packet-inputs.sha256" "$rcx_dir/packet/results.sha256"
        "$rcx_dir/tx-route-loads.json" "$rcx_dir/rx/metrics.json" "$rcx_dir/packet/"*.json

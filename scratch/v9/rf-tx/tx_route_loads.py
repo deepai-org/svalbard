@@ -1,4 +1,4 @@
-"""Measure route loads for the RF TX carrier and baseband decks using the v8 method."""
+"""Measure route loads for the RF TX and RX decks using the v8 method."""
 import argparse
 import hashlib
 import json
@@ -11,9 +11,12 @@ import tempfile
 
 p=argparse.ArgumentParser(description=__doc__)
 for arg in ('run','spef','output'):p.add_argument(arg,type=Path)
+p.add_argument('--rx',action='store_true',help='measure the twelve LNA and receive mixer interconnects')
 a=p.parse_args()
 integration=Path(__file__).resolve().parents[3]/'projects/programmable_transceiver_platform/integration'
 nets={prefix+suffix for prefix in ['TXLO_I','TXLO_Q','TXI_','TXQ_','BBI_TX_','BBQ_TX_','TXS_','RF_TX_','DACI_','DACQ_'] for suffix in 'PN'}
+if a.rx:
+    nets={prefix+pol for prefix in ('RF_RX_','LNA_TANK_','LNA_SRC_','RFA_I_','RFA_Q_') for pol in 'PN'} | {'LNA_VTK','LNA_TAIL'}
 def sha(f):
     with f.open('rb') as src:return hashlib.file_digest(src,'sha256').hexdigest()
 text=a.spef.read_text()
@@ -36,6 +39,6 @@ with tempfile.TemporaryDirectory() as tmp:
     result=subprocess.run([sys.executable,str(integration/'assembly/route_rc_gate.py'),str(a.run),'rf','--limits',os.path.relpath(limits,integration/'chips/rf'),'--full-precision','--json',str(report)],capture_output=True,text=True)
     if not report.exists():raise ValueError(result.stderr or result.stdout)
     rows=json.loads(report.read_text())
-if {r['net'] for r in rows}!=nets or any(not r['ok'] or r.get('unreached_pins') for r in rows):raise ValueError('unreached or unmeasured TX terminals')
+if {r['net'] for r in rows}!=nets or any(not r['ok'] or r.get('unreached_pins') for r in rows):raise ValueError('unreached or unmeasured RF terminals')
 loads={r['net']:dict(series_ohm=1.25*r['r_ohm'],total_shunt_fF=caps.get(r['net'],0),strap_only=r['net'] in straps) for r in rows}
 a.output.write_text(json.dumps(dict(routed_def_sha256=sha(a.run/'route/routed.def'),spef_sha256=sha(a.spef),loads=loads),indent=2))

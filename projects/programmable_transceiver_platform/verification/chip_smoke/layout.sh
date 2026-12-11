@@ -14,6 +14,8 @@ if [ -s "$RUN/lvs/pt_chip_top.ref.spice" ]; then cp "$RUN/lvs/pt_chip_top.ref.sp
 else KH_CONN=1 python3 "$P/integration/signoff/lvs/gen_netlist.py" "$W/ref.spice" --chip "$CHIP" || exit 2; fi
 REL=${H#"$(cd "$P/../.." && pwd)"/}          # this directory relative to the repository root (mounted at /repo)
 GR=$(readlink -f "$RUN/chip/pt_chip_top.gds"); GD=$(dirname "$GR")      # the GDS may be a symlink (signoff selftest copies)
+# ASM_DATA otherwise supplies the main checkout’s verification scripts.
+ASM_MOUNTS="${ASM_MOUNTS:-} $H:$REL" \
 SIGNOFF_RUN=$W KL_EXTRA="-v $GD:/src:ro" "$P/integration/signoff/kl.sh" -c 1 "../repo/$REL/layout_netlist.py" \
   -rd gds="../src/$(basename "$GR")" -rd ref=ref.spice -rd manifest=manifest.json -rd out=layout.spice ${CUT:+-rd "$CUT"} > "$W/layout.log" 2>&1
 RC=$?; tail -1 "$W/layout.log"

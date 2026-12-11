@@ -1,0 +1,120 @@
+{
+  "stage": "pre-route",
+  "gds_sha256": "de37c576aa7a3928e3efe58ad9e05160999df7ec36247185943b0626974f7b61",
+  "v8_gds_sha256": "a908d2656347c5a0a501b1ceca4044a1fc52ba65ebcb20a629a02f7edd874209",
+  "v8_report_sha256": "c55b3b67599c2adf5c56a5f607ccd9d05360d72b1d022efbf87a3f6c9905a618",
+  "straps": {
+    "VREG_TX": {
+      "measurement": {
+        "net": "VREG_TX",
+        "max_pitch_um": 0.5,
+        "nodes": 45066,
+        "resistance_ohm": 6.651140845330535,
+        "via4_count": 967,
+        "residual_A": 1.9668179115074328e-13
+      },
+      "v8_resistance_ohm": 6.651140845330535,
+      "path": {
+        "source": [
+          "pll_vreg2",
+          "VOUT_TX"
+        ],
+        "sink": [
+          "pll_tx",
+          "VDD"
+        ],
+        "reached": true,
+        "via4_in_component": 967,
+        "placement_via4": 967,
+        "metal_area_um2": {
+          "Metal4": 3500.0,
+          "Metal5": 7404.0
+        }
+      }
+    },
+    "VREG_CDR": {
+      "measurement": {
+        "net": "VREG_CDR",
+        "max_pitch_um": 0.5,
+        "nodes": 186578,
+        "resistance_ohm": 15.054820486520363,
+        "via4_count": 4396,
+        "residual_A": 6.740449471846563e-13
+      },
+      "v8_resistance_ohm": 15.054820486520363,
+      "path": {
+        "source": [
+          "pll_vreg2",
+          "VOUT_CDR"
+        ],
+        "sink": [
+          "pll_cdr",
+          "VDD"
+        ],
+        "reached": true,
+        "via4_in_component": 4396,
+        "placement_via4": 4396,
+        "metal_area_um2": {
+          "Metal4": 17020.0,
+          "Metal5": 29586.0
+        }
+      }
+    },
+    "RF_TX_P": {
+      "measurement": {
+        "net": "RF_TX_P",
+        "max_pitch_um": 0.5,
+        "nodes": 46589,
+        "resistance_ohm": 3.611096453172025,
+        "via4_count": 1676,
+        "residual_A": 2.0690116286914417e-12
+      },
+      "v8_resistance_ohm": 3.611096453172025,
+      "path": {
+        "source": [
+          "rfdriver",
+          "pad_p"
+        ],
+        "sink": [
+          "pad_rf_tx",
+          "PAD_P"
+        ],
+        "reached": true,
+        "via4_in_component": 1676,
+        "placement_via4": 1676,
+        "metal_area_um2": {
+          "Metal4": 5964.0,
+          "Metal5": 5733.0
+        }
+      }
+    },
+    "RF_TX_N": {
+      "measurement": {
+        "net": "RF_TX_N",
+        "max_pitch_um": 0.5,
+        "nodes": 67181,
+        "resistance_ohm": 7.332076208115505,
+        "via4_count": 746,
+        "residual_A": 1.8383920990441175e-13
+      },
+      "v8_resistance_ohm": 7.332076208115505,
+      "path": {
+        "source": [
+          "rfdriver",
+          "pad_n"
+        ],
+        "sink": [
+          "pad_rf_tx",
+          "PAD_N"
+        ],
+        "reached": true,
+        "via4_in_component": 746,
+        "placement_via4": 746,
+        "metal_area_um2": {
+          "Metal4": 6694.0,
+          "Metal5": 10048.0
+        }
+      }
+    }
+  }
+}

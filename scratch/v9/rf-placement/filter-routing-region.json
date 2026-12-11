@@ -1,0 +1,34 @@
+{
+  "placement_matches_v8": true,
+  "abstract_matches_v8": true,
+  "pin_layers": {
+    "Metal3": 54
+  },
+  "iterations": {
+    "40": {
+      "total": 105,
+      "metal4_inside_region": 88,
+      "rules": {
+        "Short": 87,
+        "Metal Spacing": 18
+      }
+    },
+    "45": {
+      "total": 91,
+      "metal4_inside_region": 80,
+      "rules": {
+        "Short": 75,
+        "Metal Spacing": 16
+      }
+    },
+    "50": {
+      "total": 108,
+      "metal4_inside_region": 95,
+      "rules": {
+        "Short": 85,
+        "Metal Spacing": 23
+      }
+    }
+  },
+  "standby_adjustment": "set_global_routing_region_adjustment {1554 1565 2000 1630} -layer Metal4 -adjustment 0.90"
+}

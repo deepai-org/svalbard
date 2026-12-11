@@ -1,0 +1,177 @@
+{
+  "unchanged": 493,
+  "heavy_checked": 33,
+  "shared": {
+    "pin": "atb1_leaf17.VSS",
+    "net": "VSS",
+    "via": "label",
+    "mA": 0.0,
+    "joint_cuts": 0,
+    "direct_um2": 0.0,
+    "neg": false,
+    "joint_cap_mA": 0.0,
+    "shared_edge_um": 0.28,
+    "status": "edge"
+  },
+  "cache_collisions": {
+    "isw_pll.VDD": {
+      "previous_source": "isw_debug.VDD",
+      "old": {
+        "pin": "isw_pll.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 30.7,
+        "joint_cuts": 532,
+        "direct_um2": 470.08,
+        "neg": false,
+        "joint_cap_mA": 3432.3,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      "new": {
+        "pin": "isw_pll.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 30.7,
+        "joint_cuts": 324,
+        "direct_um2": 257.27,
+        "neg": false,
+        "joint_cap_mA": 2149.6,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      "pieces": [
+        [
+          [
+            "isw_debug",
+            6,
+            "r0 *1 2293000,2605500"
+          ],
+          324,
+          257.27160000000003,
+          0.0
+        ],
+        [
+          [
+            "isw_debug",
+            6,
+            "r0 *1 3293000,870500"
+          ],
+          532,
+          470.08,
+          0.0
+        ]
+      ]
+    },
+    "isw_rf_tx.VDD": {
+      "previous_source": "isw_lod.VDD",
+      "old": {
+        "pin": "isw_rf_tx.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 45.8,
+        "joint_cuts": 830,
+        "direct_um2": 794.06,
+        "neg": false,
+        "joint_cap_mA": 5236.9,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      "new": {
+        "pin": "isw_rf_tx.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 45.8,
+        "joint_cuts": 527,
+        "direct_um2": 475.48,
+        "neg": false,
+        "joint_cap_mA": 3406.9,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      "pieces": [
+        [
+          [
+            "isw_wired",
+            6,
+            "r90 *1 714600,3397000"
+          ],
+          527,
+          475.48,
+          0.0
+        ],
+        [
+          [
+            "isw_wired",
+            6,
+            "m45 *1 3237300,1938000"
+          ],
+          830,
+          794.064,
+          0.0
+        ]
+      ]
+    },
+    "isw_rf_tx_b.VDD": {
+      "previous_source": "isw_lod.VDD",
+      "old": {
+        "pin": "isw_rf_tx_b.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 45.8,
+        "joint_cuts": 830,
+        "direct_um2": 794.06,
+        "neg": false,
+        "joint_cap_mA": 5236.9,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      "new": {
+        "pin": "isw_rf_tx_b.VDD",
+        "net": "VDD",
+        "via": "label",
+        "mA": 45.8,
+        "joint_cuts": 442,
+        "direct_um2": 405.88,
+        "neg": false,
+        "joint_cap_mA": 2896.3,
+        "joint_drop_mV": 0.0,
+        "status": "plate"
+      },
+      "pieces": [
+        [
+          [
+            "isw_wired",
+            6,
+            "r90 *1 714600,2668000"
+          ],
+          442,
+          405.88,
+          0.0
+        ],
+        [
+          [
+            "isw_wired",
+            6,
+            "m45 *1 3237300,1938000"
+          ],
+          830,
+          794.064,
+          0.0
+        ]
+      ]
+    }
+  },
+  "negative": {
+    "pin": "rx_ref_in.VDD",
+    "net": "VDD",
+    "via": "label",
+    "mA": 4.6,
+    "joint_cuts": 1,
+    "direct_um2": 0.0,
+    "neg": true,
+    "joint_cap_mA": 5.6,
+    "joint_drop_mV": 20.7,
+    "status": "OVER"
+  }
+}

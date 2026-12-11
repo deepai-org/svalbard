@@ -1,0 +1,91 @@
+Error: TXLO_IP 1 pin not visited #guides = 21
+Error: checkConnectivity break, net TXLO_IP
+Objs not visited:
+frPathSeg: begin (1772200 8019490 ) end ( 1772200 8024610 ) layerNum 10
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1772200 8024610 ) end ( 1790880 8024610 ) layerNum 10
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1790880 8024610 ) end ( 1790880 8025600 ) layerNum 10
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1790880 8025600 ) end ( 1790880 8028960 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1790880 8028960 ) end ( 1797600 8028960 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1797600 8028000 ) end ( 1797600 8028960 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1797600 8028000 ) end ( 1817760 8028000 ) layerNum 10
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1817760 8027040 ) end ( 1817760 8028000 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1817760 8027040 ) end ( 1835680 8027040 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1835680 8027040 ) end ( 1835680 8028160 ) layerNum 6
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1835680 8028160 ) end ( 1848000 8028160 ) layerNum 6
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1848000 8027040 ) end ( 1848000 8028160 ) layerNum 6
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1848000 8027040 ) end ( 1849120 8027040 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1849120 8026200 ) end ( 1849120 8027040 ) layerNum 8
+	beginStyle: 1
+	endStyle: 1
+frPathSeg: begin (1849120 8026200 ) end ( 1850440 8026200 ) layerNum 10
+	beginStyle: 1
+	endStyle: 0
+frVia: at ( 1790880 8025600 )
+VIA DEF:
+VIA HMC_Via4_2X2 DEFAULT
+  RECT -900 -900 900 900
+  RECT -780 -780 -260 -260
+  RECT 260 -780 780 -260
+  RECT -780 260 -260 780
+  RECT 260 260 780 780
+  RECT -900 -900 900 900
+frVia: at ( 1797600 8028000 )
+VIA DEF:
+VIA Via4_VH DEFAULT
+  RECT -280 -380 280 380
+  RECT -260 -260 260 260
+  RECT -380 -280 380 280
+frVia: at ( 1817760 8028000 )
+VIA DEF:
+VIA Via4_VH DEFAULT
+  RECT -280 -380 280 380
+  RECT -260 -260 260 260
+  RECT -380 -280 380 280
+frVia: at ( 1835680 8027040 )
+VIA DEF:
+VIA Via3_HV DEFAULT
+  RECT -380 -280 380 280
+  RECT -260 -260 260 260
+  RECT -280 -380 280 380
+frVia: at ( 1848000 8027040 )
+VIA DEF:
+VIA Via3_HV DEFAULT
+  RECT -380 -280 380 280
+  RECT -260 -260 260 260
+  RECT -280 -380 280 380
+frVia: at ( 1849120 8026200 )
+VIA DEF:
+VIA Via4_VH DEFAULT
+  RECT -280 -380 280 380
+  RECT -260 -260 260 260
+  RECT -380 -280 380 280
+INSTTERM: (INST/CELL/TERM/NET) txmix_i pt_txmix_i lo_p TXLO_IP
+
+[INFO DRT-0180] Post processing.
+[ERROR DRT-0206] checkConnectivity error.

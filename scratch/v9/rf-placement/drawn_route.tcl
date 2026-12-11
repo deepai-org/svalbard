@@ -37,4 +37,11 @@ proc assign_ndr {args} {
     }
     return [uplevel 1 [list assign_ndr_original {*}$args]]
 }
+# Save intermediate markers even if DRT exits before writing the final DEF.
+if {[info exists ::env(DRT_REPORT_STEP)]} {
+    rename detailed_route detailed_route_original
+    proc detailed_route {args} {
+        return [uplevel 1 [list detailed_route_original {*}$args -drc_report_iter_step $::env(DRT_REPORT_STEP)]]
+    }
+}
 source /asm/route.tcl

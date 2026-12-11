@@ -1,0 +1,74 @@
+{
+  "source_sha256": "d530071454bf64bdc218749708436f4bf7e76f76516795c81dbfb18bf7de3737",
+  "bridge": [
+    [
+      "Metal5",
+      1909.04,
+      1799.0
+    ],
+    [
+      "Metal4",
+      1909.04,
+      1799.0
+    ],
+    [
+      "Metal4",
+      1909.04,
+      1809.0
+    ],
+    [
+      "Metal5",
+      1909.04,
+      1809.0
+    ]
+  ],
+  "affected_branches": [
+    3,
+    4,
+    5,
+    8
+  ],
+  "overlaps": {
+    "nets": [
+      "LNA_SRC_N",
+      "LNA_SRC_P",
+      "LNA_TAIL",
+      "LNA_TANK_N",
+      "LNA_TANK_P",
+      "LNA_VTK",
+      "RAIL_conv",
+      "RAIL_debug",
+      "RAIL_rf_rx",
+      "RAIL_rf_tx",
+      "RF_RX_N",
+      "RF_RX_P"
+    ],
+    "overlaps": []
+  },
+  "lo_clearance": {
+    "lo_sha256": "d88eefd28dd7fbffe52be7854511ba04184e5931cc1e6e92e54ea2a56cf0066b",
+    "checked_paths": 48,
+    "findings": []
+  },
+  "rail_v8_vs_v9": {
+    "r_ohm": [
+      723.952306976004,
+      212.24506143106342
+    ],
+    "m1_um": [
+      659.12,
+      0.0
+    ],
+    "single_cut": [
+      139,
+      0
+    ]
+  },
+  "preliminary_failures": [
+    "RAIL_lod.r_ohm 9.240001000260422 -> 11.79650100067882 (+28 %)",
+    "RAIL_pll.r_ohm 5.442000929246177 -> 5.442001001327799 (+0 %)",
+    "HOST_CLK.r_ohm",
+    "VREF_CONV.r_ohm",
+    "WIRE_CK.r_ohm"
+  ]
+}

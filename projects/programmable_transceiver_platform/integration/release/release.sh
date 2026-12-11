@@ -15,7 +15,7 @@
 #      pins (its Poly2 fill avoids block-prefilled COMP dummy; the 792ef67 scripts gave 309 DCF.5 on fpw-29)
 #   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
 #      by PC_VER (default 182 = precheck 1.8.2 / PDK 90e033ba, the v3 release gate: scratch/integration/signoff-run/pc182,
-#      PC_SHELL=signoff-devshell-182; PC_VER=181 gives 1.8.1 = the v2 gate; explicit PC_ENV/PC_SHELL override)
+#      PC_SHELL=signoff-devshell-182; 183 selects the v9 gate, 1.8.3 / PDK 18519922; 181 selects the v2 gate; explicit PC_ENV/PC_SHELL override)
 #   4. on pass: release/<chip>/v<N>/ (N = next free) with pt_chip_top.gds (the filled layout = the submission), its
 #      sha256, precheck.log + summary.json + exit_code, source.txt (git commit of this tree and of SRC_TREE = the tree the
 #      run was assembled from, if given), uncommitted-<tree>.patch (git diff HEAD of each, if any), run dir,
@@ -32,7 +32,7 @@ KSET=analog      # fill keep-out set, both chips (INT-40; pt_rf adds the M1/M2 d
 HERE=$(cd "$(dirname "$0")" && pwd); SO=$(cd "$HERE/../signoff" && pwd); ROOT=$(cd "$HERE/../../../.." && pwd)
 DATA=$(git -C "$ROOT" worktree list --porcelain | head -1 | sed 's/^worktree //')     # main checkout: PDK trees, scratch
 export PC_VER=${PC_VER:-182}
-case "$PC_VER" in 182|181) ;; *) echo "PC_VER must be 182 or 181"; exit 2;; esac
+case "$PC_VER" in 183|182|181) ;; *) echo "PC_VER must be 183, 182 or 181"; exit 2;; esac
 export PC_ENV=${PC_ENV:-$DATA/scratch/integration/signoff-run/pc$PC_VER} PC_SHELL=${PC_SHELL:-signoff-devshell-$PC_VER}
 export PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/pdk-latest/fill-2fdf40d}   # scripts/ = fill scripts of PDK 2fdf40d
 export OMP_NUM_THREADS=1

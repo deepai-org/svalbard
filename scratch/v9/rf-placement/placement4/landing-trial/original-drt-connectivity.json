@@ -1,0 +1,55 @@
+{
+  "iteration": 23,
+  "nets": {
+    "RAIL_debug": [
+      {
+        "instance": "atb1_leaf12",
+        "master": "atb_leaf_s",
+        "pin": "NODE"
+      },
+      {
+        "instance": "obs_pre4_ref",
+        "master": "pt_obs_pre4",
+        "pin": "VDD"
+      },
+      {
+        "instance": "antd_88",
+        "master": "pt_antdiode",
+        "pin": "A"
+      }
+    ],
+    "RAIL_rf_tx": [
+      {
+        "instance": "antd_93",
+        "master": "pt_antdiode",
+        "pin": "A"
+      }
+    ],
+    "LO_IN": [
+      {
+        "instance": "rxmix_i",
+        "master": "pt_rxmix_i",
+        "pin": "lo_n"
+      }
+    ],
+    "LO_QP": [
+      {
+        "instance": "lo_txbuf",
+        "master": "pt_lo_txbuf",
+        "pin": "QP"
+      },
+      {
+        "instance": "lo_ext",
+        "master": "pt_lo_ext",
+        "pin": "LO_QP"
+      }
+    ],
+    "LO_QN": [
+      {
+        "instance": "lo_ext",
+        "master": "pt_lo_ext",
+        "pin": "LO_QN"
+      }
+    ]
+  }
+}

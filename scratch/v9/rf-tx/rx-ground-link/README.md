@@ -1,0 +1,5 @@
+# RF receiver interaction products
+
+Run python3 check_mixed.py from the parent folder for an archive replay. Compare the result with interaction.json. The live mode takes the RC extraction folder as argument. It also requires a successful rx-controls.exit, matching source digests and decks identical to the two-tone case except for excitation and output filename. On the staging host, run_rx_controls.py executes the seven control transients in the extraction directory with stdout captured to rx-controls.log. The staging run used ngspice 42 and the same analog models as the two-tone diagnostic. The PDK model paths in sources.json belong to the historical simulation setup, independently of submission precheck 1.8.3.
+
+The residual is the two-tone waveform minus each single-tone waveform plus idle, computed separately on I and Q. The coherent FFT covers 50 to 550 ns at 10 ps spacing. The calculation is cross-checked against subtraction of complex phasors from the v8 evaluator. At matched input the v9 fundamental is about 23 dB larger. These are equal-input comparisons. No equal-output comparison or IIP3 qualification is implied.

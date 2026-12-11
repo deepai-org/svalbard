@@ -28,6 +28,13 @@ files=(chip/pt_chip_top.gds fill/analog_filled.gds route/routed.def strict.json
        "$rcx_dir/packet/packet-inputs.sha256" "$rcx_dir/packet/results.sha256"
        "$rcx_dir/tx-route-loads.json" "$rcx_dir/rx/metrics.json" "$rcx_dir/packet/"*.json
        "$rcx_dir/driven-lo/metrics.json" "$rcx_dir/rx-loads.json")
+if test -e "$rcx_dir/rx-baseband-loads.json"; then
+    files+=("$rcx_dir/rx-baseband-loads.json" "$rcx_dir/rx-baseband.spice" "$rcx_dir/rx-baseband-coupled.spice")
+fi
+if test -e layout-smoke/rx-path.json; then
+    sha256sum -c layout-smoke/rx-path-inputs.sha256
+    files+=(layout-smoke/rx-path.json layout-smoke/rx-path-inputs.sha256)
+fi
 for file in "${files[@]}"; do test -s "$file"; done
 sha256sum "${files[@]}" > final-evidence.sha256.tmp
 mv final-evidence.sha256.tmp final-evidence.sha256

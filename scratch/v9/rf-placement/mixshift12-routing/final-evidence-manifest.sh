@@ -2,7 +2,13 @@
 set -eu
 run_dir=$(realpath "$1")
 rcx_dir=$(realpath "$2")
+scripts=$(cd "$(dirname "$0")/.." && pwd)
 cd "$run_dir"
+python3 "$scripts/check_streamed_straps.py" final-stream-check > final-stream-check/strap-comparison.json
+jq -e --slurpfile fixed fixed_names.json '
+  .passed and all(.metrics_v8_candidate | to_entries[] |
+    select(.key as $k | $fixed[0] | index($k)); .value.m1_um[1] == 0)
+' strict.json > /dev/null
 sha256sum -c filled-drc-input.sha256
 sha256sum -c filled-terminal-inputs.sha256
 sha256sum -c final-stream-check/inputs.sha256
@@ -12,7 +18,7 @@ sha256sum -c "$rcx_dir/packet/results.sha256"
 files=(chip/pt_chip_top.gds fill/analog_filled.gds route/routed.def strict.json
        routed-frozen.json final-pins-audit.json filled-pins-audit.json
        final-lo-extraction.json fill/ribbon-check.json fill/tx-model-provenance.json
-       final-stream-check/widths.json "$rcx_dir"/top_{min,max}.spef
+       final-stream-check/strap-comparison.json final-stream-check/widths.json "$rcx_dir"/top_{min,max}.spef
        "$rcx_dir/tx-route-loads.json" "$rcx_dir/rx/metrics.json" "$rcx_dir/packet/"*.json
        "$rcx_dir/driven-lo/metrics.json" "$rcx_dir/rx-loads.json")
 for file in "${files[@]}"; do test -s "$file"; done

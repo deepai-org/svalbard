@@ -1,6 +1,7 @@
 """Check six-route wired notes against the measured candidate and independent DEF comparison."""
 import argparse
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -26,7 +27,12 @@ def review(notes, stage, strict):
         a, b = metric['r_ohm']
         require(a > b > 0 and metric['m1_um'][1] == metric['single_cut'][1] == 0, name)
         row = f'| `{name}` | {a:.2f} | {b:.2f} | {100*(1-b/a):.1f}% |'
-        require(text.splitlines().count(row) == 1, 'route row '+name)
+        prose = [line for line in text.splitlines() if 'Per-net R v8→v9:' in line]
+        entries = re.findall(r'\b'+re.escape(name)+r' (\d+\.\d+)→(\d+\.\d+)', '\n'.join(prose))
+        if entries:
+            require(entries == [(f'{a:.1f}', f'{b:.1f}')] and row not in text, 'route values '+name)
+        else:
+            require(text.splitlines().count(row) == 1, 'route row '+name)
     risks, errors = parse_errata_rows(notes)
     require(not errors, errors)
     for risk in ('INT-39', 'WTX-08', 'TIM-13'):

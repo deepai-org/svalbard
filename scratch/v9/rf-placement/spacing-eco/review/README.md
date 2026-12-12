@@ -91,3 +91,17 @@ Of 497 records, 495 are unchanged including 166 unlocated entries that
 require separate terminal checks. The two changed records are unloaded
 VSS hooks HK195 and HK206, both edited in the ECO. Their measured overlaps
 increase from 0.11 µm² to 0.12 and 0.13 µm² respectively.
+
+Run `python3 check_terminals.py` to parse the archived DEF and verify all
+2,266 fixed terminals against raw, preview and release probes. Each stream
+has 450 distinct DC groups. The check includes the shared supply hooks
+and winding groups. It rejects a missing terminal, a terminal on two
+clusters, an open and a merged clock pair on each stream. The extraction
+checkpoints bind the first 800 nets to each GDS and the extraction script.
+The completed reports cover 813 nets.
+
+Run `python3 check_domains.py` to reconcile 173 K2 warnings against the raw
+and release probes, layout netlist and provider bindings. The checks cover
+367 supply groups, 166 provider pins and seven diode taps. Each replay
+also rejects six faults. Three routed hooks outside the fixed set use
+the raw layout netlist in this audit.

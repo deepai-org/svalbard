@@ -1,0 +1,113 @@
+{
+  "hashes": {
+    "nets.json": "8d46585da66984b3d9eee4a99e0bfa6cf6506935854890f15fa25bae90868b6a",
+    "killers/supply/k2_rf_real.json": "1dc519c22c38617acb6304f618a5caed4d4a144b2dd867b704bd2781f5debb92",
+    "layout-smoke/extract/layout.spice": "c107eb2ee6ce65b0d509ee3814ae5732a1b5ed000cde400e3d717cef6dad2862",
+    "pin-probes.json": "35e9fb78ce10dbf9c92c48a73fb054011853195f9da8c736feb0a10b531da728",
+    "release-stream/early-filled-check/pin-probes.json": "c3c11a57243bb90b4382c9fa000df6e0d080be7776d20f6f29550527c1cff372",
+    "chip/pt_chip_top.gds": "32951a5cf832edfdd5948c1278b42666441bf89911effe515c1f82887b176e63",
+    "release-stream/fill/analog_filled.gds": "93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673",
+    "probe-pins.json": "7299fdc8f65502d2c40721f1a9559d5ba07cd39f79587b2cd894c51ace3e8048",
+    "layout-smoke/summary.json": "d1e9d249671e9d10abedd3ac7387465af54163e9983a099733522d878791ceb5",
+    "killers/binding/k1-none.json": "27b9f9836b79a9c49d31a67d4c6921d06ff99e8f9bacb9ec89d20d565f49d374",
+    "killers/binding/connectivity.json": "06f2d148f02b6c03aff74c53d300373c8ef5a6d77b35b638cc48959fc4935cf0"
+  },
+  "results": {
+    "raw": {
+      "domains": [
+        "RAIL_conv",
+        "RAIL_debug",
+        "RAIL_lo",
+        "RAIL_lod",
+        "RAIL_pll",
+        "RAIL_rf_rx",
+        "RAIL_rf_tx",
+        "VDD",
+        "VDD_LO",
+        "VSS"
+      ],
+      "warnings": {
+        "VSS": 133,
+        "VDD": 33,
+        "RAIL_pll": 1,
+        "RAIL_debug": 1,
+        "RAIL_rf_rx": 1,
+        "RAIL_conv": 1,
+        "RAIL_lo": 1,
+        "RAIL_rf_tx": 1,
+        "RAIL_lod": 1
+      },
+      "terminal_groups": 367,
+      "raw_smoke_only": {
+        "VDD__HK50": "atb1_leaf46.VDD",
+        "VDD__HK54": "atb1_leaf52.VDD",
+        "VSS__HK249": "txmix_q.VSS"
+      },
+      "diode_pins": {
+        "antd_91.A": "RAIL_pll",
+        "antd_88.A": "RAIL_debug",
+        "antd_92.A": "RAIL_rf_rx",
+        "antd_87.A": "RAIL_conv",
+        "antd_89.A": "RAIL_lo",
+        "antd_93.A": "RAIL_rf_tx",
+        "antd_90.A": "RAIL_lod"
+      },
+      "controls": {
+        "hook": "wrong terminal io_bidir_39.CS",
+        "diode": "RAIL_pll",
+        "short": "rail short",
+        "smoke": "smoke UNVERIFIED hook VSS__HK316 io_bidir_39.CS (NOINST)",
+        "switch": "RAIL_rf_rx",
+        "missing": "missing hook txmix_q.VSS"
+      }
+    },
+    "filled": {
+      "domains": [
+        "RAIL_conv",
+        "RAIL_debug",
+        "RAIL_lo",
+        "RAIL_lod",
+        "RAIL_pll",
+        "RAIL_rf_rx",
+        "RAIL_rf_tx",
+        "VDD",
+        "VDD_LO",
+        "VSS"
+      ],
+      "warnings": {
+        "VSS": 133,
+        "VDD": 33,
+        "RAIL_pll": 1,
+        "RAIL_debug": 1,
+        "RAIL_rf_rx": 1,
+        "RAIL_conv": 1,
+        "RAIL_lo": 1,
+        "RAIL_rf_tx": 1,
+        "RAIL_lod": 1
+      },
+      "terminal_groups": 367,
+      "raw_smoke_only": {
+        "VDD__HK50": "atb1_leaf46.VDD",
+        "VDD__HK54": "atb1_leaf52.VDD",
+        "VSS__HK249": "txmix_q.VSS"
+      },
+      "diode_pins": {
+        "antd_91.A": "RAIL_pll",
+        "antd_88.A": "RAIL_debug",
+        "antd_92.A": "RAIL_rf_rx",
+        "antd_87.A": "RAIL_conv",
+        "antd_89.A": "RAIL_lo",
+        "antd_93.A": "RAIL_rf_tx",
+        "antd_90.A": "RAIL_lod"
+      },
+      "controls": {
+        "hook": "wrong terminal io_bidir_39.CS",
+        "diode": "RAIL_pll",
+        "short": "rail short",
+        "smoke": "smoke UNVERIFIED hook VSS__HK316 io_bidir_39.CS (NOINST)",
+        "switch": "RAIL_rf_rx",
+        "missing": "missing hook txmix_q.VSS"
+      }
+    }
+  }
+}

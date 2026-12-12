@@ -81,3 +81,23 @@ The waveform verifier checks file integrity, grid and measurements.
 The independent screen in screen.json preserves electrical failures
 including missing or late enable and missing post-enable rises. A clean
 replay means the archived results were reproduced, including failures.
+
+## Minimum parasitic enable result
+
+The minimum case also reached 45 ns and passed the original container
+watcher's completion and input checks after CLI timeout. The route
+has 25 resistors and 0.93168 pF, including 0.72934 pF of coupling.
+
+| Node | First above 1.65 V (ns) | Final (V) |
+|---|---:|---:|
+| Output buffer | 15.232 | 3.194 |
+| Bias enable | 15.625 | 3.190 |
+| Ring enable | 16.257 | 3.183 |
+
+The ring input exceeded 1.475 V at 14.510 ns and 2.655 V at 28.729 ns.
+It reached 1.65 V 4.089 ns earlier than in the maximum case. Again
+only the initial PH0 rise at 0.112 ns preceded the enable command.
+No PH0 or CKP0 rise followed it. Both cases therefore fail the short
+startup screen. Neither trace extends beyond 16.3 ns above 90% of the
+ring rail. The separate ideal-toggle results cannot establish that a
+10 ns off command reaches the routed ring or restarts it.

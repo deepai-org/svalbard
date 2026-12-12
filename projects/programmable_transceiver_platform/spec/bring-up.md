@@ -169,6 +169,7 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
      on RF, 220 µs at 25 MHz on wired). Enable the TX ring first. On RF, defer switching the shared reference
      pins to external LO until regulation is ready. Early switching left both ring enables low despite successful
      commits in the RTL test. Follow B3 and B19 for the change of source.
+   - **Wired CDR ring start (v10, Item 1).** The v9 R+C CDR ring does not start from a plain enable in simulation. After regulation is ready (`vreg_rx_ok` = 1) and the CDR ring is first enabled, clear `cdr_on` and commit, then set it again and commit. Keep `vreg_rx_ok` high throughout: `c_pll_cdr_en = cdr_on & vreg_rx_ok` also gates the ring bias. In simulation the 1→0→1 toggle started the ring at TT, SS and FF (10/4/17 PH0 rises in 20–45 ns) and at TT after a 1 µs low time (edges to 1030 ns). At TT the edges continued to 293 ns of a 300 ns run. In these open-loop runs VCTRL drifted to 0.82 V and the period settled near 7.5 ns. Without the toggle the same deck gives no edge. Check CLK_OBS for the CDR ring after the toggle and repeat it if there is no clock. [Toggle evidence](../../../scratch/v10/wired-enable/README.md#independent-review-of-as-toggle-experiments)
    - **CDR restart diagnostic with payload idle.** Stop traffic and deselect host_follow (code 5) on
      `debug.clk_select.host_clk` and, on RF, `debug.clk_select.conv_sample` before disabling the line PLL.
      Commit and check each change. Either consumer can cause rejection 0x35. Clear both `cdr.state.state`

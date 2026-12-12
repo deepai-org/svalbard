@@ -37,3 +37,9 @@ from compliance decisions.
 The archived decks and hash manifests retain staging paths. Replays
 use saved numerical data. Running ngspice again requires the original
 circuit and PDK files listed in dependencies.sha256.
+
+## Payload sensitivity
+
+Run `python3 packet_variation.py` to regenerate the packet inputs, replay the boundary check and compare all 330 cases to variation.json. The TT sweep uses six filter codes, eleven fixed RMS commands from 0.35 to 0.70 V and seeds 5–9 for 60 HE20 symbols each. The 0.50 V seed 5 results must match the six original commands exactly. Only the generated payload varies across seeds at each setting.
+
+Six cases exceed the carrier table. The other 324 include no joint pass. Among the 17 settings meeting every criterion except power across all seeds, code 1 at 0.475 V gave the highest minimum power at −12.14 dBm, with worst EVM −27.36 dB and minimum mask margin 0.61 dB. Code 3 at 0.50 V gave at least 9.70 dB mask margin and worst EVM −27.50 dB, with minimum power −13.22 dBm. These discrete comparisons do not qualify board operation or exclude a different result between sampled commands.

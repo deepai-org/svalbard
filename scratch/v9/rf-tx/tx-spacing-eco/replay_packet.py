@@ -10,7 +10,7 @@ from pathlib import Path
 import packet_tx
 from replay import here, tools, verify, read, digest
 
-def run():
+def run(extra=None):
     subprocess.run(['sha256sum','--quiet','-c','candidate-filters/results.sha256'],cwd=here,check=True)
     for src in (tools/'power-boundary.py',tools/'baseline-replay.json',tools.parents[1]/'v8/rf-chain/tx_metrics.py'):
         assert digest(src)==packet_tx.lookup(here/'boundary-inputs.sha256',src.name)
@@ -43,6 +43,8 @@ def run():
             assert digest(dac)==packet_tx.lookup(here/'packet-inputs.sha256',dac.name)
         result=subprocess.check_output([sys.executable,tools/'power-boundary.py',root])
         assert result==(here/'power-boundary.jsonl').read_bytes()
+        if extra is not None:
+            extra(sweep/"packet")
     print('All six fixed commands and six power targets reproduced')
 if __name__=='__main__':
     run()

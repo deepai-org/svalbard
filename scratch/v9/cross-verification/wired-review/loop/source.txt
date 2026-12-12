@@ -1,0 +1,9 @@
+chip pt_wired
+tree /home/ubuntu/svalbard-coord commit 92bda7a6c64e90783abfd3e94fc4c2332b076baa branch HEAD uncommitted 
+errata, register, notes from tree /tmp/v9b-publish-main commit fda04eb486808bdfbd676ed780fd7b1027b94927
+run /home/ubuntu/svalbard-coord/scratch/integration/v9-wired-six-a
+run:chip/pt_chip_top.gds 92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a
+run:route/routed.def c26a9a5ce39ce5f7b121018cc98b45196cdd82f1792b36bf8cbe86b42896afe0
+run:chip/manifest.json 39e46ed7b81f0bf063ff2122bab75b99366f0f263972a754b8343515de8ba636
+precheck gf180mcu-precheck 1.8.3 (f4fd988) PDK 18519922 LibreLane 3.1.0rc1 PDK_COMMIT ?= 18519922fbe66f4bb44388c662ab9bb1daa19f53
+date 2026-12-11T22:06:40Z

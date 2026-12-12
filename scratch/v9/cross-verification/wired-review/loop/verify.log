@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "errors": [],
+ "chip": "pt_wired",
+ "version": "v9",
+ "path": "/home/ubuntu/svalbard/scratch/release/.wired-loop-fda04eb4/pt_wired/v9",
+ "sha256": "67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8",
+ "errata_rows": 134,
+ "lyrdb_items": {
+  "07-klayout-density-density.klayout.lyrdb.gz": 0,
+  "09-klayout-zeroareapolygons-density.klayout.lyrdb.gz": 0,
+  "11-klayout-antenna-antenna.klayout.lyrdb.gz": 0,
+  "13-magic-drc-drc.magic.lyrdb.gz": 0,
+  "15-klayout-drc-drc.klayout.lyrdb.gz": 0
+ },
+ "chip_smoke": {
+  "present": true,
+  "state": "pass",
+  "mode": "layout",
+  "passed": true,
+  "selftest": true,
+  "faults_by_check": {},
+  "gds_sha256": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a",
+  "macro_sha": "7ea9b75cbe5d33eb",
+  "detail": "gds=92484ead0d0b macro=7ea9b75cbe5d selftest=pass faults=0"
+ },
+ "gds_info": {
+  "top": "pt_chip_top",
+  "w_um": 3932.0,
+  "h_um": 5122.0,
+  "cells": 2184,
+  "oas_ok": true
+ },
+ "ledger": {
+  "total": 123,
+  "pass": 0,
+  "erratum": 123,
+  "retired": 0,
+  "fail": 0,
+  "block_checks": 188,
+  "written": true
+ },
+ "baseline_check": {
+  "baseline": "/home/ubuntu/svalbard/scratch/release/pt_wired/v8",
+  "baseline_ledger_source": "LEDGER.md",
+  "baseline_chip_smoke": "pass",
+  "chip_smoke_regression": null,
+  "route_regress": {
+   "errors": [],
+   "alarms": [],
+   "waived": [],
+   "missing": [],
+   "reported": [],
+   "ok": true
+  },
+  "uncommitted_patches": [],
+  "missing_steps": [],
+  "dropped_errata_ids": [],
+  "added_errata_ids": [],
+  "unmitigated_drops": [],
+  "missing_reqs": [],
+  "req_regressions": [],
+  "block_check_regressions": []
+ }
+}
+READY: pt_wired v9 /home/ubuntu/svalbard/scratch/release/.wired-loop-fda04eb4/pt_wired/v9 67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8

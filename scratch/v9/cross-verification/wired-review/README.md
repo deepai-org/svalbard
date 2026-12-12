@@ -25,3 +25,11 @@ The coordinator still needs to select the release bundle.
 
 Run `python3 eye/check.py` to inspect the archived differences. Pass the
 full staging bundle directory as an argument to check every file hash.
+
+The `loop` directory records the secondary bundle refreshed at fda04eb4
+after the retimed wired loop diagnostic missed its zero-error gate.
+Run `python3 eye/check.py --loop` with an optional path to the complete
+v9 bundle. The GDS and physical reports match the earlier review. The
+errata identify both the TX eye miss and the behavioural sampler failure.
+The release verifier checks packaging and regressions. Its READY result
+does not qualify wired first light.

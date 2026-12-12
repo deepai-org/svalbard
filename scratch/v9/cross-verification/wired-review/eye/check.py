@@ -7,6 +7,15 @@ import sys
 if not __debug__:
     raise RuntimeError("Assertions required")
 root = Path(__file__).resolve().parent
+if sys.argv[1:2]==['--loop']:
+    sys.argv.pop(1)
+    root=root.parent/'loop'
+    score=json.loads((root.parents[1]/'wired-front-end/loop-results/FL_tt/score.json').read_text())
+    assert not score['bench_pass'] and score['recurrence_errors']==45 and score['bit_mismatches']==15
+    text=(root/'ERRATA.md').read_text()
+    assert '15 mismatches in 2,092 checked bits' in text and 'fda04eb4' in text
+    assert 'fda04eb4' in (root/'source.txt').read_text()
+assert len(sys.argv)<=2
 
 def hashes(stage):
     lines = (root/f'{stage}.sha256').read_text().splitlines()

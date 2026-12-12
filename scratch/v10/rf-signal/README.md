@@ -170,3 +170,15 @@ Use ideal, passive or cml. The external source starts at the historical
 4 Vpp open-circuit setting. Negative trims from −0.5 to −2 dB in
 0.5 dB steps model B31 attenuation. The current package has no
 requalified B3 window. These levels are simulation inputs only.
+
+### Settled mixer observations
+
+Each row uses a 1 pF load per output and the three-cycle interval above.
+The amplitudes are differential peak values at 5 MHz. The last columns
+count switch paths with any missed cycle and show the largest per-cycle
+minimum gate drive across all paths. These measurements omit the filter,
+ADC and recovered clock. They cannot establish R5 or leakage.
+
+| LO | RF MHz | I mV | Q mV | Q − I | Paths missing off | Worst minimum V |
+|---|---:|---:|---:|---:|---:|---:|
+| Ideal | 2405 | 161.43 | 161.50 | +91.27° | 0/8 | 0.4622 |

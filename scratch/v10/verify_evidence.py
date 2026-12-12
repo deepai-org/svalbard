@@ -44,6 +44,12 @@ def main():
             assert data['clockmux.HF']['rises_20_320']==2
             assert data['steps_above_4p1ps']==27
             assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
+    sys.path.insert(0,str(SIGNAL))
+    import front_compare
+    ideal=front_compare.matched(SIGNAL/'evidence','ideal','plus','settled','0')
+    assert ideal['peak_bin']==[3,3]
+    assert abs(ideal['mixer']['q_minus_i_deg']-91.27)<.01
+    assert all(x['periods']==1440 and not x['misses'] for x in ideal['switches'].values())
     if args.rtl:
         for name,flags in [('spi-replay',[]),('spi-board',['--board']),
                            ('recovery',['--board','--recover']),

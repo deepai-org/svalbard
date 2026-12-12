@@ -1,0 +1,32 @@
+# RF spacing repair checks
+
+Run `python3 check.py` here to verify selected results against the reviewed
+DEF and stream hashes. Recreate the boot reports with
+`scratch/v9/cross-verification/check_bootpath.py rf RUN RCX RCX/bootpath`.
+Use `--tt-only` for the early typical-corner result. This regenerates the
+decks, checks solver settings and reads the time traces in staging.
+
+The raw stream 32951a5c has 1,270 density markers. The filled preview
+4e5d57b3 has zero. Removing 799 fill instances or shapes from one 500 µm
+square produced three DCF.1a markers. The release stream still requires
+separate verification.
+
+Both streams contain the 20,756 distinct cuts expected from the 813 fixed
+routes. Relative to rejected d1209c1b the via counts changed on HOST_CLK,
+WIRE_CK and VREF_CONV. The dropped-cut control detected one missing HOST_CLK
+cut. All 27 protected nets stayed at or below their v8 resistance, Metal1
+length and single-cut counts. The four LO signal vertex counts and six
+ground contacts agree before and after fill.
+
+Raw LVS remains false under INT-41. All eleven finding records match signed
+v8 exactly. The independent short gate found zero new violations and the
+black-box check passed on 9,730 pins across 210 instances. K11 used the pad
+list and PDK models and detected all three seeded faults. Its input manifest
+records the preview stream for provenance. The model check cannot establish
+physical connectivity. Full sign-off and independent review remain required.
+
+All nine boot decks completed. The measured digital POR delays after VDD
+reached 90% were 41.17 ms typical, 46.18 ms slow and 35.11 ms fast. SPI
+preserved 32 clock edges and 16 MISO edges per deck with and without
+aggressors at each corner. The early typical-corner results match the
+corresponding rows of the three-corner replay.

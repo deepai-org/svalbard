@@ -1,0 +1,243 @@
+{
+ "gds": "chip/pt_chip_top.gds",
+ "top": "pt_chip_top",
+ "ref": "lvs/pt_chip_top.ref.spice",
+ "boxes": 87,
+ "extract_s": 468.6,
+ "findings": [
+  {
+   "net": "RAIL_lo",
+   "status": "internal",
+   "pins": 3,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "RAIL_lod",
+   "status": "internal",
+   "pins": 7,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "RAIL_pll",
+   "status": "internal",
+   "pins": 10,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "RAIL_rf_tx",
+   "status": "internal",
+   "pins": 7,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "RF_TX_N",
+   "status": "internal",
+   "pins": 2,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "RF_TX_P",
+   "status": "internal",
+   "pins": 2,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "VDD",
+   "status": "short+internal",
+   "pins": 291,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [
+    "digital.?VDD"
+   ],
+   "internal": [
+    "<via_20>.?unlabelled",
+    "<via_26>.?unlabelled",
+    "<via_8>.?unlabelled",
+    "digital.?VDD"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "VDD_LO",
+   "status": "internal",
+   "pins": 6,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_20>.?unlabelled",
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "VREG_CDR",
+   "status": "internal",
+   "pins": 2,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "VREG_TX",
+   "status": "internal",
+   "pins": 2,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [],
+   "internal": [
+    "<via_26>.?unlabelled"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  },
+  {
+   "net": "VSS",
+   "status": "short+internal",
+   "pins": 530,
+   "pieces": 1,
+   "not_connected": [],
+   "shorted_to": [
+    "digital.?VSS"
+   ],
+   "internal": [
+    "<5LM_METAL_RAIL$2>.?unlabelled",
+    "<gf180mcu_fd_io__fillnc>.?unlabelled",
+    "<via_20>.?unlabelled",
+    "<via_26>.?unlabelled",
+    "<via_8>.?unlabelled",
+    "digital.?VSS"
+   ],
+   "untruncated": true,
+   "pieces_members": []
+  }
+ ],
+ "pins_joined_inside": {
+  "pt_lc_qvco5": [
+   [
+    "IN",
+    "IP"
+   ],
+   [
+    "QN",
+    "QP"
+   ]
+  ],
+  "pt_lna_deg": [
+   [
+    "A",
+    "B"
+   ]
+  ],
+  "pt_lna_ind": [
+   [
+    "A",
+    "B"
+   ]
+  ]
+ },
+ "dc_joined_ref_nets": [
+  "LNA_SRC_N+LNA_SRC_P+LNA_TAIL",
+  "LNA_TANK_N+LNA_TANK_P+LNA_VTK",
+  "LOI_IN+LOI_IP",
+  "LOI_QN+LOI_QP"
+ ],
+ "float_exceptions": [],
+ "by_name": {
+  "match": 1170,
+  "single-pin here (other ends not bound to layout): not checkable": 7,
+  "internal": 9,
+  "short+internal": 2
+ },
+ "ref_nets": 1194,
+ "nets_with_bound_pins": 1188,
+ "instances_bound": 263,
+ "instances_in_ref_not_bound": [],
+ "layout_subcircuits_not_in_manifest": {
+  "via_8": 50663,
+  "via_26": 1734959,
+  "via_20": 59019,
+  "gf180mcu_fd_io__fillnc": 20,
+  "gf180mcu_fd_io__fill1": 58,
+  "gf180mcu_fd_io__fill5": 78,
+  "gf180mcu_fd_io__fill10": 906,
+  "gf180mcu_fd_io__cor": 4,
+  "5LM_METAL_RAIL$2": 12
+ },
+ "layout_nets_on_no_reference_net": [],
+ "by_name_clean": false,
+ "klayout_compare": false,
+ "klayout_counts": {
+  "circuit_mismatch": 13,
+  "pin_mismatch": 28,
+  "circuit_skipped": 1
+ },
+ "klayout_messages": [
+  "circuit 5LM_METAL_RAIL$2 ",
+  "circuit gf180mcu_ws_ip__project_id ",
+  "circuit gf180mcu_ws_ip__shuttle_id ",
+  "circuit gf180mcu_ws_ip__qrcode_id ",
+  "circuit gf180mcu_fd_io__fill5 ",
+  "circuit gf180mcu_fd_io__fill1 ",
+  "circuit via_20 ",
+  "circuit via_8 ",
+  "circuit gf180mcu_ws_ip__marker ",
+  "circuit gf180mcu_fd_io__fillnc ",
+  "circuit gf180mcu_fd_io__cor ",
+  "circuit gf180mcu_fd_io__fill10 ",
+  "circuit via_26 ",
+  "circuit skipped pt_chip_top Circuits pt_chip_top and PT_CHIP_TOP could not be compared because the following subcircuits failed to compare:\n  A: 5LM_METAL_RAIL$2,gf180mcu_fd_io__cor,gf180mcu_fd_io__fill1,gf180mcu_fd_io__fill10,gf180mcu_fd_io__fill5,gf180mcu_fd_io__fillnc,pad_refpad,pad_rf_pair,pt_decap_120x125,pt_decap_120x80,pt_decap_125x120,pt_decap_160x318,pt_decap_455x387,pt_decap_80x80,pt_digital_macro,pt_lc_qvco5\n  B: PAD_REFPAD,PAD_RF_PAIR,PT_DECAP_120X125,PT_DECAP_120X80,PT_DECAP_125X120,PT_DECAP_160X318,PT_DECAP_455X387,PT_DECAP_80X80,PT_DIGITAL_MACRO,PT_LC_QVCO5,PT_LNA_DEG,PT_LNA_IND"
+ ],
+ "total_s": 482.3,
+ "pass": false
+}

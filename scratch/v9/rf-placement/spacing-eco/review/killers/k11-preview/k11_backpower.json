@@ -1,0 +1,1428 @@
+{
+ "chips": {
+  "rf": [
+   {
+    "site": "inputs[11].pad",
+    "side": "west",
+    "net": "BB_I_P",
+    "inst": "pad_bb_i",
+    "cell": "pad_rf_pair",
+    "float_vdd": 2.637,
+    "core_vdd": 2.481,
+    "held_mA": 39.198,
+    "hv": null,
+    "hv0": null,
+    "board_rules": [
+     "B26",
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B26,B53)"
+   },
+   {
+    "site": "inputs[9].pad",
+    "side": "west",
+    "net": "RF_RX_P",
+    "inst": "pad_rf_rx",
+    "cell": "pad_rf_pair",
+    "float_vdd": 2.637,
+    "core_vdd": 2.481,
+    "held_mA": 39.198,
+    "hv": null,
+    "hv0": null,
+    "board_rules": [
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B53)"
+   },
+   {
+    "site": "inputs[7].pad",
+    "side": "west",
+    "net": "BB_Q_P",
+    "inst": "pad_bb_q",
+    "cell": "pad_rf_pair",
+    "float_vdd": 2.637,
+    "core_vdd": 2.481,
+    "held_mA": 39.198,
+    "hv": null,
+    "hv0": null,
+    "board_rules": [
+     "B26",
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B26,B53)"
+   },
+   {
+    "site": "inputs[1].pad",
+    "side": "west",
+    "net": "RF_TX_P",
+    "inst": "pad_rf_tx",
+    "cell": "pad_rftxpad",
+    "float_vdd": 0.0,
+    "core_vdd": 0.0,
+    "held_mA": 0.0,
+    "hv": null,
+    "hv0": null,
+    "board_rules": [
+     "B53",
+     "B17"
+    ],
+    "class": "ok"
+   },
+   {
+    "site": "bidir[16].pad",
+    "side": "east",
+    "net": "POR_BYPASS",
+    "inst": "pad_por_bypass",
+    "cell": "gf180mcu_fd_io__in_c",
+    "float_vdd": 2.785,
+    "core_vdd": 2.675,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.469,
+     "i_pad_mA": 0.01,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B49",
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B49,B53)"
+   },
+   {
+    "site": "bidir[20].pad",
+    "side": "east",
+    "net": "REF_IN",
+    "inst": "pad_ref",
+    "cell": "pad_refpad",
+    "float_vdd": 2.678,
+    "core_vdd": 2.543,
+    "held_mA": 43.121,
+    "hv": null,
+    "hv0": null,
+    "board_rules": [
+     "B26",
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B26,B53)"
+   },
+   {
+    "site": "bidir[23].pad",
+    "side": "east",
+    "net": "AUX_CLK_P",
+    "inst": "pad_aux_clk",
+    "cell": "pad_refpad",
+    "float_vdd": 2.678,
+    "core_vdd": 2.543,
+    "held_mA": 43.121,
+    "hv": null,
+    "hv0": null,
+    "board_rules": [
+     "B26",
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B26,B53)"
+   },
+   {
+    "site": "analog[1].pad",
+    "side": "north",
+    "net": "ATB1",
+    "inst": "atb1_io",
+    "cell": "gf180mcu_fd_io__asig_5p0",
+    "float_vdd": 2.697,
+    "core_vdd": 2.575,
+    "held_mA": 45.232,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.383,
+     "i_pad_mA": 0.004,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 78.116,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B7"
+    ],
+    "class": "survivable (LU-03 class: board rule B7)"
+   },
+   {
+    "site": "analog[0].pad",
+    "side": "north",
+    "net": "ATB0",
+    "inst": "atb0_io",
+    "cell": "gf180mcu_fd_io__asig_5p0",
+    "float_vdd": 2.697,
+    "core_vdd": 2.575,
+    "held_mA": 45.232,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.383,
+     "i_pad_mA": 0.004,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 78.116,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B7"
+    ],
+    "class": "survivable (LU-03 class: board rule B7)"
+   },
+   {
+    "site": "bidir[39].pad",
+    "side": "north",
+    "net": "DBG_OBS1",
+    "inst": "debug_pads",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[38].pad",
+    "side": "north",
+    "net": "DBG_OBS0",
+    "inst": "debug_pads",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[37].pad",
+    "side": "north",
+    "net": "CLK_OBS",
+    "inst": "debug_pads",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[36].pad",
+    "side": "north",
+    "net": "H2D[9]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[35].pad",
+    "side": "north",
+    "net": "H2D[8]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[34].pad",
+    "side": "north",
+    "net": "H2D_CLK",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[33].pad",
+    "side": "north",
+    "net": "H2D[7]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[32].pad",
+    "side": "north",
+    "net": "H2D[6]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[31].pad",
+    "side": "north",
+    "net": "H2D[5]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[30].pad",
+    "side": "north",
+    "net": "H2D[4]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[29].pad",
+    "side": "north",
+    "net": "H2D[3]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[28].pad",
+    "side": "north",
+    "net": "H2D[2]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[27].pad",
+    "side": "north",
+    "net": "H2D[1]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[26].pad",
+    "side": "north",
+    "net": "H2D[0]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "clk_pad",
+    "side": "south",
+    "net": "D2H[0]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "rst_n_pad",
+    "side": "south",
+    "net": "RESET_N",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__in_s",
+    "float_vdd": 2.785,
+    "core_vdd": 2.675,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.469,
+     "i_pad_mA": 0.01,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B49",
+     "B26",
+     "B6",
+     "B53"
+    ],
+    "class": "survivable (LU-03 class: board rule B49,B26,B6,B53)"
+   },
+   {
+    "site": "bidir[0].pad",
+    "side": "south",
+    "net": "D2H[1]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[1].pad",
+    "side": "south",
+    "net": "D2H[2]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[2].pad",
+    "side": "south",
+    "net": "D2H[3]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[3].pad",
+    "side": "south",
+    "net": "D2H[4]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[4].pad",
+    "side": "south",
+    "net": "D2H[5]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[5].pad",
+    "side": "south",
+    "net": "D2H_CLK",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[6].pad",
+    "side": "south",
+    "net": "D2H[6]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[7].pad",
+    "side": "south",
+    "net": "D2H[7]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[8].pad",
+    "side": "south",
+    "net": "D2H[8]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[9].pad",
+    "side": "south",
+    "net": "D2H[9]",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   },
+   {
+    "site": "bidir[10].pad",
+    "side": "south",
+    "net": "SPI_CS_N",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B50",
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B50,B6)"
+   },
+   {
+    "site": "bidir[11].pad",
+    "side": "south",
+    "net": "SPI_SCLK",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B50",
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B50,B6)"
+   },
+   {
+    "site": "bidir[12].pad",
+    "side": "south",
+    "net": "SPI_MOSI",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "float_vdd": 2.815,
+    "core_vdd": 2.692,
+    "held_mA": 79.459,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.5,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 145.434,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B50",
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B50,B6)"
+   },
+   {
+    "site": "bidir[13].pad",
+    "side": "south",
+    "net": "SPI_MISO",
+    "inst": "host",
+    "cell": "gf180mcu_fd_io__bi_t",
+    "float_vdd": 2.803,
+    "core_vdd": 2.676,
+    "held_mA": 79.005,
+    "hv": {
+     "v_drive": 5.0,
+     "v_vdd": 4.488,
+     "i_pad_mA": 0.006,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "hv0": {
+     "v_drive": 5.0,
+     "i_pad_mA": 144.999,
+     "oxide_over_n": 0,
+     "oxide_over": []
+    },
+    "board_rules": [
+     "B6"
+    ],
+    "class": "survivable (LU-03 class: board rule B6)"
+   }
+  ]
+ },
+ "neg": {
+  "neg_diode": {
+   "base_float_vdd": 0.0,
+   "seeded_float_vdd": 2.614,
+   "detected": true
+  },
+  "neg_oxide": {
+   "seeded_hv_over": [
+    [
+     5.0,
+     3.63,
+     "XSEED",
+     "nfet_03v3"
+    ]
+   ],
+   "detected": true
+  },
+  "neg_board": {
+   "rules_after_seed": [],
+   "detected": true
+  }
+ },
+ "bringup_section0": {
+  "RESET_N low before ramp": true,
+  "partners gated before supply valid": true,
+  "FPGA pins isolated (B6)": true,
+  "POR_BYPASS jumper not fitted": true,
+  "back-fed supply discharged": true,
+  "supply slew / no hot-plug": true
+ },
+ "p0": [],
+ "findings": [],
+ "families": {
+  "pad_rf_pair (3.3, 50.0, None)": {
+   "cell": "pad_rf_pair",
+   "netlist": "analog/pads/generated/stress-safe-families/rf-pair/physical-r-typ.spice",
+   "partner": "logic-level partner / DC-coupled 3.3 V clock 50 ohm",
+   "mosfets": 348,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.637,
+    "i_pad_mA": 0.003,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.481,
+    "i_pad_mA": 0.113,
+    "v_pad": 3.294,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 0.5,
+    "v_vdd": 0.02,
+    "i_pad_mA": 39.198,
+    "v_pad": 1.34,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "pad_rftxpad (3.3, 50.0, None)": {
+   "cell": "pad_rftxpad",
+   "netlist": "analog/pads/generated/stress-safe-families/rf-tx/physical-r-typ.spice",
+   "partner": "logic-level partner / DC-coupled 3.3 V clock 50 ohm",
+   "mosfets": 348,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 1000000.0,
+    "v_vdd": 0.0,
+    "i_pad_mA": 0.0,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 22000.0,
+    "v_vdd": 0.0,
+    "i_pad_mA": 0.0,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 0.5,
+    "v_vdd": 0.0,
+    "i_pad_mA": 0.0,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "gf180mcu_fd_io__in_c (3.3, 25.0, 5.0)": {
+   "cell": "gf180mcu_fd_io__in_c",
+   "netlist": "/home/ubuntu/svalbard/scratch/integration/signoff-run/pc183/pdk/ciel/gf180mcu/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/gf180mcuD/libs.ref/gf180mcu_fd_io/spice/gf180mcu_fd_io.spice",
+   "partner": "jumper to the die rail (cannot drive an unpowered die); 25 ohm host-pin case for margin",
+   "mosfets": 182,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.785,
+    "i_pad_mA": 0.006,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.675,
+    "i_pad_mA": 0.125,
+    "v_pad": 3.297,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.04,
+    "i_pad_mA": 79.005,
+    "v_pad": 1.325,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 4.469,
+    "i_pad_mA": 0.01,
+    "v_pad": 5.0,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv0": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.072,
+    "i_pad_mA": 144.999,
+    "v_pad": 1.375,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "pad_refpad (3.3, 50.0, None)": {
+   "cell": "pad_refpad",
+   "netlist": "analog/pads/generated/stress-safe-families/reference/physical-r-typ.spice",
+   "partner": "logic-level partner / DC-coupled 3.3 V clock 50 ohm",
+   "mosfets": 0,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.678,
+    "i_pad_mA": 0.008,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.543,
+    "i_pad_mA": 0.121,
+    "v_pad": 3.294,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 0.5,
+    "v_vdd": 0.022,
+    "i_pad_mA": 43.121,
+    "v_pad": 1.144,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "gf180mcu_fd_io__asig_5p0 (3.3, 50.0, 5.0)": {
+   "cell": "gf180mcu_fd_io__asig_5p0",
+   "netlist": "/home/ubuntu/svalbard/scratch/integration/signoff-run/pc183/pdk/ciel/gf180mcu/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/gf180mcuD/libs.ref/gf180mcu_fd_io/spice/gf180mcu_fd_io.spice",
+   "partner": "ATB force 50 ohm (B7)",
+   "mosfets": 0,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.697,
+    "i_pad_mA": 0.003,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.575,
+    "i_pad_mA": 0.117,
+    "v_pad": 3.294,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 50.0,
+    "r_load": 0.5,
+    "v_vdd": 0.023,
+    "i_pad_mA": 45.232,
+    "v_pad": 1.038,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv": {
+    "v_drive": 5.0,
+    "r_src": 50.0,
+    "r_load": 1000000.0,
+    "v_vdd": 4.383,
+    "i_pad_mA": 0.004,
+    "v_pad": 5.0,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv0": {
+    "v_drive": 5.0,
+    "r_src": 50.0,
+    "r_load": 0.5,
+    "v_vdd": 0.039,
+    "i_pad_mA": 78.116,
+    "v_pad": 1.094,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "gf180mcu_fd_io__bi_24t (3.3, 25.0, 5.0)": {
+   "cell": "gf180mcu_fd_io__bi_24t",
+   "netlist": "/home/ubuntu/svalbard/scratch/integration/signoff-run/pc183/pdk/ciel/gf180mcu/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/gf180mcuD/libs.ref/gf180mcu_fd_io/spice/gf180mcu_fd_io.spice",
+   "partner": "FPGA LVCMOS33 3.3 V / 25 ohm",
+   "mosfets": 182,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.815,
+    "i_pad_mA": 0.004,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.692,
+    "i_pad_mA": 0.123,
+    "v_pad": 3.297,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.04,
+    "i_pad_mA": 79.459,
+    "v_pad": 1.314,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 4.5,
+    "i_pad_mA": 0.006,
+    "v_pad": 5.0,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv0": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.073,
+    "i_pad_mA": 145.434,
+    "v_pad": 1.364,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "gf180mcu_fd_io__bi_t (3.3, 25.0, 5.0)": {
+   "cell": "gf180mcu_fd_io__bi_t",
+   "netlist": "/home/ubuntu/svalbard/scratch/integration/signoff-run/pc183/pdk/ciel/gf180mcu/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/gf180mcuD/libs.ref/gf180mcu_fd_io/spice/gf180mcu_fd_io.spice",
+   "partner": "FPGA LVCMOS33 3.3 V / 25 ohm",
+   "mosfets": 182,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.803,
+    "i_pad_mA": 0.004,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.676,
+    "i_pad_mA": 0.122,
+    "v_pad": 3.297,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.04,
+    "i_pad_mA": 79.005,
+    "v_pad": 1.325,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 4.488,
+    "i_pad_mA": 0.006,
+    "v_pad": 5.0,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv0": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.072,
+    "i_pad_mA": 144.999,
+    "v_pad": 1.375,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  },
+  "gf180mcu_fd_io__in_s (3.3, 25.0, 5.0)": {
+   "cell": "gf180mcu_fd_io__in_s",
+   "netlist": "/home/ubuntu/svalbard/scratch/integration/signoff-run/pc183/pdk/ciel/gf180mcu/versions/18519922fbe66f4bb44388c662ab9bb1daa19f53/gf180mcuD/libs.ref/gf180mcu_fd_io/spice/gf180mcu_fd_io.spice",
+   "partner": "FPGA LVCMOS33 3.3 V / 25 ohm",
+   "mosfets": 182,
+   "float": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 2.785,
+    "i_pad_mA": 0.006,
+    "v_pad": 3.3,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "core": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 22000.0,
+    "v_vdd": 2.675,
+    "i_pad_mA": 0.125,
+    "v_pad": 3.297,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "held": {
+    "v_drive": 3.3,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.04,
+    "i_pad_mA": 79.005,
+    "v_pad": 1.325,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 1000000.0,
+    "v_vdd": 4.469,
+    "i_pad_mA": 0.01,
+    "v_pad": 5.0,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   },
+   "hv0": {
+    "v_drive": 5.0,
+    "r_src": 25.0,
+    "r_load": 0.5,
+    "v_vdd": 0.072,
+    "i_pad_mA": 144.999,
+    "v_pad": 1.375,
+    "oxide_over": [],
+    "oxide_over_n": 0
+   }
+  }
+ },
+ "verdict": "PASS"
+}

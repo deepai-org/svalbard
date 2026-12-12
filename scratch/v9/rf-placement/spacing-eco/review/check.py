@@ -1,0 +1,114 @@
+"""Check candidate identities and selected RF measurements. Run under normal Python."""
+from pathlib import Path
+import hashlib
+import gzip
+import json
+
+if not __debug__:
+    raise RuntimeError("Assertions required")
+here = Path(__file__).resolve().parent
+repo = here.parents[4]
+
+def read(name):
+    return json.loads((here / name).read_text())
+
+def manifest(path):
+    return {name: digest for digest, name in
+            (row.split("  ", 1) for row in path.read_text().splitlines())}
+
+ref = manifest(repo / "projects/programmable_transceiver_platform/integration/signoff/eco/rf-ground-link.sha256")
+raw = ref["chip/pt_chip_top.gds"]
+filled = ref["fill/analog_filled.gds"]
+assert raw.startswith("32951a5c") and filled.startswith("4e5d57b3")
+assert hashlib.sha256((here / "../strict.json").read_bytes()).hexdigest() == ref["strict.json"]
+strict = read("../strict.json")
+assert strict["candidate_def_sha256"] == ref["route/routed.def"]
+nets = strict["metrics_v8_candidate"]
+assert len(nets) == 27 and strict["passed"] and not strict["failures"]
+for name, row in nets.items():
+    for key in ("r_ohm", "m1_um", "single_cut"):
+        before, after = row[key]
+        assert 0 <= after <= before, (name, key)
+
+before = read("final-lo-extraction.json")
+after = read("filled-lo-extraction.json")
+assert before.pop("gds_sha256") == raw and after.pop("gds_sha256") == filled
+assert before == after and set(before["grounded"]) == {
+    f"{block}/VSS_{i}" for block in ("rx_pair", "lo_txbuf") for i in (1, 2, 3)}
+assert set(before["signal_vertices"]) == {"LO_IP", "LO_IN", "LO_QP", "LO_QN"}
+
+bb = read("signoff/lvs_bb/summary.json")
+assert bb["pass"] and bb["lvs_pass"] and bb["gds_sha256"] == raw
+assert (bb["pins_checked"], bb["instances_bound"]) == (9730, 210)
+delta = read("lvs/v8-delta.json")
+assert delta["gds"] == raw and delta["delta"] == {}
+for path, digest in manifest(here / "lvs/ground-check.sha256").items():
+    if path.startswith("lvs/") and not path.endswith(".spice"):
+        assert hashlib.sha256((here/path).read_bytes()).hexdigest() == digest
+assert delta["candidate_report"] == hashlib.sha256((here / "lvs/chip/lvs.json").read_bytes()).hexdigest()
+assert (here / "lvs/independent-short-gate.log").read_text().strip() == "LVS GATE PASS: 0 finding(s)"
+
+assert delta["baseline_report"] == hashlib.sha256((here / "lvs/v8.json").read_bytes()).hexdigest()
+old, new = read("lvs/v8.json"), read("lvs/chip/lvs.json")
+assert new["pass"] is False and not new["instances_in_ref_not_bound"]
+assert len(new["findings"]) == 11 and old["findings"] == new["findings"]
+assert read("drc/chip_density/counts.json")["total"] == 1270
+assert f"sha256={raw} decks=density deck=live workers=1 exit=0" in (here/"drc/chip_density/meta.txt").read_text()
+
+k = read("killers/k11-preview/k11_backpower.json")
+assert manifest(here / "killers/k11-preview/inputs.sha256")["fill/analog_filled.gds"] == filled
+assert k["verdict"] == "PASS" and not k["findings"]
+assert len(k["neg"]) == 3 and all(row["detected"] for row in k["neg"].values())
+assert read("drc/final_filled_density/counts.json")["total"] == 0
+assert f"sha256={filled} decks=density deck=live workers=1 exit=0" in (here/"drc/final_filled_density/meta.txt").read_text()
+assert read("drc/chip_filled_density_negctl/counts.json")["total"] > 0
+assert (here/"drc/chip_filled_density_negctl/src_sha256").read_text().strip() == filled
+
+def check_boot(report, corners):
+    assert report["corners"] == corners and report["chip"] == "rf"
+    for key in ("chip/pt_chip_top.gds", "route/routed.def"):
+        value, = [v for p,v in report["inputs"].items() if p.endswith("/" + key)]
+        assert value == ref[key]
+    rows = report["analysis"]
+    assert len(rows) == 3 * len(corners) and set(rows) == set(report["waveforms"])
+    for corner in corners:
+        por = rows["powerup_"+corner]["digital_por_n"]
+        assert por["asserted_at_1v"] and len(por["releases"]) == 1 and not por["reasserts"]
+        assert 5 <= por["release_after_vdd90_ms"] <= 60
+        for suffix in ("", "_aggr"):
+            spi = rows["spi_"+corner+suffix]
+            clk = spi["spi_sclk"]
+            assert clk["board_edges"] == clk["macro_pin_edges"] == clk["receiver_edges"] == 32
+            assert max(clk["delay_receiver_ns"]) < 20 and clk["slew_pin_ns"] < 10
+            miso = spi["spi_miso"]
+            assert miso["driver_edges"] == miso["pad_edges"] == miso["board_edges"] == 16
+        print(corner, "POR delay (ms)", por["release_after_vdd90_ms"])
+
+check_boot(read("boot-tt.json"), ["tt"])
+
+def via(stage):
+    return json.loads(gzip.decompress((here / f"via-audit/{stage}.json.gz").read_bytes()))
+
+rejected = via("rejected")
+assert rejected["gds_sha256"].startswith("d1209c1b")
+assert rejected["distinct_cuts"] == 20872
+unfilled = via("unfilled")
+for stage, gds in (("unfilled", raw), ("filled", filled), ("control", filled)):
+    row = via(stage)
+    assert row["gds_sha256"] == gds and row["def_sha256"] == ref["route/routed.def"]
+    assert row["distinct_cuts"] == 20756 and not row["shared"]
+    assert row["nets"] == unfilled["nets"] and len(row["nets"]) == 813
+    if stage == "control":
+        assert row["dropped"] and row["missing"] == [["HOST_CLK", "HMC_Via4_2X2", *row["dropped"]]]
+    else:
+        assert not row["missing"] and row["dropped"] is None
+assert rejected["nets"].keys() == unfilled["nets"].keys()
+assert {n for n,v in rejected["nets"].items()
+        if v["via_counts"] != unfilled["nets"][n]["via_counts"]} == {"HOST_CLK", "VREF_CONV", "WIRE_CK"}
+full = read("boot-full.json")
+early = read("boot-tt.json")
+check_boot(full, ["tt", "ss", "ff"])
+assert full["inputs"] == early["inputs"]
+for key in ("analysis", "waveforms"):
+    assert all(full[key][case] == data for case, data in early[key].items())
+print("Selected RF checks passed", raw)

@@ -146,4 +146,22 @@ assert gap['minimum_um'] == 229.645 and gap['meets_200um']
 paths = read('early-filled-check/lengths.json')
 assert sorted(r['length_um'] for b in paths.values() for r in b['routes'].values()) == [1895.99]*4 + [5123.95]*4
 assert unfilled['nets']['RAIL_rf_tx']['wire_nm']['Metal2'] == 64840
+ribbon = read('ribbon-check.json')
+assert ribbon['gds_sha256'] == filled and ribbon['missing_um2'] == 0
+assert len(ribbon['dummy']) == 5 and all(d['overlap_um2'] == 0 for d in ribbon['dummy'].values())
+for s in lo['spirals']:
+    assert s['x_um'] in (2560, 3100.4)
+    for pad, gap in [('pad_rf_rx', 1200.5), ('pad_rf_tx', 3732.5)]:
+        assert min(abs(s['y_um']-y) for y in lo['pad_opening_y_um'][pad]) == gap
+wells = here/'killers/k8-full'
+assert manifest(wells/'rf.sha256')['/tmp/v9b-route-staging/rf813-clean-v2/chip/pt_chip_top.gds'] == raw
+for path, digest in manifest(wells/'rf-results.sha256').items():
+    assert hashlib.sha256((wells/path).read_bytes()).hexdigest() == digest
+for seed, finding in [('none', None), ('spice_wrong_bulk', 'wrong_domain_5v_pmos_bulk'),
+                      ('gds_drop_ntap', 'untapped_active_nwell')]:
+    w = read(f'killers/k8-full/rf-{seed}.json')
+    assert w['counts']['spice_blocks_scanned'] == 53
+    assert w['counts']['spice_mos_scanned'] == 43836 + (seed == 'spice_wrong_bulk')
+    assert w['pass_'] is (finding is None)
+    assert {f['kind'] for f in w['p0_findings']} == ({finding} if finding else set())
 print("Selected RF checks passed", raw)

@@ -51,7 +51,7 @@ def main():
             assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
     sys.path.insert(0,str(SIGNAL))
     import front_compare
-    for lo,case,angle in [('ideal','plus',91.27),('cml','plus',87.70),('cml','minus',-92.56)]:
+    for lo,case,angle in [('ideal','plus',91.27),('ideal','minus',-93.36),('cml','plus',87.70),('cml','minus',-92.56)]:
         result=front_compare.matched(SIGNAL/'evidence',lo,case,'settled','0')
         assert result['peak_bin']==[3,3]
         assert abs(result['mixer']['q_minus_i_deg']-angle)<.01

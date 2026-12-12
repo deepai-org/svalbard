@@ -169,7 +169,20 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
      on RF, 220 µs at 25 MHz on wired). Enable the TX ring first. On RF, defer switching the shared reference
      pins to external LO until regulation is ready. Early switching left both ring enables low despite successful
      commits in the RTL test. Follow B3 and B19 for the change of source.
-   - **Wired CDR ring start (v10, Item 1).** The v9 R+C CDR ring does not start from a plain enable in simulation. After regulation is ready (`vreg_rx_ok` = 1) and the CDR ring is first enabled, clear `cdr.state.state` and `ring_c.config.line_pll` together and commit, then restore the CDR request (`cdr.state.state` = 2) in a separate commit, as in the restart diagnostic below. This drives the internal `cdr_on` 1→0→1. Keep `vreg_rx_ok` high throughout: `c_pll_cdr_en = cdr_on & vreg_rx_ok` also gates the ring bias. Then acquire frequency with PFD mode before switching to data mode. In simulation the 1→0→1 toggle started the ring at TT, SS and FF (10/4/17 PH0 rises in 20–45 ns) and at TT after a 1 µs low time (edges to 1030 ns). At TT the edges continued to 300 ns (284 ns after re-enable) with PFD mode low, so no frequency loop acted: VCTRL drifted to 0.82 V and the period settled near 7.5 ns. These are short ideal-source diagnostics. They do not meet the v10 Item 1 gate (>= 300 ns with the real loop), and they do not cover frequency or divider lock, regulated rails or the 100.5 µs SPI low time. With PFD mode high (37.5 MHz reference, same TT deck) the ring kept running to 300 ns at about 680 MHz in the last 100 ns, VCTRL 1.09–1.21 V, 13% above the 600 MHz target and not yet settled. This shows the frequency loop holding the ring after the toggle. It does not show lock, data-mode tracking or SS/FF behaviour. Without the toggle the same deck gives no edge. Check CLK_OBS for the CDR ring after the toggle and repeat it if there is no clock. [Toggle evidence](../../../scratch/v10/wired-enable/README.md#independent-review-of-as-toggle-experiments)
+   - **Wired CDR ring start (WRX-23, open).** The plain enable in the wired C6 test produced no post-command
+     clock edges. Follow the restart diagnostic above with both consumers idle. Keep the regulator ready throughout.
+     Restoring `cdr.state.state` to 2 with `ring_c.config.line_pll` at 0 enables data mode and holds the ring PFD
+     in reset. Check CLK_OBS 14 before attempting capture. Keep payload disabled if the clock is missing or wrong.
+     - In the ideal 10 ns toggle tests, PH0 rose 10 times at TT, 4 at SS and 17 at FF from 20 to 45 ns. FF
+       required relaxed solver tolerances. A separate 1 µs TT disable produced five rises after re-enable.
+       With PFD mode low and no tracking data, the last TT PH0 rise was at 292.806 ns of a 300 ns simulation.
+     - **Separate line PLL diagnostic.** Setting `ring_c.config.line_pll` to 1 releases the PFD. With a 37.5 MHz
+       reference and /16 feedback, the last TT PH0 rise was at 299.458 ns. In the last 100 ns VCTRL ranged from
+       1.162 to 1.292 V and PH0 averaged 679.5 MHz, 13.25% above the 600 MHz target. Neither lock nor a handoff
+       to data mode was demonstrated.
+     - Both 300 ns runs cover only 284 ns after the re-enable command. The [toggle tests](../../../scratch/v10/wired-enable/README.md#independent-review-of-as-toggle-experiments)
+       use ideal sources. They leave regulated startup, the routed enable waveform, the 100.5 µs SPI interval,
+       sustained operation for at least 300 ns, division and data-mode tracking unverified.
    - **CDR restart diagnostic with payload idle.** Stop traffic and deselect host_follow (code 5) on
      `debug.clk_select.host_clk` and, on RF, `debug.clk_select.conv_sample` before disabling the line PLL.
      Commit and check each change. Either consumer can cause rejection 0x35. Clear both `cdr.state.state`

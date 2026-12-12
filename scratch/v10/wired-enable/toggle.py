@@ -50,6 +50,8 @@ def analyze(deck,rc,raw,pfd=False):
     if pfd:
         assert 'VREF refs 0 PULSE(0 3.3 5n 200p 200p 1.313333e-08 2.666667e-08)' in deck
         hold=a[t>=begin,10]
+        late_vctrl=a[t>=stop-100,6]
+        out['vctrl_last100_V']=[float(min(late_vctrl)),float(max(late_vctrl))]
         out['hold_max_V']=float(max(hold))
         out['hold_released']=bool(max(hold)<.33)
         out['target_MHz']=16/2.666667e-8/1e6

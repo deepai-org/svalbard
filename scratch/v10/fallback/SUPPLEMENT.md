@@ -6,7 +6,7 @@ The note hashes cover the full files, including changes outside the register. Pe
 No v10 geometry or promotion is implied.
 
 [Bring-up procedure](../../../projects/programmable_transceiver_platform/spec/bring-up.md)
-with SHA-256 `366c3bad13b7146d6f54b027dd27bf8e2fdbc4747c5b0457765ad3553b2e3816`.
+with SHA-256 `a795143419f59e21b6882502cd6afce093497baa9690d7c51a987585ee9e688e`.
 
 ## pt_wired-v9
 
@@ -19,7 +19,7 @@ The original ledger lists all 123 requirements as errata and zero as passed. Lay
 
 | File | SHA-256 |
 |---|---|
-| notes-wired.md (supplement) | `1712a867964007a95a0c3a9375606dd427e16261c271199380ba1332b2e6c873` |
+| notes-wired.md (supplement) | `ea87a8caf71a9ed8ce28176e927f52f6f4fc30c6a46ecee27931267ca3e07e9b` |
 | pt_chip_top.gds | `67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8` |
 | ERRATA.md | `3e20bd66eb8fb2124fe5e4ad72e05a2a789ecfd36cbf0aaa5e28c004975e3a0b` |
 | LEDGER.md | `7231f91fd6154267569ea298611b67240511078a177960eed3564d3cb2d6744d` |

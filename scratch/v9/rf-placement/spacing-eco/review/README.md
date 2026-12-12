@@ -124,3 +124,9 @@ The original self-test omitted pads.json when copying the run. The clean copy th
 ### TX rail crossing
 
 Run `python3 check_rail.py` to check the archived crossing coordinates and reject each missing layer. To reproduce the record with KLayout Python, supply the filled GDS and final routed DEF as positional arguments. The two 1 µm wide Metal2 segments are 33.36 and 31.48 µm long. At x = 919 µm the vertical segment passes under LO_IN and LO_IP on Metal3, TXLO_IP on Metal4 and BBI_TX_N on Metal5. The check verifies the full width of both Metal2 segments and the intersecting rectangles of those four signals in pt_top_wiring. A direct layer change would short another net on each proposed layer. The check does not rule out a different path.
+
+### K5 floating inputs
+
+Run `python3 check_k5.py`. The raw GDS binds 263 instances. All 77 blocks completed, covering 806,199 MOS devices. KLayout flagged one net in por and five in pt_lna. Magic found none in those blocks with the same device counts. Neither block meets the K5 criterion for a confirmed floating gate. Both the iso_pd fault and the top-level enable cut were detected.
+
+The top-level control removes entire shapes touching a box across multiple layers. Comparing groups of named pins by cell and transform shows changes to five groups, including the intended c_aosc_en. This broad control alone cannot demonstrate detection of an isolated open.

@@ -100,4 +100,5 @@ if __name__=='__main__':
     if sys.argv[1:2]==['--archive']:
         for case in sys.argv[3:]:check(case,Path(sys.argv[2]))
     else:
-        for d in sorted((here/'toggle').iterdir()):check(d.name)
+        for case in ('fw-1us','fw-300','fw-300-pfd','fw-toggle','fw-toggle-ff','fw-toggle-ff2','fw-toggle-ss'):
+            check(case)

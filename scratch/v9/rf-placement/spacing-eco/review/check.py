@@ -238,4 +238,74 @@ for name, digest in manifest(here/'killers/k9-release/results.sha256').items():
     assert hashlib.sha256((here/name).read_bytes()).hexdigest() == digest
 for seed in ('none','flip_output_oe','swap_diff_pn','bad_por_bypass_pull','island_en_tied_vdd'):
     assert read('killers/k9-release/'+seed+'.json') == read('killers/binding/k9-'+seed+'.json')
-print("Selected RF checks passed", raw)
+# Prove that the release checks used the stream compared with this ECO.
+release_dir = here / 'release'
+comparison = read('release/rf-fill-compare.json')
+preview = comparison['preview']
+stream = comparison['release']
+assert comparison['equivalent'] and preview['sha256'] == filled
+assert stream['sha256'] == '93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673'
+assert stream['cells'] == 2506 and len(stream['fill_elements']) == 7
+for key in ('cells', 'canonical_sha256', 'fill_elements'):
+    assert preview[key] == stream[key]
+inputs = manifest(release_dir/'inputs.sha256')
+assert inputs['rf/analog_filled.gds'] == stream['sha256']
+assert hashlib.sha256((release_dir/'rf-fill-compare.json').read_bytes()).hexdigest() == inputs['../../rf-fill-compare.json']
+for name in ('analog_ko.json','analog_stripped.assert.json'):
+    assert hashlib.sha256((release_dir/name).read_bytes()).hexdigest() == inputs['rf/'+name]
+tool = 'projects/programmable_transceiver_platform/integration/signoff/fill/fill_short_check.py'
+assert hashlib.sha256((repo/tool).read_bytes()).hexdigest() == inputs['/tmp/v9b-clean-release/'+tool]
+stripped = read('release/analog_stripped.assert.json')
+assert stripped['stripped'] and stripped['total'] == 0 and not stripped['per_box']
+assert stripped['boxes'] == len(set(read('release/analog_ko.json')['instances'])) == 64
+route_inputs = manifest(release_dir/'route-inputs.sha256')
+assert route_inputs['fill/analog_filled.gds'] == stream['sha256']
+for name in ('route/routed.def','fixed_names.json'):
+    assert route_inputs[name] == ref[name]
+for stage in ('filled','control'):
+    check = json.loads(gzip.decompress((release_dir/(stage+'.json.gz')).read_bytes()))
+    prior = via(stage)
+    assert check.pop('gds_sha256') == stream['sha256']
+    assert prior.pop('gds_sha256') == filled and check == prior
+for name, digest in manifest(release_dir/'results.sha256').items():
+    if name.startswith('via-audit/'):
+        data = gzip.decompress((release_dir/(Path(name).name+'.gz')).read_bytes())
+    elif name.endswith('widths.json'):
+        data = width_data
+    elif name.endswith('strap-comparison.json'):
+        data = (here/'routes/strap-comparison.json').read_bytes()
+    else:
+        data = (release_dir/name).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == digest, name
+for name, digest in manifest(release_dir/'release-input.sha256').items():
+    if name == '../rf-fill-compare.json':
+        assert digest == inputs['../../rf-fill-compare.json']
+    elif name != 'chip/manifest.json':
+        assert digest == ref[name]
+assert manifest(release_dir/'filled-lo-input.sha256')['fill/analog_filled.gds'] == stream['sha256']
+lo = read('release/filled-lo-extraction.json')
+assert lo.pop('gds_sha256') == stream['sha256'] and lo == before
+spacing = read('release/early-filled-check/lo01.json')
+clear = read('release/early-filled-check/lo-clearance.json')
+ribbon = read('release/fill/ribbon-check.json')
+assert all(r['gds_sha256'] == stream['sha256'] for r in (spacing, clear, ribbon))
+assert spacing['lo01_geometry_pass'] and len(spacing['spirals']) == 2
+assert all(s['x_um'] >= 1700 and s['nearest_opening_dy_um'] >= 1000 for s in spacing['spirals'])
+assert clear['meets_200um'] and clear['minimum_um'] >= 200
+assert clear['keepout_area_um2'] == ribbon['area_um2'] > 0 and ribbon['missing_um2'] == 0
+assert len(ribbon['dummy']) == 5 and all(x['overlap_um2'] == 0 for x in ribbon['dummy'].values())
+tx = read('release/fill/tx-model-provenance.json')
+assert tx['stream_sha256'] == stream['sha256']
+assert set(tx['blocks']) == {'pt_txmix_i','pt_txmix_q','pt_txsum'}
+assert all(not block['xor_area_dbu2'] for block in tx['blocks'].values())
+lengths = read('release/early-filled-check/lengths.json')
+assert set(lengths) == {'rx_pair','lo_txbuf'}
+for bundle in lengths.values():
+    assert len(bundle['mismatch_um']) == 4 and not any(bundle['mismatch_um'].values())
+for name, sha in [('chip_pt_chip_top',raw), ('fill_analog_filled',filled),
+                  ('release-stream_fill_analog_filled',stream['sha256'])]:
+    report = read('release/'+name+'-diodes.json')
+    assert report['sha256'] == sha and report['diodes'] == 1656
+    assert report['uncovered'] == report['uncovered_area_dbu2'] == 0
+    assert report['control_exact'] and report['control_uncovered'] == 1
+print("Selected RF checks passed", raw, stream['sha256'])

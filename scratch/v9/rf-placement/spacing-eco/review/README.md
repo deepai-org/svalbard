@@ -69,3 +69,13 @@ the three density counts above. The reader rejected the earlier layout's
 antenna database with the filled preview hash also failed as expected.
 The release runner passed both smoke tests and reproduced all five K9
 reports exactly. The main deck and shuttle precheck remain separate gates.
+
+The filled release candidate 93f0647b and preview 4e5d57b3 have the same
+canonical hash across 2,506 cells. To repeat that comparison with both
+streams, use scratch/v9/cross-verification/fill_equivalence.py. The archive
+replays the recorded comparison and release measurements. The six shield
+connections and LO vertices match the raw layout. Both sets of LO routes
+have zero measured length mismatch. The nearest clearance is 229.645 µm.
+The TX mixer and summer geometries match their characterization layouts.
+All 1,656 diodes are covered in each stream. Removing one well box exposes
+one diode in each control. K10 inputs are included pending its results.

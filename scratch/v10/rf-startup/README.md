@@ -160,3 +160,24 @@ and 10% screening thresholds use the CDR's VDD_PLL_SW supply, modeled
 as VDD. See analog/wired_rx/cdr.spice, XMN13–14 and XMP13–14. This
 is specific to line PLL mode. Wired recovery mode holds the PFD in reset.
 The time-grid check includes the sample interval crossing 20 ns.
+
+## Restart interlocks
+
+Run `python3 -B spi.py --board --recover > /tmp/recovery.json`, then
+`cmp /tmp/recovery.json recovery.json`. The test runs on both RTLs with
+idle payload. Use the [bench procedure](../../../projects/programmable_transceiver_platform/spec/bring-up.md)
+for sequencing. The JSON contains intentional rejected commits, so it
+must not be sent blindly to hardware.
+
+| Control | Observed effect |
+|---|---|
+| RF converter alone selects host_follow | Clearing line_pll rejected, error 0x35 |
+| RF host alone selects host_follow | Same rejection, no enable edge |
+| Wired CDR state cleared with line_pll set | Ring and bias remain enabled |
+| Both requests cleared with consumers idle | Ring and bias fall, TX and regulator readiness stay high |
+| One request restored | Third rising enable edge after 100,500 ns low on both chips |
+
+The RF negative controls check ERROR_INFO and clear CONFIG_ERROR via
+Regs.commit. They restore the rejected shadow field before the next
+commit. The final restart leaves both consumers disconnected. The test
+checks digital controls only. Analog lock and restart remain open.

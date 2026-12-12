@@ -159,9 +159,27 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
    `clockmux.config.ring_ref` = h2d (3), `ring_l.config.modulus` = 4 (code 2), `ring_l.config.enable` = 1,
    `clockmux.config.host_prescale` = /4 (code 2), `debug.clk_select.host_clk` = internal_pll (1). The ring runs at
    4 × f(H2D_CLK) and the word clock equals f(H2D_CLK); the FPGA keeps `H2D_CLK` free-running (monitor
-   `require_input_clock`). Needs no REF_IN. Check: CLK_OBS source 13 (host word clock), DBG_OBS 10 (TX ring lock);
-   `pllvreg.config.*_bypass` stays 1 (reset) for bring-up. Alternative: the CDR ring (`ring_c.config.line_pll` = 1,
-   `hf_prescale`, `host_clk` = host_follow 5).
+   `require_input_clock`). Enable `core.refchain.dist_en_pll` before the TX ring and check the trunk on ATB1
+   code 29. Use CLK_OBS source 13 for the host word clock and DBG_OBS 10 for TX ring lock.
+   - **Initial host test in reset bypass.** With both `pllvreg.config.*_bypass` bits at 1 the H2D path can run
+     without REF_IN. Keep this as a bench control (PDN-11). Establish regulated mode separately for payload.
+   - **Regulated v9 startup on either chip.** Start with both rings off, the PLL island powered and the bias
+     trunk enabled. Keep REF_IN running. Clear both bypass bits together, commit and check ERROR_INFO.
+     The sequencer uses REF edges. After readback the 1 MHz SPI tests waited 5,500 cycles (110 µs at 50 MHz
+     on RF, 220 µs at 25 MHz on wired). Enable the TX ring first. On RF, defer switching the shared reference
+     pins to external LO until regulation is ready. Early switching left both ring enables low despite successful
+     commits in the RTL test. Follow B3 and B19 for the change of source.
+   - **CDR restart diagnostic with payload idle.** Stop traffic and deselect host_follow (code 5) on
+     `debug.clk_select.host_clk` and, on RF, `debug.clk_select.conv_sample` before disabling the line PLL.
+     Commit and check each change. Either consumer can cause rejection 0x35. Clear both `cdr.state.state`
+     and `ring_c.config.line_pll` together and commit. Restore only the intended request in a separate commit
+     (wired CDR state 2 or RF line PLL 1). The [RTL replay](../../../scratch/v10/rf-startup/README.md#restart-interlocks)
+     measured 100.5 µs low at 1 MHz SPI. The minimum delay for recovery remains unknown.
+     Check CLK_OBS 14 with the FPGA reference before reconnecting consumers. At 40 MHz H2D with the RF ring
+     at ×16, expect 640 MHz /4 at the observer input and another division by `2^divider_log2` at the pad.
+     With RF HF prescale /16 and converter source 5, verify 40 MHz before observation division on CLK_OBS 4.
+     Leave payload disabled on a missing or wrong clock. Record the readings and follow §9a on reset or fault.
+     The analog restart and frequency gates remain open.
    - **v6 RF and wired regulators.** Both v6 chips use the r3 regulator with independent TX and CDR feedback loops. TIM-40 is closed. The tested mixed-bypass state dropped the CDR rail by 23 mV on wired and 56–61 mV on RF. Wired bring-up may retain the earlier sequence as a precaution. [Regulator measurements](../../../scratch/v6/vreg2/REPORT.md)
    - **Earlier r1/r2 regulators (v3–v5).** These revisions share a single gate regulated from `VOUT_TX`. The following sequence is mandatory on those parts. [Earlier regulator measurements](../integration/killers/generated/tim40-v2.json)
      1. **`BYP_TX = 1, BYP_CDR = 0` is FORBIDDEN** (drives `VG` off and collapses `VOUT_CDR` by `−1.33..−1.49 V` down to `1.19–1.62 V`; `BYP_TX = 0, BYP_CDR = 1` is safe).

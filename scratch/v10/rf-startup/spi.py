@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[3]/'projects/programmable_transceiver_platform'
 sys.path.insert(0,str(root/'tools/bringup'))
 import sim_rtl as sim
-from regs import Regs,CHIP_ID,ID,HASH,ABI
+from regs import CommitError,Regs,CHIP_ID,ID,HASH,ABI
 from sequence import PAYLOAD,ISLAND_BIT
 if not __debug__:raise ValueError('Enable assertions')
 pins=dict(ns='$time',bypass_low='byp_time',trunk_on='trunk_time',tx_on='tx_time',hf_on='hf_time',
@@ -15,7 +15,11 @@ pins=dict(ns='$time',bypass_low='byp_time',trunk_on='trunk_time',tx_on='tx_time'
           rises='en_up',falls='en_down',last='last_up',off_ns='low_ns',
           band='analog.p_pll_cdr__BAND',kp='dut.c_pll_cdr_kp',
           mod='{dut.c_pll_cdr_n4,dut.c_pll_cdr_n8,dut.c_pll_cdr_n5,dut.c_pll_cdr_n10}')
+recover='--recover' in sys.argv
 receiver='--receiver' in sys.argv
+if recover:
+    assert '--board' in sys.argv and not receiver
+    pins['hs']='dut.c_clockmux_hs'
 lo_mode=1 if '--passive' in sys.argv else 3
 assert receiver or lo_mode==3
 if receiver:
@@ -111,6 +115,33 @@ def run(chip,v,early,trunk=True):
         if not early:
             assert last['off_ns']==(100500 if board else 10050) and last['tx_on']-last['bypass_low']>=110000
             assert bool(last['trunk_on'])==trunk
+        if recover:
+            # No payload or host transfer is active. Test mux dependencies
+            # before attempting an actual second low interval.
+            if chip=='rf':
+                for consumer in ['conv_sample','host_clk']:
+                    if consumer=='host_clk':
+                        setfields(**{'debug.clk_select.conv_sample':0,'debug.clk_select.host_clk':5})
+                    try:setfields(**{'ring_c.config.line_pll':0})
+                    except CommitError as err:
+                        assert 'ERROR_INFO[15:8]=0x35' in str(err),err
+                    else:raise AssertionError('missing host_follow interlock')
+                    sample('blocked '+consumer,ring=1,cdr=1,pfd=1,rises=2,falls=last['falls'],
+                           cs=8 if consumer=='conv_sample' else 0,hs=2 if consumer=='host_clk' else 0)
+                    # Repair the rejected shadow before committing other changes.
+                    setfields(**{'ring_c.config.line_pll':1})
+                setfields(**{'debug.clk_select.conv_sample':0,'debug.clk_select.host_clk':0})
+                sample('clocks idle',ring=1,cdr=1,cs=0,hs=0)
+            else:
+                setfields(**{'ring_c.config.line_pll':1})
+                setfields(**{'cdr.state.state':0})
+                sample('line request remains',ring=1,cdr=1,pfd=1,rises=2,falls=last['falls'])
+            setfields(**{'cdr.state.state':0,'ring_c.config.line_pll':0})
+            sample('both clear',tx=1,dist=1,ring=0,cdr=0,pfd=0,ready=1,rises=2,falls=last['falls']+1)
+            setfields(**{key:active})
+            restarted=sample('restart',tx=1,dist=1,ring=1,cdr=1,pfd=int(chip=='rf'),ready=1,
+                             rises=3,falls=last['falls']+1,cs=0,hs=0)
+            assert restarted['off_ns']==100500
         if receiver:
             setfields(**{'core.refchain.dist_en_rf':1,'core.refchain.dist_en_conv':1})
             setfields(**{'refbuf.state.state':2,'adc.config.interleave':1,
@@ -137,7 +168,7 @@ results=[]
 for chip in (['rf'] if receiver else ['rf','wired']):
     with tempfile.TemporaryDirectory() as tmp:
         v=build(chip,Path(tmp))
-        if receiver:
+        if receiver or recover:
             results.append(run(chip,v,False))
             continue
         for early in ([False,True] if chip=='rf' else [False]):results.append(run(chip,v,early))

@@ -32,4 +32,24 @@ checks per chip are separate. The earlier RF ground-link reports describe
 the rejected d1209c1b raw trial. See rf-placement/spacing-eco/review for
 the accepted physical checks on raw 32951a5c and precheck/candidate for
 the P&R exclusion comparison on these exact raw and filled streams.
-Independent coordinator acceptance is still required.
+Both coordinators accepted these inventories with documented errata on 2026-12-12.
+
+## Canonical replay
+
+From this directory set `r=/home/ubuntu/svalbard/scratch/release` and run
+
+```sh
+python3 check.py --rf "$r/pt_rf/v9" --wired "$r/pt_wired/v9"
+python3 strict.py "$r"
+```
+
+The second command repeats the full-precision comparison using the DEF paths
+in the v8 and v9 release records. Without a path it checks archived values.
+All 27 RF and 15 wired protected nets met the zero-increase gate for
+resistance, Metal1 length and single-cut count. The six rerouted wired
+signals and all 27 RF protected nets have zero Metal1 and zero single cuts.
+The remaining nine wired nets retained their v8 measurements.
+
+The annotated tags resolve to 9bc1da8b for RF and f2ddf435 for wired.
+RF ERRATA-source.txt records the later a9026217 supplement. The GDS files
+are the canonical pt_chip_top.gds in the two release directories above.

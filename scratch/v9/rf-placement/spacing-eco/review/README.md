@@ -41,3 +41,11 @@ Run `python3 check_floating.py K5_DIRECTORY` after the floating-gate extraction
 completes. The runner exit status covers the two injected defects. This
 additional check also inspects the positive top and block results and
 requires the Magic cross-check for any disputed KLayout gate finding.
+
+The raw RF layout smoke run toggled all 127 control ports across 314
+consumer pins. The field walk matched signed v8, including the rejected
+`rfpll.config.band_min=15` write. Both the positive and seeded-cut
+netlists matched the release runner's independent extractions byte for
+byte. The cut test caught all eight expected fault types. K9 also caught
+the four seeded output-enable, polarity, bypass-pull and power-switch
+defects. These digital checks do not qualify RF analog operation.

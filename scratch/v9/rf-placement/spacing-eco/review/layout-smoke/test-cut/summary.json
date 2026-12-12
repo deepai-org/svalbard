@@ -1,0 +1,118 @@
+{
+ "chip": "rf",
+ "float_exceptions": [],
+ "tree": "/tmp/v9b-integration",
+ "netlist": "/tmp/v9b-route-staging/rf813-clean-v2/layout-smoke/extract-cut/layout.spice",
+ "netlist_sha": "0cc39583da929589",
+ "macro": "/tmp/v9b-integration/projects/programmable_transceiver_platform/integration/macro/rf/pt_digital_macro.pnl.v",
+ "macro_sha": "2953ee1be62ed3df",
+ "mutation": null,
+ "result": "FAIL",
+ "faults": [
+  {
+   "check": "pad_tie",
+   "detail": "pad io_bidir_16 (gf180mcu_fd_io__in_c).PD = z after power-up (net NC_io_bidir_16_PD)"
+  },
+  {
+   "check": "ctl_wire",
+   "detail": "after reset: c_lna_ct[2] macro=0 at lna.ct2=z"
+  },
+  {
+   "check": "pad_wire",
+   "detail": "after reset: pad io_bidir_16.Y=x vs macro por_bypass=x"
+  },
+  {
+   "check": "rail",
+   "detail": "after reset: aosc.VSS=z, conn says VSS"
+  },
+  {
+   "check": "por_bypass",
+   "detail": "POR_BYPASS pad open -> macro por_bypass = x (pull-down must give 0)"
+  },
+  {
+   "check": "pad_pull",
+   "detail": "POR_BYPASS undriven reads x, pad pull should give 0"
+  },
+  {
+   "check": "spi_miso",
+   "detail": "read 0x0D: MISO pad gave 0000000000000x11 (X/Z)"
+  },
+  {
+   "check": "reset_value",
+   "detail": "c_lna_ct: stub input None macro 7, documented reset 7"
+  }
+ ],
+ "warnings": [
+  {
+   "check": "reset_islands_off",
+   "detail": "c_lna_ct = None with every island off (want 0 or reset 7)"
+  }
+ ],
+ "coverage": {
+  "ctl_ports_on_chip": 127,
+  "ctl_bits_on_chip": 279,
+  "consumer_pins": 314,
+  "ports_toggled_0_1": 126,
+  "untoggled": {
+   "c_lna_ct": [
+    "2@lna.ct2:-"
+   ]
+  },
+  "fields_walked": 151,
+  "commits": 438,
+  "rejected": [
+   "rfpll.config.band_min=15: ERROR_INFO=0x31 CONFIG_ERROR=0x08"
+  ],
+  "documented_indirect": {
+   "debug.clk_select.wire_line": [
+    "c_refvcm_en"
+   ],
+   "debug.clk_select.wire_sample": [
+    "c_refvcm_en"
+   ],
+   "clockmux.config.ring_ref": [
+    "c_refvcm_en"
+   ],
+   "cdr.ac3.fll_ref_wck": [
+    "c_refvcm_en"
+   ],
+   "debug.clk_select.conv_sample": [
+    "c_refvcm_en"
+   ],
+   "debug.clk_obs.source": [
+    "c_refvcm_en"
+   ]
+  }
+ },
+ "pads": {
+  "input_pads_checked": 16,
+  "undriven_levels": {
+   "SPI_CS_N": "1",
+   "SPI_SCLK": "0",
+   "SPI_MOSI": "0",
+   "RESET_N": "1",
+   "POR_BYPASS": "x"
+  }
+ },
+ "host_link": {
+  "samples": 400,
+  "sample_ns": 2,
+  "mismatches": 0,
+  "toggles": {
+   "D2H_CLK": 62,
+   "D2H[9]": 10,
+   "D2H[8]": 6,
+   "D2H[7]": 10,
+   "D2H[5]": 6,
+   "D2H[2]": 6,
+   "D2H[0]": 10,
+   "D2H[6]": 8,
+   "D2H[4]": 6,
+   "D2H[3]": 6,
+   "D2H[1]": 6
+  }
+ },
+ "aborted": null,
+ "sim_commands": 4063,
+ "seconds": 271
+}

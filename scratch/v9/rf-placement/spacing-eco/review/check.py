@@ -164,4 +164,35 @@ for seed, finding in [('none', None), ('spice_wrong_bulk', 'wrong_domain_5v_pmos
     assert w['counts']['spice_mos_scanned'] == 43836 + (seed == 'spice_wrong_bulk')
     assert w['pass_'] is (finding is None)
     assert {f['kind'] for f in w['p0_findings']} == ({finding} if finding else set())
+smoke = read('layout-smoke/summary.json')
+assert smoke['gds_sha256'] == raw and smoke['pass'] and smoke['selftest']
+assert smoke['mode'] == 'layout' and not smoke['faults_by_check']
+assert smoke['test']['result'] == 'PASS' and not smoke['test']['warnings']
+coverage = smoke['test']['coverage']
+assert coverage == read('layout-smoke/v8.json')['test']['coverage']
+assert coverage['ports_toggled_0_1'] == coverage['ctl_ports_on_chip'] == 127
+assert not coverage['untoggled'] and coverage['consumer_pins'] == 314
+assert coverage['rejected'] == ['rfpll.config.band_min=15: ERROR_INFO=0x31 CONFIG_ERROR=0x08']
+for mode in ['extract','extract-cut']:
+    netlist = here/'layout-smoke'/mode/'layout.spice'
+    if mode == 'extract':
+        expected = smoke['netlist_sha256']
+    else:
+        expected = '0cc39583da9295891dc0c4d35494815b8405804e0eacb77d5cee28198ba627d1'
+        assert read('layout-smoke/test-cut/summary.json')['netlist_sha'] == expected[:16]
+    assert hashlib.sha256(netlist.read_bytes()).hexdigest() == expected
+    for suffix in ('04','05'):
+        line, = [r for r in netlist.read_text().splitlines() if r.startswith('Xdecap_bank_'+suffix+' ')]
+        assert line.split()[1:3] == ['VDD','VSS']
+faults = read('layout-smoke/test-cut/summary.json')['faults']
+assert {row['check'] for row in faults} == {'pad_tie','ctl_wire','pad_wire','rail','por_bypass',
+                                             'pad_pull','spi_miso','reset_value'}
+for seed, expected in [('none',None), ('flip_output_oe','pad_ctl_mismatch'),
+                       ('swap_diff_pn','diff_pn_mismatch'), ('bad_por_bypass_pull','pad_ctl_mismatch'),
+                       ('island_en_tied_vdd','isw_tied_on')]:
+    row = read(f'killers/binding/k9-{seed}.json')
+    assert row['chip'] == 'rf' and row['counts']['chip_smoke_reset_ok']
+    assert row['seed_defect']['mode'] == seed and row['seed_defect']['applied'] is bool(expected)
+    assert row['pass_'] is (expected is None)
+    assert {fault['kind'] for fault in row['p0_findings']} == ({expected} if expected else set())
 print("Selected RF checks passed", raw)

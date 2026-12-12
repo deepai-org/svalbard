@@ -1,0 +1,281 @@
+{
+ "mode": "layout",
+ "chip": "rf",
+ "netlist": "/home/ubuntu/svalbard/scratch/release/pt_rf/work-gUdW/chip_smoke/extract/layout.spice",
+ "netlist_sha256": "77274c33ab3e5d02cc22f078993f1a33b721625a4c6763e5f3e3363221daad18",
+ "macro_sha": "2953ee1be62ed3df",
+ "selftest": true,
+ "faults_by_check": {},
+ "test": {
+  "chip": "rf",
+  "float_exceptions": [],
+  "tree": "/home/ubuntu/svalbard-v6b-rfrel",
+  "netlist": "/home/ubuntu/svalbard/scratch/release/pt_rf/work-gUdW/chip_smoke/extract/layout.spice",
+  "netlist_sha": "77274c33ab3e5d02",
+  "macro": "/home/ubuntu/svalbard-v6b-rfrel/projects/programmable_transceiver_platform/integration/macro/rf/pt_digital_macro.pnl.v",
+  "macro_sha": "2953ee1be62ed3df",
+  "mutation": null,
+  "result": "PASS",
+  "faults": [],
+  "warnings": [],
+  "coverage": {
+   "ctl_ports_on_chip": 127,
+   "ctl_bits_on_chip": 279,
+   "consumer_pins": 314,
+   "ports_toggled_0_1": 127,
+   "untoggled": {},
+   "fields_walked": 151,
+   "commits": 417,
+   "rejected": [
+    "rfpll.config.band_min=15: ERROR_INFO=0x31 CONFIG_ERROR=0x08"
+   ],
+   "documented_indirect": {
+    "debug.clk_select.wire_line": [
+     "c_refvcm_en"
+    ],
+    "debug.clk_select.wire_sample": [
+     "c_refvcm_en"
+    ],
+    "clockmux.config.ring_ref": [
+     "c_refvcm_en"
+    ],
+    "cdr.ac3.fll_ref_wck": [
+     "c_refvcm_en"
+    ],
+    "debug.clk_select.conv_sample": [
+     "c_refvcm_en"
+    ],
+    "debug.clk_obs.source": [
+     "c_refvcm_en"
+    ]
+   }
+  },
+  "pads": {
+   "input_pads_checked": 16,
+   "undriven_levels": {
+    "SPI_CS_N": "1",
+    "SPI_SCLK": "0",
+    "SPI_MOSI": "0",
+    "RESET_N": "1",
+    "POR_BYPASS": "0"
+   }
+  },
+  "host_link": {
+   "samples": 400,
+   "sample_ns": 2,
+   "mismatches": 0,
+   "toggles": {
+    "D2H_CLK": 62,
+    "D2H[9]": 10,
+    "D2H[8]": 6,
+    "D2H[7]": 10,
+    "D2H[5]": 6,
+    "D2H[2]": 6,
+    "D2H[0]": 10,
+    "D2H[6]": 8,
+    "D2H[4]": 6,
+    "D2H[3]": 6,
+    "D2H[1]": 6
+   }
+  },
+  "aborted": null,
+  "sim_commands": 3874,
+  "seconds": 135
+ },
+ "pass": true,
+ "gds_sha256": "ba8d9bd7e882c9110435859fcaf45d7401934107faf31b3616e4f8662209969c",
+ "extract": {
+  "extract": {
+   "gds": "../src/pt_chip_top.gds",
+   "ref": "ref.spice",
+   "cut": [],
+   "findings": [],
+   "extract_s": 495.1,
+   "dangling_single_pin_nets": 7,
+   "instances_ref": 263,
+   "instances_not_in_layout": [
+    "char_rffet",
+    "char_rffet_open",
+    "char_rffet_short",
+    "decap_bank_04"
+   ],
+   "layout_subcircuits_not_in_manifest": {
+    "via_8": 50663,
+    "via_26": 1734959,
+    "via_20": 59019,
+    "gf180mcu_fd_io__fillnc": 20,
+    "gf180mcu_fd_io__fill1$1": 58,
+    "gf180mcu_fd_io__fill5$1": 78,
+    "gf180mcu_fd_io__fill10$1": 906,
+    "gf180mcu_fd_io__cor$1": 4,
+    "5LM_METAL_RAIL$2": 12,
+    "pt_antdiode_s": 6
+   },
+   "floating_pins": 476,
+   "pins_on_several_layout_nets": [],
+   "ports": {
+    "REF_IN": [
+     "L810"
+    ],
+    "REF_IN_N": [
+     "L807"
+    ],
+    "AUX_CLK_P": [
+     "L862"
+    ],
+    "AUX_CLK_N": [
+     "L1044"
+    ],
+    "RF_RX_N": [
+     "L802"
+    ],
+    "RF_RX_P": [
+     "L800"
+    ],
+    "RF_TX_N": [
+     "L2715"
+    ],
+    "RF_TX_P": [
+     "L2687"
+    ],
+    "BB_I_N": [
+     "L372"
+    ],
+    "BB_I_P": [
+     "L368"
+    ],
+    "BB_Q_N": [
+     "L1345"
+    ],
+    "BB_Q_P": [
+     "L1330"
+    ],
+    "VDD": [
+     "L5"
+    ],
+    "VSS": [
+     "L1"
+    ],
+    "ATB1": [
+     "L1482"
+    ],
+    "ATB0": [
+     "L1466"
+    ]
+   },
+   "total_s": 499.3
+  },
+  "extract-cut": {
+   "gds": "../src/pt_chip_top.gds",
+   "ref": "ref.spice",
+   "cut": [
+    {
+     "pin": "io_bidir_16.PD",
+     "cell": "gf180mcu_fd_io__in_c$1",
+     "metals": [
+      1,
+      2
+     ],
+     "terminal_area_um2": 9.8,
+     "shapes_erased": 1,
+     "via_instances_erased": 0
+    },
+    {
+     "pin": "lna.ct2",
+     "cell": "pt_lna",
+     "metals": [
+      3
+     ],
+     "terminal_area_um2": 180.54,
+     "shapes_erased": 1,
+     "via_instances_erased": 0
+    },
+    {
+     "pin": "aosc.VSS",
+     "cell": "pt_aosc",
+     "metals": [
+      5
+     ],
+     "terminal_area_um2": 128.92,
+     "shapes_erased": 1,
+     "via_instances_erased": 0
+    }
+   ],
+   "findings": [],
+   "extract_s": 501.8,
+   "dangling_single_pin_nets": 8,
+   "instances_ref": 263,
+   "instances_not_in_layout": [
+    "char_rffet",
+    "char_rffet_open",
+    "char_rffet_short",
+    "decap_bank_04"
+   ],
+   "layout_subcircuits_not_in_manifest": {
+    "via_8": 50663,
+    "via_26": 1734959,
+    "via_20": 59019,
+    "gf180mcu_fd_io__fillnc": 20,
+    "gf180mcu_fd_io__fill1$1": 58,
+    "gf180mcu_fd_io__fill5$1": 78,
+    "gf180mcu_fd_io__fill10$1": 906,
+    "gf180mcu_fd_io__cor$1": 4,
+    "5LM_METAL_RAIL$2": 12,
+    "pt_antdiode_s": 6
+   },
+   "floating_pins": 479,
+   "pins_on_several_layout_nets": [],
+   "ports": {
+    "REF_IN": [
+     "L810"
+    ],
+    "REF_IN_N": [
+     "L807"
+    ],
+    "AUX_CLK_P": [
+     "L862"
+    ],
+    "AUX_CLK_N": [
+     "L1044"
+    ],
+    "RF_RX_N": [
+     "L802"
+    ],
+    "RF_RX_P": [
+     "L800"
+    ],
+    "RF_TX_N": [
+     "L2716"
+    ],
+    "RF_TX_P": [
+     "L2688"
+    ],
+    "BB_I_N": [
+     "L372"
+    ],
+    "BB_I_P": [
+     "L368"
+    ],
+    "BB_Q_N": [
+     "L1346"
+    ],
+    "BB_Q_P": [
+     "L1331"
+    ],
+    "VDD": [
+     "L5"
+    ],
+    "VSS": [
+     "L1"
+    ],
+    "ATB1": [
+     "L1483"
+    ],
+    "ATB0": [
+     "L1467"
+    ]
+   },
+   "total_s": 506.1
+  }
+ }
+}

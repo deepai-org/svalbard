@@ -3,13 +3,13 @@
 v9 shipped with errata under the v9-plan fallbacks (user ruling 2026-12-12: submit with errata, push open work to v10). Tags `pt_wired-v9` (GDS `67dd90ed`) and `pt_rf-v9` (GDS `93f0647b`).
 
 - **TIM-13 (wired):** ring phase spread 36.8 ps tt (ff 15.1, ss 91.5) vs ±20 ps; v9-plan Item 3 gate missed.
-- **CDR startup (both):** extracted R+C `pt_pll_ring` does not start from the C6 clamp-precharge state; signed v8 ring fails the same test. A VENR low/high re-enable starts it; no firmware path yet.
+- **CDR startup on both chips remains open.** The [1 MHz SPI replay](../../../scratch/v10/rf-startup/README.md#restart-interlocks) clears both requests and restores one after 100.5 µs low. This verifies the control pins. Both [wired routed enable cases](../../../scratch/v10/wired-enable/README.md) produced no post-command PH0 or CKP0 rises through 45 ns. The ideal toggle produced edges, including at 1 µs low. With the PFD released, the final 100 ns averaged 679.5 MHz against 600 MHz. The [RF TT first enable](../../../scratch/v10/rf-startup/README.md#tt-board-timing-clock-result) gave a late burst and missed the 640 MHz target. Require sustained clocks, correct division, frequency and a successful regulated restart before relying on either path.
 - **RFT-03 (rf):** 0/330 cases pass the joint power, EVM, ACLR, mask and carrier-table screen; v9-plan Item 3 gate missed.
 - **WRX-01 (wired):** n5 closed loop misses 304/2092 at +1320 ppm.
 - **rf LO mixer turn-off, RFR-01 RX noise:** open.
-- **Raw by-name LVS:** 8 wired / 11 rf findings (release LVS gate passes).
-- **Ledger (Item 4):** rows without shipped-geometry evidence remain errata.
-- **Signoff self-test:** add a hand-ECO route.log fixture and negative control; drt baseline is provisional (`ad4d3ed1`).
+- **Raw by-name LVS (INT-41).** The [19 exceptions](../../../scratch/v10/lvs/README.md) match v8 individually (8 wired, 11 RF). The release gate accepts the named exceptions. Raw comparison still fails. Keep the via, supply and substrate-label cleanup open.
+- **Requirements ledger.** The original ledgers retain 123 wired and 100 RF requirements as errata. See the [hash-bound supplement](../../../scratch/v10/fallback/SUPPLEMENT.md) for changes to the register and bring-up notes.
+- **Sign-off self-test completed.** Commit `30e69a71` added the wired hand-ECO route fixture and four tamper controls. The [wired baseline](../integration/signoff/baseline/wired.json) records 10 final-DEF routing markers and no increase against the same check on v8. See the [self-test log](../../../scratch/v10/lvs/strict-self-wired.log).
 
 ## RF follow-up from the released layout
 

@@ -1,13 +1,17 @@
 # v10 review of signed-off v9 fallback files
 
 Use this supplement with the original ERRATA.md and LEDGER.md in each bundle.
-It compares register rows only. Release notes and performance gates require separate review.
+The tables show the register changes. Use the linked updated bring-up notes alongside the original files.
+The note hashes cover the full files, including changes outside the register. Performance gates require separate review.
 No v10 geometry or promotion is implied.
 
 ## pt_wired-v9
 
+[Updated wired bring-up notes](../../../projects/programmable_transceiver_platform/integration/release/notes-wired.md)
+
 | File | SHA-256 |
 |---|---|
+| notes-wired.md (supplement) | `1712a867964007a95a0c3a9375606dd427e16261c271199380ba1332b2e6c873` |
 | pt_chip_top.gds | `67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8` |
 | ERRATA.md | `3e20bd66eb8fb2124fe5e4ad72e05a2a789ecfd36cbf0aaa5e28c004975e3a0b` |
 | LEDGER.md | `7231f91fd6154267569ea298611b67240511078a177960eed3564d3cb2d6744d` |
@@ -16,12 +20,19 @@ No v10 geometry or promotion is implied.
 | lvs.json | `47352f882bdae4c7506a3593cfe0c086f4a4ea42aa79a1b9ad072d92a93feca0` |
 | route_regress.json | `39057c25278863519a9e7f91777fbd7d12b01a8f9ec9e5c71e6f8855c4c97d2d` |
 
-134 released rows, 134 current rows, 0 new or amended, 0 absent from the current list.
+134 released rows, 134 current rows, 1 new or amended, 0 absent from the current list.
+
+| Score | Risk | Status | Description | Mitigation |
+|---|---|---|---|---|
+| 9 | TIM-04 | open | Ring PLL HOLD fails extracted; host-follow clock runs on the TX ring as baseline and must not rely on HOLD | Keep initial host training on the TX ring. On v9 RF the TT C6 control gave no PH0 rise from 25 to 65 ns. A 10 ns ideal disable gave 14 PH0 rises but only one HF rise in that window. Its final PH0 period was 4.64 ns against 1.5625 ns required at 640 MHz. These fixed-rail tests do not qualify the regulated path. Enable the PLL bias trunk, keep REF running through regulation and check CLK_OBS 14 before using host_follow. The 1 MHz RTL sequence gives 100.5 µs low. Confirm frequency, division and sustained restart on the actual loop before relying on this procedure. See bring-up §7 and `scratch/v10/rf-startup/`. — *timing* |
 
 ## pt_rf-v9
 
+[Updated rf bring-up notes](../../../projects/programmable_transceiver_platform/integration/release/notes-rf.md)
+
 | File | SHA-256 |
 |---|---|
+| notes-rf.md (supplement) | `b5dd3a1693da717efbd56aa97014251b09d04ee919c23b51d0d976250fd73642` |
 | pt_chip_top.gds | `93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673` |
 | ERRATA.md | `7651549a85d2b3768655b0b3c610f83a9f4a946d10ce7215ff84667adc726289` |
 | LEDGER.md | `f7fb462773aefc281fa0dfcb5e8cd22b78b231dbd3e071211606ceeb272a459d` |
@@ -30,8 +41,9 @@ No v10 geometry or promotion is implied.
 | lvs.json | `4468abd159e4bd703ef4e88950a9bce1e3dd01b5027945de539eb1f796a37b17` |
 | route_regress.json | `39057c25278863519a9e7f91777fbd7d12b01a8f9ec9e5c71e6f8855c4c97d2d` |
 
-165 released rows, 165 current rows, 1 new or amended, 0 absent from the current list.
+165 released rows, 165 current rows, 2 new or amended, 0 absent from the current list.
 
 | Score | Risk | Status | Description | Mitigation |
 |---|---|---|---|---|
 | 12 | LO-05 | demanded-mitigation | External LO drive against the pad clamp: the published `pt_lo_ext` a4 works from 0.4 Vpp at ss in the joint bench with the extracted mixers (48 rows), but that bench alone cannot qualify low drive on the board; high drive (about 4 Vpp open circuit) through the pad and package channel at ff is not co-simulated. REF_IN / BB_Q swap decision pending | Co-simulate `lo_ext` with the pads and the package channel at in-window corners; confirm I/Q error at low drive. The v9 nominal and distributed contact decks selected passive mode (EXT/INT/CMLSEL = 1/0/0) with clamped filter injection nodes. Repeat with the disabled tap and external CML (1/1/1) before judging the buffered path. See `scratch/v10/rf-signal/README.md`. In the v9 TT nominal package test at 4 Vpp per leg with 22 fF per LO wire, all eight RX paths missed the 0.50 V turn-off limit in 240/240 periods. Both distributed LO models also missed turn-off on all eight paths in 240/240 periods at 4 Vpp per leg. Q/I amplitude mismatch reached 2.24 dB and phase error reached 4.21° at different corners. Treat these as sensitivity results because default extraction overestimates wide-wire resistance. Matching each branch to its width-aware DC resistance reduced Q/I mismatch to 0.73–0.85 dB. All eight paths still missed turn-off in every measured cycle at both corners. Check switching and XT-08 leakage at the same drive and bias. See `scratch/v9/cross-verification/rf-spacing-adc/`. — *LO owner* |
+| 9 | TIM-04 | open | Ring PLL HOLD fails extracted; host-follow clock runs on the TX ring as baseline and must not rely on HOLD | Keep initial host training on the TX ring. On v9 RF the TT C6 control gave no PH0 rise from 25 to 65 ns. A 10 ns ideal disable gave 14 PH0 rises but only one HF rise in that window. Its final PH0 period was 4.64 ns against 1.5625 ns required at 640 MHz. These fixed-rail tests do not qualify the regulated path. Enable the PLL bias trunk, keep REF running through regulation and check CLK_OBS 14 before using host_follow. The 1 MHz RTL sequence gives 100.5 µs low. Confirm frequency, division and sustained restart on the actual loop before relying on this procedure. See bring-up §7 and `scratch/v10/rf-startup/`. — *timing* |

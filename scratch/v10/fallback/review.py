@@ -26,7 +26,8 @@ def risks(text):
 def check(root):
     lines=['# v10 review of signed-off v9 fallback files','',
            'Use this supplement with the original ERRATA.md and LEDGER.md in each bundle.',
-           'It compares register rows only. Release notes and performance gates require separate review.',
+           'The tables show the register changes. Use the linked updated bring-up notes alongside the original files.',
+           'The note hashes cover the full files, including changes outside the register. Performance gates require separate review.',
            'No v10 geometry or promotion is implied.','']
     for chip,pin in pins.items():
         d=root/('pt_'+chip)/'v9'
@@ -39,7 +40,10 @@ def check(root):
         new=risks(subprocess.check_output([sys.executable,'-B',str(release/'errata.py'),chip,'v9'],text=True))
         changed=[name for name,row in new.items() if old.get(name)!=row]
         removed=sorted(old.keys()-new.keys())
-        lines+=['## '+tag,'','| File | SHA-256 |','|---|---|']
+        notes=release/f'notes-{chip}.md'
+        link=f'../../../projects/programmable_transceiver_platform/integration/release/{notes.name}'
+        lines+=['## '+tag,'',f'[Updated {chip} bring-up notes]({link})','',
+                '| File | SHA-256 |','|---|---|',f'| {notes.name} (supplement) | `{sha(notes)}` |']
         for name in ['pt_chip_top.gds','ERRATA.md','LEDGER.md','signoff.json','precheck.log','lvs.json','route_regress.json']:
             lines.append(f'| {name} | `{pin if name=="pt_chip_top.gds" else sha(d/name)}` |')
         lines+=['',f'{len(old)} released rows, {len(new)} current rows, {len(changed)} new or amended, {len(removed)} absent from the current list.','']

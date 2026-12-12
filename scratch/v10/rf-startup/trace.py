@@ -113,7 +113,12 @@ if __name__ == '__main__':
             shutil.copyfile(path,dest/name)
         for name in ('inputs.json','tb.cir'):
             shutil.copyfile(src/name,dest/name)
-    for file in sorted((here/'evidence').glob('*/metrics.json')):
+    # Only these C6 cases have this vector layout. Regulator waveforms and
+    # board clock captures have separate parsers and acceptance checks.
+    cases={'rf-tt1','rf-ss1','rf-brief'}
+    if args.archive:cases.add(args.archive.name)
+    for case in sorted(cases):
+        file=here/'evidence'/case/'metrics.json'
         got=load(file.parent)
         assert got == json.loads(file.read_text())
         print(file.parent.name, {key:got[key]['late_rises'] for key in ['ph0','hf','refp']})

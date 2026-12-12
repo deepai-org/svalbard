@@ -30,3 +30,14 @@ reached 90% were 41.17 ms typical, 46.18 ms slow and 35.11 ms fast. SPI
 preserved 32 clock edges and 16 MISO edges per deck with and without
 aggressors at each corner. The early typical-corner results match the
 corresponding rows of the three-corner replay.
+
+K1 bound 263 instances and verified 468 pins across 62 provider pads. Three
+characterization structures have no extracted pins. The disconnected control
+pin, unbound pad and single-pin defect each produced the expected finding.
+Device presence passed for 195 blocks. No cross-instance well merges were
+reported. The pad supply ties passed the seeded island-rail test.
+
+Run `python3 check_floating.py K5_DIRECTORY` after the floating-gate extraction
+completes. The runner exit status covers the two injected defects. This
+additional check also inspects the positive top and block results and
+requires the Magic cross-check for any disputed KLayout gate finding.

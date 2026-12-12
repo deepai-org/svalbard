@@ -111,4 +111,25 @@ check_boot(full, ["tt", "ss", "ff"])
 assert full["inputs"] == early["inputs"]
 for key in ("analysis", "waveforms"):
     assert all(full[key][case] == data for case, data in early[key].items())
+
+for seed, expected in [('none', None), ('disconnect_c_pin', 'open_missing_pin'),
+                       ('unbind_provider_pad', 'unbound_ref_instances'),
+                       ('non_bond_single_pin', 'non_bond_single_pin_net')]:
+    row = read(f'killers/binding/k1-{seed}.json')
+    assert row['chip'] == 'rf' and row['gds_sha256'] == raw
+    assert row['seed_defect']['mode'] == seed and row['seed_defect']['applied'] is bool(expected)
+    assert row['pass_'] is (expected is None)
+    if expected:
+        assert any(x['kind'] == expected for x in row['p0_findings'])
+    else:
+        assert row['p0_findings'] == []
+        counts = row['counts']
+        assert counts['ref_instances'] == counts['phys_bound_instances'] == 263
+        assert counts['provider_pad_pins_verified'] == counts['provider_pad_pins_expected'] == 468
+        assert counts['provider_pad_instances'] == 62
+        assert set(counts['phys_zero_pin_l2n_instances']) == {'char_rffet', 'char_rffet_open', 'char_rffet_short'}
+devices = read('device_check.json')
+assert devices['checked'] == 195 and devices['fail'] == []
+assert read('wellmerge.json') == {'chip':'rf', 'findings':[], 'wells':{'NWELL':5540, 'DNWELL':2}}
+assert (here/'lvs/padsup.log').read_text().endswith('PAD SUPPLY OK\n')
 print("Selected RF checks passed", raw)

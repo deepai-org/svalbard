@@ -81,3 +81,34 @@ Both v9 width-aware decks selected the passive path. Those turn-off
 measurements cannot qualify or disqualify the buffered driver. See
 analog/timing/lo_ext.spice for the two input pairs. The SPI test uses
 analog stubs and cannot measure driver swing or analog clock lock.
+
+### Connected receiver diagnostics
+
+Run from this directory with OPENBLAS_NUM_THREADS=1. Use a fresh path
+for each solve. The scripts require the same local image as rf-startup.
+
+```sh
+python3 -B stages.py
+python3 -B check_receive.py --test
+python3 -B receive.py /tmp/rx-cml-op cml plus op
+bash ac.sh /tmp/rx-cml-op
+python3 -B check_receive.py --archive /tmp/rx-cml-op
+python3 -B check_receive.py evidence/cml-plus-op
+```
+
+The SPARSE DC solve for buffered mode gives 1.61218–1.61220 V at the
+four filter injection nodes. This tests initialization only. The first
+KLU attempt encountered a singular matrix and was stopped. The decks
+use the v9 nominal ideal LO or matched maximum contact loads with passive
+or CML control. The historical external source amplitude is 2 V peak
+per leg open circuit. Board drive limits remain unverified.
+
+For transient experiments use `screen` or `settled` instead of `op`,
+and ../rf-startup/run.sh instead of ac.sh. The latter observation mode
+discards 1 µs with the receiver already enabled. The controls are
+`plus`, `minus` and `mute` at 2405 MHz, 2395 MHz and zero signal.
+All use a synthetic 40 MHz ADC clock and ideal supplies. The input
+is a sine, the Q LO lags I by 90°, so upper-sideband Q leads I by 90°
+after real multiplication. The switch check samples each period at
+8 ps spacing and measures gate voltage relative to the lower terminal.
+It cannot certify leakage. No DC result qualifies a transient or R5.

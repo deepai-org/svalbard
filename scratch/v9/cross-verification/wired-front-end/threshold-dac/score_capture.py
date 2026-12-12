@@ -71,6 +71,14 @@ def audit(src=None,n5=False,mid_only=False):
             assert h[key]==replay.bench.sha(gen/key)
         raw=gzip.decompress(trace.read_bytes())
         score=dict(sha256=replay.sha(raw),**measure(raw,meta))
+        if n5 and code in (0,255):
+            assert [r['input_mV'] for r in score['levels']]==[-400,-250,0,250,400]
+            for j in range(4):
+                name=f'e{j}'
+                dac='A' if j<2 else 'B'
+                expected='01111' if meta['codes'][dac]==0 else '00001'
+                for row,bit in zip(score['levels'],expected,strict=True):
+                    assert row['channels'][name]==dict(slicer=bit*7,capture=bit*7)
         if not n5:
             for row in score['levels']:
                 for c in row['channels'].values():

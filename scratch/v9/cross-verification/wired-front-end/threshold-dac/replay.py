@@ -53,8 +53,12 @@ def score(raw,meta):
     for name,bits in values.items():
         low=[v for v,b in zip(meta['levels'],bits) if b==0]
         high=[v for v,b in zip(meta['levels'],bits) if b==1]
-        assert low and high and max(low)<min(high),(name,bits)
-        bounds[name]=[max(low),min(high)]
+        if not low or not high:
+            assert len(set(bits))==1 and bits[0] in (0,1),(name,bits)
+            bounds[name]=[max(low) if low else None,min(high) if high else None]
+        else:
+            assert max(low)<min(high),(name,bits)
+            bounds[name]=[max(low),min(high)]
     return dict(samples=len(t),trip_bracket_mV=bounds,clock_samples=transitions,
                 unsettled={k:v.count(None) for k,v in values.items() if None in v})
 
@@ -96,7 +100,8 @@ def run(mode,source):
         assert route==bench.network(path)
         controls(route,spef.decode())
     result={}
-    for code in ((0,255) if mode=='trim' else (0,255,127,128)):
+    cases={'trim':(0,255),'offset':(127,128)}.get(mode,(0,255,127,128))
+    for code in cases:
         deck,meta=variant.deck(gen,route,code,.45)
         if mode in ('paired','trim','n5'):
             for k in range(2):
@@ -113,7 +118,7 @@ def run(mode,source):
         inputs=record['inputs']
         assert inputs['bench.py']==bench.sha(script) and inputs['bench.cir']==sha(deck.encode())
         assert inputs['top_max.spef']==sha(spef)
-        for key in ('slicer.gds','vthdac.gds','vthdac.ext.spice','slicer.rc.spice' if mode in ('trim','rc','n5') else 'slicer.ext.spice'):
+        for key in ('slicer.gds','vthdac.gds','vthdac.ext.spice','slicer.rc.spice' if mode in ('trim','rc','n5','offset') else 'slicer.ext.spice'):
             assert inputs[key]==bench.sha(gen/key)
         raw=gzip.decompress((target/f'{code}.txt.gz').read_bytes())
         result[str(code)]=dict(trace_sha256=sha(raw),**score(raw,meta))
@@ -122,11 +127,19 @@ def run(mode,source):
         codes=['0','127','128','255']
         if sel==2:
             codes.reverse()
-        lo,hi=[result[c]['trip_bracket_mV'][name] for c in (codes[0],codes[-1])]
-        summary[name]=dict(negative_mV=lo,positive_mV=hi)
+        summary[name]={}
+        if mode!='offset':
+            lo,hi=[result[c]['trip_bracket_mV'][name] for c in (codes[0],codes[-1])]
+            assert None not in lo+hi
+            summary[name]=dict(negative_mV=lo,positive_mV=hi)
         if mode!='trim':
             l,r=[result[c]['trip_bracket_mV'][name] for c in codes[1:3]]
-            summary[name]['step_mV']=[r[0]-l[1],r[1]-l[0]]
+            summary[name]['step_mV']=None if None in l+r else [r[0]-l[1],r[1]-l[0]]
+    if mode=='rc':
+        for code in ('127','128'):
+            assert list(result[code]['trip_bracket_mV'].values())==[[None,-24]]*8
+        for row in summary.values():
+            assert row==dict(negative_mV=[-400,-300],positive_mV=[180,240],step_mV=None)
     if mode=='trim':
         for k in range(4):
             name=f'e{k}'
@@ -146,5 +159,5 @@ if __name__=='__main__':
         run(sys.argv[2],Path(sys.argv[3]))
     else:
         assert len(sys.argv)==1
-        for mode in ('alternating','paired','trim'):
+        for mode in ('alternating','paired','trim','rc'):
             run(mode,None)

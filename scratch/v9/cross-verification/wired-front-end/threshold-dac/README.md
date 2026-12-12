@@ -23,3 +23,11 @@ The paired and alternating sweeps bracketed all four negative endpoints between 
 ## R+C trim screen
 
 Run the trim generator with codes `0 255`. This test uses the same opposite-phase pairing with the R+C slicer extraction. E0 and E2 use n5, E1 and E3 use n7. The other trim fields are zero. Both marker levels at ±250 mV produced the expected settled states with both DAC polarities reversed. The negative endpoint lies between −300 and −275 mV at n5 and between −275 and −250 mV at n7. At −260 mV the n7 outputs did not remain at a valid logic level throughout the observation window. The positive endpoint lies between +300 and +400 mV in both cases. This screen covers the tested endpoints only.
+
+## Untrimmed R+C control
+
+The rc directory uses the alternating control with the R+C slicer. All four edge samplers crossed between −400 and −300 mV and between +180 and +240 mV. At both midscale codes, all eight outputs stayed high in every observation window from −24 to +16 mV. A null lower bound records the absence of a stable low. The step remains unknown.
+
+## Register controls
+
+Run `python3 registers/check.py` with Icarus Verilog. Supply the six-a routed DEF path as an optional argument to recheck the archived rows. In the wired RTL configuration the test checks all 80 trim bits independently through pt_regfile and pt_ctl_decode. It also checks codes 64/191, selectors 1/1/2/2, trim n5/n7, clearing, readback and power-good isolation. Committing wired power without PLL power must fail with code 0x0B. The routed DEF check covers all trim, selector and DAC controls. It rejects a missing net and a crossed trim bit. The test starts at the register write interface and ends at the decoded outputs. SPI serialization, gate timing and analog accuracy are separate checks.

@@ -1,0 +1,277 @@
+{
+ "chip": "pt_wired",
+ "run": "/home/ubuntu/svalbard-coord/scratch/integration/v9-wired-six-a",
+ "gds_sha256": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a",
+ "date": "2026-12-11T17:33:43",
+ "baseline": {
+  "file": "projects/programmable_transceiver_platform/integration/signoff/baseline/wired.json",
+  "provisional": true,
+  "source": {
+   "run": "scratch/integration/v9-wired-six-a",
+   "gds_sha256": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a"
+  }
+ },
+ "head": "ad4d3ed1f9967f5d4db19755c3f301e11a3f1b23",
+ "all": true,
+ "collect_only": false,
+ "pass_": true,
+ "checks": [
+  {
+   "check": "check_top",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "findings 0": true,
+    "selftest PASS": true,
+    "mode-walk selftests PASS": true
+   },
+   "info": {
+    "head": "ad4d3ed1",
+    "tree dirty (ignored, HEAD checked)": false,
+    "nonzero": {}
+   },
+   "src": "rerun (HEAD export)",
+   "seconds": 4
+  },
+  {
+   "check": "drt",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "drt": {
+     "violations": 10
+    }
+   },
+   "gates": {
+    "ROUTE DONE": true,
+    "routed.def written": true
+   },
+   "info": {},
+   "src": "collected route/route.log",
+   "seconds": 0
+  },
+  {
+   "check": "macro_supply",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "macro supply OK": true
+   },
+   "info": {
+    "verdict": "macro supply OK"
+   },
+   "src": "collected place.log",
+   "seconds": 0
+  },
+  {
+   "check": "check_conn",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "pass": true,
+    "all counts 0": true
+   },
+   "info": {
+    "macro": 0,
+    "pad": 0,
+    "single": 0,
+    "lvs": 0
+   },
+   "src": "rerun check_conn.json",
+   "seconds": 0
+  },
+  {
+   "check": "lvs_name",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "no open, split, stray or unlisted short (lvs_short_gate)": true,
+    "every ref instance bound": true
+   },
+   "info": {
+    "match": 1174,
+    "findings": [],
+    "klayout compare (reported, INT-41)": false
+   },
+   "src": "collected lvs/chip/lvs.json",
+   "seconds": 0
+  },
+  {
+   "check": "padsup",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "PAD SUPPLY OK": true
+   },
+   "info": {
+    "pins ok": 17,
+    "pins not ok": [
+     "pad_tlp VDD VDD floating (named exception, isolated)",
+     "pad_tlp VSS VSS floating (named exception, isolated)"
+    ]
+   },
+   "src": "collected lvs/padsup.log",
+   "seconds": 0
+  },
+  {
+   "check": "cup",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "openings found": true,
+    "no non-pad-stack shape under any opening": true,
+    "negative control detected": true
+   },
+   "info": {
+    "openings": 74,
+    "with non-stack": 0,
+    "by cell:layer": {}
+   },
+   "src": "collected signoff/cup/cup_audit.json",
+   "seconds": 0
+  },
+  {
+   "check": "shortcheck",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "VDD and VSS not one net": true,
+    "probes found both nets": true
+   },
+   "info": {
+    "VDD probe nets": 1,
+    "VSS probe nets": 1
+   },
+   "src": "collected shortcheck.json",
+   "seconds": 0
+  },
+  {
+   "check": "grid_conn",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "no VDD/VSS join": true,
+    "every block fed": true,
+    "no floating piece with a supply pin": true,
+    "macro stripes on their own net": true,
+    "MACRONET=1 ran": true
+   },
+   "info": {
+    "pieces": 24,
+    "floating pieces": 22,
+    "unfed": 0,
+    "joined pieces": [],
+    "floating with pins": []
+   },
+   "src": "collected grid_conn.txt",
+   "seconds": 0
+  },
+  {
+   "check": "chip_smoke",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "pass": true,
+    "negative control detected": true,
+    "no fault": true
+   },
+   "info": {
+    "mode": "layout",
+    "faults_by_check": {},
+    "float_exceptions": [
+     "pad_tlp.VSS",
+     "pad_tlp.VDD"
+    ]
+   },
+   "src": "collected signoff/chip_smoke/summary.json (layout)",
+   "seconds": 0
+  },
+  {
+   "check": "density",
+   "status": "info",
+   "why": [],
+   "counts": {},
+   "gates": {},
+   "info": {
+    "total (before fill, reported only)": 943,
+    "rules": {
+     "DCF.1a": 941,
+     "M1.4": 1,
+     "M2.4": 1
+    }
+   },
+   "src": "collected drc/chip_density",
+   "seconds": 0
+  },
+  {
+   "check": "density_filled",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "no density violation after fill": true,
+    "negative control detected": true
+   },
+   "info": {
+    "total": 0,
+    "rules": {},
+    "negative control": {
+     "DCF.1a": 110
+    }
+   },
+   "src": "collected fill, collected drc/chip_filled_density, collected negctl",
+   "seconds": 0
+  },
+  {
+   "check": "antenna",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "antenna": {}
+   },
+   "gates": {},
+   "info": {
+    "total": 0
+   },
+   "src": "collected drc/chip_antenna",
+   "seconds": 0
+  },
+  {
+   "check": "drc_main",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "drc_main": {}
+   },
+   "gates": {},
+   "info": {
+    "total": 0
+   },
+   "src": "collected drc/chip_main",
+   "seconds": 0
+  },
+  {
+   "check": "lvs_bb",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "lvs_bb": {}
+   },
+   "gates": {
+    "pass": true
+   },
+   "info": {},
+   "src": "collected signoff/lvs_bb/summary.json",
+   "seconds": 0
+  }
+ ]
+}

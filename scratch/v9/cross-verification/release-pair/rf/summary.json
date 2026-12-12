@@ -1,0 +1,173 @@
+{
+ "workdir": "/home/ubuntu/svalbard/scratch/release/.rf-clean-813/pt_rf/work-mKRU/precheck",
+ "steps": [
+  {
+   "dir": "01-klayout-readlayout",
+   "id": "KLayout.ReadLayout",
+   "runtime": "00:00:03.903",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating: unreadable layout aborts"
+  },
+  {
+   "dir": "02-klayout-checktoplevel",
+   "id": "KLayout.CheckTopLevel",
+   "runtime": "00:00:02.215",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, immediate"
+  },
+  {
+   "dir": "03-klayout-checksize",
+   "id": "KLayout.CheckSize",
+   "runtime": "00:00:02.418",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, immediate"
+  },
+  {
+   "dir": "04-klayout-checkpadmask",
+   "id": "KLayout.CheckPadMask",
+   "runtime": "00:00:03.021",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, immediate (--cob only)"
+  },
+  {
+   "dir": "05-klayout-generateid",
+   "id": "KLayout.GenerateID",
+   "runtime": "00:00:03.722",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, immediate (ID cells/placement, --cob)"
+  },
+  {
+   "dir": "06-klayout-render",
+   "id": "KLayout.Render",
+   "runtime": "00:00:06.846",
+   "finished": true,
+   "metrics": {},
+   "gating": "not a check"
+  },
+  {
+   "dir": "07-klayout-density",
+   "id": "KLayout.Density",
+   "runtime": "00:03:03.585",
+   "finished": true,
+   "metrics": {
+    "klayout__density_error__count": 0
+   },
+   "gating": "produces metric",
+   "rules": {},
+   "total": 0
+  },
+  {
+   "dir": "08-checker-klayoutdensity",
+   "id": "Checker.KLayoutDensity",
+   "runtime": "00:00:00.001",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, deferred (flow continues, fails at end)"
+  },
+  {
+   "dir": "09-klayout-zeroareapolygons",
+   "id": "KLayout.ZeroAreaPolygons",
+   "runtime": "00:00:15.788",
+   "finished": true,
+   "metrics": {
+    "klayout__zero_area_polygons__count": 0
+   },
+   "gating": "produces metric",
+   "rules": {},
+   "total": 0
+  },
+  {
+   "dir": "10-checker-klayoutzeroareapolygons",
+   "id": "Checker.KLayoutZeroAreaPolygons",
+   "runtime": "00:00:00.000",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, immediate"
+  },
+  {
+   "dir": "11-klayout-antenna",
+   "id": "KLayout.Antenna",
+   "runtime": "01:03:18.801",
+   "finished": true,
+   "metrics": {
+    "klayout__antenna_error__count": 0
+   },
+   "gating": "produces metric",
+   "rules": {},
+   "total": 0
+  },
+  {
+   "dir": "12-checker-klayoutantenna",
+   "id": "Checker.KLayoutAntenna",
+   "runtime": "00:00:00.000",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, deferred"
+  },
+  {
+   "dir": "13-magic-drc",
+   "id": "Magic.DRC",
+   "runtime": "00:11:27.166",
+   "finished": true,
+   "metrics": {
+    "magic__drc_error__count": 0
+   },
+   "gating": "produces metric",
+   "rules": {},
+   "total": 0
+  },
+  {
+   "dir": "14-checker-magicdrc",
+   "id": "Checker.MagicDRC",
+   "runtime": "00:00:00.000",
+   "finished": true,
+   "metrics": {},
+   "gating": "NOT gating (ERROR_ON_MAGIC_DRC=False: warning only)"
+  },
+  {
+   "dir": "15-klayout-drc",
+   "id": "KLayout.DRC",
+   "runtime": "03:10:38.986",
+   "finished": true,
+   "metrics": {
+    "klayout__drc_error__count": 0
+   },
+   "gating": "produces metric",
+   "rules": {},
+   "total": 0
+  },
+  {
+   "dir": "16-checker-klayoutdrc",
+   "id": "Checker.KLayoutDRC",
+   "runtime": "00:00:00.000",
+   "finished": true,
+   "metrics": {},
+   "gating": "gating, deferred"
+  },
+  {
+   "dir": "17-klayout-writelayout",
+   "id": "KLayout.WriteLayout",
+   "runtime": "00:00:04.813",
+   "finished": true,
+   "metrics": {},
+   "gating": "writes output layout"
+  }
+ ],
+ "exit_code": 0,
+ "input_sha256": "93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673",
+ "completed": true,
+ "metrics": {
+  "klayout__density_error__count": 0,
+  "klayout__zero_area_polygons__count": 0,
+  "klayout__antenna_error__count": 0,
+  "magic__drc_error__count": 0,
+  "klayout__drc_error__count": 0
+ },
+ "error.log": [],
+ "warning.log": []
+}

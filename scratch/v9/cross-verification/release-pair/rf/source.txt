@@ -1,0 +1,10 @@
+chip pt_rf
+tree /tmp/v9b-clean-release commit 9bc1da8b41eeabbe3e4906f67e2414e3b288bb8c branch HEAD uncommitted 
+tree /tmp/v9b-integration commit 28c94e1b0cb5231ceacf7d44100eab5bc0d513ff branch v9-secondary-rf uncommitted 
+errata, register, notes from tree /tmp/v9b-clean-release commit 9bc1da8b41eeabbe3e4906f67e2414e3b288bb8c
+run /tmp/v9b-route-staging/rf813-clean-v2
+run:chip/pt_chip_top.gds 32951a5cf832edfdd5948c1278b42666441bf89911effe515c1f82887b176e63
+run:route/routed.def 7de6a92082175b10971d2442a080213d111af5d4bc71cf50f646d97c8b9d77ec
+run:chip/manifest.json 08a7af5f8fc6f47b155a01cee02e3bfcc90b5ab14ff21777689a9dd737fd9f1e
+precheck gf180mcu-precheck 1.8.3 (f4fd988) PDK 18519922 LibreLane 3.1.0rc1 PDK_COMMIT ?= 18519922fbe66f4bb44388c662ab9bb1daa19f53
+date 2026-12-12T05:25:52Z

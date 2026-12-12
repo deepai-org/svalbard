@@ -1,0 +1,289 @@
+{
+ "chip": "pt_rf",
+ "run": "/tmp/v9b-route-staging/rf813-clean-v2",
+ "gds_sha256": "32951a5cf832edfdd5948c1278b42666441bf89911effe515c1f82887b176e63",
+ "date": "2026-12-12T03:17:52",
+ "baseline": {
+  "file": "projects/programmable_transceiver_platform/integration/signoff/baseline/rf.json",
+  "provisional": false,
+  "source": {
+   "release": "pt_rf-v6",
+   "run": "scratch/integration/v6rel-rf",
+   "gds_sha256": "ba8d9bd7"
+  }
+ },
+ "head": "9bc1da8b41eeabbe3e4906f67e2414e3b288bb8c",
+ "all": true,
+ "collect_only": false,
+ "pass_": true,
+ "checks": [
+  {
+   "check": "check_top",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "findings 0": true,
+    "selftest PASS": true,
+    "mode-walk selftests PASS": true
+   },
+   "info": {
+    "head": "9bc1da8b",
+    "tree dirty (ignored, HEAD checked)": false,
+    "nonzero": {}
+   },
+   "src": "rerun (HEAD export)",
+   "seconds": 4
+  },
+  {
+   "check": "drt",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "drt": {
+     "violations": 6
+    }
+   },
+   "gates": {
+    "original fixed terminals intact": true,
+    "only VREF_CONV rule changed": true,
+    "reviewed spacing edits": true,
+    "parent router completed": true,
+    "identical frozen set": true,
+    "matches revised fixed routes": true,
+    "protected routes": true,
+    "no added markers": true,
+    "only same-net spacing": true,
+    "report matches": true,
+    "unfilled marker coverage": true,
+    "unfilled residual boxes covered": true,
+    "filled marker coverage": true,
+    "filled residual boxes covered": true
+   },
+   "info": {
+    "parent_router": 22,
+    "parent_check_drc": 17,
+    "final_check_drc": 6,
+    "method": "drt::check_drc with frozen routes"
+   },
+   "src": "route/eco.sha256, replayed patch and paired OpenROAD final DEF reports",
+   "seconds": 1
+  },
+  {
+   "check": "macro_supply",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "macro supply OK": true
+   },
+   "info": {
+    "verdict": "macro supply OK"
+   },
+   "src": "collected place.log",
+   "seconds": 0
+  },
+  {
+   "check": "check_conn",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "pass": true,
+    "all counts 0": true
+   },
+   "info": {
+    "macro": 0,
+    "pad": 0,
+    "single": 0,
+    "lvs": 0
+   },
+   "src": "rerun check_conn.json",
+   "seconds": 0
+  },
+  {
+   "check": "lvs_name",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "no open, split, stray or unlisted short (lvs_short_gate)": true,
+    "every ref instance bound": true
+   },
+   "info": {
+    "match": 1170,
+    "findings": [],
+    "klayout compare (reported, INT-41)": false
+   },
+   "src": "collected lvs/chip/lvs.json",
+   "seconds": 0
+  },
+  {
+   "check": "padsup",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "PAD SUPPLY OK": true
+   },
+   "info": {
+    "pins ok": 13,
+    "pins not ok": []
+   },
+   "src": "collected lvs/padsup.log",
+   "seconds": 0
+  },
+  {
+   "check": "cup",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "openings found": true,
+    "no non-pad-stack shape under any opening": true,
+    "negative control detected": true
+   },
+   "info": {
+    "openings": 92,
+    "with non-stack": 0,
+    "by cell:layer": {}
+   },
+   "src": "collected signoff/cup/cup_audit.json",
+   "seconds": 0
+  },
+  {
+   "check": "shortcheck",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "VDD and VSS not one net": true,
+    "probes found both nets": true
+   },
+   "info": {
+    "VDD probe nets": 1,
+    "VSS probe nets": 1
+   },
+   "src": "collected shortcheck.json",
+   "seconds": 0
+  },
+  {
+   "check": "grid_conn",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "no VDD/VSS join": true,
+    "every block fed": true,
+    "no floating piece with a supply pin": true,
+    "macro stripes on their own net": true,
+    "MACRONET=1 ran": true
+   },
+   "info": {
+    "pieces": 43,
+    "floating pieces": 41,
+    "unfed": 0,
+    "joined pieces": [],
+    "floating with pins": []
+   },
+   "src": "collected grid_conn.txt",
+   "seconds": 0
+  },
+  {
+   "check": "chip_smoke",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "pass": true,
+    "negative control detected": true,
+    "no fault": true
+   },
+   "info": {
+    "mode": "layout",
+    "faults_by_check": {},
+    "float_exceptions": []
+   },
+   "src": "collected signoff/chip_smoke/summary.json (layout)",
+   "seconds": 0
+  },
+  {
+   "check": "density",
+   "status": "info",
+   "why": [],
+   "counts": {},
+   "gates": {},
+   "info": {
+    "total (before fill, reported only)": 1270,
+    "rules": {
+     "DCF.1a": 1268,
+     "M1.4": 1,
+     "M2.4": 1
+    }
+   },
+   "src": "collected drc/chip_density",
+   "seconds": 0
+  },
+  {
+   "check": "density_filled",
+   "status": "pass",
+   "why": [],
+   "counts": {},
+   "gates": {
+    "no density violation after fill": true,
+    "negative control detected": true
+   },
+   "info": {
+    "total": 0,
+    "rules": {},
+    "negative control": {
+     "DCF.1a": 3
+    }
+   },
+   "src": "collected fill, collected drc/chip_filled_density, collected negctl",
+   "seconds": 0
+  },
+  {
+   "check": "antenna",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "antenna": {}
+   },
+   "gates": {},
+   "info": {
+    "total": 0
+   },
+   "src": "collected drc/chip_antenna",
+   "seconds": 0
+  },
+  {
+   "check": "drc_main",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "drc_main": {}
+   },
+   "gates": {},
+   "info": {
+    "total": 0
+   },
+   "src": "collected drc/chip_main",
+   "seconds": 0
+  },
+  {
+   "check": "lvs_bb",
+   "status": "pass",
+   "why": [],
+   "counts": {
+    "lvs_bb": {}
+   },
+   "gates": {
+    "pass": true
+   },
+   "info": {},
+   "src": "collected signoff/lvs_bb/summary.json",
+   "seconds": 0
+  }
+ ]
+}

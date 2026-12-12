@@ -1,4 +1,6 @@
 """Single-stage substitutions in the routed v9 model at the -10 dBm boundary."""
+import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -11,13 +13,26 @@ v8 = here.parents[1] / 'v8/rf-chain'
 sys.path.insert(0, str(v8))
 import tx_metrics as tx
 
-code = int(sys.argv[1])
-assert code in range(4)
-root = here/'filter-codes/ground-link'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('code', type=int, choices=range(4))
+parser.add_argument('--rcx', type=Path, help='Candidate extraction directory with power-boundary.jsonl')
+args = parser.parse_args()
+code = args.code
+root = args.rcx or here/'filter-codes/ground-link'
 out = root/'trap-sweep'
+boundary = (root if args.rcx else out)/'power-boundary.jsonl'
+if args.rcx:
+    loads = json.loads((root/'tx-route-loads.json').read_text())
+    with (root/'top_max.spef').open('rb') as f:
+        if hashlib.file_digest(f, 'sha256').hexdigest() != loads['spef_sha256']:
+            raise ValueError('SPEF differs from routed loads')
+    sources = (root/'boundary-inputs.sha256').read_text().splitlines()
+    for key, name in [('routed_def_sha256','routed.def'), ('spef_sha256','top_max.spef')]:
+        if [line[:64] for line in sources if Path(line[66:]).name == name] != [loads[key]]:
+            raise ValueError('Boundary source mismatch for ' + name)
 group = 'v9b-filter-code2' if code == 2 else 'v9b-filter-codes'
 base = json.loads((out/f'routed-command/code-{code}.json').read_text())
-ref_case, = [r['case'] for r in map(json.loads,(out/'power-boundary.jsonl').read_text().splitlines()) if r['code']==code]
+ref_case, = [r['case'] for r in map(json.loads,boundary.read_text().splitlines()) if r['code']==code]
 levels = np.array(base['vin_V'])
 carrier = np.array([complex(*pair) for pair in base['carrier_Vpk']])
 gain = carrier - carrier[0]

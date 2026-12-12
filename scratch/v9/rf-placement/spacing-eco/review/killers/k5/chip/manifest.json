@@ -1,0 +1,3750 @@
+{
+"top": "pt_chip_top",
+"instances": [
+{
+"name": "decap_bank_00",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1114000,4366000",
+"kind": "decap_array",
+"bbox": [
+1114.0,
+4366.0,
+1234.0,
+4491.0
+],
+"in_conn": false
+},
+{
+"name": "rfdriver",
+"master": "pt_rfdriver",
+"cell": "pt_rfdriver",
+"trans": "m90 1026800,4309160",
+"kind": "published",
+"bbox": [
+462.0,
+4061.0,
+1024.85,
+4311.66
+],
+"in_conn": true
+},
+{
+"name": "txmix_q",
+"master": "pt_txmix_q",
+"cell": "pt_txmix_q",
+"trans": "r0 461700,4022735",
+"kind": "published",
+"bbox": [
+462.0,
+3933.0,
+696.91,
+4024.235
+],
+"in_conn": true
+},
+{
+"name": "lo_txbuf",
+"master": "pt_lo_txbuf",
+"cell": "pt_lo_txbuf",
+"trans": "r0 753500,3778000",
+"kind": "published",
+"bbox": [
+755.0,
+3778.0,
+916.82,
+4023.26
+],
+"in_conn": true
+},
+{
+"name": "txmix_i",
+"master": "pt_txmix_i",
+"cell": "pt_txmix_i",
+"trans": "r0 924700,4022735",
+"kind": "published",
+"bbox": [
+925.0,
+3933.0,
+1159.91,
+4024.235
+],
+"in_conn": true
+},
+{
+"name": "txsum",
+"master": "pt_txsum",
+"cell": "pt_txsum",
+"trans": "r0 1030700,4113540",
+"kind": "published",
+"bbox": [
+1031.0,
+4064.0,
+1111.99,
+4115.04
+],
+"in_conn": true
+},
+{
+"name": "dac_q",
+"master": "pt_dac_q",
+"cell": "pt_dac_q",
+"trans": "r270 724500,3743000",
+"kind": "published",
+"bbox": [
+725.0,
+3103.0,
+925.63,
+3772.415
+],
+"in_conn": true
+},
+{
+"name": "dac_i",
+"master": "pt_dac_i",
+"cell": "pt_dac_i",
+"trans": "r270 935500,3743000",
+"kind": "published",
+"bbox": [
+936.0,
+3103.0,
+1136.63,
+3772.415
+],
+"in_conn": true
+},
+{
+"name": "isw_rf_tx",
+"master": "isw_wired",
+"cell": "isw_wired",
+"trans": "r90 714600,3397000",
+"kind": "published",
+"bbox": [
+472.0,
+3400.0,
+715.1,
+3663.6
+],
+"in_conn": true
+},
+{
+"name": "isw_rf_tx_b",
+"master": "isw_wired",
+"cell": "isw_wired",
+"trans": "r90 714600,2668000",
+"kind": "published",
+"bbox": [
+472.0,
+2671.0,
+715.1,
+2934.6
+],
+"in_conn": true
+},
+{
+"name": "lna",
+"master": "pt_lna",
+"cell": "pt_lna",
+"trans": "r90 1426740,1719225",
+"kind": "published",
+"bbox": [
+985.0,
+1720.0,
+1454.24,
+2014.225
+],
+"in_conn": true
+},
+{
+"name": "lna_ind_p",
+"master": "pt_lna_ind",
+"cell": "pt_lna_ind",
+"trans": "r0 1140000,1577000",
+"kind": "published",
+"bbox": [
+985.0,
+1416.0,
+1275.0,
+1712.0
+],
+"in_conn": true
+},
+{
+"name": "lna_deg_p",
+"master": "pt_lna_deg",
+"cell": "pt_lna_deg",
+"trans": "r0 1378000,1637000",
+"kind": "published",
+"bbox": [
+1283.0,
+1536.0,
+1453.0,
+1712.0
+],
+"in_conn": true
+},
+{
+"name": "lna_ind_n",
+"master": "pt_lna_ind",
+"cell": "pt_lna_ind",
+"trans": "r0 1140000,2183000",
+"kind": "published",
+"bbox": [
+985.0,
+2022.0,
+1275.0,
+2318.0
+],
+"in_conn": true
+},
+{
+"name": "lna_deg_n",
+"master": "pt_lna_deg",
+"cell": "pt_lna_deg",
+"trans": "r0 1378000,2123000",
+"kind": "published",
+"bbox": [
+1283.0,
+2022.0,
+1453.0,
+2198.0
+],
+"in_conn": true
+},
+{
+"name": "rxmix_i",
+"master": "pt_rxmix_i",
+"cell": "pt_rxmix_i",
+"trans": "r90 1886810,1707900",
+"kind": "published",
+"bbox": [
+1492.0,
+1709.0,
+1903.97,
+1909.38
+],
+"in_conn": true
+},
+{
+"name": "rxmix_q",
+"master": "pt_rxmix_q",
+"cell": "pt_rxmix_q",
+"trans": "m135 1886810,2130480",
+"kind": "published",
+"bbox": [
+1492.0,
+1929.0,
+1903.97,
+2129.38
+],
+"in_conn": true
+},
+{
+"name": "lo_ext",
+"master": "pt_lo_ext",
+"cell": "pt_lo_ext",
+"trans": "r90 3479620,1568050",
+"kind": "published",
+"bbox": [
+3061.0,
+1569.0,
+3479.62,
+1938.05
+],
+"in_conn": true
+},
+{
+"name": "bbfilter_i",
+"master": "pt_bbfilter_i",
+"cell": "pt_bbfilter_i",
+"trans": "m0 1552500,1631640",
+"kind": "published",
+"bbox": [
+1554.0,
+945.0,
+2227.25,
+1698.96
+],
+"in_conn": true
+},
+{
+"name": "bbfilter_q",
+"master": "pt_bbfilter_q",
+"cell": "pt_bbfilter_q",
+"trans": "m45 1599320,2168500",
+"kind": "published",
+"bbox": [
+1532.0,
+2170.0,
+2285.96,
+2843.25
+],
+"in_conn": true
+},
+{
+"name": "adc_i",
+"master": "pt_adc_i",
+"cell": "pt_adc_i",
+"trans": "m90 1492080,451500",
+"kind": "published",
+"bbox": [
+1060.0,
+452.0,
+1540.495,
+1388.3
+],
+"in_conn": true
+},
+{
+"name": "adc_q",
+"master": "pt_adc_q",
+"cell": "pt_adc_q",
+"trans": "m135 3232800,2547080",
+"kind": "published",
+"bbox": [
+2296.0,
+2115.0,
+3232.3,
+2595.495
+],
+"in_conn": true
+},
+{
+"name": "core_bias",
+"master": "pt_core_bias_rf",
+"cell": "pt_core_bias_rf",
+"trans": "r180 2195560,3207000",
+"kind": "scratch",
+"bbox": [
+1480.0,
+2890.0,
+2192.56,
+3204.0
+],
+"in_conn": true
+},
+{
+"name": "pll_vreg2",
+"master": "pt_pll_vreg2",
+"cell": "pt_pll_vreg2",
+"trans": "r0 2517500,2624100",
+"kind": "published",
+"bbox": [
+2490.0,
+2625.0,
+2935.42,
+3014.35
+],
+"in_conn": true
+},
+{
+"name": "isw_pll",
+"master": "isw_debug",
+"cell": "isw_debug",
+"trans": "r0 2293000,2605500",
+"kind": "published",
+"bbox": [
+2296.0,
+2605.0,
+2479.6,
+2806.1
+],
+"in_conn": true
+},
+{
+"name": "qvco",
+"master": "pt_lc_qvco5",
+"cell": "pt_lc_qvco5",
+"trans": "r180 2911400,855600",
+"kind": "published",
+"bbox": [
+2390.0,
+452.0,
+3270.4,
+1125.12
+],
+"in_conn": true
+},
+{
+"name": "lo_mmd",
+"master": "pt_lo_mmd",
+"cell": "pt_lo_mmd",
+"trans": "r90 2397800,1701500",
+"kind": "published",
+"bbox": [
+1918.0,
+1701.0,
+2397.8,
+2085.26
+],
+"in_conn": true
+},
+{
+"name": "lo_vreg",
+"master": "pt_lo_vreg",
+"cell": "pt_lo_vreg",
+"trans": "r90 3479620,1159220",
+"kind": "published",
+"bbox": [
+2386.0,
+1156.0,
+3479.62,
+1563.62
+],
+"in_conn": true
+},
+{
+"name": "isw_debug",
+"master": "isw_debug",
+"cell": "isw_debug",
+"trans": "r0 3293000,870500",
+"kind": "published",
+"bbox": [
+3296.0,
+870.0,
+3479.6,
+1071.1
+],
+"in_conn": true
+},
+{
+"name": "lo_lf",
+"master": "pt_lo_lf",
+"cell": "pt_lo_lf",
+"trans": "r0 1638500,452000",
+"kind": "published",
+"bbox": [
+1640.0,
+452.0,
+2042.76,
+933.98
+],
+"in_conn": true
+},
+{
+"name": "lo_pfdcp",
+"master": "pt_lo_pfdcp",
+"cell": "pt_lo_pfdcp",
+"trans": "r0 2066500,452000",
+"kind": "published",
+"bbox": [
+2068.0,
+452.0,
+2325.0,
+934.92
+],
+"in_conn": true
+},
+{
+"name": "lo_vtdet",
+"master": "pt_lo_vtdet",
+"cell": "pt_lo_vtdet",
+"trans": "r0 2398500,1595000",
+"kind": "published",
+"bbox": [
+2400.0,
+1595.0,
+2555.54,
+2030.0
+],
+"in_conn": true
+},
+{
+"name": "isw_lod",
+"master": "isw_wired",
+"cell": "isw_wired",
+"trans": "m45 3237300,1938000",
+"kind": "published",
+"bbox": [
+3236.8,
+1941.0,
+3479.9,
+2204.6
+],
+"in_conn": true
+},
+{
+"name": "isw_lo",
+"master": "isw_conv",
+"cell": "isw_conv",
+"trans": "m45 3307300,2212000",
+"kind": "published",
+"bbox": [
+3306.8,
+2215.0,
+3479.9,
+2398.6
+],
+"in_conn": true
+},
+{
+"name": "pll_tx",
+"master": "pt_pll_ring_core",
+"cell": "pt_pll_ring_core",
+"trans": "r90 3355560,2958500",
+"kind": "published",
+"bbox": [
+2970.0,
+2960.0,
+3355.56,
+3220.6
+],
+"in_conn": true
+},
+{
+"name": "rx_ref_in",
+"master": "pt_diff_clk_rx",
+"cell": "pt_diff_clk_rx",
+"trans": "r90 3478840,2958500",
+"kind": "scratch",
+"bbox": [
+3366.0,
+2960.0,
+3478.84,
+3157.99
+],
+"in_conn": true
+},
+{
+"name": "rx_aux_clk",
+"master": "pt_diff_clk_rx",
+"cell": "pt_diff_clk_rx",
+"trans": "r0 2998500,3591000",
+"kind": "scratch",
+"bbox": [
+3000.0,
+3591.0,
+3197.99,
+3703.84
+],
+"in_conn": true
+},
+{
+"name": "pll_cdr",
+"master": "pt_pll_ring",
+"cell": "pt_pll_ring",
+"trans": "r0 3270920,3984980",
+"kind": "published",
+"bbox": [
+3259.0,
+3856.0,
+3479.77,
+4649.53
+],
+"in_conn": true
+},
+{
+"name": "cdr",
+"master": "pt_cdr",
+"cell": "pt_cdr",
+"trans": "r0 2998220,4317620",
+"kind": "scratch",
+"bbox": [
+2999.0,
+4320.0,
+3258.26,
+4639.76
+],
+"in_conn": true
+},
+{
+"name": "isw_conv",
+"master": "isw_conv",
+"cell": "isw_conv",
+"trans": "r0 453000,900500",
+"kind": "published",
+"bbox": [
+456.0,
+900.0,
+639.6,
+1073.1
+],
+"in_conn": true
+},
+{
+"name": "isw_rf_rx",
+"master": "isw_rf",
+"cell": "isw_rf",
+"trans": "r0 732000,2560500",
+"kind": "published",
+"bbox": [
+735.0,
+2560.0,
+966.6,
+2775.1
+],
+"in_conn": true
+},
+{
+"name": "refbuf",
+"master": "pt_refbuf",
+"cell": "pt_refbuf",
+"trans": "r0 737500,2799100",
+"kind": "published",
+"bbox": [
+720.0,
+2800.0,
+1111.0,
+3099.46
+],
+"in_conn": true
+},
+{
+"name": "char_rffet",
+"master": "pt_char_rffet",
+"cell": "pt_char_rffet",
+"trans": "r0 780000,582000",
+"kind": "published",
+"bbox": [
+650.0,
+452.0,
+910.0,
+712.0
+],
+"in_conn": true
+},
+{
+"name": "char_rffet_open",
+"master": "pt_char_rffet_open",
+"cell": "pt_char_rffet_open",
+"trans": "r0 780000,852000",
+"kind": "published",
+"bbox": [
+650.0,
+722.0,
+910.0,
+982.0
+],
+"in_conn": true
+},
+{
+"name": "char_rffet_short",
+"master": "pt_char_rffet_short",
+"cell": "pt_char_rffet_short",
+"trans": "r0 780000,1122000",
+"kind": "published",
+"bbox": [
+650.0,
+992.0,
+910.0,
+1252.0
+],
+"in_conn": true
+},
+{
+"name": "char_atb",
+"master": "pt_char_atb",
+"cell": "pt_char_atb",
+"trans": "r0 478500,3699200",
+"kind": "published",
+"bbox": [
+462.0,
+3700.0,
+654.1,
+3847.0
+],
+"in_conn": true
+},
+{
+"name": "clk_obs",
+"master": "pt_clk_obs16",
+"cell": "pt_clk_obs16",
+"trans": "r0 2998500,3714000",
+"kind": "scratch",
+"bbox": [
+3000.0,
+3714.0,
+3195.68,
+4184.34
+],
+"in_conn": true
+},
+{
+"name": "bb_tap_i",
+"master": "pt_bb_tap",
+"cell": "pt_bb_tap",
+"trans": "r0 454500,1109340",
+"kind": "published",
+"bbox": [
+456.0,
+1090.0,
+555.08,
+1306.06
+],
+"in_conn": true
+},
+{
+"name": "bb_tap_q",
+"master": "pt_bb_tap",
+"cell": "pt_bb_tap",
+"trans": "r0 978500,2579340",
+"kind": "published",
+"bbox": [
+980.0,
+2560.0,
+1079.08,
+2776.06
+],
+"in_conn": true
+},
+{
+"name": "refvcm",
+"master": "pt_refvcm",
+"cell": "pt_refvcm",
+"trans": "r0 2295700,2918080",
+"kind": "published",
+"bbox": [
+2296.0,
+2866.0,
+2430.93,
+2919.3
+],
+"in_conn": true
+},
+{
+"name": "iso_conv_clk",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r0 2666500,3100500",
+"kind": "published",
+"bbox": [
+2664.0,
+3100.0,
+2696.88,
+3131.18
+],
+"in_conn": true
+},
+{
+"name": "aosc",
+"master": "pt_aosc",
+"cell": "pt_aosc",
+"trans": "r0 2294500,3054000",
+"kind": "published",
+"bbox": [
+2296.0,
+3054.0,
+2495.56,
+3118.46
+],
+"in_conn": true
+},
+{
+"name": "atb0_grp0",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r90 2779800,3037780",
+"kind": "published",
+"bbox": [
+2704.0,
+3028.0,
+2780.2,
+3134.62
+],
+"in_conn": true
+},
+{
+"name": "atb0_grp1",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r90 2869800,3037780",
+"kind": "published",
+"bbox": [
+2794.0,
+3028.0,
+2870.2,
+3134.62
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf1",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 2311780,2812400",
+"kind": "published",
+"bbox": [
+2302.0,
+2812.0,
+2340.08,
+2853.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf14",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 2621780,3054400",
+"kind": "published",
+"bbox": [
+2612.0,
+3054.0,
+2650.08,
+3095.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf29",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 2663780,3052400",
+"kind": "published",
+"bbox": [
+2654.0,
+3052.0,
+2692.08,
+3093.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf35",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 2791780,3144400",
+"kind": "published",
+"bbox": [
+2782.0,
+3144.0,
+2820.08,
+3185.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf36",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r90 2653400,3111780",
+"kind": "published",
+"bbox": [
+2612.0,
+3102.0,
+2653.8,
+3140.08
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf43",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r90 601400,3861780",
+"kind": "published",
+"bbox": [
+560.0,
+3852.0,
+601.8,
+3890.08
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf44",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r90 555400,3861780",
+"kind": "published",
+"bbox": [
+514.0,
+3852.0,
+555.8,
+3890.08
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf45",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 669780,3752400",
+"kind": "published",
+"bbox": [
+660.0,
+3752.0,
+698.08,
+3793.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf46",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 615780,3852400",
+"kind": "published",
+"bbox": [
+606.0,
+3852.0,
+644.08,
+3893.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf47",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 481780,3852400",
+"kind": "published",
+"bbox": [
+472.0,
+3852.0,
+510.08,
+3893.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf48",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 669780,3798400",
+"kind": "published",
+"bbox": [
+660.0,
+3798.0,
+698.08,
+3839.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf49",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 1091780,3880400",
+"kind": "published",
+"bbox": [
+1082.0,
+3880.0,
+1120.08,
+3921.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf50",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 1038780,4119400",
+"kind": "published",
+"bbox": [
+1029.0,
+4119.0,
+1067.08,
+4160.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf51",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 669780,3706400",
+"kind": "published",
+"bbox": [
+660.0,
+3706.0,
+698.08,
+3747.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf52",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r90 1119400,3841780",
+"kind": "published",
+"bbox": [
+1078.0,
+3832.0,
+1119.8,
+3870.08
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf53",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 659780,3852400",
+"kind": "published",
+"bbox": [
+650.0,
+3852.0,
+688.08,
+3893.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf54",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 1091780,4124400",
+"kind": "published",
+"bbox": [
+1082.0,
+4124.0,
+1120.08,
+4165.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf55",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r90 2777400,3149780",
+"kind": "published",
+"bbox": [
+2736.0,
+3140.0,
+2777.8,
+3178.08
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf56",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 2701780,3144400",
+"kind": "published",
+"bbox": [
+2692.0,
+3144.0,
+2730.08,
+3185.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_leaf58",
+"master": "atb_leaf_f",
+"cell": "atb_leaf_f",
+"trans": "r0 3329780,3664400",
+"kind": "published",
+"bbox": [
+3320.0,
+3664.0,
+3358.08,
+3705.8
+],
+"in_conn": true
+},
+{
+"name": "atb0_pad",
+"master": "atb_pad",
+"cell": "atb_pad",
+"trans": "r90 2582300,3038260",
+"kind": "published",
+"bbox": [
+2500.0,
+3028.0,
+2582.8,
+3135.12
+],
+"in_conn": true
+},
+{
+"name": "atb1_grp0",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r90 2953800,3033780",
+"kind": "published",
+"bbox": [
+2878.0,
+3024.0,
+2954.2,
+3130.62
+],
+"in_conn": true
+},
+{
+"name": "atb1_grp1",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r90 3315800,2493780",
+"kind": "published",
+"bbox": [
+3240.0,
+2484.0,
+3316.2,
+2590.62
+],
+"in_conn": true
+},
+{
+"name": "atb1_grp2",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r90 3405800,2493780",
+"kind": "published",
+"bbox": [
+3330.0,
+2484.0,
+3406.2,
+2590.62
+],
+"in_conn": true
+},
+{
+"name": "atb1_grp3",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r0 2915780,1955400",
+"kind": "published",
+"bbox": [
+2906.0,
+1955.0,
+3012.62,
+2031.2
+],
+"in_conn": true
+},
+{
+"name": "atb1_grp4",
+"master": "atb_grp",
+"cell": "atb_grp",
+"trans": "r0 3298780,471400",
+"kind": "published",
+"bbox": [
+3289.0,
+471.0,
+3395.62,
+547.2
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf1",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2355780,2816400",
+"kind": "published",
+"bbox": [
+2346.0,
+2816.0,
+2383.86,
+2849.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf11",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3479180,3171780",
+"kind": "published",
+"bbox": [
+3446.0,
+3162.0,
+3479.58,
+3199.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf12",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 575780,1182400",
+"kind": "published",
+"bbox": [
+566.0,
+1182.0,
+603.86,
+1215.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf13",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3439180,3171780",
+"kind": "published",
+"bbox": [
+3406.0,
+3162.0,
+3439.58,
+3199.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf14",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3271180,2451780",
+"kind": "published",
+"bbox": [
+3238.0,
+2442.0,
+3271.58,
+2479.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf15",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3285780,2442400",
+"kind": "published",
+"bbox": [
+3276.0,
+2442.0,
+3313.86,
+2475.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf16",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3271180,2409780",
+"kind": "published",
+"bbox": [
+3238.0,
+2400.0,
+3271.58,
+2437.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf17",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3299780,2404400",
+"kind": "published",
+"bbox": [
+3290.0,
+2404.0,
+3327.86,
+2437.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf18",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3371780,2440400",
+"kind": "published",
+"bbox": [
+3362.0,
+2440.0,
+3399.86,
+2473.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf19",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3423780,2560400",
+"kind": "published",
+"bbox": [
+3414.0,
+2560.0,
+3451.86,
+2593.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf2",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2929780,3136400",
+"kind": "published",
+"bbox": [
+2920.0,
+3136.0,
+2957.86,
+3169.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf20",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3253780,2362400",
+"kind": "published",
+"bbox": [
+3244.0,
+2362.0,
+3281.86,
+2395.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf21",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3445180,2473780",
+"kind": "published",
+"bbox": [
+3412.0,
+2464.0,
+3445.58,
+2501.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf25",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3445180,2527780",
+"kind": "published",
+"bbox": [
+3412.0,
+2518.0,
+3445.58,
+2555.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf29",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 2443180,2935780",
+"kind": "published",
+"bbox": [
+2410.0,
+2926.0,
+2443.58,
+2963.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf3",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2883780,3148400",
+"kind": "published",
+"bbox": [
+2874.0,
+3148.0,
+2911.86,
+3181.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf30",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2875780,2079400",
+"kind": "published",
+"bbox": [
+2866.0,
+2079.0,
+2903.86,
+2112.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf31",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3048180,2084780",
+"kind": "published",
+"bbox": [
+3015.0,
+2075.0,
+3048.58,
+2112.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf32",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 2469180,2883780",
+"kind": "published",
+"bbox": [
+2436.0,
+2874.0,
+2469.58,
+2911.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf33",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3437180,2417780",
+"kind": "published",
+"bbox": [
+3404.0,
+2408.0,
+3437.58,
+2445.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf34",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3060780,1941400",
+"kind": "published",
+"bbox": [
+3051.0,
+1941.0,
+3088.86,
+1974.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf35",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3100780,1955400",
+"kind": "published",
+"bbox": [
+3091.0,
+1955.0,
+3128.86,
+1988.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf36",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3244780,2207400",
+"kind": "published",
+"bbox": [
+3235.0,
+2207.0,
+3272.86,
+2240.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf37",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2457780,2832400",
+"kind": "published",
+"bbox": [
+2448.0,
+2832.0,
+2485.86,
+2865.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf38",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3365780,2401400",
+"kind": "published",
+"bbox": [
+3356.0,
+2401.0,
+3393.86,
+2434.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf39",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3431180,461780",
+"kind": "published",
+"bbox": [
+3398.0,
+452.0,
+3431.58,
+489.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf4",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 2869180,3163780",
+"kind": "published",
+"bbox": [
+2836.0,
+3154.0,
+2869.58,
+3191.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf41",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3325780,2440400",
+"kind": "published",
+"bbox": [
+3316.0,
+2440.0,
+3353.86,
+2473.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf42",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 577780,1220400",
+"kind": "published",
+"bbox": [
+568.0,
+1220.0,
+605.86,
+1253.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf43",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 573780,3895400",
+"kind": "published",
+"bbox": [
+564.0,
+3895.0,
+601.86,
+3928.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf44",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 677780,3668400",
+"kind": "published",
+"bbox": [
+668.0,
+3668.0,
+705.86,
+3701.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf45",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 1014780,3895400",
+"kind": "published",
+"bbox": [
+1005.0,
+3895.0,
+1042.86,
+3928.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf46",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 963780,3816400",
+"kind": "published",
+"bbox": [
+954.0,
+3816.0,
+991.86,
+3849.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf47",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 1005780,3816400",
+"kind": "published",
+"bbox": [
+996.0,
+3816.0,
+1033.86,
+3849.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf48",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 1009780,3858400",
+"kind": "published",
+"bbox": [
+1000.0,
+3858.0,
+1037.86,
+3891.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf49",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 1016780,3777400",
+"kind": "published",
+"bbox": [
+1007.0,
+3777.0,
+1044.86,
+3810.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf5",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 2949180,3185780",
+"kind": "published",
+"bbox": [
+2916.0,
+3176.0,
+2949.58,
+3213.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf50",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 1091780,3788400",
+"kind": "published",
+"bbox": [
+1082.0,
+3788.0,
+1119.86,
+3821.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf51",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 929780,3860400",
+"kind": "published",
+"bbox": [
+920.0,
+3860.0,
+957.86,
+3893.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf52",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 973780,3896400",
+"kind": "published",
+"bbox": [
+964.0,
+3896.0,
+1001.86,
+3929.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf53",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 995180,3863780",
+"kind": "published",
+"bbox": [
+962.0,
+3854.0,
+995.58,
+3891.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf54",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 1038780,4164400",
+"kind": "published",
+"bbox": [
+1029.0,
+4164.0,
+1066.86,
+4197.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf55",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2423780,2968400",
+"kind": "published",
+"bbox": [
+2414.0,
+2968.0,
+2451.86,
+3001.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf56",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2457780,2926400",
+"kind": "published",
+"bbox": [
+2448.0,
+2926.0,
+2485.86,
+2959.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf57",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 643180,1227780",
+"kind": "published",
+"bbox": [
+610.0,
+1218.0,
+643.58,
+1255.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf58",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r90 3395180,3675780",
+"kind": "published",
+"bbox": [
+3362.0,
+3666.0,
+3395.58,
+3703.86
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf6",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3443780,454400",
+"kind": "published",
+"bbox": [
+3434.0,
+454.0,
+3471.86,
+487.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf8",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3373780,3164400",
+"kind": "published",
+"bbox": [
+3364.0,
+3164.0,
+3401.86,
+3197.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf9",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 2397780,2822400",
+"kind": "published",
+"bbox": [
+2388.0,
+2822.0,
+2425.86,
+2855.58
+],
+"in_conn": true
+},
+{
+"name": "atb1_pad",
+"master": "atb_pad",
+"cell": "atb_pad",
+"trans": "r0 2308260,2958500",
+"kind": "published",
+"bbox": [
+2298.0,
+2958.0,
+2405.12,
+3040.8
+],
+"in_conn": true
+},
+{
+"name": "clockmux",
+"master": "pt_clockmux",
+"cell": "pt_clockmux",
+"trans": "r0 2294500,3126000",
+"kind": "scratch",
+"bbox": [
+2296.0,
+3126.0,
+2479.59,
+3211.68
+],
+"in_conn": true
+},
+{
+"name": "iso_aux_ck",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r0 2556500,2072500",
+"kind": "published",
+"bbox": [
+2554.0,
+2072.0,
+2586.88,
+2103.18
+],
+"in_conn": true
+},
+{
+"name": "iso_clk_obs",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r0 562500,1144500",
+"kind": "published",
+"bbox": [
+560.0,
+1144.0,
+592.88,
+1175.18
+],
+"in_conn": true
+},
+{
+"name": "iso_host_clk",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r0 1088500,4176500",
+"kind": "published",
+"bbox": [
+1086.0,
+4176.0,
+1118.88,
+4207.18
+],
+"in_conn": true
+},
+{
+"name": "iso_lo_obs",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r0 3146500,4258500",
+"kind": "published",
+"bbox": [
+3144.0,
+4258.0,
+3176.88,
+4289.18
+],
+"in_conn": true
+},
+{
+"name": "iso_pll_tx_fbck",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r0 1088500,4218500",
+"kind": "published",
+"bbox": [
+1086.0,
+4218.0,
+1118.88,
+4249.18
+],
+"in_conn": true
+},
+{
+"name": "iso_rf_rx_clk",
+"master": "iso_clamp_x4",
+"cell": "iso_clamp_x4",
+"trans": "r90 1138680,4320500",
+"kind": "published",
+"bbox": [
+1108.0,
+4318.0,
+1139.18,
+4350.88
+],
+"in_conn": true
+},
+{
+"name": "lo_mmd_qdum",
+"master": "pt_lo_mmd_qdum",
+"cell": "pt_lo_mmd_qdum",
+"trans": "r90 2387200,935500",
+"kind": "published",
+"bbox": [
+2230.0,
+937.0,
+2387.2,
+1153.68
+],
+"in_conn": true
+},
+{
+"name": "lo_obs",
+"master": "pt_lo_obs",
+"cell": "pt_lo_obs",
+"trans": "r90 2383990,1361500",
+"kind": "published",
+"bbox": [
+2297.0,
+1363.0,
+2383.99,
+1563.34
+],
+"in_conn": true
+},
+{
+"name": "lo_obs_q",
+"master": "pt_lo_obs",
+"cell": "pt_lo_obs",
+"trans": "r0 2661500,2026000",
+"kind": "published",
+"bbox": [
+2663.0,
+2026.0,
+2863.34,
+2112.99
+],
+"in_conn": true
+},
+{
+"name": "obs_pre4_aux",
+"master": "pt_obs_pre4",
+"cell": "pt_obs_pre4",
+"trans": "r0 3200500,3602000",
+"kind": "published",
+"bbox": [
+3202.0,
+3602.0,
+3329.8,
+3630.69
+],
+"in_conn": true
+},
+{
+"name": "obs_pre4_cdr",
+"master": "pt_obs_pre4",
+"cell": "pt_obs_pre4",
+"trans": "r90 3248690,4184500",
+"kind": "published",
+"bbox": [
+3220.0,
+4186.0,
+3248.69,
+4313.8
+],
+"in_conn": true
+},
+{
+"name": "obs_pre4_pll",
+"master": "pt_obs_pre4",
+"cell": "pt_obs_pre4",
+"trans": "r90 3382690,3712500",
+"kind": "published",
+"bbox": [
+3354.0,
+3714.0,
+3382.69,
+3841.8
+],
+"in_conn": true
+},
+{
+"name": "obs_pre4_ref",
+"master": "pt_obs_pre4",
+"cell": "pt_obs_pre4",
+"trans": "r0 3006500,4260000",
+"kind": "published",
+"bbox": [
+3008.0,
+4260.0,
+3135.8,
+4288.69
+],
+"in_conn": true
+},
+{
+"name": "obs_pre4_wire",
+"master": "pt_obs_pre4",
+"cell": "pt_obs_pre4",
+"trans": "r90 3236690,4052500",
+"kind": "published",
+"bbox": [
+3208.0,
+4054.0,
+3236.69,
+4181.8
+],
+"in_conn": true
+},
+{
+"name": "obs_pre4_wsmp",
+"master": "pt_obs_pre4",
+"cell": "pt_obs_pre4",
+"trans": "r90 3348690,3714500",
+"kind": "published",
+"bbox": [
+3320.0,
+3716.0,
+3348.69,
+3843.8
+],
+"in_conn": true
+},
+{
+"name": "pd_clk_obs",
+"master": "iso_pd",
+"cell": "iso_pd",
+"trans": "r0 3246500,4060500",
+"kind": "published",
+"bbox": [
+3244.0,
+4060.0,
+3253.3,
+4070.21
+],
+"in_conn": true
+},
+{
+"name": "por",
+"master": "por",
+"cell": "por",
+"trans": "r90 2266080,3111300",
+"kind": "published",
+"bbox": [
+2204.0,
+3152.0,
+2270.68,
+3294.01
+],
+"in_conn": true
+},
+{
+"name": "prescale",
+"master": "pt_prescale",
+"cell": "pt_prescale",
+"trans": "r0 2486500,3144000",
+"kind": "published",
+"bbox": [
+2488.0,
+3144.0,
+2686.08,
+3207.61
+],
+"in_conn": true
+},
+{
+"name": "prescale_conv",
+"master": "pt_prescale",
+"cell": "pt_prescale",
+"trans": "r0 3006500,4190000",
+"kind": "published",
+"bbox": [
+3008.0,
+4190.0,
+3206.08,
+4253.61
+],
+"in_conn": true
+},
+{
+"name": "prescale_hf",
+"master": "pt_prescale",
+"cell": "pt_prescale",
+"trans": "r90 3471610,3642500",
+"kind": "published",
+"bbox": [
+3408.0,
+3644.0,
+3471.61,
+3842.08
+],
+"in_conn": true
+},
+{
+"name": "ring_osc",
+"master": "pt_ring_osc",
+"cell": "pt_ring_osc",
+"trans": "r90 3252660,3850500",
+"kind": "published",
+"bbox": [
+3204.0,
+3852.0,
+3252.66,
+4047.68
+],
+"in_conn": true
+},
+{
+"name": "vco_replica",
+"master": "pt_vco_replica",
+"cell": "pt_vco_replica",
+"trans": "r90 3311130,3644500",
+"kind": "scratch",
+"bbox": [
+3204.0,
+3646.0,
+3311.13,
+3841.47
+],
+"in_conn": true
+},
+{
+"name": "decap_bank_02",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1108000,4520000",
+"kind": "decap_array",
+"bbox": [
+1108.0,
+4520.0,
+1228.0,
+4645.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_03",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 982000,4316000",
+"kind": "decap_array",
+"bbox": [
+982.0,
+4316.0,
+1102.0,
+4441.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_04",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 520000,776000",
+"kind": "decap_array",
+"bbox": [
+520.0,
+776.0,
+645.0,
+896.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_05",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "m0 520000,776000",
+"kind": "decap_array",
+"bbox": [
+520.0,
+656.0,
+645.0,
+776.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_06",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 520000,536000",
+"kind": "decap_array",
+"bbox": [
+520.0,
+536.0,
+645.0,
+656.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_09",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 986000,4468000",
+"kind": "decap_array",
+"bbox": [
+986.0,
+4468.0,
+1106.0,
+4593.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_10",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 1198000,3092000",
+"kind": "decap_array",
+"bbox": [
+1198.0,
+3092.0,
+1323.0,
+3212.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_12",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1224000,2960000",
+"kind": "decap_array",
+"bbox": [
+1224.0,
+2960.0,
+1344.0,
+3085.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_13",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1350000,2954000",
+"kind": "decap_array",
+"bbox": [
+1350.0,
+2954.0,
+1470.0,
+3079.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_14",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1334000,2828000",
+"kind": "decap_array",
+"bbox": [
+1334.0,
+2828.0,
+1454.0,
+2953.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_15",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 1186000,2838000",
+"kind": "decap_array",
+"bbox": [
+1186.0,
+2838.0,
+1311.0,
+2958.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_16",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1356000,2700000",
+"kind": "decap_array",
+"bbox": [
+1356.0,
+2700.0,
+1476.0,
+2825.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_17",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1350000,3080000",
+"kind": "decap_array",
+"bbox": [
+1350.0,
+3080.0,
+1470.0,
+3205.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_18",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1192000,2708000",
+"kind": "decap_array",
+"bbox": [
+1192.0,
+2708.0,
+1312.0,
+2833.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_19",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 1336000,2576000",
+"kind": "decap_array",
+"bbox": [
+1336.0,
+2576.0,
+1461.0,
+2696.0
+],
+"in_conn": false
+},
+{
+"name": "decap_bank_25",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 604000,2540000",
+"kind": "decap_array",
+"bbox": [
+604.0,
+2540.0,
+724.0,
+2665.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_00",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 930000,568000",
+"kind": "decap_array",
+"bbox": [
+930.0,
+568.0,
+1050.0,
+693.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_02",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1402000,2374000",
+"kind": "decap_array",
+"bbox": [
+1402.0,
+2374.0,
+1522.0,
+2499.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_04",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1386000,2240000",
+"kind": "decap_array",
+"bbox": [
+1386.0,
+2240.0,
+1506.0,
+2365.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_06",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 1266000,2454000",
+"kind": "decap_array",
+"bbox": [
+1266.0,
+2454.0,
+1391.0,
+2574.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_07",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 1246000,2330000",
+"kind": "decap_array",
+"bbox": [
+1246.0,
+2330.0,
+1371.0,
+2450.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_08",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1210000,2576000",
+"kind": "decap_array",
+"bbox": [
+1210.0,
+2576.0,
+1330.0,
+2701.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_09",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 1124000,2454000",
+"kind": "decap_array",
+"bbox": [
+1124.0,
+2454.0,
+1249.0,
+2574.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_10",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1104000,2326000",
+"kind": "decap_array",
+"bbox": [
+1104.0,
+2326.0,
+1224.0,
+2451.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_11",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 976000,2358000",
+"kind": "decap_array",
+"bbox": [
+976.0,
+2358.0,
+1096.0,
+2483.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_12",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 2230000,1572000",
+"kind": "decap_array",
+"bbox": [
+2230.0,
+1572.0,
+2350.0,
+1697.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_14",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 1318000,1406000",
+"kind": "decap_array",
+"bbox": [
+1318.0,
+1406.0,
+1438.0,
+1531.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_17",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 938000,1200000",
+"kind": "decap_array",
+"bbox": [
+938.0,
+1200.0,
+1058.0,
+1325.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_18",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 916000,1068000",
+"kind": "decap_array",
+"bbox": [
+916.0,
+1068.0,
+1036.0,
+1193.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_19",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 920000,946000",
+"kind": "decap_array",
+"bbox": [
+920.0,
+946.0,
+1045.0,
+1066.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_20",
+"master": "decap",
+"cell": "pt_decap_125x120",
+"trans": "r0 928000,824000",
+"kind": "decap_array",
+"bbox": [
+928.0,
+824.0,
+1053.0,
+944.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_22",
+"master": "decap",
+"cell": "pt_decap_120x125",
+"trans": "r0 912000,694000",
+"kind": "decap_array",
+"bbox": [
+912.0,
+694.0,
+1032.0,
+819.0
+],
+"in_conn": false
+},
+{
+"name": "decap_vddlo",
+"master": "decap",
+"cell": "pt_decap_455x387",
+"trans": "r0 2558000,1566000",
+"kind": "decap_array",
+"bbox": [
+2558.0,
+1566.0,
+3013.0,
+1953.0
+],
+"in_conn": false
+},
+{
+"name": "decap_vddlo_b",
+"master": "decap",
+"cell": "pt_decap_160x318",
+"trans": "r0 3273000,550000",
+"kind": "decap_array",
+"bbox": [
+3273.0,
+550.0,
+3433.0,
+868.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_30",
+"master": "decap",
+"cell": "pt_decap_120x80",
+"trans": "r0 452000,452000",
+"kind": "decap_array",
+"bbox": [
+452.0,
+452.0,
+572.0,
+532.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_31",
+"master": "decap",
+"cell": "pt_decap_120x80",
+"trans": "r0 920000,452000",
+"kind": "decap_array",
+"bbox": [
+920.0,
+452.0,
+1040.0,
+532.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_32",
+"master": "decap",
+"cell": "pt_decap_120x80",
+"trans": "r0 656000,1260000",
+"kind": "decap_array",
+"bbox": [
+656.0,
+1260.0,
+776.0,
+1340.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_33",
+"master": "decap",
+"cell": "pt_decap_120x80",
+"trans": "r0 776000,1260000",
+"kind": "decap_array",
+"bbox": [
+776.0,
+1260.0,
+896.0,
+1340.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_34",
+"master": "decap",
+"cell": "pt_decap_80x80",
+"trans": "r0 568000,1260000",
+"kind": "decap_array",
+"bbox": [
+568.0,
+1260.0,
+648.0,
+1340.0
+],
+"in_conn": false
+},
+{
+"name": "decap_tile_35",
+"master": "decap",
+"cell": "pt_decap_120x80",
+"trans": "r0 2234000,1278000",
+"kind": "decap_array",
+"bbox": [
+2234.0,
+1278.0,
+2354.0,
+1358.0
+],
+"in_conn": false
+},
+{
+"name": "digital",
+"master": "pt_digital_macro",
+"cell": "pt_digital_macro",
+"trans": "r0 1236000,3304400",
+"kind": "scratch",
+"bbox": [
+1236.0,
+3304.4,
+2952.0,
+4670.0
+],
+"in_conn": true
+},
+{
+"name": "atb1_leaf22",
+"master": "atb_leaf_s",
+"cell": "atb_leaf_s",
+"trans": "r0 3359780,3610400",
+"kind": "published",
+"bbox": [
+3350.0,
+3610.0,
+3387.86,
+3643.58
+],
+"in_conn": true
+},
+{
+"name": "pad_aux_clk",
+"master": "pad_refpad",
+"cell": "pad_refpad",
+"trans": "r90 3906000,3262000",
+"kind": "published",
+"bbox": [
+2993.09,
+3264.78,
+3906.0,
+3547.0
+],
+"in_conn": true
+},
+{
+"name": "pad_bb_i",
+"master": "pad_rf_pair",
+"cell": "pad_rf_pair",
+"trans": "m45 26000,1363000",
+"kind": "published",
+"bbox": [
+26.0,
+1362.945,
+938.91,
+1673.0
+],
+"in_conn": true
+},
+{
+"name": "pad_bb_q",
+"master": "pad_rf_pair",
+"cell": "pad_rf_pair",
+"trans": "m45 26000,2207000",
+"kind": "published",
+"bbox": [
+26.0,
+2206.945,
+938.91,
+2517.0
+],
+"in_conn": true
+},
+{
+"name": "pad_ref",
+"master": "pad_refpad",
+"cell": "pad_refpad",
+"trans": "r90 3906000,2629000",
+"kind": "published",
+"bbox": [
+2993.09,
+2631.78,
+3906.0,
+2914.0
+],
+"in_conn": true
+},
+{
+"name": "pad_rf_rx",
+"master": "pad_rf_pair",
+"cell": "pad_rf_pair",
+"trans": "m45 26000,1785000",
+"kind": "published",
+"bbox": [
+26.0,
+1784.945,
+938.91,
+2095.0
+],
+"in_conn": true
+},
+{
+"name": "pad_rf_tx",
+"master": "pad_rftxpad",
+"cell": "pad_rftxpad",
+"trans": "m45 26000,4317000",
+"kind": "published",
+"bbox": [
+26.0,
+4316.945,
+938.91,
+4627.0
+],
+"in_conn": true
+},
+{
+"name": "io_dvdd_pads_5",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "m45 26000,519000",
+"kind": "provider",
+"bbox": [
+26.0,
+518.84,
+376.0,
+594.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvdd_5"
+},
+{
+"name": "io_dvss_pads_7",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,730000",
+"kind": "provider",
+"bbox": [
+26.0,
+729.84,
+376.0,
+805.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_7"
+},
+{
+"name": "io_vdd_pads_1",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "m45 26000,941000",
+"kind": "provider",
+"bbox": [
+26.0,
+940.84,
+376.0,
+1016.16
+],
+"in_conn": true,
+"conn_inst": "pad_vdd_1"
+},
+{
+"name": "io_vss_pads_1",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,1152000",
+"kind": "provider",
+"bbox": [
+26.0,
+1151.84,
+376.0,
+1227.16
+],
+"in_conn": true,
+"conn_inst": "pad_vss_1"
+},
+{
+"name": "io_dvdd_pads_4",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "m45 26000,2629000",
+"kind": "provider",
+"bbox": [
+26.0,
+2628.84,
+376.0,
+2704.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvdd_4"
+},
+{
+"name": "io_dvss_pads_6",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,2840000",
+"kind": "provider",
+"bbox": [
+26.0,
+2839.84,
+376.0,
+2915.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_6"
+},
+{
+"name": "io_inputs_5",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,3051000",
+"kind": "provider",
+"bbox": [
+26.0,
+3050.84,
+376.0,
+3126.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_0"
+},
+{
+"name": "io_inputs_4",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,3262000",
+"kind": "provider",
+"bbox": [
+26.0,
+3261.84,
+376.0,
+3337.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_1"
+},
+{
+"name": "io_inputs_3",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "m45 26000,3473000",
+"kind": "provider",
+"bbox": [
+26.0,
+3472.84,
+376.0,
+3548.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvdd_0"
+},
+{
+"name": "io_inputs_2",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,3684000",
+"kind": "provider",
+"bbox": [
+26.0,
+3683.84,
+376.0,
+3759.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_2"
+},
+{
+"name": "io_dvdd_pads_3",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "m45 26000,3895000",
+"kind": "provider",
+"bbox": [
+26.0,
+3894.84,
+376.0,
+3970.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvdd_3"
+},
+{
+"name": "io_dvss_pads_5",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m45 26000,4106000",
+"kind": "provider",
+"bbox": [
+26.0,
+4105.84,
+376.0,
+4181.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_5"
+},
+{
+"name": "io_dvdd_pads_0",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,519000",
+"kind": "provider",
+"bbox": [
+3556.0,
+518.84,
+3906.0,
+594.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvdd_0"
+},
+{
+"name": "io_dvss_pads_1",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,730000",
+"kind": "provider",
+"bbox": [
+3556.0,
+729.84,
+3906.0,
+805.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_1"
+},
+{
+"name": "io_bidir_14",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,941000",
+"kind": "provider",
+"bbox": [
+3556.0,
+940.84,
+3906.0,
+1016.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_3"
+},
+{
+"name": "io_bidir_15",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,1152000",
+"kind": "provider",
+"bbox": [
+3556.0,
+1151.84,
+3906.0,
+1227.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_4"
+},
+{
+"name": "io_bidir_16",
+"master": "gf180mcu_fd_io__in_c",
+"cell": "gf180mcu_fd_io__in_c$1",
+"trans": "r90 3906000,1363000",
+"kind": "provider",
+"bbox": [
+3556.0,
+1362.84,
+3906.0,
+1438.16
+],
+"in_conn": true,
+"conn_inst": "pad_por_bypass"
+},
+{
+"name": "io_bidir_17",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,1574000",
+"kind": "provider",
+"bbox": [
+3556.0,
+1573.84,
+3906.0,
+1649.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_5"
+},
+{
+"name": "io_bidir_18",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,1785000",
+"kind": "provider",
+"bbox": [
+3556.0,
+1784.84,
+3906.0,
+1860.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvss_6"
+},
+{
+"name": "io_bidir_19",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,1996000",
+"kind": "provider",
+"bbox": [
+3556.0,
+1995.84,
+3906.0,
+2071.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvdd_1"
+},
+{
+"name": "io_dvdd_pads_1",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,2207000",
+"kind": "provider",
+"bbox": [
+3556.0,
+2206.84,
+3906.0,
+2282.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvdd_1"
+},
+{
+"name": "io_dvss_pads_2",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,2418000",
+"kind": "provider",
+"bbox": [
+3556.0,
+2417.84,
+3906.0,
+2493.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_2"
+},
+{
+"name": "io_bidir_22",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,3051000",
+"kind": "provider",
+"bbox": [
+3556.0,
+3050.84,
+3906.0,
+3126.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvdd_2"
+},
+{
+"name": "io_bidir_25",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,3684000",
+"kind": "provider",
+"bbox": [
+3556.0,
+3683.84,
+3906.0,
+3759.16
+],
+"in_conn": true,
+"conn_inst": "pad_xvdd_3"
+},
+{
+"name": "io_vss_pads_0",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,3895000",
+"kind": "provider",
+"bbox": [
+3556.0,
+3894.84,
+3906.0,
+3970.16
+],
+"in_conn": true,
+"conn_inst": "pad_vss_0"
+},
+{
+"name": "io_vdd_pads_0",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,4106000",
+"kind": "provider",
+"bbox": [
+3556.0,
+4105.84,
+3906.0,
+4181.16
+],
+"in_conn": true,
+"conn_inst": "pad_vdd_0"
+},
+{
+"name": "io_dvss_pads_3",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r90 3906000,4317000",
+"kind": "provider",
+"bbox": [
+3556.0,
+4316.84,
+3906.0,
+4392.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_3"
+},
+{
+"name": "io_dvdd_pads_2",
+"master": "gf180mcu_fd_io__dvdd",
+"cell": "gf180mcu_fd_io__dvdd$1",
+"trans": "r90 3906000,4528000",
+"kind": "provider",
+"bbox": [
+3556.0,
+4527.84,
+3906.0,
+4603.16
+],
+"in_conn": true,
+"conn_inst": "pad_dvdd_2"
+},
+{
+"name": "io_analog_1",
+"master": "gf180mcu_fd_io__asig_5p0",
+"cell": "gf180mcu_fd_io__asig_5p0$1",
+"trans": "m0 488500,5096000",
+"kind": "provider",
+"bbox": [
+488.34,
+4746.0,
+563.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "atb1_io"
+},
+{
+"name": "io_analog_0",
+"master": "gf180mcu_fd_io__asig_5p0",
+"cell": "gf180mcu_fd_io__asig_5p0$1",
+"trans": "m0 668500,5096000",
+"kind": "provider",
+"bbox": [
+668.34,
+4746.0,
+743.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "atb0_io"
+},
+{
+"name": "io_bidir_39",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 848500,5096000",
+"kind": "provider",
+"bbox": [
+848.34,
+4746.0,
+923.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "debug_pads"
+},
+{
+"name": "io_bidir_38",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 1028500,5096000",
+"kind": "provider",
+"bbox": [
+1028.34,
+4746.0,
+1103.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "debug_pads"
+},
+{
+"name": "io_bidir_37",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 1208500,5096000",
+"kind": "provider",
+"bbox": [
+1208.34,
+4746.0,
+1283.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "debug_pads"
+},
+{
+"name": "io_bidir_36",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 1388500,5096000",
+"kind": "provider",
+"bbox": [
+1388.34,
+4746.0,
+1463.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_35",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 1568500,5096000",
+"kind": "provider",
+"bbox": [
+1568.34,
+4746.0,
+1643.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_34",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 1748500,5096000",
+"kind": "provider",
+"bbox": [
+1748.34,
+4746.0,
+1823.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_dvss_pads_4",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "m0 1928500,5096000",
+"kind": "provider",
+"bbox": [
+1928.34,
+4746.0,
+2003.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_4"
+},
+{
+"name": "io_bidir_33",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 2108500,5096000",
+"kind": "provider",
+"bbox": [
+2108.34,
+4746.0,
+2183.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_32",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 2288500,5096000",
+"kind": "provider",
+"bbox": [
+2288.34,
+4746.0,
+2363.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_31",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 2468500,5096000",
+"kind": "provider",
+"bbox": [
+2468.34,
+4746.0,
+2543.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_30",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 2648500,5096000",
+"kind": "provider",
+"bbox": [
+2648.34,
+4746.0,
+2723.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_29",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 2828500,5096000",
+"kind": "provider",
+"bbox": [
+2828.34,
+4746.0,
+2903.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_28",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 3008500,5096000",
+"kind": "provider",
+"bbox": [
+3008.34,
+4746.0,
+3083.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_27",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 3188500,5096000",
+"kind": "provider",
+"bbox": [
+3188.34,
+4746.0,
+3263.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_26",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "m0 3368500,5096000",
+"kind": "provider",
+"bbox": [
+3368.34,
+4746.0,
+3443.66,
+5096.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_clk_pad",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 488500,26000",
+"kind": "provider",
+"bbox": [
+488.34,
+26.0,
+563.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_rst_n_pad",
+"master": "gf180mcu_fd_io__in_s",
+"cell": "gf180mcu_fd_io__in_s",
+"trans": "r0 668500,26000",
+"kind": "provider",
+"bbox": [
+668.34,
+26.0,
+743.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_0",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 848500,26000",
+"kind": "provider",
+"bbox": [
+848.34,
+26.0,
+923.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_1",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 1028500,26000",
+"kind": "provider",
+"bbox": [
+1028.34,
+26.0,
+1103.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_2",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 1208500,26000",
+"kind": "provider",
+"bbox": [
+1208.34,
+26.0,
+1283.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_3",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 1388500,26000",
+"kind": "provider",
+"bbox": [
+1388.34,
+26.0,
+1463.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_4",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 1568500,26000",
+"kind": "provider",
+"bbox": [
+1568.34,
+26.0,
+1643.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_5",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 1748500,26000",
+"kind": "provider",
+"bbox": [
+1748.34,
+26.0,
+1823.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_dvss_pads_0",
+"master": "gf180mcu_fd_io__dvss",
+"cell": "gf180mcu_fd_io__dvss$1",
+"trans": "r0 1928500,26000",
+"kind": "provider",
+"bbox": [
+1928.34,
+26.0,
+2003.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "pad_dvss_0"
+},
+{
+"name": "io_bidir_6",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 2108500,26000",
+"kind": "provider",
+"bbox": [
+2108.34,
+26.0,
+2183.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_7",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 2288500,26000",
+"kind": "provider",
+"bbox": [
+2288.34,
+26.0,
+2363.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_8",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 2468500,26000",
+"kind": "provider",
+"bbox": [
+2468.34,
+26.0,
+2543.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_9",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 2648500,26000",
+"kind": "provider",
+"bbox": [
+2648.34,
+26.0,
+2723.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_10",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "r0 2828500,26000",
+"kind": "provider",
+"bbox": [
+2828.34,
+26.0,
+2903.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_11",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "r0 3008500,26000",
+"kind": "provider",
+"bbox": [
+3008.34,
+26.0,
+3083.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_12",
+"master": "gf180mcu_fd_io__bi_24t",
+"cell": "gf180mcu_fd_io__bi_24t$1",
+"trans": "r0 3188500,26000",
+"kind": "provider",
+"bbox": [
+3188.34,
+26.0,
+3263.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+},
+{
+"name": "io_bidir_13",
+"master": "selected_host_output",
+"cell": "selected_host_output$1",
+"trans": "r0 3368500,26000",
+"kind": "provider",
+"bbox": [
+3368.34,
+26.0,
+3443.66,
+376.0
+],
+"in_conn": true,
+"conn_inst": "host"
+}
+],
+"provider_mismatch": []
+}

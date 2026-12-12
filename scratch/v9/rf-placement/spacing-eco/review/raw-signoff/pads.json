@@ -1,0 +1,914 @@
+{
+"chip": "rf",
+"notes": [],
+"supply_swaps": [
+{
+"site": "inputs[5].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__asig_5p0$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "inputs[4].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__asig_5p0$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "inputs[3].pad",
+"net": "VDD",
+"was": "gf180mcu_fd_io__in_c$1",
+"now": "gf180mcu_fd_io__dvdd$1"
+},
+{
+"site": "inputs[2].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__in_c$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "bidir[14].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__asig_5p0$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "bidir[15].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__asig_5p0$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "bidir[17].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__bi_24t$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "bidir[18].pad",
+"net": "VSS",
+"was": "gf180mcu_fd_io__bi_24t$1",
+"now": "gf180mcu_fd_io__dvss$1"
+},
+{
+"site": "bidir[19].pad",
+"net": "VDD",
+"was": "gf180mcu_fd_io__bi_24t$1",
+"now": "gf180mcu_fd_io__dvdd$1"
+},
+{
+"site": "bidir[22].pad",
+"net": "VDD",
+"was": "gf180mcu_fd_io__bi_24t$1",
+"now": "gf180mcu_fd_io__dvdd$1"
+},
+{
+"site": "bidir[25].pad",
+"net": "VDD",
+"was": "gf180mcu_fd_io__bi_24t$1",
+"now": "gf180mcu_fd_io__dvdd$1"
+}
+],
+"ring_sites_replaced": [
+{
+"pad": "pad_aux_clk",
+"was": "gf180mcu_fd_io__bi_24t$1"
+},
+{
+"pad": "pad_aux_clk",
+"was": "gf180mcu_fd_io__bi_24t$1"
+},
+{
+"pad": "pad_bb_q",
+"was": "gf180mcu_fd_io__in_c$1"
+},
+{
+"pad": "pad_bb_q",
+"was": "gf180mcu_fd_io__in_c$1"
+},
+{
+"pad": "pad_rf_rx",
+"was": "gf180mcu_fd_io__in_c$1"
+},
+{
+"pad": "pad_rf_rx",
+"was": "gf180mcu_fd_io__in_c$1"
+}
+],
+"pads": {
+"pad_aux_clk": {
+"master": "pad_refpad",
+"side": "east",
+"sites": [
+"bidir[23].pad",
+"bidir[24].pad"
+],
+"trans": "r90 3906000,3262000",
+"gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/reference/combined.gds",
+"sha": "70ef56559ec88178",
+"bbox": [
+2993.09,
+3264.78,
+3906.0,
+3547.0
+],
+"footprint": [
+[
+2991.09,
+3262.78,
+3908.0,
+3549.0
+]
+],
+"opening_error_um": 0.0
+},
+"pad_bb_i": {
+"master": "pad_rf_pair",
+"side": "west",
+"sites": [
+"inputs[11].pad",
+"inputs[10].pad"
+],
+"trans": "m45 26000,1363000",
+"gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-pair/pad.gds",
+"sha": "973a20c96fe4df47",
+"bbox": [
+26.0,
+1362.945,
+938.91,
+1673.0
+],
+"footprint": [
+[
+24.0,
+1360.945,
+940.91,
+1675.0
+]
+],
+"opening_error_um": 0.0
+},
+"pad_bb_q": {
+"master": "pad_rf_pair",
+"side": "west",
+"sites": [
+"inputs[7].pad",
+"inputs[6].pad"
+],
+"trans": "m45 26000,2207000",
+"gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-pair/pad.gds",
+"sha": "973a20c96fe4df47",
+"bbox": [
+26.0,
+2206.945,
+938.91,
+2517.0
+],
+"footprint": [
+[
+24.0,
+2204.945,
+940.91,
+2519.0
+]
+],
+"opening_error_um": 0.0
+},
+"pad_ref": {
+"master": "pad_refpad",
+"side": "east",
+"sites": [
+"bidir[20].pad",
+"bidir[21].pad"
+],
+"trans": "r90 3906000,2629000",
+"gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/reference/combined.gds",
+"sha": "70ef56559ec88178",
+"bbox": [
+2993.09,
+2631.78,
+3906.0,
+2914.0
+],
+"footprint": [
+[
+2991.09,
+2629.78,
+3908.0,
+2916.0
+]
+],
+"opening_error_um": 0.0
+},
+"pad_rf_rx": {
+"master": "pad_rf_pair",
+"side": "west",
+"sites": [
+"inputs[9].pad",
+"inputs[8].pad"
+],
+"trans": "m45 26000,1785000",
+"gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-pair/pad.gds",
+"sha": "973a20c96fe4df47",
+"bbox": [
+26.0,
+1784.945,
+938.91,
+2095.0
+],
+"footprint": [
+[
+24.0,
+1782.945,
+940.91,
+2097.0
+]
+],
+"opening_error_um": 0.0
+},
+"pad_rf_tx": {
+"master": "pad_rftxpad",
+"side": "west",
+"sites": [
+"inputs[1].pad",
+"inputs[0].pad"
+],
+"trans": "m45 26000,4317000",
+"gds": "projects/programmable_transceiver_platform/analog/pads/generated/stress-safe-families/rf-tx/pad.gds",
+"sha": "12e14aafe915c6fd",
+"bbox": [
+26.0,
+4316.945,
+938.91,
+4627.0
+],
+"footprint": [
+[
+24.0,
+4314.945,
+940.91,
+4629.0
+]
+],
+"opening_error_um": 0.0
+}
+},
+"io": {
+"dvss_pads[0].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r0 1928500,26000",
+"bbox": [
+1928.34,
+26.0,
+2003.66,
+376.0
+]
+},
+"dvss_pads[4].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m0 1928500,5096000",
+"bbox": [
+1928.34,
+4746.0,
+2003.66,
+5096.0
+]
+},
+"bidir[26].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 3368500,5096000",
+"bbox": [
+3368.34,
+4746.0,
+3443.66,
+5096.0
+]
+},
+"dvdd_pads[2].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,4528000",
+"bbox": [
+3556.0,
+4527.84,
+3906.0,
+4603.16
+]
+},
+"bidir[28].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 3008500,5096000",
+"bbox": [
+3008.34,
+4746.0,
+3083.66,
+5096.0
+]
+},
+"bidir[27].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 3188500,5096000",
+"bbox": [
+3188.34,
+4746.0,
+3263.66,
+5096.0
+]
+},
+"dvss_pads[3].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,4317000",
+"bbox": [
+3556.0,
+4316.84,
+3906.0,
+4392.16
+]
+},
+"vss_pads[0].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,3895000",
+"bbox": [
+3556.0,
+3894.84,
+3906.0,
+3970.16
+]
+},
+"vdd_pads[0].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,4106000",
+"bbox": [
+3556.0,
+4105.84,
+3906.0,
+4181.16
+]
+},
+"bidir[33].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 2108500,5096000",
+"bbox": [
+2108.34,
+4746.0,
+2183.66,
+5096.0
+]
+},
+"bidir[29].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 2828500,5096000",
+"bbox": [
+2828.34,
+4746.0,
+2903.66,
+5096.0
+]
+},
+"bidir[30].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 2648500,5096000",
+"bbox": [
+2648.34,
+4746.0,
+2723.66,
+5096.0
+]
+},
+"bidir[31].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 2468500,5096000",
+"bbox": [
+2468.34,
+4746.0,
+2543.66,
+5096.0
+]
+},
+"bidir[32].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 2288500,5096000",
+"bbox": [
+2288.34,
+4746.0,
+2363.66,
+5096.0
+]
+},
+"bidir[25].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,3684000",
+"bbox": [
+3556.0,
+3683.84,
+3906.0,
+3759.16
+]
+},
+"bidir[22].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,3051000",
+"bbox": [
+3556.0,
+3050.84,
+3906.0,
+3126.16
+]
+},
+"bidir[34].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 1748500,5096000",
+"bbox": [
+1748.34,
+4746.0,
+1823.66,
+5096.0
+]
+},
+"bidir[38].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 1028500,5096000",
+"bbox": [
+1028.34,
+4746.0,
+1103.66,
+5096.0
+]
+},
+"bidir[37].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 1208500,5096000",
+"bbox": [
+1208.34,
+4746.0,
+1283.66,
+5096.0
+]
+},
+"bidir[36].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 1388500,5096000",
+"bbox": [
+1388.34,
+4746.0,
+1463.66,
+5096.0
+]
+},
+"bidir[35].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 1568500,5096000",
+"bbox": [
+1568.34,
+4746.0,
+1643.66,
+5096.0
+]
+},
+"analog[1].pad": {
+"cell": "gf180mcu_fd_io__asig_5p0",
+"trans": "m0 488500,5096000",
+"bbox": [
+488.34,
+4746.0,
+563.66,
+5096.0
+]
+},
+"bidir[39].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "m0 848500,5096000",
+"bbox": [
+848.34,
+4746.0,
+923.66,
+5096.0
+]
+},
+"analog[0].pad": {
+"cell": "gf180mcu_fd_io__asig_5p0",
+"trans": "m0 668500,5096000",
+"bbox": [
+668.34,
+4746.0,
+743.66,
+5096.0
+]
+},
+"dvdd_pads[3].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "m45 26000,3895000",
+"bbox": [
+26.0,
+3894.84,
+376.0,
+3970.16
+]
+},
+"dvss_pads[5].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,4106000",
+"bbox": [
+26.0,
+4105.84,
+376.0,
+4181.16
+]
+},
+"inputs[5].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,3051000",
+"bbox": [
+26.0,
+3050.84,
+376.0,
+3126.16
+]
+},
+"inputs[4].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,3262000",
+"bbox": [
+26.0,
+3261.84,
+376.0,
+3337.16
+]
+},
+"dvdd_pads[4].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "m45 26000,2629000",
+"bbox": [
+26.0,
+2628.84,
+376.0,
+2704.16
+]
+},
+"dvss_pads[6].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,2840000",
+"bbox": [
+26.0,
+2839.84,
+376.0,
+2915.16
+]
+},
+"inputs[3].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "m45 26000,3473000",
+"bbox": [
+26.0,
+3472.84,
+376.0,
+3548.16
+]
+},
+"inputs[2].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,3684000",
+"bbox": [
+26.0,
+3683.84,
+376.0,
+3759.16
+]
+},
+"clk_pad": {
+"cell": "selected_host_output",
+"trans": "r0 488500,26000",
+"bbox": [
+488.34,
+26.0,
+563.66,
+376.0
+]
+},
+"vdd_pads[1].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "m45 26000,941000",
+"bbox": [
+26.0,
+940.84,
+376.0,
+1016.16
+]
+},
+"dvss_pads[7].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,730000",
+"bbox": [
+26.0,
+729.84,
+376.0,
+805.16
+]
+},
+"vss_pads[1].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "m45 26000,1152000",
+"bbox": [
+26.0,
+1151.84,
+376.0,
+1227.16
+]
+},
+"dvdd_pads[5].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "m45 26000,519000",
+"bbox": [
+26.0,
+518.84,
+376.0,
+594.16
+]
+},
+"bidir[0].pad": {
+"cell": "selected_host_output",
+"trans": "r0 848500,26000",
+"bbox": [
+848.34,
+26.0,
+923.66,
+376.0
+]
+},
+"rst_n_pad": {
+"cell": "gf180mcu_fd_io__in_s",
+"trans": "r0 668500,26000",
+"bbox": [
+668.34,
+26.0,
+743.66,
+376.0
+]
+},
+"bidir[1].pad": {
+"cell": "selected_host_output",
+"trans": "r0 1028500,26000",
+"bbox": [
+1028.34,
+26.0,
+1103.66,
+376.0
+]
+},
+"bidir[3].pad": {
+"cell": "selected_host_output",
+"trans": "r0 1388500,26000",
+"bbox": [
+1388.34,
+26.0,
+1463.66,
+376.0
+]
+},
+"bidir[2].pad": {
+"cell": "selected_host_output",
+"trans": "r0 1208500,26000",
+"bbox": [
+1208.34,
+26.0,
+1283.66,
+376.0
+]
+},
+"bidir[5].pad": {
+"cell": "selected_host_output",
+"trans": "r0 1748500,26000",
+"bbox": [
+1748.34,
+26.0,
+1823.66,
+376.0
+]
+},
+"bidir[4].pad": {
+"cell": "selected_host_output",
+"trans": "r0 1568500,26000",
+"bbox": [
+1568.34,
+26.0,
+1643.66,
+376.0
+]
+},
+"dvdd_pads[1].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,2207000",
+"bbox": [
+3556.0,
+2206.84,
+3906.0,
+2282.16
+]
+},
+"bidir[16].pad": {
+"cell": "gf180mcu_fd_io__in_c",
+"trans": "r90 3906000,1363000",
+"bbox": [
+3556.0,
+1362.84,
+3906.0,
+1438.16
+]
+},
+"bidir[18].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,1785000",
+"bbox": [
+3556.0,
+1784.84,
+3906.0,
+1860.16
+]
+},
+"bidir[19].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,1996000",
+"bbox": [
+3556.0,
+1995.84,
+3906.0,
+2071.16
+]
+},
+"dvss_pads[2].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,2418000",
+"bbox": [
+3556.0,
+2417.84,
+3906.0,
+2493.16
+]
+},
+"bidir[17].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,1574000",
+"bbox": [
+3556.0,
+1573.84,
+3906.0,
+1649.16
+]
+},
+"bidir[6].pad": {
+"cell": "selected_host_output",
+"trans": "r0 2108500,26000",
+"bbox": [
+2108.34,
+26.0,
+2183.66,
+376.0
+]
+},
+"bidir[9].pad": {
+"cell": "selected_host_output",
+"trans": "r0 2648500,26000",
+"bbox": [
+2648.34,
+26.0,
+2723.66,
+376.0
+]
+},
+"bidir[10].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "r0 2828500,26000",
+"bbox": [
+2828.34,
+26.0,
+2903.66,
+376.0
+]
+},
+"bidir[8].pad": {
+"cell": "selected_host_output",
+"trans": "r0 2468500,26000",
+"bbox": [
+2468.34,
+26.0,
+2543.66,
+376.0
+]
+},
+"bidir[7].pad": {
+"cell": "selected_host_output",
+"trans": "r0 2288500,26000",
+"bbox": [
+2288.34,
+26.0,
+2363.66,
+376.0
+]
+},
+"bidir[13].pad": {
+"cell": "selected_host_output",
+"trans": "r0 3368500,26000",
+"bbox": [
+3368.34,
+26.0,
+3443.66,
+376.0
+]
+},
+"bidir[15].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,1152000",
+"bbox": [
+3556.0,
+1151.84,
+3906.0,
+1227.16
+]
+},
+"dvss_pads[1].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,730000",
+"bbox": [
+3556.0,
+729.84,
+3906.0,
+805.16
+]
+},
+"bidir[14].pad": {
+"cell": "gf180mcu_fd_io__dvss",
+"trans": "r90 3906000,941000",
+"bbox": [
+3556.0,
+940.84,
+3906.0,
+1016.16
+]
+},
+"bidir[11].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "r0 3008500,26000",
+"bbox": [
+3008.34,
+26.0,
+3083.66,
+376.0
+]
+},
+"bidir[12].pad": {
+"cell": "gf180mcu_fd_io__bi_24t",
+"trans": "r0 3188500,26000",
+"bbox": [
+3188.34,
+26.0,
+3263.66,
+376.0
+]
+},
+"dvdd_pads[0].pad": {
+"cell": "gf180mcu_fd_io__dvdd",
+"trans": "r90 3906000,519000",
+"bbox": [
+3556.0,
+518.84,
+3906.0,
+594.16
+]
+}
+},
+"ring_sites_restored": [
+[
+91.325,
+3050.84
+],
+[
+91.325,
+3261.84
+],
+[
+3556.0,
+1151.84
+],
+[
+3556.0,
+940.84
+]
+],
+"io_swaps": [
+{
+"site": "bidir[16].pad",
+"was": "gf180mcu_fd_io__bi_24t$1",
+"now": "gf180mcu_fd_io__in_c"
+},
+{
+"site": "rst_n_pad",
+"was": "gf180mcu_fd_io__in_c$1",
+"now": "gf180mcu_fd_io__in_s"
+}
+],
+"pad_overlaps": [],
+"pad_mask": {
+"template": 74,
+"not_open": [],
+"extra": []
+}
+}

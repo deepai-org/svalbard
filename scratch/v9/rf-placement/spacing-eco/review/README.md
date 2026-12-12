@@ -114,3 +114,9 @@ match the full extraction. Three deliberate pin swaps are detected.
 This brings direct release coverage to all 370 supply groups.
 
 Run `python3 check_main.py` to compare the raw stream with the rejected layout. Both reports cover the same 737 main-deck categories. The raw stream 32951a5c has zero markers. The rejected stream d1209c1b has 585 markers on nine rules and must fail the zero-marker check.
+
+### Raw sign-off and grid self-test
+
+Run `python3 check_signoff.py` and optionally supply the raw run's `signoff/signoff.json` to check byte identity. The full RF sign-off at 9bc1da8b had 14 passing checks and one informational unfilled density report. All 39 Boolean gates passed. Filled-layout main DRC and shuttle precheck are separate.
+
+The original self-test omitted pads.json when copying the run. The clean copy then failed the grid check. The revised fixture includes the pad boxes used by the RF_TX_P and RF_TX_N routed straps. The unchanged copy now passes. Deleting just the pad file reproduces two unfed entries and fails only grid connectivity. The archived before and after logs retain the original fault cases and this extra control. The collector, grid checks, layout and original sign-off report were unchanged.

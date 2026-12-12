@@ -1,0 +1,28 @@
+PASS clean                  rc 0 
+PASS drt changed patch      rc 1 
+PASS drt changed report     rc 1 
+PASS drt changed DEF        rc 1 
+PASS drt changed manifest   rc 1 
+PASS macro supply open      rc 1 
+PASS lvs real short         rc 1 
+PASS lvs stale              rc 1 
+PASS padsup fail            rc 1 
+PASS check_conn fail        rc 1 
+PASS shortcheck join        rc 1 
+PASS grid VDD/VSS join      rc 1 
+PASS chip_smoke fail        rc 1 
+PASS chip_smoke conn-only   rc 1 
+PASS antenna up             rc 1 
+PASS drc new class          rc 1 
+PASS drc other gds          rc 1 
+PASS grid missing pad boxes rc 1 
+PASS grid block unfed       rc 1 
+PASS grid floating pin      rc 1 
+PASS lvs_bb fail            rc 1 
+PASS density after fill     rc 1 
+PASS density negctl blind   rc 1 
+PASS fill of other gds      rc 1 
+PASS cup shape under pad    rc 1 
+PASS cup negctl blind       rc 1 
+COVERAGE PASS
+SIGNOFF SELFTEST PASS

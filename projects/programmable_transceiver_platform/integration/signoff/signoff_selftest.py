@@ -12,6 +12,9 @@ KSET = 'analog'
 FILES = ['place.log', 'place.json', 'route/route.log', 'route/routed.def', 'check_conn.json', 'lvs/chip/lvs.json', 'lvs/padsup.log',
          'shortcheck.json', 'grid_conn.txt', 'lvs/pt_chip_top.ref.spice', 'signoff/chip_smoke/summary.json'] + [f'drc/chip_{d}/{f}' for d in ('main', 'antenna', 'density', 'filled_density') for f in ('counts.json', 'meta.txt')] + \
         [f'fill/{KSET}_filled.src_sha256', 'signoff/cup/cup_audit.json', 'signoff/cup/negctl.json', 'drc/chip_filled_density_negctl/counts.json', 'drc/chip_filled_density_negctl/src_sha256']
+# Pad-ended routed straps need the same endpoint boxes as the original grid check.
+if os.path.isfile(SRC + '/pads.json'):
+    FILES.append('pads.json')
 if os.path.isfile(SO + '/lvs/run_top_lvs_bb.sh') and os.path.isfile(SRC + '/signoff/lvs_bb/summary.json'):
     FILES.append('signoff/lvs_bb/summary.json')
 ECO = os.path.isfile(SRC + '/route/eco.sha256')
@@ -92,6 +95,8 @@ else:
     expect('antenna up', lambda r: drc_up(r, 'antenna', 'ANT.6', 1), {'antenna': 'fail'})
 expect('drc new class', lambda r: drc_up(r, 'main', 'V1.1', 1), {'drc_main': 'fail'})
 expect('drc other gds', lambda r: edit(r, 'drc/chip_main/meta.txt', lambda t: t.replace('sha256=', 'sha256=0')), {'drc_main': 'fail'})
+if 'pads.json' in FILES and CHIP == 'rf' and ECO:
+    expect('grid missing pad boxes', lambda r: os.remove(r + '/pads.json'), {'grid_conn': 'fail'})
 expect('grid block unfed', lambda r: gc_json(r, lambda d: d['unfed'].append('selftest_block VDD')), {'grid_conn': 'fail'})
 expect('grid floating pin', lambda r: gc_json(r, lambda d: d['pieces'].append(dict(id=99999, stub_nets=[], n_stubs=0, pins=['selftest.VDD']))), {'grid_conn': 'fail'})
 if os.path.isfile(SO + '/lvs/run_top_lvs_bb.sh') and os.path.isfile(SRC + '/signoff/lvs_bb/summary.json'):

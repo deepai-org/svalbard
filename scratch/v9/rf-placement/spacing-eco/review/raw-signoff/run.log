@@ -1,0 +1,40 @@
+signoff pt_rf /tmp/v9b-route-staging/rf813-clean-v2  gds sha256 32951a5cf832  baseline projects/programmable_transceiver_platform/integration/signoff/baseline/rf.json
+-- check_top
+   .. python3 check_top.py rf
+   .. rc 0, 0 s
+   .. python3 check_top.py rf --selftest
+   .. rc 0, 1 s
+-- drt
+-- macro_supply
+-- check_conn
+   .. python3 /tmp/v9b-clean-release/projects/programmable_transceiver_platform/integration/assembly/check_conn.py rf
+   .. rc 0, 0 s
+-- lvs_name
+-- padsup
+-- cup
+-- shortcheck
+-- grid_conn
+-- chip_smoke
+-- density
+-- density_filled
+-- antenna
+-- drc_main
+-- lvs_bb
+
+check         status     value                                                                  source / why
+check_top     pass       head 9bc1da8b, tree dirty (ignored, HEAD checked) False, nonzero {}    rerun (HEAD export)
+drt           pass       drt violations 6                                                       route/eco.sha256, replayed patch and paired OpenROAD final DEF reports
+macro_supply  pass       verdict macro supply OK                                                collected place.log
+check_conn    pass       macro 0, pad 0, single 0                                               rerun check_conn.json
+lvs_name      pass       match 1170, findings [], klayout compare (reported, INT-41) False      collected lvs/chip/lvs.json
+padsup        pass       pins ok 13, pins not ok []                                             collected lvs/padsup.log
+cup           pass       openings 92, with non-stack 0, by cell:layer {}                        collected signoff/cup/cup_audit.json
+shortcheck    pass       VDD probe nets 1, VSS probe nets 1                                     collected shortcheck.json
+grid_conn     pass       pieces 43, floating pieces 41, unfed 0                                 collected grid_conn.txt
+chip_smoke    pass       mode layout, faults_by_check {}, float_exceptions []                   collected signoff/chip_smoke/summary.json (layout)
+density       info       total (before fill, reported only) 1270, rules {'DCF.1a': 1268, 'M1.4': 1, 'M2.4': 1} collected drc/chip_density
+density_filled pass       total 0, rules {}, negative control {'DCF.1a': 3}                      collected fill, collected drc/chip_filled_density, collected negctl
+antenna       pass       antenna 0                                                              collected drc/chip_antenna
+drc_main      pass       drc_main 0                                                             collected drc/chip_main
+lvs_bb        pass       lvs_bb 0                                                               collected signoff/lvs_bb/summary.json
+SIGNOFF pt_rf PASS  (/tmp/v9b-route-staging/rf813-clean-v2/signoff/signoff.json)

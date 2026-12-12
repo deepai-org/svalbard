@@ -1,0 +1,21 @@
+# WR-100TX-RXTH threshold transfer
+
+Run `python3 replay.py` and `python3 check_capture.py` in a full checkout with NumPy. Replay reconstructs the original SPICE decks, checks hashes and remeasures the saved transients. The route checks compare each connected tree and its capacitance with the maximum SPEF. Removing a resistor, duplicating a capacitor or shorting the two A outputs must fail.
+
+The raw and filled GDS both match the DAC, slicer and capture masters at the manifest transforms. For a new readback run `bash stream.sh` by absolute path in an empty directory with five absolute arguments in order. Supply the sibling wired-stream/compare.py, the wired six-a build, the release bundle, the project's analog directory and scratch/timing/handoff.
+
+## Test conditions
+
+TT, 3.3 V, 27 °C, ideal eight-phase 500 MHz clocks, ideal differential source at 450 mV common mode, two extracted DACs driven to complementary codes and maximum-RC VTAP, VTAN, VTBP, VTBN routes. Mutual coupling among modeled wires is included once. Other coupling goes to AC ground. The ATB branch ends at its input terminal with no active test bus load. This tests settled settings with a DC operating point. It excludes fast updates, random mismatch, clock jitter and the cable.
+
+Each directory retains the exact bench generator for that run. For fresh simulation set PYTHONPATH to the project's analog/wired_rx directory, decompress top_max.spef.gz, then invoke the corresponding bench.py by absolute path from an empty directory with arguments `/path/to/top_max.spef 0.45 0 255 127 128`. The pinned ngspice 46 image runs with a 3 GiB limit and one CPU. Use `python3 replay.py --capture MODE OUTPUT_DIRECTORY` to score the resulting data.
+
+The alternating control connects E0/E2 to A and E1/E3 to B. The paired test connects E0/E1 to A and E2/E3 to B so the two phases selected by odd psel and psel+4 see opposite thresholds. Both tests use the capacitive slicer extraction and leave its outputs unloaded. The input holds each level for 6 ns. A low requires less than 0.7 V and a high requires more than 2.6 V throughout 4.0 to 5.9 ns into that level. The transition interval spans the highest stable low to the lowest stable high. Additional samples at the final two rising clock midpoints record opposite or indeterminate decisions. A wide interval for the 127 to 128 step cannot certify a 4 mV limit.
+
+## Loaded model
+
+The connected decks include the R+C slicer, eight SLS routes with 16 substrate diodes, and the W7-GEAR capture extraction with RCS enabled, full rate, psel 1 and 20 fF word loads. Use codes `0 64` for these decks. The input model uses analog/wired_rx/generated/wrx_cap.ext.spice, which has WSTB. The older scratch/timing/handoff/wrx_cap.ext.spice exposes DX and WCLK40 and is incompatible with the release. The layout comes from scratch/timing/handoff/wrx_cap_r8.gds. See verification/mod05/wired/pt_wrx_cap.json for the LVPWELL change and LVS evidence.
+
+## Recorded capacitive-slicer result
+
+The paired and alternating sweeps bracketed all four negative endpoints between −300 and −260 mV and the positive endpoints between +260 and +300 mV. In the paired A=127, B=128 test the last two clock samples gave opposite decisions at 38–39 of 101 input levels per edge sampler. The 0.25 mV stimulus spacing is finer than this unsettled region. No midscale resolution or full-code monotonicity claim follows from these endpoint results.

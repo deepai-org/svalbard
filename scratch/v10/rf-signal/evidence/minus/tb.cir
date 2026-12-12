@@ -1,0 +1,35 @@
+* Direct ADC diagnostic. 40 MS/s, 5 MHz, I cos, Q sin, 0.4 V differential peak
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.temp 27
+.option klu method=gear reltol=1e-3 rshunt=1e11 gmin=1e-10
+VDD vdd 0 3.3
+VCM cm 0 1.65
+VREF ref 0 1
+VEN en 0 PWL(0 0 10n 0 10.2n 3.3)
+VCLK clk 0 PULSE(0 3.3 40n .3n .3n 12.2n 25n)
+.model clamp d is=1e-14
+.include adc_i.ext.spice
+Ii vdd ibias 10u
+Di ibias vdd clamp
+Vip ip 0 SIN(1.65 0.2 5meg 0 0 90)
+Vin in 0 SIN(1.65 -0.2 5meg 0 0 90)
+Xi vdd 0 ip in cm ref ibias clk 0 0 en vdd 0 0 i_code0 i_code1 i_code2 i_code3 i_code4 i_code5 i_code6 i_code7 i_code8 i_code9 i_done i_overload i_codeb0 i_codeb1 i_codeb2 i_codeb3 i_codeb4 i_codeb5 i_codeb6 i_codeb7 i_codeb8 i_codeb9 i_doneb i_overloadb i_atb_bias i_ph pt_adc_i
+.include adc_q.ext.spice
+Iq vdd qbias 10u
+Dq qbias vdd clamp
+Vqp qp 0 SIN(1.65 -0.2 5meg 0 0 0)
+Vqn qn 0 SIN(1.65 0.2 5meg 0 0 0)
+Xq vdd 0 qp qn cm ref qbias clk 0 0 en vdd 0 0 q_code0 q_code1 q_code2 q_code3 q_code4 q_code5 q_code6 q_code7 q_code8 q_code9 q_done q_overload q_codeb0 q_codeb1 q_codeb2 q_codeb3 q_codeb4 q_codeb5 q_codeb6 q_codeb7 q_codeb8 q_codeb9 q_doneb q_overloadb q_atb_bias q_ph pt_adc_q
+.save v(clk) v(en) v(cm) v(ref) v(ip) v(in) v(xi.sample_a) v(xi.sample_b) v(i_code0) v(i_code1) v(i_code2) v(i_code3) v(i_code4) v(i_code5) v(i_code6) v(i_code7) v(i_code8) v(i_code9) v(i_done) v(i_overload) v(i_codeb0) v(i_codeb1) v(i_codeb2) v(i_codeb3) v(i_codeb4) v(i_codeb5) v(i_codeb6) v(i_codeb7) v(i_codeb8) v(i_codeb9) v(i_doneb) v(i_overloadb) v(i_atb_bias) v(i_ph) v(qp) v(qn) v(xq.sample_a) v(xq.sample_b) v(q_code0) v(q_code1) v(q_code2) v(q_code3) v(q_code4) v(q_code5) v(q_code6) v(q_code7) v(q_code8) v(q_code9) v(q_done) v(q_overload) v(q_codeb0) v(q_codeb1) v(q_codeb2) v(q_codeb3) v(q_codeb4) v(q_codeb5) v(q_codeb6) v(q_codeb7) v(q_codeb8) v(q_codeb9) v(q_doneb) v(q_overloadb) v(q_atb_bias) v(q_ph)
+.control
+set num_threads=1
+set wr_singlescale
+tran 50p 895n 0 50p
+wrdata tran.txt v(clk) v(en) v(cm) v(ref) v(ip) v(in) v(xi.sample_a) v(xi.sample_b) v(i_code0) v(i_code1) v(i_code2) v(i_code3) v(i_code4) v(i_code5) v(i_code6) v(i_code7) v(i_code8) v(i_code9) v(i_done) v(i_overload) v(i_codeb0) v(i_codeb1) v(i_codeb2) v(i_codeb3) v(i_codeb4) v(i_codeb5) v(i_codeb6) v(i_codeb7) v(i_codeb8) v(i_codeb9) v(i_doneb) v(i_overloadb) v(i_atb_bias) v(i_ph) v(qp) v(qn) v(xq.sample_a) v(xq.sample_b) v(q_code0) v(q_code1) v(q_code2) v(q_code3) v(q_code4) v(q_code5) v(q_code6) v(q_code7) v(q_code8) v(q_code9) v(q_done) v(q_overload) v(q_codeb0) v(q_codeb1) v(q_codeb2) v(q_codeb3) v(q_codeb4) v(q_codeb5) v(q_codeb6) v(q_codeb7) v(q_codeb8) v(q_codeb9) v(q_doneb) v(q_overloadb) v(q_atb_bias) v(q_ph)
+quit
+.endc
+.end

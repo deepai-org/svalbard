@@ -114,13 +114,28 @@ after real multiplication. The switch check samples each period at
 It cannot certify leakage. No DC result qualifies a transient or R5.
 
 The passive and ideal DC controls also settled within 1.61217–1.61220 V.
-The separate positive direct injection run recovered the 5 MHz peak in
-both banks combined for each channel (224.95 and 224.62 codes peak,
-Q minus I −89.994°). This uses 24 retained samples per channel over three
-cycles at 40 MS/s, with a 0.400 V peak differential stimulus per channel.
-Replay the single result with
-`python3 -B -c "import capture; capture.read(capture.here/'evidence/plus')"`.
-This single run does not test reversal, mute, RF mixing or clock startup.
+
+### Direct ADC results
+
+Run `python3 -B capture.py` to regenerate all three input decks, verify
+the raw trace hashes and decode both channels. The 40 MS/s tests retain
+24 conversions per channel after eight discarded samples. Each active
+channel receives a 0.400 V peak differential input. The 5 MHz bin covers
+three periods. The phase column reports Q relative to I.
+
+| Injection | I peak (codes) | Q peak (codes) | Phase |
+|---|---:|---:|---:|
+| Positive | 224.95 | 224.62 | −89.994° |
+| Reversed | 224.95 | 224.95 | +90.000° |
+| Muted | 0 | 0 | undefined |
+
+Both active cases peak at 5 MHz. The muted response alternates between
+−16 (A) and −14 (B) for both channels in all 24 retained samples. Its
+mean is −15 and it contains an interleave component at 20 MHz. Do not
+interpret the zero 5 MHz component as a noise or linearity measurement.
+The stimulus bypasses the RF and filter chain. The clock is ideal.
+This establishes an injection control only. R3 requires DAC loopback
+and ≥4 ENOB. R5 needs the connected receiver and actual clock.
 
 ### Front end isolation
 

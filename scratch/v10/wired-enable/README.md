@@ -101,3 +101,17 @@ No PH0 or CKP0 rise followed it. Both cases therefore fail the short
 startup screen. Neither trace extends beyond 16.3 ns above 90% of the
 ring rail. The separate ideal-toggle results cannot establish that a
 10 ns off command reaches the routed ring or restarts it.
+
+### Longer disable control
+
+The TT fw-1us case extends the low interval from 10 ns to 1 µs.
+It reasserts the ideal enable and bias commands at 1,006 ns and
+stops at 1,035 ns. In the 1,010–1,035 ns window, PH0 and CKP0
+each rise five times. PH0 first rises at 1,015.370 ns and CKP0
+at 1,015.781 ns. The first and last PH0 periods are 2.741 ns
+and 5.271 ns. VCTRL ends at 0.738 V.
+
+This supports a short response after an extended disable on the
+ideal stimulus. It leaves the routed slew, regulator loading, actual
+100.5 µs SPI interval, sustained clocks and closed-loop frequency
+unverified. Run toggle.py to include this case in the comparison.

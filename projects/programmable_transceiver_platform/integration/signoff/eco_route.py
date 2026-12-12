@@ -40,12 +40,23 @@ def check(run, chip):
     frozen = json.loads((root / 'routed-frozen.json').read_text())
     fixed = json.loads((root / 'fixed_names.json').read_text())
     widths = json.loads((root / 'final-stream-check/widths.json').read_text())
+    delta = json.loads((root / 'frozen-delta.json').read_text())
+    edited = json.loads((root / 'replay-v2/changes.json').read_text())
+    changed = {name for name, row in delta.items() if any(
+        row[k] for k in ('lost_segments', 'added_segments', 'lost_vias', 'added_vias'))}
     gates = {
+        'original fixed terminals intact': set(delta) == set(fixed) and all(
+            row['same_terminals'] and row['status'] == ['FIXED'] for row in delta.values()),
+        'only VREF_CONV rule changed': {n for n, v in delta.items() if not v['same_ndr']} == {'VREF_CONV'},
+        'reviewed spacing edits': len(edited) == len(set(edited)) == 29 and
+            changed <= set(edited) <= set(fixed) and changed == {
+                'HOST_CLK', 'WIRE_CK', 'RAIL_conv', 'RAIL_pll', 'VREF_CONV',
+                'VDD__HK32', 'VSS__HK195', 'VSS__HK206', 'VSS__HK245', 'VSS__HK92'},
         'parent router completed': 'ROUTE DONE' in log,
         'identical frozen set': len(names) == len(set(names)) == 813 and
             set(names) == set(fixed) == set(frozen) == set(widths) ==
             set((parent / 'frozen.txt').read_text().splitlines()),
-        'frozen routes unchanged': all(v['same_ndr'] and v['same_terminals'] and
+        'matches revised fixed routes': all(v['same_ndr'] and v['same_terminals'] and
             not any(v[k] for k in ('lost_segments', 'added_segments', 'lost_vias', 'added_vias'))
             for v in frozen.values()),
         'protected routes': json.loads((root / 'strict.json').read_text())['passed'] is True,

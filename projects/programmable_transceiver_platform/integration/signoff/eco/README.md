@@ -16,3 +16,13 @@ also replays obs/route.patch against obs/parent/routed.def. The frozen
 settings mirror the routing run. The 813 fixed nets need separate terminal,
 width, LVS and foundry-deck checks. This audit cannot replace those gates.
 Any changed inputs require a fresh review.
+
+The spacing repair supersedes the ground-link stream after 585 foundry
+markers. Replay repair.py against the original ground-link run to reproduce
+routed.def, edited-fixed.def and changes.json. The replay changed 29 fixed
+nets and zero automatically routed nets. The original design.def remains
+pinned. Its comparison in frozen-delta.json detects ten nets with segment
+or via changes and one rule change (VREF_CONV). The other 19 edits adjust
+end extensions that the segment comparison ignores. The exact DEF hash and
+patch replay cover those extensions. routed-frozen.json compares all 813
+nets against the revised fixed specification in edited-fixed.def.

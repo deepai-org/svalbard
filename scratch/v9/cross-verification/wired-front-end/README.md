@@ -25,3 +25,13 @@ At 10 cm and maximum route RC, all 64 phases missed at least two of the 381 symb
 A phase and threshold search found 10.525 mV of separation at phase 3. The first period's midpoint of +14.200 mV left 2.474 mV minimum signed margin in the second period. This is an ideal postprocessing result with the same repeated pattern. No physical slicer calibration or usable link has been demonstrated. The three loop decks keep zero threshold control. Their 16-point per symbol source interpolation still gives at least two errors when scored at zero on the 64-phase grid. Both normal inputs match and the swapped deck reverses the differential signal.
 
 Run `python3 threshold.py`, `python3 repeat_word.py` and `python3 check_loop_drive.py` from this directory. Compare stdout with threshold.json, repeat-word.json and loop-drive.json respectively. The first test optimizes a separate threshold at each phase. The last test applies a single threshold. The compressed receiver trace requires zstd.
+
+Run `python3 check_off.py` to replay the completed SPARSE control. It
+checks the original deck hash after undoing the solver change and verifies
+the sampled values against 259,679 points through 349.145 ns. With CTLE
+bias open through 1 GΩ, none of 64 phases reproduced all 381 symbols.
+The best rotation still missed one bit. The recurrence test has six
+violations at its best phase, a different metric from the bit count.
+The enabled max RC run had 39 exact phases. The off run uses a different
+solver because the original aborted, so the comparison does not isolate
+the effect of bias alone.

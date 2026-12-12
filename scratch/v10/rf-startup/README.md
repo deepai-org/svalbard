@@ -136,3 +136,20 @@ initial frequency screen at PH0 (640 MHz), reference, feedback and HF
 output edges. The analog LOCK bit alone is unreliable according to
 analog/timing/README.md. Even a passing screen needs settled operation,
 a restart, and all release gates before any qualification.
+
+The 1 MHz regulator simulations completed the initial enable, disable
+and restart at all three corners. Replay with
+`python3 -B rail_check.py --board`. These are prescribed load currents.
+The RX minima in the first 5 µs after each enable are as follows.
+
+| Corner | Before first enable (V) | Initial minimum (V) | Restart minimum (V) |
+|---|---:|---:|---:|
+| tt | 2.9642 | 2.6607 | 2.6607 |
+| ss | 3.1324 | 2.7729 | 2.7729 |
+| ff | 2.9657 | 2.7075 | 2.7075 |
+
+For ring playback use `python3 -B sparse.py DIR tt` in place of the
+ramp generation command. It changes only the linear solver. The KLU
+attempt was stopped early at 1.637 µs due to slow progress. SPARSE
+completed a short 14 µs ramp pilot with unchanged tolerances. Neither
+the pilot nor the regulator-only restart establishes ring startup.

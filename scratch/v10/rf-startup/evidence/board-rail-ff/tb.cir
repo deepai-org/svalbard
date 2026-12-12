@@ -1,0 +1,25 @@
+* RF r3 7mA step sensitivity, absolute SPI simulation times in ns
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_ff
+.temp 22
+.option method=gear reltol=1e-3 rshunt=1e12 abstol=1e-10 vntol=1e-5
+.include pt_pll_vreg2.rc.spice
+XDUT vdd tx rx 0 byp byp tap gate pt_pll_vreg2
+VS vdd 0 PWL(0 0 1u 0 13u 3.3)
+VBY byp 0 PWL(0 0 1u 0 13u 3.3 1701830n 3.3 1701840n 0)
+VTX txen 0 PWL(0 0 1945830n 0 1946830n 1)
+VRX rxen 0 PWL(0 0 2247330n 0 2247430n 1 2347830n 1 2347930n 0 2448330n 0 2448430n 1)
+BTX tx 0 I=(50e-6+7e-3*v(txen))*0.5*(1+tanh((v(tx)-0.35)/0.08))
+BRX rx 0 I=(50e-6+7e-3*v(rxen))*0.5*(1+tanh((v(rx)-0.35)/0.08))
+.save v(vdd) v(tx) v(rx) v(byp) v(txen) v(rxen) i(vs)
+.control
+set num_threads=1
+set wr_singlescale
+set numdgt=13
+tran 500n 2473330n 0 5u
+wrdata tran.txt v(vdd) v(tx) v(rx) v(byp) v(txen) v(rxen) i(vs)
+quit
+.endc
+.end

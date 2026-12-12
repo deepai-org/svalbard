@@ -69,6 +69,7 @@ def evaluate(folder,archive=False):
         path=Path(tmp)/'regen'
         args=[str(here/script),str(path),info['corner']]
         if 'board_case' in info:args=[str(here/'board.py'),str(path),info['corner'],info['board_case']]
+        if info.get('board_case')=='sparse':args=[str(here/'sparse.py'),str(path),info['corner']]
         subprocess.run([sys.executable,'-B',*args],check=True)
         for f in path.iterdir():
             if archive or f.name in ('inputs.json','tb.cir'):

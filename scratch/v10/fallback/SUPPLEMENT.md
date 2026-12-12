@@ -20,10 +20,11 @@ No v10 geometry or promotion is implied.
 | lvs.json | `47352f882bdae4c7506a3593cfe0c086f4a4ea42aa79a1b9ad072d92a93feca0` |
 | route_regress.json | `39057c25278863519a9e7f91777fbd7d12b01a8f9ec9e5c71e6f8855c4c97d2d` |
 
-134 released rows, 134 current rows, 1 new or amended, 0 absent from the current list.
+134 released rows, 134 current rows, 2 new or amended, 0 absent from the current list.
 
 | Score | Risk | Status | Description | Mitigation |
 |---|---|---|---|---|
+| 12 | WRX-23 (aka WRX-17) | open | CDR ring start: with a 1 µs enable ramp at the pessimistic ss corner the ring does not start; pessimistic tt with mismatch does not oscillate at the band bottom. Not diagnosed | v10 mitigation (firmware): toggle the CDR request 1→0→1 after `vreg_rx_ok` (bring-up §7, Wired CDR ring start). On the v9 R+C ring a plain enable gives no edge, while the 10 ns ideal toggle started the ring at TT/SS/FF and after a 1 µs low. With PFD mode high, TT kept running to 300 ns at ~680 MHz (target 600 MHz, not settled). Not yet shown: lock, data-mode tracking, SS/FF sustain, regulated rails, 100.5 µs SPI low. Verify on silicon via CLK_OBS; a layout start device is the v11 fix if the toggle fails. See `scratch/v10/wired-enable/`. — *wired_rx* |
 | 9 | TIM-04 | open | Ring PLL HOLD fails extracted; host-follow clock runs on the TX ring as baseline and must not rely on HOLD | Keep initial host training on the TX ring. On v9 RF the TT C6 control gave no PH0 rise from 25 to 65 ns. A 10 ns ideal disable gave 14 PH0 rises but only one HF rise in that window. Its final PH0 period was 4.64 ns against 1.5625 ns required at 640 MHz. These fixed-rail tests do not qualify the regulated path. Enable the PLL bias trunk, keep REF running through regulation and check CLK_OBS 14 before using host_follow. The 1 MHz RTL sequence gives 100.5 µs low. Confirm frequency, division and sustained restart on the actual loop before relying on this procedure. See bring-up §7 and `scratch/v10/rf-startup/`. — *timing* |
 
 ## pt_rf-v9

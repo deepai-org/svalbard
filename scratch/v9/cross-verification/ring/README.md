@@ -45,3 +45,13 @@ The 45 ns 2 ps trapezoidal v9 control in solver/new-trap also has no CKP0 rise. 
 The v9 Gear run with itl4=100 generated the same 45 ns trace byte for byte as refine/new-rc. The original trace and the copy under iterations/new-gear share SHA-256 c588a9e9 after compression. compare_sparse.py checks the matched SPARSE results in staging when both have completed.
 
 Both fresh extractions reached 45 ns with SPARSE and a 2 ps Gear step. The only PH0 rise in either trace occurred before 0.114 ns. Neither produced a CKP0 rise. From 20 to 45 ns PH0 swung 4.719 mV with the v8 clamp and 4.722 mV without it. These matched controls show no startup benefit from restoring the clamp in this bench. The CDR remains unverified for use. The older archived R+C extraction is a separate control. Run `python3 replay_sparse.py` to check the compressed traces, ring hashes, identical bench inputs and reported clock measurements.
+
+The archived R+C model 54eaa5c8 and the new model 788b33e8 were also
+compared on the same 4 ps maximum-step, 45 ns bench. The archived run's
+Docker client timed out after 5,400 seconds. The simulator continued and
+wrote all 12,976 samples through 45 ns. The collector checked the container
+image, input hashes, simulator completion and trace continuity. Run
+`python3 replay_control.py` to recheck both compressed waveforms and
+compare the decks. Neither trace has a CKP0 rise. PH0 swings over 20–45 ns
+were 4.719 mV archived and 4.722 mV new. This control gives no evidence that
+restoring the old ring would recover startup. CDR operation remains open.

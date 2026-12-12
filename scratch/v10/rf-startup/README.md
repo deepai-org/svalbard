@@ -209,3 +209,11 @@ The waveform also fails the 4.1 ps resolution criterion. There are 27
 intervals above it with a maximum of 6.320 ps rounded up. The checker
 records this as a failure while retaining the raw trace for diagnosis.
 Do not use the crossing times as precision timing or sign-off evidence.
+
+The SS board replay completed with 137,437 rows. PH0 first rose
+285.475 ns after enable. In the 20–320 ns window PH0 rose 14 times,
+FBCK once and HF once. The late PH0 edge spacing gave 381.34 MHz,
+against a 640 MHz target, with a 39.99 MHz reference. Neither divider
+produced a complete interval within the observation window. There
+were 21 sampling intervals over 4.1 ps, reaching 6.354 ps. The same
+startup and sampling gates failed as at TT.

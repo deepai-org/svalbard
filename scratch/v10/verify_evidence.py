@@ -37,8 +37,13 @@ def main():
     os.environ['OPENBLAS_NUM_THREADS']='1'
     sys.path.insert(0,str(START))
     import clock_check
-    for corner in ['tt']:
+    for corner in ['tt','ss']:
         data=clock_check.evaluate(START/'evidence'/('board-sparse-'+corner))
+        if corner=='ss':
+            assert data['pll_cdr.PH0']['rises_20_320']==14
+            assert data['clockmux.HF']['rises_20_320']==1
+            assert data['steps_above_4p1ps']==21
+            assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
         if corner=='tt':
             assert data['pll_cdr.PH0']['rises_20_320']==26
             assert data['clockmux.HF']['rises_20_320']==2

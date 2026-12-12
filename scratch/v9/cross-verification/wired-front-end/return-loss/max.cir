@@ -1,0 +1,205 @@
+* fe op
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.option temp=27 gmin=1e-12 reltol=1e-3
+
+VDD vdd 0 3.3
+VTPI tpi 0 0
+VTNI tni 0 0
+RTP tpi tp 50
+RTN tni tn 50
+CACP tp bp 100n
+CACN tn bn 100n
+RBP bp 0 1G
+RBN bn 0 1G
+.subckt cobp die board
+Rb die n1 0.2060
+Lb n1 n2 2.3207n
+Cf n2 0 0.08p
+Cf0a n2 0 0.03993p
+Lf0 n2 n3 0.59889n
+Cf0b n3 0 0.03993p
+Lv n3 n4 0.3620n
+Cv n4 0 0.10p
+Cb0a n4 0 0.06877p
+Lb0 n4 b0 1.03142n
+Cb0b b0 0 0.06877p
+Cb1a b0 0 0.06877p
+Lb1 b0 n5 1.03142n
+Cb1b n5 0 0.06877p
+Cl n5 0 0.06p
+Lc n5 n6 0.9900n
+Cc n6 0 0.25p
+Ck0_0a n6 0 0.15149p
+Lk0_0 n6 k0_0 0.75744n
+Ck0_0b k0_0 0 0.15149p
+Ck0_1a k0_0 0 0.15149p
+Lk0_1 k0_0 c0a 0.75744n
+Ck0_1b c0a 0 0.15149p
+Rc0 c0a c1 0.2250
+Ck1_0a c1 0 0.15149p
+Lk1_0 c1 k1_0 0.75744n
+Ck1_0b k1_0 0 0.15149p
+Ck1_1a k1_0 0 0.15149p
+Lk1_1 k1_0 c1a 0.75744n
+Ck1_1b c1a 0 0.15149p
+Rc1 c1a board 0.2250
+.ends cobp
+
+.subckt cobn die board
+Rb die n1 0.2121
+Lb n1 n2 2.4122n
+Cf n2 0 0.08p
+Cf0a n2 0 0.03754p
+Lf0 n2 n3 0.56306n
+Cf0b n3 0 0.03754p
+Lv n3 n4 0.2700n
+Cv n4 0 0.10p
+Cb0a n4 0 0.07235p
+Lb0 n4 b0 1.08517n
+Cb0b b0 0 0.07235p
+Cb1a b0 0 0.07235p
+Lb1 b0 n5 1.08517n
+Cb1b n5 0 0.07235p
+Cl n5 0 0.06p
+Lc n5 n6 0.8500n
+Cc n6 0 0.25p
+Ck0_0a n6 0 0.15149p
+Lk0_0 n6 k0_0 0.75744n
+Ck0_0b k0_0 0 0.15149p
+Ck0_1a k0_0 0 0.15149p
+Lk0_1 k0_0 c0a 0.75744n
+Ck0_1b c0a 0 0.15149p
+Rc0 c0a c1 0.2250
+Ck1_0a c1 0 0.15149p
+Lk1_0 c1 k1_0 0.75744n
+Ck1_0b k1_0 0 0.15149p
+Ck1_1a k1_0 0 0.15149p
+Lk1_1 k1_0 c1a 0.75744n
+Ck1_1b c1a 0 0.15149p
+Rc1 c1a board 0.2250
+.ends cobn
+
+XCP pdp bp cobp
+XCN pdn bn cobn
+VTVCM tvcm 0 0.45
+VHVB hvb 0 0.98
+.include physical-r-typ.spice
+XPAD vdd 0 vdd tvcm vdd vdd 0 vdd 0 hvb hsp hsn pdp pdn hs_protected_pad
+.include pt_ctle.rc.spice
+XCTLE vdd 0 ibc vdd 0 vdd 0 0 0 0 0 rxp rxn inp inn cpb csrc pt_ctle
+RIBC vdd ibc 260k
+CCPB cpb 0 10f
+CCSR csrc 0 10f
+DWP inp vdd diode_pw2dw area=3.6e-10 pj=8.4e-05
+DWN inn vdd diode_pw2dw area=3.6e-10 pj=8.4e-05
+.include rxselect.ext.spice
+XRXS vdd 0 0 0 0 0 inp inn pt_rxselect
+CSP inp 0 80f
+CSN inn 0 80f
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+Rhs0 rxp hsp_7 0.851342
+Rhs1 hsp_7 hsp_26 46.9565
+Rhs2 hsp_26 hsp_36 19.1171
+Rhs3 hsp_36 hsp_42 47.1363
+Rhs4 hsp_42 hsp_52 24.6288
+Rhs5 hsp_52 hsp_58 49.7378
+Rhs6 hsp_58 hsp_65 11.4374
+Rhs7 hsp_65 hsp_67 121.839
+Rhs8 hsp_67 hsp_73 29.6482
+Rhs9 hsp_73 hsp_75 246.857
+Rhs10 hsp_75 hsp_81 37.1833
+Rhs11 hsp_81 hsp_83 38.1559
+Rhs12 hsp_83 hsp 5.66656
+Rhs13 rxn hsn_9 5.02179
+Rhs14 hsn_9 hsn_20 41.1497
+Rhs15 hsn_20 hsn_24 10.0964
+Rhs16 hsn_24 hsn_30 48.1377
+Rhs17 hsn_30 hsn_34 7.96872
+Rhs18 hsn_34 hsn_36 209.279
+Rhs19 hsn_36 hsn_38 4.5
+Rhs20 hsn_38 hsn_40 257.552
+Rhs21 hsn_40 hsn_48 40.652
+Rhs22 hsn_48 hsn 6.03821
+Chs23 hsp 0 0.000125432p
+Chs24 rxp 0 0.000140391p
+Chs25 hsp_83 0 0.00327131p
+Chs26 hsp_81 0 0.00572122p
+Chs27 hsp_75 0 0.0224758p
+Chs28 hsp_73 0 0.0203566p
+Chs29 hsp_67 0 0.00212908p
+Chs30 hsp_65 0 0.00188402p
+Chs31 hsp_58 0 0.00451954p
+Chs32 hsp_52 0 0.00538764p
+Chs33 hsp_42 0 0.00295787p
+Chs34 hsp_36 0 0.00256501p
+Chs35 hsp_26 0 0.00293494p
+Chs36 hsp_7 0 0.00238898p
+Chs37 0 hsp 1.93722e-05p
+Chs38 0 hsp_7 7.11173e-05p
+Chs39 0 hsp_26 0.00113667p
+Chs40 0 hsp_26 0.000122935p
+Chs41 0 hsp_26 0.00362638p
+Chs42 0 hsp_36 0.000186419p
+Chs43 0 hsp_36 8.25754e-05p
+Chs44 0 hsp_42 0.00338354p
+Chs45 0 hsp_42 0.00118342p
+Chs46 0 hsp_52 0.000703896p
+Chs47 hsp_52 0 0.000332332p
+Chs48 0 hsp_58 0.00047524p
+Chs49 hsp_58 0 3.27424e-05p
+Chs50 hsp_58 0 2.45619e-05p
+Chs51 0 hsp_65 0.000619212p
+Chs52 hsp_65 0 0.000738856p
+Chs53 0 hsp_67 0.0323241p
+Chs54 hsp_67 0 0.00909865p
+Chs55 0 hsp_73 0.00270122p
+Chs56 hsp_73 0 0.00282087p
+Chs57 0 hsp_26 9.56769e-06p
+Chs58 0 hsp_36 0.000751404p
+Chs59 0 hsp_42 0.00240531p
+Chs60 0 hsp_36 0.000375882p
+Chs61 0 hsp_42 0.001618p
+Chs62 hsn_30 hsp_58 0.000285509p
+Chs63 hsn_36 hsp_65 0.000150606p
+Chs64 hsn_36 hsp_67 0.00378146p
+Chs65 hsn_36 hsp_73 0.000714651p
+Chs66 hsn_40 hsp_83 0.000486319p
+Chs67 hsn_48 hsp_83 0.000188348p
+Chs68 hsn 0 0.00015085p
+Chs69 rxn 0 6.304e-05p
+Chs70 hsn_48 0 0.00311156p
+Chs71 hsn_40 0 0.0235107p
+Chs72 hsn_38 0 0.02055p
+Chs73 hsn_36 0 0.00252057p
+Chs74 hsn_34 0 0.00310734p
+Chs75 hsn_30 0 0.00278979p
+Chs76 hsn_24 0 0.00273228p
+Chs77 hsn_20 0 0.00293448p
+Chs78 hsn_9 0 0.00246826p
+Chs79 0 hsn 5.10721e-05p
+Chs80 0 hsn_9 5.37146e-05p
+Chs81 0 hsn_9 0.000153002p
+Chs82 0 hsn_20 0.000157817p
+Chs83 0 hsn_20 0.00279761p
+Chs84 0 hsn_24 0.000334422p
+Chs85 0 hsn_24 0.000233995p
+Chs86 0 hsn_30 0.000237082p
+Chs87 0 hsn_30 0.000106772p
+Chs88 0 hsn_34 2.07199e-05p
+Chs89 0 hsn_36 0.0236686p
+Chs90 0 hsn_36 0.0166292p
+Chs91 0 hsn_36 0.000474505p
+Chs92 hsn_36 0 0.000542074p
+Chs93 0 hsn_20 1.26153e-05p
+Chs94 0 hsn_30 0.00423821p
+Chs95 0 hsn_24 1.94751e-05p
+.option rshunt=1e10
+.control
+op
+set width=2000
+print all > op.txt
+.endc
+.end

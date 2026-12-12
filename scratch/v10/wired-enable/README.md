@@ -21,3 +21,36 @@ digests, checks enable route connectivity and capacitance, verifies the
 time grid through 45 ns and independently recomputes the source, enable,
 bias enable, PH0 and CKP0 crossings. A complete trace can still show a
 failed clock. Each crossing time is the first sample above threshold.
+
+## Independent review of A's toggle experiments
+
+Run `OPENBLAS_NUM_THREADS=1 python3 -B toggle.py` for the archived
+traces. These are separate from the routed-enable studies above.
+They use ideal supply sources at 3.3 V and 2.95 V, 27 °C, and a
+coincident command to the CDR, ring and 10 µA bias source at 6 and
+16 ns. The CDR operates with pfd_mode low. This diagnostic has no
+board SPI timing, regulated load, data acquisition or qualified restart.
+
+| Case | Stop reached | PH0 rises 20–45 ns | CKP0 rises 20–45 ns |
+|---|---|---:|---:|
+| fw-toggle TT | 45 ns | 10 | 10 |
+| fw-toggle-ss | 45 ns | 4 | 4 |
+| fw-toggle-ff | aborted at 4.662 ns | unavailable | unavailable |
+| fw-toggle-ff2, relaxed solver | 45 ns | 17 | 17 |
+| fw-300 TT | 300 ns | 10 | 10 |
+
+The TT extension has 48 rises on each net over 20–300 ns, only 280 ns
+of observation. The PH0 period increases from 2.205 to 7.520 ns and
+VCTRL ends at 0.818 V. Both outputs average 132.99 MHz over the last
+100 ns. This cannot meet the 300 ns sustain gate at the intended rate.
+
+The checker reads the requested stop from either form of the transient
+command and requires a complete finite time grid plus zero simulator
+return code. A truncated FF trace fails even if its return code is
+forced to zero. The original short TT run had a JSON serialization
+error after ngspice finished. Its deck matches the extended TT deck
+except for stop time. We verified model hashes against the archived
+v9 startup inputs and remeasured the waveforms. The first-25-ns
+counts use interpolated rising edges at 1.475 V and 1.65 V respectively.
+The check does not depend on the original runner's completion flags or
+its configurable edge-count window.

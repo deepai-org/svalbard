@@ -22,7 +22,7 @@ if ECO:
     import eco_route
     FILES.remove('route/route.log')
     FILES.append('route/eco.sha256')
-    FILES.extend(f for f in eco_route.inputs() if f not in FILES and not f.endswith('.gds'))
+    FILES.extend(f for f in eco_route.inputs(CHIP) if f not in FILES and not f.endswith('.gds'))
 TMP = tempfile.mkdtemp(prefix='signoff_selftest_')
 def make(name):
     r = f'{TMP}/{name}'; os.makedirs(r + '/chip')

@@ -1,12 +1,12 @@
 {
  "chip": "pt_wired",
- "provisional": true,
+ "provisional": false,
  "source": {
   "run": "scratch/integration/v9-wired-six-a",
   "gds_sha256": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a"
  },
- "reason": "v9 wired hand-ECO DEF (c26a9a5c): drt is now the final-DEF OpenROAD check_drc count (10 Metal Spacing); signed v8 under the identical method also gives 10, the same marker set. Old 6 was DRT internal last-iteration count, a different method. No new markers.",
- "date": "2026-12-11T17:32:54",
+ "reason": "final drt baseline, one method: drt::check_drc on the final DEF via eco_route wired branch (paired with the v8 parent: 10 vs 10, 0 added). Replaces provisional ad4d3ed1.",
+ "date": "2026-12-12T08:11:43",
  "counts": {
   "drt": {
    "violations": 10

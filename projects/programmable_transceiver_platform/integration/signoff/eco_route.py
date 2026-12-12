@@ -5,16 +5,20 @@ import json
 import re
 import subprocess
 
-REFERENCE = Path(__file__).with_name('eco') / 'rf-ground-link.sha256'
+REFERENCES = {'rf': Path(__file__).with_name('eco') / 'rf-ground-link.sha256',
+              'wired': Path(__file__).with_name('eco') / 'wired-six-a.sha256'}
+REFERENCE = REFERENCES['rf']
 
 
-def inputs():
-    return [line.split('  ', 1)[1] for line in REFERENCE.read_text().splitlines()]
+def inputs(chip='rf'):
+    return [line.split('  ', 1)[1] for line in REFERENCES[chip].read_text().splitlines()]
 
 
 def check(run, chip):
     root = Path(run)
     manifest = root / 'route/eco.sha256'
+    if chip == 'wired':
+        return check_wired(root, manifest)
     if chip != 'rf' or manifest.read_bytes() != REFERENCE.read_bytes():
         raise ValueError('unreviewed ECO input manifest')
     result = subprocess.run(['sha256sum', '--quiet', '--check', str(REFERENCE.resolve())],
@@ -82,4 +86,36 @@ def check(run, chip):
     return dict(gates=gates, counts={'drt': {'violations': sum(after.values())}},
                 info={'parent_router': original, 'parent_check_drc': sum(before.values()),
                       'final_check_drc': sum(after.values()), 'method': 'drt::check_drc with frozen routes'},
+                src='route/eco.sha256, replayed patch and paired OpenROAD final DEF reports')
+
+
+def check_wired(root, manifest):
+    """v9 wired: signed v8 DEF plus the six hand-drawn SIGW nets. The drt count is the final-DEF
+    drt::check_drc on the edited DEF, compared marker by marker with the same check on the v8 parent."""
+    ref = REFERENCES['wired']
+    if manifest.read_bytes() != ref.read_bytes():
+        raise ValueError('unreviewed ECO input manifest')
+    result = subprocess.run(['sha256sum', '--quiet', '--check', str(ref.resolve())], cwd=root, capture_output=True, text=True)
+    if result.returncode:
+        raise ValueError('ECO input mismatch: ' + result.stdout[:240])
+    obs, parent = root / 'obs', root / 'obs/parent'
+    replay = subprocess.run(['patch', '--batch', '--fuzz=0', '--output=-', 'obs/parent/routed.def'],
+                            cwd=root, input=(obs / 'route.patch').read_bytes(), capture_output=True)
+    if replay.returncode or replay.stdout != (root / 'route/routed.def').read_bytes():
+        raise ValueError('ECO replay differs from routed.def')
+
+    def markers(folder):
+        if (folder / 'exit_code').read_text().strip() != '0':
+            raise ValueError('OpenROAD check failed')
+        return Counter((folder / 'final-def-drc.rpt').read_text().split('violation type: ')[1:])
+
+    before, after = markers(parent), markers(obs)
+    log = (parent / 'route.log').read_text()
+    original = int(re.findall(r'Number of violations = (\d+)', log)[-1])
+    gates = {'parent router completed': 'ROUTE DONE' in log,
+             'no added markers': not (after - before),
+             'report matches': (root / 'route/drt.rpt').read_bytes() == (obs / 'final-def-drc.rpt').read_bytes()}
+    return dict(gates=gates, counts={'drt': {'violations': sum(after.values())}},
+                info={'parent_router': original, 'parent_check_drc': sum(before.values()),
+                      'final_check_drc': sum(after.values()), 'method': 'drt::check_drc on final DEF, paired with v8 parent'},
                 src='route/eco.sha256, replayed patch and paired OpenROAD final DEF reports')

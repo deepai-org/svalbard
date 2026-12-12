@@ -1,0 +1,198 @@
+{
+  "wired": {
+    "raw": "92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a",
+    "lvs_sha256": "47352f882bdae4c7506a3593cfe0c086f4a4ea42aa79a1b9ad072d92a93feca0",
+    "baseline_lvs_sha256": "1050314ff5fc5091700e0e9777993aecbbf89187c44266e5e57f106f9dd7b7af",
+    "signoff_sha256": "ad04b427ee484e4e24cb98feb66ce2e70b7e602497e84669e4fe6332ef37187b",
+    "by_name": {
+      "match": 1174,
+      "internal": 6,
+      "single-pin here (other ends not bound to layout): not checkable": 1,
+      "short+internal": 2
+    },
+    "klayout_compare": false,
+    "klayout_counts": {
+      "circuit_mismatch": 13,
+      "pin_mismatch": 14,
+      "circuit_skipped": 1
+    },
+    "findings": {
+      "RAIL_pll": {
+        "pins": 17,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RAIL_wired_cap": {
+        "pins": 4,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RAIL_wired_tx": {
+        "pins": 16,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "TERM_VCM": {
+        "pins": 4,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VDD": {
+        "pins": 324,
+        "alias": [
+          "digital.?VDD"
+        ],
+        "wiring": [
+          "<via_20>.?unlabelled",
+          "<via_26>.?unlabelled",
+          "<via_8>.?unlabelled"
+        ]
+      },
+      "VREG_CDR": {
+        "pins": 2,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VREG_TX": {
+        "pins": 2,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VSS": {
+        "pins": 564,
+        "alias": [
+          "digital.?VSS",
+          "pad_wire_tx.?DNV0.SUB|DNV1.SUB",
+          "pad_wire_tx.?DPV0.SUB|DPV1.SUB"
+        ],
+        "wiring": [
+          "<5LM_METAL_RAIL$2>.?unlabelled",
+          "<gf180mcu_fd_io__fillnc>.?unlabelled",
+          "<via_20>.?unlabelled",
+          "<via_26>.?unlabelled",
+          "<via_8>.?unlabelled"
+        ]
+      }
+    }
+  },
+  "rf": {
+    "raw": "32951a5cf832edfdd5948c1278b42666441bf89911effe515c1f82887b176e63",
+    "lvs_sha256": "4468abd159e4bd703ef4e88950a9bce1e3dd01b5027945de539eb1f796a37b17",
+    "baseline_lvs_sha256": "a5dc7c224149f45c92242a400fb08ca69353436c2effd0774ea1cb4ecc63cbb9",
+    "signoff_sha256": "2c0a27385983991d1b595579acf0504cc8ed1667e7599b76186266a3f46ab5e6",
+    "by_name": {
+      "match": 1170,
+      "single-pin here (other ends not bound to layout): not checkable": 7,
+      "internal": 9,
+      "short+internal": 2
+    },
+    "klayout_compare": false,
+    "klayout_counts": {
+      "circuit_mismatch": 13,
+      "pin_mismatch": 28,
+      "circuit_skipped": 1
+    },
+    "findings": {
+      "RAIL_lo": {
+        "pins": 3,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RAIL_lod": {
+        "pins": 7,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RAIL_pll": {
+        "pins": 10,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RAIL_rf_tx": {
+        "pins": 7,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RF_TX_N": {
+        "pins": 2,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "RF_TX_P": {
+        "pins": 2,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VDD": {
+        "pins": 291,
+        "alias": [
+          "digital.?VDD"
+        ],
+        "wiring": [
+          "<via_20>.?unlabelled",
+          "<via_26>.?unlabelled",
+          "<via_8>.?unlabelled"
+        ]
+      },
+      "VDD_LO": {
+        "pins": 6,
+        "alias": [],
+        "wiring": [
+          "<via_20>.?unlabelled",
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VREG_CDR": {
+        "pins": 2,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VREG_TX": {
+        "pins": 2,
+        "alias": [],
+        "wiring": [
+          "<via_26>.?unlabelled"
+        ]
+      },
+      "VSS": {
+        "pins": 530,
+        "alias": [
+          "digital.?VSS"
+        ],
+        "wiring": [
+          "<5LM_METAL_RAIL$2>.?unlabelled",
+          "<gf180mcu_fd_io__fillnc>.?unlabelled",
+          "<via_20>.?unlabelled",
+          "<via_26>.?unlabelled",
+          "<via_8>.?unlabelled"
+        ]
+      }
+    }
+  }
+}

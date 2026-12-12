@@ -1,3 +1,24 @@
-# LVS by name 'shorted_to' members that are not real shorts (pt_rf v1-rf17 baseline, same in v0 plan-rf25n); anything else fails lvs_short_gate.py
-digital\.\?VDD                      # macro-internal unlabelled VDD node (the macro's supply stripes have no conn pin, PDS-25; join checked by macro supply OK)
-digital\.\?VSS                      # macro-internal unlabelled VSS node
+# Literal kind, top net and member. See INT-41 and scratch/v10/lvs.
+# PDS-25 digital mesh labels, checked by macro supply and grid checks.
+alias VDD digital.?VDD
+alias VSS digital.?VSS
+# Unlabelled provider ground rail and filler. Internal members only.
+wiring VSS <5LM_METAL_RAIL$2>.?unlabelled
+wiring VSS <gf180mcu_fd_io__fillnc>.?unlabelled
+# Unlabelled via arrays on reviewed nets. Internal members only.
+wiring VDD <via_8>.?unlabelled
+wiring VDD <via_20>.?unlabelled
+wiring VDD <via_26>.?unlabelled
+wiring VSS <via_8>.?unlabelled
+wiring VSS <via_20>.?unlabelled
+wiring VSS <via_26>.?unlabelled
+wiring RAIL_lo <via_26>.?unlabelled
+wiring RAIL_lod <via_26>.?unlabelled
+wiring RAIL_pll <via_26>.?unlabelled
+wiring RAIL_rf_tx <via_26>.?unlabelled
+wiring RF_TX_N <via_26>.?unlabelled
+wiring RF_TX_P <via_26>.?unlabelled
+wiring VDD_LO <via_20>.?unlabelled
+wiring VDD_LO <via_26>.?unlabelled
+wiring VREG_CDR <via_26>.?unlabelled
+wiring VREG_TX <via_26>.?unlabelled

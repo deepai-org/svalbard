@@ -1,4 +1,23 @@
-# LVS by name 'shorted_to' members that are not real shorts (pt_wired v0 / v1w-8 baseline); anything else fails lvs_short_gate.py
-digital\.\?VDD                      # macro-internal unlabelled VDD node (the macro's own supply mesh)
-digital\.\?VSS                      # macro-internal unlabelled VSS node
-pad_wire_tx\.\?D[NP]V[01]\.SUB(\|D[NP]V[01]\.SUB)?   # pad_txpad device substrate terminals on VSS
+# Literal kind, top net and member. See INT-41 and scratch/v10/lvs.
+# PDS-25 digital mesh labels, checked by macro supply and grid checks.
+alias VDD digital.?VDD
+alias VSS digital.?VSS
+# Pad device substrate pairs on ground, as in signoff/lvs/top_lvs_bb.py.
+alias VSS pad_wire_tx.?DNV0.SUB|DNV1.SUB
+alias VSS pad_wire_tx.?DPV0.SUB|DPV1.SUB
+# Unlabelled provider ground rail and filler. Internal members only.
+wiring VSS <5LM_METAL_RAIL$2>.?unlabelled
+wiring VSS <gf180mcu_fd_io__fillnc>.?unlabelled
+# Unlabelled via arrays on reviewed nets. Internal members only.
+wiring VDD <via_8>.?unlabelled
+wiring VDD <via_20>.?unlabelled
+wiring VDD <via_26>.?unlabelled
+wiring VSS <via_8>.?unlabelled
+wiring VSS <via_20>.?unlabelled
+wiring VSS <via_26>.?unlabelled
+wiring RAIL_pll <via_26>.?unlabelled
+wiring RAIL_wired_cap <via_26>.?unlabelled
+wiring RAIL_wired_tx <via_26>.?unlabelled
+wiring TERM_VCM <via_26>.?unlabelled
+wiring VREG_CDR <via_26>.?unlabelled
+wiring VREG_TX <via_26>.?unlabelled

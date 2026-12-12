@@ -19,3 +19,7 @@ The connected decks include the R+C slicer, eight SLS routes with 16 substrate d
 ## Recorded capacitive-slicer result
 
 The paired and alternating sweeps bracketed all four negative endpoints between −300 and −260 mV and the positive endpoints between +260 and +300 mV. In the paired A=127, B=128 test the last two clock samples gave opposite decisions at 38–39 of 101 input levels per edge sampler. The 0.25 mV stimulus spacing is finer than this unsettled region. No midscale resolution or full-code monotonicity claim follows from these endpoint results.
+
+## R+C trim screen
+
+Run the trim generator with codes `0 255`. This test uses the same opposite-phase pairing with the R+C slicer extraction. E0 and E2 use n5, E1 and E3 use n7. The other trim fields are zero. Both marker levels at ±250 mV produced the expected settled states with both DAC polarities reversed. The negative endpoint lies between −300 and −275 mV at n5 and between −275 and −250 mV at n7. At −260 mV the n7 outputs did not remain at a valid logic level throughout the observation window. The positive endpoint lies between +300 and +400 mV in both cases. This screen covers the tested endpoints only.

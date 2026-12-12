@@ -98,7 +98,7 @@ def run(mode,source):
     result={}
     for code in ((0,255) if mode=='trim' else (0,255,127,128)):
         deck,meta=variant.deck(gen,route,code,.45)
-        if mode in ('paired','trim'):
+        if mode in ('paired','trim','n5'):
             for k in range(2):
                 assert {meta['select'][f'e{k}'],meta['select'][f'e{k+2}']}=={1,2}
         if source:
@@ -113,7 +113,7 @@ def run(mode,source):
         inputs=record['inputs']
         assert inputs['bench.py']==bench.sha(script) and inputs['bench.cir']==sha(deck.encode())
         assert inputs['top_max.spef']==sha(spef)
-        for key in ('slicer.gds','vthdac.gds','vthdac.ext.spice','slicer.rc.spice' if mode in ('trim','rc') else 'slicer.ext.spice'):
+        for key in ('slicer.gds','vthdac.gds','vthdac.ext.spice','slicer.rc.spice' if mode in ('trim','rc','n5') else 'slicer.ext.spice'):
             assert inputs[key]==bench.sha(gen/key)
         raw=gzip.decompress((target/f'{code}.txt.gz').read_bytes())
         result[str(code)]=dict(trace_sha256=sha(raw),**score(raw,meta))
@@ -127,6 +127,13 @@ def run(mode,source):
         if mode!='trim':
             l,r=[result[c]['trip_bracket_mV'][name] for c in codes[1:3]]
             summary[name]['step_mV']=[r[0]-l[1],r[1]-l[0]]
+    if mode=='trim':
+        for k in range(4):
+            name=f'e{k}'
+            assert meta['trims'][name]==dict(n0=1,n1=k%2,n2=1)
+            row=summary[name]
+            assert row['negative_mV']==([-275,-250] if k%2 else [-300,-275])
+            assert row['positive_mV']==[300,400]
     report=dict(bounds=summary,cases=result)
     path=target/'summary.json'
     if source:
@@ -139,5 +146,5 @@ if __name__=='__main__':
         run(sys.argv[2],Path(sys.argv[3]))
     else:
         assert len(sys.argv)==1
-        for mode in ('alternating','paired'):
+        for mode in ('alternating','paired','trim'):
             run(mode,None)

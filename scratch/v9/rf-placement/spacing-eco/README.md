@@ -1,0 +1,9 @@
+# RF route spacing ECO
+
+The full unfilled deck rejected the ground-link layout d1209c1b with 585 findings. Overlapping 2×2 via arrays on shared branches produced incorrect cut sizes and spacing. Clock and reference trunks also crowded adjacent wires. Some hook ends approached diagonal turns.
+
+Run `python3 repair.py /path/to/rf813-ground-link NEW_DIR` to regenerate the corrected DEF 7de6a920. The input SHA is pinned. owners.txt records the DEF line references and marker locations for hook extension edits. No router was rerun. The script joins common clock trunks, removes a redundant reference via and uses 0.64 µm reference wires on M3 and M4. It shifts selected transitions, repositions rails and shortens hook extensions. Reference resistance increases from 330.44 to 394.76 Ω, below v8 at 469.71 Ω.
+
+The ECO changes 29 fixed nets including extension-only changes. The other routed nets retain their original tokens. frozen-delta.json compares the original design to the edited DEF. That checker sees ten changed nets because it measures centerlines, widths and vias. changes.json includes every edited net. The separate edited-fixed.def is the projected ECO specification for the 813 fixed nets. routed-frozen.json compares that specification with the resulting DEF. This comparison checks consistency after the hand edit and does not claim the original routes were untouched.
+
+The trial wiring and full 32951a5c stream match on nine metal and cut layers. All routing XOR geometry lies inside the local check area. Metal1 and Via1 are unchanged. context.py expands the routing XOR by 5 µm and includes underlying shapes from placed.gds. checkctx.py keeps markers within the inner area, excluding the 3.5 µm clipping boundary. All 585 original report boxes intersect that area. The local parent replay returned different counts due to flattening and clipping. The revised local deck had zero interior markers. Full-chip checks remain required.

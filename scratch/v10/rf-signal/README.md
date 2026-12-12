@@ -112,3 +112,12 @@ is a sine, the Q LO lags I by 90°, so upper-sideband Q leads I by 90°
 after real multiplication. The switch check samples each period at
 8 ps spacing and measures gate voltage relative to the lower terminal.
 It cannot certify leakage. No DC result qualifies a transient or R5.
+
+The passive and ideal DC controls also settled within 1.61217–1.61220 V.
+The separate positive direct injection run recovered the 5 MHz peak in
+both banks combined for each channel (224.95 and 224.62 codes peak,
+Q minus I −89.994°). This uses 24 retained samples per channel over three
+cycles at 40 MS/s, with a 0.400 V peak differential stimulus per channel.
+Replay the single result with
+`python3 -B -c "import capture; capture.read(capture.here/'evidence/plus')"`.
+This single run does not test reversal, mute, RF mixing or clock startup.

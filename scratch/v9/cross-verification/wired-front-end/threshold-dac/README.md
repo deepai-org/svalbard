@@ -41,3 +41,9 @@ At codes 127 and 128 every edge sampler had four or five input levels where succ
 ## Untrimmed offset
 
 The earlier −24 to +16 mV sweep found no stable low at midscale. With the same unloaded R+C slicer, alternating selectors and complementary codes 127/128, the expanded sweep covers −120 to −20 mV in 2 mV increments at 0.45 V common mode. The 336 ns decks save only the measured voltages to limit ngspice memory use. Both data and edge transitions are negative. Across both codes, the data brackets span −42 to −30 mV and the edge brackets span −76 to −56 mV. The inferred step intervals are −10 to +14 mV for E0–E2 and −6 to +16 mV for E3. These intervals include zero and exceed the 4 mV limit at the upper bound. They establish neither monotonicity nor a step violation.
+
+## Loaded untrimmed control
+
+Run `python3 score_capture.py`. The two tests add the maximum-corner sampler output paths and the extracted W7-GEAR capture block. They hold each input for 20 ns. RCS is high and PSEL selects phase 1. The scorer compares the slicer and capture input pins at seven late clock crossings per plateau, using 0.7 V and 2.6 V logic thresholds. The 672 paired decisions agree across eight channels and twelve plateaus. Agreement at the pins does not prove word transfer. The traces contain only two and three WSTB rises respectively.
+
+At DAC codes A/B = 0/255, E0 and E1 were high by −250 mV. E2 and E3 were low at zero and high by +250 mV. At 64/191 and +90 mV, E2 alternated 1010101 while E3 stayed high on all seven samples. Both use the B threshold. The alternation is already present at the slicer output. These short ideal-clock tests do not establish the cause, residual offset or step size.

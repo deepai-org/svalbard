@@ -2,8 +2,17 @@
 
 ## SPI interlock
 
-Run `python3 -B spi.py > /tmp/v10-spi.json` with Icarus and compare the JSON
-to spi-replay.json. The test uses the real pt_digital_macro, generated analog
+Use Icarus and run `python3 -B spi.py --board > /tmp/v10-board.json`.
+Compare the output with spi-board.json. This variant uses 1 MHz SPI as
+specified in bring-up.md §2. RF uses a 50 MHz startup reference and wired
+uses 25 MHz. The distinct 110 µs and 220 µs waits each deliver 5,500 cycles.
+TX actually turns on 244 µs (RF) or 354 µs (wired) after bypass falls,
+including SPI overhead. Both chips measure **100,500 ns low** between ring
+commands. Keep the reference running through regulator readiness.
+The exact interval depends on the command sequence and SPI implementation.
+
+`python3 -B spi.py` reproduces spi-replay.json, an accelerated 10 MHz test
+outside the board SPI limits. Only this diagnostic uses the timing below. The test uses the real pt_digital_macro, generated analog
 stubs, the SPI helper and register map. It gates a 50 MHz reference on the
 receiver enable and models a free-running 40 MHz H2D clock. The power-on
 reset edge and supply flags are simulated. Silicon must still follow
@@ -61,3 +70,40 @@ artificial VCTRL precharge. TT has no PH0 rises from 25 to 65 ns. SS has
 13 and one prescaler rise. Neither establishes lock or a cold start.
 The initial FF solve was interrupted after advancing only 0.09 ns in
 over two minutes. It provides no circuit verdict.
+
+
+## Short pulse and rail-load controls
+
+The 10 ns RF pulse (rf-brief) produces 14 PH0 rises and one HF rise
+during 25–65 ns. The final PH0 period reaches 4.64 ns against the 1.5625 ns
+target. A short burst does not demonstrate sustained operation.
+
+Run `python3 -B rail.py /tmp/r3-tt tt`, `bash run.sh /tmp/r3-tt` and
+`python3 -B rail_check.py /tmp/r3-tt` to regenerate and archive the TT case.
+Repeat for ss and ff. Use `python3 -B rail_check.py` to verify all saved
+waveforms against regenerated netlists. These R3 screens use accelerated
+SPI events and the prior regulator bench's 10 µs supply ramp. The ramp
+exceeds B52's 0.3 V/µs limit. The TX and RX currents are modeled steps
+of 7 mA above a 50 µA floor, rising in 1 µs and 100 ns respectively.
+The recorded minima are sampled values. Neither current is measured
+from a running ring.
+
+`python3 -B routes.py` reconstructs 18 signal routes. The deck retains
+mutual capacitance between included routes and grounds external couplings.
+It verifies summed capacitances against the v9 maximum SPEF. The
+cold.py deck connects R3 directly. playback.py substitutes saved R3
+outputs. Both use the published root and bank3 schematics with a nominal
+10 µA source, an estimated 100 Ω logic driver, and start the H2D stimulus
+100 ns before enable. The simulation omits TX clock activity, models
+the TX load separately, and leaves converter clock selection off during
+the first enable as in the SPI trace. Treat these as diagnostic controls.
+
+## Host training regression
+
+From the project directory run `python3 -B tools/bringup/sim_rtl.py rf`
+and repeat with `wired`. Then repeat both with `--negative-pll-bias`.
+The corrected host setup enabled the bias trunk before TX and trained
+at all 16 simulated delay taps on each chip. Forcing the trunk off
+prevented training at every tap on both. See evidence/host. This
+test gates the stub clock on digital pins. It does not simulate a
+transistor-level oscillator.

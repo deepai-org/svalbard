@@ -1,0 +1,21 @@
+1 RESET_STATUS 0x0003 (b0 POR=1, b1 rst=1, b2 strap=0)
+1 RESET_N-only check ok (RESET_STATUS 0x0002)
+2 ID/ABI/hash ok, chip id 1, islands 0, fault 0, cfg_err 0
+3 aosc 47.66 MHz via freq_count_a (ref 50 MHz)
+4 bias on (256-SCLK interlock clocked); ATB1 walk:
+  ATB1 55 = 1.2092 V  [VBG (untrimmed) 1.170..1.250 V (bring-up.md T7: untrimmed 1.204-1.220 V expected, limit 1.17-1.25 (trimmed: VBG_TRIMMED, T8))] ok
+  ATB1  1 = 0.9165 V  [ROOT_REF 0.800..1.050 V (core_support README 0.92 V nominal; +-13 % for Vt spread)] ok
+  ATB1  2 = 0.9962 V  [VREF0 0.985..1.015 V (pt_bias_vref = 5/6 VBG (1.010 at VBG 1.212))] ok
+  ATB1  3 = 1.6405 V  [VCM master 1.633..1.666 V (pt_bias_vref VDD/2 divider)] ok
+  ATB1  5 = 3.2940 V  [core VDD 3.270..3.310 V (die VDD = board setpoint minus IR (117 mV budget, quiescent < 30 mV))] ok
+  ATB1 13 = 0.0000 V  [local VSS -0.010..0.010 V (register-map: < 10 mV)] ok
+5 island debug on, ISLAND_STATUS 0x2020, switch_pg 0x200 (record the supply-current step)
+  ATB1 12 = 3.2940 V  [debug rail 3.250..3.310 V (as above)] ok
+5 island pll on, ISLAND_STATUS 0x2424, switch_pg 0x280 (record the supply-current step)
+  ATB1  9 = 3.2940 V  [pll rail 3.250..3.310 V (island on: VDD minus switch drop (isw ~15 mV); off: < 0.3 V)] ok
+5 island rf on, ISLAND_STATUS 0x2626, switch_pg 0x28F (record the supply-current step)
+  ATB1  8 = 3.2940 V  [rf_rx rail 3.250..3.310 V (as above (isw_rf 16.5 mV at 55 mA))] ok
+5 island conv on, ISLAND_STATUS 0x3636, switch_pg 0x38F (record the supply-current step)
+  ATB1 11 = 3.2940 V  [conv rail 3.250..3.310 V (as above)] ok
+6 ring_osc 210.5 MHz (S 1.000), dig_ring 76.9 MHz (S_dig 0.757) -> slow die, supply setpoint 3.50 V (DIG-09: REF_IN <= 75 MHz, host rate >= div2)
+PASS (PLL bias negative control): 7 no capture delay sees the training prefix (................)

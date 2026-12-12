@@ -12,9 +12,12 @@ F_REF = 50e6                     # tb_top_modes ref_clk (#10 half period)
 
 LOOP = r'''
  // host word clock (156.25 MHz) exists only when the software programmed the TX-ring host_follow path (D-HF):
- // H2D_CLK -> ring reference (PS_H2D), TX ring enabled, host prescaler /4, host select HS_INT
- always @* hw_en = analog.p_clockmux__PS_H2D & analog.p_pll_tx__EN & analog.p_prescale__EN & analog.p_prescale__D4 & analog.p_clockmux__HS_INT;
+ // H2D_CLK -> ring reference (PS_H2D), PLL trunk and TX bank enabled, host prescaler /4, host select HS_INT
+ wire pll_bias = analog.p_core_bias__ON_pll & analog.p_core_bias__C_core_refchain_dist_en_pll
+                 & analog.p_core_bias__EN_pll_ring_tx;
+ always @* hw_en = pll_bias & analog.p_clockmux__PS_H2D & analog.p_pll_tx__EN & analog.p_prescale__EN & analog.p_prescale__D4 & analog.p_clockmux__HS_INT;
  // FPGA model: H2D is the D2H stream looped back; the forwarded clock is delayed by the trained capture delay
+ initial if ($test$plusargs("pll_trunk_off")) force analog.p_core_bias__C_core_refchain_dist_en_pll = 1'b0;
  initial if ($test$plusargs("pg_dead")) force s_pg_lo = 1'b0;   // negative control: dead lo switch on pt_rf
  real cap_dly = 0.0; reg dclk_d = 0; always @(dut.d2h_clk_pin) dclk_d <= #(cap_dly) dut.d2h_clk_pin;
  wire h2d_lb = dclk_d; wire [9:0] h2d_pin_lb = dut.d2h_pin;
@@ -125,6 +128,7 @@ def main():
     ap.add_argument('--trace', action='store_true')
     ap.add_argument('--negative', action='store_true', help='build the other chip: the identity step must stop the sequence')
     ap.add_argument('--negative-host', action='store_true', help='host prescaler /8 instead of /4: no 156.25 MHz word clock, training must fail')
+    ap.add_argument('--negative-pll-bias', action='store_true', help='hold the PLL distribution pin low and require host training to fail')
     ap.add_argument('--negative-pg', action='store_true', help='pt_rf: lo switch power-good held low: step 5 must stop')
     ap.add_argument('--negative-atb', action='store_true', help='also sense a code with no leaf on this chip: must fail')
     a = ap.parse_args()
@@ -136,14 +140,24 @@ def main():
         sequence.HOST_PRESCALE = 3; a.negative = True
     with tempfile.TemporaryDirectory() as w:
         other = {'rf': 'wired', 'wired': 'rf'}[a.chip]
-        sim = Sim(build(other if a.negative and not (a.negative_host or a.negative_pg) else a.chip, Path(w)), a.ring_mhz, a.trace, ['+pg_dead'] if a.negative_pg else [])
+        extra = ['+pll_trunk_off'] if a.negative_pll_bias else []
+        if a.negative_pg:
+            extra.append('+pg_dead')
+        sim = Sim(build(other if a.negative and not (a.negative_host or a.negative_pg) else a.chip, Path(w)), a.ring_mhz, a.trace, extra)
         meter = atb.AtbSim(sim, a.chip); sim.atb_read = meter.read
         try:
             out = sequence.run(sim, sim, a.chip, F_REF)
             out['host_link'] = sequence.host_link(sim, sim, a.chip)
+            if a.negative_pll_bias:
+                sys.exit('FAIL: host trained without PLL bias')
             sequence.h2d_health(sim, a.chip)
             sequence.mode(sim, sim, a.chip)
         except RuntimeError as e:
+            if a.negative_pll_bias:
+                if not str(e).startswith('7 no capture delay sees the training prefix'):
+                    raise
+                print(f'PASS (PLL bias negative control): {e}')
+                return
             print(f'{"PASS (negative control)" if a.negative else "FAIL"}: {e}')
             sys.exit(0 if a.negative else 1)
         finally:

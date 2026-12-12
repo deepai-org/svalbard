@@ -196,6 +196,10 @@ def host_link(spi, fpga, chip, log=print, rate=2):
         raise RuntimeError(f'7 DIG-09 slow-die guard: host_link rate code {rate} (div{(1,2,4)[rate]}) exceeds limit div{(1,2,4)[lims["host_rate_min_code"]]}')
     r = Regs(spi, chip)
     r.shadow = getattr(fpga, 'shadow', r.shadow)
+    # The TX bank enable alone leaves the root mirror off (integration/core_bias.py).
+    # Preserve the bandgap and other trunk selections in the shared board shadow.
+    r.set(**{'core.refchain.dist_en_pll': 1})
+    r.commit()
     r.set(**{'clockmux.config.ring_ref': 3, 'ring_l.config.modulus': 2, 'ring_l.config.enable': 1,
              'clockmux.config.host_prescale': HOST_PRESCALE, 'debug.clk_select.host_clk': 1})
     r.commit()

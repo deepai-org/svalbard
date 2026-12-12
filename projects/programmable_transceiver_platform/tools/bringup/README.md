@@ -17,13 +17,16 @@ board (`reset(low)`, `wait_us(t)`, optional `clk_obs_hz()`), driven by the gener
 - `sim_rtl.py`: RTL back-end. Builds a bench from the instantiation in `integration/chips/sim/tb_top_modes.sv` (real
   `pt_digital_macro` with `PT_CHIP`, generated stub analog top), drives SPI from Python through vvp stdin. The
   FPGA model loops D2H back into H2D and captures D2H on the forwarded clock after the trained delay. The host word
-  clock runs only if the software programmed the clock path the RTL decodes (PS_H2D, TX ring EN, prescaler /4, HS_INT).
+  clock runs only if the software programmed the clock path the RTL decodes (PS_H2D, PLL island and bias distribution, TX bank and ring EN, prescaler /4, HS_INT).
+  The host sequence enables `core.refchain.dist_en_pll` before requesting the ring. Check the PLL trunk at ATB 29
+  on the bench. The simulated clock only verifies the digital enables.
 
 ```
 python3 tools/bringup/sim_rtl.py rf                      # PASS, 210.5 MHz ring -> 3.30 V
 python3 tools/bringup/sim_rtl.py rf --ring-mhz 173.8     # ss ring -> 3.50 V
 python3 tools/bringup/sim_rtl.py wired --negative        # builds pt_rf: chip-id check must stop it
 python3 tools/bringup/sim_rtl.py rf --negative-host      # host prescaler /8: training must fail
+python3 tools/bringup/sim_rtl.py rf --negative-pll-bias  # PLL trunk forced off, training must fail
 python3 tools/bringup/sim_rtl.py rf --negative-atb       # a code with no leaf on pt_rf: rejected by the regfile
 python3 tools/bringup/sim_rtl.py rf --negative-pg        # lo switch power-good held low: island step must stop
 ```

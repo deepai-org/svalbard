@@ -18,12 +18,17 @@ pins=dict(ns='$time',bypass_low='byp_time',trunk_on='trunk_time',tx_on='tx_time'
 sim.LOOP=sim.LOOP.replace('wire h2d_lb = dclk_d;', 'reg h2d_lb = 0; always #12.5 h2d_lb = ~h2d_lb;').replace(
 ' integer qn = 0;', ' integer byp_time=0,trunk_time=0,tx_time=0,hf_time=0;\n always @(negedge analog.p_pll_vreg2__BYP_CDR) byp_time=$time;\n always @(posedge analog.p_core_bias__C_core_refchain_dist_en_pll) trunk_time=$time;\n always @(posedge analog.p_pll_tx__EN) tx_time=$time;\n always @(posedge analog.p_prescale_hf__EN) hf_time=$time;\n integer en_up=0,en_down=0,last_up=0,last_down=0,low_ns=0;\n always @(posedge analog.p_pll_cdr__EN) begin en_up=en_up+1; last_up=$time; low_ns=last_up-last_down; end\n always @(negedge analog.p_pll_cdr__EN) begin en_down=en_down+1; last_down=$time; end\n integer ref_count = 0; always @(posedge ref_clk) ref_count = ref_count + 1;\n integer qn = 0;').replace(
 '    default: $finish;', '    "S": $display("R 0 '+ ' '.join(['%0d']*len(pins))+'", '+', '.join(pins.values())+');\n    default: $finish;')
+board='--board' in sys.argv
+if board:
+    assert sim.LOOP.count('#50;')==5
+    sim.LOOP=sim.LOOP.replace('#50;', '#500;')
 def build(chip,d):
     v=sim.build(chip,d)
     tb=d/'tb_bringup.sv'
     text=tb.read_text()
     assert text.count('always #10 ref_clk = ~ref_clk;')==1
-    tb.write_text(text.replace('always #10 ref_clk = ~ref_clk;', "always #10 ref_clk = analog.p_rx_ref_in__EN ? ~ref_clk : 1'b0;"))
+    half=20 if board and chip=="wired" else 10
+    tb.write_text(text.replace('always #10 ref_clk = ~ref_clk;', f"always #{half} ref_clk = analog.p_rx_ref_in__EN ? ~ref_clk : 1'b0;"))
     g=sim.TOP/chip/'generated'
     args=['iverilog','-g2012','-I',str(root/'rtl'),'-I',str(g),'-s','tb_bringup','-o',str(v),str(tb),str(g/'pt_analog_top_stub.sv')]+sorted(str(p) for p in (root/'rtl').glob('*.sv'))
     proc=subprocess.run(args,capture_output=True,text=True)
@@ -70,7 +75,7 @@ def run(chip,v,early,trunk=True):
         if early:setfields(**{'rfpll.config.lo_mode':3})
         setfields(**{'pllvreg.config.tx_bypass':0,'pllvreg.config.rx_bypass':0})
         start=sample('regulate',ready=0)
-        b.wait_us(110)
+        b.wait_us(220 if board and chip=="wired" else 110)
         end=sample('wait',ready=int(not early))
         assert end['cycles']-start['cycles']==(0 if early else 5500)
         setfields(**{'clockmux.config.ring_ref':3,'ring_l.config.enable':1})
@@ -92,7 +97,7 @@ def run(chip,v,early,trunk=True):
             setfields(**{'debug.clk_select.conv_sample':5})
             sample('convert',hf=1,hf_en=1,cs=8,ring=int(not early))
         if not early:
-            assert last['off_ns']==10050 and last['tx_on']-last['bypass_low']>=110000
+            assert last['off_ns']==(100500 if board else 10050) and last['tx_on']-last['bypass_low']>=110000
             assert bool(last['trunk_on'])==trunk
         return result
     finally:b.close()

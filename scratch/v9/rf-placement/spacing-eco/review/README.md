@@ -105,3 +105,10 @@ and release probes, layout netlist and provider bindings. The checks cover
 367 supply groups, 166 provider pins and seven diode taps. Each replay
 also rejects six faults. Three routed hooks outside the fixed set use
 the raw layout netlist in this audit.
+
+Run `python3 check_hooks.py` to check the three remaining hooks on the
+filled release GDS. The probe coordinates come from the DEF placements
+and LEF pin rectangles. Both endpoints of HK50 and HK54 join VDD and
+both endpoints of HK249 join VSS. The reference hooks HK51 and HK248
+match the full extraction. Three deliberate pin swaps are detected.
+This brings direct release coverage to all 370 supply groups.

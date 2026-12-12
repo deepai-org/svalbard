@@ -62,3 +62,10 @@ on streamed metal gives 7.3321 Ω for RF_TX_N, 3.6111 Ω for RF_TX_P,
 15.0548 Ω for VREG_CDR and 6.6511 Ω for VREG_TX. Each matches its v8
 mesh result. These values use a different resistance model from the
 DEF path comparison in strict.json.
+
+The independent XML recount found zero raw antenna markers and matched
+the three density counts above. The reader rejected the earlier layout's
+585 main-deck findings under a zero-marker criterion. Pairing the current
+antenna database with the filled preview hash also failed as expected.
+The release runner passed both smoke tests and reproduced all five K9
+reports exactly. The main deck and shuttle precheck remain separate gates.

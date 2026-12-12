@@ -223,4 +223,19 @@ for name, values in straps.items():
     assert path['reached'] and path['via4_in_component'] == path['placement_via4'] == mesh['via4_count']
     assert mesh['max_pitch_um'] == 0.5 and abs(mesh['residual_A']) < 1e-10
     assert values['passed'] and 0 < mesh['resistance_ohm'] == values['candidate_ohm'] <= values['v8_ohm']
+
+from read_drc import check as recount
+for tag, stream, deck, count in (
+        ('chip_density',raw,'density',1270),
+        ('chip_antenna',raw,'antenna',0),
+        ('final_filled_density',filled,'density',0),
+        ('chip_filled_density_negctl','2aa83d59ed4c2caa839d7939ed41d3723066dc3493e3e9141d63dd2e8e78eab1','density',3)):
+    assert recount(here/'drc'/tag,stream,deck,count) == read(f'drc/{tag}/recount.json')
+runner = read('layout-smoke/release-runner.json')
+assert runner['gds_sha256'] == raw and runner['pass'] and runner['selftest']
+assert runner['test']['coverage'] == coverage and runner['netlist_sha256'] == smoke['netlist_sha256']
+for name, digest in manifest(here/'killers/k9-release/results.sha256').items():
+    assert hashlib.sha256((here/name).read_bytes()).hexdigest() == digest
+for seed in ('none','flip_output_oe','swap_diff_pn','bad_por_bypass_pull','island_en_tied_vdd'):
+    assert read('killers/k9-release/'+seed+'.json') == read('killers/binding/k9-'+seed+'.json')
 print("Selected RF checks passed", raw)

@@ -51,14 +51,14 @@ def main():
             assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
     sys.path.insert(0,str(SIGNAL))
     import front_compare
-    ideal=front_compare.matched(SIGNAL/'evidence','ideal','plus','settled','0')
-    assert ideal['peak_bin']==[3,3]
-    assert abs(ideal['mixer']['q_minus_i_deg']-91.27)<.01
-    assert all(x['periods']==1440 and not x['misses'] for x in ideal['switches'].values())
-    buffered=front_compare.matched(SIGNAL/'evidence','cml','plus','settled','0')
-    assert buffered['peak_bin']==[3,3]
-    assert abs(buffered['mixer']['q_minus_i_deg']-87.70)<.01
-    assert all(x['periods']==x['misses']==1440 for x in buffered['switches'].values())
+    for lo,case,angle in [('ideal','plus',91.27),('cml','plus',87.70),('cml','minus',-92.56)]:
+        result=front_compare.matched(SIGNAL/'evidence',lo,case,'settled','0')
+        assert result['peak_bin']==[3,3]
+        assert abs(result['mixer']['q_minus_i_deg']-angle)<.01
+        misses=1440 if lo=='cml' else 0
+        assert len(result['switches'])==8
+        assert all(x['periods']==1440 and x['misses']==misses for x in result['switches'].values())
+        print(lo,case,'settled mixer replayed')
     if args.rtl:
         for name,flags in [('spi-replay',[]),('spi-board',['--board']),
                            ('recovery',['--board','--recover']),

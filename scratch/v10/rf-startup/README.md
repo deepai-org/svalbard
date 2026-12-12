@@ -107,3 +107,32 @@ at all 16 simulated delay taps on each chip. Forcing the trunk off
 prevented training at every tap on both. See evidence/host. This
 test gates the stub clock on digital pins. It does not simulate a
 transistor-level oscillator.
+
+## Board-rate regulator and ring diagnostics
+
+`python3 -B board.py DIR tt rail` generates the 1 MHz SPI load-step
+variant. Run it with `bash run.sh DIR`, using a new directory named
+board-rail-tt. Then run `python3 -B rail_check.py DIR`. Use the same
+suffix convention for ss and ff. The 12 µs ramp reaches 3.5 V at
+0.292 V/µs or less. The 100.5 µs pause is measured by the RTL replay.
+
+Use `python3 -B board.py DIR tt ramp` for the corresponding PWL rail
+playback or replace ramp with loaded for the directly connected
+regulator. The first 320 ns after ring enable are observed. H2D starts
+100 ns before enable in this model. The digital readiness timer is
+represented by the recorded SPI command times. No cold-start model
+here demonstrates a full restart. Running the loaded case still uses
+a TX current model. The optional step-limit source is isolated from
+the circuit. Its 12 ps slope and plateaus yielded 3.53 ps maximum
+step in a separate breakpoint test. The checker independently tests
+the realized time grid on every waveform.
+
+Use `python3 -B clock_check.py --archive DIR` to retain the raw trace
+and remeasure it. A nonzero exit after archiving denotes a failed
+screen. Run the checker without options for synthetic tests. It checks
+300 ns of continuous edges and uses ±1% over the final 100 ns as an
+initial frequency screen at PH0 (640 MHz), reference, feedback and HF
+(40 MHz). It checks division by counting PH0 cycles between consecutive
+output edges. The analog LOCK bit alone is unreliable according to
+analog/timing/README.md. Even a passing screen needs settled operation,
+a restart, and all release gates before any qualification.

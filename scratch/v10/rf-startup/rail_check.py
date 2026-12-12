@@ -4,11 +4,12 @@ import io, gzip, hashlib, json, subprocess, sys, tempfile
 import numpy as np
 here=Path(__file__).resolve().parent
 
-def check(corner,src=None):
-    dst=here/'evidence'/('r3-'+corner)
+def check(corner,src=None,board=False):
+    dst=here/'evidence'/(('board-rail-' if board else 'r3-')+corner)
     with tempfile.TemporaryDirectory() as tmp:
         ref=Path(tmp)/'model'
-        subprocess.run([sys.executable,str(here/'rail.py'),str(ref),corner],check=True)
+        args=[str(here/'board.py'),str(ref),corner,'rail'] if board else [str(here/'rail.py'),str(ref),corner]
+        subprocess.run([sys.executable,'-B',*args],check=True)
         if src:
             assert (src/'sim.exit').read_text().strip()=='0'
             assert 'No. of Data Rows' in (src/'tb.cir.log').read_text()
@@ -27,11 +28,14 @@ def check(corner,src=None):
     t=t*1e9
     assert t[0]<1 and abs(t[-1]-e['restart']-25000)<.01 and min(np.diff(t))>0
     assert vin[0]<.01 and vin[-1]>3.2 and max(byp)>3 and byp[-1]<.01
+    if board:
+        assert e['restart']-e['off']==100500
+        assert np.max(np.diff(vin)/np.diff(t))*1000<=.30001
     for v,expected in [(txen,[e['tx']+500]),(rxen,[e[k]+50 for k in ('start','off','restart')]),(byp,[e['bypass']+5])]:
         threshold=vin[-1]/2 if v is byp else .5
         idx=np.where(np.diff((v>threshold).astype(int))!=0)[0]
         crosses=t[idx]+(threshold-v[idx])*np.diff(t)[idx]/np.diff(v)[idx]
-        assert np.allclose(crosses[crosses>11000],expected,rtol=0,atol=.1)
+        assert np.allclose(crosses[crosses>14000],expected,rtol=0,atol=.1)
     report=dict(sha256=hashlib.sha256(data).hexdigest(),rows=len(t),corner=corner)
     for key in ('tx','start','off','restart'):
         when=e[key]
@@ -51,8 +55,8 @@ def check(corner,src=None):
     print(corner,report['restart']['rx'])
 
 if __name__=='__main__':
-    if len(sys.argv)==2:
+    if len(sys.argv)==2 and sys.argv[1]!='--board':
         src=Path(sys.argv[1])
-        check(src.name.split('-')[-1],src)
+        check(src.name.split('-')[-1],src,src.name.startswith('board-rail-'))
     else:
-        for c in ['tt','ss','ff']:check(c)
+        for c in ['tt','ss','ff']:check(c,board='--board' in sys.argv)

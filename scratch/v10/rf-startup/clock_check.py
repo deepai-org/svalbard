@@ -67,7 +67,9 @@ def evaluate(folder,archive=False):
     script='playback.py' if info.get('feedback') is False else 'cold.py'
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'regen'
-        subprocess.run([sys.executable,'-B',str(here/script),str(path),info['corner']],check=True)
+        args=[str(here/script),str(path),info['corner']]
+        if 'board_case' in info:args=[str(here/'board.py'),str(path),info['corner'],info['board_case']]
+        subprocess.run([sys.executable,'-B',*args],check=True)
         for f in path.iterdir():
             if archive or f.name in ('inputs.json','tb.cir'):
                 assert f.read_bytes()==(folder/f.name).read_bytes(),f

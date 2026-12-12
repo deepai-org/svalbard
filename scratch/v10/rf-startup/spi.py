@@ -15,6 +15,17 @@ pins=dict(ns='$time',bypass_low='byp_time',trunk_on='trunk_time',tx_on='tx_time'
           rises='en_up',falls='en_down',last='last_up',off_ns='low_ns',
           band='analog.p_pll_cdr__BAND',kp='dut.c_pll_cdr_kp',
           mod='{dut.c_pll_cdr_n4,dut.c_pll_cdr_n8,dut.c_pll_cdr_n5,dut.c_pll_cdr_n10}')
+receiver='--receiver' in sys.argv
+lo_mode=1 if '--passive' in sys.argv else 3
+assert receiver or lo_mode==3
+if receiver:
+    assert '--board' in sys.argv
+    pins.update({name:'dut.c_'+name for name in '''
+        lo_ext lo_int lo_cmlsel qvco_en bias_dist_en_rf bias_dist_en_conv lna_en lna_ct lna_gain_lo lna_att
+        rxmix_i_en rxmix_q_en rxmix_hib bbfilter_i_en bbfilter_q_en bbfilter_dir_tx
+        bbfilter_rx_direct bbfilter_inj bb_tap_inj_en bbfilter_i_gain bbfilter_q_gain
+        bbfilter_i_qt bbfilter_q_qt bbfilter_i_cut bbfilter_q_cut adc_i_en adc_q_en
+        adc_ilen adc_acq refbuf_en'''.split()})
 sim.LOOP=sim.LOOP.replace('wire h2d_lb = dclk_d;', 'reg h2d_lb = 0; always #12.5 h2d_lb = ~h2d_lb;').replace(
 ' integer qn = 0;', ' integer byp_time=0,trunk_time=0,tx_time=0,hf_time=0;\n always @(negedge analog.p_pll_vreg2__BYP_CDR) byp_time=$time;\n always @(posedge analog.p_core_bias__C_core_refchain_dist_en_pll) trunk_time=$time;\n always @(posedge analog.p_pll_tx__EN) tx_time=$time;\n always @(posedge analog.p_prescale_hf__EN) hf_time=$time;\n integer en_up=0,en_down=0,last_up=0,last_down=0,low_ns=0;\n always @(posedge analog.p_pll_cdr__EN) begin en_up=en_up+1; last_up=$time; low_ns=last_up-last_down; end\n always @(negedge analog.p_pll_cdr__EN) begin en_down=en_down+1; last_down=$time; end\n integer ref_count = 0; always @(posedge ref_clk) ref_count = ref_count + 1;\n integer qn = 0;').replace(
 '    default: $finish;', '    "S": $display("R 0 '+ ' '.join(['%0d']*len(pins))+'", '+', '.join(pins.values())+');\n    default: $finish;')
@@ -53,7 +64,8 @@ def run(chip,v,early,trunk=True):
         obs=dict(zip(pins,map(int,b._cmd('S 0 0 0').split()[2:]),strict=True))
         result['samples'].append(dict(step=label,**obs))
         assert obs['ring']==obs['bias']
-        assert all(obs[k]==value for k,value in expected.items()),expected
+        mismatch={k:(obs[k],v) for k,v in expected.items() if obs[k]!=v}
+        assert not mismatch,(label,mismatch)
         return obs
     try:
         b.reset(True);b.wait_us(5);b.reset(False);b.wait_us(10)
@@ -72,14 +84,14 @@ def run(chip,v,early,trunk=True):
         initial=sample('islands',dist=0,ref=1,cdr=0,ring=0,rises=0)
         if trunk:setfields(**{'core.refchain.dist_en_pll':1})
         sample('trunk',dist=int(trunk),idac=10,ring=0,cdr=0)
-        if early:setfields(**{'rfpll.config.lo_mode':3})
+        if early:setfields(**{'rfpll.config.lo_mode':lo_mode})
         setfields(**{'pllvreg.config.tx_bypass':0,'pllvreg.config.rx_bypass':0})
         start=sample('regulate',ready=0)
         b.wait_us(220 if board and chip=="wired" else 110)
         end=sample('wait',ready=int(not early))
         assert end['cycles']-start['cycles']==(0 if early else 5500)
         setfields(**{'clockmux.config.ring_ref':3,'ring_l.config.enable':1})
-        if chip=='rf' and not early:setfields(**{'rfpll.config.lo_mode':3})
+        if chip=='rf' and not early:setfields(**{'rfpll.config.lo_mode':lo_mode})
         if chip=='rf':
             setfields(**{'clockmux.config.hf_prescale':4})
             sample('select',hf=1,hf_en=1,cs=0,ring=0)
@@ -99,12 +111,35 @@ def run(chip,v,early,trunk=True):
         if not early:
             assert last['off_ns']==(100500 if board else 10050) and last['tx_on']-last['bypass_low']>=110000
             assert bool(last['trunk_on'])==trunk
+        if receiver:
+            setfields(**{'core.refchain.dist_en_rf':1,'core.refchain.dist_en_conv':1})
+            setfields(**{'refbuf.state.state':2,'adc.config.interleave':1,
+                         'consolidation.bbfilter.direction':1,'lna.match.ctrim':9,
+                         'bbfilter_i.trim.gain':2,'bbfilter_q.trim.gain':2,
+                         'bbfilter_i.trim.cut':0,'bbfilter_q.trim.cut':0,
+                         'bbfilter_i.trim.qt':6,'bbfilter_q.trim.qt':6})
+            setfields(**{'adc_i.state.state':2,'adc_q.state.state':2,'debug.bb_tap.mode':4})
+            sample('injection',cs=8,hf=1,hf_en=1,bbfilter_inj=1,bb_tap_inj_en=1,
+                   rxmix_i_en=0,rxmix_q_en=0,adc_i_en=1,adc_q_en=1)
+            setfields(**{'debug.bb_tap.mode':0})
+            sample('isolated tap',bbfilter_inj=0,bb_tap_inj_en=0,rxmix_i_en=0,rxmix_q_en=0)
+            setfields(**{'lna.state.state':2,'rxmix_i.state.state':2,'rxmix_q.state.state':2})
+            sample('RX',cs=8,hf=1,hf_en=1,ref=0,ring=1,ready=1,dist=1,lo_ext=1,lo_int=int(lo_mode==3),lo_cmlsel=int(lo_mode==3),qvco_en=0,
+                   bias_dist_en_rf=1,bias_dist_en_conv=1,lna_en=1,lna_ct=9,lna_gain_lo=0,lna_att=0,
+                   rxmix_i_en=1,rxmix_q_en=1,rxmix_hib=1,bbfilter_i_en=1,bbfilter_q_en=1,
+                   bbfilter_dir_tx=0,bbfilter_rx_direct=0,bbfilter_inj=0,bb_tap_inj_en=0,
+                   bbfilter_i_gain=4,bbfilter_q_gain=4,bbfilter_i_qt=6,bbfilter_q_qt=6,
+                   bbfilter_i_cut=0,bbfilter_q_cut=0,adc_i_en=1,adc_q_en=1,
+                   adc_ilen=1,adc_acq=0,refbuf_en=1)
         return result
     finally:b.close()
 results=[]
-for chip in ['rf','wired']:
+for chip in (['rf'] if receiver else ['rf','wired']):
     with tempfile.TemporaryDirectory() as tmp:
         v=build(chip,Path(tmp))
+        if receiver:
+            results.append(run(chip,v,False))
+            continue
         for early in ([False,True] if chip=='rf' else [False]):results.append(run(chip,v,early))
         results.append(run(chip,v,False,False))
 print(json.dumps(results,indent=2))

@@ -63,3 +63,21 @@ events. It discards eight conversions, then measures three periods
 from 24 signed words per channel. `python3 -B capture.py --selftest`
 exercises synthetic data only. This injection bypasses the filter,
 mixer, DAC and physical clock path. It cannot qualify R3 or R5.
+
+## RX control replay
+
+In ../rf-startup run `python3 -B spi.py --board --receiver` and compare
+with receiver-cml.json. Add `--passive` for receiver-passive.json.
+The replay exercises test injection with both mixers off, disconnects
+the tap, then activates the LNA and mixers. It checks gain 4 (0 dB),
+cut 0, Q trim 6, both interleaved ADCs and the HF clock selection.
+
+| Source | lo_mode | EXT | INT | CMLSEL | QVCO enable |
+|---|---:|---:|---:|---:|---:|
+| External passive | 1 | 1 | 0 | 0 | 0 |
+| External CML | 3 | 1 | 1 | 1 | 0 |
+
+Both v9 width-aware decks selected the passive path. Those turn-off
+measurements cannot qualify or disqualify the buffered driver. See
+analog/timing/lo_ext.spice for the two input pairs. The SPI test uses
+analog stubs and cannot measure driver swing or analog clock lock.

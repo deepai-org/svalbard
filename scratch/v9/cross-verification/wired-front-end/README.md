@@ -35,3 +35,22 @@ violations at its best phase, a different metric from the bit count.
 The enabled max RC run had 39 exact phases. The off run uses a different
 solver because the original aborted, so the comparison does not isolate
 the effect of bias alone.
+
+## Closed-loop replay with the v9 word-grid source
+
+Run `python3 score_loop.py FL_tt NEG_swap_tt`. The archive retains
+crossing times, sampled voltages, interpolated controls and hashes of
+the full transients. The TT loop uses behavioural samplers, the flat
+capacitance-only ring with calibrated trim, and R+C CDR. Retiming the
+repeated 381-symbol source removes TX word wander. It introduces a
+periodic seam. The replay cannot establish asynchronous BER or startup.
+
+The nominal run failed its zero-error gate despite +77.95 ppm final
+frequency error and 0.304 UI peak-to-peak phase span. Of 2,092 checked
+bits, 15 differed from the closest PRBS7 rotation. All 15 were at
+indices 41 and 49 modulo 127 relative to the first checked bit. Linear
+interpolation gave the same mismatch count. The original bench counts
+45 recurrence violations, which are not independent bit errors. Swapping
+the inputs yielded 2,044 recurrence violations and at least 1,016 bit
+mismatches over all rotations. The v6 first-light pass used a different
+source and does not establish a v9 pass.

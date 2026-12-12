@@ -134,3 +134,9 @@ The top-level control removes entire shapes touching a box across multiple layer
 Run `python3 check_single.py` for an isolated open. The additional control uses `killers/k5/single.py` with the pinned k5_top.py, raw GDS and output JSON as arguments in the KLayout image. It removes exactly one Metal3 path from pt_top_wiring at (2321, 3121.44) µm in memory. The reference judge reports only c_aosc_en split into two pieces, with aosc.EN and digital.c_aosc_en as singletons. Grouping the named pins independently of net IDs confirms no other named group changed.
 
 The filled-preview postcheck initially lacked extraction.sha256. Both the extracted pin map and its checkpoint matched the archived 9a220823 inputs byte for byte. The restored manifest uses those archived hashes. The resumed terminal and width checks agreed with the raw results, including all 2,266 terminals and all 813 fixed nets. The shuttle check runs on the filled release candidate separately.
+
+### RF pad and shuttle-interface preflight
+
+Run `python3 check_pads.py` to verify the K3 and K6 records for the raw stream and the exact filled stream supplied to precheck. This is separate from the official shuttle precheck. K3 covered 74 bond sites, 70 pad instances and 557 pins. It detected all four faults. The named board ties match the four extra VDD contacts and seven extra VSS contacts in the RF notes. A swapped contact is rejected. No host FPGA constraints were checked. The reference input uses the supply pads for clamping.
+
+K6 passed all eight checks and six negative controls on each stream. Its results agree apart from the number of layer-purpose pairs containing geometry. To repeat the independent shape count, run `killers/pads/layers.py` with raw and filled GDS paths under KLayout Python. The seven added pairs account for 738,220 dummy shapes. Three existing marker layers also gained shapes, corresponding to NDMY, IND_MK and PMNDMY. Counts do not establish geometric identity.

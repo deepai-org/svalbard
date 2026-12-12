@@ -1,0 +1,153 @@
+{
+ "chip": "rf",
+ "gds": "/in/chip.gds",
+ "checks": {
+  "A_top": {
+   "ok": true,
+   "tops": [
+    "pt_chip_top"
+   ]
+  },
+  "B_origin_size": {
+   "ok": true,
+   "dbu": 0.001,
+   "bbox": "(0,0;3932,5122)",
+   "want_wh": [
+    3932.0,
+    5122.0
+   ]
+  },
+  "C_layers": {
+   "ok": true,
+   "forbidden": {},
+   "unknown_layers": {},
+   "guard_ring_mk": true,
+   "layers_used": 48
+  },
+  "D_sealring": {
+   "ok": true,
+   "seal_cells": [
+    "sealring"
+   ],
+   "seal_bbox": [
+    "(0,0;3932,5122)"
+   ],
+   "guard_mk_bbox": "(0,0;3932,5122)"
+  },
+  "E_padmask": {
+   "ok": true,
+   "mask_polys": 75,
+   "missing_um2": 0.0,
+   "missing_at": []
+  },
+  "F_idcells": {
+   "ok": true,
+   "cells": {
+    "gf180mcu_ws_ip__qrcode_id": {
+     "ok": true,
+     "n": 1,
+     "bbox": [
+      "(26,26;168.8,168.8)"
+     ]
+    },
+    "gf180mcu_ws_ip__shuttle_id": {
+     "ok": true,
+     "n": 1,
+     "bbox": [
+      "(26,175.6;85.5,371.1)"
+     ]
+    },
+    "gf180mcu_ws_ip__project_id": {
+     "ok": true,
+     "n": 1,
+     "bbox": [
+      "(175.6,26;371.1,85.5)"
+     ]
+    },
+    "gf180mcu_ws_ip__marker": {
+     "ok": true,
+     "n": 1,
+     "bbox": [
+      "(3651,4841;3896,5086)"
+     ]
+    }
+   }
+  },
+  "G_labels": {
+   "ok": true,
+   "label_layers": {
+    "34/0": 27474,
+    "36/0": 757,
+    "22/0": 962,
+    "42/0": 1915,
+    "58/0": 1055,
+    "34/10": 407867,
+    "36/10": 3056,
+    "46/0": 1187,
+    "42/10": 89736,
+    "81/0": 176,
+    "30/10": 475,
+    "46/10": 60328,
+    "21/10": 103054,
+    "204/10": 103054,
+    "81/10": 32112,
+    "63/63": 480364
+   },
+   "unknown_label_layers_info": {
+    "58/0": 1055
+   },
+   "top_labels": 0
+  },
+  "H_crosschip": {
+   "macro_insts": [
+    "pt_digital_macro"
+   ],
+   "macro_sig_own": true,
+   "macro_sig_other": false,
+   "macro_ref_sha_ok": {
+    "rf": true,
+    "wired": true
+   },
+   "macro_ref_sha": {
+    "rf": "7a6ff91a",
+    "wired": "77f10d5f"
+   },
+   "own_blocks": {
+    "lna": [
+     "pt_lna",
+     "pt_lna_deg",
+     "pt_lna_ind"
+    ],
+    "rfdriver": [
+     "pt_rfdriver"
+    ],
+    "qvco": [
+     "pt_lc_qvco5"
+    ]
+   },
+   "foreign_blocks": {
+    "wiredtx8": [],
+    "ctle": [],
+    "slicer": []
+   },
+   "smoke": {
+    "chip": "rf",
+    "result": "PASS",
+    "macro_sha": "2953ee1be62ed3df",
+    "pnl_sha": "2953ee1be62ed3df",
+    "faults": {}
+   },
+   "chip_id": 1,
+   "ok": true
+  }
+ },
+ "neg": {
+  "rename_top": true,
+  "move_origin": true,
+  "via5": true,
+  "pad_opening_removed": true,
+  "other_macro": true,
+  "foreign_block": true
+ },
+ "result": "PASS"
+}

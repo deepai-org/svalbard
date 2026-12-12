@@ -11,3 +11,15 @@ rows to identify amended, new and absent errata. It leaves the original
 release files untouched. It does not verify a cryptographic tag signature
 or rerun physical checks. Run integration/release/verify_release.py
 separately against the v8 baseline for release readiness.
+
+The source inventory identifies the pre-fill run GDS used by signoff.json
+and the precheck version and PDK. The precheck summary must name the
+filled GDS digest, complete the 17 expected steps, and report zero on
+all five error metrics. The supplement also pins the OAS, bring-up
+procedure and both updated note files. The raw stream digest comes
+from the recorded inventory. Only the final release stream is rehashed
+from GDS bytes by this script.
+
+Run `python3 -B negative.py /path/to/scratch/release` to inject six
+faults per chip into temporary metadata copies. The controls include
+substitution of the final GDS hash for the earlier sign-off input.

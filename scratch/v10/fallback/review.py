@@ -23,12 +23,47 @@ def risks(text):
     if not result:raise ValueError('empty register')
     return result
 
+def release_checks(d,chip,pin):
+    source=(d/'source.txt').read_text()
+    pdk='18519922fbe66f4bb44388c662ab9bb1daa19f53'
+    version=f'precheck gf180mcu-precheck 1.8.3 (f4fd988) PDK 18519922 LibreLane 3.1.0rc1 PDK_COMMIT ?= {pdk}'
+    if version not in source.splitlines():raise ValueError('unexpected precheck or PDK')
+    raw,=re.findall(r'^run:chip/pt_chip_top.gds ([0-9a-f]{64})$',source,re.M)
+    sign=json.loads((d/'signoff.json').read_text())
+    if sign['chip']!='pt_'+chip or sign['gds_sha256']!=raw:raise ValueError('signoff input mismatch')
+    if sign['all'] is not True or sign['pass_'] is not True or sign['collect_only'] is not False:
+        raise ValueError('signoff incomplete')
+    gates='check_top drt macro_supply check_conn lvs_name padsup cup shortcheck grid_conn chip_smoke density_filled antenna drc_main lvs_bb'.split()
+    expected={**dict.fromkeys(gates,'pass'),'density':'info'}
+    if len(sign['checks'])!=len(expected) or {x['check']:x['status'] for x in sign['checks']}!=expected:
+        raise ValueError('signoff gate set or result changed')
+    flags=[v for x in sign['checks'] for v in x['gates'].values()]
+    if len(flags)!={'rf':39,'wired':27}[chip] or any(v is not True for v in flags):
+        raise ValueError('signoff detail changed')
+    pre=json.loads((d/'summary.json').read_text())
+    if pre['completed'] is not True or pre['exit_code']!=0 or pre['input_sha256']!=pin:
+        raise ValueError('precheck failed or input mismatch')
+    steps='klayout-readlayout klayout-checktoplevel klayout-checksize klayout-checkpadmask klayout-generateid klayout-render klayout-density checker-klayoutdensity klayout-zeroareapolygons checker-klayoutzeroareapolygons klayout-antenna checker-klayoutantenna magic-drc checker-magicdrc klayout-drc checker-klayoutdrc klayout-writelayout'.split()
+    if [s['dir'] for s in pre['steps']]!=[f'{i:02}-{n}' for i,n in enumerate(steps,1)] or any(s['finished'] is not True for s in pre['steps']):
+        raise ValueError('precheck steps incomplete')
+    metrics='klayout__density_error__count klayout__zero_area_polygons__count klayout__antenna_error__count magic__drc_error__count klayout__drc_error__count'.split()
+    if pre['metrics']!=dict.fromkeys(metrics,0):raise ValueError('precheck metrics changed')
+    n={'wired':123,'rf':100}[chip]
+    summary=f'Summary: pass 0, erratum {n}, retired 0, fail 0 (total {n} requirements; 188 block checks; chip_smoke (layout) pass).'
+    if summary not in (d/'LEDGER.md').read_text().splitlines():raise ValueError('released ledger changed')
+    return [f'All 14 mandatory sign-off checks passed with {len(flags)} recorded gate flags true. Unfilled density was informational. The recorded run GDS SHA-256 is `{raw}`.',
+            'Precheck 1.8.3 (PDK 18519922) completed all 17 steps on the release GDS below.',
+            'Density, zero-area polygons, antenna and both DRC error counts were zero.',
+            f'The original ledger lists all {n} requirements as errata and zero as passed. Layout smoke passed.','']
+
 def check(root):
     lines=['# v10 review of signed-off v9 fallback files','',
            'Use this supplement with the original ERRATA.md and LEDGER.md in each bundle.',
            'The tables show the register changes. Use the linked updated bring-up notes alongside the original files.',
            'The note hashes cover the full files, including changes outside the register. Performance gates require separate review.',
-           'No v10 geometry or promotion is implied.','']
+           'No v10 geometry or promotion is implied.','',
+           '[Bring-up procedure](../../../projects/programmable_transceiver_platform/spec/bring-up.md)',
+           f'with SHA-256 `{sha(project/"spec/bring-up.md")}`.','']
     for chip,pin in pins.items():
         d=root/('pt_'+chip)/'v9'
         tag='pt_'+chip+'-v9'
@@ -42,9 +77,9 @@ def check(root):
         removed=sorted(old.keys()-new.keys())
         notes=release/f'notes-{chip}.md'
         link=f'../../../projects/programmable_transceiver_platform/integration/release/{notes.name}'
-        lines+=['## '+tag,'',f'[Updated {chip} bring-up notes]({link})','',
+        lines+=['## '+tag,'',f'[Updated {chip} bring-up notes]({link})','',*release_checks(d,chip,pin),
                 '| File | SHA-256 |','|---|---|',f'| {notes.name} (supplement) | `{sha(notes)}` |']
-        for name in ['pt_chip_top.gds','ERRATA.md','LEDGER.md','signoff.json','precheck.log','lvs.json','route_regress.json']:
+        for name in ['pt_chip_top.gds','ERRATA.md','LEDGER.md','source.txt','signoff.json','summary.json','precheck.log','precheck_out.oas','lvs.json','route_regress.json']:
             lines.append(f'| {name} | `{pin if name=="pt_chip_top.gds" else sha(d/name)}` |')
         lines+=['',f'{len(old)} released rows, {len(new)} current rows, {len(changed)} new or amended, {len(removed)} absent from the current list.','']
         if removed:lines+=['Review before removing any released erratum. '+', '.join(removed),'']

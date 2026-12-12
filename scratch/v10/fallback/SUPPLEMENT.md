@@ -5,9 +5,17 @@ The tables show the register changes. Use the linked updated bring-up notes alon
 The note hashes cover the full files, including changes outside the register. Performance gates require separate review.
 No v10 geometry or promotion is implied.
 
+[Bring-up procedure](../../../projects/programmable_transceiver_platform/spec/bring-up.md)
+with SHA-256 `366c3bad13b7146d6f54b027dd27bf8e2fdbc4747c5b0457765ad3553b2e3816`.
+
 ## pt_wired-v9
 
 [Updated wired bring-up notes](../../../projects/programmable_transceiver_platform/integration/release/notes-wired.md)
+
+All 14 mandatory sign-off checks passed with 27 recorded gate flags true. Unfilled density was informational. The recorded run GDS SHA-256 is `92484ead0d0b9482d30569ca6cf499c3ba622eb3498c76429800f39de63e6f9a`.
+Precheck 1.8.3 (PDK 18519922) completed all 17 steps on the release GDS below.
+Density, zero-area polygons, antenna and both DRC error counts were zero.
+The original ledger lists all 123 requirements as errata and zero as passed. Layout smoke passed.
 
 | File | SHA-256 |
 |---|---|
@@ -15,8 +23,11 @@ No v10 geometry or promotion is implied.
 | pt_chip_top.gds | `67dd90ed358ef922c1458919d703690c8a210e3614363bb5b87cb9808710c7a8` |
 | ERRATA.md | `3e20bd66eb8fb2124fe5e4ad72e05a2a789ecfd36cbf0aaa5e28c004975e3a0b` |
 | LEDGER.md | `7231f91fd6154267569ea298611b67240511078a177960eed3564d3cb2d6744d` |
+| source.txt | `00672aac5e7f87596d854c9b578c5729d7825d626bd207cacc79540d849dc73d` |
 | signoff.json | `ad04b427ee484e4e24cb98feb66ce2e70b7e602497e84669e4fe6332ef37187b` |
+| summary.json | `5365417f126f59060229484f657c930a59cc564c9e6221eef8eb0d312cf97cf2` |
 | precheck.log | `934f9442170d2dfe7e01c4e74e39c074fac846a1fccffd143b541c59a4f4ae3e` |
+| precheck_out.oas | `d1ab0ab55f4aba8e301458ecbd5131b5de61fae9af2461a3087ac2cb91157cc4` |
 | lvs.json | `47352f882bdae4c7506a3593cfe0c086f4a4ea42aa79a1b9ad072d92a93feca0` |
 | route_regress.json | `39057c25278863519a9e7f91777fbd7d12b01a8f9ec9e5c71e6f8855c4c97d2d` |
 
@@ -31,14 +42,22 @@ No v10 geometry or promotion is implied.
 
 [Updated rf bring-up notes](../../../projects/programmable_transceiver_platform/integration/release/notes-rf.md)
 
+All 14 mandatory sign-off checks passed with 39 recorded gate flags true. Unfilled density was informational. The recorded run GDS SHA-256 is `32951a5cf832edfdd5948c1278b42666441bf89911effe515c1f82887b176e63`.
+Precheck 1.8.3 (PDK 18519922) completed all 17 steps on the release GDS below.
+Density, zero-area polygons, antenna and both DRC error counts were zero.
+The original ledger lists all 100 requirements as errata and zero as passed. Layout smoke passed.
+
 | File | SHA-256 |
 |---|---|
 | notes-rf.md (supplement) | `fe094ffd81e3949973cf2b21efd20d2d1a98886dd37c5196452c987764e8d869` |
 | pt_chip_top.gds | `93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673` |
 | ERRATA.md | `7651549a85d2b3768655b0b3c610f83a9f4a946d10ce7215ff84667adc726289` |
 | LEDGER.md | `f7fb462773aefc281fa0dfcb5e8cd22b78b231dbd3e071211606ceeb272a459d` |
+| source.txt | `b95df9edf9038b0ec1477e01dc35e435ef8ed797b0bc8d15d2c63e1f5c3e24af` |
 | signoff.json | `2c0a27385983991d1b595579acf0504cc8ed1667e7599b76186266a3f46ab5e6` |
+| summary.json | `80d6d604aaecd592c3936fed69abc47fa56bd188b91b7f4ae2d45d9b68625d3e` |
 | precheck.log | `edadf4952200ff84f48439a52faaff6de7d04a854dc28873c2e08f0ae27bd4b1` |
+| precheck_out.oas | `43f691807ce9dd88efd324aace6721222344a225ab730be9a876e8651f6498f4` |
 | lvs.json | `4468abd159e4bd703ef4e88950a9bce1e3dd01b5027945de539eb1f796a37b17` |
 | route_regress.json | `39057c25278863519a9e7f91777fbd7d12b01a8f9ec9e5c71e6f8855c4c97d2d` |
 

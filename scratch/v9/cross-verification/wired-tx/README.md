@@ -24,3 +24,9 @@ From this directory run `python3 check_far.py nominal` and `python3 check_prep.p
 | POST_N | 112.2 | 304.8 | 600.4 |
 
 The layout regression uses the DEF sheet model. The eye measurement uses the maximum SPEF. These estimates differ substantially. sensitivity.py min uses the minimum SPEF. sensitivity.py width scales each maximum SPEF resistance network to the DEF estimate while keeping maximum SPEF capacitances. This hybrid is a sensitivity control. Neither the layout estimate nor a hybrid result supersedes the measured maximum SPEF failure.
+
+## Route model sensitivity
+
+At the same TT operating point and the same source phase waveform, the minimum RC SPEF case gave 0.3358 V and 0.641 UI at the far end. Scaling the four TX resistance networks to the DEF sheet estimates while retaining maximum corner capacitances gave 0.5443 V and 0.766 UI. Both met the sampled eye screen with zero errors in 400 bits. In the separate edge-derived preparation both have their first recurrence error at bit 551, allowing the required 381-symbol source segment.
+
+These controls show sensitivity to route modeling. The nominal maximum RC SPEF result of 0.0485 V and 0.219 UI remains a failure. The scaled resistances have no process-corner calibration. Run `python3 check_far.py min` and `python3 check_prep.py min`, then repeat with `width`. The original deck and wave bindings are recorded in each folder. The independent SPEF and sheet comparisons are in width-audit.

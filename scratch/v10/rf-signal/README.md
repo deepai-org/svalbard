@@ -150,7 +150,7 @@ export OPENBLAS_NUM_THREADS=1
 python3 -B front.py evidence/front-cml-plus-pilot-0
 python3 -B front_compare.py --test
 python3 -B front.py /tmp/front-cml-plus cml plus settled 0
-bash ../rf-startup/run.sh /tmp/front-cml-plus
+bash front_run.sh /tmp/front-cml-plus
 python3 -B front.py --archive /tmp/front-cml-plus
 # Repeat in fresh directories for minus and mute before comparing.
 python3 -B front_compare.py cml settled 0

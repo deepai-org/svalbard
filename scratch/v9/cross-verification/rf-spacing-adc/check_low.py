@@ -7,6 +7,8 @@ here=Path(__file__).resolve().parent
 
 def verify(tag,base,source=None):
     dest=here/'low'/tag
+    if tag=='routed-max':
+        assert digest(base/'contact.spice')==(here/'distributed/max.sha256').read_text().strip()
     if source:
         src=source/('low-'+tag)
         dest.mkdir(exist_ok=True,parents=True)
@@ -40,5 +42,11 @@ def verify(tag,base,source=None):
 
 if __name__=='__main__':
     assert __debug__ and (len(sys.argv)==1 or (len(sys.argv)==3 and sys.argv[1]=='--capture'))
-    for tag,base in [('clean-contact-run','contact')]:
+    for tag,base in [('clean-contact-run','contact'),('routed-max','distributed/max')]:
         verify(tag,here/base,Path(sys.argv[2]) if len(sys.argv)>1 else None)
+    models=[]
+    for tag in ('clean-contact-run','routed-max'):
+        hashes=manifest(here/'low'/tag/'inputs.sha256')
+        del hashes['contact.spice']
+        models.append(hashes)
+    assert models[0]==models[1]

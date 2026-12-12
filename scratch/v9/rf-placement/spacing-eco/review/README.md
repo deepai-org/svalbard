@@ -81,3 +81,13 @@ All 1,656 diodes are covered in each stream. Removing one well box exposes
 one diode in each control. K10 found no shorts or intrusions across 738,220 dummy shapes.
 It detected all three seeded faults. The filled preview antenna XML
 also contains zero markers.
+
+Run `python3 check_supply.py` here for the five archived K2 reports on
+32951a5c. The break and short controls were detected. All 33 loaded joints
+match the earlier extraction and pass. The highest modeled joint drop
+is 5.96 mV at bbfilter_i.VSS against 10 mV. Hook wire resistance is
+excluded. The single-cut control gives one overload at rx_ref_in.VDD.
+Of 497 records, 495 are unchanged including 166 unlocated entries that
+require separate terminal checks. The two changed records are unloaded
+VSS hooks HK195 and HK206, both edited in the ECO. Their measured overlaps
+increase from 0.11 µm² to 0.12 and 0.13 µm² respectively.

@@ -17,3 +17,9 @@ Run `python3 replay_balance.py` from the parent directory. It checks both inputs
 | Distributed max | 0.299 | 0.387 | 2.240 | +2.443° | 0.803 |
 
 All eight paths missed the 0.50 V turn-off test in every measured period for every model. The ADC returned the same four codes at both corners as with nominal wires. These codes do not establish switching or RF fidelity.
+
+### Width-aware DC sensitivity inputs
+
+Run `python3 check_match.py` to rebuild the four three-terminal resistor networks from the archived routed DEF, macro pin rectangles and the route gate's sheet and via resistance model. The maximum of the three pairwise resistances on each net must agree with strict.json. RX paths are 95.95–102.63 Ω and TX paths are 267.08–272.16 Ω. The resistances between RX and TX agree with the sum through the LO source within 0.001 Ω.
+
+For each distributed corner, scale the resistors along each of the eight branches by the ratio of its DC target to its extracted resistance. Check all twelve pairwise distances independently and require the original resistances to fail that check. Only the resistor values change. The capacitance, coupling and device models are unchanged. Matching endpoint DC values does not identify the exact distribution of resistance or establish AC accuracy.

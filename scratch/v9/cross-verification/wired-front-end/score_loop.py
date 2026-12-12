@@ -77,6 +77,16 @@ def score(out):
     source=json.loads((out/'inputs.json').read_text())['inputs']
     sl,=[h for path,h in source.items() if path.endswith('/word-max/runs/sl_FE_tt.npz')]
     assert sl==digest(here/'word-max/sl_FE_tt.npz')
+    if name=='FL_tt_slrc':
+        model=here.parents[3]/'projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer.rc.spice'
+        observed,=[h for path,h in source.items() if path.endswith('/slicer.rc.spice')]
+        assert observed==digest(model)
+        deck=gzip.decompress((here/'word-decks/FL_tt_slrc.cir.gz').read_bytes()).decode()
+        assert '.include slicer.rc.spice' in deck
+        x,=[l.split()[1:-1] for l in deck.splitlines() if l.startswith('XSL ') and l.endswith(' pt_slicer')]
+        ports,=[row.split()[2:] for row in model.read_text().replace('\n+',' ').splitlines() if row.startswith('.subckt pt_slicer ')]
+        trims=[v for k,v in zip(ports,x,strict=True) if k.startswith('trim_')]
+        assert trims==['0']*80
     hashes={Path(p).name:h for p,h in info['hashes'].items()}
     assert all(digest(out/p)==hashes[p] for p in ('inputs.json','result.json'))
     assert hashlib.sha256(gzip.decompress((here/'word-decks'/(name+'.cir.gz')).read_bytes())).hexdigest()==hashes['tb.cir']

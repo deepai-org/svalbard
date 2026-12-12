@@ -38,7 +38,7 @@ the effect of bias alone.
 
 ## Closed-loop replay with the v9 word-grid source
 
-Run `python3 score_loop.py FL_tt NEG_swap_tt`. The archive retains
+Run `python3 score_loop.py FL_tt NEG_swap_tt FL_tt_slrc`. The archive retains
 crossing times, sampled voltages, interpolated controls and hashes of
 the full transients. The TT loop uses behavioural samplers, the flat
 capacitance-only ring with calibrated trim, and R+C CDR. Retiming the
@@ -54,3 +54,12 @@ interpolation gave the same mismatch count. The original bench counts
 the inputs yielded 2,044 recurrence violations and at least 1,016 bit
 mismatches over all rotations. The v6 first-light pass used a different
 source and does not establish a v9 pass.
+
+The untrimmed R+C slicer run FL_tt_slrc also failed. It used the same
+TX source, HSRX waveform, C-only ring and R+C CDR. All 80 trim inputs
+were zero. The sampler model hash matches the published slicer.rc.spice.
+The frequency error before voting was +86.51 ppm and ended at +1,875.54
+ppm. The phase span was 0.998 UI. The best PRBS7 rotation missed 609
+of 2,096 bits with either direct or interpolated sampling. The original
+bench counted 407 recurrence violations. Both counts come from the same
+1.549 µs run. The diagnostic does not establish a silicon error rate.

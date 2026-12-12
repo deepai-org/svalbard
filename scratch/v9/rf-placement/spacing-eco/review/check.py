@@ -227,6 +227,7 @@ for name, values in straps.items():
 from read_drc import check as recount
 for tag, stream, deck, count in (
         ('chip_main',raw,'main',0),
+        ('final_filled_main',filled,'main',0),
         ('chip_density',raw,'density',1270),
         ('chip_antenna',raw,'antenna',0),
         ('final_filled_antenna',filled,'antenna',0),

@@ -38,7 +38,7 @@ def verify(root,tag):
 if __name__=='__main__':
     reference=verify(here/'drc','rejected_main')
     if len(sys.argv)==1:
-        for tag in ('chip_main',):
+        for tag in ('chip_main','final_filled_main'):
             assert verify(here/'drc',tag)==reference
     else:
         assert len(sys.argv)==3 and sys.argv[2] in ('chip_main','final_filled_main')

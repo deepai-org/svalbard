@@ -113,7 +113,7 @@ both endpoints of HK249 join VSS. The reference hooks HK51 and HK248
 match the full extraction. Three deliberate pin swaps are detected.
 This brings direct release coverage to all 370 supply groups.
 
-Run `python3 check_main.py` to compare the raw stream with the rejected layout. Both reports cover the same 737 main-deck categories. The raw stream 32951a5c has zero markers. The rejected stream d1209c1b has 585 markers on nine rules and must fail the zero-marker check.
+Run `python3 check_main.py` to compare the raw stream with the rejected layout. All three reports cover the same 737 main-deck categories. The raw stream 32951a5c and the filled preview 4e5d57b3 each have zero markers. The rejected stream d1209c1b has 585 markers on nine rules and must fail the zero-marker check.
 
 ### Raw sign-off and grid self-test
 
@@ -132,3 +132,5 @@ Run `python3 check_k5.py`. The raw GDS binds 263 instances. All 77 blocks comple
 The top-level control removes entire shapes touching a box across multiple layers. Comparing groups of named pins by cell and transform shows changes to five groups, including the intended c_aosc_en. This broad control alone cannot demonstrate detection of an isolated open.
 
 Run `python3 check_single.py` for an isolated open. The additional control uses `killers/k5/single.py` with the pinned k5_top.py, raw GDS and output JSON as arguments in the KLayout image. It removes exactly one Metal3 path from pt_top_wiring at (2321, 3121.44) µm in memory. The reference judge reports only c_aosc_en split into two pieces, with aosc.EN and digital.c_aosc_en as singletons. Grouping the named pins independently of net IDs confirms no other named group changed.
+
+The filled-preview postcheck initially lacked extraction.sha256. Both the extracted pin map and its checkpoint matched the archived 9a220823 inputs byte for byte. The restored manifest uses those archived hashes. The resumed terminal and width checks agreed with the raw results, including all 2,266 terminals and all 813 fixed nets. The shuttle check runs on the filled release candidate separately.

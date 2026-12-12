@@ -103,3 +103,7 @@ for stage,sha in [('raw',raw['chip/pt_chip_top.gds']),('preview',eco['fill/analo
     count = partitions(rows)
     controls(rows)
     print(stage,sha[:8],count,'DC groups, 2266 terminals, four controls detected')
+
+preview_hashes = {'early-filled-check/pin-probes.json':digest(read('preview.json.gz')),
+                  'early-filled-check/pin-probes.json.checkpoint':digest(read('preview.checkpoint.gz'))}
+require(manifest(root/'preview-extraction.sha256')==preview_hashes,'preview extraction manifest')

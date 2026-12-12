@@ -54,3 +54,30 @@ v9 startup inputs and remeasured the waveforms. The first-25-ns
 counts use interpolated rising edges at 1.475 V and 1.65 V respectively.
 The check does not depend on the original runner's completion flags or
 its configurable edge-count window.
+
+## Maximum parasitic enable result
+
+Run `OPENBLAS_NUM_THREADS=1 python3 -B -c "import replay; replay.check('max')"`.
+The 45 ns solve completed after the calling CLI timed out. The container
+watcher verified unchanged inputs and simulator success. The routed net
+has 32 resistors and 1.18142 pF, including 0.94478 pF of coupling.
+
+| Node | First above 1.65 V (ns) | Final (V) |
+|---|---:|---:|
+| Output buffer | 17.380 | 3.043 |
+| Bias enable | 18.403 | 3.020 |
+| Ring enable | 20.346 | 2.984 |
+
+The ring input first exceeds half the 2.95 V ring rail at 17.847 ns
+and 90% at 35.293 ns. The 1.65 V crossing misses our 20 ns diagnostic
+cutoff. The cutoff describes the start of the original counting window,
+not a silicon timing specification. The only PH0 rise was at 0.112 ns,
+before the 2 ns enable command. CKP0 never rose. There were no rising
+edges on either output after either enable threshold. The slow rising
+input leaves under 10 ns of observation above 90% of the ring rail.
+This case cannot establish permanent latch or a working restart.
+
+The waveform verifier checks file integrity, grid and measurements.
+The independent screen in screen.json preserves electrical failures
+including missing or late enable and missing post-enable rises. A clean
+replay means the archived results were reproduced, including failures.

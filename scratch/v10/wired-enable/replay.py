@@ -58,8 +58,29 @@ def metrics(raw,cfg):
         high=v>(1.475 if col==9 else 1.65)
         rises=np.flatnonzero(~high[:-1]&high[1:])+1
         result[key]=dict(edges_ns=(t[rises]*1e9).tolist(),swing_V=float(np.ptp(v[t>20e-9])),final_V=float(v[-1]))
-        if col>=12:assert len(rises)==1 and 2e-9<t[rises[0]]<20e-9 and high[-1]
+
     return result
+
+def diagnose(actual,raw):
+    # Archive a valid solve even when the electrical response fails.
+    a=np.loadtxt(io.BytesIO(raw))
+    t=a[:,0]*1e9
+    bad=[]
+    times={}
+    for key,col in [('source',12),('enable',13),('bias_enable',14)]:
+        v=a[:,col]
+        rises=actual[key]['edges_ns']
+        if len(rises)!=1 or not 2<rises[0]<20 or v[-1]<=1.65:bad.append(key+' timing')
+        times[key]={}
+        for th in [1.475,1.65,2.655,2.97]:
+            hits=np.flatnonzero((t>=2)&(v>th))
+            times[key][str(th)]=float(t[hits[0]]) if len(hits) else None
+    start=times['enable']['1.65']
+    counts={}
+    for key in ['ph0','ckp0']:
+        counts[key]=sum(start is not None and e>start for e in actual[key]['edges_ns'])
+        if not counts[key]:bad.append(key+' no post-enable rises')
+    return dict(first_above_ns=times,post_enable_rises=counts,screen_failures=bad)
 
 def check(case,root=None,prepare=False):
     dest=here/case
@@ -80,7 +101,10 @@ def check(case,root=None,prepare=False):
     if root:
         (dest/'verified.json').write_bytes((src/'verified.json').read_bytes())
         (dest/'tran.txt.gz').write_bytes(gzip.compress(raw,mtime=0))
-    print(case,actual['enable']['edges_ns'],actual['ph0'],actual['ckp0'])
+    screen=diagnose(actual,raw)
+    if root:(dest/'screen.json').write_text(json.dumps(screen,indent=2)+'\n')
+    else:assert screen==json.loads((dest/'screen.json').read_text())
+    print(case,actual['enable']['edges_ns'],screen['post_enable_rises'],screen['screen_failures'])
 
 if __name__=='__main__':
     if len(sys.argv)==1:

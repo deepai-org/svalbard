@@ -121,3 +121,37 @@ cycles at 40 MS/s, with a 0.400 V peak differential stimulus per channel.
 Replay the single result with
 `python3 -B -c "import capture; capture.read(capture.here/'evidence/plus')"`.
 This single run does not test reversal, mute, RF mixing or clock startup.
+
+### Front end isolation
+
+`front.py` stops before the extracted filter and ADC. It retains both
+mixers, RF input, LNA, and the chosen LO path. Four 1 pF loads replace
+the downstream circuit. This is a diagnostic for finding the earliest
+failing signal boundary. The 4 ns CML pilot checks the saved vectors and
+simulation path only. Its peak-to-peak values include startup.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B front.py evidence/front-cml-plus-pilot-0
+python3 -B front_compare.py --test
+python3 -B front.py /tmp/front-cml-plus cml plus settled 0
+bash ../rf-startup/run.sh /tmp/front-cml-plus
+python3 -B front.py --archive /tmp/front-cml-plus
+# Repeat in fresh directories for minus and mute before comparing.
+python3 -B front_compare.py cml settled 0
+```
+
+The settled experiment delays the RF source by 1 µs with the LO running
+and the receiver already enabled. It measures 1.24–1.84 µs, spanning
+three 5 MHz cycles and 1,440 LO cycles. The screen uses 240–840 ns
+without the delay. Both retain 8 ps samples. The peak bin check covers
+the first 24 non-DC bins (through 40 MHz). The test checks sideband
+sign, ±10° phase error and the 5 MHz amplitude relative to mute on
+both channels. Each of the eight banks must reach ≤0.50 V gate drive
+relative to the lower terminal in every measured LO cycle. This sampled
+test leaves leakage open.
+
+Use ideal, passive or cml. The external source starts at the historical
+4 Vpp open-circuit setting. Negative trims from −0.5 to −2 dB in
+0.5 dB steps model B31 attenuation. The current package has no
+requalified B3 window. These levels are simulation inputs only.

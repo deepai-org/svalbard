@@ -8,7 +8,6 @@ import numpy as np
 
 here=Path(__file__).resolve().parent
 ref=here.parents[1]/'v8/rf-chain'
-screen=here/'rx-ground-link/screen.json'
 
 
 def sha(path):
@@ -36,7 +35,7 @@ def amplitude(wave):
     return np.linalg.norm(np.fft.rfft(wave,axis=1)[:,1:5]*2/wave.shape[1],axis=0)
 
 
-def evaluate(path, levels):
+def evaluate(path, levels, screen=here/'rx-ground-link/screen.json'):
     v8=json.loads((ref/'rx-tt-mixed.json').read_text())
     raw=json.loads(screen.read_text())
     hashes={}
@@ -88,6 +87,8 @@ def bind(rcx):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('rcx',type=Path,nargs='?',help='live RC extraction directory, or omit for archived replay')
+    p.add_argument('--archive',type=Path,default=here/'rx-ground-link',
+                   help='directory containing the matching two-tone screen and archived waveforms')
     a=p.parse_args()
     levels=['-36','-30','-24']
     if a.rcx:
@@ -95,9 +96,9 @@ if __name__=='__main__':
         check((a.rcx/'rx-controls.exit').read_text().strip()=='0','controls exit')
         log=bind(a.rcx)
     else:
-        root=here/'rx-ground-link'
+        root=a.archive
         log=json.loads((root/'interaction.json').read_text())['controls']
-    result=evaluate(root,levels)
+    result=evaluate(root,levels,a.archive/'screen.json')
     check(set(log)=={'zero'}|{prefix+k for k in levels for prefix in ['tone4','wanted']},'control set')
     for name,h in result['sha256_uncompressed'].items():
         if not name.startswith('rx'):

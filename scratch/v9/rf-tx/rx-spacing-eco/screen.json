@@ -1,0 +1,140 @@
+{
+  "scope": "TT, 2.400 GHz ideal sinusoidal LO, 2.404 and 2.406 GHz inputs. Raw bins include background. No IIP3 qualification.",
+  "gds_sha256": "32951a5cf832edfdd5948c1278b42666441bf89911effe515c1f82887b176e63",
+  "def_sha256": "7de6a92082175b10971d2442a080213d111af5d4bc71cf50f646d97c8b9d77ec",
+  "spef_sha256": "c9e921eeef199e62dbabbb67bdfebff6826ab8423408e4fbc8a50c3f6b8ae206",
+  "model_manifest_sha256": "d3f3767945772f0d0fdbaea57702d91dd1904f83efc8f7277dd52556a210197c",
+  "inputs": {
+    "rx-36": {
+      "sp": "7ff495bc52c1f21ec52edbdfca968cb78d0907ab952d72e31638d898d0145567",
+      "dat": "2d55a565dee72472e0f2179af07347523332560fa785c16712a341b0680601a8"
+    },
+    "rx-30": {
+      "sp": "8e72fe946813a72a6ec35451e4db7a750ae3675941d8d378ef59cde70708ed4e",
+      "dat": "6b0911f3245f036f7fa7cf6a279e6ac6e3453381a062751c5f6d80c663515bc2"
+    },
+    "rx-24": {
+      "sp": "89b2e6c1bda11265ca4c2dc69d618652468df7f75c43951b6603975e95b65a03",
+      "dat": "3b6e77a5ef937387a591a269f6be30deb9c01a36eb4ff2d3f9e90bb28eb29fdc"
+    }
+  },
+  "v8_v9_pi_model": {
+    "LNA_SRC_N": {
+      "series_ohm": [
+        38.824999999999996,
+        8.736045454552274
+      ],
+      "protected": true
+    },
+    "LNA_SRC_P": {
+      "series_ohm": [
+        45.5375,
+        17.315590909008677
+      ],
+      "protected": true
+    },
+    "LNA_TAIL": {
+      "series_ohm": [
+        51.262499999999996,
+        26.025763798904787
+      ],
+      "protected": true
+    },
+    "LNA_TANK_N": {
+      "series_ohm": [
+        51.224999999999994,
+        12.940590909087671
+      ],
+      "protected": true
+    },
+    "LNA_TANK_P": {
+      "series_ohm": [
+        105.4125,
+        28.549103489400434
+      ],
+      "protected": true
+    },
+    "LNA_VTK": {
+      "series_ohm": [
+        116.55,
+        42.68567005077791
+      ],
+      "protected": true
+    },
+    "RFA_I_N": {
+      "series_ohm": [
+        45.625,
+        96.91096436033929
+      ],
+      "protected": false
+    },
+    "RFA_I_P": {
+      "series_ohm": [
+        42.8875,
+        114.56968985747648
+      ],
+      "protected": false
+    },
+    "RFA_Q_N": {
+      "series_ohm": [
+        40.949999999999996,
+        72.6752500010098
+      ],
+      "protected": false
+    },
+    "RFA_Q_P": {
+      "series_ohm": [
+        38.7,
+        73.54627272247619
+      ],
+      "protected": false
+    },
+    "RF_RX_N": {
+      "series_ohm": [
+        159.875,
+        51.01739692759815
+      ],
+      "protected": true
+    },
+    "RF_RX_P": {
+      "series_ohm": [
+        155.475,
+        50.436025159753264
+      ],
+      "protected": true
+    }
+  },
+  "comparison": {
+    "-36": {
+      "v8_dBc": -49.81201506830594,
+      "v9_dBc": -56.779480323463275,
+      "v9_fit_dBc": -56.78124503633604,
+      "fund_change_dB": 22.907366594651553,
+      "slopes": null
+    },
+    "-30": {
+      "v8_dBc": -50.60857682870166,
+      "v9_dBc": -52.87105848771681,
+      "v9_fit_dBc": -52.87270075015869,
+      "fund_change_dB": 22.89549102290956,
+      "slopes": {
+        "2": 1.6498362017145363,
+        "4": 0.9985047607463495,
+        "6": 0.9983603641005687,
+        "8": 1.3382067983800134
+      }
+    },
+    "-24": {
+      "v8_dBc": -51.00579960498577,
+      "v9_dBc": -48.23166563552088,
+      "v9_fit_dBc": -48.23262805817053,
+      "fund_change_dB": 22.877445464062454,
+      "slopes": {
+        "2": 1.770608001938001,
+        "4": 0.9974156744702984,
+        "6": 0.997336045340394,
+        "8": 1.666287853834743
+      }
+    }
+  }
+}

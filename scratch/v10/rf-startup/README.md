@@ -181,3 +181,31 @@ The RF negative controls check ERROR_INFO and clear CONFIG_ERROR via
 Regs.commit. They restore the rejected shadow field before the next
 commit. The final restart leaves both consumers disconnected. The test
 checks digital controls only. Analog lock and restart remain open.
+
+### TT board-timing clock result
+
+Replaying `OPENBLAS_NUM_THREADS=1 python3 -B clock_check.py evidence/board-sparse-tt`
+must report a failed screen and exit 1. The transient reached 320 ns
+after enable with 137,351 rows including the supply ramp. This is
+the first enable with replayed R3 rail voltages under prescribed
+load. The regulator does not respond to instantaneous ring current.
+The 40 MHz H2D source begins 100 ns before enable. The test excludes
+the first 20 ns after enable and checks through 320 ns.
+
+| Node | Rises in 20–320 ns | First rise in window (ns) | Mean rate between rises in final 100 ns (MHz) |
+|---|---:|---:|---:|
+| Ring reference | 12 | 27.595 | 40.006 |
+| PH0 | 26 | 257.288 | 406.059 |
+| FBCK | 1 | 285.427 | unavailable |
+| HF at mux | 2 | 264.187 | 27.095 |
+
+HOLD stayed below 56 mV during observation. PH0 began late and
+missed 640 MHz. The one HF interval spans 16 PH0 rises, insufficient
+to establish division. No FBCK interval fell entirely in the final
+100 ns. HF did not establish 40 MHz. This is a delayed burst during
+a finite observation, with no evidence of sustained lock or restart.
+
+The waveform also fails the 4.1 ps resolution criterion. There are 27
+intervals above it with a maximum of 6.320 ps rounded up. The checker
+records this as a failure while retaining the raw trace for diagnosis.
+Do not use the crossing times as precision timing or sign-off evidence.

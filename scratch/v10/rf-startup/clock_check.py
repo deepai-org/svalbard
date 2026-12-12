@@ -13,9 +13,11 @@ def analyze(t,x):
     m=(t>=20)&(t<=320.0001)
     # Include the interval crossing 20 ns so missing early data cannot pass.
     assert np.any((t>=-5)&(t<=-1))
-    assert max(np.diff(t)[t[1:]>=20])<=.0041
+    steps=np.diff(t)[t[1:]>=20]*1e3
     bad=[]
-    result={'rows':len(t),'max_step_ps':float(max(np.diff(t[m]))*1e3)}
+    violations=int(np.count_nonzero(steps>4.1))
+    if violations:bad.append('sampling grid')
+    result={'rows':len(t),'max_step_ps':float(max(steps)),'steps_above_4p1ps':violations}
     for name in ctrl:
         v=x[name]/x['vdd'].clip(.01)
         if max(v[(t>=-5)&(t<=-1)])>.1 or min(v[m])<.9:
@@ -69,9 +71,8 @@ def selftest():
     assert 'pll_cdr.PH0' in analyze(t,dict(x,**{'pll_cdr.PH0':x['pll_cdr.PH0']*(t<270)}))['screen_failures']
     assert 'clockmux.HF division' in analyze(t,dict(x,**{'clockmux.HF':x['pll_cdr.PH0']}))['screen_failures']
     keep=(t<19.9)|(t>20.1)
-    try:analyze(t[keep],{k:v[keep] for k,v in x.items()})
-    except AssertionError:pass
-    else:raise AssertionError('missing start of measurement window')
+    missing=analyze(t[keep],{k:v[keep] for k,v in x.items()})
+    assert 'sampling grid' in missing['screen_failures'] and missing['steps_above_4p1ps']==1
     print('synthetic reference passed, stuck HOLD/enables, stopped clocks, short burst, missing samples and wrong division rejected')
 
 def evaluate(folder,archive=False):

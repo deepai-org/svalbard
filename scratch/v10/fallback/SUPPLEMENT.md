@@ -33,7 +33,7 @@ No v10 geometry or promotion is implied.
 
 | File | SHA-256 |
 |---|---|
-| notes-rf.md (supplement) | `b5dd3a1693da717efbd56aa97014251b09d04ee919c23b51d0d976250fd73642` |
+| notes-rf.md (supplement) | `fe094ffd81e3949973cf2b21efd20d2d1a98886dd37c5196452c987764e8d869` |
 | pt_chip_top.gds | `93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673` |
 | ERRATA.md | `7651549a85d2b3768655b0b3c610f83a9f4a946d10ce7215ff84667adc726289` |
 | LEDGER.md | `f7fb462773aefc281fa0dfcb5e8cd22b78b231dbd3e071211606ceeb272a459d` |

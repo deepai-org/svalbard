@@ -1,6 +1,6 @@
 # v10 plan for first silicon
 
-Draft for A and B review, 2026-12-12. Budget ~24 elapsed hours on one host, two owners. Start at authorization. Baseline and fallback per chip are the signed v9 bundles, wired 67dd90ed and RF 93f0647b. See [the backlog](v10-backlog.md) and [bring-up tests](bring-up.md).
+Scope agreed by coordinators A and B on 2026-12-12 (a336a13c). Budget ~24 elapsed hours on one host, two owners. Start at authorization. Baseline and fallback per chip are the signed v9 bundles, wired 67dd90ed and RF 93f0647b. See [the backlog](v10-backlog.md) and [bring-up tests](bring-up.md).
 
 ## Decision
 

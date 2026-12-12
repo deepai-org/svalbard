@@ -5,6 +5,21 @@ The tables show the register changes. Use the linked updated bring-up notes alon
 The note hashes cover the full files, including changes outside the register. Performance gates require separate review.
 No v10 geometry or promotion is implied.
 
+## Open electrical gates
+
+| Chip | Gate | Status | Evidence limit |
+|---|---|---|---|
+| Both | TIM-04 | Open | SPI request sequencing reproduced. Sustained regulated startup, correct division and restart remain unproven. |
+| Wired | TIM-13 | Open | The v9 stage spread of 36.8 ps exceeds the 20 ps target. |
+| Wired | WRX-01 | Open | No passing startup for a new recovery run. The v9 comparison had 304 PRBS7 mismatches in 2,092 bits. |
+| RF | LO-05 and XT-08 | Open | All eight buffered mixer paths missed the sampled off limit with the upper tone. Leakage and board drive remain unqualified. |
+| RF | R3 | Open | Direct ADC injection with an ideal clock cannot establish at least 4 ENOB through the DAC loopback. |
+| RF | R5 | Open | Separate mixer, filter and converter traces cannot establish reception through the connected chain with its actual clock. |
+
+For a standalone download, use the accompanying files by name. Relative links refer to the repository checkout.
+
+[Risk register](../../../projects/programmable_transceiver_platform/spec/risk-register.md) with SHA-256 `abf38f8dc7f81c4f23419e0fa99ad1bd708b5fbd2abbca15bdbb326c6ac5f87f`.
+
 [Bring-up procedure](../../../projects/programmable_transceiver_platform/spec/bring-up.md)
 with SHA-256 `a795143419f59e21b6882502cd6afce093497baa9690d7c51a987585ee9e688e`.
 

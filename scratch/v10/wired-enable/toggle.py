@@ -4,13 +4,18 @@ from pathlib import Path
 import numpy as np
 from replay import here,ref,digest
 
-def analyze(deck,rc,raw):
+def analyze(deck,rc,raw,pfd=False):
     cmds=re.findall(r'^\s*\.?tran\s+\S+\s+([0-9.e+-]+)([nup]?)\s',deck,re.M|re.I)
     if len(cmds)!=1:raise ValueError('expected one transient stop')
     number,unit=cmds[0]
     stop=float(number)*dict(n=1,u=1000,p=.001).get(unit.lower(),1e9)
     assert 'wrdata tran.txt v(qck) v(d0) v(d1) v(d2) v(d3) v(vctrl) sup sdn v(ph0) v(holdp) v(ckp0)' in deck
-    assert 'VPFD pfd 0 0' in deck and 'VREG vreg 0 2.95' in deck
+    if pfd:
+        paired=(here/'toggle/fw-300/tb.cir').read_text()
+        assert paired.count('VPFD pfd 0 0')==1
+        assert deck==paired.replace('VPFD pfd 0 0','VPFD pfd 0 3.3')
+    else:assert 'VPFD pfd 0 0' in deck
+    assert 'VREG vreg 0 2.95' in deck
     assert 'VDD vdd 0 3.3' in deck and '.option temp=27 ' in deck
     corner,=re.findall(r'^\.lib \S+ (typical|ff|ss)$',deck,re.M)
     pulses=[]
@@ -42,10 +47,23 @@ def analyze(deck,rc,raw):
         out[label]=dict(edges_ns=edges.round(6).tolist(),count=len(edges),
                         first25=int(sum(edges<=begin+25)),max_gap_ns=float(max(np.diff(np.r_[begin,edges,stop]))),
                         last100_MHz=freq)
+    if pfd:
+        assert 'VREF refs 0 PULSE(0 3.3 5n 200p 200p 1.313333e-08 2.666667e-08)' in deck
+        hold=a[t>=begin,10]
+        out['hold_max_V']=float(max(hold))
+        out['hold_released']=bool(max(hold)<.33)
+        out['target_MHz']=16/2.666667e-8/1e6
+        out['observed_ns']=float(t[-1]-begin)
+        out['limitations']=['static rails','ideal enable and bias','no feedback clock trace',
+                            'line PLL mode only','less than 300 ns after re-enable']
+        for key in ['ph0','ckp0']:
+            rate=out[key]['last100_MHz']
+            out[key]['within_one_percent']=bool(rate is not None and abs(rate/out['target_MHz']-1)<=.01)
     return out
 
 def check(case,src=None):
     dst=here/'toggle'/case
+    pfd=case=='fw-300-pfd'
     if src:
         d=src/case
         for name,h in ref['inputs'].items():
@@ -53,7 +71,7 @@ def check(case,src=None):
         raw=(d/'tran.txt').read_bytes()
         deck=(d/'tb.cir').read_text()
         rc=int(re.search(r'^rc=(\d+)$',(d/'docker-rc.txt').read_text(),re.M)[1])
-        report=analyze(deck,rc,raw)
+        report=analyze(deck,rc,raw,pfd)
         if case=='fw-toggle':
             # This runner failed while serializing its result after simulation.
             assert 'not JSON serializable' in (d/'run.out').read_text()
@@ -71,7 +89,7 @@ def check(case,src=None):
         if name.endswith('.spice'):assert digest(gzip.decompress((here/(name+'.gz')).read_bytes()))==h
     deck=(dst/'tb.cir').read_text()
     raw=gzip.decompress((dst/'tran.txt.gz').read_bytes())
-    result=analyze(deck,saved['rc'],raw)
+    result=analyze(deck,saved['rc'],raw,pfd)
     assert result==saved
     if case=='fw-toggle-ff':assert not analyze(deck,0,raw)['complete']
     print(case,result['end_ns'],result['complete'],[(v['count'],v['first25'],v['last100_MHz']) for v in (result.get(n) for n in ('ph0','ckp0')) if v])

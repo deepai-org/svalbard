@@ -115,3 +115,20 @@ This supports a short response after an extended disable on the
 ideal stimulus. It leaves the routed slew, regulator loading, actual
 100.5 µs SPI interval, sustained clocks and closed-loop frequency
 unverified. Run toggle.py to include this case in the comparison.
+
+### Line PLL comparison
+
+The fw-300-pfd TT deck changes only VPFD to 3.3 V in fw-300. The
+37.5 MHz reference and /16 feedback setting target 600 MHz. HOLD
+at the ring stayed below 0.046 V over 20–300 ns. The PH0 and CKP0
+counts rose from 48 to 152 each and VCTRL ended at 1.179 V. The
+final PH0 rising edge was at 299.458 ns. Mean edge rates over the
+last 100 ns were 679.514 and 679.513 MHz, about 13.25% above target.
+The final PH0 period was still changing. The saved vectors omit FBCK.
+This run shows the effect of releasing the PFD but cannot establish
+settled frequency, division, 300 ns after restart or wired data
+recovery. Data-vote mode holds the PFD in reset.
+
+The replay checks the single-line deck difference and measures HOLD
+and the two clock rates. It reports whether each rate lies within 1%
+of target for comparison with the RF startup screen.

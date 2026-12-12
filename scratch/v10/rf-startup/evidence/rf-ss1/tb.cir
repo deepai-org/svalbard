@@ -1,0 +1,51 @@
+* RF line-PLL ss 40 MHz H2D, 16x, prescale /16
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_ss
+.option temp=32 gmin=1e-12 reltol=1e-3
+
+.include pt_pll_ring.rc.spice
+.include cdr.rcfix.spice
+.include prescale.ext.spice
+VDD vdd 0 3.5
+VREG vreg 0 2.9529
+VREF refs 0 PULSE(0 3.5 5n 200p 200p 12.3n 25n)
+RREF refs ref 100
+CREF ref 0 10f
+VEN ens 0 PWL(0 0 2n 0 2.1n 3.5)
+REN ens en 100
+VENR ensr 0 PWL(0 0 2n 0 2.1n 3.5)
+RENR ensr enr 100
+IRB vreg ribias PWL(0 0 2n 0 2.1n 10u)
+RIB en ib 260k
+VPRE pre 0 1.1427
+VPC pc 0 PWL(0 3.5 25n 3.5 26n 0)
+SPRE vctrl pre pc 0 swpre
+.model swpre sw vt=1.65 vh=0.1 ron=50 roff=1e12
+.option rshunt=1e10
+.options klu
+.option method=gear maxord=2 reltol=2e-3 vntol=1e-5 abstol=1e-10
+XPLL refp enr 0 0 holdp ribias ph0 ph1 ph2 ph3 ph4 ph5 ph6 ph7 lock fbck refo vctrl 0 0 0 0 0 0 0 0 0 0 0 0 0 vdd vreg 0 pt_pll_ring
+XCDR vdd 0 ib en vdd 0 0 vdd 0 0 0 0 0 0 0 0 0 0 0 ibp holdp vctrl ref 0 refp pb 0 0 0 0 0 0 pt_cdr
+XHF ph0 vdd 0 0 0 vdd hf vdd 0 pt_prescale
+.ic v(vctrl)=1.1427 v(xpll.a_4186_42096.n0)=1.1427 v(xpll.a_4186_42096.n1)=1.1427 v(xpll.a_4186_42096.n2)=1.1427 v(xpll.a_4186_42096.n3)=1.1427 v(xpll.a_4186_42096.n4)=1.1427 v(xpll.a_4186_42096.t0)=1.1427 v(xpll.a_4186_42096.t1)=1.1427 v(xpll.a_4186_42096.t2)=1.1427 v(xpll.a_4186_42096.t3)=1.1427 v(xpll.a_4186_42096.t4)=1.1427 v(xpll.a_4186_42096.t5)=1.1427 v(xpll.a_4186_42096.t6)=1.1427
+C_ph0 ph0 0 0.434028p
+C_ph1 ph1 0 0.153075p
+C_hf hf 0 0.290265p
+C_refp refp 0 0.0762426p
+C_holdp holdp 0 0.0668685p
+C_vctrl vctrl 0 0.0716235p
+C_enr enr 0 1.32787p
+C_en en 0 1.7599p
+C_ribias ribias 0 0.698271p
+C_fbck fbck 0 0.906245p
+C_lock lock 0 0.542975p
+.save v(ph0) v(ph1) v(hf) v(fbck) v(refp) v(holdp) v(vctrl) v(en) v(enr) v(ribias)
+.control
+set wr_singlescale
+tran 5p 65n 0 4p uic
+wrdata tran.txt v(ph0) v(ph1) v(hf) v(fbck) v(refp) v(holdp) v(vctrl) v(en) v(enr) v(ribias)
+quit
+.endc
+.end

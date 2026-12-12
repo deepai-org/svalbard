@@ -1,0 +1,151 @@
+{
+  "inputs": {
+    "scratch/reviews/rc_audit/rcx.py": "882b210c2cf85191d8df0a9f69c674ec52889cb2bedd7c0d99df2a14e9c39db6",
+    "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r3_rf.ext.spice": "9c3d0a6a7056c4bb5b9f1f3bf9b0d6c17eef779df2eaadc9f59524f4eeb33bc2",
+    "projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r3_rf.gds": "b66cdb3cb3d3ac11568ab7011c09a514d63cc4b6b50001d91942cba3fe4d3127"
+  },
+  "sha256": "798770e8de834b10d533f130133d606cf817f266990164bd5dc74e19fb8fc3ec",
+  "report": {
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/tmp/v9b-publish-main/projects/programmable_transceiver_platform/analog/pll_vreg/generated/pt_pll_vreg2_r3_rf.gds",
+    "gds_sha256": "b66cdb3cb3d3ac11568ab7011c09a514d63cc4b6b50001d91942cba3fe4d3127",
+    "top": "pt_pll_vreg2",
+    "tol": "0.001",
+    "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+    "supplies_resisted": false,
+    "fixcap": {
+      "ground_c_before_pf": 13.678,
+      "ground_c_after_pf": 2.806,
+      "ground_c_ref_pf": 2.806,
+      "coupling_pairs_added": 0,
+      "coupling_added_pf": 0.0,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 44,
+      "nets_with_r": 17,
+      "resistors": 58617,
+      "r_total_ohm": 5885311.1,
+      "coupling_pf": 5.51
+    },
+    "coverage_routed": {
+      "nets": 43,
+      "with_r": 17,
+      "without_r": [
+        [
+          46.0,
+          "INP"
+        ],
+        [
+          23.2,
+          "NB"
+        ],
+        [
+          7.1,
+          "RB_16"
+        ],
+        [
+          7.0,
+          "R2_1"
+        ],
+        [
+          6.1,
+          "RB_4"
+        ],
+        [
+          6.1,
+          "RB_15"
+        ],
+        [
+          6.0,
+          "RB_6"
+        ],
+        [
+          6.0,
+          "RB_13"
+        ],
+        [
+          5.9,
+          "R2_4"
+        ],
+        [
+          5.7,
+          "R2_6"
+        ],
+        [
+          5.7,
+          "R2_5"
+        ],
+        [
+          5.6,
+          "RB_9"
+        ],
+        [
+          5.6,
+          "RB_8"
+        ],
+        [
+          5.6,
+          "RB_7"
+        ],
+        [
+          5.6,
+          "RB_3"
+        ],
+        [
+          5.6,
+          "RB_2"
+        ],
+        [
+          5.6,
+          "RB_12"
+        ],
+        [
+          5.6,
+          "RB_11"
+        ],
+        [
+          5.6,
+          "RB_10"
+        ],
+        [
+          5.5,
+          "R2_7"
+        ]
+      ]
+    },
+    "ground_c_check": {
+      "nets": 43,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "VIN",
+          0.0
+        ],
+        [
+          "VG_CDR",
+          0.0
+        ],
+        [
+          "TB_E",
+          0.0
+        ],
+        [
+          "TA_E",
+          0.0
+        ],
+        [
+          "TA",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": true
+  }
+}

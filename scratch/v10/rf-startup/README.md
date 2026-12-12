@@ -31,3 +31,24 @@ In the negative control, external LO selection comes before regulation.
 Both regulated enables stay low through the entire toggle sequence even
 though the SPI commits succeed and the converter clock mux selects HF.
 This is a cause of a stopped clock independent of the analog startup risk.
+
+## RF layout and startup controls
+
+On the build host, run `bash bind.sh` to check placement and recursive
+geometry in the unfilled and signed v9 RF chips. Run `bash extract.sh DIR`
+with an empty existing directory, then `python3 models.py DIR` to archive.
+Use `python3 models.py` alone to verify hashes and pin order offline. The
+generic extractor picks the first subcircuit for its reference comparison,
+which flags clockmux and prescale. The named master ports match in order.
+Only 17 of 43 regulator nets have extracted resistance. See the retained
+coverage list before interpreting any regulator result.
+
+Use `python3 trace.py` to remeasure saved transients. Replay one with
+`python3 trace.py --prepare rf-tt1 /tmp/replay` then `bash run.sh /tmp/replay`
+with a fresh destination. The original generators use local staging paths.
+These C6 controls use the older CDR model, capacitive prescaler, fixed
+rails, idealized bias current, lumped maximum routing capacitances and
+artificial VCTRL precharge. TT has no PH0 rises from 25 to 65 ns. SS has
+13 and one prescaler rise. Neither establishes lock or a cold start.
+The initial FF solve was interrupted after advancing only 0.09 ns in
+over two minutes. It provides no circuit verdict.

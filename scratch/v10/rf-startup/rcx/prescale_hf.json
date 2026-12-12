@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "scratch/reviews/rc_audit/rcx.py": "882b210c2cf85191d8df0a9f69c674ec52889cb2bedd7c0d99df2a14e9c39db6",
+    "projects/programmable_transceiver_platform/analog/timing/generated/prescale.ext.spice": "1f88ea92a89ff39137892e884d8cf975d51509fb96024aec7b58259c83bc7316",
+    "projects/programmable_transceiver_platform/analog/timing/generated/prescale.gds": "c4b0a142c4e5ffebfb1271834a2f5d7367e697998f437419eb3462ed6398cba5"
+  },
+  "sha256": "7871098a5b4a530003394015487c51737a764d7ca499c3fc9de5454e511bad06",
+  "report": {
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/tmp/v9b-publish-main/projects/programmable_transceiver_platform/analog/timing/generated/prescale.gds",
+    "gds_sha256": "c4b0a142c4e5ffebfb1271834a2f5d7367e697998f437419eb3462ed6398cba5",
+    "top": "pt_prescale",
+    "tol": "0.001",
+    "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+    "supplies_resisted": true,
+    "fixcap": {
+      "ground_c_before_pf": 0.85,
+      "ground_c_after_pf": 0.457,
+      "ground_c_ref_pf": 0.457,
+      "coupling_pairs_added": 215,
+      "coupling_added_pf": 0.159,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 59,
+      "nets_with_r": 59,
+      "resistors": 744,
+      "r_total_ohm": 237226.4,
+      "coupling_pf": 0.254
+    },
+    "coverage_routed": {
+      "nets": 35,
+      "with_r": 35,
+      "without_r": []
+    },
+    "ground_c_check": {
+      "nets": 40,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "VDD",
+          0.0
+        ],
+        [
+          "XS3.QB",
+          0.0
+        ],
+        [
+          "XS1.ENB",
+          0.0
+        ],
+        [
+          "D4",
+          0.0
+        ],
+        [
+          "XS1.Y",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": false
+  }
+}

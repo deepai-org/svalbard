@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "scratch/reviews/rc_audit/rcx.py": "882b210c2cf85191d8df0a9f69c674ec52889cb2bedd7c0d99df2a14e9c39db6",
+    "projects/programmable_transceiver_platform/analog/wired_rx/generated/cdr.ext.spice": "c7060e05714447e94552b421821621d4af2e809c8f5a7fed1fe43fc23806684c",
+    "scratch/timing/handoff/cdr.gds": "c196e0ba85828933d0cf22fb708928f2e3dce45255575e0a3cb9e0ac663dad6e"
+  },
+  "sha256": "fdcfdc7993b03d7553134a49432752c7c75e9d4c7f2fa821e9b485e874ee2bde",
+  "report": {
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/tmp/v9b-publish-main/scratch/timing/handoff/cdr.gds",
+    "gds_sha256": "c196e0ba85828933d0cf22fb708928f2e3dce45255575e0a3cb9e0ac663dad6e",
+    "top": "pt_cdr",
+    "tol": "0.001",
+    "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+    "supplies_resisted": true,
+    "fixcap": {
+      "ground_c_before_pf": 10.862,
+      "ground_c_after_pf": 3.085,
+      "ground_c_ref_pf": 3.085,
+      "coupling_pairs_added": 0,
+      "coupling_added_pf": 0.0,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 174,
+      "nets_with_r": 173,
+      "resistors": 4913,
+      "r_total_ohm": 4735887.7,
+      "coupling_pf": 3.888
+    },
+    "coverage_routed": {
+      "nets": 132,
+      "with_r": 132,
+      "without_r": []
+    },
+    "ground_c_check": {
+      "nets": 163,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "ge2_s0",
+          0.0
+        ],
+        [
+          "ge5_s0",
+          0.0
+        ],
+        [
+          "dn2b",
+          0.0
+        ],
+        [
+          "t5n",
+          0.0
+        ],
+        [
+          "VDD_PLL_SW",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": true
+  }
+}

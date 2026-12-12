@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "scratch/reviews/rc_audit/rcx.py": "882b210c2cf85191d8df0a9f69c674ec52889cb2bedd7c0d99df2a14e9c39db6",
+    "scratch/timing/handoff/clockmux.ext.spice": "6cbb6a9445739fa4fdecde8bdf4a8b2c8252843b3b21ffca7cd8de479966365e",
+    "scratch/timing/handoff/clockmux.gds": "69167133531dab6539e9d39b68e2e91129f922eac4a7278d8c6e73789122db95"
+  },
+  "sha256": "c997d8baee148707a2376c0df6b0ca599578c1c1dd97cd850f7bb1fccbbc3863",
+  "report": {
+    "recipe": "diag",
+    "magic_selection": [
+      "extresist threshold 0",
+      "extresist mindelay 0",
+      "extresist minresist 0"
+    ],
+    "gds": "/tmp/v9b-publish-main/scratch/timing/handoff/clockmux.gds",
+    "gds_sha256": "69167133531dab6539e9d39b68e2e91129f922eac4a7278d8c6e73789122db95",
+    "top": "pt_clockmux",
+    "tol": "0.001",
+    "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+    "supplies_resisted": true,
+    "fixcap": {
+      "ground_c_before_pf": 1.275,
+      "ground_c_after_pf": 0.552,
+      "ground_c_ref_pf": 0.552,
+      "coupling_pairs_added": 98,
+      "coupling_added_pf": 0.001,
+      "coupling_pairs_without_node": 0,
+      "nets_given_ground_cap": 0
+    },
+    "stats": {
+      "signal_nets": 95,
+      "nets_with_r": 95,
+      "resistors": 986,
+      "r_total_ohm": 134724.2,
+      "coupling_pf": 0.362
+    },
+    "coverage_routed": {
+      "nets": 61,
+      "with_r": 61,
+      "without_r": []
+    },
+    "ground_c_check": {
+      "nets": 61,
+      "max_rel_err": 0.0,
+      "worst": [
+        [
+          "XMS.Z1",
+          0.0
+        ],
+        [
+          "XMW.Z1",
+          0.0
+        ],
+        [
+          "XMC.Z1",
+          0.0
+        ],
+        [
+          "WS_REF",
+          0.0
+        ],
+        [
+          "WS_WCK",
+          0.0
+        ]
+      ]
+    },
+    "ports_match_ref": false
+  }
+}

@@ -8,7 +8,8 @@ startup=src.name=='contact-startup'
 deck=src/('startup.spice' if startup else 'contact.spice')
 wave=src/'mixer-switches.dat'
 metrics=Path(sys.argv[2])
-end=(4 if startup else 180)*1e-9
+early=len(sys.argv)==4 and sys.argv[3]=='--early'
+end=(4 if startup else 20 if early else 180)*1e-9
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 with wave.open() as f:
     names=f.readline().lower().split()
@@ -50,6 +51,7 @@ for ch in ('i','q'):
             return dict(lowest_cycle_peak_V=float(min(map(max,segs))),highest_cycle_minimum_V=float(max(map(min,segs))),off_limit_missed_cycles=sum(bool(min(z)>.5) for z in segs))
         assert stats(4)==expected[label]
         results[label]=dict(gate=lo,diffusions=[rf,x],devices=count,last_four=stats(4))
-        if not startup:results[label]['last_240']=stats(240)
+        if early:results[label]['last_24']=stats(24)
+        elif not startup:results[label]['last_240']=stats(240)
 assert set(results)==set(expected)
 print(json.dumps(dict(inputs={p.name:sha(p) for p in files},samples=len(t),switches=results),indent=2))

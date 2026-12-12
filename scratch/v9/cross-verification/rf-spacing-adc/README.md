@@ -5,3 +5,7 @@ Run `python3 replay.py` in this directory in a full checkout. It checks input ha
 Both tests use the maximum-corner RF and baseband loads and an ideal 40 MHz ADC clock. The contact test replaces ideal quadrature with the external LO path at TT and nominal package conditions. Each LO wire is represented by 22 fF. Distributed LO wiring, package variation and clock recovery are outside this test.
 
 Both channels returned −20, −8, −8, −8 in each test. All eight contact paths missed the 0.50 V turn-off limit every period. Four conversions do not establish mixer operation or demodulation accuracy.
+
+## Low drive at startup
+
+Run `python3 check_low.py` for the 1 Vpp per leg TT control. Only the four source amplitudes and transient duration change relative to the 4 Vpp contact deck. The checker derives the gate and both diffusion nodes for each switch bank from the mixer netlists. In the 10–20 ns window all eight paths missed the 0.50 V turn-off limit in 24 of 24 periods with nominal 22 fF LO wires. This short window tests startup. It cannot establish settled operation, package leakage or a minimum usable drive.

@@ -49,3 +49,16 @@ netlists matched the release runner's independent extractions byte for
 byte. The cut test caught all eight expected fault types. K9 also caught
 the four seeded output-enable, polarity, bypass-pull and power-switch
 defects. These digital checks do not qualify RF analog operation.
+
+The width audit covers 26,679 segments across 813 fixed nets. The raw and
+preview reports match byte for byte. No drawn area was missing. Distinguish
+the 23 fixed protected nets from the wider freeze set. All 23 have zero
+Metal1 length and only 1×2 or 2×2 via arrays. Of the other 790 fixed nets,
+331 use Metal1. RAIL_rf_tx uses 64.84 µm of Metal2, an exception to the
+planned Metal3–5 restriction. Keep this exception visible at review.
+
+The remaining four protected paths are existing straps. A 0.5 µm mesh
+on streamed metal gives 7.3321 Ω for RF_TX_N, 3.6111 Ω for RF_TX_P,
+15.0548 Ω for VREG_CDR and 6.6511 Ω for VREG_TX. Each matches its v8
+mesh result. These values use a different resistance model from the
+DEF path comparison in strict.json.

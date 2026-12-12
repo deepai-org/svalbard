@@ -195,4 +195,32 @@ for seed, expected in [('none',None), ('flip_output_oe','pad_ctl_mismatch'),
     assert row['seed_defect']['mode'] == seed and row['seed_defect']['applied'] is bool(expected)
     assert row['pass_'] is (expected is None)
     assert {fault['kind'] for fault in row['p0_findings']} == ({expected} if expected else set())
+
+width_data = gzip.decompress((here/'routes/widths.json.gz').read_bytes())
+assert hashlib.sha256(width_data).hexdigest() == ref['final-stream-check/widths.json']
+widths = json.loads(width_data)
+fixed = unfilled['nets']
+assert set(fixed) == set(widths)
+assert sum(r['segment_count'] for r in widths.values()) == 26679
+for name, width in widths.items():
+    assert width['segment_count'] > 0 and width['layers']
+    assert all(w['missing_um2'] == w['missing_regions'] == 0 for w in width['layers'].values())
+protected = {n for n in fixed if fixed[n]['protected']}
+assert len(protected) == 23 and protected == set(nets).intersection(fixed)
+assert sum('Metal1' in row['layers'] for row in widths.values()) == 331
+assert {n for n in protected if 'Metal2' in widths[n]['layers']} == {'RAIL_rf_tx'}
+for name in protected:
+    assert 'Metal1' not in widths[name]['layers']
+    assert nets[name]['m1_um'][1] == nets[name]['single_cut'][1] == 0
+    arrays = fixed[name]['via_counts']
+    assert arrays and all(v.endswith(('_2X2', '_1X2')) for v in arrays)
+straps = read('routes/strap-comparison.json')
+paths = read('routes/paths.json')
+assert set(straps) == set(paths) == set(nets)-protected == {'RF_TX_N','RF_TX_P','VREG_CDR','VREG_TX'}
+for name, values in straps.items():
+    mesh = read('routes/'+name+'-resistance.json')
+    path = paths[name]
+    assert path['reached'] and path['via4_in_component'] == path['placement_via4'] == mesh['via4_count']
+    assert mesh['max_pitch_um'] == 0.5 and abs(mesh['residual_A']) < 1e-10
+    assert values['passed'] and 0 < mesh['resistance_ohm'] == values['candidate_ohm'] <= values['v8_ohm']
 print("Selected RF checks passed", raw)

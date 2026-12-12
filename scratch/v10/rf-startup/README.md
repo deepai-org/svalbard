@@ -153,3 +153,10 @@ ramp generation command. It changes only the linear solver. The KLU
 attempt was stopped early at 1.637 µs due to slow progress. SPARSE
 completed a short 14 µs ramp pilot with unchanged tolerances. Neither
 the pilot nor the regulator-only restart establishes ring startup.
+
+For line PLL mode, HOLD at the ring must be high before enable (−5 to
+−1 ns) and low throughout the 20–320 ns measurement window. The 90%
+and 10% screening thresholds use the CDR's VDD_PLL_SW supply, modeled
+as VDD. See analog/wired_rx/cdr.spice, XMN13–14 and XMP13–14. This
+is specific to line PLL mode. Wired recovery mode holds the PFD in reset.
+The time-grid check includes the sample interval crossing 20 ns.

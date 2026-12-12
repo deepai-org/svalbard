@@ -11,13 +11,20 @@ def analyze(t,x):
     assert np.isfinite(t).all() and all(np.isfinite(v).all() for v in x.values())
     assert np.all(np.diff(t)>0) and t[0]<-5 and t[-1]>=319.999
     m=(t>=20)&(t<=320.0001)
-    assert max(np.diff(t[m]))<=.0041
+    # Include the interval crossing 20 ns so missing early data cannot pass.
+    assert np.any((t>=-5)&(t<=-1))
+    assert max(np.diff(t)[t[1:]>=20])<=.0041
     bad=[]
     result={'rows':len(t),'max_step_ps':float(max(np.diff(t[m]))*1e3)}
     for name in ctrl:
         v=x[name]/x['vdd'].clip(.01)
         if max(v[(t>=-5)&(t<=-1)])>.1 or min(v[m])<.9:
             bad.append(name)
+    # The CDR drives HOLD high when disabled, then releases the ring
+    # PFD for line-PLL operation (analog/wired_rx/README.md).
+    hold=x['pll_cdr.HOLD']/x['vdd'].clip(.01)
+    if min(hold[(t>=-5)&(t<=-1)])<.9 or max(hold[m])>.1:
+        bad.append('pll_cdr.HOLD')
     for name in ['dist','txen','hfen']:
         if min(x[name][m]/x['vdd'][m].clip(.01))<.9:bad.append(name)
     for name in ['rx','tx','vdd','cdr.IBIAS','pll_cdr.IBIAS','pll_cdr.ATB_VCTRL','pll_cdr.HOLD','pll_cdr.LOCK']:
@@ -51,16 +58,21 @@ def selftest():
     t=np.arange(-6,320.003,.004)
     x={k:np.full_like(t,3.) for k in ['rx','tx','vdd','dist','txen','hfen','cdr.IBIAS','pll_cdr.IBIAS','pll_cdr.ATB_VCTRL','pll_cdr.HOLD','pll_cdr.LOCK']}
     x.update({k:3.*(t>=0) for k in ctrl})
+    x['pll_cdr.HOLD']=3.*(t<0)
     x.update({k:3.*(((t-.35)%(1000/f))<500/f) for k,f in clocks.items()})
     # Shift divided edges away from the input crossings.
     for k in ('pll_cdr.FBCK','clockmux.HF'):x[k]=np.roll(x[k],40)
     assert analyze(t,x)['screen_failures']==[]
-    for k in ctrl+list(clocks):
+    for k in ctrl+['pll_cdr.HOLD']+list(clocks):
         for level in (0.,3.):
             assert k in analyze(t,dict(x,**{k:np.full_like(t,level)}))['screen_failures']
     assert 'pll_cdr.PH0' in analyze(t,dict(x,**{'pll_cdr.PH0':x['pll_cdr.PH0']*(t<270)}))['screen_failures']
     assert 'clockmux.HF division' in analyze(t,dict(x,**{'clockmux.HF':x['pll_cdr.PH0']}))['screen_failures']
-    print('synthetic reference passed, stuck controls, stopped clocks, short burst and wrong division rejected')
+    keep=(t<19.9)|(t>20.1)
+    try:analyze(t[keep],{k:v[keep] for k,v in x.items()})
+    except AssertionError:pass
+    else:raise AssertionError('missing start of measurement window')
+    print('synthetic reference passed, stuck HOLD/enables, stopped clocks, short burst, missing samples and wrong division rejected')
 
 def evaluate(folder,archive=False):
     info=json.loads((folder/'inputs.json').read_text())

@@ -228,6 +228,7 @@ from read_drc import check as recount
 for tag, stream, deck, count in (
         ('chip_density',raw,'density',1270),
         ('chip_antenna',raw,'antenna',0),
+        ('final_filled_antenna',filled,'antenna',0),
         ('final_filled_density',filled,'density',0),
         ('chip_filled_density_negctl','2aa83d59ed4c2caa839d7939ed41d3723066dc3493e3e9141d63dd2e8e78eab1','density',3)):
     assert recount(here/'drc'/tag,stream,deck,count) == read(f'drc/{tag}/recount.json')
@@ -308,4 +309,18 @@ for name, sha in [('chip_pt_chip_top',raw), ('fill_analog_filled',filled),
     assert report['sha256'] == sha and report['diodes'] == 1656
     assert report['uncovered'] == report['uncovered_area_dbu2'] == 0
     assert report['control_exact'] and report['control_uncovered'] == 1
+for path,digest in manifest(release_dir/'k10.sha256').items():
+    assert hashlib.sha256((release_dir/Path(path).name).read_bytes()).hexdigest()==digest
+real = read('release/real.json')
+seed = read('release/seeded.json')
+assert real['gds']==seed['gds'] and not real['seeded']
+assert real['fail']==real['in_pad']==real['in_boxes']==real['in_boxes_block']==0
+assert len(real['touch'])==7 and not any(real['touch'].values())
+assert sum(real['dummies'].values())==738220
+assert all(real['dummies'][layer]==v['total'] for layer,v in ribbon['dummy'].items())
+assert seed['seeded']=={'Metal1':1,'pad':1,'boxes':1}
+assert seed['fail']==3 and seed['in_pad']==seed['in_boxes']==1
+assert seed['touch']['Metal1']==sum(seed['touch'].values())==1
+assert seed['in_pad_per_layer']['Metal3']==sum(seed['in_pad_per_layer'].values())==1
+assert all(seed['dummies'][k]-v==int(k in ('Metal1','Metal2','Metal3')) for k,v in real['dummies'].items())
 print("Selected RF checks passed", raw, stream['sha256'])

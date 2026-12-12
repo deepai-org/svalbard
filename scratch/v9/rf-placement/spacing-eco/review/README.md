@@ -78,4 +78,6 @@ connections and LO vertices match the raw layout. Both sets of LO routes
 have zero measured length mismatch. The nearest clearance is 229.645 µm.
 The TX mixer and summer geometries match their characterization layouts.
 All 1,656 diodes are covered in each stream. Removing one well box exposes
-one diode in each control. K10 inputs are included pending its results.
+one diode in each control. K10 found no shorts or intrusions across 738,220 dummy shapes.
+It detected all three seeded faults. The filled preview antenna XML
+also contains zero markers.

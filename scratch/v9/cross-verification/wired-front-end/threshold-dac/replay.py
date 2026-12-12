@@ -171,5 +171,5 @@ if __name__=='__main__':
         run(sys.argv[2],Path(sys.argv[3]))
     else:
         assert len(sys.argv)==1
-        for mode in ('alternating','paired','trim','rc','n5'):
+        for mode in ('alternating','paired','trim','rc','n5','offset'):
             run(mode,None)

@@ -37,3 +37,7 @@ Run `python3 registers/check.py` with Icarus Verilog. Supply the six-a routed DE
 The n5 runs set the same n0 and n2 bits on all four edge samplers with the R+C model. Data samplers stayed untrimmed. Both polarities reached ±250 mV. The negative transition was bracketed between −300 and −275 mV on every edge sampler. The positive transition was bracketed between +300 and +400 mV on E0–E2 and between +275 and +400 mV on E3. The midscale sweep used 2 mV increments from −36 to +44 mV. Data samplers had no stable low in that range. Their null lower bounds preserve this limitation.
 
 At codes 127 and 128 every edge sampler had four or five input levels where successive clock samples gave opposite decisions. The resulting step intervals include zero and values above 4 mV. This test cannot establish the midscale step or compliance across all codes.
+
+## Untrimmed offset
+
+The earlier −24 to +16 mV sweep found no stable low at midscale. With the same unloaded R+C slicer, alternating selectors and complementary codes 127/128, the expanded sweep covers −120 to −20 mV in 2 mV increments at 0.45 V common mode. The 336 ns decks save only the measured voltages to limit ngspice memory use. Both data and edge transitions are negative. Across both codes, the data brackets span −42 to −30 mV and the edge brackets span −76 to −56 mV. The inferred step intervals are −10 to +14 mV for E0–E2 and −6 to +16 mV for E3. These intervals include zero and exceed the 4 mV limit at the upper bound. They establish neither monotonicity nor a step violation.

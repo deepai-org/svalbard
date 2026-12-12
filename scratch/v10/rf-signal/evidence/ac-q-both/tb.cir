@@ -1,0 +1,102 @@
+* 1 V differential AC test at the RX input, q both
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.temp 27
+.option rshunt=1e11 gmin=1e-10
+.include bbfilter_q.ext.spice
+.include bb_tap.ext.spice
+VSS VSS 0 0
+VDD RAIL_rf_rx VSS 3.3
+* Standalone TT characterization stimulus: 0 dB PGA, cap code 0, reset Q trim.
+Vfc0 c_bbfilter_byp_s1 VSS 0
+Vfc1 c_bbfilter_byp_s23 VSS 0
+Vfc2 c_bbfilter_dir_tx VSS 0
+Vfc3 c_bbfilter_i_cut[0] VSS 0
+Vfc4 c_bbfilter_i_cut[1] VSS 0
+Vfc5 c_bbfilter_i_cut[2] VSS 0
+Vfc6 c_bbfilter_i_cut[3] VSS 0
+Vfc7 c_bbfilter_i_cut[4] VSS 0
+Vfc8 c_bbfilter_i_cut[5] VSS 0
+Vfc9 c_bbfilter_i_cut[6] VSS 0
+Vfc10 c_bbfilter_i_dcf[0] VSS 0
+Vfc11 c_bbfilter_i_dcf[1] VSS 0
+Vfc12 c_bbfilter_i_dcf[2] VSS 0
+Vfc13 c_bbfilter_i_dcf[3] VSS 0
+Vfc14 c_bbfilter_i_dcf[4] VSS 0
+Vfc15 c_bbfilter_i_dcf[5] VSS 0
+Vfc16 c_bbfilter_i_dcf[6] VSS 0
+Vfc17 c_bbfilter_i_dcf[7] VSS 0
+Vfc18 c_bbfilter_i_dcf[8] VSS 0
+Vfc19 c_bbfilter_i_en VSS 3.3
+Vfc20 c_bbfilter_i_gain[0] VSS 0
+Vfc21 c_bbfilter_i_gain[1] VSS 0
+Vfc22 c_bbfilter_i_gain[2] VSS 3.3
+Vfc23 c_bbfilter_i_gain[3] VSS 0
+Vfc24 c_bbfilter_i_gain[4] VSS 0
+Vfc25 c_bbfilter_i_gain[5] VSS 0
+Vfc26 c_bbfilter_i_gainc[0] VSS 0
+Vfc27 c_bbfilter_i_gainc[1] VSS 0
+Vfc28 c_bbfilter_i_qt[0] VSS 0
+Vfc29 c_bbfilter_i_qt[1] VSS 3.3
+Vfc30 c_bbfilter_i_qt[2] VSS 3.3
+Vfc31 c_bbfilter_i_qt[3] VSS 0
+Vfc32 c_bbfilter_inj VSS 0
+Vfc33 c_bbfilter_obs_sel[0] VSS 0
+Vfc34 c_bbfilter_obs_sel[1] VSS 0
+Vfc35 c_bbfilter_q_cut[0] VSS 0
+Vfc36 c_bbfilter_q_cut[1] VSS 0
+Vfc37 c_bbfilter_q_cut[2] VSS 0
+Vfc38 c_bbfilter_q_cut[3] VSS 0
+Vfc39 c_bbfilter_q_cut[4] VSS 0
+Vfc40 c_bbfilter_q_cut[5] VSS 0
+Vfc41 c_bbfilter_q_cut[6] VSS 0
+Vfc42 c_bbfilter_q_dcf[0] VSS 0
+Vfc43 c_bbfilter_q_dcf[1] VSS 0
+Vfc44 c_bbfilter_q_dcf[2] VSS 0
+Vfc45 c_bbfilter_q_dcf[3] VSS 0
+Vfc46 c_bbfilter_q_dcf[4] VSS 0
+Vfc47 c_bbfilter_q_dcf[5] VSS 0
+Vfc48 c_bbfilter_q_dcf[6] VSS 0
+Vfc49 c_bbfilter_q_dcf[7] VSS 0
+Vfc50 c_bbfilter_q_dcf[8] VSS 0
+Vfc51 c_bbfilter_q_en VSS 3.3
+Vfc52 c_bbfilter_q_gain[0] VSS 0
+Vfc53 c_bbfilter_q_gain[1] VSS 0
+Vfc54 c_bbfilter_q_gain[2] VSS 3.3
+Vfc55 c_bbfilter_q_gain[3] VSS 0
+Vfc56 c_bbfilter_q_gain[4] VSS 0
+Vfc57 c_bbfilter_q_gain[5] VSS 0
+Vfc58 c_bbfilter_q_gainc[0] VSS 0
+Vfc59 c_bbfilter_q_gainc[1] VSS 0
+Vfc60 c_bbfilter_q_qt[0] VSS 0
+Vfc61 c_bbfilter_q_qt[1] VSS 3.3
+Vfc62 c_bbfilter_q_qt[2] VSS 3.3
+Vfc63 c_bbfilter_q_qt[3] VSS 0
+Vfc64 c_bbfilter_rx_direct VSS 0
+Vfc65 island_off[1] VSS 0
+Ifbias_q RAIL_rf_rx BIAS_bbfilter_q 10u
+Xbbfilter_q BBQ_RX_P_rcv BBQ_RX_N_rcv DACQ_P DACQ_N BBQ_INJ_P BBQ_INJ_N ADCQ_P_drv ADCQ_N_drv BBQ_TX_P BBQ_TX_N BBQ_OBS_P BBQ_OBS_N BIAS_bbfilter_q c_bbfilter_q_en c_bbfilter_dir_tx c_bbfilter_inj c_bbfilter_rx_direct c_bbfilter_byp_s1 c_bbfilter_byp_s23 c_bbfilter_obs_sel[0] c_bbfilter_obs_sel[1] c_bbfilter_q_cut[3] c_bbfilter_q_cut[4] c_bbfilter_q_cut[5] c_bbfilter_q_cut[6] c_bbfilter_q_gain[0] c_bbfilter_q_gain[1] c_bbfilter_q_gain[2] c_bbfilter_q_gain[3] c_bbfilter_q_gain[4] c_bbfilter_q_gain[5] c_bbfilter_q_gainc[0] c_bbfilter_q_gainc[1] c_bbfilter_q_qt[0] c_bbfilter_q_qt[1] island_off[1] NC_bbfilter_q_atb_vcm NC_bbfilter_q_atb_vbp RAIL_rf_rx VSS c_bbfilter_q_qt[2] c_bbfilter_q_qt[3] c_bbfilter_q_cut[0] c_bbfilter_q_cut[1] c_bbfilter_q_cut[2] c_bbfilter_q_dcf[0] c_bbfilter_q_dcf[1] c_bbfilter_q_dcf[2] c_bbfilter_q_dcf[3] c_bbfilter_q_dcf[4] c_bbfilter_q_dcf[5] c_bbfilter_q_dcf[6] c_bbfilter_q_dcf[7] c_bbfilter_q_dcf[8] pt_bbfilter_q
+Xtap BBQ_OBS_P BBQ_OBS_N padp padn BBQ_INJ_P BBQ_INJ_N tib VSS VSS VSS tnb RAIL_rf_rx VSS pt_bb_tap
+VrxP BBQ_RX_P_rcv VSS 1.65 AC 0.5 0
+CoutP ADCQ_P_drv VSS 1p
+CinjP BBQ_INJ_P VSS 0.173402p
+VdacQP DACQ_P VSS 1.65
+VinjQP BBQ_INJ_P VSS 1.65
+VrxN BBQ_RX_N_rcv VSS 1.65 AC 0.5 180
+CoutN ADCQ_N_drv VSS 1p
+CinjN BBQ_INJ_N VSS 0.177105p
+VdacQN DACQ_N VSS 1.65
+VinjQN BBQ_INJ_N VSS 1.65
+.control
+set wr_singlescale
+set numdgt=12
+ac lin 5 1meg 9meg
+let core=mag(v(BBQ_INJ_P)-v(BBQ_INJ_N))
+let outgain=mag(v(ADCQ_P_drv)-v(ADCQ_N_drv))
+wrdata tran.txt core outgain
+quit
+.endc
+.end

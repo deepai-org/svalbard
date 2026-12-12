@@ -120,3 +120,7 @@ Run `python3 check_main.py` to compare the raw stream with the rejected layout. 
 Run `python3 check_signoff.py` and optionally supply the raw run's `signoff/signoff.json` to check byte identity. The full RF sign-off at 9bc1da8b had 14 passing checks and one informational unfilled density report. All 39 Boolean gates passed. Filled-layout main DRC and shuttle precheck are separate.
 
 The original self-test omitted pads.json when copying the run. The clean copy then failed the grid check. The revised fixture includes the pad boxes used by the RF_TX_P and RF_TX_N routed straps. The unchanged copy now passes. Deleting just the pad file reproduces two unfed entries and fails only grid connectivity. The archived before and after logs retain the original fault cases and this extra control. The collector, grid checks, layout and original sign-off report were unchanged.
+
+### TX rail crossing
+
+Run `python3 check_rail.py` to check the archived crossing coordinates and reject each missing layer. To reproduce the record with KLayout Python, supply the filled GDS and final routed DEF as positional arguments. The two 1 µm wide Metal2 segments are 33.36 and 31.48 µm long. At x = 919 µm the vertical segment passes under LO_IN and LO_IP on Metal3, TXLO_IP on Metal4 and BBI_TX_N on Metal5. The check verifies the full width of both Metal2 segments and the intersecting rectangles of those four signals in pt_top_wiring. A direct layer change would short another net on each proposed layer. The check does not rule out a different path.

@@ -11,6 +11,12 @@ bring-up.md, including the 50 ms POR wait and board sequencing. No analog
 settling, clock amplitude or lock is inferred here.
 
 With both rings off, enable the reference input and bias, apply island power,
+then set core.refchain.dist_en_pll (0x59 from 0x0011 to 0x0111
+in these runs, preserving other fields). Verify the PLL trunk via ATB 29
+on the bench. With the trunk disabled, both chips can show ring and bank
+output enables high while the root mirror leg remains disabled. See
+integration/core_bias.py for the two distinct gates. The digital test
+observes the pins only. Once distribution is enabled,
 clear both regulator bypass bits and allow the regulator sequencer to finish.
 This run used 110 µs (5,500 REF cycles) following the commit readback. The
 wait is clocked. Wall time without REF does not advance the counter.
@@ -24,7 +30,10 @@ cdr.state 2→0→2 with line_pll clear. The generated core bias and ring EN
 pins move together while TX remains enabled. Both edges reached the
 regulator-gated output on each chip. The low interval is **10,050 ns** at
 this SPI rate, roughly a thousand times the short diagnostic pulse.
-RF routes PH0 into prescale_hf /16 and selects host_follow for CONV_CLK.
+RF programs prescale_hf /16 before the first enable and selects
+host_follow for CONV_CLK after the last enable. Before disabling
+line_pll again, deselect host_follow for both host and converter clocks.
+Otherwise the register file refuses the commit (rule 0x35).
 There is no wired-style CKP0 receiver on RF.
 
 In the negative control, external LO selection comes before regulation.

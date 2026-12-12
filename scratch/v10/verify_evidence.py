@@ -50,6 +50,10 @@ def main():
     assert ideal['peak_bin']==[3,3]
     assert abs(ideal['mixer']['q_minus_i_deg']-91.27)<.01
     assert all(x['periods']==1440 and not x['misses'] for x in ideal['switches'].values())
+    buffered=front_compare.matched(SIGNAL/'evidence','cml','plus','settled','0')
+    assert buffered['peak_bin']==[3,3]
+    assert abs(buffered['mixer']['q_minus_i_deg']-87.70)<.01
+    assert all(x['periods']==x['misses']==1440 for x in buffered['switches'].values())
     if args.rtl:
         for name,flags in [('spi-replay',[]),('spi-board',['--board']),
                            ('recovery',['--board','--recover']),

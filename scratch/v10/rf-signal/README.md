@@ -182,3 +182,4 @@ ADC and recovered clock. They cannot establish R5 or leakage.
 | LO | RF MHz | I mV | Q mV | Q − I | Paths missing off | Worst minimum V |
 |---|---:|---:|---:|---:|---:|---:|
 | Ideal | 2405 | 161.43 | 161.50 | +91.27° | 0/8 | 0.4622 |
+| Buffered mode 3 | 2405 | 140.79 | 153.49 | +87.70° | 8/8 | 0.6407 |

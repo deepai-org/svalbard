@@ -112,3 +112,5 @@ and LEF pin rectangles. Both endpoints of HK50 and HK54 join VDD and
 both endpoints of HK249 join VSS. The reference hooks HK51 and HK248
 match the full extraction. Three deliberate pin swaps are detected.
 This brings direct release coverage to all 370 supply groups.
+
+Run `python3 check_main.py` to compare the raw stream with the rejected layout. Both reports cover the same 737 main-deck categories. The raw stream 32951a5c has zero markers. The rejected stream d1209c1b has 585 markers on nine rules and must fail the zero-marker check.

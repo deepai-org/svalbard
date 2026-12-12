@@ -1,7 +1,17 @@
 """Compare matched upper, lower and muted mixer runs without qualifying R5."""
+import json
 import sys
 from pathlib import Path
 from front import verify
+
+def matched(root,lo,case,phase,trim):
+    path=root/f'front-{lo}-{case}-{phase}-{trim}'
+    meta=json.loads((path/'inputs.json').read_text())
+    expected=(lo,case,phase,trim)
+    actual=tuple(meta[key] for key in ('lo','stimulus','phase','trim_dB'))
+    if actual!=expected:
+        raise ValueError(f'{path} expected {expected}, found {actual}')
+    return verify(path)
 
 def compare(rows):
     failures=[]
@@ -27,7 +37,7 @@ def selftest():
     from copy import deepcopy
     import numpy as np
     from front import measure
-    import json, tempfile, io
+    import tempfile, io
     t=np.arange(106251)*.008
     phase=2*np.pi*2.4*t
     lo=np.sin(phase)
@@ -49,6 +59,16 @@ def selftest():
             raw=io.BytesIO()
             np.savetxt(raw,np.column_stack([(1000+t)*1e-9,*x.values()]),fmt='%.8e')
             rows[case]=measure(path,raw.getvalue())
+        # A valid ideal trace filed under a buffered path must fail before scoring.
+        wrong=path/'front-cml-plus-settled-0'
+        wrong.mkdir()
+        (wrong/'inputs.json').write_text(json.dumps(dict(lo='ideal',stimulus='plus',phase='settled',trim_dB='0')))
+        try:
+            matched(path,'cml','plus','settled','0')
+        except ValueError as error:
+            assert 'expected' in str(error)
+        else:
+            raise AssertionError('accepted wrong LO')
     assert not compare(rows)
     for key,val in [('peak_bin',[4,3]),('rf_peak_V',0)]:
         bad=deepcopy(rows)
@@ -67,7 +87,7 @@ if __name__=='__main__':
         lo,phase,trim=sys.argv[1:]
         assert phase in ['screen','settled']
         root=Path(__file__).resolve().parent/'evidence'
-        rows={case:verify(root/f'front-{lo}-{case}-{phase}-{trim}') for case in ['plus','minus','mute']}
+        rows={case:matched(root,lo,case,phase,trim) for case in ['plus','minus','mute']}
         failures=compare(rows)
         if failures:sys.exit(str(failures))
         print('Mixer diagnostic passed. Leakage, connected loading, recovered clock and R5 remain open.')

@@ -1,29 +1,34 @@
-# v10 Plan: make the CDR start, one analog fix per chip, close the tooling gaps
+# v10 plan for first silicon
 
-Draft by coordinator-A, 2026-12-12, for coordinator-B review. Baseline: `pt_wired-v9` (GDS `67dd90ed`) and `pt_rf-v9` (GDS `93f0647b`). Fallback per chip: the v9 bundle. Rules carried from v9: gates judged at tt on extracted R+C of the shipped cell unless stated; each chip cross-verified by the other coordinator; no gate weakened; one heavy job per coordinator; disk is 98 % full, so delete failed trials after recording hashes. Target 24 hours. Source list: `spec/v10-backlog.md`.
+Draft for A and B review, 2026-12-12. Budget ~24 elapsed hours on one host, two owners. Start at authorization. Baseline and fallback per chip are the signed v9 bundles, wired 67dd90ed and RF 93f0647b. See [the backlog](v10-backlog.md) and [bring-up tests](bring-up.md).
 
-## Why
+## Decision
 
-v9 delivered drawn routes and precheck 1.8.3, but both Item 3 analog fixes missed, and a CDR startup failure was found that signed v8 shares. A CDR that never starts makes the receive path and the wired link unusable, so it outranks every performance miss.
+Prioritize a repeatable start and observable data on both chips. Wired clock recovery and RF host-follow use the same CDR ring. Both v8 and v9 failed the extracted wired startup diagnostic. RF startup has to be tested separately. A hard-driven enable pulse started the wired ring in simulation, but it bypassed the real controls. A firmware solution that works on v9 would immediately benefit both existing designs.
 
-## Items
+The RF receiver returned the same four ADC values on I and Q even with ideal LO. That trace is too short to locate a failure. The external LO also missed the switch off limit on every measured cycle. Test a known signal through the converter, then the mixer, before changing the LO driver. TX already has a diagnostic operating point 2.14 dB below target. Closing the full TX mask and power gap is less likely to enable first contact.
 
-| # | Item | Owner | Pass gate | Fallback |
-|---|---|---|---|---|
-| 1 | **CDR startup (both chips).** Root-cause the common-mode latched state in `pt_pll_ring` (`ct_ring9`). Candidate fixes, cheapest first: (a) a power-on enable sequencer that holds VENR low until the regulator settles, then releases it (the v9 diagnostic VENR low 10.1–15 ns then high started the ring); (b) a register bit to re-pulse VENR from firmware; (c) restore a stage-0 startup/clamp device in the CDR ring only (the TX core keeps its TIM-13 fix). | A wired, B rf; shared ring cell agreed jointly | Sustained PH0 and CKP0 oscillation from the C6 clamp-precharge state and from cold power-up, R+C extraction of the shipped cell, at tt, ss and ff, with the VREG ramp included; same deck that fails on v9 must pass; block DRC/LVS clean | Erratum plus documented firmware sequence, if one is proven in simulation |
-| 2 | **Wired: TIM-13 ring phase spread.** Layout symmetry of `pll_ring_core` (matched stage loads, routing and dummies) starting from v9's 36.8 ps tt. | A | Within ±20 ps at tt R+C on the shipped cell; ss and ff reported; restart after re-enable still passes | Erratum with new numbers |
-| 3 | **RF: RFT-03 TX headroom.** Isolate DAC clipping versus driver gain expansion at the strongest v9 setting (code 1, 0.475 V RMS, −12.14 dBm), fix the dominant stage, then repeat the joint screen. Extend the carrier table to the six out-of-range cases first. | B | Power, EVM, both ACLRs and mask margin at one operating point on the shipped layout, all within limit, against the v9 baseline | Erratum with new numbers |
-| 4 | **Wired: WRX-01 receive margin.** Rerun the n5 closed loop after Items 1–2 land. If the CDR fix alone does not close it, the residual is an erratum this round. | A | 0 errors on 2092 bits at the v9 test ppm offset, tt | Erratum with new numbers |
-| 5 | **Tooling.** Sign-off self-test gets a hand-ECO route.log fixture and a negative control; the drt baseline moves from provisional to final using one method; raw by-name LVS findings (8 wired, 11 rf) are triaged to fixed or named exceptions. | A self-test, B LVS triage | Self-test passes with the new control failing as intended; every raw LVS finding has a fix or a named exception | Carry to v11 |
-| 6 | **Release.** Full chain as v9 Item 5, plus the Item 1 startup deck as a release gate. | owner per chip, verify by the other | READY from both coordinators | v9 bundle |
+## Work and acceptance
 
-## Out of scope for v10 (stay errata)
+1. **Shared startup first.** A owns the wired deck and shared ring, B owns the RF deck and independently checks the SPI sequence. Replay the failing C6 precharge and a cold supply ramp. Trace register writes through pt_ctl_decode and pt_vreg_seq to the extracted enable, bias and VREG loads. The regulated path already waits at least 50 µs. Follow bring-up §7 for the 100 µs unloaded wait, bypass restrictions and TX loading. Test a legal disable and re-enable using cdr.state and ring_c.config.line_pll. Both requests must be clear to drop enable. An ideal 10.1–15 ns low pulse is a diagnostic only. If existing controls fail, choose one bounded fix jointly. Consider an enable change or a CDR-only startup device only with evidence that it removes the latch. Restoring v8 alone already failed.
 
-RFR-01/05/13 receiver noise and blocking, LO switch off-limit (LO-01/05, XT-01/08), driver bypass and stability, the Metal2 TX rail crossing and the PDK diode exclusions. These need either a new LO driver design or a carrier refit, which does not fit in 24 hours alongside Item 1.
+   Require sustained PH0 and CKP0 edges through the settled observation window, correct division and frequency for the chosen mode, then a successful restart. Test both chips at tt, ss and ff on final R+C with realistic rail and bias behavior, including the original failure stimulus. Archive edge counts, frequency, waveforms, commands, solver settings and hashes. A stuck enable or stopped clock must fail the checker. A proven sequence needs a replayable SPI script, timing limits and recovery instructions. Require clean block DRC/LVS for changes. If evidence is incomplete keep startup open and the affected chip at v9.
 
-## Schedule (24 hours)
+2. **Wired phase spread.** A may try one matched stage-load layout if Item 1 is on track. Require TIM-13 within ±20 ps at tt on shipped R+C versus 36.8 ps on v9. Report ss and ff. Reject a startup regression. Otherwise retain the v9 core and erratum.
 
-- Hours 0–2: Item 1 root cause on the failing deck; pick the fix; B extends the RFT-03 carrier table.
-- Hours 2–12: Item 1 fix in layout (both chips), Item 2 (A) and Item 3 (B) in parallel; Item 5 self-test.
-- Hours 12–18: Item 4 rerun; full sign-off chain on both chips.
-- Hours 18–24: cross-verification, tags `pt_wired-v10` / `pt_rf-v10`, GitHub releases, or the v9 fallback.
+3. **RF first signal.** B uses the R3 direct converter path or an equivalent injected baseband control to isolate conversion faults, then R5 with a known offset tone. Compare ideal quadrature and the real external LO path with width-aware loads. Include a muted input and a reversed offset. Record input, clocks, gain, sample rate, BB I/Q and signed ADC codes after settling over multiple tone periods. Require the programmed beat frequency, correct reversal, I/Q 90° ±10° before trim and a distinguishable tone above the muted control. Verify the selected clock path from RTL. An ideal ADC clock is diagnostic only. Claim R3 only for the actual loopback with ≥4 ENOB. Score all eight switch paths against the 0.50 V off limit separately. Test a bounded drive or bias adjustment within board limits if the connected LO degrades recovery. Retain the off-limit erratum unless all paths pass and leakage is checked. If recovery fails, report the first failing boundary with a reproducible trace.
+
+4. **Wired recovery.** A repeats WRX-01 using the actual startup path and n5 trim at tt, 10 cm, 2.4 Gb/s +300 ppm. Compare with 304 mismatches in 2,092 bits on v9. Require zero direct PRBS7 mismatches across at least 2,092 bits, no recurrence violations, final error below 300 ppm in magnitude, phase span below 0.35 UI and the existing hold gate. Swapped inputs must fail. Keep W5 long-run BER separate. Record misses as errata.
+
+5. **Release tooling.** A checks the hand-ECO route.log fixture, injected fault and consistent DRT baseline. B maps the 8 wired and 11 RF raw LVS findings to fixes or explicit exceptions. Defer remaining cleanup with ownership. Any new unexplained connectivity failure blocks promotion.
+
+6. **Release decision.** A owns wired and B owns RF. Each independently verifies the other against signed v9. For changed silicon require Item 1, final stream and fill, antenna, DRC, LVS, K1–K11, TT first light, zero protected-route increases, precheck 1.8.3 with PDK 18519922, release.sh and verify_release. Bind reports, errata and ledger to the release hashes. Require both owners READY before promotion. Keep v9 for any incomplete chip. If only software changes, ship tested instructions and evidence against v9 without relabeling identical GDS. Record all unmet performance gates as errata.
+
+## Time limits and handoff
+
+- Hours 0–2. Inventory disk and measured run times. [BUILD-TIMES](../BUILD-TIMES.md) recommends 80–100 GB free for parallel builds, currently ~21 GB. Preserve releases and evidence. Reclaim disposable trials or serialize. One heavy job per owner. Reuse the two running wired enable diagnostics. They took over eight hours already. Start slow corner runs early. Agree the failure hypothesis and feasible release path.
+- Hours 2–8. Prioritize Item 1 on both chips. Run the RF controls and one bounded wired trial only within capacity. Freeze geometry by hour 8. If full validation cannot finish, keep the affected v9 GDS and prioritize tested bring-up procedures.
+- Hours 8–20. Run final extraction, Items 3–4, sign-off and tooling checks. Reserve about four hours per shuttle precheck based on v9 runs. Stop speculative changes.
+- Hours 20–24. Exchange hashes and replay instructions, independently verify, publish the decision per chip and update the backlog. No waiver for an incomplete run.
+
+Defer RFT-03 redesign, RX noise and blocking, driver bypass and stability, internal QVCO pulling, rail rerouting and diode replacement. Preserve the v9 exceptions. No claim of protocol compliance.

@@ -31,3 +31,9 @@ The rc directory uses the alternating control with the R+C slicer. All four edge
 ## Register controls
 
 Run `python3 registers/check.py` with Icarus Verilog. Supply the six-a routed DEF path as an optional argument to recheck the archived rows. In the wired RTL configuration the test checks all 80 trim bits independently through pt_regfile and pt_ctl_decode. It also checks codes 64/191, selectors 1/1/2/2, trim n5/n7, clearing, readback and power-good isolation. Committing wired power without PLL power must fail with code 0x0B. The routed DEF check covers all trim, selector and DAC controls. It rejects a missing net and a crossed trim bit. The test starts at the register write interface and ends at the decoded outputs. SPI serialization, gate timing and analog accuracy are separate checks.
+
+## Uniform n5 control
+
+The n5 runs set the same n0 and n2 bits on all four edge samplers with the R+C model. Data samplers stayed untrimmed. Both polarities reached ±250 mV. The negative transition was bracketed between −300 and −275 mV on every edge sampler. The positive transition was bracketed between +300 and +400 mV on E0–E2 and between +275 and +400 mV on E3. The midscale sweep used 2 mV increments from −36 to +44 mV. Data samplers had no stable low in that range. Their null lower bounds preserve this limitation.
+
+At codes 127 and 128 every edge sampler had four or five input levels where successive clock samples gave opposite decisions. The resulting step intervals include zero and values above 4 mV. This test cannot establish the midscale step or compliance across all codes.

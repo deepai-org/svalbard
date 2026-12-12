@@ -54,7 +54,12 @@ def score(raw,meta):
         low=[v for v,b in zip(meta['levels'],bits) if b==0]
         high=[v for v,b in zip(meta['levels'],bits) if b==1]
         if not low or not high:
-            assert len(set(bits))==1 and bits[0] in (0,1),(name,bits)
+            # The n5 sweep adjusts edge comparators only. An untrimmed
+            # data channel can already be transitioning at the first level.
+            if name.startswith('d') and 'trims' in meta and not low and high:
+                assert all(bit==1 for bit in bits[bits.index(1):]),(name,bits)
+            else:
+                assert len(set(bits))==1 and bits[0] in (0,1),(name,bits)
             bounds[name]=[max(low) if low else None,min(high) if high else None]
         else:
             assert max(low)<min(high),(name,bits)
@@ -140,6 +145,13 @@ def run(mode,source):
             assert list(result[code]['trip_bracket_mV'].values())==[[None,-24]]*8
         for row in summary.values():
             assert row==dict(negative_mV=[-400,-300],positive_mV=[180,240],step_mV=None)
+    if mode=='n5':
+        assert meta['trims']=={f'e{k}':dict(n0=1,n1=0,n2=1) for k in range(4)}
+        for row in summary.values():
+            assert row['step_mV'] is not None
+            assert row['negative_mV'][1]<=-250 and row['positive_mV'][0]>=250
+        for code in ('127','128'):
+            assert all(4<=len(v['opposite_mV'])<=5 for v in result[code]['clock_samples'].values())
     if mode=='trim':
         for k in range(4):
             name=f'e{k}'
@@ -159,5 +171,5 @@ if __name__=='__main__':
         run(sys.argv[2],Path(sys.argv[3]))
     else:
         assert len(sys.argv)==1
-        for mode in ('alternating','paired','trim','rc'):
+        for mode in ('alternating','paired','trim','rc','n5'):
             run(mode,None)

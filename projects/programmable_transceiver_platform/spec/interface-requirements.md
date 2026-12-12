@@ -222,7 +222,7 @@ at every edge, f_max ≥ 2·f_min·(1+m)².
 | RX amplitude | `rxlevel` bypass (half only for ≤ 10 m if the CTLE linear range needs it). CTLE code 7 DC gain −11.4 dB | none |
 | Cable EQ (0–100 m Cat5) | CTLE with a switchable low-frequency source-degeneration cap bank: zero 4.4–35 MHz at code 7 (IX-13) | IX-13 |
 | ± decision thresholds, DC restore (baseline wander), squelch level | Threshold DACs on the edge samplers e0–e3 (IX-10), updated by the FPGA through a fast in-band command (IX-11) | IX-10, IX-11 |
-| Clock recovery | FPGA blind oversampling (the IX-4 / `wire_cdr_fpga_oversample` route promoted for this mode). RX ring locked to the board reference at 750 MHz (6× per symbol), full-rate raw mode, psel forced odd so the data (psel) and edge (psel+4) lanes are both e-samplers at +V_th / −V_th (IX-12) | IX-12 |
+| Clock recovery | FPGA blind oversampling (the IX-4 / `wire_cdr_fpga_oversample` route promoted for this mode). RX ring locked to the board reference at 500 MHz (4× per symbol per WR-100TX-CDR and TIM-32), full-rate raw mode. Force odd psel so both lanes select edge samplers. Assign opposite thresholds to e0/e2 and e1/e3 because the lanes use psel and (psel+4) mod 8 (IX-12) | IX-12 |
 | Signal detect | Coarse energy from `pt_detect` (squelch 125 mV / disconnect ≈ 540 mV codes) plus FPGA descrambler lock | none |
 | Magnetics, RJ45, Bob-Smith termination | Board (B38) | board only |
 
@@ -240,7 +240,7 @@ at every edge, f_max ≥ 2·f_min·(1+m)².
 | WR-100TX-CDR | 125 MBd ± 50 ppm, TP-PMD jitter tolerance *(verify)* | FPGA oversampling 4× (RX ring 500 MHz, full rate; 750 MHz / 6× fails at ss/3.15 V, TIM-32), 2.0 ns phase quantization against an 8 ns UI. Two lanes (IX-12) | FPGA model + bench |
 | WR-100TX-SD | Signal detect assert > 1000 mVppd, de-assert < 200 mVppd *(verify)* | `pt_detect` energy codes plus descrambler lock in the FPGA; the threshold-DAC amplitude scan gives a level estimate | Bench |
 | WR-100TX-BER | BER ≤ 2.5e-10 *(verify)* | ≤ 1e-10 at 95 % CL (3.0e10 bits, 4.0 min at 125 Mb/s payload) at 0, 50 and 100 m | FPGA PRBS / frame CRC |
-| WR-100TX-HOST | Host transport of the PHY streams | D2H 2 lanes × 750 Mb/s = 1.5 Gb/s (52 % of 2.88 Gb/s). H2D 2.0 Gb/s at 16× (69 %), or 1.0 Gb/s at 8×. Plus the threshold updates (≤ 2 MHz × 32 b ≈ 64 Mb/s). Full duplex: TX and RX rings separate | Transport model |
+| WR-100TX-HOST | Host transport of the PHY streams | D2H capacity target remains 2 lanes × 750 Mb/s = 1.5 Gb/s (52 % of 2.88 Gb/s). The 4× operating mode uses 2 lanes × 500 Mb/s = 1.0 Gb/s (35 %). H2D 2.0 Gb/s at 16× (69 %), or 1.0 Gb/s at 8×. Plus the threshold updates (≤ 2 MHz × 32 b ≈ 64 Mb/s). Full duplex: TX and RX rings separate | Transport model |
 | WR-100TX-ANEG | Auto-negotiation FLP bursts (cl.28), link-pulse amplitude 2.2–2.8 V peak (cl.14 template) *(verify)* | **Not compliant: FLP at 1.16 V / 1.27 V (IX-9)**. Best effort, partner link-pulse detection to ≈ 50 m. Primary mode: forced 100BASE-TX full duplex (the partner forced, or its parallel detection giving half duplex) | Bench with a commodity switch |
 
 ## 2. Radio interfaces (2.4–2.5 GHz)

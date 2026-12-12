@@ -3,7 +3,6 @@ import gzip
 import io
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
 from check_capture import verify
@@ -46,11 +45,13 @@ def measure(raw,meta):
         rows.append(row)
     return dict(samples=len(t),words=words,levels=rows)
 
-def audit(src=None,n5=False):
+def audit(src=None,n5=False,mid_only=False):
     here=Path(__file__).resolve().parent
     root=here/('loaded_n5' if n5 else 'connected')
     gen,spef=replay.bind()
     for code,deck,meta in verify(n5):
+        if mid_only and code not in (127,128):
+            continue
         info=root/f'{code}.json'
         trace=root/f'{code}.txt.gz'
         report=root/f'{code}-score.json'
@@ -85,11 +86,44 @@ def audit(src=None,n5=False):
         for row in score['levels']:
             print(row['input_mV'],*(row['channels'][f'e{k}']['capture'] for k in range(4)))
 
+def decisions(score,cell):
+    levels=score['levels']
+    assert [r['input_mV'] for r in levels]==sorted({r['input_mV'] for r in levels})
+    at_pin={r['input_mV']:r['channels'][cell]['capture'] for r in levels}
+    assert all(len(value)==7 and set(value)<={'0','1','?'} for value in at_pin.values())
+    low=[v for v,b in at_pin.items() if b=='0000000']
+    high=[v for v,b in at_pin.items() if b=='1111111']
+    mixed=[v for v,b in at_pin.items() if '0' in b and '1' in b]
+    intermediate=[v for v,b in at_pin.items() if '?' in b]
+    return dict(last_low=max(low,default=None),first_high=min(high,default=None),
+                mixed=mixed,intermediate=intermediate)
+
+def midscale():
+    root=Path(__file__).resolve().parent/'loaded_n5'
+    results={}
+    for j in range(4):
+        name=f'e{j}'
+        ordered=[127,128] if j<2 else [128,127]
+        lo,hi=[decisions(replay.read(root/f'{k}-score.json'),name) for k in ordered]
+        result={'127':lo,'128':hi,'step_interval_mV':None}
+        if all(r['last_low'] is not None and r['first_high'] is not None
+               and r['last_low']<r['first_high'] for r in (lo,hi)):
+            result['step_interval_mV']=[hi['last_low']-lo['first_high'],hi['first_high']-lo['last_low']]
+        results[name]=result
+    print(json.dumps(results,indent=2))
+    return results
+
 if __name__=='__main__':
-    n5='--n5' in sys.argv
-    if n5: sys.argv.remove('--n5')
-    if len(sys.argv)==3 and sys.argv[1]=='--capture':
-        audit(Path(sys.argv[2]),n5)
-    else:
-        assert len(sys.argv)==1
-        audit(n5=n5)
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--capture',type=Path)
+    parser.add_argument('--n5',action='store_true')
+    parser.add_argument('--mid-only',action='store_true')
+    args=parser.parse_args()
+    if args.mid_only and not args.n5:parser.error('--mid-only requires --n5')
+    audit(args.capture,args.n5,args.mid_only)
+    if args.n5:
+        report=midscale()
+        out=Path(__file__).resolve().parent/'loaded_n5/midscale.json'
+        if args.capture:out.write_text(json.dumps(report,indent=2)+'\n')
+        assert report==replay.read(out)

@@ -323,4 +323,18 @@ assert seed['fail']==3 and seed['in_pad']==seed['in_boxes']==1
 assert seed['touch']['Metal1']==sum(seed['touch'].values())==1
 assert seed['in_pad_per_layer']['Metal3']==sum(seed['in_pad_per_layer'].values())==1
 assert all(seed['dummies'][k]-v==int(k in ('Metal1','Metal2','Metal3')) for k,v in real['dummies'].items())
+summary = read('release/lo-summary.json')
+assert summary['inputs']['analog_filled.gds'] == stream['sha256']
+assert summary['inputs']['routed.def'] == ref['route/routed.def']
+assert summary['inputs']['strict.json'] == ref['strict.json']
+for key,path in [('spiral_geometry','early-filled-check/lo01.json'),
+                 ('keepout','early-filled-check/lo-clearance.json'),
+                 ('extracted','filled-lo-extraction.json'),
+                 ('paths','early-filled-check/lengths.json')]:
+    assert summary[key] == read('release/'+path)
+    assert summary['inputs'][Path(path).name] == hashlib.sha256((release_dir/path).read_bytes()).hexdigest()
+caps = summary['unfilled_openrcx_total_pF']
+assert set(caps['min']) == set(caps['max']) == set(lo['signal_vertices'])
+assert all(0 < caps['min'][n] < caps['max'][n] for n in caps['min'])
+assert (min(caps['max'].values()),max(caps['max'].values())) == (0.802528,0.930987)
 print("Selected RF checks passed", raw, stream['sha256'])

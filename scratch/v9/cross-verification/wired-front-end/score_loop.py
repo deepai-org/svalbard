@@ -34,15 +34,34 @@ def controls():
     x[-8] ^= True
     assert sequence_errors(x)[0]==1
 
-def capture(src,name,out):
-    root=src/('word-loop-'+name)
+def test_deck(name,n5=False):
+    original=gzip.decompress((here/'word-decks'/(name+'.cir.gz')).read_bytes())
+    if not n5:
+        return original
+    assert name=='FL_tt_slrc'
+    model=here.parents[3]/'projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer.rc.spice'
+    ports,=[row.split()[2:] for row in model.read_text().replace('\n+',' ').splitlines() if row.startswith('.subckt pt_slicer ')]
+    source=original.decode()
+    inst,=[line for line in source.splitlines() if line.startswith('XSL ') and line.endswith(' pt_slicer')]
+    actual=inst.split()[1:-1]
+    assert len(ports)==len(actual)
+    expected={f'trim_{lane}{i}_n{b}' for i in range(4) for lane in 'de' for b in (0,2)}
+    assert sorted(k for k in ports if k in expected)==sorted(expected)
+    for i,k in enumerate(ports):
+        if k in expected:
+            assert actual[i]=='0'
+            actual[i]='vdd'
+    return source.replace(inst,'XSL '+' '.join(actual)+' pt_slicer').encode()
+
+def capture(src,name,out,n5=False):
+    root=src/(('n5-loop-' if n5 else 'word-loop-')+name)
     work=root/'runs'/name
     info=json.loads((root/'completion.json').read_text())
     assert info['case']==name and info['expected_pass']==(name!='NEG_swap_tt')
     for p,h in info['hashes'].items():
         assert digest(Path(p))==h,p
     deck=(work/'tb.cir').read_bytes()
-    assert deck==gzip.decompress((here/'word-decks'/(name+'.cir.gz')).read_bytes())
+    assert deck==test_deck(name,n5)
     stop=float(re.search(rb'^tran 5p (\S+) 0 4p uic$',deck,re.M)[1])
     d=np.loadtxt(work/'tran.txt')
     t=d[:,0]
@@ -67,7 +86,7 @@ def capture(src,name,out):
         (out/p.name).write_bytes(p.read_bytes())
     (out/'events.sha256').write_text(digest(out/'events.npz')+'  events.npz\n')
 
-def score(out):
+def score(out,n5=False):
     r=json.loads((out/'result.json').read_text())
     info=json.loads((out/'completion.json').read_text())
     name=info['case']
@@ -81,15 +100,18 @@ def score(out):
         model=here.parents[3]/'projects/programmable_transceiver_platform/analog/wired_rx/generated/slicer.rc.spice'
         observed,=[h for path,h in source.items() if path.endswith('/slicer.rc.spice')]
         assert observed==digest(model)
-        deck=gzip.decompress((here/'word-decks/FL_tt_slrc.cir.gz').read_bytes()).decode()
+        deck=test_deck(name,n5).decode()
         assert '.include slicer.rc.spice' in deck
         x,=[l.split()[1:-1] for l in deck.splitlines() if l.startswith('XSL ') and l.endswith(' pt_slicer')]
         ports,=[row.split()[2:] for row in model.read_text().replace('\n+',' ').splitlines() if row.startswith('.subckt pt_slicer ')]
-        trims=[v for k,v in zip(ports,x,strict=True) if k.startswith('trim_')]
-        assert trims==['0']*80
+        trims={k:v for k,v in zip(ports,x,strict=True) if k.startswith('trim_')}
+        assert len(trims)==80
+        assert all(v==('vdd' if n5 and k.endswith(('_n0','_n2')) else '0')
+                   for k,v in trims.items())
+        assert list(trims.values()).count('vdd')==(16 if n5 else 0)
     hashes={Path(p).name:h for p,h in info['hashes'].items()}
     assert all(digest(out/p)==hashes[p] for p in ('inputs.json','result.json'))
-    assert hashlib.sha256(gzip.decompress((here/'word-decks'/(name+'.cir.gz')).read_bytes())).hexdigest()==hashes['tb.cir']
+    assert hashlib.sha256(test_deck(name,n5)).hexdigest()==hashes['tb.cir']
     assert digest(out/'events.npz')==(out/'events.sha256').read_text().split()[0]
     assert r['vstart_cal']==json.loads((out/'inputs.json').read_text())['trim']
     assert r['rail_v']==3.3 and r['vreg_v']==2.95 and r['line_rate_bps']==2400720000
@@ -127,9 +149,10 @@ def score(out):
 
 if __name__=='__main__':
     controls()
-    for name in sys.argv[1:] or [n for n in names if (here/'loop-results'/n/'score.json').is_file()]:
-        assert name in names
+    cases=(*names,'FL_tt_slrc_n5')
+    for name in sys.argv[1:] or cases:
+        assert name in cases
         out=here/'loop-results'/name
-        result=score(out)
+        result=score(out,n5=name=='FL_tt_slrc_n5')
         assert result==json.loads((out/'score.json').read_text())
         print(json.dumps(result,indent=2))

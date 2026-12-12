@@ -63,3 +63,12 @@ ppm. The phase span was 0.998 UI. The best PRBS7 rotation missed 609
 of 2,096 bits with either direct or interpolated sampling. The original
 bench counted 407 recurrence violations. Both counts come from the same
 1.549 µs run. The diagnostic does not establish a silicon error rate.
+
+The uniform n5 repeat (FL_tt_slrc_n5) changed only bits 0 and 2 of
+the negative trim bank on all eight samplers. The replay reconstructs
+the deck from FL_tt_slrc and checks its hash and all 80 trim inputs.
+The best rotation missed 304 of 2,092 bits with both sampling methods.
+The bench counted 300 recurrence violations. Frequency error rose from
++92.68 ppm before voting to +1,319.79 ppm and phase spanned 0.992 UI.
+The endpoint recovery seen in the threshold test did not restore tracking.
+Run `python3 score_loop.py` to check all four captures.

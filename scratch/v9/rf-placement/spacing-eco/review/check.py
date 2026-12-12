@@ -132,4 +132,18 @@ devices = read('device_check.json')
 assert devices['checked'] == 195 and devices['fail'] == []
 assert read('wellmerge.json') == {'chip':'rf', 'findings':[], 'wells':{'NWELL':5540, 'DNWELL':2}}
 assert (here/'lvs/padsup.log').read_text().endswith('PAD SUPPLY OK\n')
+for name, stream in [('chip_pt_chip_top', raw), ('fill_analog_filled', filled)]:
+    diode = read(name + '-diodes.json')
+    assert diode['sha256'] == stream and diode['diodes'] == 1656
+    assert diode['uncovered'] == 0 and diode['control_uncovered'] == 1 and diode['control_exact']
+assert read('final-pins-audit.json') == dict(nets=813, ports=2266, disconnected=[],
+                                             missing_groups=[], extra_groups=[], split_ports={})
+lo = read('early-filled-check/lo01.json')
+gap = read('early-filled-check/lo-clearance.json')
+assert lo['gds_sha256'] == gap['gds_sha256'] == filled and lo['lo01_geometry_pass']
+assert len(lo['spirals']) == 2 and all(s['nearest_opening_dy_um'] == 1200.5 for s in lo['spirals'])
+assert gap['minimum_um'] == 229.645 and gap['meets_200um']
+paths = read('early-filled-check/lengths.json')
+assert sorted(r['length_um'] for b in paths.values() for r in b['routes'].values()) == [1895.99]*4 + [5123.95]*4
+assert unfilled['nets']['RAIL_rf_tx']['wire_nm']['Metal2'] == 64840
 print("Selected RF checks passed", raw)

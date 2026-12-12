@@ -24,6 +24,32 @@ The RF receiver returned the same four ADC values on I and Q even with ideal LO.
 
 6. **Release decision.** A owns wired and B owns RF. Each independently verifies the other against signed v9. For changed silicon require Item 1, final stream and fill, antenna, DRC, LVS, K1–K11, TT first light, zero protected-route increases, precheck 1.8.3 with PDK 18519922, release.sh and verify_release. Bind reports, errata and ledger to the release hashes. Require both owners READY before promotion. Keep v9 for any incomplete chip. If only software changes, ship tested instructions and evidence against v9 without relabeling identical GDS. Record all unmet performance gates as errata.
 
+## Measured run times this plan is budgeted on
+
+From [BUILD-TIMES](../BUILD-TIMES.md) and the v8/v9 logs. Coordinator-A added this table so the hour limits below are checked against what each step has actually cost.
+
+| Step | Measured | Source |
+|---|---|---|
+| v9 overall | planned 24 h, took ~35 h (plan `e04fbe78` 12-10 19:17 → GitHub release 12-12 06:28) | git log |
+| Chip build (preroute, route, stream) | 36–45 min; a failed candidate costs 2.5–3 h | BUILD-TIMES |
+| Stream + LVS + supply checks | ~20 min | v9 wired, BUILD-TIMES |
+| Main DRC on the 1.8.3 deck | 1.6 h | v9 wired `chip_main` |
+| `signoff.sh --all` | ~1.5 h | v9 wired |
+| `release.sh` (smoke, fill, precheck 1.8.3) | ~4.5 h (KLayout DRC 2 h 31 m, antenna 1 h 23 m) | `pt_wired/v9/summary.txt` |
+| **Full release chain for a chip whose GDS changed** | **~8 h, serial on one owner** | sum of the above |
+| Digital macro round (PnR, STA, GLS, DRC/LVS) | 5–6 h | BUILD-TIMES |
+| Ring R+C transient, 45 ns, one corner | 2–2.5 h | v9 old-ring controls |
+| Routed enable deck (full path) | still running after 8 h | B, 06:30 |
+| Ring layout iteration (TIM-13) | ~15 h for one partial fix (64.6 → 36.8 ps) | `d7bc2417` → `ca1670b8` |
+
+What this means for the limits:
+
+- Geometry freeze at hour 8 leaves 12 h for the ~8 h chain plus verification only if nothing fails. One failed release run (~4 h, as in v3) uses the whole margin.
+- A digital (`pt_ctl_decode` / `pt_vreg_seq`) RTL change costs a 5–6 h macro round before the chip chain. It can only meet the hour 8 freeze if it starts by hour 2.
+- Item 1 corners: with R+C ring runs at 2–2.5 h and the full enable path above 8 h, each owner fits about three ring-level runs by hour 8. Run tt and ss ring-level first; ff and the full-path enable deck finish during hours 8–20 and still gate promotion. A full-path deck that has not finished by hour 20 leaves the chip at v9.
+- The ring layout change in Item 2 took ~15 h for one partial iteration in v9. It fits only if the change is drawn by hour 4; otherwise Item 2 goes to v11.
+- Item 4 (WRX-01) uses multi-hour n5 closed-loop runs and needs Item 1's startup path first. Treat it as a stretch goal: start it only once Item 1 has a passing tt result.
+
 ## Time limits and handoff
 
 - Hours 0–2. Inventory disk and measured run times. [BUILD-TIMES](../BUILD-TIMES.md) recommends 80–100 GB free for parallel builds, currently ~21 GB. Preserve releases and evidence. Reclaim disposable trials or serialize. One heavy job per owner. Reuse the two running wired enable diagnostics. They took over eight hours already. Start slow corner runs early. Agree the failure hypothesis and feasible release path.

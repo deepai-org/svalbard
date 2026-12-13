@@ -314,3 +314,46 @@ python3 -B obs_sweep.py "$d" 14 2 ../../v10/rf-startup/evidence/board-sparse-tt
 bash ac.sh "$d"
 gzip -dc evidence/replay14-n2/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+## Alternate TX clock waveform
+
+The source selection above also needs an electrical check. The TT
+diagnostic takes the 40 MHz H2D clock through the extracted clock mux,
+TX ring core, WIRE selector, converter prescaler and isolation to both
+ADC clock pins. The TX ring master hash matches the v10 filled-stream
+inventory. The circuit includes max SPEF routes and the bias bank.
+The 12 µs supply ramp, bias trunk, bypass and TX enable times use
+the board-rate replay. The TX rail is the v10 prescribed-load waveform.
+After TX enable, wire and converter selection are compressed to 15
+and 31 ns. This checks propagation and startup with payload clocks
+selected early. It omits regulator feedback, ADC device input loading,
+unselected consumers and the actual SPI delays after TX enable.
+This alternate path cannot qualify the CDR startup gate.
+
+At feedback /16 and prescale /16, PH0 first crossed half rail
+224.86 ns after enable. The final 200 ns contained 32 rises at a mean
+311.73 MHz, well short of 640 MHz. LOCK stayed below 6 mV during
+40–325 ns. Each ADC clock had only two 1.65 V rises. The sampled
+prescaler interval covered 16 wire clock cycles.
+
+| ADC | First rise (ns) | Second rise (ns) | Interval (ns) |
+| --- | ---: | ---: | ---: |
+| I | 237.264 | 294.110 | 56.846 |
+| Q | 235.187 | 292.033 | 56.846 |
+
+One interval per channel gives no sustained sample rate. The about
+2.08 ns difference between the two first rises is specific to this
+unloaded diagnostic. One step exceeded 4.1 ps, reaching 5.232 ps.
+Do not enable payload on this result.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B tx_check.py evidence/txplay16
+d=$(mktemp -d)/txplay16
+python3 -B tx_clock.py "$d" evidence/tx-select/tx16.json 16
+bash clock_run.sh "$d"
+gzip -dc evidence/txplay16/tran.txt.gz | cmp "$d/tran.txt" -
+```
+
+The recorded run started capped at 0.25 CPU and was raised to one CPU
+when the SS job completed. The memory limit stayed at 512 MiB.

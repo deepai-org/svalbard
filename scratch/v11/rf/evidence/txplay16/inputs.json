@@ -1,0 +1,200 @@
+{
+  "spef_sha": "c9e921eeef199e62dbabbb67bdfebff6826ab8423408e4fbc8a50c3f6b8ae206",
+  "nets": {
+    "TXPH[0]": {
+      "cap_pF": 0.162778,
+      "nodes": 9
+    },
+    "TXPH[1]": {
+      "cap_pF": 0.243236,
+      "nodes": 15
+    },
+    "PLL_TX_LOCK": {
+      "cap_pF": 0.811346,
+      "nodes": 38
+    },
+    "PLL_TX_FBCK": {
+      "cap_pF": 1.1644,
+      "nodes": 49
+    },
+    "ATBN_pll_vctrl": {
+      "cap_pF": 0.330397,
+      "nodes": 20
+    },
+    "c_pll_tx_en": {
+      "cap_pF": 1.28672,
+      "nodes": 78
+    },
+    "BIAS_pll_ring_tx": {
+      "cap_pF": 0.641443,
+      "nodes": 34
+    },
+    "PREF": {
+      "cap_pF": 0.594744,
+      "nodes": 22
+    },
+    "WIRE_CK": {
+      "cap_pF": 0.375358,
+      "nodes": 29
+    },
+    "PRE_CONV_CK": {
+      "cap_pF": 0.398637,
+      "nodes": 16
+    },
+    "CONV_CLK": {
+      "cap_pF": 1.32401,
+      "nodes": 53
+    },
+    "CONV_CLK_C": {
+      "cap_pF": 1.71021,
+      "nodes": 55
+    },
+    "h2d_clk": {
+      "cap_pF": 0.919421,
+      "nodes": 49
+    },
+    "ATBN_pll_ibias": {
+      "cap_pF": 0.256594,
+      "nodes": 16
+    }
+  },
+  "mutual": 63,
+  "rail_sha": "b0d147cb2bf1085b81d22ce5ce7c5f92f68ce1f7bb7b31ba99db6d82f08b1bc2",
+  "feedback": false,
+  "Root": {
+    "VSS": "0",
+    "ROOT_REF": "root",
+    "EN_RF": "0",
+    "EN_CONV": "0",
+    "EN_PLL": "dist",
+    "EN_WIRE": "0",
+    "EN_DEBUG": "0",
+    "TRK_RF": "0",
+    "TRK_CONV": "0",
+    "TRK_PLL": "w469",
+    "TRK_WIRE": "0",
+    "TRK_DEBUG": "0"
+  },
+  "Bank": {
+    "VDD": "vdd",
+    "VSS": "0",
+    "TRK": "w469",
+    "EN0": "w133",
+    "EN1": "0",
+    "EN2": "0",
+    "OUT0": "w241",
+    "OUT1": "spare1",
+    "OUT2": "spare2"
+  },
+  "Ring": {
+    "REF": "w245",
+    "EN": "w135",
+    "N4": "0",
+    "N8": "0",
+    "HOLD": "0",
+    "IBIAS": "w242",
+    "PH0": "w1",
+    "PH1": "w10",
+    "PH2": "ph2",
+    "PH3": "ph3",
+    "PH4": "ph4",
+    "PH5": "ph5",
+    "PH6": "ph6",
+    "PH7": "ph7",
+    "LOCK": "w26",
+    "FBCK": "w65",
+    "REFO": "refo",
+    "ATB_VCTRL": "w112",
+    "BAND": "vdd",
+    "VDD": "tx",
+    "VSS": "0"
+  },
+  "Mux": {
+    "PLLW": "w0",
+    "REF": "0",
+    "AUX": "0",
+    "WCK": "0",
+    "H2D": "w419",
+    "WSI": "0",
+    "CONV_INT": "w296",
+    "HOST_INT": "0",
+    "HF": "0",
+    "PS_REF": "0",
+    "PS_AUX": "0",
+    "PS_H2D": "en",
+    "WS_PLL": "ws",
+    "WS_REF": "0",
+    "WS_AUX": "0",
+    "WS_WCK": "0",
+    "SS_INT": "0",
+    "SS_REF": "0",
+    "SS_WCK": "0",
+    "CS_INT": "cs",
+    "CS_REF": "0",
+    "CS_AUX": "0",
+    "CS_HF": "0",
+    "HS_INT": "0",
+    "HS_HF": "0",
+    "PREF": "w244",
+    "WIRE": "w268",
+    "WSMP": "wsmp",
+    "CONV_CLK": "w359",
+    "HOST_CLK": "host",
+    "VDD": "vdd",
+    "VSS": "0"
+  },
+  "Div": {
+    "CK_IN": "w271",
+    "EN": "ws",
+    "D2": "0",
+    "D4": "0",
+    "D8": "0",
+    "D16": "ws",
+    "CK_OUT": "w297",
+    "VDD": "vdd",
+    "VSS": "0"
+  },
+  "Iso": {
+    "A": "w361",
+    "ISO": "0",
+    "Y": "w417",
+    "VDD": "vdd",
+    "VSS": "0"
+  },
+  "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7",
+  "columns": [
+    "vdd",
+    "tx",
+    "en",
+    "pll_tx.EN",
+    "pll_tx.REF",
+    "pll_tx.IBIAS",
+    "pll_tx.ATB_VCTRL",
+    "pll_tx.PH0",
+    "pll_tx.PH1",
+    "pll_tx.FBCK",
+    "pll_tx.LOCK",
+    "ws",
+    "cs",
+    "clockmux.WIRE",
+    "prescale_conv.CK_OUT",
+    "clockmux.CONV_CLK",
+    "adc_i.CLK",
+    "adc_q.CLK"
+  ],
+  "enable_ns": 1945830,
+  "div": 16,
+  "hashes": {
+    "tx_clock.py": "b1fadbefdaf74fc83a79ed1e865a8f856906a6449f5b1b88ce373101d3070d34",
+    "routes.py": "904a4bcb9cb3ac67dc919a6a1f843dab3b8fa46a494c78fbe67e73a227fb3611",
+    "tx16.json": "7fa04c7b9b04eaffd53946597e4cea57c28e7e909ab6839bb4d473b877f9c977",
+    "iso_clamp_x4.pex.spice": "0ec038f04db6788775bd9f0b419bef5b93de7ff6aa9205e17c177eee0d211d10",
+    "pll_ring_core.rc.spice": "368bcc4032208ef9cab39fd94f1a66e9b71c64a8792530bc08f189e5739fc65f",
+    "pt_bias_bank3.spice": "d7769ebc500b648cf1aad4eaaf4b7f05e6fcccda67efbab7003215428a6e432b",
+    "pt_bias_root.spice": "19fc1311e89cd1b8cf256b6290041460936337cc4950746e1a7ab9b6b805c259",
+    "pt_clockmux.rc.spice": "c997d8baee148707a2376c0df6b0ca599578c1c1dd97cd850f7bb1fccbbc3863",
+    "pt_prescale.rc.spice": "7871098a5b4a530003394015487c51737a764d7ca499c3fc9de5454e511bad06",
+    "routes.inc": "7e697be5a5d5ae5fe218244f16b6013f8175264377e80ecc31b731752ea2d721",
+    "tb.cir": "a85c5adb2f485d50acc66faa2da90bdc2af49b4442b0153f3b4799cbfb304cb4"
+  }
+}

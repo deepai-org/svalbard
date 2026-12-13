@@ -23,3 +23,18 @@ from GDS bytes by this script.
 Run `python3 -B negative.py /path/to/scratch/release` to inject six
 faults per chip into temporary metadata copies. The controls include
 substitution of the final GDS hash for the earlier sign-off input.
+
+The [wired](verify-wired.log) and [RF](verify-rf.log) verification logs
+record the strict checks for the two unchanged layouts. Paths in these
+logs are relative to the local release root. From the project directory,
+set D to that root and run the following commands with Docker available.
+
+```sh
+python3 -B integration/release/verify_release.py "$D/pt_wired/v9" --baseline "$D/pt_wired/v8"
+python3 -B integration/release/verify_release.py "$D/pt_rf/v9" --baseline "$D/pt_rf/v8"
+```
+
+The verifier checked the existing precheck reports and read each final
+stream in Docker. The verification run limited Docker to 4 GiB of memory.
+The layout smoke test uses the earlier stream identified in the source
+inventory. The release verdict coexists with open electrical errata.

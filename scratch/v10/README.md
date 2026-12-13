@@ -25,7 +25,7 @@ electrical tests failed.
   controls and the separate PFD case. The aborted fast run is a required
   negative control.
 * [RF startup](rf-startup/README.md) covers rail timing and SPI programming.
-  The nominal board trace misses the startup screen and sampling limit.
+  All three board traces miss the startup screen and sampling limit.
 * [RF signal](rf-signal/README.md) separates mixer, filter and ADC controls.
   Direct injection cannot establish end-to-end receiver performance.
 * [Release review](fallback/README.md) describes the fallback checks and

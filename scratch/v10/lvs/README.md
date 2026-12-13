@@ -32,3 +32,13 @@ digital VDD alias even on VSS. The checked-in chip tables now distinguish
 internal wiring from allowed aliases. Only literal (net, member) pairs are
 accepted. New layouts must justify new pairs. The 47 available historical
 RF pre-route checks retained their decisions (40 accepted, seven rejected).
+
+### Deferred cleanup
+
+The wired layout owner (A) carries the eight wired exceptions, including
+the two pad substrate pairs. The RF layout owner (B) carries the eleven
+RF exceptions. Each owner should add explicit via and supply labels,
+coordinate macro pin changes with digital integration under PDS-25, then
+repeat extraction and both LVS comparisons before removing any exception.
+The other owner reviews the changed inventory. Any unexplained new pair
+blocks promotion.

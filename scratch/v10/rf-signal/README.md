@@ -186,3 +186,19 @@ ADC and recovered clock. They cannot establish R5 or leakage.
 | Ideal | Muted | <0.000001 | <0.000001 | — | 0/8 | 0.4588 |
 | Buffered mode 3 | 2405 | 140.79 | 153.49 | +87.70° | 8/8 | 0.6407 |
 | Buffered mode 3 | 2395 | 140.01 | 152.47 | −92.56° | 8/8 | 0.6404 |
+| Buffered mode 3 | Muted | 0.00589 | 0.00799 | — | 8/8 | 0.6369 |
+| Buffered mode 3, −0.5 dB | 2405 | 140.50 | 153.01 | +87.67° | 8/8 | 0.6439 |
+
+At nominal drive both LO configurations recovered the 5 MHz beat above
+mute on both channels and reversed quadrature within ±10°. The first
+failed mixer criterion was switch turn-off. Every buffered path missed
+every measured cycle with either tone and with mute. The ideal runs
+had zero misses. The single attenuated upper-tone run at approximately
+3.776 Vpp open circuit per leg slightly increased the worst minimum.
+It did not restore turn-off. No attenuated reversal or mute is claimed.
+
+Run `python3 -B front_compare.py ideal settled 0` for the passing control.
+The same command with `cml` reports 24 failures, one per path per
+stimulus. The parent replay checks that exact failure set. Use
+`python3 -B front.py evidence/front-cml-plus-settled--0.5` for the
+attenuated case.

@@ -80,3 +80,19 @@ d=$(mktemp -d)/wired-matched-v6
 python3 -B wired_match.py --build "$d"
 bash ../rf/run.sh "$d"
 ```
+
+For the extended test, change only the transient stop time of the
+archived n5 deck from 1.549 to 4.870 µs. The repeated positive and
+negative inputs have a 381-bit period. Use the first 10,000 checked
+bits after settling. The checker also reports the number available and
+refuses a numeric pass for a short stream. A swap changes only the two
+input voltage source connections. Use a new output directory per test.
+The long-run script allows up to 512 MiB per file, with a 6 GiB memory
+limit, one CPU and the same free-space guards as the RF runs.
+
+```sh
+d=$(mktemp -d)/wired-v9-long
+python3 -B wired_match.py --build "$d" --case=v9-long
+bash run_wired.sh "$d"
+python3 -B wired_match.py --archive "$d" --case=v9-long
+```

@@ -14,7 +14,8 @@ original=scratch/'v6/firstlight-wired/runs/FL_tt_slrc/result.json'
 base=front/'loop-results/FL_tt_slrc_n5'
 def read(p):return json.loads(p.read_bytes())
 def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
-def build(d):
+def build(d,case='v6'):
+    assert case in ('v6','v9-long','v9-swap','v9-swap-short')
     v6=read(original)
     v9=read(base/'result.json')
     for k in ['rail_v','vreg_v','corner','samplers','line_rate_bps','T','tvote','thold','settle','fl']:
@@ -29,31 +30,42 @@ def build(d):
     vc=('%.4f'%v6['vstart_cal']).encode()
     assert vc==b'1.1427'
     text=raw.replace(old,vc).replace(b'pll_ring_v9.spice',b'pll_ring.ext.spice')
+    if case!='v6':
+        text=raw
+        if case!='v9-swap-short':
+            assert text.count(b'tran 5p 1.549e-06 0 4p uic')==1
+            text=text.replace(b'tran 5p 1.549e-06',b'tran 5p 4.870e-06')
+        assert len([r for r in text.splitlines() if r.startswith((b'VINP ',b'VINN ')) and r.endswith(b') r=0')])==2
+        if 'swap' in case:
+            assert text.count(b'VINP inp 0 PWL(')==text.count(b'VINN inn 0 PWL(')==1
+            text=text.replace(b'VINP inp 0 PWL(',b'VINP inn 0 PWL(').replace(b'VINN inn 0 PWL(',b'VINN inp 0 PWL(')
     d.mkdir()
     (d/'tb.cir').write_bytes(text)
     models=[project/'analog/timing/generated/pll_ring.ext.spice',scratch/'v6/wrx01/xk/cdr.rcfix.spice']
     models.extend(project/'analog/wired_rx/generated'/p for p in ('slicer.rc.spice','ptrim.ext.spice'))
+    if case!='v6':models[0]=here/'pll_ring_v9.spice'
     for p in models:
-        assert 'sha256:'+legacy.digest(p)==v6['sha256'][p.name]
+        assert 'sha256:'+legacy.digest(p)==(v6 if case=='v6' else v9)['sha256'][p.name]
         if p!=models[0]:assert v9['sha256'][p.name]==v6['sha256'][p.name]
         assert b'.include '+p.name.encode()+b'\n' in text
         shutil.copyfile(p,d/p.name)
     write(d/'inputs.json',dict(image=read(base/'inputs.json')['image'],sha256={p.name:legacy.digest(p) for p in sorted(d.iterdir())},
-        v6_record=legacy.digest(original),v9_record=legacy.digest(base/'result.json'),calibration_V=float(vc)))
+        v6_record=legacy.digest(original),v9_record=legacy.digest(base/'result.json'),calibration_V=float(vc if case=='v6' else old)))
 
-def capture(d,dest):
+def capture(d,dest,case):
     assert (d/'sim.exit').read_text().strip()=='0'
     log=(d/'tb.cir.log').read_text()
     assert 'Simulation executed from .control section' in log and 'aborted' not in log and 'Error:' not in log
     with tempfile.TemporaryDirectory() as tmp:
         fresh=Path(tmp)/'fresh'
-        build(fresh)
+        build(fresh,case)
         for p in fresh.iterdir():assert p.read_bytes()==(d/p.name).read_bytes()
     a=np.loadtxt(d/'tran.txt')
     t=a[:,0]
     rows,=re.findall(r"No[.] of Data Rows : ([0-9]+)",log)
     assert len(t)==int(rows)
-    assert np.isfinite(a).all() and a.shape[1]==12 and t[0]<5e-12 and abs(t[-1]-1.549e-6)<1e-12
+    stop=4.870e-6 if case in ('v9-long','v9-swap') else 1.549e-6
+    assert np.isfinite(a).all() and a.shape[1]==12 and t[0]<5e-12 and abs(t[-1]-stop)<1e-12
     assert 0<min(np.diff(t)) and max(np.diff(t))<=4.1e-12
     def rises(col,v):
         y=a[:,col]-v
@@ -68,27 +80,29 @@ def capture(d,dest):
         direct=a[idx,np.arange(2,6)],linear=np.stack([np.interp(u[:,i],t,a[:,2+i]) for i in range(4)],axis=1),hold_min=a[t>75e-9,10].min())
     write(dest/'source.json',dict(inputs=read(d/'inputs.json'),trace=legacy.digest(d/'tran.txt'),events=legacy.digest(dest/'events.npz')))
 
-def measure(p):
+def measure(p,limit=2092):
     with np.load(p/'events.npz') as data:
         q,ph,ck=(data[k] for k in ('q','ph','ck'))
         assert all(np.all(np.diff(v)>0) for v in (q,ph,ck))
-        assert abs(data['end']-1.549e-6)<1e-12
+        assert limit in (2092,10000)
+        stop=4.870e-6 if limit==10000 else 1.549e-6
+        assert abs(data['end']-stop)<1e-12
         window=np.repeat(q[:-2]>675e-9,4)
         phase=ck[ck>675e-9]*2400720000%1
         span=float(np.ptp((phase-np.angle(np.mean(np.exp(2j*np.pi*phase)))/(2*np.pi)+.5)%1))
-        end=read(base/'result.json')['T']
+        end=stop if limit==10000 else read(base/'result.json')['T']
         edges=ph[(ph>=end-400e-9)&(ph<end)]
         ppm=float(((len(edges)-1)/np.ptp(edges)*4/2400720000-1)*1e6)
         hold=float(data['hold_min'])
         result=dict(available=int(window.sum()),phase_span_ui=span,end_ppm=ppm,hold_min_V=hold)
         for method in ('direct','linear'):
             x=(data[method]>1.65).ravel()
-            indices=np.flatnonzero(window)[:2092]
+            indices=np.flatnonzero(window)[:limit]
             assert indices[0]>=7
             errors=int(np.count_nonzero(x[indices]^x[indices-7]^x[indices-6]))
             count,rotation=legacy.sequence_errors(x[indices])
             result[method]=dict(checked=len(indices),recurrence=errors,mismatches=count,rotation=rotation,
-                passes_numeric_limits=bool(len(indices)==2092 and not errors and not count and abs(ppm)<300 and span<.35 and hold>2.9))
+                passes_numeric_limits=bool(len(indices)==limit and not errors and not count and abs(ppm)<300 and span<.35 and hold>2.9))
         return result
 
 def check():
@@ -106,17 +120,20 @@ def check():
         print(case,m)
 if __name__=='__main__':
     check()
-    dest=here/'matched-v6'
-    if sys.argv[1:2]==['--build']:build(Path(sys.argv[2]))
+    case=sys.argv[-1].split('=')[1] if sys.argv[-1].startswith('--case=') else 'v6'
+    assert case in ('v6','v9-long','v9-swap','v9-swap-short')
+    limit=10000 if case in ('v9-long','v9-swap') else 2092
+    dest=here/('matched-'+case)
+    if sys.argv[1:2]==['--build']:build(Path(sys.argv[2]),case)
     else:
         if sys.argv[1:2]==['--archive']:
-            capture(Path(sys.argv[2]),dest)
-            write(dest/'metrics.json',measure(dest))
+            capture(Path(sys.argv[2]),dest,case)
+            write(dest/'metrics.json',measure(dest,limit))
         with tempfile.TemporaryDirectory() as tmp:
             fresh=Path(tmp)/'fresh'
-            build(fresh)
+            build(fresh,case)
             src=read(dest/'source.json')
             assert src['inputs']==read(fresh/'inputs.json') and src['events']==legacy.digest(dest/'events.npz')
-        result=measure(dest)
+        result=measure(dest,limit)
         assert result==read(dest/'metrics.json')
-        print('v6 ring',result)
+        print(case,result)

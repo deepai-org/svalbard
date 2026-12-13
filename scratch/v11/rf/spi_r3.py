@@ -9,7 +9,7 @@ from regs import CommitError,Regs,ID,ABI,HASH
 
 pins="""bbfilter_i_en bbfilter_q_en bbfilter_dir_tx bbfilter_rx_direct bbfilter_inj
 dac_i_en dac_q_en dac_i_hold_zero dac_q_hold_zero adc_i_en adc_q_en adc_i_test adc_q_test
-adc_ilen refbuf_en rxmix_i_en rxmix_q_en bb_tap_inj_en""".split()
+adc_ilen refbuf_en rxmix_i_en rxmix_q_en bb_tap_inj_en bb_tap_obs_en bbfilter_obs_sel""".split()
 assert sim.LOOP.count('#50;')==5 and sim.LOOP.count('default: $finish;')==1
 sim.LOOP=sim.LOOP.replace('#50;', '#500;').replace('default: $finish;',
     '"S": $display("R 0 '+' '.join(['%0d']*len(pins))+'", '+', '.join('dut.c_'+s for s in pins)+');\n    default: $finish;')
@@ -64,7 +64,22 @@ def run(b):
     actual=read()
     high=set('bbfilter_i_en bbfilter_q_en bbfilter_dir_tx bbfilter_rx_direct adc_i_en adc_q_en dac_i_en dac_q_en adc_ilen refbuf_en'.split())
     assert actual=={n:int(n in high) for n in pins},actual
-    return dict(rx=before,rejection=rejection,bbm=bbm,isolated=isolated,tx_direct=actual,commands=b.commands)
+    commit(**{'consolidation.bbfilter.rx_direct':0,'debug.bb_tap.mode':5})
+    tx=read()
+    assert tx['bbfilter_dir_tx']==tx['bb_tap_obs_en']==1 and tx['bbfilter_obs_sel']==3
+    assert tx['bbfilter_rx_direct']==tx['bb_tap_inj_en']==0
+    commit(**{'debug.bb_tap.mode':0,'consolidation.bbfilter.direction':0,
+              'dac_i.config.hold_zero':1,'dac_q.config.hold_zero':1,
+              'dac_i.state.state':0,'dac_q.state.state':0})
+    off=read()
+    assert off['bb_tap_obs_en']==off['bb_tap_inj_en']==off['bbfilter_i_en']==off['bbfilter_q_en']==0
+    commit(**{'consolidation.bbfilter.direction':1,'debug.bb_tap.mode':4})
+    inj=read()
+    assert inj['bb_tap_obs_en']==inj['rxmix_i_en']==inj['rxmix_q_en']==inj['bbfilter_dir_tx']==0
+    assert inj['bb_tap_inj_en']==inj['bbfilter_inj']==inj['adc_i_en']==inj['adc_q_en']==1
+    commit(**{'debug.bb_tap.mode':0,'consolidation.bbfilter.direction':0})
+    assert read()==off
+    return dict(observe_tx=tx,off=off,inject_rx=inj,rx=before,rejection=rejection,bbm=bbm,isolated=isolated,tx_direct=actual,commands=b.commands)
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         bus=Trace(sim.build('rf',Path(tmp)),210.5)

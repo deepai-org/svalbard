@@ -291,11 +291,24 @@ range widened only where the evidence has no corner data (marked ±30 %, a scree
 |---|---|---|---|
 | R1 | Current steps per block enable (rf island) | LNA 18.9-21.4 mA (19.0 limit), rxmix 3.01-3.09 each, bbfilter 5.22-5.32 each (power_budget.py MEASURED, extracted) | ±30 % of nominal; LNA ≤ 21.4 mA |
 | R2 | conv island: ADC, DAC, refbuf | ADC 5.73 / 5.72 mA, DAC 2.07 each, refbuf 0.55 mA (+1 mA delivered) | ±30 %; DBG_OBS 13 refbuf_ready = 1; ATB1 36 VREF_CONV recorded |
-| R3 | Converter loopback DAC → bbfilter rx_direct → ADC (MEMORY capture) | tone at the programmed frequency | SNDR recorded; the published ADC FFT is ENOB 4.9 (MOD-04): screening pass ≥ 4 ENOB |
+| R3 | Internal DAC → ADC loopback unavailable (CNV-09). Use separate TX and RX diagnostics below. | `rx_direct` connects mixer outputs to ADC inputs | Open. No loopback SNDR or ≥4 ENOB claim. |
 | R4 | On-chip LO band search, counter source 6 (LO_FB = f_VCO / 2N), even `lo_n = 20` (`f_ref = 60.00–62.09 MHz`, slow die at 3.50 V; `lo_n = 22` only with host clock off), `lo_icp = 2` (75 µA nominal, `Kv`-scaled at 75 MHz/V for `PM ≥ 41°`), `lo_preset = 1` held ≥ 10 ms | count = f_ref × 1024 / 1024 at lock for the band chosen (`LO-17` / `LO-11` clean band, `pt_lo_vreg` settled) | a band locks for 2.400-2.4835 GHz; CLK_OBS 1 = f_LO / 8 / 2^N agrees |
 | R5 | RX tone at BB_I/Q taps, then ADC | gain per the rf_rx README chain rows | recorded; I/Q 90° ± 10° before trim |
 | R6 | RF_TX output (spectrum analyser, B17) | per rf_tx README matched powers minus placement loss (test-board-models 3) | recorded; mute drops it > 30 dB |
 | R7 | ATB1 15-21, 33, 38, 39 bias nodes | no published node values (OBS row gap) | record; flag a node at a rail (< 0.1 V or > VDD − 0.1 V) |
+
+**R3 diagnostics on the v9 layout (CNV-09).** With RF, converter and debug
+islands ready, start with the filter isolated, tap off and external BB
+drivers disconnected. Stop traffic before configuration changes.
+For TX, select TX direction and `observe_tx` (mode 5) with `rx_direct=0`.
+Observe the DAC tone through the TX filter at BB_I/Q. Turn the tap off,
+disable the DACs and commit isolated direction before changing to RX.
+For RX, with both mixers off, select RX direction and `inject_rx`
+(mode 4). Only then drive the BB inputs within the board limits.
+Check the converter clock and record signed MEMORY codes. Disconnect
+the external stimulus before disabling injection. Treat these as
+separate checks. They cannot measure internal DAC-to-ADC ENOB.
+See the [switch and SPI tests](../../../scratch/v11/rf/README.md).
 
 ### pt_wired
 

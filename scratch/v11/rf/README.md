@@ -22,7 +22,10 @@ The 1 MHz SPI test exercises the digital macro with analog stubs.
 It checks rejection of direct mode in RX (0x1B) and an immediate
 RX-to-TX change (0x8B), then commits isolated mode before TX plus
 direct. Both DACs and ADCs are enabled and both DAC hold-zero controls
-are clear. This is a control test only. The short simulated reset
+are clear. The test also selects TX observation (mode 5), turns off
+the tap and DACs with the filter isolated, selects RX injection
+(mode 4, mixers off), then returns to isolation. This checks only
+the register sequence and control pins. The short simulated reset
 does not replace the board power and reset procedure.
 
 The differential small-signal test at TT, 3.3 V and 27 °C uses the

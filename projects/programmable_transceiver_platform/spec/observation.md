@@ -84,7 +84,7 @@ A = alive, B = biased, C = clocked, W = working. "island I" = board current step
 | rxmix I/Q | ATB 17 (I only) | — | BB tap observe_rx_mixer I/Q | Q bias unobserved |
 | bbfilter I/Q (PGA, filters) | ATB 18, 19 (I only) | — | BB tap observe_rx_filter/pga; ADC | Q bias unobserved |
 | ADC I/Q | ATB 38 (I only), 36 VREF_CONV, 11 rail | CLK_OBS 4 (CONV_CLK) | DBG_OBS 18-21 done/overload; D2H codes; MEMORY capture | full |
-| DAC I/Q, refbuf | ATB 39 (I only), DBG_OBS 13 refbuf_ready | DAC clock not observed (macro output) | DAC -> bbfilter rx_direct -> ADC loopback; BB tap observe_tx | full |
+| DAC I/Q, refbuf | ATB 39 (I only), DBG_OBS 13 refbuf_ready | DAC clock not observed (macro output) | BB tap `observe_tx` through TX filter | **No internal DAC → ADC loopback** (CNV-09). `rx_direct` selects the RX mixer. |
 | txmix, txsum, rfdriver | ATB 20, 21 | — | RF_TX on a spectrum analyser only | **no on-chip RF power/level detector**; txsum has no tap (OBS-10) |
 | bb_tap I/Q, pads BB | ATB 42 | — | BB_I/Q pads | full |
 | ring_osc, vco_replica, char_atb, char_rffet | — | CLK_OBS 10/11, fc 3 (edges / 2) / 4 | ATB 43-54, 58 | full (char_rffet by probe) |

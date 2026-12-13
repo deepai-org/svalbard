@@ -1,0 +1,50 @@
+{
+  "spef_sha": "c9e921eeef199e62dbabbb67bdfebff6826ab8423408e4fbc8a50c3f6b8ae206",
+  "nets": {
+    "CDRPH[1]": {
+      "cap_pF": 0.153075,
+      "nodes": 11
+    },
+    "OBS4_cdr": {
+      "cap_pF": 0.0606461,
+      "nodes": 4
+    },
+    "CLK_OBS_DBG": {
+      "cap_pF": 1.89987,
+      "nodes": 61
+    },
+    "clk_obs": {
+      "cap_pF": 1.19416,
+      "nodes": 50
+    }
+  },
+  "mutual": 8,
+  "drive": "3b0aac2bd15f2969af53fc4dd45f98b71875adbbc412234260351281cad1d52d",
+  "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7",
+  "src": 14,
+  "columns": [
+    "pll_cdr.PH1",
+    "obs_pre4_cdr.CK",
+    "obs_pre4_cdr.OUT",
+    "clk_obs.IN14",
+    "clk_obs.OUT",
+    "iso_clk_obs.A",
+    "io_bidir_37.A",
+    "pad"
+  ],
+  "stop": 355,
+  "hashes": {
+    "observe.py": "694a53dc498be8720d19f72c9f64ee0ae9fca91e9cc05f86e4f82f3f79a659eb",
+    "gf180mcu_fd_io.spice": "710732fd6a69e165caa2c29e4cdf81b11af41da32705fcd860b7ecfb09630dd1",
+    "pt_analog_top.spice": "fe8ab6c4a461f2101d62f274a2cf404de546bd6b1c1a8cae3b542d066bc3b8f5",
+    "clk_obs16.ext.spice": "21b66b0234a4e394ce8e817b7199ede01b27f9c1e472055c6771f4af05f8841b",
+    "obs_pre4.ext.spice": "9f8495dd77a8587f4d62b3edf5a292e949416a6901c74c680224613d86fc9517",
+    "iso_pd.pex.spice": "ae1e0bc2b038c014d2d2a3b9bd057bee042c9c579b751696596c8a451d96d64c",
+    "iso_clamp_x4.pex.spice": "0ec038f04db6788775bd9f0b419bef5b93de7ff6aa9205e17c177eee0d211d10",
+    "models.inc": "ee4b915d4e8d409682ddb98d184bfc6951734ff2f92be8e425700b84ac2332de",
+    "routes.inc": "6a00563b19645c8f020a284ebd475cb3f51924d669feeda7864a088dfc8fcc8c",
+    "tb.cir": "b602428f4f58c520cd151d06784dea6799426bd77f8994d1b3266e9172638e39",
+    "obs_sweep.py": "626139b8e034995beb3e6fcee816f033891e365c3c2c5d516f93a4edaec07b37"
+  },
+  "divider_log2": 0
+}

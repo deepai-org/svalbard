@@ -282,3 +282,35 @@ export OPENBLAS_NUM_THREADS=1
 python3 -B node_check.py evidence/nodes-ss
 python3 -B bias_start.py
 ```
+
+### RF CDR clock replay at the pad
+
+The v10 TT board trace provides the PH1 waveform from 10 ns before
+enable through 320 ns after it. The source is resampled every 10 ps
+and drives the PH1 route at the ring pin. It holds its last voltage for
+25 ns to let the path drain. This one-way playback cannot load the
+original oscillator or cure its time-step violations. All other
+observation path assumptions match the 640 MHz controls above.
+
+| Source 14 | PH1 rises | Predivider | Mux output | Pad driver input | Pad rises at 1.65 V |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| divider_log2 = 0 | 27 | 7 | 7 | 7 | 6 |
+| divider_log2 = 2 | 27 | 7 | 2 | 2 | 2 |
+
+Each full predivider interval contained four PH1 rises. Extending
+the capture from 335 to 355 ns included the final pad rise at
+337.83 ns with code 0. The missing intermediate crossing persisted.
+With code 2 the two pad rises were 37.66 ns apart. A single interval
+in a late burst cannot establish a sustained frequency. Keep TIM-04
+and INT-04 open.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+for n in 0 2; do
+  python3 -B observe_check.py "evidence/replay14-n$n"
+done
+d=$(mktemp -d)/replay14-n2
+python3 -B obs_sweep.py "$d" 14 2 ../../v10/rf-startup/evidence/board-sparse-tt
+bash ac.sh "$d"
+gzip -dc evidence/replay14-n2/tran.txt.gz | cmp "$d/tran.txt" -
+```

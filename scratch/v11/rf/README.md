@@ -377,3 +377,30 @@ python3 -B obs_sweep.py "$d" 8 2 evidence/txplay16
 bash ac.sh "$d"
 gzip -dc evidence/replay8-n2/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+### Extended TX clock capture
+
+The same circuit ran through 825 ns after TX enable. The saved interval
+from 420 to 825 ns contains 202,510 samples with a maximum step of
+4.010 ps (rounded up). The 40 MHz reference measured 39.997 MHz. PH0
+averaged 596.849 MHz and feedback averaged 37.115 MHz. LOCK remained
+below 8.50 mV. Each ADC pin had 15 rising crossings, with means of
+37.240 MHz on I and 37.239 MHz on Q. The I periods spanned 22.078 to
+37.073 ns. These are first-to-last crossing rates during acquisition.
+They establish neither a steady 40 MHz clock nor failure to lock by
+the 1 ms bench deadline.
+
+The connected R5 diagnostic replays the 425–825 ns segment separately
+at I and Q. It preserves skew and varying periods. Piecewise linear
+reduction allows at most 0.2 mV deviation at the recorded samples.
+There is no feedback from ADC loading into the clock circuit. A tone
+response under this stimulus cannot qualify a locked receiver.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B tx_check.py evidence/long16
+d=$(mktemp -d)/long16
+python3 -B tx_long.py "$d"
+bash run.sh "$d"
+gzip -dc evidence/long16/tran.txt.gz | cmp "$d/tran.txt" -
+```

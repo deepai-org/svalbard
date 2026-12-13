@@ -197,6 +197,10 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
      On RF start with `debug.clk_obs.divider_log2` = 2 for sources 8 and 14. Expect 40 MHz at
      the pad for 640 MHz at PH1. Multiply the count by 16. At code 0 the [10 pF TT test](../../../scratch/v11/rf/README.md#rf-observation-pad-loading-int-04)
      lost edges on both paths. At code 2 the five expected rises reached the pad in each control.
+     For the alternate TX clock path also check TX lock and the converter rate.
+     In the [TT startup capture](../../../scratch/v11/rf/README.md#extended-tx-clock-capture)
+     each ADC pin averaged 37.24 MHz over 15 rises with LOCK low at 420–825 ns.
+     A toggling TX clock alone is insufficient for sampling.
      With RF HF prescale /16 and converter source 5, verify 40 MHz before observation division on CLK_OBS 4
      (10 MHz at the pad if divider_log2 stays at 2).
      Leave payload disabled on a missing or wrong clock. Record the readings and follow §9a on reset or fault.

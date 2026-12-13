@@ -96,3 +96,23 @@ python3 -B wired_match.py --build "$d" --case=v9-long
 bash run_wired.sh "$d"
 python3 -B wired_match.py --archive "$d" --case=v9-long
 ```
+
+## Frozen wired layout checks
+
+Run `OPENBLAS_NUM_THREADS=1 python3 -B tx_replay.py`. The signed v9
+layout is unchanged. The [bundle check](../fallback/wired.log) records
+the filled GDS hash, routed regression check and v8 baseline comparison.
+
+For TIM-13, the TT TX ring core trace matches the [v9 waveform digest](../../v9/wired-cross-verification/tim13/v9.json).
+At a 1.475 V crossing threshold after 10 ns, nine full PH0 periods
+gave 35.101 ps worst median spacing deviation. Across 71 complete
+individual phase periods the high fraction ranged from 0.4922 to
+0.5650. This TX core check is distinct from CDR enable and acquisition.
+
+For WTX-08, rescoring the three [v9 far-end traces](../../v9/cross-verification/wired-tx/README.md)
+reproduced zero errors over 400 bits each at 2.3935 Gb/s. The nominal
+eye still fails at 48.5 mV and 0.219 UI. The minimum and width-aware
+sensitivity cases gave 335.8 mV and 0.641 UI, and 544.3 mV and 0.766 UI
+respectively. Neither substitutes for a process-qualified corner.
+The unchanged layout and reproduced results establish no new regression.
+Both errata stay open.

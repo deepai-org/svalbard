@@ -35,7 +35,12 @@ def analyze(data,meta):
     assert hashlib.sha256(blob).hexdigest()==json.loads((prior/'metrics.json').read_text())['trace_sha256']
     n=int(t.searchsorted(54))
     ref=np.loadtxt(io.BytesIO(blob),max_rows=n)
-    assert np.array_equal(a[:n,:-8],ref)
+    if 'diagnostic' in meta:
+        # Width edits change solver time points. Require the original FF deck,
+        # exact keeper transform and the same controls instead of equal outputs.
+        assert meta['corner']=='ff' and meta['diagnostic']=='keeper widths doubled with v9 parasitics'
+        assert meta['hashes']['tb.cir']==json.loads((here/'evidence/nodes-ff/inputs.json').read_text())['hashes']['tb.cir']
+    else:assert np.array_equal(a[:n,:-8],ref)
     x=dict(zip(meta['columns'],a[:,1:].T,strict=True))
     early=(t>=-5)&(t<=-1)
     m=t>=20
@@ -63,7 +68,10 @@ def verify(d,archive=False):
     meta=json.loads((d/'inputs.json').read_text())
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'deck'
-        build(path,meta['corner'])
+        if 'diagnostic' in meta:
+            from keeper import build as experiment
+            experiment(path)
+        else:build(path,meta['corner'])
         for f in path.iterdir():
             if archive or f.name in ('inputs.json','tb.cir'):
                 assert f.read_bytes()==(d/f.name).read_bytes(),f
@@ -76,7 +84,7 @@ def verify(d,archive=False):
     else:data=gzip.decompress((d/'tran.txt.gz').read_bytes())
     result=analyze(data,meta)
     if archive:
-        dest=here/'evidence'/('nodes-'+meta['corner'])
+        dest=here/'evidence'/('keeper-ff' if 'diagnostic' in meta else 'nodes-'+meta['corner'])
         dest.mkdir()
         for name in ('tb.cir','inputs.json'):(dest/name).write_bytes((d/name).read_bytes())
         (dest/'tran.txt.gz').write_bytes(gzip.compress(data,compresslevel=3,mtime=0))

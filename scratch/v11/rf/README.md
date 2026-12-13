@@ -68,3 +68,50 @@ python3 -B path_ac.py "$d" i dac
 bash ac.sh "$d"
 gzip -dc evidence/path-i-dac/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+## R5 clock selection and connected pilot
+
+The [v10 TT board trace](../../v10/rf-startup/evidence/board-sparse-tt/metrics.json)
+only recorded two rising edges at the HF mux input through 320 ns.
+They were 36.91 ns apart. That cannot establish 40 MS/s.
+
+A separate alternate path takes a 40 MHz H2D reference through the TX
+ring, WIRE_CK and the converter divider. Both combinations below reached
+RX with buffered external LO, both ADCs enabled and the CDR ring off
+in the 1 MHz SPI replay. This checks digital selection only. The stub
+does not measure rate, lock or oscillator startup. The TX path cannot
+clear the separate CDR startup gate.
+
+| Feedback divisor | Modulus code | Converter prescale code | TX target (MHz) |
+| --- | --- | --- | --- |
+| 4 | 2 | 2 | 160 |
+| 16 | 0 | 4 | 640 |
+
+The connected 2405 MHz pilot used the v10 matched contact deck, both
+mixers, filters and ADCs, with the shared VCM source resistance set to
+40 kΩ. The first 4 ns took 906 s on 0.25 CPU including operating point.
+VCM stayed between 1.64989 and 1.64990 V. This run ends before ADC
+enable at 10 ns or the first ideal clock at 40 ns. It yields no codes,
+gain, sideband sense or R5 pass. Supply and reference sources are ideal.
+
+Replay the archived pilot checks and both RTL command traces as follows.
+
+```sh
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1
+python3 -B pilot_check.py
+for n in 4 16; do
+  python3 -B spi_tx.py "$n" | cmp - "evidence/tx-select/tx$n.json"
+done
+```
+
+For a fresh pilot run use the following commands.
+
+```sh
+d=$(mktemp -d)/chain-pilot
+python3 -B rx_chain.py "$d" plus pilot
+bash ac.sh "$d"
+for name in analog tran; do
+  gzip -dc "evidence/chain-pilot/$name.txt.gz" | cmp "$d/$name.txt" -
+done
+```

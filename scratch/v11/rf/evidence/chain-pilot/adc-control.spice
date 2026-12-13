@@ -1,0 +1,22 @@
+* TT standalone ADC test supplies and ideal control timing.
+Vss VSS 0 0
+Vrx RAIL_rf_rx VSS 3.3
+Vconv RAIL_conv VSS 3.3
+Vcm vm_src VSS 1.65
+Rshared vm_src VCM_MASTER 40k
+Vref VREF_CONV VSS 1.0
+Vclk CONV_CLK_C VSS PULSE(0 3.3 40n 0.3n 0.3n 12.2n 25n)
+Vacq0 c_adc_acq[0] VSS 0
+Vacq1 c_adc_acq[1] VSS 0
+Vilen c_adc_ilen VSS 3.3
+.model adc_bias_clamp d is=1e-14
+Veni c_adc_i_en VSS PWL(0 0 10n 0 10.2n 3.3)
+Ibi RAIL_conv BIAS_adc_i 10u
+Dbi BIAS_adc_i RAIL_conv adc_bias_clamp
+Vti0 c_adc_i_test[0] VSS 0
+Vti1 c_adc_i_test[1] VSS 0
+Venq c_adc_q_en VSS PWL(0 0 10n 0 10.2n 3.3)
+Ibq RAIL_conv BIAS_adc_q 10u
+Dbq BIAS_adc_q RAIL_conv adc_bias_clamp
+Vtq0 c_adc_q_test[0] VSS 0
+Vtq1 c_adc_q_test[1] VSS 0

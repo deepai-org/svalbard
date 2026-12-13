@@ -1,0 +1,116 @@
+* Common supply pads tt 1 us
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.temp 27
+.option method=gear reltol=1e-3 rshunt=1e12 cshunt=1e-17
+.SUBCKT gf180mcu_fd_io__dvdd DVDD DVSS VSS
+X0 n6 n7 DVDD DVDD pfet_06v0 m=1 w=1.5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X1 n7 n8 DVDD DVDD pfet_06v0 m=1 w=2e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X2 n4 n6 DVDD DVDD pfet_06v0 m=4 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X3 n8 DVSS cap_nmos_06v0 m=8.0 c_length=10e-6 c_width=25e-6
+X4 n11 n15 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X5 n10 n11 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X6 n19 n10 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X7 n21 n19 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X8 n17 n21 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X9 n20 n8 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X10 n22 n20 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X11 n18 n22 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X12 n13 n18 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X13 n12 n13 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X14 n15 n12 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X15 DVDD n17 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X16 n7 n8 DVSS DVSS nfet_06v0 m=1 w=5e-06 l=700e-9 nf=1 dtemp=0.0 par=1
+X17 DVDD n4 DVSS DVSS nfet_06v0 m=80 w=5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X18 n4 n6 DVSS DVSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X19 n6 n7 DVSS DVSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+D20 DVSS DVDD diode_nd2ps_06v0 m=4.0 area=40e-12 pj=82e-6
+X21 DVDD DVSS cap_nmos_06v0 m=4.0 c_length=15e-6 c_width=15e-6
+.ENDS
+Vdvdd dvdd 0 PWL(0 0 1u 3.3)
+Xdvdd dvdd 0 0 gf180mcu_fd_io__dvdd
+.SUBCKT gf180mcu_fd_io__dvss DVDD DVSS VDD
+X0 n6 n7 DVDD DVDD pfet_06v0 m=1 w=1.5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X1 n7 n8 DVDD DVDD pfet_06v0 m=1 w=2e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X2 n4 n6 DVDD DVDD pfet_06v0 m=4 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X3 n8 DVSS cap_nmos_06v0 m=8.0 c_length=10e-6 c_width=25e-6
+X4 n11 n15 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X5 n10 n11 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X6 n19 n10 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X7 n21 n19 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X8 n17 n21 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X9 n20 n8 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X10 n22 n20 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X11 n18 n22 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X12 n13 n18 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X13 n12 n13 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X14 n15 n12 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X15 DVDD n17 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X16 n7 n8 DVSS DVSS nfet_06v0 m=1 w=5e-06 l=700e-9 nf=1 dtemp=0.0 par=1
+X17 DVDD n4 DVSS DVSS nfet_06v0 m=80 w=5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X18 n4 n6 DVSS DVSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X19 n6 n7 DVSS DVSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+D20 DVSS DVDD diode_nd2ps_06v0 m=4.0 area=40e-12 pj=82e-6
+X21 DVDD DVSS cap_nmos_06v0 m=4.0 c_length=15e-6 c_width=15e-6
+.ENDS
+Vdvss dvss 0 PWL(0 0 1u 3.3)
+Xdvss dvss 0 dvss gf180mcu_fd_io__dvss
+.SUBCKT gf180mcu_fd_io__cor DVDD DVSS VDD VSS
+X0 DVDD DVSS cap_nmos_06v0 m=70.0 c_length=10e-6 c_width=25e-6
+X1 n7 n8 VDD VDD pfet_06v0 m=1 w=1.5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X2 n8 n9 VDD VDD pfet_06v0 m=1 w=2e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X3 n5 n7 VDD VDD pfet_06v0 m=4 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X4 n9 VSS cap_nmos_06v0 m=8.0 c_length=10e-6 c_width=25e-6
+X5 n12 n16 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X6 n11 n12 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X7 n20 n11 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X8 n22 n20 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X9 n18 n22 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X10 n21 n9 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X11 n23 n21 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X12 n19 n23 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X13 n14 n19 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X14 n13 n14 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X15 n16 n13 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X16 VDD n18 VDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X17 n8 n9 VSS VSS nfet_06v0 m=1 w=5e-06 l=700e-9 nf=1 dtemp=0.0 par=1
+X18 VDD n5 VSS VSS nfet_06v0 m=80 w=5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X19 n5 n7 VSS VSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X20 n7 n8 VSS VSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X21 n27 n28 DVDD DVDD pfet_06v0 m=1 w=1.5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X22 n28 n29 DVDD DVDD pfet_06v0 m=1 w=2e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X23 n25 n27 DVDD DVDD pfet_06v0 m=4 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X24 n29 DVSS cap_nmos_06v0 m=8.0 c_length=10e-6 c_width=25e-6
+X25 n32 n36 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X26 n31 n32 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X27 n40 n31 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X28 n42 n40 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X29 n38 n42 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X30 n41 n29 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X31 n43 n41 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X32 n39 n43 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X33 n34 n39 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X34 n33 n34 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X35 n36 n33 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X36 DVDD n38 DVDD ppolyf_u r_width=800e-9 r_length=63.855e-6 m=1.0 r=29.999e3 par=1
+X37 n28 n29 DVSS DVSS nfet_06v0 m=1 w=5e-06 l=700e-9 nf=1 dtemp=0.0 par=1
+X38 DVDD n25 DVSS DVSS nfet_06v0 m=80 w=5e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X39 n25 n27 DVSS DVSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+X40 n27 n28 DVSS DVSS nfet_06v0 m=1 w=3e-05 l=700e-9 nf=1 dtemp=0.0 par=1
+.ENDS
+Vcor cor 0 PWL(0 0 1u 3.3)
+Xcor cor 0 cor 0 gf180mcu_fd_io__cor
+.save v(dvdd) i(Vdvdd) v(dvss) i(Vdvss) v(cor) i(Vcor)
+.control
+set num_threads=1
+set wr_singlescale
+set numdgt=13
+tran 5n 20u 0 5n
+wrdata tran.txt v(dvdd) i(Vdvdd) v(dvss) i(Vdvss) v(cor) i(Vcor)
+quit
+.endc
+.end

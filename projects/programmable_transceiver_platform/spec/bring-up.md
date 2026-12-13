@@ -189,6 +189,9 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
      and `ring_c.config.line_pll` together and commit. Restore only the intended request in a separate commit
      (wired CDR state 2 or RF line PLL 1). The [RTL replay](../../../scratch/v10/rf-startup/README.md#restart-interlocks)
      measured 100.5 µs low at 1 MHz SPI. The minimum delay for recovery remains unknown.
+     To change CLK_OBS sources, commit `debug.clk_obs.source` = 0 first, then commit the new
+     source. Check ERROR_INFO after each commit. A direct 8 → 14 change returned 0x87 and left
+     source 8 active on both chips in the [SPI replay](../../../scratch/v11/rf/README.md#observation-selection).
      Check CLK_OBS 14 with the FPGA reference before reconnecting consumers. At 40 MHz H2D with the RF ring
      at ×16, expect 640 MHz /4 at the observer input and another division by `2^divider_log2` at the pad.
      With RF HF prescale /16 and converter source 5, verify 40 MHz before observation division on CLK_OBS 4.

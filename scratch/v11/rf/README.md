@@ -115,3 +115,62 @@ for name in analog tran; do
   gzip -dc "evidence/chain-pilot/$name.txt.gz" | cmp "$d/$name.txt" -
 done
 ```
+
+## Shared short checks for Item 4
+
+### Supply and reset
+
+Both released streams contain references to the DVDD, DVSS and corner
+cells (provider names with the $1 suffix). The optional release check
+verifies the v9 stream digests and these references. Simulations use
+the common provider SPICE models in verification/bootpath/models and
+the K4 finger splitting convention. Each cell is driven separately
+by a stiff 0 to 3.30 V ramp starting at time zero. These results are
+per cell. They omit bond inductance, regulator impedance, other die
+loads and pad interaction. No package current or damage limit follows.
+
+| Corner | 12 µs (0.275 V/µs) | 11 µs (0.300 V/µs) | 1 µs control (3.3 V/µs) |
+| --- | ---: | ---: | ---: |
+| TT 27 °C | 16.94 µA | 18.51 µA | 1.832 A |
+| FF with slow R and MOS caps 22 °C | 15.13 µA | 16.63 µA | 2.266 A |
+| SS 32 °C | 22.98 µA | 25.77 µA | 1.430 A |
+
+Entries are the largest peak among the three cells. The archived
+[measurements](evidence/power/metrics.json) include each cell separately.
+The checker distinguishes gross turn-on above 100 mA from ramp current
+below 1 mA in this test only. An initial 1 µs zero-voltage dwell caused
+a MOS capacitor solver abort and was discarded. The accepted traces
+cover 0–20 µs with a maximum 5 ns step. Keep B52 and PWR-12.
+
+The shared POR bypass RTL bench passed 22 checks and detected all six
+mutants. The POR path bench ran 2,102,920 checks each at zero delay and
+with 0.5 ns override clock delay. All 36 mutants were detected. These
+are digital tests. They do not simulate POR release on a slow supply
+ramp or brownout. Keep RESET_N low throughout power-up with either
+strap state and for at least 50 ms in window. Keep PWR-13.
+
+### Observation selection
+
+On both chips the RTL SPI bench tested the debug island with PLL power
+off and on, sources 8, 14, 4, 9 and off, divider codes 0 and 2 on source
+14, and reset shutoff. The pad OE and the predivider controls were
+sampled after each change. Switching directly from 8 to 14 returned
+0x87 and left source 8 selected. Committing off in between worked.
+The analog stubs establish no output frequency. INT-04 remains open.
+
+```sh
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1
+python3 -B supply_check.py --rtl --release /home/ubuntu/svalbard/scratch/release
+python3 -B spi_obs.py | cmp - evidence/spi-obs.json
+```
+
+Omit --release to replay without local GDS files. To repeat an individual
+supply simulation, choose tt, fastslow or ss and 12, 11 or 1 µs.
+
+```sh
+d=$(mktemp -d)/edge-tt-12
+python3 -B supply.py "$d" tt 12
+bash ac.sh "$d"
+gzip -dc evidence/power/edge-tt-12/tran.txt.gz | cmp "$d/tran.txt" -
+```

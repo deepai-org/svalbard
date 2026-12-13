@@ -211,6 +211,27 @@ bash run.sh "$d"
 gzip -dc evidence/nodes-ff/tran.txt.gz | cmp "$d/tran.txt" -
 ```
 
+### Wired keeper change on the RF FF deck
+
+The same startup circuit with 16 keeper widths doubled gave 26,761
+rows. The ring deck matches the [wired experiment](../peer/README.md)
+byte for byte. This width-only test keeps v9 parasitics. From 20 to
+55 ns the largest voltage across the eight outputs was 23.136 mV
+(original 23.129 mV). Both runs had two reference rises, no PH0 rise
+and no alternating latch. The maximum step was 5.28 ps with three
+steps above 4.1 ps in each. Widening the keepers gave no early startup
+benefit here. The comparison ends before the original first PH0 rise
+and cannot establish relative lock time.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B node_check.py evidence/keeper-ff
+d=$(mktemp -d)/keeper-ff
+python3 -B keeper.py "$d"
+bash clock_run.sh "$d"
+gzip -dc evidence/keeper-ff/tran.txt.gz | cmp "$d/tran.txt" -
+```
+
 ### RF observation pad loading (INT-04)
 
 At TT, 3.30 V, the test drives the source end of the PH1 net with

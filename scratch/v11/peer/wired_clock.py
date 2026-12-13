@@ -21,7 +21,7 @@ def screen(t,v,level):
                 span_ns=float(post[-1]-post[0]),max_gap_ns=float(max(np.diff(post))),
                 late_MHz=float(1000*(len(late)-1)/(late[-1]-late[0])),rising_ns=np.round(r,6).tolist())
 def inspect(corner,root,archive):
-    dest=here/('kx2L-'+corner)
+    dest=here/('baseL-tt' if corner=='baseline' else 'kx2L-'+corner)
     if root:
         d=Path(root)/dest.name
         circuit=(d/'tb.cir').read_text()
@@ -32,13 +32,20 @@ def inspect(corner,root,archive):
         assert all(s in circuit.splitlines() for s in ['VDD vdd 0 3.3','VREG vreg 0 2.95','VEN ens 0 PWL(0 0 10n 0 22n 3.3)','VENR ensr 0 PWL(0 0 10n 0 22n 2.95)','VPFD pfd 0 3.3','tran 5p 300n 0 4p uic'])
         assert '.ic v(vctrl)=1.1427 ' in circuit
         md={k:digest(d/k) for k in ['tb.cir','tran.txt','pt_pll_ring.rc.spice','ptrim.ext.spice','slicer.ext.spice','cdr.rcfix.spice']}
-        assert md['pt_pll_ring.rc.spice']=='3c62caf1f511ecddd33f123abc79b5d3c436eaad4d68e421fa5b6df23a54bcdf'
+
         idx=[0]+[keys.index('v('+k+')')+1 for k in ('ph0','ckp0','holdp','vctrl')]
         data=b''.join(b' '.join(line[i] for i in idx)+b'\n' for line in map(bytes.split,(d/'tran.txt').read_bytes().splitlines()))
         assert data.count(b'\n')==int(rows)
     else:
         data=gzip.decompress((dest/'clock.txt.gz').read_bytes())
         md=json.loads((dest/'result.json').read_text())['inputs']
+    ring='pt_pll_ring.rc.spice'
+    if corner=='baseline':
+        assert md[ring]=='788b33e8dcfd7a4c09e4c87dbd7c0b4caf5d2afb97e7be0c628c8e3605a9c80e'
+        keeper=json.loads((here/'kx2L-tt/result.json').read_text())['inputs']
+        assert set(md)==set(keeper) and {key for key in md if md[key]!=keeper[key]}=={ring,'tran.txt'}
+    else:
+        assert md[ring]=='3c62caf1f511ecddd33f123abc79b5d3c436eaad4d68e421fa5b6df23a54bcdf'
     a=np.loadtxt(io.BytesIO(data))
     t=a[:,0]*1e9
     assert np.isfinite(a).all() and abs(t[-1]-300)<.00001 and t[0]<.01 and np.all(np.diff(t)>=0)
@@ -54,4 +61,4 @@ def inspect(corner,root,archive):
         row=result[name]
         print(corner,name,*[round(row[k],3) for k in ['rises','rises_from_22ns','first_ns','last_ns','max_gap_ns','late_MHz']])
 if __name__=='__main__':
-    for c in ('tt','ss'):inspect(c,sys.argv[1] if len(sys.argv)>1 else None,'--archive' in sys.argv)
+    for c in ('tt','ss','baseline'):inspect(c,sys.argv[1] if len(sys.argv)>1 else None,'--archive' in sys.argv)

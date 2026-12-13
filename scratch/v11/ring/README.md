@@ -18,7 +18,7 @@ All runs use the routed R+C `pt_pll_ring` deck. The ring is settled off, then EN
 | **kx2L-tt** | TT | **on**, 300 ns | 90 rises, last at 298.7 ns; **gaps** of 30.8 ns at 70.9 ns, VCTRL min 0.65 V |
 | **kx2L-ss** | SS | **on**, 300 ns | 77 rises; gaps of 40.0 ns at 37.3 ns and 20.1 ns at 77.3 ns, VCTRL min 0.67 V |
 | **baseL-tt** | TT | **on**, 300 ns, original keepers | 91 rises; **gap of 53.9 ns at 55.6 ns**, VCTRL min 0.56 V |
-| kx2L-ff | FF | on | ngspice stalled at 102.6 ns, timestep about 10 fs; reruns ffa/ffb use looser tolerances |
+| kx2L-ff | FF | on | ngspice stalled at 102.6 ns, timestep about 10 fs. Rerun kx2L-ffa (gear, reltol 5e-3, vntol 1e-3, abstol 1e-8): 132 rises to 299.1 ns, 691 MHz over the last 50 ns, but a 16.9 ns gap at 57.0 ns (same acquisition-stall class) |
 
 B found the gaps independently (`ffc92d37`, `scratch/v11/peer/wired_clock.py`).
 

@@ -37,18 +37,13 @@ def main():
     os.environ['OPENBLAS_NUM_THREADS']='1'
     sys.path.insert(0,str(START))
     import clock_check
-    for corner in ['tt','ss']:
+    for corner,ph,fb,hf,steps in [('tt',26,1,2,27),('ss',14,1,1,21),('ff',41,2,3,23)]:
         data=clock_check.evaluate(START/'evidence'/('board-sparse-'+corner))
-        if corner=='ss':
-            assert data['pll_cdr.PH0']['rises_20_320']==14
-            assert data['clockmux.HF']['rises_20_320']==1
-            assert data['steps_above_4p1ps']==21
-            assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
-        if corner=='tt':
-            assert data['pll_cdr.PH0']['rises_20_320']==26
-            assert data['clockmux.HF']['rises_20_320']==2
-            assert data['steps_above_4p1ps']==27
-            assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
+        assert data['pll_cdr.PH0']['rises_20_320']==ph
+        assert data['pll_cdr.FBCK']['rises_20_320']==fb
+        assert data['clockmux.HF']['rises_20_320']==hf
+        assert data['steps_above_4p1ps']==steps
+        assert {'sampling grid','pll_cdr.PH0','clockmux.HF division'}<=set(data['screen_failures'])
     sys.path.insert(0,str(SIGNAL))
     import front_compare
     for lo,case,angle in [('ideal','plus',91.27),('ideal','minus',-93.36),('cml','plus',87.70),('cml','minus',-92.56)]:
@@ -59,6 +54,7 @@ def main():
         assert len(result['switches'])==8
         assert all(x['periods']==1440 and x['misses']==misses for x in result['switches'].values())
         print(lo,case,'settled mixer replayed')
+    run(SIGNAL,'front_compare.py','ideal','settled','0')
     if args.rtl:
         for name,flags in [('spi-replay',[]),('spi-board',['--board']),
                            ('recovery',['--board','--recover']),

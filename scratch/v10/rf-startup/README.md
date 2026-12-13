@@ -217,3 +217,12 @@ against a 640 MHz target, with a 39.99 MHz reference. Neither divider
 produced a complete interval within the observation window. There
 were 21 sampling intervals over 4.1 ps, reaching 6.354 ps. The same
 startup and sampling gates failed as at TT.
+
+The FF board replay completed with 137,319 rows. PH0 first rose
+229.183 ns after enable. The 20–320 ns window contained 41 PH0,
+two FBCK and three HF rises. Late PH0 measured 444.67 MHz with a
+39.99 MHz reference. The two HF intervals spanned 17 and 16 PH0
+rises. The one FBCK interval spanned 16. There were 23 sampling
+intervals over 4.1 ps, with a maximum of 6.398 ps rounded up.
+All three corners fail the startup and sampling checks. These
+observations do not establish restart or settled division.

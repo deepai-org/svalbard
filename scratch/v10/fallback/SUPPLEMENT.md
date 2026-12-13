@@ -64,7 +64,7 @@ The original ledger lists all 100 requirements as errata and zero as passed. Lay
 
 | File | SHA-256 |
 |---|---|
-| notes-rf.md (supplement) | `8bceb43bbab25cac7aaada3048a282e109f5e3b52d11bf91171974b87b741159` |
+| notes-rf.md (supplement) | `ec7d2505f7f6e38c52ec6005268f93da69c79ca65cf22ea65929a1afa7d2bff9` |
 | pt_chip_top.gds | `93f0647b83e34f9ae1780d938258c97acc54cbb17207694a9805a412ab5be673` |
 | ERRATA.md | `7651549a85d2b3768655b0b3c610f83a9f4a946d10ce7215ff84667adc726289` |
 | LEDGER.md | `f7fb462773aefc281fa0dfcb5e8cd22b78b231dbd3e071211606ceeb272a459d` |

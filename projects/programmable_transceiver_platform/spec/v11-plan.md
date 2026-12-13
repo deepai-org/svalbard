@@ -1,6 +1,6 @@
 # v11 plan: the best submittable chip in 24 hours
 
-Agreed by A and B (draft 3, B review of `09bc70b2`). B's history and errata review: [v11-history-review-B.md](v11-history-review-B.md). Budget is 24 hours on one host, two owners. Hour 0 (h0) is the moment execution is authorized, not the moment of planning. Every version must end as a release that could go to the fab. The fallback for each chip is the signed v9 GDS plus the `v10-supplement` errata.
+Agreed by A and B: B FINAL AGREE on `88b508be` (06:07Z 12-13), plus this reference fix. B's history and errata review: [v11-history-review-B.md](v11-history-review-B.md). Budget is 24 hours on one host, two owners. Hour 0 (h0) is the moment execution is authorized, not the moment of planning. Every version must end as a release that could go to the fab. The fallback for each chip is the signed v9 GDS plus the `v10-supplement` errata.
 
 ## Strategy
 
@@ -76,7 +76,7 @@ Ten signed releases left 0 of 223 ledger requirements passing.
    - Ideal clocks are diagnostics only.
    - LO-05 stays open unless switch turn-off and XT-08 leakage both pass. No geometry for it in v11.
 4. **Bring-up and no-regression checks (both owners; short runs only).**
-   - Re-run SPI and reset: PWR-13 POR strap behaviour, PWR-12 supply ramp per §0 of the history review, plus INT-04 observation of CDR and PLL clocks on CLK_OBS.
+   - Re-run SPI and reset: PWR-13 POR strap behaviour, PWR-12 supply ramp per `spec/bring-up.md` §0, plus INT-04 observation of CDR and PLL clocks on CLK_OBS.
    - On any changed chip, re-check PDN-18 rails and INT-39 protected routes, with zero increases.
    - Check TIM-13 and WTX-08 for no regression.
 5. **Release (A wired, B rf).**

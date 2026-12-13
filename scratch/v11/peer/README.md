@@ -3,7 +3,7 @@
 The widened keeper experiment uses the same 16 device width edits as
 the RF diagnostic. The netlist digest is
 `3c62caf1f511ecddd33f123abc79b5d3c436eaad4d68e421fa5b6df23a54bcdf`.
-The parasitics belong to the original layout. All three wired runs used
+The parasitics belong to the original layout. All four wired runs used
 27 °C, ideal 3.30 V and 2.95 V rails, a 37.5 MHz reference, forced PFD
 mode and an initialized operating state including VCTRL = 1.1427 V.
 The enable command starts at 10 ns and the ramp ends at 22 ns.
@@ -20,6 +20,12 @@ rises within 250–300 ns. Gaps use successive rises after 22 ns.
 | TT | CKP0 | 89 | 89 | 30.778 | 299.122 | 493.333 |
 | SS | PH0 | 77 | 76 | 40.006 | 299.723 | 436.899 |
 | SS | CKP0 | 75 | 75 | 40.006 | 298.364 | 432.829 |
+| FF relaxed | PH0 | 132 | 130 | 16.865 | 299.056 | 691.180 |
+| FF relaxed | CKP0 | 131 | 130 | 16.848 | 299.400 | 689.224 |
+
+The widened FF run uses relaxed solver tolerances after the original
+run stalled. Both clocks show a gap above 16.8 ns at all three crossing
+thresholds. A high late frequency does not establish sustained operation.
 
 The original TT trace uses the same testbench and supporting decks as
 the widened TT experiment. The checker compares their hashes and pins
@@ -29,11 +35,11 @@ the keepers shortens the longest observed TT pause but leaves a gap.
 With widened keepers the longest PH0 gap ran from 70.876 to 101.670 ns at TT and from
 37.313 to 77.319 ns at SS. Changing thresholds to 30% or 70% left
 both clocks with gaps longer than 30 ns at TT and 40 ns at SS.
-Late activity is clear. The runs cover only 278 ns after the ramp and
-miss 600 MHz in the late window. They omit FBCK and LOCK readout,
+Late activity is clear. The TT and SS runs cover only 278 ns after the ramp and
+miss 600 MHz in the late window. All four omit FBCK and LOCK readout,
 legal restart and final-layout R+C. These traces cannot qualify Item 1.
 
-The three clock.txt.gz files retain the original decimal samples for time
+The four clock.txt.gz files retain the original decimal samples for time
 in seconds, PH0, CKP0, HOLD and VCTRL in volts. Each result.json pins
 the full source trace, circuit, included device decks and the subset.
 Recompute the statistics with `python3 -B wired_clock.py`. With A's

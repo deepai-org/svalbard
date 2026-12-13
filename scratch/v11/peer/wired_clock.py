@@ -61,4 +61,4 @@ def inspect(corner,root,archive):
         row=result[name]
         print(corner,name,*[round(row[k],3) for k in ['rises','rises_from_22ns','first_ns','last_ns','max_gap_ns','late_MHz']])
 if __name__=='__main__':
-    for c in ('tt','ss','baseline'):inspect(c,sys.argv[1] if len(sys.argv)>1 else None,'--archive' in sys.argv)
+    for c in ('tt','ss','baseline','ffa'):inspect(c,sys.argv[1] if len(sys.argv)>1 else None,'--archive' in sys.argv)

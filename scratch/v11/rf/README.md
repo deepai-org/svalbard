@@ -174,3 +174,39 @@ python3 -B supply.py "$d" tt 12
 bash ac.sh "$d"
 gzip -dc evidence/power/edge-tt-12/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+## Internal CDR ring startup
+
+The FF run at 3.30 V and 22 °C repeats the v10 RF board-rate SPARSE
+deck with eight internal nodes added and the stop time moved to 55 ns
+after enable. The checker regenerates the source deck, verifies the
+earlier long trace hash, and compares all original signals and time
+points before 54 ns exactly. FF reproduced 26,337 rows. This is
+regulator waveform playback with prescribed loads. The ring current
+does not feed back into the supply solution.
+
+From 20 to 55 ns all eight XRING.O0–O7 outputs were below 23.2 mV
+against a 2.773–2.848 V RX rail. No alternating high and low state
+appeared with 80% and 20% thresholds. HOLD was released, the reference
+rose twice and PH0 never rose. The bias pin rose from roughly 0.227 to
+0.641 V while VCTRL stayed below 0.096 V. This early observation gives
+no evidence for a wired-style alternating latch in RF. It cannot exclude
+a later latch or identify which mechanism delayed startup.
+
+Three steps exceeded 4.1 ps (maximum 5.28 ps). The [longer FF run](../../v10/rf-startup/evidence/board-sparse-ff/metrics.json)
+recorded the first in-window PH0 rise around 229 ns. Neither run qualifies
+TIM-04. The short replay alone took about 50 minutes at one CPU.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B node_check.py evidence/nodes-ff
+```
+
+To rerun from scratch use a fresh directory and the resource guards.
+
+```sh
+d=$(mktemp -d)/nodes-ff
+python3 -B nodes.py "$d" ff
+bash run.sh "$d"
+gzip -dc evidence/nodes-ff/tran.txt.gz | cmp "$d/tran.txt" -
+```

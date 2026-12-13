@@ -1,0 +1,301 @@
+{
+  "spef_sha": "c9e921eeef199e62dbabbb67bdfebff6826ab8423408e4fbc8a50c3f6b8ae206",
+  "nets": {
+    "CDRPH[0]": {
+      "cap_pF": 0.434028,
+      "nodes": 23
+    },
+    "CDRPH[1]": {
+      "cap_pF": 0.153075,
+      "nodes": 11
+    },
+    "PRE_HF_CK": {
+      "cap_pF": 0.290265,
+      "nodes": 17
+    },
+    "CDR_REF": {
+      "cap_pF": 0.0762426,
+      "nodes": 4
+    },
+    "CDR_HOLD": {
+      "cap_pF": 0.0668685,
+      "nodes": 5
+    },
+    "CDR_VCTRL": {
+      "cap_pF": 0.0716235,
+      "nodes": 4
+    },
+    "c_pll_cdr_en": {
+      "cap_pF": 1.32787,
+      "nodes": 59
+    },
+    "c_cdr_en": {
+      "cap_pF": 1.7599,
+      "nodes": 55
+    },
+    "BIAS_pll_ring_rx": {
+      "cap_pF": 0.698271,
+      "nodes": 25
+    },
+    "PLL_CDR_FBCK": {
+      "cap_pF": 0.906245,
+      "nodes": 28
+    },
+    "PLL_CDR_LOCK": {
+      "cap_pF": 0.542975,
+      "nodes": 18
+    },
+    "h2d_clk": {
+      "cap_pF": 0.919421,
+      "nodes": 49
+    },
+    "PREF": {
+      "cap_pF": 0.594744,
+      "nodes": 22
+    },
+    "BIAS_cdr": {
+      "cap_pF": 0.637651,
+      "nodes": 25
+    },
+    "ATBN_cdr_bias": {
+      "cap_pF": 0.95442,
+      "nodes": 38
+    },
+    "c_cdr_pfd_mode": {
+      "cap_pF": 0.609021,
+      "nodes": 12
+    },
+    "CONV_CLK": {
+      "cap_pF": 1.32401,
+      "nodes": 53
+    },
+    "ATBN_pll_ibias": {
+      "cap_pF": 0.256594,
+      "nodes": 16
+    }
+  },
+  "mutual": 128,
+  "Root": {
+    "VSS": "0",
+    "ROOT_REF": "root",
+    "EN_RF": "0",
+    "EN_CONV": "0",
+    "EN_PLL": "dist",
+    "EN_WIRE": "0",
+    "EN_DEBUG": "0",
+    "TRK_RF": "0",
+    "TRK_CONV": "0",
+    "TRK_PLL": "w450",
+    "TRK_WIRE": "0",
+    "TRK_DEBUG": "0"
+  },
+  "Bank": {
+    "VDD": "vdd",
+    "VSS": "0",
+    "TRK": "w450",
+    "EN0": "txen",
+    "EN1": "w66",
+    "EN2": "w126",
+    "OUT0": "txbias",
+    "OUT1": "w201",
+    "OUT2": "w344"
+  },
+  "Pll": {
+    "REF": "w54",
+    "EN": "w68",
+    "N4": "0",
+    "N8": "0",
+    "HOLD": "w59",
+    "IBIAS": "w202",
+    "PH0": "w21",
+    "PH1": "w33",
+    "PH2": "ph2",
+    "PH3": "ph3",
+    "PH4": "ph4",
+    "PH5": "ph5",
+    "PH6": "ph6",
+    "PH7": "ph7",
+    "LOCK": "w233",
+    "FBCK": "w205",
+    "REFO": "refo",
+    "ATB_VCTRL": "w63",
+    "N5": "0",
+    "N10": "0",
+    "KP0": "0",
+    "KP1": "0",
+    "KP2": "0",
+    "FU0": "0",
+    "FU1": "0",
+    "FU2": "0",
+    "FU3": "0",
+    "FD0": "0",
+    "FD1": "0",
+    "FD2": "0",
+    "FD3": "0",
+    "BAND": "vdd",
+    "VDD": "rx",
+    "VSS": "0"
+  },
+  "Cdr": {
+    "VDD_PLL_SW": "vdd",
+    "VSS": "0",
+    "IBIAS": "w343",
+    "cdr_en": "w125",
+    "pfd_mode": "w384",
+    "ref_sel": "0",
+    "g0": "0",
+    "g1": "vdd",
+    "g2": "0",
+    "UP0": "0",
+    "UP1": "0",
+    "UP2": "0",
+    "UP3": "0",
+    "DN0": "0",
+    "DN1": "0",
+    "DN2": "0",
+    "DN3": "0",
+    "FUP": "0",
+    "FDN": "0",
+    "IB_PLL": "ibp",
+    "HOLD_PLL": "w58",
+    "VCTRL": "w62",
+    "REF_IN": "w298",
+    "WCK_IN": "0",
+    "REF_PLL": "w53",
+    "atb_cdr_pbias": "w346",
+    "otr0": "0",
+    "otr1": "0",
+    "otr2": "0",
+    "otr3": "0",
+    "otr4": "0",
+    "otrs": "0"
+  },
+  "Hf": {
+    "CK_IN": "w22",
+    "EN": "hfen",
+    "D2": "0",
+    "D4": "0",
+    "D8": "0",
+    "D16": "hfen",
+    "CK_OUT": "w37",
+    "VDD": "vdd",
+    "VSS": "0"
+  },
+  "Mux": {
+    "PLLW": "0",
+    "REF": "0",
+    "AUX": "0",
+    "WCK": "0",
+    "H2D": "w250",
+    "WSI": "w20",
+    "CONV_INT": "0",
+    "HOST_INT": "0",
+    "HF": "w36",
+    "PS_REF": "0",
+    "PS_AUX": "0",
+    "PS_H2D": "txen",
+    "WS_PLL": "0",
+    "WS_REF": "0",
+    "WS_AUX": "0",
+    "WS_WCK": "0",
+    "SS_INT": "0",
+    "SS_REF": "0",
+    "SS_WCK": "0",
+    "CS_INT": "0",
+    "CS_REF": "0",
+    "CS_AUX": "0",
+    "CS_HF": "0",
+    "HS_INT": "0",
+    "HS_HF": "0",
+    "PREF": "w299",
+    "WIRE": "wire",
+    "WSMP": "wsmp",
+    "CONV_CLK": "w444",
+    "HOST_CLK": "host",
+    "VDD": "vdd",
+    "VSS": "0"
+  },
+  "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7",
+  "columns": [
+    "vdd",
+    "tx",
+    "rx",
+    "byp",
+    "dist",
+    "root",
+    "txen",
+    "hfen",
+    "ens",
+    "core_bias.TRK_PLL",
+    "core_bias.EN_cdr",
+    "core_bias.EN_pll_ring_rx",
+    "cdr.cdr_en",
+    "cdr.pfd_mode",
+    "cdr.IBIAS",
+    "pll_cdr.EN",
+    "pll_cdr.IBIAS",
+    "pll_cdr.PH0",
+    "pll_cdr.PH1",
+    "pll_cdr.FBCK",
+    "pll_cdr.LOCK",
+    "pll_cdr.REF",
+    "pll_cdr.HOLD",
+    "pll_cdr.ATB_VCTRL",
+    "clockmux.H2D",
+    "cdr.REF_IN",
+    "prescale_hf.CK_IN",
+    "clockmux.HF",
+    "xpll.xring.o0.t0",
+    "xpll.xring.o1.t0",
+    "xpll.xring.o2.t0",
+    "xpll.xring.o3.t0",
+    "xpll.xring.o4.t0",
+    "xpll.xring.o5.t0",
+    "xpll.xring.o6.t0",
+    "xpll.xring.o7.t0"
+  ],
+  "enable_ns": 2247330,
+  "corner": "ff",
+  "hashes": {
+    "cold.py": "0f4dafbc82d16d6d53b2c0fe2851bc15727bd9946338ab610117f27a5db244c8",
+    "routes.py": "904a4bcb9cb3ac67dc919a6a1f843dab3b8fa46a494c78fbe67e73a227fb3611",
+    "spi-replay.json": "fcadfeef340638033d738da66dd76430b8b1846a0d22b02b0277bd552bcc4582",
+    "pt_bias_bank3.spice": "d7769ebc500b648cf1aad4eaaf4b7f05e6fcccda67efbab7003215428a6e432b",
+    "pt_bias_root.spice": "19fc1311e89cd1b8cf256b6290041460936337cc4950746e1a7ab9b6b805c259",
+    "pt_cdr.rc.spice": "fdcfdc7993b03d7553134a49432752c7c75e9d4c7f2fa821e9b485e874ee2bde",
+    "pt_clockmux.rc.spice": "c997d8baee148707a2376c0df6b0ca599578c1c1dd97cd850f7bb1fccbbc3863",
+    "pt_pll_ring.rc.spice": "788b33e8dcfd7a4c09e4c87dbd7c0b4caf5d2afb97e7be0c628c8e3605a9c80e",
+    "pt_pll_vreg2.rc.spice": "798770e8de834b10d533f130133d606cf817f266990164bd5dc74e19fb8fc3ec",
+    "pt_prescale.rc.spice": "7871098a5b4a530003394015487c51737a764d7ca499c3fc9de5454e511bad06",
+    "routes.inc": "7521c324c55c309fad2dd2e6b6cd40280ab3eec8e2eaa7eabed23173f395ba50",
+    "tb.cir": "21a9c962e0dab194a1d9bd2f39971c61ba740e13603dd19e40f994395249c31b",
+    "spi-board.json": "ecb84b27d599c5f9b6d81a5d8349553d9993630fcb60b7c3d59a866f5b83aedc",
+    "board.py": "23bcec047e5c062b5db4ea7b9db9236cfe9465cb9fabc8ea8bf0e9a2a3dcc2c9",
+    "sparse.py": "facd8dbfad6ac3907040cbcce08998e0f94d8adf77c73fe8e598d9e6d12bc60b",
+    "nodes.py": "d1e26114d1759f7636e2df35381246b631532b90f11829a4e1727fdb4da01271"
+  },
+  "events_ns": {
+    "trunk": 1601330,
+    "bypass": 1701830,
+    "tx": 1945830,
+    "hf": 2146830,
+    "start": 2247330,
+    "off": 2347830,
+    "restart": 2448330
+  },
+  "board_case": "sparse",
+  "slew_us": 12,
+  "rail_trace": "261204df58a2fe0f2e2f0b9102b910db29220f7ba90c68fdca55d4608deb706d",
+  "feedback": false,
+  "load_model": {
+    "VIN": "vdd",
+    "VOUT_TX": "tx",
+    "VOUT_CDR": "rx",
+    "VSS": "0",
+    "BYP_TX": "byp",
+    "BYP_CDR": "byp",
+    "ATB_OUT": "tap",
+    "ATB_G": "gate"
+  },
+  "stop_ns": 55
+}

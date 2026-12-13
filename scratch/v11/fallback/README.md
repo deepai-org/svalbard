@@ -1,0 +1,22 @@
+# v11 contingency review
+
+Run from this directory with an intact release root containing pt_rf/v9
+and pt_wired/v9, the two original annotated v9 tags, and v10-supplement
+commit 8302a47d7dbbc81ecacc52209e1958c75d67727b available locally.
+
+```sh
+python3 -B review_v11.py /path/to/scratch/release --render
+python3 -B test_v11.py /path/to/scratch/release
+```
+
+The preview checks the 20 recorded bundle files against the v10 snapshot,
+including the filled GDS, precheck and signoff artifacts. It also checks
+the current register against the original v9 errata. The negative tests
+edit temporary copies and in-memory tables only. No release is modified.
+The v10 review remains reproducible at its own tag.
+
+Review scope.md against both owners' results before freezing SUPPLEMENT.md.
+Run without --render to compare the frozen supplement to a fresh render.
+The comparison includes the new notes and linked references. Neither
+script reruns physical verification, authenticates tags cryptographically
+or replaces verify_release.py against each chip's v8 baseline.

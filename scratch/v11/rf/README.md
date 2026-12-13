@@ -357,3 +357,23 @@ gzip -dc evidence/txplay16/tran.txt.gz | cmp "$d/tran.txt" -
 
 The recorded run started capped at 0.25 CPU and was raised to one CPU
 when the SS job completed. The memory limit stayed at 512 MiB.
+
+### RF TX PH1 replay at the pad
+
+Replaying the TX PH1 trace through source 8 with divider_log2 = 2
+gave 30 PH1 rises at 1.65 V through 320 ns after TX enable. The
+predivider produced eight rises, with four input cycles per full
+interval. Two rises reached the mux output, isolation output and
+10 pF pad. They were 57.04 ns apart at the pad. The replay uses the
+same time range, drain interval, voltage threshold and one-way
+loading assumptions as the CDR observation test. The TX startup
+analysis above uses a different PH1 threshold and ends 5 ns later.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B observe_check.py evidence/replay8-n2
+d=$(mktemp -d)/replay8-n2
+python3 -B obs_sweep.py "$d" 8 2 evidence/txplay16
+bash ac.sh "$d"
+gzip -dc evidence/replay8-n2/tran.txt.gz | cmp "$d/tran.txt" -
+```

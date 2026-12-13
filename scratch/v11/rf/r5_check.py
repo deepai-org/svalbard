@@ -3,7 +3,7 @@ import gzip,hashlib,io,json,sys,tempfile,copy
 from pathlib import Path
 import numpy as np
 from r5 import build,here
-from r5_score import analyze,compare,decode,score
+from r5_score import analyze,compare,decode,score,fit,iq
 if not __debug__:raise RuntimeError('assertions required')
 def verify(d,archive=False):
     meta=json.loads((d/'inputs.json').read_text())
@@ -37,10 +37,17 @@ def controls():
     x={'clk_'+ch:3.3*((t>=40)&((t-40)%25<12.5)) for ch in 'iq'}
     cases={}
     for mode,sign in [('plus',1),('minus',-1),('mute',0)]:
+        # Derive the controls from real mixing, independently of the expected
+        # signed phase in compare(). Project out the sum-frequency product.
+        a=np.arange(0,200,.008)
+        lo=2*np.pi*2.4*a
+        rf=abs(sign)*np.sin(lo+sign*np.pi*.01*a)
+        mixer=iq(fit(a,rf*np.sin(lo)),fit(a,-rf*np.cos(lo)))
+        if sign:assert abs(mixer['q_minus_i_deg']-sign*90)<.01
         rows={}
         for ch in 'iq':
             angle=t*np.pi/100
-            x[ch+'p']=1.65+.2*(abs(sign)*np.cos(angle) if ch=='i' else sign*np.sin(angle))
+            x[ch+'p']=1.65+.2*(abs(sign)*np.cos(angle+np.deg2rad(mixer[ch]['phase'])))
             x[ch+'n']=3.3-x[ch+'p']
             for bank,offset in [('a',40),('b',65)]:
                 suffix='' if bank=='a' else 'b'

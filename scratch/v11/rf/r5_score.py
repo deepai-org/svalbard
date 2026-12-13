@@ -95,7 +95,8 @@ def compare(cases):
     assert set(cases)=={'plus','minus','mute'} and len({m['clock'] for m in cases.values()})==1
     errors=[k+' '+e for k,m in cases.items() for e in m['failures']]
     gains={}
-    for k,desired in [('plus',-90),('minus',90)]:
+    # The Q LO lags by 90 degrees. Upper-sideband Q therefore leads I.
+    for k,desired in [('plus',90),('minus',-90)]:
         case=cases[k]
         assert case['stimulus']==k and case['rf_peak_V']>.028
         assert cases['mute']['stimulus']=='mute' and cases['mute']['rf_peak_V']<1e-8

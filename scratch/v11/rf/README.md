@@ -425,3 +425,20 @@ python3 -B tx_long.py "$d"
 bash run.sh "$d"
 gzip -dc evidence/long16/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+### Connected buffered-LO measurement
+
+With 2400 MHz LO and a lagging Q LO, RF multiplication gives upper
+sideband Q leading I by 90° and lower sideband Q lagging I by 90°.
+The phase comparison uses the [v10 mixer convention](../../v10/rf-signal/stages.py).
+The separate direct-injection control used the opposite convention.
+The v11 synthetic control multiplies both tones by sine and negative
+cosine LO waveforms, fits the difference frequencies and checks that
+reversing either recovered sign fails.
+
+The 400 ns runs feed the buffered mode 3 mixer, filter and ADCs with
+a shared common-mode reference. Analog phase fits use 200–400 ns.
+Signed 10-bit fits use the last eight complete conversions with actual
+aperture times and a bank offset term. Two final incomplete intervals
+are retained without codes. The clock diagnostic flags any period
+more than 0.1 ns away from 25 ns. This is a diagnostic tolerance.

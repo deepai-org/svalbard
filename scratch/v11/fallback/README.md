@@ -40,3 +40,15 @@ measurements, compares the wired ring traces and runs the supplement
 negative controls. It does not run new SPICE transients. A successful
 exit means the observed results reproduce, including failed gates.
 The R5 checks currently exercise decoder controls only.
+
+## Signed layout readback
+
+Run `bash verify_bundles.sh /path/to/scratch/release /path/to/new-log-dir`
+on a machine with the original source runs, routed DEFs and pinned
+Docker image. Choose a fresh directory on a volume with at least
+30 GiB free. This runs verify_release.py separately for each v9 chip
+against its v8 baseline. It reads the release mounts read-only, caps
+Docker memory at 4 GiB and uses the verifier's one-CPU limit. The logs
+wired.log and rf.log record the two original absolute release paths.
+The READY lines apply to the archived bundles only. Check the errata
+and the electrical evidence before deciding whether to enable payload.

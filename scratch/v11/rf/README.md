@@ -249,3 +249,36 @@ python3 -B obs_sweep.py "$d" 14 2
 bash ac.sh "$d"
 gzip -dc evidence/burst14-n2/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+### Switched bias and slow corner
+
+SS at 3.50 V and 32 °C also had no alternating or complementary phase
+state from 20 to 55 ns. The highest internal output was 18.27 mV.
+PH0 had no rising edge, REF had two, and the maximum solver step was
+5.28 ps with three above 4.1 ps. The same prefix check passed.
+
+The v10 long traces locate the delay relative to the switched bias.
+Times are ns after enable. The IBIAS crossing is relative to its value
+at 150 ns, a comparison point chosen before the first PH0 edge on
+all corners. It is not a lock or bias readiness criterion.
+
+| Corner | Bias enable at 90% VDD | IBIAS at 90% of comparison value | First PH0 at half RX rail | Route charging scale (µA) |
+| --- | ---: | ---: | ---: | ---: |
+| TT | 4.489 | 79.150 | 257.288 | 8.678 |
+| SS | 4.498 | 91.616 | 285.475 | 8.873 |
+| FF | 4.449 | 73.332 | 229.183 | 8.264 |
+
+The bias bank switches its nominal 10 µA source on EN1. Before enable,
+the ring clamps IBIAS via XNBC (extracted X603). Multiplying the top
+route capacitance of 0.698271 pF by the mean IBIAS slope from 20 to
+55 ns gives the scales above. This approximation omits local devices
+and coupling dynamics and is not a branch current measurement. Early
+low IBIAS is consistent with startup of the switched branch. FF IBIAS
+was already 0.805 V by 100 ns, when VCTRL was still only 0.059 V.
+The measurements do not isolate the cause of the full delay.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B node_check.py evidence/nodes-ss
+python3 -B bias_start.py
+```

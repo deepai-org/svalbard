@@ -34,7 +34,7 @@ def check(chip,v):
             if pll:
                 commit(**{'debug.island_power.pll':1})
                 b.wait_us(20)
-            for src,n in [(8,0),(14,0),(14,2),(4,0),(9,0),(0,0),(8,0)]:
+            for src,n in [(8,0),(8,2),(8,0),(14,0),(14,2),(4,0),(9,0),(0,0),(8,0)]:
                 if src==14 and n==0:
                     try:commit(**{'debug.clk_obs.source':14})
                     except CommitError as exc:

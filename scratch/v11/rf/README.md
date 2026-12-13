@@ -152,8 +152,8 @@ strap state and for at least 50 ms in window. Keep PWR-13.
 ### Observation selection
 
 On both chips the RTL SPI bench tested the debug island with PLL power
-off and on, sources 8, 14, 4, 9 and off, divider codes 0 and 2 on source
-14, and reset shutoff. The pad OE and the predivider controls were
+off and on, sources 8, 14, 4, 9 and off, divider codes 0 and 2 on sources
+8 and 14, and reset shutoff. The pad OE and the predivider controls were
 sampled after each change. Switching directly from 8 to 14 returned
 0x87 and left source 8 selected. Committing off in between worked.
 The analog stubs establish no output frequency. INT-04 remains open.

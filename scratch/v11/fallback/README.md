@@ -20,3 +20,13 @@ Run without --render to compare the frozen supplement to a fresh render.
 The comparison includes the new notes and linked references. Neither
 script reruns physical verification, authenticates tags cryptographically
 or replaces verify_release.py against each chip's v8 baseline.
+
+The evidence index covers the tracked files under scratch/v11 outside
+this fallback directory. Reproduce it from scratch/v11 in a clean
+checkout with the following command. The index binds the committed file
+list to the working file contents, including archived waveform samples.
+
+```sh
+set -eo pipefail
+git ls-files -z -- . ':(exclude)fallback' | xargs -0 sha256sum | sha256sum
+```

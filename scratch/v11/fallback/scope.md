@@ -5,13 +5,21 @@ chip. The following tables apply only to the two v9 GDS digests below.
 The checks compare the original reports against their v10 supplement
 hashes and regenerate the changes to the current risk register.
 
+Both owners froze geometry at the published v9 layouts. The widened
+keepers broke the wired FF latch in a short open-loop test. With the
+loop active, the longest measured TT gap between PH0 rises was 53.899 ns
+on the original and 30.795 ns with the proposed change. CKP0 also paused.
+The candidate missed the sustained-clock gate and was never substituted
+into either release. The RF FF startup trace showed all eight nodes low
+during early bias startup, a different initial state from the wired latch.
+
 ## Open electrical gates and bring-up limits
 
 | Chip | Gate | Current evidence limit |
 |---|---|---|
 | Both | TIM-04 | Regulated startup, sustained divided frequency and legal restart remain unqualified. |
 | Both | PWR-12 and PWR-13 | Retain the 0.3 V/µs slew limit and external reset through power-up. The common pad and RTL tests omit brownout and full die POR behavior. |
-| Both | INT-04 | Commit CLK_OBS off between different sources. Confirm frequency before enabling payload. |
-| Wired | TIM-13 and WRX-01 | Phase spread and receiver acquisition remain open. |
+| Both | INT-04 | Commit CLK_OBS off between different sources. Start with divider code 2 on sources 8 and 14. Confirm frequency before enabling payload. |
+| Wired | WRX-23, TIM-13 and WRX-01 | Clock acquisition, phase spread and receiver first light remain open. WTX-08 retains its v9 disposition. |
 | RF | CNV-09 and R3 | The direct ADC switch selects the mixer. The proposed DAC loopback is absent. Separate observation and injection give no loopback ENOB. |
 | RF | R5 and LO-05 | Connected signed captures with a verified clock and leakage qualification remain open. |

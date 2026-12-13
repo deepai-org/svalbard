@@ -194,7 +194,11 @@ tt / 27 °C / 3.30 V with the droop factor at full rate):
      source 8 active on both chips in the [SPI replay](../../../scratch/v11/rf/README.md#observation-selection).
      Check CLK_OBS 14 with the FPGA reference before reconnecting consumers. At 40 MHz H2D with the RF ring
      at ×16, expect 640 MHz /4 at the observer input and another division by `2^divider_log2` at the pad.
-     With RF HF prescale /16 and converter source 5, verify 40 MHz before observation division on CLK_OBS 4.
+     On RF start with `debug.clk_obs.divider_log2` = 2 for sources 8 and 14. Expect 40 MHz at
+     the pad for 640 MHz at PH1. Multiply the count by 16. At code 0 the [10 pF TT test](../../../scratch/v11/rf/README.md#rf-observation-pad-loading-int-04)
+     lost edges on both paths. At code 2 the five expected rises reached the pad in each control.
+     With RF HF prescale /16 and converter source 5, verify 40 MHz before observation division on CLK_OBS 4
+     (10 MHz at the pad if divider_log2 stays at 2).
      Leave payload disabled on a missing or wrong clock. Record the readings and follow §9a on reset or fault.
      The analog restart and frequency gates remain open.
    - **v6 RF and wired regulators.** Both v6 chips use the r3 regulator with independent TX and CDR feedback loops. TIM-40 is closed. The tested mixed-bypass state dropped the CDR rail by 23 mV on wired and 56–61 mV on RF. Wired bring-up may retain the earlier sequence as a precaution. [Regulator measurements](../../../scratch/v6/vreg2/REPORT.md)

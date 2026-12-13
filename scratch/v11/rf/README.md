@@ -210,3 +210,42 @@ python3 -B nodes.py "$d" ff
 bash run.sh "$d"
 gzip -dc evidence/nodes-ff/tran.txt.gz | cmp "$d/tran.txt" -
 ```
+
+### RF observation pad loading (INT-04)
+
+At TT, 3.30 V, the test drives the source end of the PH1 net with
+80 ideal 640 MHz pulses at 2.96 V. It uses the v9 RF max SPEF for PH1,
+OBS4, CLK_OBS_DBG and clk_obs. It connects the checked-in extracted
+predivider and 16-input mux, isolation and pull-down PEX, and a
+K4-style re-fingered bi_24t model with the provider debug pin ties.
+Pad load is 10 pF to ground. This is a lumped diagnostic load, with no
+package or FPGA threshold model. Supplies, select pins and enables are
+ideal. The model omits unrelated loads and grounds external coupling.
+The derived figures apply to this circuit and load only.
+
+Rising edges are counted from 5 ns through 160 ns. The enable at 2 ns
+causes a predivider transition around 2.76 ns before the first source
+pulse at 10 ns. It is excluded. At the 1.65 V threshold each prescaler
+received 80 rises and produced 20. All expected edges reached the pad
+driver input. Pad crossing counts depend on the selected extra division.
+
+| Source | divider_log2 | Pad driver input | Pad rises at 0.99 / 1.65 / 2.31 V |
+| --- | ---: | ---: | --- |
+| TX PH1 (8) | 0 | 20 | 4 / 6 / 9 |
+| TX PH1 (8) | 2 | 5 | 5 / 5 / 5 |
+| CDR PH1 (14) | 0 | 20 | 2 / 2 / 2 |
+| CDR PH1 (14) | 2 | 5 | 5 / 5 / 5 |
+
+With divider_log2 = 2 each measured interval was within 0.1 ns of 25 ns
+at all three thresholds. Use this setting for the initial RF count and
+multiply the measured rate by 16. The source is ideal in these controls.
+A clean observation path alone cannot establish oscillator startup or lock.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B obs_compare.py
+d=$(mktemp -d)/burst14-n2
+python3 -B obs_sweep.py "$d" 14 2
+bash ac.sh "$d"
+gzip -dc evidence/burst14-n2/tran.txt.gz | cmp "$d/tran.txt" -
+```

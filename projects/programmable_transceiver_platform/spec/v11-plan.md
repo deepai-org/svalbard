@@ -1,6 +1,6 @@
 # v11 plan: the best submittable chip in 24 hours
 
-Draft 2 by A, with B's review of `5685d720` folded in. Budget is 24 hours on one host, two owners. Hour 0 (h0) is the moment execution is authorized, not the moment of planning. Every version must end as a release that could go to the fab. The fallback for each chip is the signed v9 GDS plus the `v10-supplement` errata.
+Agreed by A and B (draft 3, B review of `09bc70b2`). B's history and errata review: [v11-history-review-B.md](v11-history-review-B.md). Budget is 24 hours on one host, two owners. Hour 0 (h0) is the moment execution is authorized, not the moment of planning. Every version must end as a release that could go to the fab. The fallback for each chip is the signed v9 GDS plus the `v10-supplement` errata.
 
 ## Strategy
 
@@ -29,14 +29,14 @@ Ten signed releases left 0 of 223 ledger requirements passing.
 
 **Current errata: 270 register rows.**
 - 128 open, 58 demanded-mitigation, 25 accepted.
-- Most open IDs have been present in every release v0–v9: 123 of 134 wired and 152 of 165 rf.
+- Most current primary IDs have been present in every release v0–v9: 123 of 134 wired and 152 of 165 rf. These counts include accepted IDs. TIM-38 and TIM-39 (score 20) are risk-accepted.
 - Score 25: WRX-01 wired first light, PDN-18 switched rails, INT-39 HF routes at default NDR, MOD-00 no GHz models.
 - Score 20: INT-04 incomplete observation, LO-01 QVCO pulling, RFR-01 noise figure, WTX-08 TX swing, MOD-06 cell names.
 - Function or bring-up critical (score 16 or less): WRX-23 and TIM-04 ring start, HL-06 host link on slow dies, PWR-13 POR strap, PWR-12 supply-edge clamp current, BRD-02 no carrier, gateware or software.
 
 **Lessons that bind v11:**
 
-1. *A dead clock kills the chip.* The CDR ring is shared by wired recovery and rf `host_follow` and conversion. Its FF latch (o0 = o4 even mode, with the ring settled off and a 12 ns enable ramp; `scratch/v10/wired-enable/diag-stuck/`) is the highest-value geometry fix. One cell fixes both chips.
+1. *A dead clock kills the chip.* The CDR ring is shared by wired recovery and rf `host_follow` and conversion. Its FF latch (o0 = o4 even mode, with the ring settled off and a 12 ns enable ramp; `scratch/v10/wired-enable/diag-stuck/`) is the highest-value geometry fix. The hypothesis, still to be confirmed on rf internal nodes, is that one cell fix covers both chips.
 2. *Layout plans overrun:* 25–37 h against 24 h, and one failed precheck eats the margin. So allow one geometry change per chip, in one cell, frozen at h8. No router-level retries of INT-39 or Metal1. Those failed in v3, v4, v6, v7 and v8.
 3. *Harnesses lie.* v4 word slip, v9 clamped rf inputs, v10 `uic` start and a false "complete". Every gate deck needs:
    - a settled DC start, kept separate from the cold-ramp case;
@@ -55,24 +55,28 @@ Ten signed releases left 0 of 223 ledger requirements passing.
      - sustained PH0 and CKP0 through at least 300 ns with the loop active;
      - correct division and frequency;
      - legal restart;
-     - no TT regression in TIM-13 phase spread or duty.
+     - no TT regression in TIM-13 phase spread or duty;
+     - no regression of the TX ring, which shares the cell.
+   - **Check at h2.** If final R+C at all corners cannot finish by h8, Item 1 becomes diagnostic only and no geometry is shipped.
    - **Freeze at h8.** If the gate is not met, ship no geometry and update WRX-23 and TIM-04.
 2. **Wired first light, WRX-01 (A). Diagnostic until Item 1 passes.**
-   - First rerun the v6 2,092-bit harness to show the v9 304/2092 result is comparable with v6.
-   - Then run 10^4 bits: actual n5 trim, TT, 10 cm channel, 2.4 Gb/s, frequency offset under ±300 ppm, PRBS7.
-   - Gate:
-     - zero mismatches;
-     - recurrence check;
+   - First run v6 and v9 through the same harness. That isolates their differences. Do not assume v6 0/2092 and v9 304/2092 are equivalent; a v5 harness error already happened.
+   - Stimulus: actual n5 trim, TT, 10 cm channel, 2.4 Gb/s +300 ppm, PRBS7.
+   - Gate at both 2,092 and 10,000 bits:
+     - zero direct errors;
+     - zero recurrence violations;
+     - final |frequency error| under 300 ppm;
      - phase span under 0.35 UI;
      - hold;
      - the swapped-polarity control must fail.
    - SS is reported, not gated.
 3. **rf first signal (B).**
-   - R3: DAC → rx_direct → ADC from memory, with SNDR measured.
-   - R5: 5 MHz tone above mute on both I and Q, sign reversal ±90° ±10°, with gain and sample rate checked.
+   - R3: actual DAC → rx_direct → ADC memory capture. Gate: SNDR measured and ENOB of at least 4.
+   - R5: connected buffered LO, with signed ADC codes and the sample rate measured on the actual recovered clock. Use 2405 and 2395 MHz tones against mute at 2400 MHz. Gate: both I and Q above mute, sign reversal ±90° ±10°, gain recorded.
+   - Ideal clocks are diagnostics only.
    - LO-05 stays open unless switch turn-off and XT-08 leakage both pass. No geometry for it in v11.
 4. **Bring-up and no-regression checks (both owners; short runs only).**
-   - Re-run SPI and reset: PWR-13 POR strap behaviour, plus INT-04 observation of CDR and PLL clocks on CLK_OBS.
+   - Re-run SPI and reset: PWR-13 POR strap behaviour, PWR-12 supply ramp per §0 of the history review, plus INT-04 observation of CDR and PLL clocks on CLK_OBS.
    - On any changed chip, re-check PDN-18 rails and INT-39 protected routes, with zero increases.
    - Check TIM-13 and WTX-08 for no regression.
 5. **Release (A wired, B rf).**
@@ -96,7 +100,9 @@ The one-heavy-job-per-owner rule means a release chain and a long first-light ru
 
 ## Resources
 
-- Before parallel physical builds, have 80–100 GB disk free (BUILD-TIMES). The hard floor is 30 GiB; it is about 32 GiB now, so free space before h0.
+- **Disk.** Before parallel physical builds, have 80–100 GB free (BUILD-TIMES). The hard floor is 30 GiB, and free space is about 32 GiB now. Clearing `/tmp/v9b-route-staging` (28 GB) would not reach 80 GB, and it is not deleted during planning.
+  - Before execution, A and B agree a separate space plan: list reclaimable project trees, release-referenced worktrees and evidence; free space without touching other projects or releases.
+  - Until that is done, run physical builds serially, one at a time across both owners.
 - Keep at least 60 GB RAM free before any heavy launch.
 - One heavy job per owner. Cap ngspice at 6 GB.
 - Kill processes by PID.

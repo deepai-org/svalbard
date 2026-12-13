@@ -15,7 +15,7 @@ import os
 import subprocess
 from pathlib import Path
 
-IMAGE = 'sha256:bd7a702bef0b85f5ebf67efca449f270fbeb185380ead204559fcd2457959305'
+IMAGE = os.environ.get('SV_KLAYOUT_IMAGE', 'sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7')  # guarded KLayout image (pruned bd7a702b, see e239a65d)
 
 _INNER = r'''
 import pya, json

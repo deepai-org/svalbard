@@ -30,3 +30,13 @@ list to the working file contents, including archived waveform samples.
 set -eo pipefail
 git ls-files -z -- . ':(exclude)fallback' | xargs -0 sha256sum | sha256sum
 ```
+
+## Electrical diagnostic replay
+
+From this directory run `bash replay.sh /path/to/scratch/release` with
+Python, NumPy, Icarus Verilog and the full repository checkout. The
+script rebuilds test inputs, reruns SPI and reset tests, checks archived
+measurements, compares the wired ring traces and runs the supplement
+negative controls. It does not run new SPICE transients. A successful
+exit means the observed results reproduce, including failed gates.
+The R5 checks currently exercise decoder controls only.

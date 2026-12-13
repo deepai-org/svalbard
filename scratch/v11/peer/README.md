@@ -42,3 +42,35 @@ working data present, verify the source hashes and selection as well.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -B wired_clock.py /home/ubuntu/svalbard-coord/scratch/v9/cross-verification/ring/v10
 ```
+
+## WRX-01 harness comparison
+
+The [historical v6 scorer](../../v6/wrx01/cl6.py) counted violations
+of the seven-bit recurrence. An all-zero stream also satisfies this
+recurrence. The recorded zero violations cannot by themselves establish
+zero direct errors against a nonzero PRBS7 rotation. The original
+FL_tt_slrc branch also tied the 80 trim inputs low. Its archived
+result lacks the samples needed for a direct rescore.
+
+The new comparison uses the v9 10 cm word-grid stimulus, TT, 2.4 Gb/s
++300 ppm and the same R+C slicer with n5 asserted on all lanes. To
+compare rings, the script replaces the C-only v9 ring with the C-only
+v6 ring and changes its two initial conditions and precharge to the
+respective calibration (1.1388 V or 1.1427 V). It verifies all three
+other included device models against both historical manifests. This
+isolates ring and calibration effects on the v9 stimulus. It does not
+reproduce the historical v6 transmitter, pad and channel waveform.
+
+On the archived v9 n5 run, direct and interpolated sampling both gave
+304 mismatches against the best of 127 PRBS7 rotations, with 300
+recurrence violations over 2,092 bits. The final error was +1319.79 ppm
+and the phase span 0.992 UI despite HOLD above 3.24 V. The historical
+swapped-input control failed with 1,016 direct mismatches. It used
+behavioural samplers, so it cannot qualify a matched n5 swap test.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+d=$(mktemp -d)/wired-matched-v6
+python3 -B wired_match.py --build "$d"
+bash ../rf/run.sh "$d"
+```

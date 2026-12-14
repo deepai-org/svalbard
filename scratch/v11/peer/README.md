@@ -180,3 +180,24 @@ docker run --rm --network none --memory 768m --memory-swap 768m --cpus .5 \
   sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39 \
   -dnull -noconsole -rcfile /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc /w/ext.tcl
 ```
+
+## Unforced wired acquisition
+
+Use the 27 °C PFD loop with the extracted v11 ring, 12 ns active
+enable ramp, nominal 10 µA bias stimulus and ideal regulated supply.
+Remove all forced capacitor initial values and the 1.1427 V external
+precharge. Start from a DC operating point. The three decks differ
+only in transistor, diode and resistor corner sections. The simulation
+still has behavioural samplers and the inherited vote control after
+250 ns. Measure the actual HOLD pins, both clocks, feedback, LOCK and
+the floor gate separately. Do not infer data recovery from clock edges.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+c=tt   # or ss, ff
+d=/tmp/v11b/$c-unforced
+python3 -B unforced.py build "$d" "$c"
+bash ../floor/run_rf.sh "$d"
+python3 -B unforced.py archive "$d" "$c"
+python3 -B unforced.py "$c"
+```

@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip, hashlib, json, sys, tempfile
 import numpy as np
 from ring_trial import here, sha
-from switched import build
+from final_ring import build
 from gaps import summarize
 from clock_check import analyze, clocks
 if not __debug__:raise RuntimeError('requires assertions')
@@ -30,7 +30,7 @@ def score(a,m):
     dt=np.diff(t)[t[1:]>=20]*1000
     r.update(max_step_ps=float(max(dt)),steps_above_4p1ps=int(sum(dt>4.1)))
     active=t>=20
-    for name in ('registered_hold','reset','bias_cap','floor_supply_A','floor_mid','floor_gate',*[f'o{i}' for i in range(8)]):
+    for name in ('registered_hold','reset','bias_cap','floor_supply_A','floor_mid','floor_reset','floor_gate',*[f'o{i}' for i in range(8)]):
         if name in x:
             v=x[name]
             r[name]=dict(before=float(np.interp(-1,t,v)),minimum=float(min(v[active])),

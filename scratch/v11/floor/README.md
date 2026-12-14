@@ -153,3 +153,14 @@ their immediate neighbours. The latter test misses consecutive long
 periods and endpoints. Keep first-rise delay, longest gap including
 the final tail, total observation after first rise, division and
 frequency alongside these counts.
+
+## Extracted v11 RF candidate
+
+`final_ring.py /absolute/output tt vf 640` generates the TT board test.
+Repeat for ss and ff. Use run_rf.sh and trial_score.py as described
+above. The ring extraction fb6d1fbc is shared with the wired vf runs
+and comes from macro 3b2023c9. The unchanged top-level routed SPEF
+and prescribed rails are inherited from the board-rate sparse deck.
+The new transistor probes include both floor nodes and the reset gate
+on the PMOS. This first-enable run leaves restart and regulator load
+feedback untested.

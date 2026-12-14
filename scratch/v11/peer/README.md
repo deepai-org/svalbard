@@ -201,3 +201,19 @@ bash ../floor/run_rf.sh "$d"
 python3 -B unforced.py archive "$d" "$c"
 python3 -B unforced.py "$c"
 ```
+
+### Fast corner, 350 ns
+
+First PH0 was 81.422 ns and CKP0 followed at 81.768 ns. Neither
+paused for more than 3.323 ns. This leaves only 268 ns after startup.
+In the last 100 ns, refp was 37.500 MHz, PH0 657.376 MHz and CKP0
+656.166 MHz. Three complete feedback intervals each counted 16 PH0
+edges. The target is 600 MHz. LOCK stayed below 29 mV after 22 ns.
+
+The floor gate minimum was −0.703 V at 21.117 ns. The summed intervals
+whose left sample was below −0.3 V total 6.72 ns. Investigate transient
+junction current and model limits before drawing reliability conclusions.
+Include the turn-on interval when inspecting the trace, since the summary
+minimum after 22 ns excludes the deepest excursion. For a 1.2 µs test,
+insert `--long` immediately before the corner in each Python command
+and use a separate directory. Only the transient stop time changes.

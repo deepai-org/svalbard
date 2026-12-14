@@ -6,8 +6,9 @@ from wired_clock import crossings
 if not __debug__:raise RuntimeError('assertions required')
 here=Path(__file__).resolve().parent
 corner=sys.argv[-1] if sys.argv[-1] in ('tt','ss','ff') else 'ff'
+stop=1200 if '--long' in sys.argv else 350
 base='kx2L-'+('ffa' if corner=='ff' else corner)
-target=here/(corner+'-unforced')
+target=here/(corner+'-unforced'+('-long' if stop==1200 else ''))
 def sha(data):return hashlib.sha256(data).hexdigest()
 
 def inputs():
@@ -19,7 +20,7 @@ def inputs():
         if line.startswith(('.ic ','VPC ','VPRE ','SPRE ','.model swpre ')):continue
         if line.startswith('.option method='):line='.option method=gear maxord=2 reltol=2e-3 vntol=1e-5 abstol=1e-10'
         if line.startswith(('.save ','wrdata ')):line+=' v(enr) v(xpll.xhf.q.t3) v(xpll.xhf.enb.t11) v(xpll.a_9000_79468#) v(fbck) v(lock) v(refp)'
-        lines.append(line.replace('.options klu','.options sparse').replace(' 300n 0 4p uic',' 350n 0 4p'))
+        lines.append(line.replace('.options klu','.options sparse').replace(' 300n 0 4p uic',f' {stop}n 0 4p'))
         if line=='set wr_singlescale':lines.append('set numdgt=13')
     files={'tb.cir':('\n'.join(lines)+'\n').encode()}
     image=json.loads((here.parent/'rf/evidence/long16/inputs.json').read_text())['image']
@@ -34,7 +35,7 @@ def inputs():
 def measure(raw,files):
     a=np.loadtxt(io.BytesIO(raw))
     t=a[:,0]*1e9
-    assert t[0]<.0001 and abs(t[-1]-350)<.0001 and np.isfinite(a).all()
+    assert t[0]<.0001 and abs(t[-1]-stop)<.0001 and np.isfinite(a).all()
     assert min(np.diff(t))>0 and max(np.diff(t))<.0041
     names,=[line.split()[2:] for line in files['tb.cir'].decode().splitlines() if line.startswith('wrdata ')]
     x=dict(zip(names,a[:,1:].T,strict=True))
@@ -44,14 +45,14 @@ def measure(raw,files):
         y=x[f'v({name})']
         e=crossings(t,y,rail/2)
         e=edges[name]=e[e>=10]
-        late=e[e>=250]
+        late=e[e>=stop-100]
         periods=np.diff(e)
         abrupt=np.flatnonzero(periods[1:-1]>2*np.maximum(periods[:-2],periods[2:]))+1
         r[name]=dict(edges_ns=e.tolist(),observed_ns=float(t[-1]-e[0]) if len(e) else 0.,
                      max_gap_including_tail_ns=float(max(np.diff(np.r_[e,t[-1]]))) if len(e) else None,
                      gaps_over_5ns=int(sum(periods>5)),isolated_after_ns=e[abrupt].tolist(),
                      last100_MHz=float(1000/np.mean(np.diff(late))) if len(late)>1 else None)
-    r['division_last100']=np.diff(np.searchsorted(edges['ph0'],edges['fbck'][edges['fbck']>=250])).tolist()
+    r['division_last100']=np.diff(np.searchsorted(edges['ph0'],edges['fbck'][edges['fbck']>=stop-100])).tolist()
     for n in ('enr','ribias','holdp','xpll.xhf.q.t3','xpll.xhf.enb.t11','xpll.a_9000_79468#','lock','vctrl',*[f'xpll.xring.o{i}.t0' for i in range(8)]):
         y=x[f'v({n})']
         r[n]=dict(initial=float(y[0]),minimum_after22=float(min(y[t>=22])),maximum_after22=float(max(y[t>=22])),end=float(y[-1]))
@@ -75,7 +76,7 @@ def verify(d=None):
     for name in ('ph0','ckp0','refp','fbck'):print(name,{k:v for k,v in r[name].items() if k!='edges_ns'})
     print(r['division_last100'],r['lock'],r['vctrl'])
 if __name__=='__main__':
-    if len(sys.argv)==1 or sys.argv[1] in ('tt','ss','ff'):verify()
+    if len(sys.argv)==1 or sys.argv[1] in ('tt','ss','ff','--long'):verify()
     elif sys.argv[1]=='archive':verify(Path(sys.argv[2]))
     elif sys.argv[1]=='build':
         d=Path(sys.argv[2])

@@ -217,3 +217,16 @@ Include the turn-on interval when inspecting the trace, since the summary
 minimum after 22 ns excludes the deepest excursion. For a 1.2 µs test,
 insert `--long` immediately before the corner in each Python command
 and use a separate directory. Only the transient stop time changes.
+
+### Typical and slow corners, 350 ns
+
+| Corner | First PH0 ns | Longest PH0 ns | Longest CKP0 ns | PH0 MHz, final 100 ns | Complete /16 intervals, final 100 ns |
+|---|---:|---:|---:|---:|---:|
+| TT | 98.788 | 4.380 | 4.380 | 482.484 | 2 |
+| SS | 123.758 | 5.212 | 5.211 | 420.605 | 1 |
+
+The first SS period exceeds 5 ns. It is followed by 4.416 and 3.969 ns
+periods. There are no other periods above 5 ns. The records cover less
+than 300 ns after startup. The reference is near 37.5 MHz in both cases
+and LOCK stays below 25 mV after 22 ns. Neither frequency passes.
+Minimum gate voltage was −0.623 V at TT and −0.546 V at SS.

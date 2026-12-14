@@ -1,5 +1,5 @@
 * SPDX-License-Identifier: Apache-2.0
-* VERSION: pt_pll_ring r12 STAGED (2026-11-20, ECO on r9v: ct_phbuf8m + ct_xc4 duty pairs, east strip +10.75 um; not published) / r9v (2026-11-12, r8ring RING ECO: r9d core layout kept as routed; old FT legs + VCF resistors removed; FT = header current-steered macro pt_pll_ring_ft (pll_ring_ft.spice, r9h scheme), hand layout; FU/FD/KP ports moved to the block bottom) / r9d (2026-11-11, RINGAREA: WT21 BAND bit, tail m8 + replica 6.67 (r9c); r9 2026-11-10) -- ports REF EN N4 N8 HOLD IBIAS PH0..PH7 LOCK FBCK REFO ATB_VCTRL N5 N10 KP0..KP2 FU0..FU3 FD0..FD3 BAND VDD VSS
+* VERSION: pt_pll_ring v11 (2026-12-14, ECO on published r9v: ct_ring9_kx2 keepers 2x + pt_vfloor XVF; layout scratch/v11/ring/eco) / r12 STAGED (2026-11-20, ECO on r9v: ct_phbuf8m + ct_xc4 duty pairs, east strip +10.75 um; not published) / r9v (2026-11-12, r8ring RING ECO: r9d core layout kept as routed; old FT legs + VCF resistors removed; FT = header current-steered macro pt_pll_ring_ft (pll_ring_ft.spice, r9h scheme), hand layout; FU/FD/KP ports moved to the block bottom) / r9d (2026-11-11, RINGAREA: WT21 BAND bit, tail m8 + replica 6.67 (r9c); r9 2026-11-10) -- ports REF EN N4 N8 HOLD IBIAS PH0..PH7 LOCK FBCK REFO ATB_VCTRL N5 N10 KP0..KP2 FU0..FU3 FD0..FD3 BAND VDD VSS
 * r9 (IX-1, PD9, AC3-W9; 2026-11-10): (1) ring cell ct_ring9 (interleaved layout, 2x ring devices): the extracted
 *   ct_ring8 lost 42 % of its speed to cell wiring; r9 runs on the pt_pll_vreg output (VDD = ring supply, ~0.9 x rail)
 *   and covers 393-834 MHz in ONE band with VCTRL 0.87..2.02 V (ff/22/3.015 .. ss/32/2.71 V; ring cell extracted).
@@ -27,7 +27,8 @@
 .include timing_cells.spice
 .include pll.spice
 .include pll_ring_ft.spice
-.include generated/fast/ct_ring9.spice
+.include generated/fast/ct_ring9_kx2.spice
+.include vfloor.spice
 .include generated/fast/ct_tspc2.spice
 .include generated/fast/ct_phbuf8m.spice
 .include generated/fast/ct_xc4.spice
@@ -112,6 +113,9 @@ XNS2 NS2 IBIAS VSS VSS nfet_03v3 w=4u l=2u
 XNE2 NS S16 NS2 VSS nfet_03v3 w=2u l=0.28u
 XC2A VSS ATB_VCTRL VSS VSS nfet_03v3 w=10u l=10u m=2
 XR ATB_VCTRL VZ VSS ppolyf_u_1k r_width=1u r_length=20u
+* v11 (2026-12-14, WRX-23/TIM-04): VCTRL floor (pt_vfloor) keeps the ring above its minimum oscillation voltage during
+* acquisition; off when disabled. Ring keepers 2x (ct_ring9_kx2) remove the FF even-mode latch. scratch/v11/ring/README.md
+XVF ATB_VCTRL ENB VDD VSS pt_vfloor
 XC1 VSS VZ VSS VSS nfet_03v3 w=20u l=20u m=5
 XCLV ATB_VCTRL ENB VSS VSS nfet_03v3 w=1u l=0.28u
 XCLZ VZ ENB VSS VSS nfet_03v3 w=1u l=0.28u
@@ -138,7 +142,7 @@ XRPU VPB EN VDD VDD pfet_03v3 w=1u l=0.28u
 XHD VH VPB VDD VDD pfet_03v3 w=10u l=0.28u m=8
 XFT VH VPBF KP0 KP1 KP2 FU0 FU1 FU2 FU3 FD0 FD1 FD2 FD3 EN IBIAS VDD VSS pt_pll_ring_ft
 XRVP VPB VPBF VSS ppolyf_u_1k r_width=1u r_length=20u
-XRING O0 O1 O2 O3 O4 O5 O6 O7 ENB VT VH VDD VSS ct_ring9
+XRING O0 O1 O2 O3 O4 O5 O6 O7 ENB VT VH VDD VSS ct_ring9_kx2
 * common-mode-insensitive phase restore + balanced port drivers
 XPHB O4 O5 O6 O7 O0 O1 O2 O3 PH0 PH1 PH2 PH3 PH4 PH5 PH6 PH7 ODC PM0 PM1 PM2 PM3 PM4 PM5 PM6 PM7 VDD VSS ct_phbuf8m
 * r12 duty pairs (TIM-15/17): complementary phase-buffer nodes cross-coupled

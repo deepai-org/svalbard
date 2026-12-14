@@ -1,44 +1,7 @@
 * NGSPICE file created from pt_pll_ring.ext - technology: gf180mcuD
 
-.subckt pt_pll_ring__p_nfet_03v3_w2_l0p28 a_n36_n356# a_n116_n200# a_n254_n492# a_28_n200#
-X0 a_28_n200# a_n36_n356# a_n116_n200# a_n254_n492# nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-.ends
-
-.subckt pt_pll_ring__p_pfet_03v3_w4_l0p28 a_28_n400# a_n36_n556# w_n278_n716# a_n116_n400#
-X0 a_28_n400# a_n36_n556# a_n116_n400# w_n278_n716# pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
-.ends
-
-.subckt pt_pll_ring__p_pfet_03v3_w2_l0p28 w_n278_n516# a_n36_n356# a_n116_n200# a_28_n200#
-X0 a_28_n200# a_n36_n356# a_n116_n200# w_n278_n516# pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
-.ends
-
-.subckt pt_pll_ring__p_nfet_03v3_w1_l0p28 a_n254_n392# a_28_n100# a_n36_n256# a_n116_n100#
-X0 a_28_n100# a_n36_n256# a_n116_n100# a_n254_n392# nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
-.ends
-
-.subckt pt_pll_ring__p_nfet_03v3_w3_l0p28 a_n254_n592# a_28_n300# a_n36_n456# a_n116_n300#
-X0 a_28_n300# a_n36_n456# a_n116_n300# a_n254_n592# nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
-.ends
-
-.subckt pt_pll_ring__ct_tspcd CK D Q ENB VDD VSS
-X0 QB ENB VSS VSS nfet_03v3 ad=0.695p pd=3.39u as=0.8575p ps=3.02u w=1u l=0.28u
-X1 Q QB VSS VSS nfet_03v3 ad=0.6p pd=2.6u as=1.39p ps=5.39u w=2u l=0.28u
-X2 VSS Y a_1582_230# VSS nfet_03v3 ad=0.8575p pd=3.02u as=1.02p ps=3.02u w=2u l=0.28u
-X3 a_2622_1910# QB VDD VDD pfet_03v3 ad=1.2p pd=4.6u as=2.78p ps=9.39u w=4u l=0.28u
-X4 VSS ENB Q VSS nfet_03v3 ad=1.39p pd=5.39u as=0.6p ps=2.6u w=2u l=0.28u
-X5 QB Y VDD VDD pfet_03v3 ad=2.78p pd=9.39u as=2.78p ps=9.39u w=4u l=0.28u
-X6 a_1582_230# CK QB VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
-X7 Q ENB a_2622_1910# VDD pfet_03v3 ad=2.78p pd=9.39u as=1.2p ps=4.6u w=4u l=0.28u
-X8 X D VSS VSS nfet_03v3 ad=1.39p pd=5.39u as=1.39p ps=5.39u w=2u l=0.28u
-X9 X CK a_278_1910# VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
-X10 a_844_230# X Y VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
-X11 Y CK VDD VDD pfet_03v3 ad=2.78p pd=9.39u as=2.78p ps=9.39u w=4u l=0.28u
-X12 VSS CK a_844_230# VSS nfet_03v3 ad=1.39p pd=5.39u as=1.02p ps=3.02u w=2u l=0.28u
-X13 a_278_1910# D VDD VDD pfet_03v3 ad=2.04p pd=5.02u as=2.78p ps=9.39u w=4u l=0.28u
-.ends
-
-.subckt pll_ring__ct_phbuf8m I0 I1 I2 I3 I4 I5 I6 I7 PH0 PH1 PH2 PH3 PH4 PH5 PH6 PH7
-+ DK M0 M1 M2 M3 M4 M5 M6 M7 VDD VSS
+.subckt pt_pll_ring__pll_ring__ct_phbuf8m I0 I1 I2 I3 I4 I5 I6 I7 PH0 PH1 PH2 PH3
++ PH4 PH5 PH6 PH7 DK M0 M1 M2 M3 M4 M5 M6 M7 VDD VSS
 X0 PH5 M5 VDD VDD pfet_03v3 ad=1.8p pd=6.6u as=4.17p ps=13.39u w=6u l=0.28u
 X1 PH1 M1 VSS VSS nfet_03v3 ad=0.9p pd=3.6u as=2.085p ps=7.39u w=3u l=0.28u
 X2 VSS M1 PH1 VSS nfet_03v3 ad=2.085p pd=7.39u as=0.9p ps=3.6u w=3u l=0.28u
@@ -107,6 +70,43 @@ X64 VSS M0 PH0 VSS nfet_03v3 ad=2.085p pd=7.39u as=0.9p ps=3.6u w=3u l=0.28u
 X65 PH7 M7 VSS VSS nfet_03v3 ad=0.9p pd=3.6u as=2.085p ps=7.39u w=3u l=0.28u
 .ends
 
+.subckt pt_pll_ring__p_nfet_03v3_w2_l0p28 a_n36_n356# a_n116_n200# a_n254_n492# a_28_n200#
+X0 a_28_n200# a_n36_n356# a_n116_n200# a_n254_n492# nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+.ends
+
+.subckt pt_pll_ring__p_pfet_03v3_w4_l0p28 a_28_n400# a_n36_n556# w_n278_n716# a_n116_n400#
+X0 a_28_n400# a_n36_n556# a_n116_n400# w_n278_n716# pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.28u
+.ends
+
+.subckt pt_pll_ring__p_pfet_03v3_w2_l0p28 w_n278_n516# a_n36_n356# a_n116_n200# a_28_n200#
+X0 a_28_n200# a_n36_n356# a_n116_n200# w_n278_n516# pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+.ends
+
+.subckt pt_pll_ring__p_nfet_03v3_w1_l0p28 a_n254_n392# a_28_n100# a_n36_n256# a_n116_n100#
+X0 a_28_n100# a_n36_n256# a_n116_n100# a_n254_n392# nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+.ends
+
+.subckt pt_pll_ring__p_nfet_03v3_w3_l0p28 a_n254_n592# a_28_n300# a_n36_n456# a_n116_n300#
+X0 a_28_n300# a_n36_n456# a_n116_n300# a_n254_n592# nfet_03v3 ad=1.32p pd=6.88u as=1.32p ps=6.88u w=3u l=0.28u
+.ends
+
+.subckt pt_pll_ring__ct_tspcd CK D Q ENB VDD VSS
+X0 QB ENB VSS VSS nfet_03v3 ad=0.695p pd=3.39u as=0.8575p ps=3.02u w=1u l=0.28u
+X1 Q QB VSS VSS nfet_03v3 ad=0.6p pd=2.6u as=1.39p ps=5.39u w=2u l=0.28u
+X2 VSS Y a_1582_230# VSS nfet_03v3 ad=0.8575p pd=3.02u as=1.02p ps=3.02u w=2u l=0.28u
+X3 a_2622_1910# QB VDD VDD pfet_03v3 ad=1.2p pd=4.6u as=2.78p ps=9.39u w=4u l=0.28u
+X4 VSS ENB Q VSS nfet_03v3 ad=1.39p pd=5.39u as=0.6p ps=2.6u w=2u l=0.28u
+X5 QB Y VDD VDD pfet_03v3 ad=2.78p pd=9.39u as=2.78p ps=9.39u w=4u l=0.28u
+X6 a_1582_230# CK QB VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
+X7 Q ENB a_2622_1910# VDD pfet_03v3 ad=2.78p pd=9.39u as=1.2p ps=4.6u w=4u l=0.28u
+X8 X D VSS VSS nfet_03v3 ad=1.39p pd=5.39u as=1.39p ps=5.39u w=2u l=0.28u
+X9 X CK a_278_1910# VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
+X10 a_844_230# X Y VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
+X11 Y CK VDD VDD pfet_03v3 ad=2.78p pd=9.39u as=2.78p ps=9.39u w=4u l=0.28u
+X12 VSS CK a_844_230# VSS nfet_03v3 ad=1.39p pd=5.39u as=1.02p ps=3.02u w=2u l=0.28u
+X13 a_278_1910# D VDD VDD pfet_03v3 ad=2.04p pd=5.02u as=2.78p ps=9.39u w=4u l=0.28u
+.ends
+
 .subckt pt_pll_ring__p_ppolyf_u_1k_w1_l20 a_n100_2000# a_n100_n2122# a_n312_n2334#
 X0 a_n100_2000# a_n100_n2122# a_n312_n2334# ppolyf_u_1k r_width=1u r_length=20u
 .ends
@@ -149,31 +149,34 @@ X29 a_236_230# S0 VSS VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0
 X0 a_28_n1000# a_n36_n1156# a_n116_n1000# w_n278_n1316# pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=0.28u
 .ends
 
+.subckt pt_pll_ring__vfloor__p_nfet_03v3_w8_l1 a_100_n800# a_n326_n1092# a_n188_n800#
++ a_n100_n960#
+X0 a_100_n800# a_n100_n960# a_n188_n800# a_n326_n1092# nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+.ends
+
+.subckt pt_pll_ring__vfloor__p_nfet_03v3_w2_l2 a_n288_n200# a_n200_n360# a_200_n200#
++ a_n426_n492#
+X0 a_200_n200# a_n200_n360# a_n288_n200# a_n426_n492# nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+.ends
+
+.subckt pt_pll_ring__vfloor__p_pfet_03v3_w1_l14 w_n1650_n416# a_n1488_n100# a_n1400_n260#
++ a_1400_n100#
+X0 a_1400_n100# a_n1400_n260# a_n1488_n100# w_n1650_n416# pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=14u
+.ends
+
+.subckt pt_pll_ring__pt_vfloor m1_910_3950# m1_910_778# m1_2362_558# VSUBS
+XXFL m1_910_778# VSUBS m1_910_3950# m1_1062_3030# pt_pll_ring__vfloor__p_nfet_03v3_w8_l1
+XXD1 m1_4910_878# m1_1062_3030# m1_1062_3030# VSUBS pt_pll_ring__vfloor__p_nfet_03v3_w2_l2
+XXD2 VSUBS m1_4910_878# m1_4910_878# VSUBS pt_pll_ring__vfloor__p_nfet_03v3_w2_l2
+XXPB m1_910_778# m1_910_778# m1_2362_558# m1_1062_3030# pt_pll_ring__vfloor__p_pfet_03v3_w1_l14
+.ends
+
 .subckt pt_pll_ring__p_nfet_03v3_w3p33_l1 a_n188_n333# a_n326_n625# a_n100_n493# a_100_n333#
 X0 a_100_n333# a_n100_n493# a_n188_n333# a_n326_n625# nfet_03v3 ad=1.4652p pd=7.54u as=1.4652p ps=7.54u w=3.33u l=1u
 .ends
 
 .subckt pt_pll_ring__p_pfet_03v3_w0p5_l5 a_500_n50# a_n500_n210# w_n750_n366# a_n588_n50#
 X0 a_500_n50# a_n500_n210# a_n588_n50# w_n750_n366# pfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=5u
-.ends
-
-.subckt pll_ring__ct_xc4 M0 M1 M2 M3 M4 M5 M6 M7 VDD VSS
-X0 VDD M4 M0 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
-X1 M4 M0 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
-X2 VDD M5 M1 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
-X3 VSS M5 M1 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
-X4 M7 M3 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
-X5 VDD M6 M2 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
-X6 M5 M1 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
-X7 VSS M7 M3 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
-X8 VSS M6 M2 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
-X9 M4 M0 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
-X10 M5 M1 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
-X11 M7 M3 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
-X12 M6 M2 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
-X13 VDD M7 M3 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
-X14 M6 M2 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
-X15 VSS M4 M0 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
 .ends
 
 .subckt pt_pll_ring__p_pfet_03v3_w8_l2 a_n288_n800# a_n200_n960# a_200_n800# w_n450_n1116#
@@ -490,6 +493,25 @@ X0 a_1000_n400# a_n1000_n560# a_n1088_n400# a_n1226_n692# nfet_03v3 ad=1.76p pd=
 X0 a_28_n800# a_n36_n956# a_n116_n800# a_n254_n1092# nfet_03v3 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=0.28u
 .ends
 
+.subckt pt_pll_ring__pll_ring__ct_xc4 M0 M1 M2 M3 M4 M5 M6 M7 VDD VSS
+X0 VDD M4 M0 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
+X1 M4 M0 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X2 VDD M5 M1 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
+X3 VSS M5 M1 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
+X4 M7 M3 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
+X5 VDD M6 M2 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
+X6 M5 M1 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X7 VSS M7 M3 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
+X8 VSS M6 M2 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
+X9 M4 M0 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
+X10 M5 M1 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
+X11 M7 M3 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X12 M6 M2 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X13 VDD M7 M3 VDD pfet_03v3 ad=2.04p pd=5.02u as=1.94p ps=8.97u w=4u l=0.28u
+X14 M6 M2 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
+X15 VSS M4 M0 VSS nfet_03v3 ad=1.02p pd=3.02u as=0.97p ps=4.97u w=2u l=0.28u
+.ends
+
 .subckt pt_pll_ring__p_nfet_03v3_w0p5_l2 a_n288_n50# a_n426_n342# a_n200_n210# a_200_n50#
 X0 a_200_n50# a_n200_n210# a_n288_n50# a_n426_n342# nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=2u
 .ends
@@ -498,33 +520,33 @@ X0 a_200_n50# a_n200_n210# a_n288_n50# a_n426_n342# nfet_03v3 ad=0.22p pd=1.88u 
 X0 O1 A1 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X1 O6 A6 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X2 VT P2 N3 VSS nfet_03v3 ad=4.08p pd=9.02u as=3.88p ps=16.97u w=8u l=0.28u
-X3 N3 P3 VT VSS nfet_03v3 ad=0.485p pd=2.97u as=0.51p ps=2.02u w=1u l=0.28u
-X4 N0 N3 VT VSS nfet_03v3 ad=1.9975p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
+X3 N3 P3 VT VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X4 N0 N3 VT VSS nfet_03v3 ad=2.055p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
 X5 O0 A0 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X6 VSS ENB P2 VSS nfet_03v3 ad=0.255p pd=1.52u as=0.2425p ps=1.97u w=0.5u l=0.28u
 X7 O3 A3 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X8 N3 ENB VSS VSS nfet_03v3 ad=0.2425p pd=1.97u as=0.255p ps=1.52u w=0.5u l=0.28u
-X9 N2 P2 VH VDD pfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X9 N2 P2 VH VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
 X10 VT P1 N2 VSS nfet_03v3 ad=4.08p pd=9.02u as=3.88p ps=16.97u w=8u l=0.28u
-X11 N2 P2 VT VSS nfet_03v3 ad=0.485p pd=2.97u as=0.51p ps=2.02u w=1u l=0.28u
+X11 N2 P2 VT VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
 X12 VSS ENB N0 VSS nfet_03v3 ad=0.255p pd=1.52u as=0.2425p ps=1.97u w=0.5u l=0.28u
 X13 A4 N0 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
-X14 P3 N2 VT VSS nfet_03v3 ad=1.9975p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
+X14 P3 N2 VT VSS nfet_03v3 ad=2.055p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
 X15 A3 P3 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X16 VT P3 P0 VSS nfet_03v3 ad=4.08p pd=9.02u as=3.88p ps=16.97u w=8u l=0.28u
-X17 VH P0 N0 VDD pfet_03v3 ad=1.02p pd=3.02u as=3.995p ps=16.6u w=2u l=0.28u
+X17 VH P0 N0 VDD pfet_03v3 ad=2.04p pd=5.02u as=4.11p ps=16.6u w=4u l=0.28u
 X18 VSS ENB P3 VSS nfet_03v3 ad=0.255p pd=1.52u as=0.2425p ps=1.97u w=0.5u l=0.28u
 X19 P0 ENB VSS VSS nfet_03v3 ad=0.2425p pd=1.97u as=0.255p ps=1.52u w=0.5u l=0.28u
-X20 N3 P3 VH VDD pfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
-X21 P0 N0 VH VDD pfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X20 N3 P3 VH VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
+X21 P0 N0 VH VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
 X22 A0 P0 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X23 O0 A0 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X24 A2 P2 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
-X25 VT P0 N0 VSS nfet_03v3 ad=0.51p pd=2.02u as=1.9975p ps=8.6u w=1u l=0.28u
+X25 VT P0 N0 VSS nfet_03v3 ad=1.02p pd=3.02u as=2.055p ps=8.6u w=2u l=0.28u
 X26 O1 A1 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
-X27 P3 N2 VH VDD pfet_03v3 ad=3.995p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
+X27 P3 N2 VH VDD pfet_03v3 ad=4.11p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
 X28 O7 A7 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
-X29 N0 N3 VH VDD pfet_03v3 ad=3.995p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
+X29 N0 N3 VH VDD pfet_03v3 ad=4.11p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
 X30 A6 N2 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X31 O6 A6 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X32 A1 P1 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
@@ -537,36 +559,35 @@ X38 O5 A5 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X39 VH P0 N1 VDD pfet_03v3 ad=8.16p pd=17.02u as=7.76p ps=32.97u w=16u l=0.28u
 X40 O2 A2 VDD VDD pfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X41 A7 N3 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
-X42 P1 N0 VT VSS nfet_03v3 ad=1.9975p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
-X43 N1 P1 VH VDD pfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X42 P1 N0 VT VSS nfet_03v3 ad=2.055p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
+X43 N1 P1 VH VDD pfet_03v3 ad=1.94p pd=8.97u as=2.04p ps=5.02u w=4u l=0.28u
 X44 A5 N1 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X45 A7 N3 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X46 A4 N0 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X47 A2 P2 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
 X48 VH P3 P0 VDD pfet_03v3 ad=8.16p pd=17.02u as=7.76p ps=32.97u w=16u l=0.28u
-X49 N1 P1 VT VSS nfet_03v3 ad=0.485p pd=2.97u as=0.51p ps=2.02u w=1u l=0.28u
+X49 N1 P1 VT VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
 X50 A0 P0 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
-X51 VH N2 P2 VDD pfet_03v3 ad=1.02p pd=3.02u as=3.995p ps=16.6u w=2u l=0.28u
+X51 VH N2 P2 VDD pfet_03v3 ad=2.04p pd=5.02u as=4.11p ps=16.6u w=4u l=0.28u
 X52 A3 P3 VSS VSS nfet_03v3 ad=1.94p pd=8.97u as=2.78p ps=9.39u w=4u l=0.28u
 X53 VH P1 N2 VDD pfet_03v3 ad=8.16p pd=17.02u as=7.76p ps=32.97u w=16u l=0.28u
 X54 A6 N2 VDD VDD pfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
-X55 VT N1 P1 VSS nfet_03v3 ad=0.51p pd=2.02u as=1.9975p ps=8.6u w=1u l=0.28u
-X56 P2 N1 VT VSS nfet_03v3 ad=1.9975p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
-X57 P2 N1 VH VDD pfet_03v3 ad=3.995p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
-X58 VH N3 P3 VDD pfet_03v3 ad=1.02p pd=3.02u as=3.995p ps=16.6u w=2u l=0.28u
-X59 N1 P1 VSS VSS nfet_03v3 ad=0.2425p pd=1.97u as=0.255p ps=1.52u w=0.5u l=0.28u
-X60 VH N1 P1 VDD pfet_03v3 ad=1.02p pd=3.02u as=3.995p ps=16.6u w=2u l=0.28u
-X61 VH P2 N3 VDD pfet_03v3 ad=8.16p pd=17.02u as=7.76p ps=32.97u w=16u l=0.28u
-X62 O5 A5 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
-X63 VT N3 P3 VSS nfet_03v3 ad=0.51p pd=2.02u as=1.9975p ps=8.6u w=1u l=0.28u
-X64 O7 A7 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
-X65 P0 N0 VT VSS nfet_03v3 ad=0.485p pd=2.97u as=0.51p ps=2.02u w=1u l=0.28u
-X66 VSS ENB P1 VSS nfet_03v3 ad=0.255p pd=1.52u as=0.2425p ps=1.97u w=0.5u l=0.28u
-X67 O2 A2 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
-X68 P1 N0 VH VDD pfet_03v3 ad=3.995p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
-X69 N2 ENB VSS VSS nfet_03v3 ad=0.2425p pd=1.97u as=0.255p ps=1.52u w=0.5u l=0.28u
-X70 O4 A4 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
-X71 VT N2 P2 VSS nfet_03v3 ad=0.51p pd=2.02u as=1.9975p ps=8.6u w=1u l=0.28u
+X55 VT N1 P1 VSS nfet_03v3 ad=1.02p pd=3.02u as=2.055p ps=8.6u w=2u l=0.28u
+X56 P2 N1 VT VSS nfet_03v3 ad=2.055p pd=8.6u as=4.08p ps=9.02u w=8u l=0.28u
+X57 P2 N1 VH VDD pfet_03v3 ad=4.11p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
+X58 VH N3 P3 VDD pfet_03v3 ad=2.04p pd=5.02u as=4.11p ps=16.6u w=4u l=0.28u
+X59 VH N1 P1 VDD pfet_03v3 ad=2.04p pd=5.02u as=4.11p ps=16.6u w=4u l=0.28u
+X60 VH P2 N3 VDD pfet_03v3 ad=8.16p pd=17.02u as=7.76p ps=32.97u w=16u l=0.28u
+X61 O5 A5 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
+X62 VT N3 P3 VSS nfet_03v3 ad=1.02p pd=3.02u as=2.055p ps=8.6u w=2u l=0.28u
+X63 O7 A7 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
+X64 P0 N0 VT VSS nfet_03v3 ad=0.97p pd=4.97u as=1.02p ps=3.02u w=2u l=0.28u
+X65 VSS ENB P1 VSS nfet_03v3 ad=0.3475p pd=2.39u as=0.2425p ps=1.97u w=0.5u l=0.28u
+X66 O2 A2 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
+X67 P1 N0 VH VDD pfet_03v3 ad=4.11p pd=16.6u as=8.16p ps=17.02u w=16u l=0.28u
+X68 N2 ENB VSS VSS nfet_03v3 ad=0.2425p pd=1.97u as=0.255p ps=1.52u w=0.5u l=0.28u
+X69 O4 A4 VSS VSS nfet_03v3 ad=0.97p pd=4.97u as=1.39p ps=5.39u w=2u l=0.28u
+X70 VT N2 P2 VSS nfet_03v3 ad=1.02p pd=3.02u as=2.055p ps=8.6u w=2u l=0.28u
 .ends
 
 .subckt pt_pll_ring__p_pfet_03v3_w6p5_l0p28 a_28_n650# w_n278_n966# a_n116_n650# a_n36_n806#
@@ -579,6 +600,11 @@ X0 a_100_n334# a_n100_n494# a_n188_n334# a_n326_n626# nfet_03v3 ad=1.4696p pd=7.
 
 .subckt pt_pll_ring REF EN N4 N8 HOLD IBIAS PH0 PH1 PH2 PH3 PH4 PH5 PH6 PH7 LOCK FBCK
 + REFO ATB_VCTRL N5 N10 KP0 KP1 KP2 FU0 FU1 FU2 FU3 FD0 FD1 FD2 FD3 BAND VDD VSS
+Xpt_pll_ring__pll_ring__ct_phbuf8m_0 XRING/O4 XRING/O5 XRING/O6 XRING/O7 XRING/O0
++ XRING/O1 XRING/O2 XRING/O3 PH0 PH1 PH2 PH3 PH4 PH5 PH6 PH7 XD1/CK pt_pll_ring__pll_ring__ct_xc4_0/M0
++ pt_pll_ring__pll_ring__ct_xc4_0/M1 pt_pll_ring__pll_ring__ct_xc4_0/M2 pt_pll_ring__pll_ring__ct_xc4_0/M3
++ pt_pll_ring__pll_ring__ct_xc4_0/M4 pt_pll_ring__pll_ring__ct_xc4_0/M5 pt_pll_ring__pll_ring__ct_xc4_0/M6
++ pt_pll_ring__pll_ring__ct_xc4_0/M7 VDD VSS pt_pll_ring__pll_ring__ct_phbuf8m
 XXPFD_RN_N_N1 m1_17398_31042# VSS VSS m1_24774_31042# pt_pll_ring__p_nfet_03v3_w2_l0p28
 XXR4N_PB m1_9862_1078# N5 VDD m1_8606_1078# pt_pll_ring__p_pfet_03v3_w4_l0p28
 XXRSN_P VDD XRSM/S1 VDD XRSM/S0 pt_pll_ring__p_pfet_03v3_w2_l0p28
@@ -602,10 +628,6 @@ XXPFD_U_SS_N2 VSS m1_4678_20470# m1_990_30722# VSS pt_pll_ring__p_nfet_03v3_w3_l
 XXRDE_NA EN m1_35854_878# VSS XRD2/ENB pt_pll_ring__p_nfet_03v3_w2_l0p28
 XXLK VSS m1_14574_128538# XHF/ENB VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
 XXPFD_D_MQB_P1 VDD m1_16142_25634# VDD m1_17318_25314# pt_pll_ring__p_pfet_03v3_w2_l0p28
-Xpll_ring__ct_phbuf8m_0 XRING/O4 XRING/O5 XRING/O6 XRING/O7 XRING/O0 XRING/O1 XRING/O2
-+ XRING/O3 PH0 PH1 PH2 PH3 PH4 PH5 PH6 PH7 XD1/CK pll_ring__ct_xc4_0/M0 pll_ring__ct_xc4_0/M1
-+ pll_ring__ct_xc4_0/M2 pll_ring__ct_xc4_0/M3 pll_ring__ct_xc4_0/M4 pll_ring__ct_xc4_0/M5
-+ pll_ring__ct_xc4_0/M6 pll_ring__ct_xc4_0/M7 VDD VSS pll_ring__ct_phbuf8m
 XXRVP m1_13670_49059# XFT/VPBF VSS pt_pll_ring__p_ppolyf_u_1k_w1_l20
 XXPFD_D_MR_N_P1 VDD m1_990_30722# VDD m1_8606_25634# pt_pll_ring__p_pfet_03v3_w2_l0p28
 XXRSM XRSM/A0 XRD2/Q VSS VSS XRSM/S0 XRSM/S1 VSS VSS XRSM/Y VDD VSS pt_pll_ring__ct_mux4
@@ -631,6 +653,7 @@ XXPFD_U_MQB_N0 m1_26190_15394# m1_36078_15394# VSS m1_7270_20050# pt_pll_ring__p
 XXFB2_P FBCK m1_1070_128688# VDD VDD pt_pll_ring__p_pfet_03v3_w4_l0p28
 XXPFD_D_DB_P VDD VDD VDD m1_3502_25314# pt_pll_ring__p_pfet_03v3_w2_l0p28
 XXLOI_N VSS m1_11118_128688# m1_7350_128888# VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
+Xpt_pll_ring__pt_vfloor_0 ATB_VCTRL VDD XHF/ENB VSS pt_pll_ring__pt_vfloor
 XXBGN BAND m1_1070_48826# VSS ATB_VCTRL pt_pll_ring__p_nfet_03v3_w2_l0p28
 XXPFD_U_SR_I_N VSS m1_17398_20370# m1_12374_20370# VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
 XXHD_1 VDD XFT/VH m1_13670_49059# VDD pt_pll_ring__p_pfet_03v3_w10_l0p28
@@ -675,9 +698,6 @@ XXLU m1_14574_128538# XHF/ENB VDD VDD pt_pll_ring__p_pfet_03v3_w0p5_l5
 XXS16I_N VSS XNSM/S1 m1_990_35930# VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
 XXPFD_D_Q_N0 m1_7270_30722# m1_9702_31042# VSS m1_7270_128368# pt_pll_ring__p_nfet_03v3_w2_l0p28
 XXFB_N VSS m1_1070_128688# XNSM/Y VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
-Xpll_ring__ct_xc4_0 pll_ring__ct_xc4_0/M0 pll_ring__ct_xc4_0/M1 pll_ring__ct_xc4_0/M2
-+ pll_ring__ct_xc4_0/M3 pll_ring__ct_xc4_0/M4 pll_ring__ct_xc4_0/M5 pll_ring__ct_xc4_0/M6
-+ pll_ring__ct_xc4_0/M7 VDD VSS pll_ring__ct_xc4
 XXPS0 VDD m1_3674_35930# m1_3926_36850# VDD pt_pll_ring__p_pfet_03v3_w8_l2
 XXRO1_N VSS m1_17040_6998# XRSM/Y VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
 XXPEN_PA VDD EN VDD a_17835_16980# pt_pll_ring__p_pfet_03v3_w2_l0p28
@@ -835,6 +855,10 @@ XXPFD_D_SR0_N1 XNSM/Y VSS VSS m1_36078_25634# pt_pll_ring__p_nfet_03v3_w2_l0p28
 XXD5G_N m1_8606_120748# VSS VSS XD5/CK pt_pll_ring__p_nfet_03v3_w8_l0p28
 XXPFD_D_SR_N_P1 VDD m1_990_30722# VDD m1_1070_31042# pt_pll_ring__p_pfet_03v3_w2_l0p28
 XXPFD_U_SR0_N0 m1_7270_20050# m1_9702_20370# VSS m1_7350_20370# pt_pll_ring__p_nfet_03v3_w2_l0p28
+Xpt_pll_ring__pll_ring__ct_xc4_0 pt_pll_ring__pll_ring__ct_xc4_0/M0 pt_pll_ring__pll_ring__ct_xc4_0/M1
++ pt_pll_ring__pll_ring__ct_xc4_0/M2 pt_pll_ring__pll_ring__ct_xc4_0/M3 pt_pll_ring__pll_ring__ct_xc4_0/M4
++ pt_pll_ring__pll_ring__ct_xc4_0/M5 pt_pll_ring__pll_ring__ct_xc4_0/M6 pt_pll_ring__pll_ring__ct_xc4_0/M7
++ VDD VSS pt_pll_ring__pll_ring__ct_xc4
 XXBGD VSS m1_1070_48826# a_18060_51897# VSS pt_pll_ring__p_nfet_03v3_w1_l0p28
 XXPUD VDD m1_6014_128368# m1_3926_36850# m1_13062_36250# pt_pll_ring__p_pfet_03v3_w2_l0p28
 XXPFD_U_QB_N1 m1_6014_128368# VSS VSS m1_27286_20370# pt_pll_ring__p_nfet_03v3_w2_l0p28
@@ -876,5 +900,25 @@ XXPFD_D_MR_I_N VSS m1_13630_25634# m1_8606_25634# VSS pt_pll_ring__p_nfet_03v3_w
 XXR4N_PA m1_8606_1078# N4 VDD VDD pt_pll_ring__p_pfet_03v3_w4_l0p28
 XXPFD_U_SS_P1 VDD XRSM/Y VDD m1_1070_20370# pt_pll_ring__p_pfet_03v3_w2_l0p28
 XXD5E_NA EN m1_34046_113470# VSS XD5/ENB pt_pll_ring__p_nfet_03v3_w2_l0p28
+D0 VSS N5 diode_nd2ps_03v3 pj=6.12u area=2.3409p
+D1 VSS a_18060_51897# diode_nd2ps_03v3 pj=3u area=0.5625p
+D2 VSS N4 diode_nd2ps_03v3 pj=6.08u area=2.3104p
+D3 VSS a_6712_61025# diode_nd2ps_03v3 pj=5.12u area=1.6384p
+D4 VSS a_18839_39956# diode_nd2ps_03v3 pj=2.4u area=0.36p
+D5 VSS a_17835_16980# diode_nd2ps_03v3 pj=2.4u area=0.36p
+D6 VSS BAND diode_nd2ps_03v3 pj=5.48u area=1.8769p
+D7 VSS a_18593_32572# diode_nd2ps_03v3 pj=2.4u area=0.36p
+D8 VSS EN diode_nd2ps_03v3 pj=2.4u area=0.36p
+D9 VSS a_31682_76181# diode_nd2ps_03v3 pj=4.72u area=1.3924p
+D10 VSS XNSM/S1 diode_nd2ps_03v3 pj=4.8u area=1.44p
+D11 VSS a_32137_76710# diode_nd2ps_03v3 pj=5.72u area=2.0449p
+D12 VSS XNSM/S2 diode_nd2ps_03v3 pj=6.44u area=2.5921p
+D13 VSS REF diode_nd2ps_03v3 pj=7.52u area=3.5344p
+D14 VSS XNSM/Y diode_nd2ps_03v3 pj=2.4u area=0.36p
+D15 VSS HOLD diode_nd2ps_03v3 pj=6.72u area=2.8224p
+D16 VSS VSS diode_nd2ps_03v3 pj=17.04u area=18.1476p
+D17 VSS XNSM/S1 diode_nd2ps_03v3 pj=2.4u area=0.36p
+D18 VSS VDD diode_nd2ps_03v3 pj=17.8u area=19.8025p
+D19 VSS N10 diode_nd2ps_03v3 pj=7.36u area=3.3856p
 .ends
 

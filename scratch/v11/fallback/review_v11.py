@@ -1,6 +1,6 @@
 """Verify immutable v9 bundle records and render v11 observations separately."""
 from pathlib import Path
-import hashlib,argparse,subprocess,sys,re
+import hashlib,json,argparse,subprocess,sys,re
 here=Path(__file__).resolve().parent
 prior=here.parents[1]/'v10/fallback'
 sys.path.insert(0,str(prior))
@@ -30,6 +30,27 @@ def evidence():
         if not p.is_file() or p.is_symlink():raise ValueError('bad evidence file '+str(p))
         rows.append(review.sha(p).encode()+b'  '+name+b'\n')
     return len(rows),hashlib.sha256(b''.join(rows)).hexdigest()
+def verify_log(chip,text):
+    body,ready=text.rstrip().rsplit('\n',1)
+    r=json.loads(body)
+    prefix='pt_'+chip
+    path=Path(r['path'])
+    pin=review.pins[chip]
+    if not (r['ok'] is True and not r['errors'] and r['chip']==prefix and r['version']=='v9'
+            and r['sha256']==pin and path.parts[-2:]==(prefix,'v9')
+            and ready==f'READY: {prefix} v9 {path} {pin}'):
+        raise ValueError('release verdict')
+    g=r['gds_info']
+    if (g['top'],g['w_um'],g['h_um'],g['cells'],g['oas_ok'])!=('pt_chip_top',3932,5122,{'rf':2506,'wired':2184}[chip],True):
+        raise ValueError('layout readback')
+    b=r['baseline_check']
+    if b['baseline']!=str(path.parent/'v8') or b['route_regress']['ok'] is not True:
+        raise ValueError('baseline or route failure')
+    if any(b['route_regress'][k] for k in ('alarms','missing','waived','errors')) or any(
+            b[k] for k in ('missing_steps','unmitigated_drops','missing_reqs','req_regressions','block_check_regressions','chip_smoke_regression')):
+        raise ValueError('release regression')
+    if r['chip_smoke']['state']!='pass' or r['ledger']['fail'] or r['ledger']['written']:
+        raise ValueError('smoke or ledger')
 def render(root):
     if frozen('review.py')!=(prior/'review.py').read_bytes():raise ValueError('v10 verifier changed')
     report=review.check(root)
@@ -41,6 +62,10 @@ def render(root):
     paths.extend([here.parent/'rf/README.md',here.parent/'rf/evidence/power/metrics.json',here.parent/'rf/evidence/spi-obs.json'])
     paths.extend([review.release/('notes-'+chip+'.md') for chip in review.pins])
     paths.extend([here.parent/'ring/README.md',here.parent/'peer/README.md'])
+    for chip in review.pins:
+        log=here/(chip+'.log')
+        verify_log(chip,log.read_text())
+        paths.append(log)
     count,digest=evidence()
     links=[f'| v11 evidence index ({count} tracked files outside fallback) | `{digest}` |']
     for p in paths:

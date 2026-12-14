@@ -26,4 +26,5 @@ done
 python3 -B r5_check.py
 python3 -B ../peer/wired_clock.py
 python3 -B ../peer/tx_replay.py
+python3 -B ../peer/wired_match.py --case=v9-long
 python3 -B ../fallback/test_v11.py "$root"

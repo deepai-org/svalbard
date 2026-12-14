@@ -66,7 +66,16 @@ def capture(d,dest,case):
     assert len(t)==int(rows)
     stop=4.870e-6 if case in ('v9-long','v9-swap') else 1.549e-6
     assert np.isfinite(a).all() and a.shape[1]==12 and t[0]<5e-12 and abs(t[-1]-stop)<1e-12
-    assert 0<min(np.diff(t)) and max(np.diff(t))<=4.1e-12
+    dt=np.diff(t)
+    assert min(dt)>=0 and max(dt)<=4.1e-12
+    duplicate=np.flatnonzero(dt==0)
+    # Decimal output can round adjacent solver times to the same text.
+    # Require the same side of each threshold and no sample in the tied interval.
+    for col,level in [(1,1.65),(9,1.475),(11,1.65)]:
+        assert np.array_equal(a[duplicate,col]>level,a[duplicate+1,col]>level)
+        assert not np.any(a[duplicate,col]==level) and not np.any(a[duplicate+1,col]==level)
+    audit=dict(tied_rows=len(duplicate),max_step_ps=float(dt.max()*1e12),
+        ties_at_s=t[duplicate].tolist(),max_tied_delta_V=float(np.max(abs(a[duplicate,1:]-a[duplicate+1,1:]),initial=0)))
     def rises(col,v):
         y=a[:,col]-v
         i=np.flatnonzero((y[:-1]<0)&(y[1:]>=0))
@@ -75,10 +84,11 @@ def capture(d,dest,case):
     u=q[1:-1,None]+np.median(np.diff(q))*np.array([-.05,-.05,.45,.45])
     idx=t.searchsorted(u)
     assert idx.min()>0 and idx.max()<len(t)
+    assert not np.isin(idx,np.concatenate([duplicate,duplicate+1,duplicate+2])).any()
     dest.mkdir()
     np.savez_compressed(dest/'events.npz',q=q,ph=rises(9,1.475),ck=rises(11,1.65),end=t[-1],rows=len(t),
         direct=a[idx,np.arange(2,6)],linear=np.stack([np.interp(u[:,i],t,a[:,2+i]) for i in range(4)],axis=1),hold_min=a[t>75e-9,10].min())
-    write(dest/'source.json',dict(inputs=read(d/'inputs.json'),trace=legacy.digest(d/'tran.txt'),events=legacy.digest(dest/'events.npz')))
+    write(dest/'source.json',dict(time_audit=audit,inputs=read(d/'inputs.json'),trace=legacy.digest(d/'tran.txt'),events=legacy.digest(dest/'events.npz')))
 
 def measure(p,limit=2092):
     with np.load(p/'events.npz') as data:
@@ -134,6 +144,12 @@ if __name__=='__main__':
             build(fresh,case)
             src=read(dest/'source.json')
             assert src['inputs']==read(fresh/'inputs.json') and src['events']==legacy.digest(dest/'events.npz')
+        if case=='v9-long':
+            with np.load(dest/'events.npz') as actual,np.load(base/'events.npz') as old:
+                assert np.array_equal(actual['q'][:len(old['q'])],old['q'])
+                for method in ('linear','direct'):
+                    def prefix(z):return z[method][z['q'][:-2]>675e-9].ravel()[:2092]>1.65
+                    assert np.array_equal(prefix(actual),prefix(old))
         result=measure(dest,limit)
         assert result==read(dest/'metrics.json')
         print(case,result)

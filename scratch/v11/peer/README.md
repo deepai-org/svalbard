@@ -116,3 +116,21 @@ sensitivity cases gave 335.8 mV and 0.641 UI, and 544.3 mV and 0.766 UI
 respectively. Neither substitutes for a process-qualified corner.
 The unchanged layout and reproduced results establish no new regression.
 Both errata stay open.
+
+### Extended n5 result
+
+The 4.870 µs trace provided 10,096 eligible bits. The first 10,000
+gave 4,290 direct PRBS mismatches at the best rotation (40) and
+1,664 recurrence violations. Linear interpolation gave the same
+counts. The first 2,092 decisions and all overlapping QCK rise times
+match the archived short run. Final frequency error over the last
+400 ns was +4,838.9 ppm. Wrapped phase span after settling was
+0.9994 UI, with HOLD at least 3.222 V after 75 ns. WRX-01 fails.
+
+The raw 1,815,842-row trace has four pairs of identical printed times.
+The largest voltage change within a pair is 65.89 µV. The capture
+check requires no threshold straddle for PH0, CKP0 or QCK and no data
+sample using either tied endpoint or interpolating next to it. The
+largest positive step was 4.010 ps. The archive keeps events, timing
+audit and original trace digest. Use `python3 -B wired_match.py --case=v9-long`
+to verify the deck, event digest, prefix and reported scores.

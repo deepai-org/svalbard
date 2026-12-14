@@ -10,10 +10,17 @@ SRC_TREE=/path/to/assembly/tree \
   projects/programmable_transceiver_platform/integration/release/release.sh <rf|wired> <routed-run-dir>
 ```
 
+For the new v11 layouts, set `RELEASE_VERSION=v11` on each release
+command. The v10 supplement has no layout directory. Use the signed
+v9 bundle of the same chip as the `verify_release.py --baseline`
+argument. Selecting a version leaves the release checks unchanged.
+Existing paths are rejected, including symlinks. With no selection,
+the script keeps the historical first-free numbering.
+
 Steps executed by `release.sh`:
 1. Copies `chip/pt_chip_top.gds` (+ `manifest.json`) into a temporary work directory.
 2. Runs official dummy fill (`signoff/fill/run_fill.sh rf 2`, PDK `2fdf40d` fill scripts).
-3. Runs official wafer.space precheck (`signoff/precheck/run_precheck.sh`, precheck `1.8.2` by default, `PC_VER=181` for 1.8.1).
+3. Runs official wafer.space precheck (`signoff/precheck/run_precheck.sh`, precheck `1.8.3` by default, `PC_VER=182` for 1.8.2 and `PC_VER=181` for 1.8.1).
 4. On pass (`exit_code == 0` and `"Precheck successfully completed"`), writes `scratch/release/pt_<chip>/v<N>/` containing:
    - `pt_chip_top.gds` (filled submission GDS) and `pt_chip_top.gds.sha256`
    - `precheck_out.oas` (precheck output with ID cells filled in)

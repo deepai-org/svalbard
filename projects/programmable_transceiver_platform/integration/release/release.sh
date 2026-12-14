@@ -16,7 +16,7 @@
 #   3. official wafer.space precheck (signoff/precheck/run_precheck.sh) on the filled GDS, environment PC_ENV
 #      by PC_VER (default 183 = precheck 1.8.3 / PDK 18519922 for v9). For historical replay,
 #      182 selects the v3–v8 environment and 181 selects the v2 environment. PC_ENV and PC_SHELL can override their paths.
-#   4. on pass: release/<chip>/v<N>/ (N = next free) with pt_chip_top.gds (the filled layout = the submission), its
+#   4. on pass: release/<chip>/v<N>/ (N = next free or RELEASE_VERSION=vN) with pt_chip_top.gds (the filled layout = the submission), its
 #      sha256, precheck.log + summary.json + exit_code, source.txt (git commit of this tree and of SRC_TREE = the tree the
 #      run was assembled from, if given), uncommitted-<tree>.patch (git diff HEAD of each, if any), run dir,
 #      sha256 of the run's chip GDS, routed.def and manifest), command.txt. The precheck's own output (ID filled in,
@@ -37,13 +37,21 @@ export PC_ENV=${PC_ENV:-$DATA/scratch/integration/signoff-run/pc$PC_VER} PC_SHEL
 export PDK_LIVE=${PDK_LIVE:-$DATA/scratch/integration/pdk-latest/fill-2fdf40d}   # scripts/ = fill scripts of PDK 2fdf40d
 export OMP_NUM_THREADS=1
 REL=${RELEASE_DIR:-$DATA/scratch/release}/pt_$CHIP
+# v10 was a supplement. Allow a named release without a placeholder bundle.
+if [[ -n ${RELEASE_VERSION:-} ]]; then
+  [[ $RELEASE_VERSION =~ ^v(0|[1-9][0-9]*)$ ]] || { echo "Invalid RELEASE_VERSION (expected vN)" >&2; exit 2; }
+  if [[ -e $REL/$RELEASE_VERSION || -L $REL/$RELEASE_VERSION ]]; then
+    echo "Release path already exists: $REL/$RELEASE_VERSION" >&2
+    exit 2
+  fi
+fi
 G=$RUN/chip/pt_chip_top.gds
 [ -f "$G" ] || { echo "no $G: run the assembly stream stage on the run first"; exit 1; }
 case "$RUN/" in "$ROOT"/*) ;; *) [ "${ALLOW_OTHER_TREE:-0}" = 1 ] || { echo "run $RUN is not under this tree $ROOT: run the release.sh of the tree that built it (v4: the main-checkout release.sh used the wrong fill set); ALLOW_OTHER_TREE=1 overrides"; exit 2; } ;; esac
 [ -f "$RUN/signoff/signoff.json" ] || [ "${ALLOW_ASYNC_SIGNOFF:-0}" = 1 ] || { echo "no $RUN/signoff/signoff.json: run signoff.sh $CHIP --all first (ALLOW_ASYNC_SIGNOFF=1 runs precheck alongside it; verify_release still requires a passing signoff.json)"; exit 2; }
 [ -d "$PC_ENV/precheck" ] || { echo "no precheck environment $PC_ENV"; exit 1; }
 PCVER="$(cat "$PC_ENV/VERSION" 2>/dev/null || echo unknown) $(grep -o 'PDK_COMMIT ?= [0-9a-f]*' "$PC_ENV/precheck/Makefile")"   # VERSION: written when the tree is built
-mkdir -p "$REL"; WD=$(mktemp -d "$REL/work-XXXX"); trap 'rm -rf "$WD"' EXIT
+mkdir -p "$REL" || exit 1; WD=$(mktemp -d "$REL/work-XXXX") || exit 1; trap 'rm -rf "$WD"' EXIT
 echo "release pt_$CHIP from $RUN, precheck env $PC_ENV ($PCVER), work $WD"
 mkdir -p "$WD/chip"; cp "$G" "$WD/chip/pt_chip_top.gds"; [ -f "$RUN/chip/manifest.json" ] && cp "$RUN/chip/manifest.json" "$WD/chip/"
 # Bind sign-off to the exact stream used for fill, including asynchronous runs.
@@ -60,7 +68,7 @@ tail -1 "$WD/chip_smoke.out"
 save_smoke() { cp "$WD/chip_smoke/summary.json" "$1/chip_smoke-summary.json" 2>/dev/null || echo '{"pass": false, "error": "no summary"}' > "$1/chip_smoke-summary.json"
   for l in test selftest; do [ -f "$WD/chip_smoke/$l.log" ] && cp "$WD/chip_smoke/$l.log" "$1/chip_smoke-$l.log"; done; cp "$WD/chip_smoke.out" "$1/chip_smoke.out"; }
 if [ "$SMRC" != 0 ]; then
-  O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$O"; save_smoke "$O"
+  O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ); mkdir "$O" || exit 1; save_smoke "$O"
 cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/lvs/chip/lvs.json (verify_release fails without it)"      # INT-41
 cp "$RUN/signoff/signoff.json" "$O/signoff.json" 2>/dev/null || echo "WARNING: no $RUN/signoff/signoff.json (verify_release fails without it)"
   echo "$0 $*" > "$O/command.txt"; echo "CHIP_SMOKE FAILED (layout mode, exit $SMRC): $O"; exit 1
@@ -78,11 +86,17 @@ if [ "$RC" = 0 ]; then
   fi
 fi
 if [ "$RC" = 0 ]; then
-  N=0; while [ -e "$REL/v$N" ]; do N=$((N + 1)); done; O=$REL/v$N
+  if [[ -n ${RELEASE_VERSION:-} ]]; then
+    N=${RELEASE_VERSION#v}
+  else
+    N=0
+    while [[ -e $REL/v$N || -L $REL/v$N ]]; do N=$((N + 1)); done
+  fi
+  O=$REL/v$N
 else
   O=$REL/failed-$(date -u +%Y%m%dT%H%M%SZ)
 fi
-mkdir -p "$O"; save_smoke "$O"
+mkdir "$O" || exit 1; save_smoke "$O"
 cp "$RUN/lvs/chip/lvs.json" "$O/lvs.json" 2>/dev/null || echo "WARNING: no $RUN/lvs/chip/lvs.json (verify_release fails without it)"      # INT-41
 if [ "$RC" = 0 ]; then
   cp "$WD/signoff.json" "$O/signoff.json" || exit 1
@@ -101,7 +115,7 @@ done
   echo "run $RUN"
   for f in chip/pt_chip_top.gds route/routed.def chip/manifest.json; do [ -f "$RUN/$f" ] && echo "run:$f $(sha256sum "$RUN/$f" | cut -c1-64)"; done
   echo "precheck $PCVER"; echo "date $(date -u +%FT%TZ)"; } > "$O/source.txt"
-echo "$0 $*  (PC_ENV=$PC_ENV PC_SHELL=$PC_SHELL PDK_LIVE=$PDK_LIVE)" > "$O/command.txt"
+echo "$0 $*  (${RELEASE_VERSION:+RELEASE_VERSION=$RELEASE_VERSION }PC_ENV=$PC_ENV PC_SHELL=$PC_SHELL PDK_LIVE=$PDK_LIVE)" > "$O/command.txt"
 if [ "$RC" = 0 ]; then
   mv "$WD/fill/${KSET}_filled.gds" "$O/pt_chip_top.gds"; (cd "$O" && sha256sum pt_chip_top.gds > pt_chip_top.gds.sha256)
   [ -f "$WD/precheck/out/pt_chip_top.oas" ] && mv "$WD/precheck/out/pt_chip_top.oas" "$O/precheck_out.oas"

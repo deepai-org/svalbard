@@ -6,9 +6,10 @@ from wired_clock import crossings
 if not __debug__:raise RuntimeError('assertions required')
 here=Path(__file__).resolve().parent
 corner=sys.argv[-1] if sys.argv[-1] in ('tt','ss','ff') else 'ff'
-stop=1200 if '--long' in sys.argv else 350
+restart='--restart' in sys.argv
+stop=800 if restart else (1200 if '--long' in sys.argv else 350)
 base='kx2L-'+('ffa' if corner=='ff' else corner)
-target=here/(corner+'-unforced'+('-long' if stop==1200 else ''))
+target=here/(corner+'-unforced'+('-restart' if restart else '-long' if stop==1200 else ''))
 def sha(data):return hashlib.sha256(data).hexdigest()
 
 def inputs():
@@ -18,6 +19,15 @@ def inputs():
     lines=[]
     for line in src.decode().splitlines():
         if line.startswith(('.ic ','VPC ','VPRE ','SPRE ','.model swpre ')):continue
+        if restart:
+            if line.startswith(('VEN ','VENR ')):
+                rail='3.3' if line.startswith('VEN ') else '2.95'
+                assert line.endswith(f'22n {rail})')
+                line=line[:-1]+f' 180n {rail} 182n 0 200n 0 212n {rail})'
+            if line.startswith('IRB '):
+                assert line.endswith('10.1n 10u)')
+                line=line[:-1]+' 180n 10u 180.1n 0 200n 0 200.1n 10u)'
+            if line.startswith('VVEN '):line='VVEN ven 0 0'
         if line.startswith('.option method='):line='.option method=gear maxord=2 reltol=2e-3 vntol=1e-5 abstol=1e-10'
         if line.startswith(('.save ','wrdata ')):line+=' v(enr) v(xpll.xhf.q.t3) v(xpll.xhf.enb.t11) v(xpll.a_9000_79468#) v(fbck) v(lock) v(refp)'
         lines.append(line.replace('.options klu','.options sparse').replace(' 300n 0 4p uic',f' {stop}n 0 4p'))
@@ -52,6 +62,13 @@ def measure(raw,files):
                      max_gap_including_tail_ns=float(max(np.diff(np.r_[e,t[-1]]))) if len(e) else None,
                      gaps_over_5ns=int(sum(periods>5)),isolated_after_ns=e[abrupt].tolist(),
                      last100_MHz=float(1000/np.mean(np.diff(late))) if len(late)>1 else None)
+        if restart:
+            for label,start,end in [('before',10,180),('after',212,stop)]:
+                edges_in=e[(e>=start)&(e<=end)]
+                r[name][label]=dict(first_ns=float(edges_in[0]) if len(edges_in) else None,
+                    duration_ns=float(end-edges_in[0]) if len(edges_in) else 0.,
+                    gap_ns=float(max(np.diff(np.r_[edges_in,end]))) if len(edges_in) else None)
+            r[name]['off_edges']=e[(e>=190)&(e<200)].tolist()
     r['division_last100']=np.diff(np.searchsorted(edges['ph0'],edges['fbck'][edges['fbck']>=stop-100])).tolist()
     for n in ('enr','ribias','holdp','xpll.xhf.q.t3','xpll.xhf.enb.t11','xpll.a_9000_79468#','lock','vctrl',*[f'xpll.xring.o{i}.t0' for i in range(8)]):
         y=x[f'v({n})']
@@ -76,7 +93,7 @@ def verify(d=None):
     for name in ('ph0','ckp0','refp','fbck'):print(name,{k:v for k,v in r[name].items() if k!='edges_ns'})
     print(r['division_last100'],r['lock'],r['vctrl'])
 if __name__=='__main__':
-    if len(sys.argv)==1 or sys.argv[1] in ('tt','ss','ff','--long'):verify()
+    if len(sys.argv)==1 or sys.argv[1] in ('tt','ss','ff','--long','--restart'):verify()
     elif sys.argv[1]=='archive':verify(Path(sys.argv[2]))
     elif sys.argv[1]=='build':
         d=Path(sys.argv[2])

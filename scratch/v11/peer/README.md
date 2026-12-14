@@ -254,3 +254,14 @@ bash ../floor/run_rf.sh "$d"
 python3 -B startup.py archive vf-cold "$d"
 python3 -B startup.py vf-cold
 ```
+
+### Unforced TT restart stress
+
+Use `--restart tt` after the path in the build and archive commands,
+or `python3 -B unforced.py --restart tt` for replay. The model removes
+the bias with the enable command at 180 ns and reapplies it at 200 ns.
+The driver has 2 ns fall and 12 ns rise. Vote injection stays off.
+The 800 ns record includes separate statistics before shutdown and after
+the second enable reaches full voltage. The full trace also contains
+the intentional stop, which must be excluded from acquisition gaps.
+This compressed interval does not reproduce board-rate SPI timing.

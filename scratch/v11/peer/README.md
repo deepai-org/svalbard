@@ -155,3 +155,28 @@ Final error was +1,991.28 ppm and phase span 0.9976 UI. The 591,816
 rows had no tied timestamps. The negative control fails as expected.
 The original polarity also fails. This 1.549 µs test does not cover
 10,000 bits. Replay with `python3 -B wired_match.py --case=v9-swap-short`.
+
+## Independent CDR macro comparison
+
+Replayed flat Magic extraction directly from the published v9 ring and
+the new 3b2023c9 stream. The 804 devices became 808. Comparing the
+multiset of transistor connections and sizes, resistors and diodes
+showed exactly the 16 doubled keeper widths plus the expected four new
+floor devices. The comparison permits MOS source/drain interchange
+and omits diffusion areas, diffusion perimeters and parasitic caps.
+It checks the entire device list, including the gate, body and internal
+net names. Three intentional shorts from the new gate to XRING.VT,
+XHF.ENB and ATB_VCTRL all fail. Replay with `python3 -B macro_diff.py`.
+
+For fresh extraction create ext-old and ext-new under a temporary
+directory, each with its corresponding in.gds and macro/extract.tcl
+as ext.tcl. Run the following for each absolute directory d. In a copy
+with the original macro archive moved aside, run macro_diff.py with
+the temporary parent as its argument.
+
+```sh
+docker run --rm --network none --memory 768m --memory-swap 768m --cpus .5 \
+  -v "$d:/w" -w /w --entrypoint magic \
+  sha256:db734bc3cd7e1e3ea204e1d7b3d8bbd274824116af6dfc5bac950e716aabdb39 \
+  -dnull -noconsole -rcfile /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc /w/ext.tcl
+```

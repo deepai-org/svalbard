@@ -265,3 +265,21 @@ The 800 ns record includes separate statistics before shutdown and after
 the second enable reaches full voltage. The full trace also contains
 the intentional stop, which must be excluded from acquisition gaps.
 This compressed interval does not reproduce board-rate SPI timing.
+
+TT PH0 returns at 262.467 ns and continues for 537.53 ns. The initial
+period is 5.459 ns, then 4.156, 3.632 and 3.290 ns. The final 100 ns
+average is 600.073 MHz with FBCK at 37.558 MHz and three complete
+divide-by-16 intervals. The final 300 ns average is 639.255 MHz.
+LOCK ends at 17 mV.
+
+### Extended unforced acquisition
+
+Replay with `python3 -B unforced.py --long ff`. FF starts at 81.422 ns
+and the longest PH0 gap including the tail is 3.322 ns. PH0 averages
+600.089 MHz in the final 300 ns of 1200 ns. The final 100 ns give
+599.618 MHz on PH0 and CKP0, 37.501 MHz on FBCK and 37.500 MHz on REFP,
+with two complete divide-by-16 intervals. LOCK ends at 2.932 V but is
+below 1.475 V as late as 1195.246 ns. Sustained lock remains open.
+For each window use the elapsed time between first and last rising
+crossings within the window, divided by the number of complete periods,
+to obtain mean period. LOCK is the penultimate trace column.

@@ -49,5 +49,24 @@ python3 -B gaps.py
 python3 -B load.py
 ```
 
-Run `python3 -B load.py /path/to/empty-directory` in a fresh checkout
-without dc-tt, dc-ss or dc-ff to regenerate those three archives.
+## Candidate B
+
+Two diode-connected NMOS devices (each 2 µm / 1 µm) in series set the
+gate voltage of a 4 µm / 1 µm follower. At the minimum recorded RF rail,
+the 1 µA output point tracks the corner in the same direction as the
+measured onset of oscillation.
+
+| Upper resistor | FF (V) | TT (V) | SS (V) | SS current at 1 V (µA) |
+|---|---:|---:|---:|---:|
+| 200 kΩ | 0.871 | 0.935 | 1.021 | 1.59 |
+| 150 kΩ | 0.915 | 0.974 | 1.058 | 3.24 |
+
+Both variants contend with the reset devices. The follower alone draws
+172–189 µA at 2.95 V and leaves VCTRL at 0.275–0.383 V during reset.
+At the low RF rails it draws 160–174 µA. Check disabled current,
+reset release, acquisition and sustained tracking before selecting a
+layout. These DC runs omit transient loads and regulator feedback.
+
+Run `python3 -B load.py` to verify all nine archived sweeps. To regenerate
+them in a disposable copy, move all nine dc* archive directories aside
+and run `python3 -B load.py /path/to/empty-directory`.

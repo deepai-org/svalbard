@@ -26,3 +26,17 @@ or via changes and one rule change (VREF_CONV). The other 19 edits adjust
 end extensions that the segment comparison ignores. The exact DEF hash and
 patch replay cover those extensions. routed-frozen.json compares all 813
 nets against the revised fixed specification in edited-fixed.def.
+
+## v11 CDR macro changes
+
+Keep the v9 references intact for replay. Once the new layouts have
+been reviewed, use rf-ground-link-v11.sha256 or wired-six-a-v11.sha256
+in this directory and put an exact copy in the run's route/eco.sha256.
+The tool accepts only the two pinned versions. The v11 reference must
+keep the order, paths and hashes of all v9 route inputs. Both chip and
+filled GDS digests must change. For RF also rerun obs/metal.py on each
+new stream and replace the two probe digests. Preserve the original
+placed.gds as route provenance. Verify the exclusive CDR change and
+unchanged macro pins before pinning the new reference. Replay the full
+physical sign-off and its negative controls on the resulting run.
+Run `python3 test_eco_manifest.py` for manifest selection controls.

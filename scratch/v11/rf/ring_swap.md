@@ -37,3 +37,20 @@ and obs/filled.json respectively. Run `python3 -B stage.py propose "$d"`
 to generate route/eco.sha256. Review the physical change, all six marker
 boxes on both streams and the manifest delta before adding the v11
 reference to the sign-off tree.
+
+## First unfilled RF candidate
+
+The 3b2023c9 macro yielded ba5b247c on the v9 route. The 1.8.3
+antenna and main checks counted zero violations. The raw LVS report
+retains the existing v9 discrepancies. Every field except the two
+runtime values agrees with v9 and the project gate reports zero
+unapproved findings. Check the archived results with
+`python3 -B check_vf.py`. Supply the new run directory as an optional
+argument to verify its GDS digest and associated reports.
+
+The original main DRC launcher was interrupted. The same KLayout
+container continued. The archived command, exit status from docker
+wait, full container log and raw marker database were recovered from
+that run. The wrapper metadata was reconstructed from the command,
+start time and rechecked GDS digest. The later release gates still
+need fresh results on the filled stream.

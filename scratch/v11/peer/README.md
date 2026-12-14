@@ -145,3 +145,13 @@ with no timestamp ties. Replay with `python3 -B wired_match.py --case=v6`.
 
 Both ring versions fail under this stimulus. Restoring the earlier
 ring and precharge alone does not restore error-free reception.
+
+### Matched swapped-input control
+
+Reversing the two input source connections on the v9 n5 deck gave
+973 direct mismatches and 1,605 recurrence violations in the first
+2,092 of 2,096 eligible bits. Both sampling methods chose rotation 94.
+Final error was +1,991.28 ppm and phase span 0.9976 UI. The 591,816
+rows had no tied timestamps. The negative control fails as expected.
+The original polarity also fails. This 1.549 µs test does not cover
+10,000 bits. Replay with `python3 -B wired_match.py --case=v9-swap-short`.

@@ -1,0 +1,79 @@
+{
+ "recipe": "diag",
+ "magic_selection": [
+  "extresist threshold 0",
+  "extresist mindelay 0",
+  "extresist minresist 0"
+ ],
+ "gds": "ring.gds",
+ "gds_sha256": "3b2023c944c0af990e2bf8cd0b8e551b28d1a10ad54777e0e36ea1661bd6cc6f",
+ "top": "pt_pll_ring",
+ "tol": "0.001",
+ "image": "sha256:490e0fc74972de2e995f1fd70e4ae3ed7f4a7457e1d922a999e270d7ec0460d7 (Magic 8.3.678)",
+ "supplies_resisted": true,
+ "fixcap": {
+  "ground_c_before_pf": 11.75,
+  "ground_c_after_pf": 5.65,
+  "ground_c_ref_pf": 5.65,
+  "coupling_pairs_added": 2300,
+  "coupling_added_pf": 1.82,
+  "coupling_pairs_without_node": 0,
+  "nets_given_ground_cap": 0
+ },
+ "stats": {
+  "signal_nets": 358,
+  "nets_with_r": 345,
+  "resistors": 7375,
+  "r_total_ohm": 5220847.1,
+  "coupling_pf": 3.674
+ },
+ "coverage_routed": {
+  "nets": 240,
+  "with_r": 236,
+  "without_r": [
+   [
+    189.7,
+    "XFT.VPBF"
+   ],
+   [
+    8.2,
+    "a_9000_79468"
+   ],
+   [
+    5.0,
+    "a_22712_n10260"
+   ],
+   [
+    4.5,
+    "a_12912_77156"
+   ]
+  ]
+ },
+ "ground_c_check": {
+  "nets": 268,
+  "max_rel_err": 0.0,
+  "worst": [
+   [
+    "XFT.XFOL.VHD",
+    0.0
+   ],
+   [
+    "XRING.VT",
+    0.0
+   ],
+   [
+    "N4",
+    0.0
+   ],
+   [
+    "XRING.O4",
+    0.0
+   ],
+   [
+    "XRING.O7",
+    0.0
+   ]
+  ]
+ },
+ "ports_match_ref": true
+}

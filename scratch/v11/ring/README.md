@@ -1,6 +1,28 @@
 # v11 Item 1: CDR ring start (shared `ct_ring9`)
 
-Result: **gate not met. No geometry ships in v11.** Both chips stay on the v9 GDS.
+Result (2026-12-14, in progress): **v11 ships geometry** — keepers 2x plus a VCTRL floor (`pt_vfloor`,
+`analog/timing/vfloor.spice`) inside `pt_pll_ring`. The earlier "no geometry" freeze was overridden by the owner.
+
+## v11 status
+
+| Item | Result |
+|---|---|
+| Layout ECO `eco/pll_ring_kx2_vf.gds` | block DRC 0 (P/L/X1/X2 main+antenna, Magic), read-back 808 devices = 804 + 4, flat connectivity only adds VFG/VFM |
+| R+C | `rcx-vf/rcx/pt_pll_ring.rc.spice`, ports match published |
+| Wired chip (ECO swapped into v9-wired-six-a, sha 3587ceb7) | LVS PASS, antenna 0, main DRC 0; full signoff + release running |
+| rf chip (B, sha ba5b247c) | LVS 0, antenna 0, main DRC 0 |
+| FF gate, final R+C, loop on, 300 ns (`vf-ffc`) | 151 PH0 rises, **0 abrupt stalls**, max period 6.5 ns, 675 MHz last 50 ns |
+| SS gate (`vf-ss`) | 75 rises, **0 abrupt stalls**, max period 18 ns (slow near-threshold cycle), 412 MHz at 300 ns, not yet locked |
+| B unforced (no .ic/precharge) FF/TT/SS 350 ns | no stalls; max gap 3.3/4.4/5.2 ns; /16 division correct where sampled |
+| Lock to 600 MHz | **open**: B running 1.2 us extensions |
+| TT/restart on `.ic` decks | DC OP did not converge in 6 h; covered by B's unforced TT and restart runs |
+
+Stall metric: a period > 2x both neighbours (`stall.py`); slow cycles near threshold are not stalls.
+Sims start from DC OP (no `uic`); `uic` starts on the ECO R+C aborted or crawled.
+Known: VCTRL still dips to ~0.69 V (FF) / 0.74 V (SS) during acquisition, below the floor's DC level (the follower sources only);
+the ring keeps running. VFG undershoots to -0.7 V for ~7 ns at enable (ENB Miller feedthrough, B 08:56Z).
+
+## v11 attempt 1 (superseded)
 
 ## What was tried
 

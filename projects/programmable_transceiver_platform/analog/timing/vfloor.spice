@@ -1,0 +1,13 @@
+* SPDX-License-Identifier: Apache-2.0
+* VERSION: pt_vfloor r1 (v11, 2026-12-14). VCTRL floor for pt_pll_ring (WRX-23 / TIM-04, scratch/v11/ring/README.md).
+* During acquisition the loop pulled VCTRL below the ring's minimum oscillation voltage (~0.75-0.8 V ff,
+* 0.9-1.0 V tt, 1.0-1.1 V ss), which stopped the ring for 10-54 ns. Two stacked diode-connected NMOS set a gate
+* voltage of about 2 Vgs; the NMOS follower holds VCTRL >= ~Vgs (Vth-tracking, like the ring's own threshold).
+* The PMOS bias (gate ENB) turns the floor off when the PLL is disabled, so it does not fight the ENB clamp on VCTRL.
+* Floor at 1 uA load: ff ~0.98-1.05 V, tt ~1.05-1.11 V, ss ~1.11-1.16 V (DC, scratch/v11/ring).
+.subckt pt_vfloor VCTRL ENB VDD VSS
+XPB VFG ENB VDD VDD pfet_03v3 w=1u l=14u
+XD1 VFG VFG VFM VSS nfet_03v3 w=2u l=2u
+XD2 VFM VFM VSS VSS nfet_03v3 w=2u l=2u
+XFL VDD VFG VCTRL VSS nfet_03v3 w=8u l=1u
+.ends pt_vfloor

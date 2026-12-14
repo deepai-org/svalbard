@@ -1,0 +1,10 @@
+flat magic MOS devices 786
+{'name': 'X745', 'd': 'a_9000_79468#', 'g': 'XHF.ENB', 's': 'VDD', 'b': 'VDD', 'm': 'pfet_03v3', 'w': 1.0, 'l': 14.0}
+{'name': 'X7', 'd': 'a_9000_79468#', 'g': 'a_9000_79468#', 's': 'a_12912_77156#', 'b': 'VSS', 'm': 'nfet_03v3', 'w': 2.0, 'l': 2.0}
+{'name': 'X352', 'd': 'a_12912_77156#', 'g': 'a_12912_77156#', 's': 'VSS', 'b': 'VSS', 'm': 'nfet_03v3', 'w': 2.0, 'l': 2.0}
+{'name': 'X714', 'd': 'VDD', 'g': 'a_9000_79468#', 's': 'ATB_VCTRL', 'b': 'VSS', 'm': 'nfet_03v3', 'w': 8.0, 'l': 1.0}
+{'name': 'X226', 'd': 'ATB_VCTRL', 'g': 'XHF.ENB', 's': 'VSS', 'b': 'VSS', 'm': 'nfet_03v3', 'w': 1.0, 'l': 0.28}
+follower: {d,s}={VDD,ATB_VCTRL} True bulk VSS gate a_9000_79468#
+pbias: gate == XCLV gate (ENB net XHF.ENB ) True | S,B VDD True | other S/D = follower gate True
+diode top (gate=drain=VFG) True | diode bottom (gate=drain=mid, source VSS) True | VFG net name a_9000_79468# mid ['a_12912_77156#']
+devices on VFG net 3 (expect 3: pbias, top diode, follower)

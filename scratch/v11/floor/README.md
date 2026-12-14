@@ -117,3 +117,21 @@ depends on routed capacitance, the changing source voltage and ENB slew.
 Verify with `python3 -B delay.py`. Regenerate using a fresh scratch
 directory argument with the delay-* archives moved aside and the
 dc300-* archives in place. These tests do not qualify a restart.
+
+## Wired loop resistance check
+
+Halving X133 from 20 kΩ to 10 kΩ in the doubled-keeper TT model
+retained a 26.67 ns PH0 pause and a 26.69 ns CKP0 pause at half rail.
+VCTRL reached 0.656 V. The last 50 ns averaged 177.4 MHz at both
+points. This fails the 5 ns screen. The deck inherits the initial
+conditions, 12 ns enable slew and PFD setup of kx2L-tt. Only the
+resistor length and stop time (150 ns) change. Layout parasitics
+remain fixed. Verify with `python3 -B xr.py xr10-tt`.
+
+```sh
+d=/tmp/v11b/xr10-tt
+python3 -B xr.py build xr10-tt "$d"
+bash ../peer/run_wired.sh "$d"
+# In a copy with the xr10-tt archive moved aside
+python3 -B xr.py archive xr10-tt "$d"
+```

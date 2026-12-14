@@ -40,3 +40,4 @@ placed.gds as route provenance. Verify the exclusive CDR change and
 unchanged macro pins before pinning the new reference. Replay the full
 physical sign-off and its negative controls on the resulting run.
 Run `python3 test_eco_manifest.py` for manifest selection controls.
+- `wired-six-a-v11.sha256`: v11 wired = v9 six-a routed DEF unchanged; only `chip/pt_chip_top.gds` (pt_pll_ring ECO swap, sha 3587ceb7) and its `fill/analog_filled.gds` change.

@@ -70,3 +70,26 @@ layout. These DC runs omit transient loads and regulator feedback.
 Run `python3 -B load.py` to verify all nine archived sweeps. To regenerate
 them in a disposable copy, move all nine dc* archive directories aside
 and run `python3 -B load.py /path/to/empty-directory`.
+
+## RF transient screening
+
+Generate a fresh diagnostic using the original SPARSE board rail
+playback. This omits changes in regulator loading. The flB1 and flB2
+runs use doubled keepers and respectively 200 and 150 kΩ bias.
+The xr10 and xr5 runs shorten only the 20 kΩ loop resistor in the model.
+The passive extraction stays fixed. Each candidate requires a fresh
+extraction and verification after layout.
+
+```sh
+d=/tmp/v11b/rf-flB1-tt
+python3 -B ring_trial.py "$d" tt flB1 640
+bash ../peer/run_wired.sh "$d"
+python3 -B trial_score.py --archive "$d"
+python3 -B trial_score.py rf-flB1-tt-640
+```
+
+The early screen retains the original 20–320 ns window. Full records
+include both HOLD probes, sampling gaps, PH0 and prescaler latency,
+longest gap through the final sample, last 100 ns frequency and PH0
+counts between feedback edges. A delayed burst can still fail sustained
+operation, division or frequency. A single start cannot prove restart.

@@ -23,7 +23,7 @@ done
 for case in txplay16 long16; do
     python3 -B tx_check.py "evidence/$case"
 done
-python3 -B r5_check.py
+python3 -B r5_check.py long16
 python3 -B ../peer/wired_clock.py
 python3 -B ../peer/tx_replay.py
 python3 -B ../peer/wired_match.py --case=v9-long

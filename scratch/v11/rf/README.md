@@ -442,3 +442,37 @@ Signed 10-bit fits use the last eight complete conversions with actual
 aperture times and a bank offset term. Two final incomplete intervals
 are retained without codes. The clock diagnostic flags any period
 more than 0.1 ns away from 25 ns. This is a diagnostic tolerance.
+
+Each run produced 15 clock rises and 13 complete signed records per
+channel without overload or ambiguous bits. The clock means were
+37.23955 MHz on I and 37.23913 MHz on Q in all three tests. The
+5 MHz peaks below use the measured source node (28.259 mV peak for
+both tones) as the gain reference. The gain excludes stages before
+that node. The muted signal is too small for a useful phase estimate.
+
+| Input (MHz) | ADC pin I/Q (mV peak) | ADC pin I/Q gain (V/V) | Signed I/Q (codes peak) | Signed I/Q gain (codes/V) | Signed Q−I |
+|---|---|---|---|---|---|
+| 2405 | 135.70 / 145.95 | 4.802 / 5.165 | 85.80 / 84.40 | 3036 / 2987 | +88.02° |
+| 2395 | 135.04 / 144.91 | 4.779 / 5.128 | 84.53 / 94.21 | 2991 / 3334 | −90.66° |
+| Mute | 0.015 / 0.042 | — | 0.96 / 1.95 | — | — |
+
+Both signs and amplitudes clear the tone checks. All six channel
+records fail the clock test. The circuit uses the alternate TX path
+in one-way replay, with LOCK low. It does not demonstrate recovered
+clock operation or a memory read. Keep R5 open. In each of the three
+runs, each of eight switch banks missed the 0.50 V lower-terminal
+turn-off limit in 480 of 480 sampled periods. The worst cycle minimum
+was 0.644 V. This check leaves LO-05 and XT-08 open.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B r5_check.py long16
+# To rerun one stimulus, choose plus, minus or mute.
+stim=plus
+d=$(mktemp -d)/r5-long16-$stim
+python3 -B r5.py "$d" "$stim" long16
+bash run.sh "$d"
+for name in analog tran; do
+    gzip -dc "evidence/r5-long16-$stim/$name.txt.gz" | cmp "$d/$name.txt" -
+done
+```

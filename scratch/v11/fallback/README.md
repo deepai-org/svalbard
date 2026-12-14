@@ -39,7 +39,7 @@ script rebuilds test inputs, reruns SPI and reset tests, checks archived
 measurements, compares the wired ring traces and runs the supplement
 negative controls. It does not run new SPICE transients. A successful
 exit means the observed results reproduce, including failed gates.
-The R5 checks currently exercise decoder controls only.
+The R5 check replays both signed sidebands and mute with decoder controls.
 
 ## Signed layout readback
 

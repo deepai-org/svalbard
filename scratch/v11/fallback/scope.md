@@ -20,6 +20,6 @@ during early bias startup, a different initial state from the wired latch.
 | Both | TIM-04 | Regulated startup, sustained divided frequency and legal restart remain unqualified. |
 | Both | PWR-12 and PWR-13 | Retain the 0.3 V/µs slew limit and external reset through power-up. The common pad and RTL tests omit brownout and full die POR behavior. |
 | Both | INT-04 | Commit CLK_OBS off between different sources. Start with divider code 2 on sources 8 and 14. Confirm frequency before enabling payload. |
-| Wired | WRX-23, TIM-13 and WRX-01 | Clock acquisition, phase spread and receiver first light remain open. WTX-08 retains its v9 disposition. |
+| Wired | WRX-23, TIM-13 and WRX-01 | Clock acquisition, phase spread and receiver first light remain open. The 10,000-bit n5 diagnostic missed 4,290 bits. The nominal TX eye still fails WTX-08. |
 | RF | CNV-09 and R3 | The direct ADC switch selects the mixer. The proposed DAC loopback is absent. Separate observation and injection give no loopback ENOB. |
-| RF | R5 and LO-05 | Connected signed captures with a verified clock and leakage qualification remain open. |
+| RF | R5 and LO-05 | Both signed channels exceeded mute with Q−I +88.02° and −90.66°. The alternate clock averaged 37.24 MHz with LOCK low. All eight switch banks missed turn-off. R5 and XT-08 remain open. |

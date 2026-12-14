@@ -321,6 +321,15 @@ the external stimulus before disabling injection. Treat these as
 separate checks. They cannot measure internal DAC-to-ADC ENOB.
 See the [switch and SPI tests](../../../scratch/v11/rf/README.md).
 
+**R5 connected diagnostic.** Confirm lock and sustained 40 MHz sampling before
+enabling payload. With buffered mode 3 and 2400 MHz LO, record signed I and Q
+for mute and for 2405 and 2395 MHz. Compare the 5 MHz peaks with mute on
+each channel. Check Q relative to I at +90° and −90° respectively, each
+within 10°. The [v11 replay](../../../scratch/v11/rf/README.md#connected-buffered-lo-measurement)
+showed the expected reversal, but the clocks were irregular and all eight
+switch banks missed turn-off. Stop on a clock fault. Keep LO drive and
+leakage qualification separate.
+
 ### pt_wired
 
 | # | Measure | Expected (basis) | Pass |

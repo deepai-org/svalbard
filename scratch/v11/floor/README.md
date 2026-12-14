@@ -135,3 +135,21 @@ bash ../peer/run_wired.sh "$d"
 # In a copy with the xr10-tt archive moved aside
 python3 -B xr.py archive xr10-tt "$d"
 ```
+
+## Switched RF trials
+
+`switched.py` takes the same arguments as ring_trial.py. For flD and
+flE it connects the added devices inside the ring to the extracted
+X225 drain (ATB_VCTRL.t3) and reset gate (XHF.ENB.t10). The former
+uses a 300 kΩ resistor and shunt, the latter a 1 µm / 14 µm PMOS.
+These probes exercise reset loading, with ideal local wiring and
+unchanged rail playback. Both use a 6 ps edge on the disconnected
+timestep stimulus. Use `bash run_rf.sh "$d"` and trial_score.py as
+above. Each simulation has a 1 GiB RAM and 768 MiB single-file limit.
+
+For PH0 and CK_IN we report every period exceeding 5 ns as a count
+and separately identify isolated periods longer than twice each of
+their immediate neighbours. The latter test misses consecutive long
+periods and endpoints. Keep first-rise delay, longest gap including
+the final tail, total observation after first rise, division and
+frequency alongside these counts.

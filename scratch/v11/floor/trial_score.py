@@ -2,10 +2,21 @@
 from pathlib import Path
 import gzip, hashlib, json, sys, tempfile
 import numpy as np
-from ring_trial import build, here, sha
+from ring_trial import here, sha
+from switched import build
 from gaps import summarize
 from clock_check import analyze, clocks
 if not __debug__:raise RuntimeError('requires assertions')
+
+def pauses(edges,end):
+    intervals=np.diff(edges)
+    # Classify only complete periods with both neighbours. Endpoint
+    # silence and runs of slow cycles retain independent measurements.
+    isolated=np.flatnonzero(intervals[1:-1]>2*np.maximum(intervals[:-2],intervals[2:]))+1
+    return dict(over5ns=int(sum(intervals>5)),
+                abrupt_after_ns=edges[isolated].tolist(),
+                abrupt_periods_ns=intervals[isolated].tolist(),
+                tail_ns=float(end-edges[-1]) if len(edges) else None)
 
 def score(a,m):
     assert np.isfinite(a).all()
@@ -36,6 +47,7 @@ def score(a,m):
                      MHz_last100=float(1000/np.mean(np.diff(late))) if len(late)>1 else None,
                      max_gap_including_tail_ns=float(max(intervals)) if len(edges) else None,
                      observed_after_first_ns=float(t[-1]-edges[0]) if len(edges) else 0.)
+        if target==640:r[name].update(pauses(edges,t[-1]))
     for name in ('clockmux.HF','pll_cdr.FBCK'):
         edges=np.array(r[name]['rises_ns'])
         r[name]['ph0_counts_last100']=np.diff(np.searchsorted(r['pll_cdr.PH0']['rises_ns'],edges[edges>=m['stop_ns']-100])).tolist()

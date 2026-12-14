@@ -230,3 +230,27 @@ periods. There are no other periods above 5 ns. The records cover less
 than 300 ns after startup. The reference is near 37.5 MHz in both cases
 and LOCK stays below 25 mV after 22 ns. Neither frequency passes.
 Minimum gate voltage was −0.623 V at TT and −0.546 V at SS.
+
+## Actual routed enable after a supply ramp
+
+The FF v9 reference uses the maximum routed EN network from v10.
+After a 12 µs linear supply ramp, the 3.3 V request starts at 10 ns
+on a time axis referenced to the ramp end. The PLL pin crosses 1.65 V
+at 25.284 ns. HOLD stays high and PH0 and CKP0 have no rising edges
+through 60 ns. Maximum observed step after 5 ns is 3.921 ps or less.
+This short observation uses PFD off, externally precharged VCTRL and
+static inputs. It cannot establish a persistent stall. The v11 vf-cold
+test changes the ring, removes precharge, enables PFD and extends
+observation through 600 ns. The different configurations preclude
+attributing a startup difference solely to the layout.
+
+Verify archived results with `python3 -B startup.py cold`. To generate
+the v11 case in a new run directory use
+
+```sh
+d=/dev/shm/v11b-r5/vf-cold
+python3 -B startup.py build vf-cold "$d"
+bash ../floor/run_rf.sh "$d"
+python3 -B startup.py archive vf-cold "$d"
+python3 -B startup.py vf-cold
+```

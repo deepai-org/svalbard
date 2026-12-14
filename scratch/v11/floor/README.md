@@ -164,3 +164,16 @@ and prescribed rails are inherited from the board-rate sparse deck.
 The new transistor probes include both floor nodes and the reset gate
 on the PMOS. This first-enable run leaves restart and regulator load
 feedback untested.
+
+## RF warm restart stress
+
+Run `python3 -B restart.py "$d" tt`, `bash run_restart.sh "$d"` and
+`python3 -B trial_score.py --archive "$d"`. The v11 extracted TT ring
+sees 500 ns active, 100 ns disabled and 640 ns active again. The test
+maintains reference phase, keeps the downstream converter clock
+unselected and applies the same command ordering as the separate
+SPI test. It retains the measured rail transitions at each command
+and interpolates across the shortened plateaus. Treat this as a
+stress case. It cannot establish full 1 MHz board timing with
+100.5 µs between commits. Run on a filesystem with space for
+1.5 GiB of simulation output. The memory cap is 2 GiB.

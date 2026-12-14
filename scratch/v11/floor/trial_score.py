@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip, hashlib, json, sys, tempfile
 import numpy as np
 from ring_trial import here, sha
-from final_ring import build
+from restart import build
 from gaps import summarize
 from clock_check import analyze, clocks
 if not __debug__:raise RuntimeError('requires assertions')
@@ -21,7 +21,7 @@ def pauses(edges,end):
 def score(a,m):
     assert np.isfinite(a).all()
     t=a[:,0]*1e9-m['enable_ns']
-    assert t[0]<-100 and abs(t[-1]-m['stop_ns'])<.0001 and np.all(np.diff(t)>0)
+    assert t[0]<(-60 if m['variant']=='restart' else -100) and abs(t[-1]-m['stop_ns'])<.0001 and np.all(np.diff(t)>0)
     x=dict(zip(m['columns'],a[:,1:].T,strict=True))
     # Include an interpolated end point when there is no breakpoint at 320 ns.
     def cut(v):return np.r_[v[t<320],np.interp(320,t,v)]
@@ -53,6 +53,28 @@ def score(a,m):
         r[name]['ph0_counts_last100']=np.diff(np.searchsorted(r['pll_cdr.PH0']['rises_ns'],edges[edges>=m['stop_ns']-100])).tolist()
     return r
 
+def measure(a,m):
+    if m['variant']!='restart':return score(a,m)
+    t=a[:,0]*1e9-m['enable_ns']
+    assert m['accelerated'] and m['off_after_ns']==500 and m['restart_after_ns']==600
+    assert np.isfinite(a).all() and np.all(np.diff(t)>0)
+    control=a[:,1+m['columns'].index('ens')]
+    assert np.max(control[(t>501)&(t<599)])<.05 and np.min(control[(t>1)&(t<499)])>3.25
+    assert np.min(control[t>601])>3.25
+    result={}
+    for k,start,end in [('first',0,500),('second',600,1240)]:
+        local=dict(m,enable_ns=m['enable_ns']+start,stop_ns=end-start)
+        part=a[(t>start-70)&(t<end-.00001)]
+        boundary=np.array([np.interp(end,t,v) for v in a.T])
+        result[k]=score(np.vstack((part,boundary)),local)
+    result['off_ranges']={}
+    for k in ('pll_cdr.EN','pll_cdr.HOLD','pll_cdr.PH0','registered_hold','reset','floor_gate','pll_cdr.ATB_VCTRL'):
+        v=a[(t>=560)&(t<=599),1+m['columns'].index(k)]
+        result['off_ranges'][k]=[float(min(v)),float(max(v))]
+    result['max_step_off_ps']=float(max(np.diff(t[(t>=499)&(t<=621)]))*1000)
+    assert abs(t[-1]-1240)<.0001
+    return result
+
 def check(d,archive=False):
     m=json.loads((d/'inputs.json').read_text())
     with tempfile.TemporaryDirectory() as td:
@@ -72,7 +94,7 @@ def check(d,archive=False):
                     for row in h:
                         digest.update(row)
                         yield row
-        r=score(np.loadtxt(rows()),m)
+        r=measure(np.loadtxt(rows()),m)
         r['trace_sha256']=digest.hexdigest()
         if archive:
             target=here/('rf-{variant}-{corner}-{stop_ns}'.format(**m))
@@ -85,6 +107,9 @@ def check(d,archive=False):
                     i+=1
             (target/'result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
         else:assert r==json.loads((d/'result.json').read_text())
+        if m['variant']=='restart':
+            print(d.name,r['off_ranges'],r['first']['full'],r['second']['full'])
+            return
         print(d.name,r['steps_above_4p1ps'],r['initial']['screen_failures'])
         for k in clocks:print(k,{n:v for n,v in r[k].items() if n!='rises_ns'})
 if __name__=='__main__':check(Path(sys.argv[-1]),sys.argv[1]=='--archive')

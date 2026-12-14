@@ -134,3 +134,14 @@ sample using either tied endpoint or interpolating next to it. The
 largest positive step was 4.010 ps. The archive keeps events, timing
 audit and original trace digest. Use `python3 -B wired_match.py --case=v9-long`
 to verify the deck, event digest, prefix and reported scores.
+
+### Matched v6 result
+
+The v6 C-only ring at 1.1427 V gave 338 direct mismatches and 342
+recurrence violations in 2,092 bits. Both sampling methods chose rotation
+40 and gave identical counts. Final error was +1,370.69 ppm with
+0.9932 UI phase span and HOLD ≥3.249 V. The trace contained 591,859 rows
+with no timestamp ties. Replay with `python3 -B wired_match.py --case=v6`.
+
+Both ring versions fail under this stimulus. Restoring the earlier
+ring and precharge alone does not restore error-free reception.

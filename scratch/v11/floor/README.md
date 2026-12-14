@@ -67,8 +67,8 @@ At the low RF rails it draws 160–174 µA. Check disabled current,
 reset release, acquisition and sustained tracking before selecting a
 layout. These DC runs omit transient loads and regulator feedback.
 
-Run `python3 -B load.py` to verify all nine archived sweeps. To regenerate
-them in a disposable copy, move all nine dc* archive directories aside
+Run `python3 -B load.py` to verify all twelve archived sweeps. To regenerate
+them in a disposable copy, move all twelve dc* archive directories aside
 and run `python3 -B load.py /path/to/empty-directory`.
 
 ## RF transient screening
@@ -93,3 +93,27 @@ include both HOLD probes, sampling gaps, PH0 and prescaler latency,
 longest gap through the final sample, last 100 ns frequency and PH0
 counts between feedback edges. A delayed burst can still fail sustained
 operation, division or frequency. A single start cannot prove restart.
+
+## Candidate C and reset release
+
+With 2 µm / 2 µm diodes, a 300 kΩ bias and an 8 µm / 1 µm follower,
+the unswitched follower draws 234–256 µA at reset on 2.95 V, leaving
+VCTRL at 0.426–0.539 V. On the minimum RF rails it draws 217–235 µA.
+
+A separate calculation adds a 1 µm / 0.28 µm NMOS from the gate to
+ground driven by ENB. It holds the gate below 20 mV during reset, with
+8.8–9.8 µA through the bias resistor. The transient clamps the follower
+source to 0.8 V and measures from the midpoint of a 300 ps ENB fall.
+The extra 1 fF and 25 fF loads are sensitivity cases. Actual delay also
+depends on routed capacitance, the changing source voltage and ENB slew.
+
+| Rail | Added capacitance | First 1 µA (ns) | First 90% of final current (ns) |
+|---|---:|---:|---:|
+| 2.95 V | 1 fF | 5.25–6.65 | 10.80–15.03 |
+| 2.95 V | 25 fF | 11.03–13.60 | 21.07–28.22 |
+| Low RF | 1 fF | 6.07–7.42 | 11.66–16.38 |
+| Low RF | 25 fF | 12.78–15.15 | 23.11–30.87 |
+
+Verify with `python3 -B delay.py`. Regenerate using a fresh scratch
+directory argument with the delay-* archives moved aside and the
+dc300-* archives in place. These tests do not qualify a restart.

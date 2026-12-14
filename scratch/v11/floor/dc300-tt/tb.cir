@@ -1,0 +1,59 @@
+* floor I/V and two-reset-FET DC control
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.temp 27
+Vset vc 0 0
+Vs_low rail_low 0 2.660664095815
+Rtop_low rail_low gate_low 300k
+Xdiode1_low gate_low gate_low mid_low 0 nfet_03v3 w=2u l=2u
+Xdiode2_low mid_low mid_low 0 0 nfet_03v3 w=2u l=2u
+Vm_low rail_low drain_low 0
+Xdrive_low drain_low gate_low vc 0 nfet_03v3 w=8u l=1u
+Vr_low rail_low test_low 0
+Xresetload_low test_low gate_low control_low 0 nfet_03v3 w=8u l=1u
+X225_low control_low rail_low 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X54_low cap_low rail_low 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X133_low control_low cap_low 0 ppolyf_u_1k r_width=1u r_length=20u
+Vs_high rail_high 0 2.8355386486791
+Rtop_high rail_high gate_high 300k
+Xdiode1_high gate_high gate_high mid_high 0 nfet_03v3 w=2u l=2u
+Xdiode2_high mid_high mid_high 0 0 nfet_03v3 w=2u l=2u
+Vm_high rail_high drain_high 0
+Xdrive_high drain_high gate_high vc 0 nfet_03v3 w=8u l=1u
+Vr_high rail_high test_high 0
+Xresetload_high test_high gate_high control_high 0 nfet_03v3 w=8u l=1u
+X225_high control_high rail_high 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X54_high cap_high rail_high 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X133_high control_high cap_high 0 ppolyf_u_1k r_width=1u r_length=20u
+Vs_wired rail_wired 0 2.95
+Rtop_wired rail_wired gate_wired 300k
+Xdiode1_wired gate_wired gate_wired mid_wired 0 nfet_03v3 w=2u l=2u
+Xdiode2_wired mid_wired mid_wired 0 0 nfet_03v3 w=2u l=2u
+Vm_wired rail_wired drain_wired 0
+Xdrive_wired drain_wired gate_wired vc 0 nfet_03v3 w=8u l=1u
+Vr_wired rail_wired test_wired 0
+Xresetload_wired test_wired gate_wired control_wired 0 nfet_03v3 w=8u l=1u
+X225_wired control_wired rail_wired 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X54_wired cap_wired rail_wired 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X133_wired control_wired cap_wired 0 ppolyf_u_1k r_width=1u r_length=20u
+Vs_pre rail_pre 0 3.3
+Rtop_pre rail_pre gate_pre 300k
+Xdiode1_pre gate_pre gate_pre mid_pre 0 nfet_03v3 w=2u l=2u
+Xdiode2_pre mid_pre mid_pre 0 0 nfet_03v3 w=2u l=2u
+Vm_pre rail_pre drain_pre 0
+Xdrive_pre drain_pre gate_pre vc 0 nfet_03v3 w=8u l=1u
+Vr_pre rail_pre test_pre 0
+Xresetload_pre test_pre gate_pre control_pre 0 nfet_03v3 w=8u l=1u
+X225_pre control_pre rail_pre 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X54_pre cap_pre rail_pre 0 0 nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X133_pre control_pre cap_pre 0 ppolyf_u_1k r_width=1u r_length=20u
+.control
+set numdgt=13
+set wr_singlescale
+dc Vset 0 1.4 0.005
+wrdata tran.txt v(gate_low) i(Vm_low) v(control_low) i(Vr_low) v(gate_high) i(Vm_high) v(control_high) i(Vr_high) v(gate_wired) i(Vm_wired) v(control_wired) i(Vr_wired) v(gate_pre) i(Vm_pre) v(control_pre) i(Vr_pre)
+quit
+.endc
+.end

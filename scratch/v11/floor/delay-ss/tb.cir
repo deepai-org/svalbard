@@ -1,0 +1,51 @@
+* Reset switch on VFG. Fixed 0.8 V at follower source.
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_ss
+.temp 32
+Vctrl vc 0 0.8
+Vslow1 rlow1 0 2.7729007082499
+Venlow1 enlow1 0 PWL(0 2.7729007082499 10n 2.7729007082499 10.3n 0)
+Rfblow1 rlow1 glow1 300k
+Xd1low1 glow1 glow1 mlow1 0 nfet_03v3 w=2u l=2u
+Xd2low1 mlow1 mlow1 0 0 nfet_03v3 w=2u l=2u
+Xdislow1 glow1 enlow1 0 0 nfet_03v3 w=1u l=0.28u
+Cplow1 glow1 0 1f
+Vdlow1 rlow1 dlow1 0
+Xfollow1 dlow1 glow1 vc 0 nfet_03v3 w=8u l=1u
+Vslow25 rlow25 0 2.7729007082499
+Venlow25 enlow25 0 PWL(0 2.7729007082499 10n 2.7729007082499 10.3n 0)
+Rfblow25 rlow25 glow25 300k
+Xd1low25 glow25 glow25 mlow25 0 nfet_03v3 w=2u l=2u
+Xd2low25 mlow25 mlow25 0 0 nfet_03v3 w=2u l=2u
+Xdislow25 glow25 enlow25 0 0 nfet_03v3 w=1u l=0.28u
+Cplow25 glow25 0 25f
+Vdlow25 rlow25 dlow25 0
+Xfollow25 dlow25 glow25 vc 0 nfet_03v3 w=8u l=1u
+Vswired1 rwired1 0 2.95
+Venwired1 enwired1 0 PWL(0 2.95 10n 2.95 10.3n 0)
+Rfbwired1 rwired1 gwired1 300k
+Xd1wired1 gwired1 gwired1 mwired1 0 nfet_03v3 w=2u l=2u
+Xd2wired1 mwired1 mwired1 0 0 nfet_03v3 w=2u l=2u
+Xdiswired1 gwired1 enwired1 0 0 nfet_03v3 w=1u l=0.28u
+Cpwired1 gwired1 0 1f
+Vdwired1 rwired1 dwired1 0
+Xfolwired1 dwired1 gwired1 vc 0 nfet_03v3 w=8u l=1u
+Vswired25 rwired25 0 2.95
+Venwired25 enwired25 0 PWL(0 2.95 10n 2.95 10.3n 0)
+Rfbwired25 rwired25 gwired25 300k
+Xd1wired25 gwired25 gwired25 mwired25 0 nfet_03v3 w=2u l=2u
+Xd2wired25 mwired25 mwired25 0 0 nfet_03v3 w=2u l=2u
+Xdiswired25 gwired25 enwired25 0 0 nfet_03v3 w=1u l=0.28u
+Cpwired25 gwired25 0 25f
+Vdwired25 rwired25 dwired25 0
+Xfolwired25 dwired25 gwired25 vc 0 nfet_03v3 w=8u l=1u
+.control
+set numdgt=13
+set wr_singlescale
+tran 25p 110n 0 25p
+wrdata tran.txt v(glow1) i(Vdlow1) v(glow25) i(Vdlow25) v(gwired1) i(Vdwired1) v(gwired25) i(Vdwired25)
+quit
+.endc
+.end

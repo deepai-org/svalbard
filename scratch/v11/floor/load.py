@@ -1,4 +1,4 @@
-"""DC load screen for the provisional v11 NMOS follower (A and B)."""
+"""DC load screen for the provisional v11 NMOS follower (A, B and C)."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,gzip,tempfile,io
 import numpy as np
@@ -34,11 +34,12 @@ def build(d,corner,top):
               f'Vr{suffix} {R} {T} 0',f'Xresetload{suffix} {T} {G} {C} 0 nfet_03v3 w=2u l=1u',
               copydev(225,[C,R,'0','0']),copydev(54,[A,R,'0','0']),copydev(133,[C,A,'0'])])
         else:
+            length,width=(2,8) if top==300 else (1,4)
             txt.extend([f'Vs{suffix} {R} 0 {v}',f'Rtop{suffix} {R} {G} {top}k',
-              f'Xdiode1{suffix} {G} {G} {mid} 0 nfet_03v3 w=2u l=1u',
-              f'Xdiode2{suffix} {mid} {mid} 0 0 nfet_03v3 w=2u l=1u',
-              f'Vm{suffix} {R} {D} 0',f'Xdrive{suffix} {D} {G} vc 0 nfet_03v3 w=4u l=1u',
-              f'Vr{suffix} {R} {T} 0',f'Xresetload{suffix} {T} {G} {C} 0 nfet_03v3 w=4u l=1u',
+              f'Xdiode1{suffix} {G} {G} {mid} 0 nfet_03v3 w=2u l={length}u',
+              f'Xdiode2{suffix} {mid} {mid} 0 0 nfet_03v3 w=2u l={length}u',
+              f'Vm{suffix} {R} {D} 0',f'Xdrive{suffix} {D} {G} vc 0 nfet_03v3 w={width}u l=1u',
+              f'Vr{suffix} {R} {T} 0',f'Xresetload{suffix} {T} {G} {C} 0 nfet_03v3 w={width}u l=1u',
               copydev(225,[C,R,'0','0']),copydev(54,[A,R,'0','0']),copydev(133,[C,A,'0'])])
         names.extend([f'v({G})',f'i(Vm{suffix})',f'v({C})',f'i(Vr{suffix})'])
     txt.extend(['.control','set numdgt=13','set wr_singlescale','dc Vset 0 1.4 0.005','wrdata tran.txt '+' '.join(names),'quit','.endc','.end'])
@@ -80,7 +81,7 @@ def assess(d,save=False):
         (target/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     else:assert result==json.loads((d/'result.json').read_text())
 if __name__=='__main__':
-    for top in (None,200,150):
+    for top in ((None,200,150,300) if len(sys.argv)<3 else [int(sys.argv[2])]):
         for c in ('tt','ss','ff'):
             if len(sys.argv)==1:assess(here/f'dc{top or ""}-{c}')
             else:

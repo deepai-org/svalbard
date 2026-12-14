@@ -33,6 +33,14 @@ def macro(l):
         assert child.name.startswith(ROOT+'__'),child.name
         assert all(i.parent_cell_index() in tree for i in child.each_parent_inst())
     return c
+def owners(l):
+    result={}
+    for inst in l.top_cell().each_inst():
+        cell=inst.cell
+        for k in [cell.cell_index(),*cell.called_cells()]:
+            result.setdefault(l.cell(k).name,set()).add(cell.name)
+    return {k:sorted(v) for k,v in result.items()}
+
 def clear(c):
     c.prune_subcells(-1)
     c.clear()
@@ -43,6 +51,9 @@ def run(old,pub,new,out,identity=False):
     a=load(old,TOP)
     b=load(pub,ROOT)
     n=load(new,ROOT)
+    owner=out.with_name('cell_owner.json')
+    assert not owner.exists() and not owner.is_symlink()
+    assert owners(a)==json.loads(old.with_name('cell_owner.json').read_text())
     c=macro(a)
     assert same(c,macro(b))
     assert macro(n).bbox()==c.bbox()
@@ -58,10 +69,12 @@ def run(old,pub,new,out,identity=False):
     clear(c)
     v=load(out,TOP)
     assert same(macro(v),macro(n))
+    new_owners=owners(v)
     clear(macro(v))
     original=load(old,TOP)
     clear(macro(original))
     assert same(original.top_cell(),v.top_cell())
+    owner.write_text(json.dumps(new_owners,sort_keys=True))
     print(json.dumps(dict(identity=identity,source=digest(old),published=digest(pub),
                           candidate=digest(new),staged=digest(out)),indent=2))
 if __name__=='__main__':

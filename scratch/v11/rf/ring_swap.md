@@ -19,3 +19,21 @@ back, compares the new macro and verifies every remaining cell including
 the TX ring and top routing. Empty layer definitions are aligned for
 comparison. A staged stream still needs the updated source, manifest,
 extraction, fill, electrical checks and full chip sign-off.
+
+## Stage the route inputs
+
+Run `python3 -B stage.py stage "$old" "$d"` with the original RF run and
+a new directory. This checks the signed route evidence and the separate
+list of assembly inputs. It copies route provenance and placement data,
+leaving old sign-off results, both streams, cell ownership and the RF
+metal probes out. Use the original chip directory as /chip and the new
+chip directory as /stage. The replacement tool verifies and rebuilds
+cell_owner.json using the same ownership rule as kl_stream.py.
+
+After fill, run the pinned obs/metal.py with the new run mounted as /run
+and its obs directory as /out, both read-only. Pass chip/pt_chip_top.gds
+and fill/analog_filled.gds separately and capture stdout as obs/unfilled.json
+and obs/filled.json respectively. Run `python3 -B stage.py propose "$d"`
+to generate route/eco.sha256. Review the physical change, all six marker
+boxes on both streams and the manifest delta before adding the v11
+reference to the sign-off tree.

@@ -1,0 +1,2218 @@
+{
+ "neg_top": {
+  "net": "c_aosc_en",
+  "inst": "aosc",
+  "pin": "EN",
+  "cut_box_um": [
+   2412.78,
+   2929.21,
+   2419.22,
+   2960.68
+  ],
+  "caught": true,
+  "reported_as": [
+   "FLOAT_INPUT/UNDRIVEN",
+   "PIN_OPEN",
+   "SINGLE"
+  ]
+ },
+ "blocks": {
+  "cells": 71,
+  "mos": 900930,
+  "errors": [],
+  "FLOAT": {},
+  "KLAYOUT_ONLY": {
+   "por": [
+    {
+     "net": "\\$163",
+     "gates": 12,
+     "models": [
+      "nfet_03v3"
+     ]
+    }
+   ]
+  },
+  "skipped": []
+ },
+ "top": {
+  "gds_subcircuits": 2090,
+  "gds_top_instances": 2096,
+  "manifest_instances": 295,
+  "ref_instances": 295,
+  "bound": 294,
+  "flow_antenna_diodes": 712,
+  "UNBOUND": [
+   "pad_tlp"
+  ],
+  "UNKNOWN": [],
+  "PIN_OPEN": [],
+  "SPLIT": [],
+  "SINGLE": [],
+  "SINGLE_NC": [
+   {
+    "net": "NC_por_por_unbuf",
+    "inst": "por",
+    "pin": "por_unbuf",
+    "cell": "por",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_por_por",
+    "inst": "por",
+    "pin": "por",
+    "cell": "por",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_aosc_ATB_X",
+    "inst": "aosc",
+    "pin": "ATB_X",
+    "cell": "pt_aosc",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_isw_pll_ISO",
+    "inst": "isw_pll",
+    "pin": "ISO",
+    "cell": "isw_debug",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_rx_ref_in_ATB_DET",
+    "inst": "rx_ref_in",
+    "pin": "ATB_DET",
+    "cell": "pt_diff_clk_rx",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_pll_vreg2_ATB_G",
+    "inst": "pll_vreg2",
+    "pin": "ATB_G",
+    "cell": "pt_pll_vreg2",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_rx_aux_clk_ATB_DET",
+    "inst": "rx_aux_clk",
+    "pin": "ATB_DET",
+    "cell": "pt_diff_clk_rx",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_vco_replica_ATB_VTAIL",
+    "inst": "vco_replica",
+    "pin": "ATB_VTAIL",
+    "cell": "pt_vco_replica",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[0]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[1]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[2]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[3]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[4]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[5]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[6]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[6]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[7]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[7]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[8]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[8]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[9]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[9]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[10]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[10]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[11]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[11]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[12]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[12]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[13]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[13]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[14]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[14]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[15]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[15]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[16]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[16]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[17]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[17]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[18]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[18]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[19]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[19]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[20]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[20]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[21]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[21]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[22]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[22]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_sample[23]",
+    "inst": "digital",
+    "pin": "rf_tx_sample[23]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rf_tx_clk_out",
+    "inst": "digital",
+    "pin": "rf_tx_clk_out",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_en[1]",
+    "inst": "digital",
+    "pin": "island_en[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_en[3]",
+    "inst": "digital",
+    "pin": "island_en[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_en[4]",
+    "inst": "digital",
+    "pin": "island_en[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_on[1]",
+    "inst": "digital",
+    "pin": "island_on[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_on[3]",
+    "inst": "digital",
+    "pin": "island_on[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_on[4]",
+    "inst": "digital",
+    "pin": "island_on[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_off[1]",
+    "inst": "digital",
+    "pin": "island_off[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_off[3]",
+    "inst": "digital",
+    "pin": "island_off[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_island_off[4]",
+    "inst": "digital",
+    "pin": "island_off[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[1]",
+    "inst": "digital",
+    "pin": "atb0_sw[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[2]",
+    "inst": "digital",
+    "pin": "atb0_sw[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[3]",
+    "inst": "digital",
+    "pin": "atb0_sw[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[4]",
+    "inst": "digital",
+    "pin": "atb0_sw[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[5]",
+    "inst": "digital",
+    "pin": "atb0_sw[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[6]",
+    "inst": "digital",
+    "pin": "atb0_sw[6]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[7]",
+    "inst": "digital",
+    "pin": "atb0_sw[7]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[8]",
+    "inst": "digital",
+    "pin": "atb0_sw[8]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[9]",
+    "inst": "digital",
+    "pin": "atb0_sw[9]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[10]",
+    "inst": "digital",
+    "pin": "atb0_sw[10]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[11]",
+    "inst": "digital",
+    "pin": "atb0_sw[11]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[12]",
+    "inst": "digital",
+    "pin": "atb0_sw[12]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[13]",
+    "inst": "digital",
+    "pin": "atb0_sw[13]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[14]",
+    "inst": "digital",
+    "pin": "atb0_sw[14]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[15]",
+    "inst": "digital",
+    "pin": "atb0_sw[15]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[16]",
+    "inst": "digital",
+    "pin": "atb0_sw[16]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[17]",
+    "inst": "digital",
+    "pin": "atb0_sw[17]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[18]",
+    "inst": "digital",
+    "pin": "atb0_sw[18]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[19]",
+    "inst": "digital",
+    "pin": "atb0_sw[19]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[20]",
+    "inst": "digital",
+    "pin": "atb0_sw[20]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[22]",
+    "inst": "digital",
+    "pin": "atb0_sw[22]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[23]",
+    "inst": "digital",
+    "pin": "atb0_sw[23]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[24]",
+    "inst": "digital",
+    "pin": "atb0_sw[24]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[25]",
+    "inst": "digital",
+    "pin": "atb0_sw[25]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[26]",
+    "inst": "digital",
+    "pin": "atb0_sw[26]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[27]",
+    "inst": "digital",
+    "pin": "atb0_sw[27]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[29]",
+    "inst": "digital",
+    "pin": "atb0_sw[29]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[30]",
+    "inst": "digital",
+    "pin": "atb0_sw[30]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[31]",
+    "inst": "digital",
+    "pin": "atb0_sw[31]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[32]",
+    "inst": "digital",
+    "pin": "atb0_sw[32]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[33]",
+    "inst": "digital",
+    "pin": "atb0_sw[33]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[34]",
+    "inst": "digital",
+    "pin": "atb0_sw[34]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[35]",
+    "inst": "digital",
+    "pin": "atb0_sw[35]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[36]",
+    "inst": "digital",
+    "pin": "atb0_sw[36]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[37]",
+    "inst": "digital",
+    "pin": "atb0_sw[37]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[38]",
+    "inst": "digital",
+    "pin": "atb0_sw[38]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[39]",
+    "inst": "digital",
+    "pin": "atb0_sw[39]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[40]",
+    "inst": "digital",
+    "pin": "atb0_sw[40]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[41]",
+    "inst": "digital",
+    "pin": "atb0_sw[41]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[56]",
+    "inst": "digital",
+    "pin": "atb0_sw[56]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[58]",
+    "inst": "digital",
+    "pin": "atb0_sw[58]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb0_sw[59]",
+    "inst": "digital",
+    "pin": "atb0_sw[59]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[7]",
+    "inst": "digital",
+    "pin": "atb1_sw[7]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[13]",
+    "inst": "digital",
+    "pin": "atb1_sw[13]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[14]",
+    "inst": "digital",
+    "pin": "atb1_sw[14]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[15]",
+    "inst": "digital",
+    "pin": "atb1_sw[15]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[16]",
+    "inst": "digital",
+    "pin": "atb1_sw[16]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[17]",
+    "inst": "digital",
+    "pin": "atb1_sw[17]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[18]",
+    "inst": "digital",
+    "pin": "atb1_sw[18]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[19]",
+    "inst": "digital",
+    "pin": "atb1_sw[19]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[20]",
+    "inst": "digital",
+    "pin": "atb1_sw[20]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[32]",
+    "inst": "digital",
+    "pin": "atb1_sw[32]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[34]",
+    "inst": "digital",
+    "pin": "atb1_sw[34]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[35]",
+    "inst": "digital",
+    "pin": "atb1_sw[35]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[37]",
+    "inst": "digital",
+    "pin": "atb1_sw[37]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_atb1_sw[38]",
+    "inst": "digital",
+    "pin": "atb1_sw[38]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_rx_en_wclk",
+    "inst": "digital",
+    "pin": "rx_en_wclk",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bias_dist_en_rf",
+    "inst": "digital",
+    "pin": "c_bias_dist_en_rf",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bias_dist_en_conv",
+    "inst": "digital",
+    "pin": "c_bias_dist_en_conv",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_en",
+    "inst": "digital",
+    "pin": "c_lna_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_gain_lo",
+    "inst": "digital",
+    "pin": "c_lna_gain_lo",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_byp",
+    "inst": "digital",
+    "pin": "c_lna_byp",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_ct[0]",
+    "inst": "digital",
+    "pin": "c_lna_ct[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_ct[1]",
+    "inst": "digital",
+    "pin": "c_lna_ct[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_ct[2]",
+    "inst": "digital",
+    "pin": "c_lna_ct[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_ct[3]",
+    "inst": "digital",
+    "pin": "c_lna_ct[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_se",
+    "inst": "digital",
+    "pin": "c_lna_se",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_rt",
+    "inst": "digital",
+    "pin": "c_lna_rt",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_att[0]",
+    "inst": "digital",
+    "pin": "c_lna_att[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_att[1]",
+    "inst": "digital",
+    "pin": "c_lna_att[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_att[2]",
+    "inst": "digital",
+    "pin": "c_lna_att[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_att[3]",
+    "inst": "digital",
+    "pin": "c_lna_att[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_att[4]",
+    "inst": "digital",
+    "pin": "c_lna_att[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lna_lobias",
+    "inst": "digital",
+    "pin": "c_lna_lobias",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_en",
+    "inst": "digital",
+    "pin": "c_rxmix_i_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_en",
+    "inst": "digital",
+    "pin": "c_rxmix_q_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_ofs[0]",
+    "inst": "digital",
+    "pin": "c_rxmix_i_ofs[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_ofs[1]",
+    "inst": "digital",
+    "pin": "c_rxmix_i_ofs[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_ofs[2]",
+    "inst": "digital",
+    "pin": "c_rxmix_i_ofs[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_ofs[3]",
+    "inst": "digital",
+    "pin": "c_rxmix_i_ofs[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_ofs[4]",
+    "inst": "digital",
+    "pin": "c_rxmix_i_ofs[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_i_ofs[5]",
+    "inst": "digital",
+    "pin": "c_rxmix_i_ofs[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_ofs[0]",
+    "inst": "digital",
+    "pin": "c_rxmix_q_ofs[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_ofs[1]",
+    "inst": "digital",
+    "pin": "c_rxmix_q_ofs[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_ofs[2]",
+    "inst": "digital",
+    "pin": "c_rxmix_q_ofs[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_ofs[3]",
+    "inst": "digital",
+    "pin": "c_rxmix_q_ofs[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_ofs[4]",
+    "inst": "digital",
+    "pin": "c_rxmix_q_ofs[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_q_ofs[5]",
+    "inst": "digital",
+    "pin": "c_rxmix_q_ofs[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rxmix_hib",
+    "inst": "digital",
+    "pin": "c_rxmix_hib",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_en",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_en",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_dir_tx",
+    "inst": "digital",
+    "pin": "c_bbfilter_dir_tx",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_inj",
+    "inst": "digital",
+    "pin": "c_bbfilter_inj",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_obs_sel[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_obs_sel[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_obs_sel[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_obs_sel[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_rx_direct",
+    "inst": "digital",
+    "pin": "c_bbfilter_rx_direct",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_byp_s1",
+    "inst": "digital",
+    "pin": "c_bbfilter_byp_s1",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_byp_s23",
+    "inst": "digital",
+    "pin": "c_bbfilter_byp_s23",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[4]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[5]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_cut[6]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_cut[6]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[4]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[5]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_cut[6]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_cut[6]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gain[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gain[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gain[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gain[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gain[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gain[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gain[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gain[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gain[4]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gain[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gain[5]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gain[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gain[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gain[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gain[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gain[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gain[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gain[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gain[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gain[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gain[4]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gain[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gain[5]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gain[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gainc[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gainc[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_gainc[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_gainc[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gainc[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gainc[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_gainc[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_gainc[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_qt[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_qt[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_qt[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_qt[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_qt[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_qt[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_qt[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_qt[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_qt[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_qt[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_qt[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_qt[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_qt[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_qt[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_qt[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_qt[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[4]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[5]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[6]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[6]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[7]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[7]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_i_dcf[8]",
+    "inst": "digital",
+    "pin": "c_bbfilter_i_dcf[8]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[0]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[1]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[2]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[3]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[4]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[5]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[6]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[6]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[7]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[7]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bbfilter_q_dcf[8]",
+    "inst": "digital",
+    "pin": "c_bbfilter_q_dcf[8]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bb_tap_obs_en",
+    "inst": "digital",
+    "pin": "c_bb_tap_obs_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bb_tap_inj_en",
+    "inst": "digital",
+    "pin": "c_bb_tap_inj_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bb_tap_i_bias_en",
+    "inst": "digital",
+    "pin": "c_bb_tap_i_bias_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_bb_tap_q_bias_en",
+    "inst": "digital",
+    "pin": "c_bb_tap_q_bias_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_i_en",
+    "inst": "digital",
+    "pin": "c_adc_i_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_q_en",
+    "inst": "digital",
+    "pin": "c_adc_q_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_i_test[0]",
+    "inst": "digital",
+    "pin": "c_adc_i_test[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_i_test[1]",
+    "inst": "digital",
+    "pin": "c_adc_i_test[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_q_test[0]",
+    "inst": "digital",
+    "pin": "c_adc_q_test[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_q_test[1]",
+    "inst": "digital",
+    "pin": "c_adc_q_test[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_ilen",
+    "inst": "digital",
+    "pin": "c_adc_ilen",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_dac_i_en",
+    "inst": "digital",
+    "pin": "c_dac_i_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_dac_q_en",
+    "inst": "digital",
+    "pin": "c_dac_q_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_dac_i_hold_zero",
+    "inst": "digital",
+    "pin": "c_dac_i_hold_zero",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_dac_q_hold_zero",
+    "inst": "digital",
+    "pin": "c_dac_q_hold_zero",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_refbuf_en",
+    "inst": "digital",
+    "pin": "c_refbuf_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_refbuf_ovr",
+    "inst": "digital",
+    "pin": "c_refbuf_ovr",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_acq[0]",
+    "inst": "digital",
+    "pin": "c_adc_acq[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_adc_acq[1]",
+    "inst": "digital",
+    "pin": "c_adc_acq[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_txmix_i_en",
+    "inst": "digital",
+    "pin": "c_txmix_i_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_txmix_q_en",
+    "inst": "digital",
+    "pin": "c_txmix_q_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_txmix_sel_dac",
+    "inst": "digital",
+    "pin": "c_txmix_sel_dac",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_txmix_sat",
+    "inst": "digital",
+    "pin": "c_txmix_sat",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_txsum_en",
+    "inst": "digital",
+    "pin": "c_txsum_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_en",
+    "inst": "digital",
+    "pin": "c_rfdriver_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_mute",
+    "inst": "digital",
+    "pin": "c_rfdriver_mute",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_bypass",
+    "inst": "digital",
+    "pin": "c_rfdriver_bypass",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_g[0]",
+    "inst": "digital",
+    "pin": "c_rfdriver_g[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_g[1]",
+    "inst": "digital",
+    "pin": "c_rfdriver_g[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_g[2]",
+    "inst": "digital",
+    "pin": "c_rfdriver_g[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_g[3]",
+    "inst": "digital",
+    "pin": "c_rfdriver_g[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_rfdriver_se",
+    "inst": "digital",
+    "pin": "c_rfdriver_se",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_ext",
+    "inst": "digital",
+    "pin": "c_lo_ext",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_int",
+    "inst": "digital",
+    "pin": "c_lo_int",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_cmlsel",
+    "inst": "digital",
+    "pin": "c_lo_cmlsel",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_qvco_en",
+    "inst": "digital",
+    "pin": "c_qvco_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_qvco_band[0]",
+    "inst": "digital",
+    "pin": "c_qvco_band[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_qvco_band[1]",
+    "inst": "digital",
+    "pin": "c_qvco_band[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_qvco_band[2]",
+    "inst": "digital",
+    "pin": "c_qvco_band[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_qvco_band[3]",
+    "inst": "digital",
+    "pin": "c_qvco_band[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_qvco_atb_en",
+    "inst": "digital",
+    "pin": "c_qvco_atb_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_pre",
+    "inst": "digital",
+    "pin": "c_lo_pre",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_en",
+    "inst": "digital",
+    "pin": "c_lo_mmd_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_n[0]",
+    "inst": "digital",
+    "pin": "c_lo_mmd_n[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_n[1]",
+    "inst": "digital",
+    "pin": "c_lo_mmd_n[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_n[2]",
+    "inst": "digital",
+    "pin": "c_lo_mmd_n[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_n[3]",
+    "inst": "digital",
+    "pin": "c_lo_mmd_n[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_n[4]",
+    "inst": "digital",
+    "pin": "c_lo_mmd_n[4]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_mmd_n[5]",
+    "inst": "digital",
+    "pin": "c_lo_mmd_n[5]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_pfdcp_en",
+    "inst": "digital",
+    "pin": "c_lo_pfdcp_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_vtdet_en",
+    "inst": "digital",
+    "pin": "c_lo_vtdet_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_icp[0]",
+    "inst": "digital",
+    "pin": "c_lo_icp[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_icp[1]",
+    "inst": "digital",
+    "pin": "c_lo_icp[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_vreg_en",
+    "inst": "digital",
+    "pin": "c_lo_vreg_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_lo_obs_en",
+    "inst": "digital",
+    "pin": "c_lo_obs_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_clockmux_cs[0]",
+    "inst": "digital",
+    "pin": "c_clockmux_cs[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_clockmux_cs[1]",
+    "inst": "digital",
+    "pin": "c_clockmux_cs[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_clockmux_cs[2]",
+    "inst": "digital",
+    "pin": "c_clockmux_cs[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_clockmux_cs[3]",
+    "inst": "digital",
+    "pin": "c_clockmux_cs[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_prescale_conv_en",
+    "inst": "digital",
+    "pin": "c_prescale_conv_en",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_prescale_conv_d[0]",
+    "inst": "digital",
+    "pin": "c_prescale_conv_d[0]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_prescale_conv_d[1]",
+    "inst": "digital",
+    "pin": "c_prescale_conv_d[1]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_prescale_conv_d[2]",
+    "inst": "digital",
+    "pin": "c_prescale_conv_d[2]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_digital_c_prescale_conv_d[3]",
+    "inst": "digital",
+    "pin": "c_prescale_conv_d[3]",
+    "cell": "pt_digital_macro",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_core_bias_VGEN_SOURCE",
+    "inst": "core_bias",
+    "pin": "VGEN_SOURCE",
+    "cell": "pt_core_bias_wired",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_core_bias_VGEN_SINK1",
+    "inst": "core_bias",
+    "pin": "VGEN_SINK1",
+    "cell": "pt_core_bias_wired",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_core_bias_VGEN_SINK2",
+    "inst": "core_bias",
+    "pin": "VGEN_SINK2",
+    "cell": "pt_core_bias_wired",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_isw_wired_rx_ISO",
+    "inst": "isw_wired_rx",
+    "pin": "ISO",
+    "cell": "isw_debug",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_isw_debug_ISO",
+    "inst": "isw_debug",
+    "pin": "ISO",
+    "cell": "isw_debug",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_pad_wtx_ext_ATB_ESD_RAIL",
+    "inst": "pad_wtx_ext",
+    "pin": "ATB_ESD_RAIL",
+    "cell": "pad_rf_pair",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_pad_wmon_ATB_ESD_RAIL",
+    "inst": "pad_wmon",
+    "pin": "ATB_ESD_RAIL",
+    "cell": "pad_single_leg",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_bb_tap_wmon_pad_n",
+    "inst": "bb_tap_wmon",
+    "pin": "pad_n",
+    "cell": "pt_bb_tap",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_bb_tap_wmon_inj_p",
+    "inst": "bb_tap_wmon",
+    "pin": "inj_p",
+    "cell": "pt_bb_tap",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_bb_tap_wmon_inj_n",
+    "inst": "bb_tap_wmon",
+    "pin": "inj_n",
+    "cell": "pt_bb_tap",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_clockmux_CONV_CLK",
+    "inst": "clockmux",
+    "pin": "CONV_CLK",
+    "cell": "pt_clockmux",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_pll_tx_REFO",
+    "inst": "pll_tx",
+    "pin": "REFO",
+    "cell": "pt_pll_ring_core",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_pll_cdr_REFO",
+    "inst": "pll_cdr",
+    "pin": "REFO",
+    "cell": "pt_pll_ring",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_cdr_IB_PLL",
+    "inst": "cdr",
+    "pin": "IB_PLL",
+    "cell": "pt_cdr",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_rx_wtx_ext_ATB_DET",
+    "inst": "rx_wtx_ext",
+    "pin": "ATB_DET",
+    "cell": "pt_diff_clk_rx",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_ctle_atb_ctle_src",
+    "inst": "ctle",
+    "pin": "atb_ctle_src",
+    "cell": "pt_ctle",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_wordclk_rx_WORD_CLK",
+    "inst": "wordclk_rx",
+    "pin": "WORD_CLK",
+    "cell": "pt_wordclk",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_wordclk_rx_LD",
+    "inst": "wordclk_rx",
+    "pin": "LD",
+    "cell": "pt_wordclk",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_wordclk_rx_LDB",
+    "inst": "wordclk_rx",
+    "pin": "LDB",
+    "cell": "pt_wordclk",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_slicer_QCK",
+    "inst": "slicer",
+    "pin": "QCK",
+    "cell": "pt_slicer",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_wiredtx_ATB_PBIAS",
+    "inst": "wiredtx",
+    "pin": "ATB_PBIAS",
+    "cell": "pt_wiredtx8",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_steer_4_OUT",
+    "inst": "steer_4",
+    "pin": "OUT",
+    "cell": "tx_steer",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_steer_5_OUT",
+    "inst": "steer_5",
+    "pin": "OUT",
+    "cell": "tx_steer",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_attached_tx_interlock_CONFLICT",
+    "inst": "attached_tx_interlock",
+    "pin": "CONFLICT",
+    "cell": "tx_interlock",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_attached_tx_interlock_VALID",
+    "inst": "attached_tx_interlock",
+    "pin": "VALID",
+    "cell": "tx_interlock",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_attached_tx_interlock_EN_TMDS",
+    "inst": "attached_tx_interlock",
+    "pin": "EN_TMDS",
+    "cell": "tx_interlock",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_wtx_fallback_control_TMDS_REQUEST",
+    "inst": "wtx_fallback_control",
+    "pin": "TMDS_REQUEST",
+    "cell": "pt_wtx_fallback_control",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_char_cmldiv_BIAS",
+    "inst": "char_cmldiv",
+    "pin": "BIAS",
+    "cell": "pt_char_cmldiv",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_clk_pad_Y",
+    "inst": "io_clk_pad",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_0_Y",
+    "inst": "io_bidir_0",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_1_Y",
+    "inst": "io_bidir_1",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_2_Y",
+    "inst": "io_bidir_2",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_3_Y",
+    "inst": "io_bidir_3",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_4_Y",
+    "inst": "io_bidir_4",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_5_Y",
+    "inst": "io_bidir_5",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_6_Y",
+    "inst": "io_bidir_6",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_7_Y",
+    "inst": "io_bidir_7",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_8_Y",
+    "inst": "io_bidir_8",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_9_Y",
+    "inst": "io_bidir_9",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "net": "NC_io_bidir_13_Y",
+    "inst": "io_bidir_13",
+    "pin": "Y",
+    "cell": "selected_host_output",
+    "why": "no top-level connection"
+   },
+   {
+    "inst": "rx_wtx_ext",
+    "pin": "OUTP",
+    "cell": "pt_diff_clk_rx",
+    "ref_net": "NC_rx_wtx_ext_OUTP",
+    "top_net_name": null
+   },
+   {
+    "inst": "rx_ref_in",
+    "pin": "OUTP",
+    "cell": "pt_diff_clk_rx",
+    "ref_net": "NC_rx_ref_in_OUTP",
+    "top_net_name": null
+   },
+   {
+    "inst": "isw_wired_tx_b",
+    "pin": "ISO",
+    "cell": "isw_wired",
+    "ref_net": "NC_isw_wired_tx_b_ISO",
+    "top_net_name": null
+   },
+   {
+    "inst": "io_bidir_39",
+    "pin": "Y",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "ref_net": "NC_io_bidir_39_Y",
+    "top_net_name": null
+   },
+   {
+    "inst": "io_bidir_37",
+    "pin": "Y",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "ref_net": "NC_io_bidir_37_Y",
+    "top_net_name": null
+   },
+   {
+    "inst": "io_bidir_38",
+    "pin": "Y",
+    "cell": "gf180mcu_fd_io__bi_24t",
+    "ref_net": "NC_io_bidir_38_Y",
+    "top_net_name": null
+   },
+   {
+    "inst": "isw_wired_cap",
+    "pin": "ISO",
+    "cell": "isw_wired",
+    "ref_net": "NC_isw_wired_cap_ISO",
+    "top_net_name": null
+   },
+   {
+    "inst": "rx_aux_clk",
+    "pin": "OUTN",
+    "cell": "pt_diff_clk_rx",
+    "ref_net": "NC_rx_aux_clk_OUTN",
+    "top_net_name": null
+   }
+  ],
+  "bond_pads": 33,
+  "UNDRIVEN": [],
+  "FLOAT_INPUT": []
+ },
+ "neg_block": {
+  "cell": "iso_pd",
+  "caught": true,
+  "log": "K5BLK iso_pd                           mos     2 float 1 NEG True"
+ }
+}

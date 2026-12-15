@@ -1,0 +1,4 @@
+K7 stale-errata (spec/v3-plan.md line 41) for wired v11, register at origin/main:
+INT-32 c_* pins, INT-33 provider pad ties, INT-34 POR_BYPASS PD, INT-38 por vcap Via4, PDN-12 macro supply, INT-36 antenna diode under strap, INT-37 diode LVPWELL:
+all 'mitigated'; none references pt_pll_ring / ct_ring9 / VCTRL. v11 changes only pt_pll_ring internals (routed DEF sha-identical to v9 six-a).
+Closures stay valid only with v11 hash-matched evidence: K1 (INT-32/33/34, PDN-12), K5, K2 (PDN-12), antenna 0 + check_padsup (INT-36), LVS/ chip_smoke (INT-37) on gds 3587ceb7 -- see binding/, k5/, supply/, signoff.

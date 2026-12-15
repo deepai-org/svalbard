@@ -1,0 +1,47 @@
+{
+  "chip": "wired",
+  "pass_": false,
+  "seed_defect": {
+    "mode": "swap_diff_pn",
+    "applied": true,
+    "target": "wiredtx.MAIN_P/MAIN_N",
+    "detail": "swapped TX_MAIN_P <-> TX_MAIN_N"
+  },
+  "counts": {
+    "provider_pads_scanned": 31,
+    "diff_pairs_checked": 9,
+    "diff_endpoints_checked": 38,
+    "island_switches_checked": 6,
+    "atb_switches_checked": 73,
+    "tx_pa_vreg_blocks_checked": 3,
+    "rtl_reset_checks": 8,
+    "chip_smoke_reset_ok": true,
+    "p0_findings": 2,
+    "errata_findings": 0
+  },
+  "p0_findings": [
+    {
+      "kind": "diff_pn_mismatch",
+      "pair": "TX_MAIN",
+      "inst": "wiredtx",
+      "pin": "MAIN_P",
+      "side": "P",
+      "got": [
+        "TX_MAIN_N"
+      ],
+      "expected": "TX_MAIN_P"
+    },
+    {
+      "kind": "diff_pn_mismatch",
+      "pair": "TX_MAIN",
+      "inst": "wiredtx",
+      "pin": "MAIN_N",
+      "side": "N",
+      "got": [
+        "TX_MAIN_P"
+      ],
+      "expected": "TX_MAIN_N"
+    }
+  ],
+  "errata_findings": []
+}

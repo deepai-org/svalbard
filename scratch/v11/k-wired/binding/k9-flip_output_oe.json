@@ -1,0 +1,33 @@
+{
+  "chip": "wired",
+  "pass_": false,
+  "seed_defect": {
+    "mode": "flip_output_oe",
+    "applied": true,
+    "target": "io_bidir_37.OE",
+    "detail": "tied CLK_OBS OE to VSS"
+  },
+  "counts": {
+    "provider_pads_scanned": 31,
+    "diff_pairs_checked": 9,
+    "diff_endpoints_checked": 38,
+    "island_switches_checked": 6,
+    "atb_switches_checked": 73,
+    "tx_pa_vreg_blocks_checked": 3,
+    "rtl_reset_checks": 8,
+    "chip_smoke_reset_ok": true,
+    "p0_findings": 1,
+    "errata_findings": 0
+  },
+  "p0_findings": [
+    {
+      "kind": "pad_ctl_mismatch",
+      "inst": "io_bidir_37",
+      "pad": "CLK_OBS",
+      "pin": "OE",
+      "got": "VSS",
+      "expected": "clk_obs_oe"
+    }
+  ],
+  "errata_findings": []
+}

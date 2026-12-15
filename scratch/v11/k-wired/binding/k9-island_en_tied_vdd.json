@@ -1,0 +1,31 @@
+{
+  "chip": "wired",
+  "pass_": false,
+  "seed_defect": {
+    "mode": "island_en_tied_vdd",
+    "applied": true,
+    "target": "isw_debug.EN",
+    "detail": "tied island switch enable to VDD"
+  },
+  "counts": {
+    "provider_pads_scanned": 31,
+    "diff_pairs_checked": 9,
+    "diff_endpoints_checked": 38,
+    "island_switches_checked": 6,
+    "atb_switches_checked": 73,
+    "tx_pa_vreg_blocks_checked": 3,
+    "rtl_reset_checks": 8,
+    "chip_smoke_reset_ok": true,
+    "p0_findings": 1,
+    "errata_findings": 0
+  },
+  "p0_findings": [
+    {
+      "kind": "isw_tied_on",
+      "inst": "isw_debug",
+      "pin": "EN",
+      "net": "VDD"
+    }
+  ],
+  "errata_findings": []
+}

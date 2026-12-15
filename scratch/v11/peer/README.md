@@ -283,3 +283,32 @@ below 1.475 V as late as 1195.246 ns. Sustained lock remains open.
 For each window use the elapsed time between first and last rising
 crossings within the window, divided by the number of complete periods,
 to obtain mean period. LOCK is the penultimate trace column.
+
+Repeat with `--long tt` and `--long ss`. The same 1200 ns test gives
+
+| corner | PH0 final 300 ns MHz | PH0 final 100 ns MHz | CKP0 final 100 ns MHz | FBCK final 100 ns MHz | last sample LOCK below 1.475 V (ns) |
+|---|---:|---:|---:|---:|---:|
+| TT | 600.198 | 599.975 | 599.958 | 37.504 | 1197.626 |
+| SS | 596.942 | 600.696 | 600.643 | 37.546 | 1200.000 |
+
+Both have three complete divide-by-16 intervals in the last 100 ns.
+TT LOCK ends at 2.932 V. SS LOCK stays below 28 mV after 22 ns.
+The 5.212 ns initial SS gap remains in this longer trace. The late
+frequency and division results do not clear WRX-23.
+
+The FF cold ramp VF replay above gives 303 PH0 and 302 CKP0 rises
+in 600 ns after the 12 µs ramp. PH0 first rises at 81.889 ns and the
+longest period is 3.836 ns. In the final 100 ns PH0 averages 602.097 MHz
+and FBCK averages 37.662 MHz against REFP at 37.500 MHz. LOCK pulses.
+The maximum step after 5 ns is 4.267 ps, above the 4.1 ps screen.
+
+### Wired release fill comparison
+
+Run `python3 -B wired_order.py PREVIEW.gds RELEASE.gds` on the sign-off
+fill and the staged stream. KLayout LayoutDiff with flags and tolerance
+both zero found equal layouts. The direct v9 check is sensitive to
+structure order. COMP_fill_cell and Poly2_fill_cell traded positions.
+Sorting whole structures by name before the unchanged v9 comparison
+gives 2188 cells and canonical digest
+`2e6b2d87d4de5dd311371b760da36ec98492ff7a81737c8e1c000d985ceea589`
+for preview 1e663788 and release bfc44723.

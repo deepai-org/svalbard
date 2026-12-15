@@ -177,3 +177,32 @@ and interpolates across the shortened plateaus. Treat this as a
 stress case. It cannot establish full 1 MHz board timing with
 100.5 µs between commits. Run on a filesystem with space for
 1.5 GiB of simulation output. The memory cap is 2 GiB.
+
+### RF extracted v11 first enable, 640 ns
+
+The line PLL receives 40 MHz. PH0 should reach 640 MHz and both
+dividers should deliver 40 MHz. Times are relative to enable. Rates
+use only complete periods inside the final 100 ns.
+
+| corner | first PH0 ns | longest PH0 gap ns | PH0 MHz | FBCK MHz | HF MHz | peak LOCK V |
+|---|---:|---:|---:|---:|---:|---:|
+| FF | 77.512 | 4.660 | 640.229 | 40.095 | 40.003 | 2.745 |
+| TT | 112.368 | 5.778 | 693.028 | 43.216 | 43.490 | 0.040 |
+| SS | 138.788 | 5.467 | 605.565 | 37.439 | 38.206 | 0.039 |
+
+Each corner runs for over 500 ns after its first PH0 rise. TT and SS
+exceed 5 ns in the first two periods. No later PH0 gap exceeds 5 ns.
+At all corners the final complete HF intervals each span 16 PH0 rises.
+SS FBCK counts are 16, 16, 17, so feedback division remains unqualified.
+All three traces have zero steps above 4.1 ps. Peak LOCK is insufficient
+to demonstrate sustained lock. TIM-04 remains open.
+
+The records directory contains decks, inputs and measurements including
+edge times and full trace digests. Rebuild in a fresh directory with
+`python3 -B final_ring.py "$d" tt vf 640` and substitute ff or ss as
+needed. Run `bash run_rf.sh "$d"` then
+`python3 -B trial_score.py --archive "$d"` from this directory.
+Compare result.json under rf-vf-tt-640 with the corresponding record.
+For local replay without simulation the compressed waveforms are in
+`/tmp/v11b/memory-recovery/rf-vf-tt-640` and its ff and ss siblings.
+Pass that directory directly to trial_score.py.

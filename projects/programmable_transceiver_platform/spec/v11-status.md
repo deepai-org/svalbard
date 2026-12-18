@@ -2,6 +2,8 @@
 
 v11 is done. Both chips are released and published.
 
+**Fabbed chips:** the GDS in fabrication (wafer.space Run #3) are the 2AMLogic fork's rf v12 and wired v13, each v11 plus one cell. See [fab-run3.md](fab-run3.md).
+
 | Chip | Release | GDS sha256 (prefix) | Release check |
 |---|---|---|---|
 | pt_wired | https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v11 | bfc44723 | `scratch/v11/release/verify-wired.txt` READY |

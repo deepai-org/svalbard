@@ -245,7 +245,8 @@ Each mode's register sequence is the block owner's; the generic rules are:
   after power-up (B26); RX = LNA → mixers → bbfilter → ADC, calibration in register-map "Per-board calibration
   sequence" steps 2-7; TX = enable the `B17` test-board `RF_TX` choke load switch **only after `rf` island `s_pg_rf_tx = 1`** (`PP-01`), then DAC → bbfilter tx → txmix → txsum → rfdriver with `rfdriver.mute` until the board
   network (B17) is confirmed (disable the `B17` load switch before turning `rf` island off).
-- pt_wired: rings (`ring_l`, `ring_c`), then termination (`termination.config`), CTLE with `rxselect.state` = 2 in the
+- pt_wired: rings (`ring_l`, `ring_c`; set `ring_c.config.band` = 0 before enabling `ring_c`, on both chips — the reset
+  default 1 puts 600 MHz near the `pt_vfloor` knee, [fab-run3.md](fab-run3.md)), then termination (`termination.config`), CTLE with `rxselect.state` = 2 in the
   same commit (`rxselect.select.branch` = 0; with `rxselect` off its clamp shorts `SL_P/N`, the CTLE outputs, to VSS:
   BRD-03, no hardware interlock in v1), slicer, capture
   (`status.wired.rx_*`); TX through the pad interlock (`txpad.config.branch`, `status.wired.tx_state`); USB per
@@ -302,7 +303,7 @@ range widened only where the evidence has no corner data (marked ±30 %, a scree
 |---|---|---|---|
 | R1 | Current steps per block enable (rf island) | LNA 18.9-21.4 mA (19.0 limit), rxmix 3.01-3.09 each, bbfilter 5.22-5.32 each (power_budget.py MEASURED, extracted) | ±30 % of nominal; LNA ≤ 21.4 mA |
 | R2 | conv island: ADC, DAC, refbuf | ADC 5.73 / 5.72 mA, DAC 2.07 each, refbuf 0.55 mA (+1 mA delivered) | ±30 %; DBG_OBS 13 refbuf_ready = 1; ATB1 36 VREF_CONV recorded |
-| R3 | Internal DAC → ADC loopback unavailable (CNV-09). Use separate TX and RX diagnostics below. | `rx_direct` connects mixer outputs to ADC inputs | Open. No loopback SNDR or ≥4 ENOB claim. |
+| R3 | Internal DAC → BBF → ADC loopback (`dir_tx=1, rx_direct=1`) on the fabbed rf v12 (CNV-09, partly fixed: simulated pass at TT 27 °C nominal only; fails at SS 3.15 V / 85 °C). On slow dies or on failure use the separate TX and RX diagnostics below. | loopback gain about 1 V/V at TT ([fab-run3.md](fab-run3.md)) | Typical die: record SNDR and ENOB. Slow die: not expected; use diagnostics. |
 | R4 | On-chip LO band search, counter source 6 (LO_FB = f_VCO / 2N), even `lo_n = 20` (`f_ref = 60.00–62.09 MHz`, slow die at 3.50 V; `lo_n = 22` only with host clock off), `lo_icp = 2` (75 µA nominal, `Kv`-scaled at 75 MHz/V for `PM ≥ 41°`), `lo_preset = 1` held ≥ 10 ms | count = f_ref × 1024 / 1024 at lock for the band chosen (`LO-17` / `LO-11` clean band, `pt_lo_vreg` settled) | a band locks for 2.400-2.4835 GHz; CLK_OBS 1 = f_LO / 8 / 2^N agrees |
 | R5 | RX tone at BB_I/Q taps, then ADC | gain per the rf_rx README chain rows | recorded; I/Q 90° ± 10° before trim |
 | R6 | RF_TX output (spectrum analyser, B17) | per rf_tx README matched powers minus placement loss (test-board-models 3) | recorded; mute drops it > 30 dB |

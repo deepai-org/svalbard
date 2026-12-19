@@ -24,9 +24,16 @@ removed; `pt_pll_ring` is identical.
 - **Routed DEF** (`integration/release/fab-run3/pt_{rf,wired}-routed.def.gz`). Neither chip was re-routed, so these
   are our v11 routes.
   - rf: byte-identical to the fork's record (`7de6a920…`).
-  - wired: our v11 route (`c26a9a5c…`). The fork's record names `b0fad6a0…`, which is not published. Their
-    full-chip GDS diff shows `0 DBU` top-level routing difference from v11, so the geometry is the same; the byte
-    difference is unexplained. Ask 2AMLogic for their file.
+  - wired: our v11 OpenROAD route (`c26a9a5c…`), the original. The fork's `b0fad6a0…` was rebuilt from the GDS
+    by their `reconstruct_routed_def.py`, because our file was never published. It matches physically (all 15
+    protected-net RC metrics) but differs in DEF form: 7 abutment-only nets, 3,411 merged power-hook shapes and 20
+    inferred NDR rules. Use ours.
+
+- **Rebuild.** The fork's Q&A (2026-12-18) gives `rebuild_unfilled_from_v11.py`, which rebuilds the unfilled GDS
+  byte-exactly from our v11 release GDS plus the tagged cell GDS, and `regenerate_filled_gds.sh` (fill, then
+  `ip/stage_v13_corner_art.py`). Fill runs 4-threaded, so a re-run matches geometry exactly but not the hash
+  (fill instance order varies). Until they publish these scripts and the `run_meta.tar.gz` bundles, they are only
+  in the PDF.
 
 ## Errata corrections to the fork's records
 
@@ -39,9 +46,22 @@ removed; `pt_pll_ring` is identical.
 - **Wired v13 gains margin, not a nominal fix.** With `c_pll_cdr_band = 0`, both v11 and v13 pass 0/10,000 PRBS7
   errors at nominal. Under frequency-offset stress, v13 has 15/10,000 errors against 131/10,000 for v11, and a final
   frequency error of +97 ppm against +1,149 ppm.
-- **CDR band (both chips).** Use `ring_c.config.band` = 0 (`c_pll_cdr_band = 0`; reset default is 1). In band 0,
-  600.18 MHz sits at about 1.37–1.40 V VCTRL, more than 200 mV above the `pt_vfloor` knee. With the default band, the
-  ring settles near 1.12 V and 552 MHz (−8 %), close to the floor. Source:
-  `docs/reviews/evidence/v13_wired_verification/pll_ring_band0_and_vfloor_audit.json` in the fork.
+- **CDR band (`ring_c.config.band`, `c_pll_cdr_band`; reset default 1).** Per the 2AMLogic Q&A (2026-12-18,
+  full-R+C ring sweeps with 65 fF phase load):
+  - pt_rf, 640 MHz line PLL: band 1 at every corner. Band 0 cannot reach 640 MHz at SS 3.15 V / 85 °C.
+  - pt_wired, 2.4 Gb/s or slower (600 MHz or less): band 0 at TT and FF. Band 1 there puts 600 MHz at about
+    1.06–1.21 V, at the `pt_vfloor` knee (~1.16 V), where the floor current fights the nA-level `pt_cdr` vote.
+    Band 0 at SS 3.15 V tops out at 599.2 MHz (VCTRL = VREG), so use band 1 on slow dies (600 MHz at ~1.5–1.9 V).
+  - pt_wired, 3.0–3.24 Gb/s (750–810 MHz): band 1 at every corner (slow dies also need the 3.50 V trim).
+  - Firmware rule: try band 0 at the target rate using the `ring_c` frequency counter. Keep it if it reaches the
+    target with VCTRL well below VREG − 0.4 V; otherwise use band 1.
+  - All six v13 10,000-bit runs used band 0 at TT. Source:
+    `docs/reviews/evidence/v13_wired_verification/pll_ring_band0_and_vfloor_audit.json` and the Q&A §5.
+- **rf I/Q phase under max load (v11, v12).** In the max-load cases, `RAIL_rf_rx` drops 958 mV at the I filter and
+  790 mV at the Q filter (narrow, unstrapped trace), skewing I/Q phase by 16–24°. This affects normal RX as well as
+  the loopback. Plan for I/Q phase calibration at bring-up. Their v14 straps the rail and removes the skew.
+- **CNV-09 at SS.** The SS 3.15 V / 85 °C failure is the ADC's self-timed SAR not finishing within a 40 MS/s
+  cycle; it is not supply droop (it persists on their strapped-rail v14). It passes at 20 MS/s or at the 3.50 V
+  slow-die trim (bring-up §6), so on a slow die run the loopback after trimming.
 
 Open items carried from v11 (LOCK not sustained, TIM-04, WRX-23, VCTRL dip): see [v11-status.md](v11-status.md).

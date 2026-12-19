@@ -245,8 +245,9 @@ Each mode's register sequence is the block owner's; the generic rules are:
   after power-up (B26); RX = LNA → mixers → bbfilter → ADC, calibration in register-map "Per-board calibration
   sequence" steps 2-7; TX = enable the `B17` test-board `RF_TX` choke load switch **only after `rf` island `s_pg_rf_tx = 1`** (`PP-01`), then DAC → bbfilter tx → txmix → txsum → rfdriver with `rfdriver.mute` until the board
   network (B17) is confirmed (disable the `B17` load switch before turning `rf` island off).
-- pt_wired: rings (`ring_l`, `ring_c`; set `ring_c.config.band` = 0 before enabling `ring_c`, on both chips — the reset
-  default 1 puts 600 MHz near the `pt_vfloor` knee, [fab-run3.md](fab-run3.md)), then termination (`termination.config`), CTLE with `rxselect.state` = 2 in the
+- pt_wired: rings (`ring_l`, `ring_c`; `ring_c.config.band`: at 2.4 Gb/s or slower try 0 first and keep it if the ring
+  counter reaches the target with VCTRL well below VREG − 0.4 V, else 1 (slow dies, 3.0–3.24 Gb/s, pt_rf 640 MHz);
+  [fab-run3.md](fab-run3.md)), then termination (`termination.config`), CTLE with `rxselect.state` = 2 in the
   same commit (`rxselect.select.branch` = 0; with `rxselect` off its clamp shorts `SL_P/N`, the CTLE outputs, to VSS:
   BRD-03, no hardware interlock in v1), slicer, capture
   (`status.wired.rx_*`); TX through the pad interlock (`txpad.config.branch`, `status.wired.tx_state`); USB per

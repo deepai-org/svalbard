@@ -40,9 +40,9 @@ removed; `pt_pll_ring` is identical.
 - **CNV-09 (rf) is partly fixed, not FIXED.** In the fork's as-routed run
   (`docs/reviews/evidence/v12_rf_verification/cnv09_only_as_routed_rail_r3.json`), the R3 DAC → filter → ADC loopback
   passes only at TT 27 °C nominal. At SS 3.15 V / 85 °C, every case fails conversion scoring, including the muted
-  one, which points to supply or ADC headroom on the routed rail. Some max-load FF and TT cases fail on phase. The
-  loopback is a bring-up self-test, not the signal path; v11 had no loopback at all. Use it on typical dies; on slow
-  dies, use the separate TX and RX diagnostics (bring-up R3).
+  one (cause below). Some max-load FF and TT cases fail on phase (below). The
+  loopback is a bring-up self-test, not the signal path; v11 had no loopback at all. Use it on typical dies, or on slow
+  dies after the 3.50 V trim; otherwise use the separate TX and RX diagnostics (bring-up R3).
 - **Wired v13 gains margin, not a nominal fix.** With `c_pll_cdr_band = 0`, both v11 and v13 pass 0/10,000 PRBS7
   errors at nominal. Under frequency-offset stress, v13 has 15/10,000 errors against 131/10,000 for v11, and a final
   frequency error of +97 ppm against +1,149 ppm.
